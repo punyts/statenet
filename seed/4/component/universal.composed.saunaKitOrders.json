@@ -1,0 +1,190 @@
+{
+  "@part": {
+    "id": "b9964ace-9e36-5663-8ac3-fd49fe952255",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Kit orders"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Nordwood Saunas · 5 orders"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Orders",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Order value",
+            "value": 51700,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "order": {
+            "_title": "Order",
+            "field": "order"
+          },
+          "kit": {
+            "_title": "Kit",
+            "field": "kit",
+            "width": "2fr"
+          },
+          "client": {
+            "_title": "Customer",
+            "field": "client"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "order": "SK-204",
+            "kit": "Barrel 8 ft · 6 kW",
+            "client": "H. Brandt",
+            "price": 9850,
+            "status": "Cutting staves",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "order": "SK-205",
+            "kit": "Barrel 6 ft · wood stove",
+            "client": "P. Ivers",
+            "price": 8400,
+            "status": "Waiting on deposit",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "order": "SK-201",
+            "kit": "Cube 7 × 7 · 8 kW",
+            "client": "Lakeside Inn",
+            "price": 14200,
+            "status": "Shipped",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "order": "SK-206",
+            "kit": "Barrel 8 ft · porch",
+            "client": "D. Moreno",
+            "price": 11300,
+            "status": "Drying",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "order": "SK-202",
+            "kit": "Barrel 6 ft · 4.5 kW",
+            "client": "J. Kallio",
+            "price": 7950,
+            "status": "Shipped",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Take a deposit",
+            "icon": "credit-card"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add an order",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Orders, Order value"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Orders: records { id, order, kit, client, price, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add an order"
+    }
+  ],
+  "summary": "Sauna kit orders: model and heater, customer, price and where each kit is in the shop",
+  "category": "data",
+  "purposes": [
+    "track sauna kit orders by shop stage",
+    "see sauna kits waiting on a deposit",
+    "total open sauna kit orders"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:68d7f5f4beb984af17fe5af908fef0074c83744c86b01a05a2d0c403e609ec73"
+  }
+}

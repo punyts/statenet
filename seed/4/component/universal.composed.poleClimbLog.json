@@ -1,0 +1,253 @@
+{
+  "@part": {
+    "id": "fb02d46b-e6d2-5f51-a0db-857a03ba51cf",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Climb log"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Week 3 · pole yard"
+          }
+        }
+      },
+      "entry": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "student": {
+            "component": "selectField",
+            "_label": "Student",
+            "options": {
+              "rc": {
+                "_label": "R. Castellano"
+              },
+              "jm": {
+                "_label": "J. Moreno"
+              }
+            },
+            "value": "rc"
+          },
+          "pole": {
+            "component": "selectField",
+            "_label": "Pole",
+            "options": {
+              "p4": {
+                "_label": "P4 · 35 ft"
+              },
+              "p7": {
+                "_label": "P7 · 45 ft"
+              }
+            },
+            "value": "p4"
+          },
+          "skill": {
+            "component": "selectField",
+            "_label": "Skill",
+            "options": {
+              "up": {
+                "_label": "Climb and descend timed"
+              },
+              "arm": {
+                "_label": "Climb, belt off, cross arm"
+              },
+              "rescue": {
+                "_label": "Pole top rescue"
+              }
+            },
+            "value": "rescue"
+          }
+        }
+      },
+      "result": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "res": {
+            "component": "selectField",
+            "_label": "Result",
+            "options": {
+              "pass": {
+                "_label": "Passed"
+              },
+              "rep": {
+                "_label": "Repeat"
+              }
+            },
+            "value": "rep"
+          },
+          "by": {
+            "component": "textField",
+            "_label": "Instructor",
+            "value": "W. Hale"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "student": {
+            "_title": "Student",
+            "field": "student"
+          },
+          "pole": {
+            "_title": "Pole",
+            "field": "pole"
+          },
+          "ft": {
+            "_title": "Height ft",
+            "field": "ft",
+            "format": "number",
+            "align": "end"
+          },
+          "skill": {
+            "_title": "Skill",
+            "field": "skill",
+            "width": "2fr"
+          },
+          "by": {
+            "_title": "Instructor",
+            "field": "by"
+          },
+          "state": {
+            "_title": "Result",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "student": "J. Moreno",
+            "pole": "P1",
+            "ft": 30,
+            "skill": "Climb, belt off, cross arm",
+            "by": "W. Hale",
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "student": "L. Fenn",
+            "pole": "P3",
+            "ft": 35,
+            "skill": "Climb and descend timed",
+            "by": "W. Hale",
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "student": "R. Castellano",
+            "pole": "P4",
+            "ft": 35,
+            "skill": "Pole top rescue",
+            "by": "W. Hale",
+            "status": "Repeat",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "student": "M. Ito",
+            "pole": "P7",
+            "ft": 45,
+            "skill": "Climb and descend timed",
+            "by": "D. Ruiz",
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "student": "J. Moreno",
+            "pole": "P2",
+            "ft": 30,
+            "skill": "Pole top rescue",
+            "by": "D. Ruiz",
+            "status": "Passed",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log the climb",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.entry.children",
+      "description": "Student, pole, skill"
+    },
+    {
+      "path": "children.result.children",
+      "description": "Result and instructor"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Climbs: records { id, student, pole, ft, skill, by, status, tone }"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Log the climb"
+    }
+  ],
+  "summary": "A line worker student's pole climbs: the pole, height, skill practiced and the instructor's pass or repeat",
+  "category": "forms",
+  "purposes": [
+    "log line worker students' pole climbs",
+    "record pole top rescue practice by student",
+    "see which climbing skills a lineman student must repeat"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a5694775d3623fcdd5896c61855d782dda26f92816dfd90c884061ddc54ab45b"
+  }
+}

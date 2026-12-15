@@ -1,0 +1,239 @@
+{
+  "@part": {
+    "id": "847f43c9-f585-5810-8958-bde39cd8956f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Practical · mother sauces"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Chef R. Halvorsen · pass mark 28 of 40"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "n": {
+            "component": "stat",
+            "_label": "Students",
+            "value": 5
+          },
+          "pass": {
+            "component": "stat",
+            "_label": "Passed",
+            "value": 4
+          },
+          "avg": {
+            "component": "stat",
+            "_label": "Average",
+            "value": 30.4,
+            "fractionDigits": 1
+          }
+        }
+      },
+      "entry": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "student": {
+            "component": "selectField",
+            "_label": "Student",
+            "options": {
+              "sg": {
+                "_label": "S. Grant"
+              }
+            },
+            "value": "sg"
+          },
+          "part": {
+            "component": "selectField",
+            "_label": "Score for",
+            "options": {
+              "mise": {
+                "_label": "Mise en place"
+              },
+              "tech": {
+                "_label": "Technique"
+              },
+              "taste": {
+                "_label": "Taste"
+              },
+              "plate": {
+                "_label": "Plating"
+              }
+            },
+            "value": "taste"
+          },
+          "score": {
+            "component": "numberField",
+            "_label": "Score of 10",
+            "value": 7
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "student": {
+            "_title": "Student",
+            "field": "student"
+          },
+          "mise": {
+            "_title": "Mise",
+            "field": "mise",
+            "format": "number",
+            "align": "end"
+          },
+          "tech": {
+            "_title": "Technique",
+            "field": "tech",
+            "format": "number",
+            "align": "end"
+          },
+          "taste": {
+            "_title": "Taste",
+            "field": "taste",
+            "format": "number",
+            "align": "end"
+          },
+          "plate": {
+            "_title": "Plating",
+            "field": "plate",
+            "format": "number",
+            "align": "end"
+          },
+          "total": {
+            "_title": "Total",
+            "field": "total",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "student": "A. Ruiz",
+            "mise": 9,
+            "tech": 8,
+            "taste": 9,
+            "plate": 8,
+            "total": 34
+          },
+          {
+            "id": "r2",
+            "student": "T. Pell",
+            "mise": 7,
+            "tech": 8,
+            "taste": 6,
+            "plate": 7,
+            "total": 28
+          },
+          {
+            "id": "r3",
+            "student": "D. Kim",
+            "mise": 9,
+            "tech": 9,
+            "taste": 8,
+            "plate": 9,
+            "total": 35
+          },
+          {
+            "id": "r4",
+            "student": "S. Grant",
+            "mise": 6,
+            "tech": 5,
+            "taste": 7,
+            "plate": 6,
+            "total": 24
+          },
+          {
+            "id": "r5",
+            "student": "B. Lowe",
+            "mise": 8,
+            "tech": 7,
+            "taste": 8,
+            "plate": 8,
+            "total": 31
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the score",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Students, passed, average"
+    },
+    {
+      "path": "children.entry.children",
+      "description": "Student, part, score"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Scores: records { id, student, mise, tech, taste, plate, total }"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the score"
+    }
+  ],
+  "summary": "Culinary practical exam scores by student: mise en place, technique, taste and plating out of 10, with the total",
+  "category": "forms",
+  "purposes": [
+    "score culinary students on a practical exam",
+    "enter taste and plating scores for a cooking exam",
+    "see which culinary students must retake a practical"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:095254dfb9a86840e671a5d77fb5564afb7bb32f65c23b827b4059301db3e481"
+  }
+}

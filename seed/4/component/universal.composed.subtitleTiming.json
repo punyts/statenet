@@ -1,0 +1,193 @@
+{
+  "@part": {
+    "id": "381e48dc-49ca-5b3b-b481-9c796e8bc142",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Timing · Dry Creek ep 3 · English SDH"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Limit 17 characters a second"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "fast": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "2 too fast"
+          },
+          "ok": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "3 OK"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tin": {
+            "_title": "In",
+            "field": "tin"
+          },
+          "tout": {
+            "_title": "Out",
+            "field": "tout"
+          },
+          "line": {
+            "_title": "Text",
+            "field": "line",
+            "width": "2fr"
+          },
+          "dur": {
+            "_title": "Seconds",
+            "field": "dur",
+            "format": "number",
+            "align": "end"
+          },
+          "cps": {
+            "_title": "Chars a second",
+            "field": "cps",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Speed",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tin": "00:12:04,120",
+            "tout": "00:12:06,400",
+            "line": "Where were you last night?",
+            "dur": 2.28,
+            "cps": 11.4,
+            "status": "OK",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "tin": "00:12:06,600",
+            "tout": "00:12:08,050",
+            "line": "Out. With the dogs, by the river.",
+            "dur": 1.45,
+            "cps": 22.8,
+            "status": "Too fast",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "tin": "00:12:08,300",
+            "tout": "00:12:11,900",
+            "line": "The sheriff came by. He asked for you.",
+            "dur": 3.6,
+            "cps": 10.6,
+            "status": "OK",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "tin": "00:12:12,100",
+            "tout": "00:12:13,000",
+            "line": "What did you tell him?",
+            "dur": 0.9,
+            "cps": 24.4,
+            "status": "Too fast",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "tin": "00:12:13,400",
+            "tout": "00:12:16,800",
+            "line": "That you were asleep, like you always are.",
+            "dur": 3.4,
+            "cps": 12.4,
+            "status": "OK",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Next line",
+            "icon": "arrow-right"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Lines: records { id, tin, tout, line, dur, cps, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Next line"
+    }
+  ],
+  "summary": "Subtitle lines by timecode: in and out times, the text, its duration and reading speed, with lines too fast flagged",
+  "category": "data",
+  "purposes": [
+    "time subtitle lines in and out by timecode",
+    "check subtitle reading speed in characters a second",
+    "flag subtitles too fast to read"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e3658db0cac57e5d21fa119f3a86cb86f240be5ce2e53cbe414695ae4cf1b61b"
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "@part": {
+    "id": "b5e42b61-c559-5229-9e5a-1b6f9d466d7a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Particle counts · Meridian Biologics fill suite"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "At rest · 0.5 µm per m³"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "rooms": {
+            "component": "stat",
+            "_label": "Rooms",
+            "value": 6
+          },
+          "pass": {
+            "component": "stat",
+            "_label": "Pass",
+            "value": 6
+          },
+          "worst": {
+            "component": "stat",
+            "_label": "Closest to limit",
+            "value": 70,
+            "_unit": "% of limit"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "room",
+        "_title": "Particles by room",
+        "series": {
+          "count": {
+            "field": "count",
+            "_label": "Count, 0.5 µm per m³"
+          },
+          "limit": {
+            "field": "limit",
+            "_label": "ISO limit"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "room": "Fill hood",
+            "count": 1240,
+            "limit": 3520
+          },
+          {
+            "id": "d2",
+            "room": "Fill room",
+            "count": 98000,
+            "limit": 352000
+          },
+          {
+            "id": "d3",
+            "room": "Airlock",
+            "count": 141000,
+            "limit": 352000
+          },
+          {
+            "id": "d4",
+            "room": "Prep",
+            "count": 186000,
+            "limit": 352000
+          },
+          {
+            "id": "d5",
+            "room": "Gowning",
+            "count": 1210000,
+            "limit": 3520000
+          },
+          {
+            "id": "d6",
+            "room": "Material airlock",
+            "count": 2450000,
+            "limit": 3520000
+          }
+        ],
+        "min": 0
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "room": {
+            "_title": "Room",
+            "field": "room"
+          },
+          "count": {
+            "_title": "Count",
+            "field": "count",
+            "format": "number",
+            "align": "end"
+          },
+          "limit": {
+            "_title": "Limit",
+            "field": "limit",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "room": "Fill hood",
+            "count": 1240,
+            "limit": 3520
+          },
+          {
+            "id": "r2",
+            "room": "Fill room",
+            "count": 98000,
+            "limit": 352000
+          },
+          {
+            "id": "r3",
+            "room": "Airlock",
+            "count": 141000,
+            "limit": 352000
+          },
+          {
+            "id": "r4",
+            "room": "Prep",
+            "count": 186000,
+            "limit": 352000
+          },
+          {
+            "id": "r5",
+            "room": "Gowning",
+            "count": 1210000,
+            "limit": 3520000
+          },
+          {
+            "id": "r6",
+            "room": "Material airlock",
+            "count": 2450000,
+            "limit": 3520000
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.records",
+      "description": "Rooms: records { id, room, count, limit }"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Rooms: records { id, room, count, limit }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Rooms, passes and closest"
+    }
+  ],
+  "summary": "Cleanroom particle counts at sign-off: 0.5 µm counts by room against the ISO class limit",
+  "category": "data",
+  "purposes": [
+    "chart cleanroom particle counts against ISO limits",
+    "certify cleanrooms at sign-off",
+    "find the cleanroom closest to its particle limit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:16fb8a2a916b07925f8356d3fc0d58f178e736e4184342c084fc8f722dde4977"
+  }
+}

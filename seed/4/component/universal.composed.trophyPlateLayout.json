@@ -1,0 +1,301 @@
+{
+  "@part": {
+    "id": "50920c86-e5fb-5a32-a253-2741fa930538",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Plate layout · Riverside Youth Soccer"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Brass 4 × 1.5 in · shown at full width"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "lines": {
+            "component": "stat",
+            "_label": "Lines",
+            "value": 3
+          },
+          "letters": {
+            "component": "stat",
+            "_label": "Characters",
+            "value": 50
+          },
+          "plates": {
+            "component": "stat",
+            "_label": "Plates",
+            "value": 16
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Plate",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 720,
+              "height": 310
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "plate": {
+                "component": "rect",
+                "x": 120,
+                "y": 50,
+                "width": 480,
+                "height": 180,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}"
+              },
+              "safe": {
+                "component": "rect",
+                "x": 150,
+                "y": 80,
+                "width": 420,
+                "height": 120,
+                "fill": "transparent",
+                "stroke": "{color.border.strong}",
+                "dash": [
+                  5,
+                  4
+                ]
+              },
+              "l1": {
+                "component": "drawText",
+                "x": 360,
+                "y": 122,
+                "_text": "Riverside Youth Soccer",
+                "fontSize": 22,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "l2": {
+                "component": "drawText",
+                "x": 360,
+                "y": 156,
+                "_text": "2026 Champions",
+                "fontSize": 18,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "l3": {
+                "component": "drawText",
+                "x": 360,
+                "y": 186,
+                "_text": "U12 Girls · Lightning",
+                "fontSize": 14,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "dimW": {
+                "component": "line",
+                "points": [
+                  [
+                    120,
+                    262
+                  ],
+                  [
+                    600,
+                    262
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "dimWA": {
+                "component": "line",
+                "points": [
+                  [
+                    120,
+                    254
+                  ],
+                  [
+                    120,
+                    270
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "dimWB": {
+                "component": "line",
+                "points": [
+                  [
+                    600,
+                    254
+                  ],
+                  [
+                    600,
+                    270
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "dimWT": {
+                "component": "drawText",
+                "x": 360,
+                "y": 288,
+                "_text": "4 in",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "dimH": {
+                "component": "line",
+                "points": [
+                  [
+                    95,
+                    50
+                  ],
+                  [
+                    95,
+                    230
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "dimHA": {
+                "component": "line",
+                "points": [
+                  [
+                    87,
+                    50
+                  ],
+                  [
+                    103,
+                    50
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "dimHB": {
+                "component": "line",
+                "points": [
+                  [
+                    87,
+                    230
+                  ],
+                  [
+                    103,
+                    230
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "dimHT": {
+                "component": "drawText",
+                "x": 20,
+                "y": 144,
+                "_text": "1.5 in",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "safeT": {
+                "component": "drawText",
+                "x": 610,
+                "y": 84,
+                "_text": "Margin ¼ in",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the layout",
+            "icon": "printer"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the coach",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Lines, letters and plates"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "Plate, margin and text"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send to the coach"
+    }
+  ],
+  "summary": "A trophy plate layout: the engraved lines on a brass plate at size with the margin and the plate's dimensions",
+  "category": "graphics",
+  "purposes": [
+    "lay out engraving lines on a trophy plate",
+    "check engraved text fits inside the plate margin",
+    "show a team the plate wording before engraving"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:66879ed4791f202d0e55edb0cb8aab4814e91b39606ee0ca3a0a8d9ecefbef09"
+  }
+}

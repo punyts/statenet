@@ -1,0 +1,211 @@
+{
+  "@part": {
+    "id": "69c058a0-ed14-5ebc-aa51-bca42e57ad77",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Arm volume · patient S. B."
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Left arm · tape measure every 4 cm, volume in mL"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "now": {
+            "component": "stat",
+            "_label": "Left arm now",
+            "value": 2760,
+            "_unit": "mL"
+          },
+          "excess": {
+            "component": "stat",
+            "_label": "Excess now",
+            "value": 220,
+            "_unit": "mL"
+          },
+          "drop": {
+            "component": "stat",
+            "_label": "Excess at intake",
+            "value": 640,
+            "_unit": "mL"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "visit",
+        "_title": "Arm volume in mL by visit",
+        "min": 2000,
+        "series": {
+          "left": {
+            "field": "left",
+            "_label": "Left (affected)"
+          },
+          "right": {
+            "field": "right",
+            "_label": "Right"
+          }
+        },
+        "records": [
+          {
+            "id": "v1",
+            "visit": "Intake",
+            "left": 3180,
+            "right": 2540
+          },
+          {
+            "id": "v2",
+            "visit": "Week 2",
+            "left": 3010,
+            "right": 2545
+          },
+          {
+            "id": "v3",
+            "visit": "Week 4",
+            "left": 2890,
+            "right": 2530
+          },
+          {
+            "id": "v4",
+            "visit": "Week 6",
+            "left": 2805,
+            "right": 2550
+          },
+          {
+            "id": "v5",
+            "visit": "Week 8",
+            "left": 2760,
+            "right": 2540
+          }
+        ]
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "visit": {
+            "_title": "Visit",
+            "field": "visit"
+          },
+          "left": {
+            "_title": "Left mL",
+            "field": "left",
+            "format": "number",
+            "align": "end"
+          },
+          "right": {
+            "_title": "Right mL",
+            "field": "right",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "visit": "Intake",
+            "left": 3180,
+            "right": 2540
+          },
+          {
+            "id": "r2",
+            "visit": "Week 2",
+            "left": 3010,
+            "right": 2545
+          },
+          {
+            "id": "r3",
+            "visit": "Week 4",
+            "left": 2890,
+            "right": 2530
+          },
+          {
+            "id": "r4",
+            "visit": "Week 6",
+            "left": 2805,
+            "right": 2550
+          },
+          {
+            "id": "r5",
+            "visit": "Week 8",
+            "left": 2760,
+            "right": 2540
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record a measurement",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Volume, excess now, excess at intake"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "By visit: records { id, visit, left, right }"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Visits: records { id, visit, left, right }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Record a measurement"
+    }
+  ],
+  "summary": "Arm volume by lymphedema clinic visit, the affected arm against the other, with the excess volume falling",
+  "category": "data",
+  "purposes": [
+    "chart arm volume through lymphedema treatment",
+    "track excess limb volume after compression therapy",
+    "decide when to fit a lymphedema compression garment"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0e22702f97231f39fdfe773f3a0702772dc9fc66bdc4420b9154c3efb218ad2b"
+  }
+}

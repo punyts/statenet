@@ -1,0 +1,206 @@
+{
+  "@part": {
+    "id": "4bb3b33b-ff56-534f-aec3-c6323f3f9b4e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Boat landings · Pier Nine Fish"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Week of 14 Dec"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Landings",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Pounds",
+            "value": 1355,
+            "_unit": "lb"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Paid",
+            "value": 5653.75,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "day": {
+            "_title": "Day",
+            "field": "day"
+          },
+          "boat": {
+            "_title": "Boat",
+            "field": "boat"
+          },
+          "species": {
+            "_title": "Species",
+            "field": "species",
+            "width": "2fr"
+          },
+          "lb": {
+            "_title": "Lb",
+            "field": "lb",
+            "format": "number",
+            "align": "end"
+          },
+          "price": {
+            "_title": "Per lb",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "day": "Mon 14",
+            "boat": "FV Northern Star",
+            "species": "Cod, haddock",
+            "lb": 640,
+            "price": 3.4,
+            "status": "Iced, on hand",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "day": "Mon 14",
+            "boat": "FV Marie Claire",
+            "species": "Sea scallops",
+            "lb": 120,
+            "price": 14.5,
+            "status": "Sold out",
+            "tone": "neutral"
+          },
+          {
+            "id": "r3",
+            "day": "Tue 15",
+            "boat": "FV Kittiwake",
+            "species": "Bluefish, mackerel",
+            "lb": 310,
+            "price": 1.9,
+            "status": "Iced, on hand",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "day": "Tue 15",
+            "boat": "FV Salt Hope",
+            "species": "Halibut",
+            "lb": 85,
+            "price": 9.75,
+            "status": "Cutting",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "day": "Tue 15",
+            "boat": "Shore Point Mussel Co.",
+            "species": "Mussels",
+            "lb": 200,
+            "price": 1.6,
+            "status": "Iced, on hand",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Pay the boats"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a landing",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Landings, Pounds, Paid"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Landings: records { id, day, boat, species, lb, price, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Log a landing"
+    }
+  ],
+  "summary": "A fish market's boat landings: day, boat, species, pounds bought and price per pound, with what is still on ice",
+  "category": "data",
+  "purposes": [
+    "log fish bought off the boats by landing",
+    "see the price paid per pound by boat",
+    "track which landed fish is still on ice"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f7b1dd83bb09211fc28ab65431e15d60840e2a0d85e01535a39bab1ee475f661"
+  }
+}

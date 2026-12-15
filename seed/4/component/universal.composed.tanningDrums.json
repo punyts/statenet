@@ -1,0 +1,182 @@
+{
+  "@part": {
+    "id": "1091c2d1-da89-5eaa-ae5a-52424189af06",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Drums · Old Mill Tannery"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 drums"
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "columnField": "column",
+        "labelField": "title",
+        "cardHeight": "md",
+        "columns": {
+          "soak": {
+            "_title": "Soak"
+          },
+          "lime": {
+            "_title": "Liming"
+          },
+          "tan": {
+            "_title": "Tanning"
+          },
+          "dye": {
+            "_title": "Retan and dye"
+          },
+          "set": {
+            "_title": "Setting out"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "column": "soak",
+            "title": "L-882 · 310 cow light",
+            "detail": "Drum 1 · 12 h",
+            "badge": "Soak",
+            "tone": "neutral"
+          },
+          {
+            "id": "d2",
+            "column": "lime",
+            "title": "L-883 · 64 deer and elk",
+            "detail": "Drum 2 · day 2",
+            "badge": "Lime",
+            "tone": "info"
+          },
+          {
+            "id": "d3",
+            "column": "tan",
+            "title": "L-881 · 240 cow heavy",
+            "detail": "Drum 4 · vegetable, day 9 of 21",
+            "badge": "Veg",
+            "tone": "warning"
+          },
+          {
+            "id": "d4",
+            "column": "tan",
+            "title": "L-878 · 200 steer",
+            "detail": "Drum 3 · chrome, pH 3.9",
+            "badge": "Chrome",
+            "tone": "warning"
+          },
+          {
+            "id": "d5",
+            "column": "dye",
+            "title": "L-876 · 180 steer",
+            "detail": "Drum 5 · saddle tan",
+            "badge": "Dye",
+            "tone": "info"
+          },
+          {
+            "id": "d6",
+            "column": "set",
+            "title": "L-879 · 180 steer",
+            "detail": "Setting out and drying",
+            "badge": "Finish",
+            "tone": "success"
+          }
+        ],
+        "card": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "title": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.title",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "tag": {
+                  "component": "badge",
+                  "<-_text": "$row.badge",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "detail": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.detail"
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Load a drum",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.board.records",
+      "description": "Drums: records { id, column, title, detail, badge, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Load a drum"
+    }
+  ],
+  "summary": "A tannery's drum board: hide lots by stage from soak and liming to tanning, retan and dyeing, and setting out",
+  "category": "data",
+  "purposes": [
+    "move hide lots through the tanning drums",
+    "see which drum holds which hide lot",
+    "plan drum time for each tanning stage"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:25d9172e3e47221167606ebaeb22b1a771ae837dcbf5c7964599662b15636491"
+  }
+}

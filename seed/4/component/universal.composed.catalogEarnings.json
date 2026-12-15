@@ -1,0 +1,254 @@
+{
+  "@part": {
+    "id": "fb878fe4-af58-5445-a11a-246ef4a166d3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Catalog earnings · last twelve months"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "4 catalogs · in thousands of dollars"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "total": {
+            "component": "stat",
+            "_label": "Earnings",
+            "value": 2176000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "top": {
+            "component": "stat",
+            "_label": "Largest catalog",
+            "value": 799000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "cats": {
+            "component": "stat",
+            "_label": "Catalogs",
+            "value": 4
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "catalog",
+        "_title": "Earnings by source ($ thousands)",
+        "series": {
+          "perf": {
+            "field": "perf",
+            "_label": "Performance"
+          },
+          "mech": {
+            "field": "mech",
+            "_label": "Mechanical"
+          },
+          "sync": {
+            "field": "sync",
+            "_label": "Sync"
+          },
+          "stream": {
+            "field": "stream",
+            "_label": "Streaming"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "catalog": "Harbor Lights",
+            "perf": 412,
+            "mech": 96,
+            "sync": 58,
+            "stream": 233
+          },
+          {
+            "id": "d2",
+            "catalog": "Dust Road Tapes",
+            "perf": 188,
+            "mech": 61,
+            "sync": 140,
+            "stream": 97
+          },
+          {
+            "id": "d3",
+            "catalog": "Velvet Hour",
+            "perf": 265,
+            "mech": 74,
+            "sync": 22,
+            "stream": 310
+          },
+          {
+            "id": "d4",
+            "catalog": "Northline Sessions",
+            "perf": 94,
+            "mech": 38,
+            "sync": 12,
+            "stream": 76
+          }
+        ],
+        "min": 0,
+        "stacked": true
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "catalog": {
+            "_title": "Catalog",
+            "field": "catalog",
+            "width": "2fr"
+          },
+          "perf": {
+            "_title": "Performance",
+            "field": "perf",
+            "format": "number",
+            "align": "end"
+          },
+          "mech": {
+            "_title": "Mechanical",
+            "field": "mech",
+            "format": "number",
+            "align": "end"
+          },
+          "sync": {
+            "_title": "Sync",
+            "field": "sync",
+            "format": "number",
+            "align": "end"
+          },
+          "stream": {
+            "_title": "Streaming",
+            "field": "stream",
+            "format": "number",
+            "align": "end"
+          },
+          "total": {
+            "_title": "Total",
+            "field": "total",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "catalog": "Harbor Lights",
+            "perf": 412,
+            "mech": 96,
+            "sync": 58,
+            "stream": 233,
+            "total": 799
+          },
+          {
+            "id": "r2",
+            "catalog": "Dust Road Tapes",
+            "perf": 188,
+            "mech": 61,
+            "sync": 140,
+            "stream": 97,
+            "total": 486
+          },
+          {
+            "id": "r3",
+            "catalog": "Velvet Hour",
+            "perf": 265,
+            "mech": 74,
+            "sync": 22,
+            "stream": 310,
+            "total": 671
+          },
+          {
+            "id": "r4",
+            "catalog": "Northline Sessions",
+            "perf": 94,
+            "mech": 38,
+            "sync": 12,
+            "stream": 76,
+            "total": 220
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Export to investors",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Earnings, largest catalog, catalogs"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Catalogs: records { id, catalog, perf, mech, sync, stream }"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Catalogs: records { id, catalog, perf, mech, sync, stream, total }"
+    },
+    {
+      "path": "children.actions.children.export.on.press",
+      "description": "Export to investors"
+    }
+  ],
+  "summary": "A music royalty fund's catalog earnings: each catalog held by source, performance, mechanical, sync and streaming",
+  "category": "data",
+  "purposes": [
+    "compare royalty earnings across music catalogs held",
+    "see a catalog's royalties by income source",
+    "report trailing twelve-month catalog income"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:81c698ce87264c4c91e2b9b5108e1e13a10124cc90fec9eca30d43335de6b056"
+  }
+}

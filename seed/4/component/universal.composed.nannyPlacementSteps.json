@@ -1,0 +1,158 @@
+{
+  "@part": {
+    "id": "e4081fd2-45d5-54c4-a058-6b5de3ec878b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Placement · R. Amari with the Lindqvist family"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Start date 1 Dec · part time, 3 days"
+          }
+        }
+      },
+      "screen": {
+        "component": "card",
+        "_title": "Screening",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "c1": {
+            "component": "checkField",
+            "_label": "Background check cleared",
+            "checked": true
+          },
+          "c2": {
+            "component": "checkField",
+            "_label": "Driving record checked",
+            "checked": true
+          },
+          "c3": {
+            "component": "checkField",
+            "_label": "Three references called",
+            "checked": true
+          },
+          "c4": {
+            "component": "checkField",
+            "_label": "Infant CPR card on file",
+            "checked": true
+          }
+        }
+      },
+      "trial": {
+        "component": "card",
+        "_title": "Trial",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "c5": {
+            "component": "checkField",
+            "_label": "Trial day paid and done",
+            "checked": true
+          },
+          "c6": {
+            "component": "checkField",
+            "_label": "Family feedback taken",
+            "checked": true
+          }
+        }
+      },
+      "paper": {
+        "component": "card",
+        "_title": "Agreement and pay",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "c7": {
+            "component": "checkField",
+            "_label": "Work agreement signed by both",
+            "checked": true
+          },
+          "c8": {
+            "component": "checkField",
+            "_label": "Paid time off and sick days agreed",
+            "checked": false
+          },
+          "c9": {
+            "component": "checkField",
+            "_label": "Payroll and tax set up",
+            "checked": false
+          },
+          "c10": {
+            "component": "checkField",
+            "_label": "First 30 day check-in booked",
+            "checked": false
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the checklist",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.screen.children",
+      "description": "Screening steps"
+    },
+    {
+      "path": "children.trial.children",
+      "description": "Trial steps"
+    },
+    {
+      "path": "children.paper.children",
+      "description": "Agreement and pay steps"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the checklist"
+    }
+  ],
+  "summary": "The checklist to place a nanny with a family: background check, references, trial day, work agreement and payroll",
+  "category": "forms",
+  "purposes": [
+    "work through a nanny placement checklist",
+    "confirm a nanny's background check and references",
+    "set up a nanny's work agreement and payroll"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:74675b660ad43c8c438ed9d986e39f07e9cefd7c4c5c4a3e58a104ea2ea05a8c"
+  }
+}

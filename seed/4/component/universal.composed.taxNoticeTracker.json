@@ -1,0 +1,190 @@
+{
+  "@part": {
+    "id": "d5d89a37-c763-5ad5-8a0e-ea7f90778dcd",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Notices"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Open cases · sorted by deadline"
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "Two deadlines this week",
+        "_text": "Wren Bakery's hearing request is due 19 Dec and Fenwick Roofing's levy notice 22 Dec."
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Open notices",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Due in 7 days",
+            "value": 2
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "client": {
+            "_title": "Client",
+            "field": "client",
+            "width": "2fr"
+          },
+          "notice": {
+            "_title": "Notice",
+            "field": "notice",
+            "width": "2fr"
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount"
+          },
+          "due": {
+            "_title": "Reply by",
+            "field": "due"
+          },
+          "state": {
+            "_title": "Next step",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "client": "Delgado, M.",
+            "notice": "CP2000 · 2024 underreported",
+            "amount": "$4,812",
+            "due": "8 Jan",
+            "status": "Response drafted",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "client": "Fenwick Roofing LLC",
+            "notice": "CP504 · intent to levy",
+            "amount": "$21,340",
+            "due": "22 Dec",
+            "status": "Call the IRS",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "client": "Okonkwo, A. & J.",
+            "notice": "State audit letter · 2023",
+            "amount": "$1,960",
+            "due": "15 Jan",
+            "status": "Documents in",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "client": "Pratt, L.",
+            "notice": "CP14 · balance due",
+            "amount": "$2,205",
+            "due": "5 Jan",
+            "status": "Plan set up",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "client": "Wren Bakery Inc.",
+            "notice": "Letter 1058 · final notice",
+            "amount": "$9,780",
+            "due": "19 Dec",
+            "status": "Hearing request",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a notice",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.alert",
+      "description": "A notice shown when it applies"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Open notices, Due in 7 days"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Notices: records { id, client, notice, amount, due, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Add a notice"
+    }
+  ],
+  "summary": "An enrolled agent's tax notice tracker: each client's IRS or state notice, the amount, the reply deadline and next step",
+  "category": "data",
+  "purposes": [
+    "track IRS notices by client and reply deadline",
+    "see tax notices threatening a levy",
+    "plan the next step on each client's tax notice"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:234f5e2080ab8ef64582d2525fddfb6fe861d869c77ad2cb9e5e1547ad4f802c"
+  }
+}

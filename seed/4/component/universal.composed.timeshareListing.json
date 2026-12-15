@@ -1,0 +1,201 @@
+{
+  "@part": {
+    "id": "6c19991b-dc52-5a9d-a3b7-a0c331a683e4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Listing TS-2291 · Palm Shoals Resort"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Deeded week 27 · two bedroom lock-off · oceanview"
+          }
+        }
+      },
+      "facts": {
+        "component": "descriptionList",
+        "record": {
+          "resort": "Palm Shoals Resort, Gulf Isle",
+          "unit": "2 bedroom, 2 bath, sleeps 8",
+          "week": "Week 27 · early July",
+          "use": "Every year",
+          "fee": "$1,186 for 2027",
+          "ask": "$6,900",
+          "points": "Deposits for exchange",
+          "deed": "Deeded, transferable"
+        },
+        "items": {
+          "resort": {
+            "_term": "Resort",
+            "field": "resort"
+          },
+          "unit": {
+            "_term": "Unit",
+            "field": "unit"
+          },
+          "week": {
+            "_term": "Week",
+            "field": "week"
+          },
+          "use": {
+            "_term": "Use",
+            "field": "use"
+          },
+          "fee": {
+            "_term": "Maintenance fee",
+            "field": "fee"
+          },
+          "ask": {
+            "_term": "Asking price",
+            "field": "ask"
+          },
+          "points": {
+            "_term": "Exchange",
+            "field": "points"
+          },
+          "deed": {
+            "_term": "Deed",
+            "field": "deed"
+          }
+        },
+        "columns": 2,
+        "stackBelow": "sm",
+        "density": "compact",
+        "termWidth": 9
+      },
+      "pics": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "a": {
+            "component": "card",
+            "_title": "Living room",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "t": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Balcony over the beach"
+              }
+            }
+          },
+          "b": {
+            "component": "card",
+            "_title": "Kitchen",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "t": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Full kitchen, dishwasher"
+              }
+            }
+          },
+          "c": {
+            "component": "card",
+            "_title": "Pool deck",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "t": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Two pools, one heated"
+              }
+            }
+          }
+        }
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "2027 fee paid by the seller. Closing by a licensed title company; buyer pays the resort transfer fee of $395."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the sheet",
+            "icon": "printer"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to buyers",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.facts.record",
+      "description": "The listing: { resort, unit, week, use, fee, ask, points, deed }"
+    },
+    {
+      "path": "children.pics.children",
+      "description": "Photos and captions"
+    },
+    {
+      "path": "children.note._text",
+      "description": "The terms"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send to buyers"
+    }
+  ],
+  "summary": "A timeshare resale listing sheet: the resort, unit, week, use, fees and asking price, ready to send to buyers",
+  "category": "content",
+  "purposes": [
+    "list a timeshare week for resale",
+    "show a timeshare's maintenance fee and use rules",
+    "send a resale timeshare listing to buyers"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8fe32ad96b445b51787b73a75eecd817958ad947356cba23174783de359ec400"
+  }
+}

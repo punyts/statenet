@@ -1,0 +1,206 @@
+{
+  "@part": {
+    "id": "168ad4a7-00d0-5788-a1c8-ff709ed21f3a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Facility orders · Uniform Corner"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "5 group orders"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Orders",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Tops",
+            "value": 124
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Value",
+            "value": 6022,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "order": {
+            "_title": "Order",
+            "field": "order"
+          },
+          "facility": {
+            "_title": "Facility",
+            "field": "facility",
+            "width": "2fr"
+          },
+          "tops": {
+            "_title": "Tops",
+            "field": "tops",
+            "format": "number",
+            "align": "end"
+          },
+          "style": {
+            "_title": "Color and embroidery",
+            "field": "style"
+          },
+          "total": {
+            "_title": "Total",
+            "field": "total",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "order": "S-4471",
+            "facility": "Mercy Ridge Family Clinic",
+            "tops": 24,
+            "style": "Navy · logo and name",
+            "total": 1248,
+            "status": "Embroidery proof",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "order": "S-4472",
+            "facility": "Lakeside Dental",
+            "tops": 12,
+            "style": "Ceil blue · logo",
+            "total": 516,
+            "status": "In production",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "order": "S-4473",
+            "facility": "Oak Hollow Vet",
+            "tops": 18,
+            "style": "Hunter green · name",
+            "total": 738,
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "order": "S-4474",
+            "facility": "Northgate Rehab",
+            "tops": 40,
+            "style": "Pewter · logo",
+            "total": 1960,
+            "status": "Sizes due",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "order": "S-4475",
+            "facility": "Sunrise Senior Living",
+            "tops": 30,
+            "style": "Wine · logo and name",
+            "total": 1560,
+            "status": "Picked up",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send the size sheet",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "New group order",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Orders, Tops, Value"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Orders: records { id, order, facility, tops, style, total, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "New group order"
+    }
+  ],
+  "summary": "A scrubs shop's group orders by facility: tops, color and embroidery, the order total and its stage",
+  "category": "data",
+  "purposes": [
+    "track scrub orders for clinics and hospitals",
+    "chase sizes for a facility scrubs order",
+    "see scrub orders waiting on an embroidery proof"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b14f1006bd74365c3582f8f4dcaa75c42f6cb09007e18edf2625aadd6d4d01e9"
+  }
+}

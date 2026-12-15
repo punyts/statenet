@@ -1,0 +1,194 @@
+{
+  "@part": {
+    "id": "453752e3-533c-53ec-bec2-0e483dae96e8",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Rack reorders · this week"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Six cards to a pocket"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Stores",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Empty pockets",
+            "value": 82
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Cards to ship",
+            "value": 492
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "store": {
+            "_title": "Store",
+            "field": "store",
+            "width": "2fr"
+          },
+          "rack": {
+            "_title": "Rack",
+            "field": "rack"
+          },
+          "pockets": {
+            "_title": "Empty pockets",
+            "field": "pockets",
+            "format": "number",
+            "align": "end"
+          },
+          "cards": {
+            "_title": "Cards",
+            "field": "cards",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "store": "Bellwether Gifts",
+            "rack": "Holiday 48-pocket",
+            "pockets": 31,
+            "cards": 186,
+            "status": "Ship Mon",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "store": "Corner Pharmacy #3",
+            "rack": "Everyday 24-pocket",
+            "pockets": 14,
+            "cards": 84,
+            "status": "Picking",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "store": "Linden Florist",
+            "rack": "Sympathy 12-pocket",
+            "pockets": 9,
+            "cards": 54,
+            "status": "Picking",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "store": "Mapleton Hardware",
+            "rack": "Everyday 24-pocket",
+            "pockets": 6,
+            "cards": 36,
+            "status": "Rep visit",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "store": "Harbor Books",
+            "rack": "Holiday 48-pocket",
+            "pockets": 22,
+            "cards": 132,
+            "status": "Shipped",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print pick lists",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Ship the picked",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Stores, Empty pockets, Cards to ship"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Reorders: records { id, store, rack, pockets, cards, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Ship the picked"
+    }
+  ],
+  "summary": "Greeting card rack reorders from stores: the rack, empty pockets, cards to ship and where each reorder is",
+  "category": "data",
+  "purposes": [
+    "refill empty pockets on greeting card store racks",
+    "pick greeting cards for a store's rack reorder",
+    "see which card racks a rep should visit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:88467cae64f16aeeb8bc63d385d12d762e3ed2d308d0938319366fb887029166"
+  }
+}

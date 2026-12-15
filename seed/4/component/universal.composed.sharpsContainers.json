@@ -1,0 +1,195 @@
+{
+  "@part": {
+    "id": "6033f1b7-cdfc-5341-b952-f67b83e99b3d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Containers out"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Mail-back program · 1 quart and 1 gallon"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "o": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "2 overdue"
+          },
+          "d": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "2 due this month"
+          },
+          "r": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "2 returned"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "customer": {
+            "_title": "Customer",
+            "field": "customer"
+          },
+          "size": {
+            "_title": "Size",
+            "field": "size"
+          },
+          "sent": {
+            "_title": "Shipped",
+            "field": "sent"
+          },
+          "due": {
+            "_title": "Due back",
+            "field": "due"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "customer": "G. Hollis",
+            "size": "1 gallon",
+            "sent": "12 Jun",
+            "due": "12 Dec",
+            "status": "Overdue",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "customer": "Linden Dental",
+            "size": "1 gallon",
+            "sent": "20 Jun",
+            "due": "20 Dec",
+            "status": "Due",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "customer": "T. Varga",
+            "size": "1 quart",
+            "sent": "1 Jul",
+            "due": "1 Oct",
+            "status": "Overdue",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "customer": "Pine Ridge Vet",
+            "size": "1 gallon",
+            "sent": "5 Jul",
+            "due": "5 Jan",
+            "status": "Due",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "customer": "E. Cole",
+            "size": "1 quart",
+            "sent": "8 Sep",
+            "due": "8 Dec",
+            "status": "Returned 9 Dec · destroyed",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "customer": "Ash Valley Clinic",
+            "size": "1 gallon",
+            "sent": "1 Oct",
+            "due": "1 Apr",
+            "status": "Returned 2 Dec · destroyed",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "remind": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send reminders",
+            "icon": "send"
+          },
+          "ship": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Ship a container",
+            "icon": "truck"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.counts.children",
+      "description": "Containers by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Containers: records { id, customer, size, sent, due, status, tone }"
+    },
+    {
+      "path": "children.actions.children.ship.on.press",
+      "description": "Ship a container"
+    }
+  ],
+  "summary": "Mail-back sharps containers out with customers: shipped, due back, returned or overdue, oldest first",
+  "category": "data",
+  "purposes": [
+    "track mail-back sharps containers sent to customers",
+    "remind customers to mail back sharps containers",
+    "see sharps containers returned and destroyed"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a6dc8ab150dc72444a77fe644315fe0d613798be04a00517efb1561f00c15470"
+  }
+}

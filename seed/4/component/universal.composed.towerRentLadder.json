@@ -1,0 +1,211 @@
+{
+  "@part": {
+    "id": "b9717c7a-81bd-5aa1-b137-aa6a3fcf3159",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Rent ladder · Ridge Farm tower lease"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Ground lease from 2021 · 3 % a year · term to 2034"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "now": {
+            "component": "stat",
+            "_label": "Rent 2027",
+            "value": 21493,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "left": {
+            "component": "stat",
+            "_label": "Rent 2027 to 2034",
+            "value": 191123,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "offer": {
+            "component": "stat",
+            "_label": "Buyout offer",
+            "value": 265000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "year",
+        "_title": "Yearly rent",
+        "series": {
+          "rent": {
+            "field": "rent",
+            "_label": "Rent"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "year": "2021",
+            "rent": 18000
+          },
+          {
+            "id": "d2",
+            "year": "2022",
+            "rent": 18540
+          },
+          {
+            "id": "d3",
+            "year": "2023",
+            "rent": 19096
+          },
+          {
+            "id": "d4",
+            "year": "2024",
+            "rent": 19669
+          },
+          {
+            "id": "d5",
+            "year": "2025",
+            "rent": 20259
+          },
+          {
+            "id": "d6",
+            "year": "2026",
+            "rent": 20867
+          },
+          {
+            "id": "d7",
+            "year": "2027",
+            "rent": 21493
+          },
+          {
+            "id": "d8",
+            "year": "2028",
+            "rent": 22138
+          },
+          {
+            "id": "d9",
+            "year": "2029",
+            "rent": 22802
+          },
+          {
+            "id": "d10",
+            "year": "2030",
+            "rent": 23486
+          },
+          {
+            "id": "d11",
+            "year": "2031",
+            "rent": 24190
+          },
+          {
+            "id": "d12",
+            "year": "2032",
+            "rent": 24916
+          },
+          {
+            "id": "d13",
+            "year": "2033",
+            "rent": 25664
+          },
+          {
+            "id": "d14",
+            "year": "2034",
+            "rent": 26434
+          }
+        ],
+        "min": 0,
+        "format": "currency",
+        "currency": "USD",
+        "fractionDigits": 0
+      },
+      "note": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "The offer is for a perpetual easement",
+        "_text": "Rent left on this term is $191,123, before any renewals. The offer gives up every renewal term after 2034."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the owner",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Rent now, rent left and the offer"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Years: records { id, year, rent }"
+    },
+    {
+      "path": "children.note",
+      "description": "Advice on the offer"
+    },
+    {
+      "path": "children.actions.children.export.on.press",
+      "description": "Send to the owner"
+    }
+  ],
+  "summary": "A tower ground lease rent ladder: rent by year with its escalator, rent left on the term and the buyout offer",
+  "category": "data",
+  "purposes": [
+    "chart a tower ground lease rent with its escalator",
+    "weigh a tower lease buyout against rent left",
+    "show a landowner the rent left on a tower lease"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0ea50a7748a08e1917c504a3b0751b5243de2f457d04fd39d159d7bf4b02fd1e"
+  }
+}

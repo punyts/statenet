@@ -1,0 +1,180 @@
+{
+  "@part": {
+    "id": "ba9d55f7-f229-5497-a285-4173f336b2b2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Material order · Delacroix house"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Front wall and gable · 342 sq ft net"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Lines",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Cost",
+            "value": 1980,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "unit": {
+            "_title": "Unit",
+            "field": "unit"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          },
+          "each": {
+            "_title": "Each",
+            "field": "each",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Lap siding 7 in exposure",
+            "unit": "Square",
+            "qty": 4,
+            "each": 365
+          },
+          {
+            "id": "r2",
+            "item": "Starter strip 12 ft",
+            "unit": "Piece",
+            "qty": 4,
+            "each": 9.5
+          },
+          {
+            "id": "r3",
+            "item": "J-channel 12 ft",
+            "unit": "Piece",
+            "qty": 14,
+            "each": 11
+          },
+          {
+            "id": "r4",
+            "item": "Outside corner 10 ft",
+            "unit": "Piece",
+            "qty": 2,
+            "each": 38
+          },
+          {
+            "id": "r5",
+            "item": "House wrap 9 × 100 ft",
+            "unit": "Roll",
+            "qty": 1,
+            "each": 168
+          },
+          {
+            "id": "r6",
+            "item": "Siding nails 1.75 in",
+            "unit": "Box",
+            "qty": 2,
+            "each": 42
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the order",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the yard",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Lines, Cost"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Items: records { id, item, unit, qty, each }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Send to the yard"
+    }
+  ],
+  "summary": "A siding material order: siding squares, trim, wrap and fasteners with quantities and cost",
+  "category": "data",
+  "purposes": [
+    "order siding squares and trim for a job",
+    "count J-channel and corners for openings",
+    "price a siding material order"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:caa03a88e11f545700ee4e09be1e2082c30214344467224ba9f84c7fa98d464f"
+  }
+}

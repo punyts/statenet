@@ -1,0 +1,138 @@
+{
+  "@part": {
+    "id": "6c8e33f4-c534-5076-a396-d67b9a2e9d7d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Tuning · St. Brendan tower bell"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Strike note G4 · cents from the ideal partial"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "worst": {
+            "component": "stat",
+            "_label": "Worst before",
+            "value": 22,
+            "_unit": "cents"
+          },
+          "after": {
+            "component": "stat",
+            "_label": "Worst after",
+            "value": 4,
+            "_unit": "cents"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "partial",
+        "_title": "Cents from ideal",
+        "series": {
+          "before": {
+            "field": "before",
+            "_label": "Before tuning, cents"
+          },
+          "after": {
+            "field": "after",
+            "_label": "After tuning, cents"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "partial": "Hum",
+            "before": -14,
+            "after": -3
+          },
+          {
+            "id": "d2",
+            "partial": "Prime",
+            "before": 6,
+            "after": 1
+          },
+          {
+            "id": "d3",
+            "partial": "Tierce",
+            "before": -22,
+            "after": -4
+          },
+          {
+            "id": "d4",
+            "partial": "Quint",
+            "before": 9,
+            "after": 2
+          },
+          {
+            "id": "d5",
+            "partial": "Nominal",
+            "before": 2,
+            "after": 0
+          }
+        ]
+      },
+      "ok": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "Within 5 cents",
+        "_text": "Every partial is within 5 cents of ideal after tuning."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.records",
+      "description": "Partials: records { id, partial, before, after }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Worst before and after"
+    },
+    {
+      "path": "children.ok",
+      "description": "Tuning result"
+    }
+  ],
+  "summary": "A bell's tuning partials: hum, prime, tierce, quint and nominal in cents from ideal, before and after tuning",
+  "category": "data",
+  "purposes": [
+    "chart a bell's partials before and after tuning",
+    "tune a bell's hum and tierce on the lathe",
+    "record a bell's strike note partials"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:00bd58072c19a22cac36c79f2e63d87c9f66cd3a5ebd679dfdae6854828b926c"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "@part": {
+    "id": "5761c93b-af10-50a3-ba3c-a0c47e75775c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Output after washing"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Last 5 washes · sunny days compared"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "n": {
+            "component": "stat",
+            "_label": "Sites",
+            "value": 5
+          },
+          "avg": {
+            "component": "stat",
+            "_label": "Average gain",
+            "value": 0.127,
+            "format": "percent",
+            "fractionDigits": 1
+          },
+          "kwh": {
+            "component": "stat",
+            "_label": "kWh a day gained",
+            "value": 33.5,
+            "fractionDigits": 1
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "site",
+        "_title": "kWh in a day, before and after",
+        "min": 0,
+        "series": {
+          "before": {
+            "field": "before",
+            "_label": "Before"
+          },
+          "after": {
+            "field": "after",
+            "_label": "After"
+          }
+        },
+        "records": [
+          {
+            "id": "g1",
+            "site": "Harlow Mfg roof",
+            "before": 61,
+            "after": 70.8
+          },
+          {
+            "id": "g2",
+            "site": "Northgate barn",
+            "before": 38.4,
+            "after": 43.1
+          },
+          {
+            "id": "g3",
+            "site": "Cedar Clinic carport",
+            "before": 52,
+            "after": 57.2
+          },
+          {
+            "id": "g4",
+            "site": "Linden school",
+            "before": 88.5,
+            "after": 99
+          },
+          {
+            "id": "g5",
+            "site": "Pine Ridge home",
+            "before": 24.6,
+            "after": 27.9
+          }
+        ]
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "site": {
+            "_title": "Site",
+            "field": "site",
+            "width": "2fr"
+          },
+          "before": {
+            "_title": "kWh before",
+            "field": "before",
+            "format": "number",
+            "align": "end"
+          },
+          "after": {
+            "_title": "kWh after",
+            "field": "after",
+            "format": "number",
+            "align": "end"
+          },
+          "gain": {
+            "_title": "Gain %",
+            "field": "gain",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "site": "Harlow Mfg roof",
+            "before": 61,
+            "after": 70.8,
+            "gain": 16.1
+          },
+          {
+            "id": "r2",
+            "site": "Northgate barn",
+            "before": 38.4,
+            "after": 43.1,
+            "gain": 12.2
+          },
+          {
+            "id": "r3",
+            "site": "Cedar Clinic carport",
+            "before": 52,
+            "after": 57.2,
+            "gain": 10
+          },
+          {
+            "id": "r4",
+            "site": "Linden school",
+            "before": 88.5,
+            "after": 99,
+            "gain": 11.9
+          },
+          {
+            "id": "r5",
+            "site": "Pine Ridge home",
+            "before": 24.6,
+            "after": 27.9,
+            "gain": 13.4
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the report",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Sites, average gain, kWh gained"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "By site: records { id, site, before, after }"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Sites: records { id, site, before, after, gain }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the report"
+    }
+  ],
+  "summary": "Solar output before and after a panel wash, by site: kWh the day before and the day after and the gain",
+  "category": "data",
+  "purposes": [
+    "chart solar output gained from a panel wash",
+    "show customers kWh before and after cleaning",
+    "decide how often to wash a solar array"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:710c556e98ac71d34310c8a55fca6f29631fee44ba7de450d2a0b98e8e30ef2a"
+  }
+}

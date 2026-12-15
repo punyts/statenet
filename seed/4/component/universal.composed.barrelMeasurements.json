@@ -1,0 +1,196 @@
+{
+  "@part": {
+    "id": "e1f72c4b-e1a0-5187-98a7-298c13478bc0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Barrel · job J-412"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Bolt rifle · .308 Win · 22 in replacement"
+          }
+        }
+      },
+      "bore": {
+        "component": "card",
+        "_title": "Bore",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "bore": {
+                "component": "numberField",
+                "_label": "Bore, in",
+                "value": 0.3
+              },
+              "groove": {
+                "component": "numberField",
+                "_label": "Groove, in",
+                "value": 0.308
+              },
+              "twist": {
+                "component": "selectField",
+                "_label": "Twist",
+                "options": {
+                  "t10": {
+                    "_label": "1 in 10"
+                  },
+                  "t11": {
+                    "_label": "1 in 11"
+                  },
+                  "t12": {
+                    "_label": "1 in 12"
+                  }
+                },
+                "value": "t10"
+              }
+            }
+          }
+        }
+      },
+      "length": {
+        "component": "card",
+        "_title": "Length and crown",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "len": {
+                "component": "numberField",
+                "_label": "Length, in",
+                "value": 22
+              },
+              "muzzle": {
+                "component": "numberField",
+                "_label": "Muzzle, in",
+                "value": 0.68
+              },
+              "crown": {
+                "component": "selectField",
+                "_label": "Crown",
+                "options": {
+                  "target": {
+                    "_label": "11° target"
+                  },
+                  "recess": {
+                    "_label": "Recessed"
+                  }
+                },
+                "value": "target"
+              }
+            }
+          }
+        }
+      },
+      "head2": {
+        "component": "card",
+        "_title": "Headspace",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "go": {
+            "component": "checkField",
+            "_label": "Go gauge closes",
+            "checked": true
+          },
+          "nogo": {
+            "component": "checkField",
+            "_label": "No-go gauge does not close",
+            "checked": true
+          },
+          "field": {
+            "component": "checkField",
+            "_label": "Field gauge does not close",
+            "checked": true
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the measurements",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.bore.children",
+      "description": "Bore readings"
+    },
+    {
+      "path": "children.length.children",
+      "description": "Length and crown"
+    },
+    {
+      "path": "children.head2.children",
+      "description": "Headspace checks"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the measurements"
+    }
+  ],
+  "summary": "Barrel measurements for a gunsmith job: bore and groove, headspace gauges, length and muzzle readings",
+  "category": "forms",
+  "purposes": [
+    "record bore, groove and barrel length",
+    "check headspace with go and no-go gauges",
+    "measure a barrel before a rebarrel job"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:73dfec3e702e5489f0904283a32de04dead0b7ad374a0fabc4ffc188c103cdec"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "@part": {
+    "id": "5d87632c-64ee-50f5-80b6-78f9a7087999",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Brix by cook · Hickory Bottom Sorghum"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 cooks · finish 74 °Bx"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "cooks": {
+            "component": "stat",
+            "_label": "Cooks",
+            "value": 6
+          },
+          "juice": {
+            "component": "stat",
+            "_label": "Best juice",
+            "value": 17,
+            "_unit": "°Bx",
+            "fractionDigits": 1
+          },
+          "low": {
+            "component": "stat",
+            "_label": "Under 73 °Bx",
+            "value": 1
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "cook",
+        "_title": "Brix by cook",
+        "series": {
+          "juice": {
+            "field": "juice",
+            "_label": "Juice, °Bx"
+          },
+          "syrup": {
+            "field": "syrup",
+            "_label": "Syrup, °Bx"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "cook": "Cook 1",
+            "juice": 15.2,
+            "syrup": 73.5
+          },
+          {
+            "id": "d2",
+            "cook": "Cook 2",
+            "juice": 16.1,
+            "syrup": 74.2
+          },
+          {
+            "id": "d3",
+            "cook": "Cook 3",
+            "juice": 16.8,
+            "syrup": 74
+          },
+          {
+            "id": "d4",
+            "cook": "Cook 4",
+            "juice": 15.6,
+            "syrup": 72.4
+          },
+          {
+            "id": "d5",
+            "cook": "Cook 5",
+            "juice": 17,
+            "syrup": 74.6
+          },
+          {
+            "id": "d6",
+            "cook": "Cook 6",
+            "juice": 16.4,
+            "syrup": 74.1
+          }
+        ],
+        "min": 0
+      },
+      "note": {
+        "component": "text",
+        "textRole": "body",
+        "_text": "Cook 4 came off at 72.4. Return it to the finishing pan before jarring."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.records",
+      "description": "Cooks: records { id, cook, juice, syrup }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Cooks, best juice and thin cooks"
+    }
+  ],
+  "summary": "Sorghum juice and finished syrup Brix by cook, charted against the 74 °Bx finish",
+  "category": "data",
+  "purposes": [
+    "chart sorghum juice and syrup Brix by cook",
+    "spot sorghum syrup drawn off thin",
+    "compare juice sweetness through the pressing"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1089b0d4751049b00bd9dacb5dbf8ad3c4372c5ebaa99ff795c4c7f965b9c68f"
+  }
+}

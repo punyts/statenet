@@ -1,0 +1,203 @@
+{
+  "@part": {
+    "id": "47aaae8f-9d1b-5ea1-a77f-1b7bdc69e7b9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Open bottles · Vine & Vessel"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Under argon · reds 4 days, whites 3, sparkling 1"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Open",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Glasses left",
+            "value": 14
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Pour out today",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "wine": {
+            "_title": "Wine",
+            "field": "wine",
+            "width": "2fr"
+          },
+          "opened": {
+            "_title": "Opened",
+            "field": "opened"
+          },
+          "days": {
+            "_title": "Days open",
+            "field": "days",
+            "format": "number",
+            "align": "end"
+          },
+          "left": {
+            "_title": "Glasses left",
+            "field": "left",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "wine": "Mesa Alta Garnacha",
+            "opened": "Mon",
+            "days": 3,
+            "left": 2,
+            "status": "Push tonight",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "wine": "Old Vine Zinfandel",
+            "opened": "Tue",
+            "days": 2,
+            "left": 4,
+            "status": "Fine",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "wine": "Larkfield Albariño",
+            "opened": "Tue",
+            "days": 2,
+            "left": 1,
+            "status": "Fine",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "wine": "Hollins Ridge Chardonnay",
+            "opened": "Sun",
+            "days": 4,
+            "left": 2,
+            "status": "Pour out",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "wine": "Caspar Rosé",
+            "opened": "Wed",
+            "days": 1,
+            "left": 4,
+            "status": "Fine",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "wine": "Brightwater Brut",
+            "opened": "Wed",
+            "days": 1,
+            "left": 1,
+            "status": "Push tonight",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Pour out a bottle",
+            "icon": "x"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Open a bottle",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Open, Glasses left, Pour out today"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Open bottles: records { id, wine, opened, days, left, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Open a bottle"
+    }
+  ],
+  "summary": "A wine bar's open bottles: each bottle opened for glasses, how many days open, the glasses left and when to pour it out",
+  "category": "data",
+  "purposes": [
+    "track how long each wine bottle has been open",
+    "pour out wine bottles open too long",
+    "push the open bottles with glasses left"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a21da568dab8f68eec2f9728c47d701544beb7e0ee8d6ddc2483287a479eac08"
+  }
+}

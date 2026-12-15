@@ -1,0 +1,224 @@
+{
+  "@part": {
+    "id": "2aa540d3-c811-56b4-a9fb-9ec2fe04ec3c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Grip strength · patient M. A."
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Right wrist fracture · dynamometer, position 2"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "now": {
+            "component": "stat",
+            "_label": "Right hand now",
+            "value": 51,
+            "_unit": "lb"
+          },
+          "other": {
+            "component": "stat",
+            "_label": "Left hand",
+            "value": 66,
+            "_unit": "lb"
+          },
+          "share": {
+            "component": "stat",
+            "_label": "Of the other hand",
+            "value": 0.7727272727272727,
+            "format": "percent",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "visit",
+        "_title": "Grip in pounds by visit",
+        "min": 0,
+        "series": {
+          "right": {
+            "field": "right",
+            "_label": "Right (injured)"
+          },
+          "left": {
+            "field": "left",
+            "_label": "Left"
+          }
+        },
+        "records": [
+          {
+            "id": "v1",
+            "visit": "Week 2",
+            "right": 12,
+            "left": 64
+          },
+          {
+            "id": "v2",
+            "visit": "Week 4",
+            "right": 21,
+            "left": 65
+          },
+          {
+            "id": "v3",
+            "visit": "Week 6",
+            "right": 30,
+            "left": 63
+          },
+          {
+            "id": "v4",
+            "visit": "Week 8",
+            "right": 38,
+            "left": 66
+          },
+          {
+            "id": "v5",
+            "visit": "Week 10",
+            "right": 45,
+            "left": 65
+          },
+          {
+            "id": "v6",
+            "visit": "Week 12",
+            "right": 51,
+            "left": 66
+          }
+        ]
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "visit": {
+            "_title": "Visit",
+            "field": "visit"
+          },
+          "right": {
+            "_title": "Right lb",
+            "field": "right",
+            "format": "number",
+            "align": "end"
+          },
+          "left": {
+            "_title": "Left lb",
+            "field": "left",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "visit": "Week 2",
+            "right": 12,
+            "left": 64
+          },
+          {
+            "id": "r2",
+            "visit": "Week 4",
+            "right": 21,
+            "left": 65
+          },
+          {
+            "id": "r3",
+            "visit": "Week 6",
+            "right": 30,
+            "left": 63
+          },
+          {
+            "id": "r4",
+            "visit": "Week 8",
+            "right": 38,
+            "left": 66
+          },
+          {
+            "id": "r5",
+            "visit": "Week 10",
+            "right": 45,
+            "left": 65
+          },
+          {
+            "id": "r6",
+            "visit": "Week 12",
+            "right": 51,
+            "left": 66
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record a grip test",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Right, left, share"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "By visit: records { id, visit, right, left }"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Visits: records { id, visit, right, left }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Record a grip test"
+    }
+  ],
+  "summary": "Grip strength by therapy visit for the injured hand against the other hand, with the share of normal regained",
+  "category": "data",
+  "purposes": [
+    "chart grip strength recovery after a hand injury",
+    "compare injured and uninjured grip at each visit",
+    "report hand therapy progress to the surgeon"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a31a6e6912152be3b54e9ea7047c5e847c51b9503dabebf34ef92cda496197ae"
+  }
+}

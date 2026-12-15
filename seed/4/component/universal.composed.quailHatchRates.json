@@ -1,0 +1,145 @@
+{
+  "@part": {
+    "id": "69e68e9f-51fd-557f-8df5-20a19f34b0b0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Hatch rates · Briar Run Quail"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 settings · 5,481 chicks"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "set": {
+            "component": "stat",
+            "_label": "Eggs set",
+            "value": 7050
+          },
+          "hatched": {
+            "component": "stat",
+            "_label": "Hatched",
+            "value": 5481
+          },
+          "rate": {
+            "component": "stat",
+            "_label": "Hatch of set",
+            "value": 77.7,
+            "_unit": "%",
+            "fractionDigits": 1
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "setting",
+        "_title": "Hatch by setting, %",
+        "series": {
+          "fertile": {
+            "field": "fertile",
+            "_label": "Fertile, % of set"
+          },
+          "hatch": {
+            "field": "hatch",
+            "_label": "Hatch, % of fertile"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "setting": "Set 41",
+            "fertile": 89,
+            "hatch": 85.4
+          },
+          {
+            "id": "d2",
+            "setting": "Set 42",
+            "fertile": 91,
+            "hatch": 87.1
+          },
+          {
+            "id": "d3",
+            "setting": "Set 43",
+            "fertile": 88,
+            "hatch": 82.8
+          },
+          {
+            "id": "d4",
+            "setting": "Set 44",
+            "fertile": 92,
+            "hatch": 88.6
+          },
+          {
+            "id": "d5",
+            "setting": "Set 45",
+            "fertile": 90,
+            "hatch": 87
+          },
+          {
+            "id": "d6",
+            "setting": "Set 46",
+            "fertile": 89,
+            "hatch": 88
+          }
+        ],
+        "min": 0
+      },
+      "note": {
+        "component": "text",
+        "textRole": "body",
+        "_text": "Set 43 hatched low. Check the incubator humidity on days 15 to 17."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.records",
+      "description": "Settings: records { id, setting, fertile, hatch }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Eggs set, hatched and rate"
+    }
+  ],
+  "summary": "Quail hatch rates by setting: fertility of the eggs set and the hatch of fertile eggs, charted setting by setting",
+  "category": "data",
+  "purposes": [
+    "chart quail fertility and hatch by setting",
+    "spot a quail setting with a poor hatch",
+    "count quail chicks hatched this month"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f53fc948522e0930fc7ad43585c12d2afbd9cd56117a77aae21a7663a9956d92"
+  }
+}

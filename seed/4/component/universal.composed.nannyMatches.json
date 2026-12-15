@@ -1,0 +1,196 @@
+{
+  "@part": {
+    "id": "b7e7ae3f-c3a9-5404-b436-2a6029ec988b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Matches"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Open searches · 5 families"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "t": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "1 trial day"
+          },
+          "i": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "2 interviewing"
+          },
+          "w": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 waiting"
+          },
+          "p": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "1 placed"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "family": {
+            "_title": "Family",
+            "field": "family"
+          },
+          "need": {
+            "_title": "Needs",
+            "field": "need",
+            "width": "2fr"
+          },
+          "kids": {
+            "_title": "Children",
+            "field": "kids"
+          },
+          "nanny": {
+            "_title": "Candidate",
+            "field": "nanny"
+          },
+          "state": {
+            "_title": "Stage",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "family": "Ortiz",
+            "need": "Full time, weekdays 8–6",
+            "kids": "2 and 5",
+            "nanny": "K. Whitfield",
+            "status": "Trial day Thursday",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "family": "Brooks",
+            "need": "Afternoons, school pickup",
+            "kids": "7 and 9",
+            "nanny": "P. Ngata",
+            "status": "Interview",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "family": "Navarro",
+            "need": "Live-in, travel with family",
+            "kids": "1",
+            "nanny": "E. Cole",
+            "status": "Interview",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "family": "Kessler",
+            "need": "Nights, newborn care",
+            "kids": "Newborn",
+            "nanny": "No candidate yet",
+            "status": "Waiting",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "family": "Lindqvist",
+            "need": "Part time, 3 days",
+            "kids": "3",
+            "nanny": "R. Amari",
+            "status": "Placed 1 Dec",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send a profile",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book an interview",
+            "icon": "calendar"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Matches: records { id, family, need, kids, nanny, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Book an interview"
+    }
+  ],
+  "summary": "Families matched with nanny candidates: the family's hours and ages, the candidate and the interview stage",
+  "category": "data",
+  "purposes": [
+    "match families with nanny candidates",
+    "track nanny interviews and trial days",
+    "see families still waiting for a nanny"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:daeedcc096b09434f664007bae37ab07a02f4933b69a617db9c323eb29a5818b"
+  }
+}

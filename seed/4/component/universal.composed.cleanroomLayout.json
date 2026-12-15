@@ -1,0 +1,415 @@
+{
+  "@part": {
+    "id": "6f1e84a4-172b-53f4-86aa-f43fe8bba3f2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Fill suite · Meridian Biologics"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "7 rooms · corridor at 0 Pa"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "rooms": {
+            "component": "stat",
+            "_label": "Rooms",
+            "value": 7
+          },
+          "max": {
+            "component": "stat",
+            "_label": "Highest",
+            "value": 25,
+            "_unit": "Pa"
+          },
+          "step": {
+            "component": "stat",
+            "_label": "Smallest step",
+            "value": 5,
+            "_unit": "Pa"
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Room classes",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 700,
+              "height": 370
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "corridor": {
+                "component": "rect",
+                "x": 20,
+                "y": 300,
+                "width": 660,
+                "height": 50,
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.border.strong}"
+              },
+              "corridorT": {
+                "component": "drawText",
+                "x": 350,
+                "y": 330,
+                "_text": "Corridor · unclassified · 0 Pa",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "rm0": {
+                "component": "rect",
+                "x": 20,
+                "y": 30,
+                "width": 180,
+                "height": 140,
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.border.strong}"
+              },
+              "rn0": {
+                "component": "drawText",
+                "x": 32,
+                "y": 54,
+                "_text": "Mechanical",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "ri0": {
+                "component": "drawText",
+                "x": 32,
+                "y": 74,
+                "_text": "Unclassified",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}"
+              },
+              "rp0": {
+                "component": "drawText",
+                "x": 32,
+                "y": 94,
+                "_text": "+0 Pa",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "rm1": {
+                "component": "rect",
+                "x": 200,
+                "y": 30,
+                "width": 280,
+                "height": 140,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "rn1": {
+                "component": "drawText",
+                "x": 212,
+                "y": 54,
+                "_text": "Fill room",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "ri1": {
+                "component": "drawText",
+                "x": 212,
+                "y": 74,
+                "_text": "ISO 7 · ISO 5 hood",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}"
+              },
+              "rp1": {
+                "component": "drawText",
+                "x": 212,
+                "y": 94,
+                "_text": "+25 Pa",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "rm2": {
+                "component": "rect",
+                "x": 480,
+                "y": 30,
+                "width": 200,
+                "height": 140,
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.border.strong}"
+              },
+              "rn2": {
+                "component": "drawText",
+                "x": 492,
+                "y": 54,
+                "_text": "QA office",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "ri2": {
+                "component": "drawText",
+                "x": 492,
+                "y": 74,
+                "_text": "Unclassified",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}"
+              },
+              "rp2": {
+                "component": "drawText",
+                "x": 492,
+                "y": 94,
+                "_text": "+0 Pa",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "rm3": {
+                "component": "rect",
+                "x": 20,
+                "y": 170,
+                "width": 180,
+                "height": 130,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}"
+              },
+              "rn3": {
+                "component": "drawText",
+                "x": 32,
+                "y": 194,
+                "_text": "Gowning",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "ri3": {
+                "component": "drawText",
+                "x": 32,
+                "y": 214,
+                "_text": "ISO 8",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}"
+              },
+              "rp3": {
+                "component": "drawText",
+                "x": 32,
+                "y": 234,
+                "_text": "+10 Pa",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "rm4": {
+                "component": "rect",
+                "x": 200,
+                "y": 170,
+                "width": 130,
+                "height": 130,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}"
+              },
+              "rn4": {
+                "component": "drawText",
+                "x": 212,
+                "y": 194,
+                "_text": "Airlock",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "ri4": {
+                "component": "drawText",
+                "x": 212,
+                "y": 214,
+                "_text": "ISO 7",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}"
+              },
+              "rp4": {
+                "component": "drawText",
+                "x": 212,
+                "y": 234,
+                "_text": "+15 Pa",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "rm5": {
+                "component": "rect",
+                "x": 330,
+                "y": 170,
+                "width": 190,
+                "height": 130,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}"
+              },
+              "rn5": {
+                "component": "drawText",
+                "x": 342,
+                "y": 194,
+                "_text": "Prep",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "ri5": {
+                "component": "drawText",
+                "x": 342,
+                "y": 214,
+                "_text": "ISO 7",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}"
+              },
+              "rp5": {
+                "component": "drawText",
+                "x": 342,
+                "y": 234,
+                "_text": "+20 Pa",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "rm6": {
+                "component": "rect",
+                "x": 520,
+                "y": 170,
+                "width": 160,
+                "height": 130,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}"
+              },
+              "rn6": {
+                "component": "drawText",
+                "x": 532,
+                "y": 194,
+                "_text": "Material airlock",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "ri6": {
+                "component": "drawText",
+                "x": 532,
+                "y": 214,
+                "_text": "ISO 8",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}"
+              },
+              "rp6": {
+                "component": "drawText",
+                "x": 532,
+                "y": 234,
+                "_text": "+12 Pa",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "hood": {
+                "component": "rect",
+                "x": 300,
+                "y": 100,
+                "width": 150,
+                "height": 56,
+                "fill": "transparent",
+                "stroke": "{color.success.base}",
+                "strokeWidth": 2,
+                "dash": [
+                  5,
+                  3
+                ]
+              },
+              "hoodT": {
+                "component": "drawText",
+                "x": 375,
+                "y": 133,
+                "_text": "ISO 5 filling hood",
+                "fontSize": 10,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              }
+            }
+          }
+        }
+      },
+      "ok": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "Every door holds 5 Pa or more",
+        "_text": "Checked at the balance on 11 Dec."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print for the certifier",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Rooms, highest and smallest step"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "Rooms and hood"
+    },
+    {
+      "path": "children.ok",
+      "description": "Cascade check"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print for the certifier"
+    }
+  ],
+  "summary": "A cleanroom suite plan: rooms by ISO class and room pressure cascading from the fill room out to the corridor",
+  "category": "graphics",
+  "purposes": [
+    "lay out cleanroom rooms by ISO class",
+    "check the pressure cascade between cleanrooms",
+    "show gowning and airlock flow into the fill room"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:791ee60523abb99df6e8625ab3fb4fb6de59bf02ec498740f4ba32234a34c693"
+  }
+}

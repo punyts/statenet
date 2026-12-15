@@ -1,0 +1,182 @@
+{
+  "@part": {
+    "id": "ebce35be-e8c1-59ae-8cd3-7a913ab12fb4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Bench jobs · Ironwood Gunsmithing"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 jobs · serials logged at intake"
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "columnField": "column",
+        "labelField": "title",
+        "cardHeight": "md",
+        "columns": {
+          "intake": {
+            "_title": "Intake"
+          },
+          "parts": {
+            "_title": "Waiting on parts"
+          },
+          "bench": {
+            "_title": "On the bench"
+          },
+          "test": {
+            "_title": "Test fire"
+          },
+          "ready": {
+            "_title": "Ready"
+          }
+        },
+        "records": [
+          {
+            "id": "g1",
+            "column": "intake",
+            "title": "Bolt rifle · rebarrel",
+            "detail": "Customer brought brass",
+            "badge": "J-412",
+            "tone": "neutral"
+          },
+          {
+            "id": "g2",
+            "column": "parts",
+            "title": "Lever action · extractor",
+            "detail": "Part due 18 Dec",
+            "badge": "J-405",
+            "tone": "warning"
+          },
+          {
+            "id": "g3",
+            "column": "bench",
+            "title": "Shotgun · stock refit",
+            "detail": "Inletting done",
+            "badge": "J-409",
+            "tone": "info"
+          },
+          {
+            "id": "g4",
+            "column": "bench",
+            "title": "Custom build · .308",
+            "detail": "Chambered, headspace next",
+            "badge": "J-398",
+            "tone": "info"
+          },
+          {
+            "id": "g5",
+            "column": "test",
+            "title": "Pistol · trigger job",
+            "detail": "3.5 lb pull",
+            "badge": "J-410",
+            "tone": "warning"
+          },
+          {
+            "id": "g6",
+            "column": "ready",
+            "title": "Rifle · scope mount",
+            "detail": "Bore-sighted",
+            "badge": "J-407",
+            "tone": "success"
+          }
+        ],
+        "card": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "title": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.title",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "tag": {
+                  "component": "badge",
+                  "<-_text": "$row.badge",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "detail": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.detail"
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Take in a job",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.board.records",
+      "description": "Jobs: records { id, column, title, detail, badge, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Take in a job"
+    }
+  ],
+  "summary": "A gunsmith's bench board: repairs and builds from intake through work, test fire and pickup",
+  "category": "data",
+  "purposes": [
+    "move gunsmith repairs through the bench",
+    "see guns waiting on parts or test fire",
+    "tell customers their gun is ready"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0b6c78f2b4be463fc194e4e290e5ff57fde0809c769cb01f2d0f69216616e60f"
+  }
+}

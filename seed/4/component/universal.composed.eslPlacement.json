@@ -1,0 +1,180 @@
+{
+  "@part": {
+    "id": "fa716e94-95f5-524a-a441-c8bfce738802",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Placement test"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "New student · test given 15 Dec · teacher C. Liang"
+          }
+        }
+      },
+      "who": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "name": {
+            "component": "textField",
+            "_label": "Student",
+            "value": "H. Tanaka"
+          },
+          "lang": {
+            "component": "textField",
+            "_label": "First language",
+            "value": "Japanese"
+          },
+          "goal": {
+            "component": "selectField",
+            "_label": "Goal",
+            "options": {
+              "work": {
+                "_label": "Work"
+              },
+              "study": {
+                "_label": "University study"
+              },
+              "life": {
+                "_label": "Daily life"
+              }
+            },
+            "value": "study"
+          }
+        }
+      },
+      "scores": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "listen": {
+            "component": "numberField",
+            "_label": "Listening of 25",
+            "value": 18
+          },
+          "read": {
+            "component": "numberField",
+            "_label": "Reading of 25",
+            "value": 20
+          },
+          "write": {
+            "component": "numberField",
+            "_label": "Writing of 25",
+            "value": 14
+          },
+          "speak": {
+            "component": "numberField",
+            "_label": "Speaking of 25",
+            "value": 15
+          }
+        }
+      },
+      "level": {
+        "component": "selectField",
+        "_label": "Level placed",
+        "options": {
+          "l1": {
+            "_label": "Level 1 · beginner"
+          },
+          "l2": {
+            "_label": "Level 2 · elementary"
+          },
+          "l3": {
+            "_label": "Level 3 · intermediate"
+          },
+          "l4": {
+            "_label": "Level 4 · upper intermediate"
+          },
+          "l5": {
+            "_label": "Level 5 · advanced"
+          }
+        },
+        "value": "l3"
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Notes",
+        "rows": 2,
+        "value": "Strong reader. Writing needs work on past tenses. Try level 3 for two weeks."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Place the student",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.who.children",
+      "description": "Student, language, goal"
+    },
+    {
+      "path": "children.scores.children",
+      "description": "Scores"
+    },
+    {
+      "path": "children.level.value",
+      "description": "Level placed"
+    },
+    {
+      "path": "children.note.value",
+      "description": "Notes"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Place the student"
+    }
+  ],
+  "summary": "An English school placement test for a new student: listening, reading, writing and speaking, and the level placed",
+  "category": "forms",
+  "purposes": [
+    "place a new English student by test score",
+    "record listening, reading and speaking scores",
+    "choose a class level for an English learner"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6a56b190b4cebf20aea4b455b258272898f83e06f401fd6e67bfcac26f20d768"
+  }
+}

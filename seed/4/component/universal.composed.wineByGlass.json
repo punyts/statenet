@@ -1,0 +1,213 @@
+{
+  "@part": {
+    "id": "426dd8e1-9a0b-58f1-9217-36e40dc8cf1d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "By the glass · Vine & Vessel"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "5 oz pour · 5 glasses to a bottle"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Wines",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Average cost per glass",
+            "value": 22,
+            "_unit": "%"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "wine": {
+            "_title": "Wine",
+            "field": "wine",
+            "width": "2fr"
+          },
+          "style": {
+            "_title": "Style",
+            "field": "style"
+          },
+          "glass": {
+            "_title": "Glass",
+            "field": "glass",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "bottle": {
+            "_title": "Bottle cost",
+            "field": "bottle",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "cost": {
+            "_title": "Cost %",
+            "field": "cost",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "List",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "wine": "Larkfield Albariño 2024",
+            "style": "White",
+            "glass": 13,
+            "bottle": 14,
+            "cost": 22,
+            "status": "On list",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "wine": "Hollins Ridge Chardonnay 2023",
+            "style": "White",
+            "glass": 15,
+            "bottle": 17,
+            "cost": 23,
+            "status": "On list",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "wine": "Caspar Rosé 2025",
+            "style": "Rosé",
+            "glass": 12,
+            "bottle": 12,
+            "cost": 20,
+            "status": "On list",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "wine": "Mesa Alta Garnacha 2022",
+            "style": "Red",
+            "glass": 14,
+            "bottle": 15,
+            "cost": 21,
+            "status": "On list",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "wine": "Old Vine Zinfandel 2021",
+            "style": "Red",
+            "glass": 16,
+            "bottle": 18,
+            "cost": 23,
+            "status": "Last bottles",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "wine": "Brightwater Brut NV",
+            "style": "Sparkling",
+            "glass": 15,
+            "bottle": 16,
+            "cost": 21,
+            "status": "On list",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the list",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a wine",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Wines, Average cost per glass"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Wines: records { id, wine, style, glass, bottle, cost, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a wine"
+    }
+  ],
+  "summary": "A wine bar's by-the-glass list: each wine with its pour, glass and bottle price, cost and the margin per glass",
+  "category": "data",
+  "purposes": [
+    "price wines by the glass from the bottle cost",
+    "check the margin on each wine by the glass",
+    "rotate a wine onto the by-the-glass list"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a726e7728652e7c1e4e640b7547ac00757bfef8274998c53cfa415fc803567d9"
+  }
+}

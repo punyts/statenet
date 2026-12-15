@@ -1,0 +1,217 @@
+{
+  "@part": {
+    "id": "965d4463-e602-54f8-b62e-f7cb5d368939",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Fish fry · The Northwoods Supper Club"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Six Fridays · 982 plates"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "cod": {
+            "component": "stat",
+            "_label": "Cod",
+            "value": 507
+          },
+          "walleye": {
+            "component": "stat",
+            "_label": "Walleye",
+            "value": 286
+          },
+          "perch": {
+            "component": "stat",
+            "_label": "Perch",
+            "value": 189
+          },
+          "avg": {
+            "component": "stat",
+            "_label": "Plates a Friday",
+            "value": 164
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "friday",
+        "_title": "Plates by Friday",
+        "min": 0,
+        "series": {
+          "cod": {
+            "field": "cod",
+            "_label": "Cod"
+          },
+          "walleye": {
+            "field": "walleye",
+            "_label": "Walleye"
+          },
+          "perch": {
+            "field": "perch",
+            "_label": "Perch"
+          }
+        },
+        "records": [
+          {
+            "id": "f1",
+            "friday": "6 Nov",
+            "cod": 82,
+            "walleye": 46,
+            "perch": 31
+          },
+          {
+            "id": "f2",
+            "friday": "13 Nov",
+            "cod": 90,
+            "walleye": 51,
+            "perch": 28
+          },
+          {
+            "id": "f3",
+            "friday": "20 Nov",
+            "cod": 74,
+            "walleye": 39,
+            "perch": 35
+          },
+          {
+            "id": "f4",
+            "friday": "27 Nov",
+            "cod": 61,
+            "walleye": 30,
+            "perch": 22
+          },
+          {
+            "id": "f5",
+            "friday": "4 Dec",
+            "cod": 96,
+            "walleye": 58,
+            "perch": 33
+          },
+          {
+            "id": "f6",
+            "friday": "11 Dec",
+            "cod": 104,
+            "walleye": 62,
+            "perch": 40
+          }
+        ]
+      },
+      "order": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "fish": {
+            "_title": "Fish",
+            "field": "fish"
+          },
+          "plates": {
+            "_title": "Plates expected",
+            "field": "plates",
+            "format": "number",
+            "align": "end"
+          },
+          "lb": {
+            "_title": "Order, lb",
+            "field": "lb",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "fish": "Cod",
+            "plates": 100,
+            "lb": 50
+          },
+          {
+            "id": "r2",
+            "fish": "Walleye",
+            "plates": 60,
+            "lb": 30
+          },
+          {
+            "id": "r3",
+            "fish": "Perch",
+            "plates": 40,
+            "lb": 16
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "order": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the fish order",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Cod, walleye, perch and average"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "By Friday: records { id, friday, cod, walleye, perch }"
+    },
+    {
+      "path": "children.order.items",
+      "description": "Next order: records { id, fish, plates, lb }"
+    },
+    {
+      "path": "children.actions.children.order.on.press",
+      "description": "Send the fish order"
+    }
+  ],
+  "summary": "A supper club's Friday fish fry plates by fish over six weeks, charted, to order the fish for next Friday",
+  "category": "data",
+  "purposes": [
+    "chart fish fry plates by fish and Friday",
+    "order cod, walleye and perch for the fish fry",
+    "see which fish fry sells best"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:459e9427c5cbb9e1c736f3d6571e294ce4095569da0be81df3c1aff0e16436ac"
+  }
+}

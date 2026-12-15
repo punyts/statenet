@@ -1,0 +1,204 @@
+{
+  "@part": {
+    "id": "ad99654b-f950-5d85-9413-4bad2d30dc15",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Keep list"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "44 Birch Hollow · reviewed with the client each morning"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Items kept",
+            "value": 7
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Boxes",
+            "value": 12
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "To family",
+            "value": 2
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "room": {
+            "_title": "Found in",
+            "field": "room"
+          },
+          "boxes": {
+            "_title": "Boxes",
+            "field": "boxes",
+            "format": "number",
+            "align": "end"
+          },
+          "to": {
+            "_title": "Goes to",
+            "field": "to"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Family photos",
+            "room": "Bedroom 2",
+            "boxes": 4,
+            "to": "Client",
+            "status": "Packed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "item": "Grandfather's clock",
+            "room": "Living room",
+            "boxes": 1,
+            "to": "Client",
+            "status": "Cleaned",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "item": "Tax papers 2019–2025",
+            "room": "Living room",
+            "boxes": 2,
+            "to": "Client",
+            "status": "Sorting",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "item": "Quilts",
+            "room": "Bedroom 2",
+            "boxes": 2,
+            "to": "Daughter",
+            "status": "At the cleaner",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "item": "Tool chest",
+            "room": "Garage",
+            "boxes": 1,
+            "to": "Son",
+            "status": "Not reached",
+            "tone": "neutral"
+          },
+          {
+            "id": "r6",
+            "item": "Cookbooks",
+            "room": "Kitchen",
+            "boxes": 1,
+            "to": "Client",
+            "status": "Packed",
+            "tone": "success"
+          },
+          {
+            "id": "r7",
+            "item": "Military medals",
+            "room": "Bedroom 2",
+            "boxes": 1,
+            "to": "Client",
+            "status": "Packed",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add an item",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Items kept, Boxes, To family"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Items: records { id, item, room, boxes, to, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Add an item"
+    }
+  ],
+  "summary": "Items a hoarding cleanout client keeps: the item, room found, where it goes and whether it was cleaned",
+  "category": "data",
+  "purposes": [
+    "list belongings a cleanout client chose to keep",
+    "track kept items moved to storage or family",
+    "make sure kept cleanout items are cleaned first"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f7556145c1d12dbb4a49823381b2eccbb6363efa6fb3c7caf3c08b0e2c54e57f"
+  }
+}

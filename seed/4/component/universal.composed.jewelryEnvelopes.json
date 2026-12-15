@@ -1,0 +1,220 @@
+{
+  "@part": {
+    "id": "dde7e205-46c3-5599-b98c-cd576a67aa70",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Job envelopes · Halden jewelry repair"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "In the safe overnight · 7 open"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Open",
+            "value": 7
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Due this week",
+            "value": 4
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Ready",
+            "value": 2
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "env": {
+            "_title": "Envelope",
+            "field": "env"
+          },
+          "piece": {
+            "_title": "Piece",
+            "field": "piece",
+            "width": "2fr"
+          },
+          "repair": {
+            "_title": "Repair",
+            "field": "repair",
+            "width": "2fr"
+          },
+          "bench": {
+            "_title": "Bench",
+            "field": "bench"
+          },
+          "due": {
+            "_title": "Due",
+            "field": "due"
+          },
+          "state": {
+            "_title": "Stage",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "env": "5512",
+            "piece": "14k wedding band",
+            "repair": "Size 6 to 7.5",
+            "bench": "Marta",
+            "due": "Mon 21 Dec",
+            "status": "At the bench",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "env": "5509",
+            "piece": "Pearl strand",
+            "repair": "Restring, knotted",
+            "bench": "Ivo",
+            "due": "Sat 19 Dec",
+            "status": "At the bench",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "env": "5507",
+            "piece": "Prong set solitaire",
+            "repair": "Retip four prongs",
+            "bench": "Marta",
+            "due": "Fri 18 Dec",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "env": "5504",
+            "piece": "Rope chain",
+            "repair": "Solder a break",
+            "bench": "Ivo",
+            "due": "Thu 17 Dec",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "env": "5514",
+            "piece": "Watch bracelet",
+            "repair": "Remove two links",
+            "bench": "Ivo",
+            "due": "Tue 22 Dec",
+            "status": "Taken in",
+            "tone": "neutral"
+          },
+          {
+            "id": "r6",
+            "env": "5501",
+            "piece": "Cameo brooch",
+            "repair": "New pin stem",
+            "bench": "Marta",
+            "due": "Wed 23 Dec",
+            "status": "Waiting on part",
+            "tone": "warning"
+          },
+          {
+            "id": "r7",
+            "env": "5516",
+            "piece": "Sapphire earrings",
+            "repair": "Tighten settings, clean",
+            "bench": "Marta",
+            "due": "Mon 21 Dec",
+            "status": "Taken in",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the bench list",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Take in a piece",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Open, Due this week, Ready"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Envelopes: records { id, env, piece, repair, bench, due, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Take in a piece"
+    }
+  ],
+  "summary": "A jewelry repair shop's job envelopes: each piece with its repair, the bench jeweler, the stage and the due date",
+  "category": "data",
+  "purposes": [
+    "track jewelry repair envelopes by stage",
+    "see which jewelry repairs are due this week",
+    "hand jewelry repairs to the bench jeweler"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8a61033f92f748d3fae2bad6d42ffb28b8916142dc028b264071123834a9759b"
+  }
+}

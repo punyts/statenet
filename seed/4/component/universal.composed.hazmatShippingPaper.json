@@ -1,0 +1,225 @@
+{
+  "@part": {
+    "id": "0337028b-2ebf-5ba6-8297-57642a0b3289",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Shipping paper · BOL 55102"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Graystone Freight · trailer 418 · 15 Dec 2026"
+          }
+        }
+      },
+      "parties": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "shipper": {
+            "component": "card",
+            "_title": "Shipper",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "name": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "Kessler Coatings, 410 Industrial Pkwy, Dayton OH"
+              }
+            }
+          },
+          "consignee": {
+            "component": "card",
+            "_title": "Consignee",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "name": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "Brightline Paint Supply, 77 Commerce Dr, Toledo OH"
+              }
+            }
+          }
+        }
+      },
+      "entries": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "hm": {
+            "_title": "HM",
+            "field": "hm"
+          },
+          "un": {
+            "_title": "UN number",
+            "field": "un"
+          },
+          "name": {
+            "_title": "Proper shipping name",
+            "field": "name",
+            "width": "2fr"
+          },
+          "cls": {
+            "_title": "Class",
+            "field": "cls"
+          },
+          "pg": {
+            "_title": "PG",
+            "field": "pg"
+          },
+          "qty": {
+            "_title": "Quantity",
+            "field": "qty"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "hm": "X",
+            "un": "UN1263",
+            "name": "Paint, 3, PG II",
+            "cls": "3",
+            "pg": "II",
+            "qty": "24 drums, 4,800 lb"
+          },
+          {
+            "id": "r2",
+            "hm": "X",
+            "un": "UN1993",
+            "name": "Flammable liquid, n.o.s. (xylene), 3, PG III",
+            "cls": "3",
+            "pg": "III",
+            "qty": "6 drums, 1,200 lb"
+          },
+          {
+            "id": "r3",
+            "hm": "X",
+            "un": "UN1760",
+            "name": "Corrosive liquid, n.o.s. (sodium hydroxide), 8, PG II",
+            "cls": "8",
+            "pg": "II",
+            "qty": "4 totes, 9,600 lb"
+          },
+          {
+            "id": "r4",
+            "hm": "",
+            "un": "",
+            "name": "Paint brushes and rollers, not regulated",
+            "cls": "",
+            "pg": "",
+            "qty": "12 cartons, 360 lb"
+          }
+        ]
+      },
+      "emergency": {
+        "component": "card",
+        "_title": "Emergency response",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "phone": {
+            "component": "text",
+            "textRole": "body",
+            "_text": "24-hour number: 800-555-0142 · contract ER-22817"
+          },
+          "guide": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Response guides 128 and 154 are with this paper in the cab."
+          }
+        }
+      },
+      "cert": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "This is to certify that the above-named materials are properly classified, described, packaged, marked and labeled, and are in proper condition for transportation."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the shipping paper",
+            "icon": "printer"
+          },
+          "sign": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sign as shipper",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.parties.children",
+      "description": "Shipper and consignee"
+    },
+    {
+      "path": "children.entries.items",
+      "description": "Entries: records { id, hm, un, name, cls, pg, qty }"
+    },
+    {
+      "path": "children.emergency.children",
+      "description": "The emergency contact"
+    },
+    {
+      "path": "children.actions.children.sign.on.press",
+      "description": "Sign as shipper"
+    }
+  ],
+  "summary": "A hazardous materials shipping paper: shipper, consignee, each entry's UN number, class, packing group and quantity",
+  "category": "content",
+  "purposes": [
+    "print the shipping paper for a hazmat load",
+    "list UN numbers and classes on a shipping paper",
+    "keep the emergency contact with a hazmat load"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:db0243c117c446f5bbda680f1d6972fd07d0af910e5669f4c07cba4b8826248d"
+  }
+}

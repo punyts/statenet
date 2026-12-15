@@ -1,0 +1,138 @@
+{
+  "@part": {
+    "id": "2b36d024-9bab-57d0-a2a5-a32cd15aa4ee",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "day": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Tuesday 13 Apr · 4 weeks to the spring concert"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a block",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "hour",
+        "date": "2027-04-13",
+        "key": "id",
+        "resourceField": "res",
+        "categoryField": "kind",
+        "resources": {
+          "hall": {
+            "_label": "Main hall"
+          },
+          "bandroom": {
+            "_label": "Band room"
+          },
+          "choir": {
+            "_label": "Choir room"
+          }
+        },
+        "records": [
+          {
+            "id": "b1",
+            "res": "hall",
+            "title": "Full orchestra · tune and warm up",
+            "kind": "tutti",
+            "start": "2027-04-13T19:00",
+            "end": "2027-04-13T19:15"
+          },
+          {
+            "id": "b2",
+            "res": "hall",
+            "title": "Dvořák 8 · mvt 1",
+            "kind": "tutti",
+            "start": "2027-04-13T19:15",
+            "end": "2027-04-13T19:55"
+          },
+          {
+            "id": "b3",
+            "res": "hall",
+            "title": "Strings sectional · Dvořák mvt 3",
+            "kind": "sectional",
+            "start": "2027-04-13T20:05",
+            "end": "2027-04-13T20:45"
+          },
+          {
+            "id": "b4",
+            "res": "bandroom",
+            "title": "Winds and brass · Dvořák mvt 4",
+            "kind": "sectional",
+            "start": "2027-04-13T20:05",
+            "end": "2027-04-13T20:45"
+          },
+          {
+            "id": "b5",
+            "res": "choir",
+            "title": "Percussion · overture parts",
+            "kind": "sectional",
+            "start": "2027-04-13T20:05",
+            "end": "2027-04-13T20:35"
+          },
+          {
+            "id": "b6",
+            "res": "hall",
+            "title": "Full orchestra · Rossini overture",
+            "kind": "tutti",
+            "start": "2027-04-13T20:50",
+            "end": "2027-04-13T21:30"
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "body",
+        "_text": "Break 19:55–20:05. Bring pencils; bowings are marked in the strings sectional."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Rehearsal blocks: records { id, res, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The rows of the calendar"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The day shown"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Add a block"
+    }
+  ],
+  "summary": "A community orchestra's rehearsal plan for one evening: full orchestra, sectionals by room and the pieces run",
+  "category": "data",
+  "purposes": [
+    "plan an orchestra rehearsal by piece and room",
+    "schedule orchestra sectionals at the same time",
+    "show players which piece is rehearsed when"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:216634e856aee875a54bacccd4e0d774160386bbd05f154f06b087f53eb01bd6"
+  }
+}

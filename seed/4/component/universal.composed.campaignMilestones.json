@@ -1,0 +1,126 @@
+{
+  "@part": {
+    "id": "df3d591d-dabd-5fbe-9c78-096a7583e093",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "month": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "January · quiet phase"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a milestone",
+            "icon": "calendar"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2027-01-01",
+        "key": "id",
+        "categoryField": "kind",
+        "records": [
+          {
+            "id": "m1",
+            "title": "Board gives · 100 % ask",
+            "kind": "board",
+            "start": "2027-01-07",
+            "end": "2027-01-07"
+          },
+          {
+            "id": "m2",
+            "title": "Lead gift visit · Hartley family",
+            "kind": "visit",
+            "start": "2027-01-12",
+            "end": "2027-01-12"
+          },
+          {
+            "id": "m3",
+            "title": "Campaign committee",
+            "kind": "meeting",
+            "start": "2027-01-14",
+            "end": "2027-01-14"
+          },
+          {
+            "id": "m4",
+            "title": "Visit · Corbin Foundation",
+            "kind": "visit",
+            "start": "2027-01-19",
+            "end": "2027-01-19"
+          },
+          {
+            "id": "m5",
+            "title": "Case statement final",
+            "kind": "writing",
+            "start": "2027-01-22",
+            "end": "2027-01-22"
+          },
+          {
+            "id": "m6",
+            "title": "Visit · Ellison and Reyes",
+            "kind": "visit",
+            "start": "2027-01-26",
+            "end": "2027-01-26"
+          },
+          {
+            "id": "m7",
+            "title": "Quiet phase total to board",
+            "kind": "board",
+            "start": "2027-01-29",
+            "end": "2027-01-29"
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Goal $2,000,000 · public launch when 60 % is secured."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Milestones: records { id, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The month shown"
+    },
+    {
+      "path": "children.note._text",
+      "description": "The goal"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Add a milestone"
+    }
+  ],
+  "summary": "A capital campaign's month of milestones: board asks, donor visits, the case statement and the quiet phase total",
+  "category": "data",
+  "purposes": [
+    "plan a capital campaign's milestones by month",
+    "see major donor visits booked for the campaign",
+    "keep the campaign committee on schedule"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:46080ae46e2ed68fee9608a9477f9827725bf4134ece79cd488a401e2069c591"
+  }
+}

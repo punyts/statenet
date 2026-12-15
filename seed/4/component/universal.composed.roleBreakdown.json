@@ -1,0 +1,189 @@
+{
+  "@part": {
+    "id": "13909ed5-5a48-5579-8eeb-67d07d0fd94a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Breakdown · Dry Creek, season 1"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Shoots March to June · Alder Valley"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Roles",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Booked",
+            "value": 2
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Offers out",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "role": {
+            "_title": "Role",
+            "field": "role"
+          },
+          "desc": {
+            "_title": "Description",
+            "field": "desc",
+            "width": "2fr"
+          },
+          "term": {
+            "_title": "Term",
+            "field": "term"
+          },
+          "state": {
+            "_title": "Casting",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "role": "Maggie Doyle",
+            "desc": "Lead · 40s · farmer",
+            "term": "Series regular",
+            "status": "Callbacks",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "role": "Pete Doyle",
+            "desc": "Lead · 17 · her son",
+            "term": "Series regular",
+            "status": "Offer out",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "role": "Sheriff Grant",
+            "desc": "Supporting · 60s",
+            "term": "Recurring, 6 eps",
+            "status": "Booked",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "role": "Lena Ortiz",
+            "desc": "Supporting · 30s · vet",
+            "term": "Recurring, 4 eps",
+            "status": "Auditions",
+            "tone": "neutral"
+          },
+          {
+            "id": "r5",
+            "role": "Diner owner",
+            "desc": "Day player · 50s",
+            "term": "1 ep",
+            "status": "Self-tapes",
+            "tone": "neutral"
+          },
+          {
+            "id": "r6",
+            "role": "Deputy",
+            "desc": "Day player · 20s",
+            "term": "2 eps",
+            "status": "Booked",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send to agents",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a role",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Roles, Booked, Offers out"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Roles: records { id, role, desc, term, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a role"
+    }
+  ],
+  "summary": "A casting office's role breakdown for a production: each role, its type and term, and where its casting stands",
+  "category": "data",
+  "purposes": [
+    "send a role breakdown to talent agents",
+    "track casting of each role in a production",
+    "see roles with an offer out to an actor"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:116388c6f71e9c624ed652d7ee92650f2917437ba13ae245475d537ca718c602"
+  }
+}

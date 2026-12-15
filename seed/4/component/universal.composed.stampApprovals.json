@@ -1,0 +1,216 @@
+{
+  "@part": {
+    "id": "9ad56927-98d9-5a07-a297-858ada87899a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Approval books · Penny Black Stamps"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "14-day approvals · 5 books"
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "AB-91 overdue",
+        "_text": "J. Akande's Early Arvelia book was due 6 Dec. $640 of stamps are out."
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Books out",
+            "value": 4
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Stamps out",
+            "value": 289
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Value out",
+            "value": 1358.5,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "book": {
+            "_title": "Book",
+            "field": "book"
+          },
+          "collector": {
+            "_title": "Collector",
+            "field": "collector"
+          },
+          "topic": {
+            "_title": "Topic",
+            "field": "topic",
+            "width": "2fr"
+          },
+          "stamps": {
+            "_title": "Stamps",
+            "field": "stamps",
+            "format": "number",
+            "align": "end"
+          },
+          "value": {
+            "_title": "Value",
+            "field": "value",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "book": "AB-88",
+            "collector": "T. Ruiz",
+            "topic": "Norland 1950s",
+            "stamps": 64,
+            "value": 212.5,
+            "status": "Out 12 days",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "book": "AB-89",
+            "collector": "M. Hollis",
+            "topic": "Airmail covers",
+            "stamps": 30,
+            "value": 388,
+            "status": "Due back",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "book": "AB-90",
+            "collector": "K. Brandt",
+            "topic": "Ships on stamps",
+            "stamps": 120,
+            "value": 96,
+            "status": "Returned · $41 kept",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "book": "AB-91",
+            "collector": "J. Akande",
+            "topic": "Early Arvelia",
+            "stamps": 45,
+            "value": 640,
+            "status": "Overdue 9 days",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "book": "AB-92",
+            "collector": "S. Pell",
+            "topic": "Birds topical",
+            "stamps": 150,
+            "value": 118,
+            "status": "Out 3 days",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send a reminder",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send a book",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.alert",
+      "description": "A notice shown when it applies"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Books out, Stamps out, Value out"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Books: records { id, book, collector, topic, stamps, value, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Send a book"
+    }
+  ],
+  "summary": "Stamp approval books out with collectors: who has each book, its stamps and value, and books due or overdue",
+  "category": "data",
+  "purposes": [
+    "track stamp approval books sent to collectors",
+    "see stamp approval books overdue for return",
+    "bill collectors for stamps kept from approvals"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5415242558bf3c1103881fe20d00a2e324e8aa51d2d7c294324f8e50e7a88213"
+  }
+}

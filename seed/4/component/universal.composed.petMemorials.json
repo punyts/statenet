@@ -1,0 +1,209 @@
+{
+  "@part": {
+    "id": "676559e2-35ad-5cca-84e9-be5d52c293e0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Memorial orders · Evergreen Pet Rest"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Engraver delivers in about 4 weeks"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Orders",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Proofs out",
+            "value": 2
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "To set",
+            "value": 2
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "pet": {
+            "_title": "Pet",
+            "field": "pet",
+            "width": "2fr"
+          },
+          "family": {
+            "_title": "Family",
+            "field": "family"
+          },
+          "kind": {
+            "_title": "Memorial",
+            "field": "kind"
+          },
+          "plot": {
+            "_title": "Plot",
+            "field": "plot"
+          },
+          "setting": {
+            "_title": "Setting",
+            "field": "setting"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "pet": "Biscuit · beagle",
+            "family": "Paquette",
+            "kind": "Flat granite, 12 × 8 in",
+            "plot": "A8",
+            "setting": "—",
+            "status": "Proof sent",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "pet": "Cleo · cat",
+            "family": "Moreau",
+            "kind": "Bronze plaque",
+            "plot": "B4",
+            "setting": "—",
+            "status": "Proof sent",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "pet": "Duke · shepherd",
+            "family": "Haskell",
+            "kind": "Upright granite",
+            "plot": "A13",
+            "setting": "—",
+            "status": "At the engraver",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "pet": "Pip · parakeet",
+            "family": "Oduya",
+            "kind": "Garden stone",
+            "plot": "B3",
+            "setting": "18 Dec",
+            "status": "To set",
+            "tone": "accent"
+          },
+          {
+            "id": "r5",
+            "pet": "Rosie · lab",
+            "family": "Lindgren",
+            "kind": "Flat granite, 16 × 8 in",
+            "plot": "A12",
+            "setting": "19 Dec",
+            "status": "To set",
+            "tone": "accent"
+          },
+          {
+            "id": "r6",
+            "pet": "Tux · cat",
+            "family": "Kraus",
+            "kind": "Flat granite, 12 × 8 in",
+            "plot": "C1",
+            "setting": "2 Dec",
+            "status": "Set",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send a proof",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Take an order",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Orders, Proofs out, To set"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Orders: records { id, pet, family, kind, plot, setting, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Take an order"
+    }
+  ],
+  "summary": "A pet cemetery's memorial orders: each stone or plaque with the pet, the wording proof, the plot and the setting date",
+  "category": "data",
+  "purposes": [
+    "order pet memorial stones and plaques",
+    "proof the engraving on a pet memorial",
+    "schedule setting a memorial at a pet plot"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f8f5aa8c660a453d995993fd9378d3faff08eeb57cb0182b26c7331eae4e2b2a"
+  }
+}

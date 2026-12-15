@@ -1,0 +1,200 @@
+{
+  "@part": {
+    "id": "2a07acb1-e7f5-58f2-9673-f58f52b012f4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Site visits"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Last 30 days"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "h": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "3 holding"
+          },
+          "r": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "2 need a repair"
+          },
+          "n": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 new nesting"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "site": {
+            "_title": "Property",
+            "field": "site",
+            "width": "2fr"
+          },
+          "birds": {
+            "_title": "Birds seen",
+            "field": "birds"
+          },
+          "work": {
+            "_title": "Work done",
+            "field": "work"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "date": "14 Dec",
+            "site": "Harlow Mfg warehouse",
+            "birds": "Pigeons, about 40",
+            "work": "Survey and quote",
+            "status": "New nesting",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "date": "11 Dec",
+            "site": "Northgate Schools gym",
+            "birds": "Starlings, few",
+            "work": "Checked netting",
+            "status": "Holding",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "date": "9 Dec",
+            "site": "Ridge Savings",
+            "birds": "None",
+            "work": "Checked spikes",
+            "status": "Holding",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "date": "5 Dec",
+            "site": "Linden parking deck",
+            "birds": "Pigeons, about 12",
+            "work": "Netting torn on level 3",
+            "status": "Needs a repair",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "date": "2 Dec",
+            "site": "Cedar Clinic",
+            "birds": "Sparrows in the sign",
+            "work": "Cleaned out nests",
+            "status": "Needs a repair",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "date": "28 Nov",
+            "site": "Pine Ridge mall",
+            "birds": "None",
+            "work": "Gel on ledges renewed",
+            "status": "Holding",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Book a repair",
+            "icon": "calendar"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a visit",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Visits: records { id, date, site, birds, work, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Log a visit"
+    }
+  ],
+  "summary": "Bird control site visits: the property, the birds seen, work done and whether the deterrents are holding",
+  "category": "data",
+  "purposes": [
+    "log bird control site visits by property",
+    "see where pigeons are back after bird spikes",
+    "schedule bird netting repairs found on a visit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e1f36ced228e45d04353933d2d3cdca4b2a3d9e98e42bbffa1aada1dd0d2bf9c"
+  }
+}

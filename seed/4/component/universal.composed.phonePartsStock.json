@@ -1,0 +1,260 @@
+{
+  "@part": {
+    "id": "a66dd94b-cf6f-5d8b-8f5f-bf5857d82b2c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Parts stock · Fix Point phone repair"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Counted Monday · supplier ships in 2 days"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "kind": {
+            "component": "selectField",
+            "_label": "Kind",
+            "options": {
+              "all": {
+                "_label": "All parts"
+              },
+              "screen": {
+                "_label": "Screens"
+              },
+              "battery": {
+                "_label": "Batteries"
+              },
+              "port": {
+                "_label": "Charge ports"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Part lines",
+            "value": 7
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Below reorder",
+            "value": 3
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "part": {
+            "_title": "Part",
+            "field": "part",
+            "width": "2fr"
+          },
+          "model": {
+            "_title": "Model",
+            "field": "model"
+          },
+          "onHand": {
+            "_title": "On hand",
+            "field": "onHand",
+            "format": "number",
+            "align": "end"
+          },
+          "reorder": {
+            "_title": "Reorder at",
+            "field": "reorder",
+            "format": "number",
+            "align": "end"
+          },
+          "cost": {
+            "_title": "Cost",
+            "field": "cost",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Stock",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "part": "Screen and digitizer",
+            "model": "Lumen 12 Pro",
+            "onHand": 2,
+            "reorder": 3,
+            "cost": 112,
+            "status": "Reorder",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "part": "Screen and digitizer",
+            "model": "Lumen 11",
+            "onHand": 4,
+            "reorder": 2,
+            "cost": 84,
+            "status": "OK",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "part": "Screen",
+            "model": "Orbit S8",
+            "onHand": 0,
+            "reorder": 2,
+            "cost": 96,
+            "status": "Out",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "part": "Battery",
+            "model": "Lumen 12 Pro",
+            "onHand": 6,
+            "reorder": 3,
+            "cost": 22,
+            "status": "OK",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "part": "Battery",
+            "model": "Orbit S8",
+            "onHand": 1,
+            "reorder": 3,
+            "cost": 19,
+            "status": "Reorder",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "part": "Charge port flex",
+            "model": "Lumen 11",
+            "onHand": 5,
+            "reorder": 2,
+            "cost": 9,
+            "status": "OK",
+            "tone": "success"
+          },
+          {
+            "id": "r7",
+            "part": "Charge port",
+            "model": "Orbit S8",
+            "onHand": 3,
+            "reorder": 2,
+            "cost": 8,
+            "status": "OK",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Count stock",
+            "icon": "check"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Order parts",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Part lines, Below reorder"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Parts: records { id, part, model, onHand, reorder, cost, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Order parts"
+    }
+  ],
+  "summary": "A phone repair shop's parts stock: screens, batteries and ports by model with counts on hand and reorder points",
+  "category": "data",
+  "purposes": [
+    "count phone repair parts on hand by model",
+    "reorder phone screens and batteries running low",
+    "check a phone part is in stock before quoting"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1460b819dbd2a4e1a7761e69acd4c9e50df759b7aed3a1ef6d097f3941e58253"
+  }
+}

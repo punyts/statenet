@@ -1,0 +1,209 @@
+{
+  "@part": {
+    "id": "6268b7b9-c202-58ec-ac01-3d2bfe08586d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Vaccine check · Bark Meadow"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Records lapsing in the next 30 days or already lapsed"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "To check",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Lapsed",
+            "value": 2
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Gate suspended",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "dog": {
+            "_title": "Dog",
+            "field": "dog",
+            "width": "2fr"
+          },
+          "member": {
+            "_title": "Member",
+            "field": "member"
+          },
+          "rabies": {
+            "_title": "Rabies to",
+            "field": "rabies"
+          },
+          "dhpp": {
+            "_title": "Distemper to",
+            "field": "dhpp"
+          },
+          "bord": {
+            "_title": "Kennel cough to",
+            "field": "bord"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "dog": "Biscuit · beagle",
+            "member": "J. Paquette",
+            "rabies": "3 Mar 2028",
+            "dhpp": "9 Jan 2027",
+            "bord": "21 Dec 2026",
+            "status": "Lapsing",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "dog": "Moose · Newfoundland",
+            "member": "A. Lindgren",
+            "rabies": "14 Dec 2026",
+            "dhpp": "2 Apr 2027",
+            "bord": "1 Feb 2027",
+            "status": "Lapsed",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "dog": "Pepper · terrier mix",
+            "member": "S. Oduya",
+            "rabies": "30 Jun 2028",
+            "dhpp": "28 Dec 2026",
+            "bord": "30 Jun 2027",
+            "status": "Lapsing",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "dog": "Juno · husky",
+            "member": "D. Kraus",
+            "rabies": "11 Nov 2027",
+            "dhpp": "5 Dec 2026",
+            "bord": "5 Dec 2026",
+            "status": "Gate suspended",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "dog": "Waffles · corgi",
+            "member": "M. Reyes",
+            "rabies": "19 Jan 2027",
+            "dhpp": "19 Jan 2027",
+            "bord": "19 Jul 2027",
+            "status": "Lapsing",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "dog": "Otis · pit mix",
+            "member": "K. Abernathy",
+            "rabies": "8 Aug 2028",
+            "dhpp": "2 Jan 2027",
+            "bord": "2 Jan 2027",
+            "status": "Lapsing",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Suspend gate access",
+            "icon": "x"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Ask for records",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "To check, Lapsed, Gate suspended"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Dogs: records { id, dog, member, rabies, dhpp, bord, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Ask for records"
+    }
+  ],
+  "summary": "A dog park's vaccine check: each member dog's rabies, distemper and kennel cough dates and the records lapsing",
+  "category": "data",
+  "purposes": [
+    "see dog park members whose vaccines lapse",
+    "suspend gate access for a dog with lapsed shots",
+    "ask members for a new dog vaccine record"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1e34d176e1af12215f2405039286f0c325738ee0111a7d3981a1582e4245e196"
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "@part": {
+    "id": "9ca12fea-9f92-59b0-89a2-013bc9c26cff",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Quotas · statewide issues poll"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Field 10 to 17 Dec · n = 800"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "done": {
+            "component": "stat",
+            "_label": "Completed",
+            "value": 730
+          },
+          "quota": {
+            "component": "stat",
+            "_label": "Quota",
+            "value": 800
+          },
+          "share": {
+            "component": "stat",
+            "_label": "Of quota",
+            "value": 0.9125,
+            "format": "percent",
+            "fractionDigits": 0
+          },
+          "short": {
+            "component": "stat",
+            "_label": "Groups short",
+            "value": 3
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "group",
+        "_title": "Completed and quota by age",
+        "series": {
+          "done": {
+            "field": "done",
+            "_label": "Completed"
+          },
+          "quota": {
+            "field": "quota",
+            "_label": "Quota"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "group": "18 to 34",
+            "done": 141,
+            "quota": 200
+          },
+          {
+            "id": "d2",
+            "group": "35 to 49",
+            "done": 172,
+            "quota": 190
+          },
+          {
+            "id": "d3",
+            "group": "50 to 64",
+            "done": 203,
+            "quota": 210
+          },
+          {
+            "id": "d4",
+            "group": "65 and over",
+            "done": 214,
+            "quota": 200
+          }
+        ],
+        "min": 0
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "group": {
+            "_title": "Age group",
+            "field": "group"
+          },
+          "quota": {
+            "_title": "Quota",
+            "field": "quota",
+            "format": "number",
+            "align": "end"
+          },
+          "done": {
+            "_title": "Completed",
+            "field": "done",
+            "format": "number",
+            "align": "end"
+          },
+          "left": {
+            "_title": "Still needed",
+            "field": "left",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "State",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "group": "18 to 34",
+            "quota": 200,
+            "done": 141,
+            "left": 59,
+            "status": "Open",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "group": "35 to 49",
+            "quota": 190,
+            "done": 172,
+            "left": 18,
+            "status": "Open",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "group": "50 to 64",
+            "quota": 210,
+            "done": 203,
+            "left": 7,
+            "status": "Open",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "group": "65 and over",
+            "quota": 200,
+            "done": 214,
+            "left": 0,
+            "status": "Closed",
+            "tone": "success"
+          }
+        ]
+      },
+      "note": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "18 to 34 is short",
+        "_text": "Move the cell phone sample to the evening shifts and close the 65 and over group."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to supervisors",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Completed, quota, share and short groups"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Groups: records { id, group, done, quota }"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Groups: records { id, group, quota, done, left, status, tone }"
+    },
+    {
+      "path": "children.note",
+      "description": "Instructions to the floor"
+    },
+    {
+      "path": "children.actions.children.export.on.press",
+      "description": "Send to supervisors"
+    }
+  ],
+  "summary": "A poll's fieldwork against quotas: interviews completed by age group against the quota, with groups short or over",
+  "category": "data",
+  "purposes": [
+    "track poll interviews completed against age quotas",
+    "find poll quota groups still short",
+    "tell call center supervisors which groups to dial"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:29cb846d7b208a903efb6408bcecf4449cc3211cccaf9cb90cbd2bf85f8b4e44"
+  }
+}

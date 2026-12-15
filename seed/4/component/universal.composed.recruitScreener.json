@@ -1,0 +1,200 @@
+{
+  "@part": {
+    "id": "18cd84a0-5adf-50b5-af25-5b78a19fbd0c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Screener · snack bar study"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Recruit 10 for 8 · Thursday 18:00 · $125 incentive"
+          }
+        }
+      },
+      "who": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "name": {
+            "component": "textField",
+            "_label": "Respondent name",
+            "value": ""
+          },
+          "phone": {
+            "component": "textField",
+            "_label": "Phone",
+            "value": ""
+          }
+        }
+      },
+      "q": {
+        "component": "card",
+        "_title": "Questions",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "a": {
+            "component": "selectField",
+            "_label": "Q1 · Do you or anyone at home work in market research, advertising or food making?",
+            "options": {
+              "no": {
+                "_label": "No · continue"
+              },
+              "yes": {
+                "_label": "Yes · terminate"
+              }
+            }
+          },
+          "b": {
+            "component": "selectField",
+            "_label": "Q2 · Age",
+            "options": {
+              "u18": {
+                "_label": "Under 25 · terminate"
+              },
+              "a": {
+                "_label": "25 to 34"
+              },
+              "b": {
+                "_label": "35 to 49"
+              },
+              "c": {
+                "_label": "50 to 64"
+              },
+              "o": {
+                "_label": "65 and over · terminate"
+              }
+            }
+          },
+          "c": {
+            "component": "selectField",
+            "_label": "Q3 · Snack bars eaten in the past week",
+            "options": {
+              "none": {
+                "_label": "None · terminate"
+              },
+              "few": {
+                "_label": "1 to 3"
+              },
+              "many": {
+                "_label": "4 or more"
+              }
+            }
+          },
+          "d": {
+            "component": "selectField",
+            "_label": "Q4 · Been to a focus group in the past 6 months?",
+            "options": {
+              "no": {
+                "_label": "No · continue"
+              },
+              "yes": {
+                "_label": "Yes · terminate"
+              }
+            }
+          },
+          "e": {
+            "component": "textareaField",
+            "_label": "Q5 · Tell me about the last snack bar you bought and why (articulation check)",
+            "rows": 2,
+            "value": ""
+          }
+        }
+      },
+      "result": {
+        "component": "selectField",
+        "_label": "Result",
+        "options": {
+          "q": {
+            "_label": "Qualified · book"
+          },
+          "t": {
+            "_label": "Terminated"
+          },
+          "c": {
+            "_label": "Call back"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "end": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Terminate"
+          },
+          "book": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book for Thursday",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.who.children",
+      "description": "Name and phone"
+    },
+    {
+      "path": "children.q.children",
+      "description": "The screening questions"
+    },
+    {
+      "path": "children.result.value",
+      "description": "The result"
+    },
+    {
+      "path": "children.actions.children.book.on.press",
+      "description": "Book for Thursday"
+    }
+  ],
+  "summary": "A focus group recruit screener: the caller's questions with the answers that qualify or terminate a respondent",
+  "category": "forms",
+  "purposes": [
+    "screen respondents for a focus group by phone",
+    "terminate respondents who fail a screener",
+    "qualify a focus group recruit and book the group"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:59ec4c00701bfbfdcccdb2cd1336c5f9e2e69409c9e1726ebdabeb3c9daacc35"
+  }
+}

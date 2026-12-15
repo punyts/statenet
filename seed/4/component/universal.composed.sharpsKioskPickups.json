@@ -1,0 +1,204 @@
+{
+  "@part": {
+    "id": "a2b947d4-1595-5bd6-b6f5-efb32fba8fdf",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Kiosk pickups"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Route 3 · this week"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Kiosks",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Boxes",
+            "value": 11
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Pounds",
+            "value": 236,
+            "_unit": "lb"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "site": {
+            "_title": "Pharmacy",
+            "field": "site",
+            "width": "2fr"
+          },
+          "full": {
+            "_title": "Full %",
+            "field": "full",
+            "format": "number",
+            "align": "end"
+          },
+          "boxes": {
+            "_title": "Boxes",
+            "field": "boxes",
+            "format": "number",
+            "align": "end"
+          },
+          "manifest": {
+            "_title": "Manifest",
+            "field": "manifest"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "site": "Linden Drug, Main Street",
+            "full": 90,
+            "boxes": 3,
+            "manifest": "SM-4410",
+            "status": "Picked up",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "site": "Ash Valley Pharmacy",
+            "full": 60,
+            "boxes": 2,
+            "manifest": "SM-4411",
+            "status": "Picked up",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "site": "Cedar Clinic pharmacy",
+            "full": 100,
+            "boxes": 2,
+            "manifest": "SM-4412",
+            "status": "Picked up · was full",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "site": "Northgate Drug",
+            "full": 40,
+            "boxes": 1,
+            "manifest": "—",
+            "status": "Next stop",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "site": "Pine Ridge Pharmacy",
+            "full": 75,
+            "boxes": 2,
+            "manifest": "—",
+            "status": "Due Thursday",
+            "tone": "neutral"
+          },
+          {
+            "id": "r6",
+            "site": "Westgate medical",
+            "full": 30,
+            "boxes": 1,
+            "manifest": "—",
+            "status": "Due Friday",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the manifest",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a pickup",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Kiosks, Boxes, Pounds"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Kiosks: records { id, site, full, boxes, manifest, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Log a pickup"
+    }
+  ],
+  "summary": "Sharps kiosk pickups by pharmacy: how full the kiosk was, the boxes taken and the manifest number",
+  "category": "data",
+  "purposes": [
+    "pick up full sharps kiosks at pharmacies",
+    "see which sharps kiosks are close to full",
+    "match sharps kiosk pickups to their manifests"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:23dc0ada44dd8a0cce0351f00ece8dba51ba5cc8c775c76d6f80ed6d95065762"
+  }
+}

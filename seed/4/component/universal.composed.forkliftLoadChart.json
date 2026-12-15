@@ -1,0 +1,255 @@
+{
+  "@part": {
+    "id": "91ae1311-bed1-5ab3-9240-e8dfd755222b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Load chart · LX50 cushion forklift"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Northfield Lift Trucks · 3-stage mast · capacity in lb"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "center",
+        "_title": "Capacity by load center",
+        "series": {
+          "low": {
+            "field": "low",
+            "_label": "Lift to 150 in"
+          },
+          "high": {
+            "field": "high",
+            "_label": "Lift to 189 in"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "center": 18,
+            "low": 5500,
+            "high": 5000
+          },
+          {
+            "id": "d2",
+            "center": 24,
+            "low": 5000,
+            "high": 4500
+          },
+          {
+            "id": "d3",
+            "center": 30,
+            "low": 4400,
+            "high": 3900
+          },
+          {
+            "id": "d4",
+            "center": 36,
+            "low": 3900,
+            "high": 3450
+          },
+          {
+            "id": "d5",
+            "center": 42,
+            "low": 3500,
+            "high": 3050
+          },
+          {
+            "id": "d6",
+            "center": 48,
+            "low": 3150,
+            "high": 2750
+          }
+        ],
+        "min": 0
+      },
+      "rows": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "center": {
+            "_title": "Load center, in",
+            "field": "center",
+            "format": "number",
+            "align": "end"
+          },
+          "low": {
+            "_title": "To 150 in, lb",
+            "field": "low",
+            "format": "number",
+            "align": "end"
+          },
+          "high": {
+            "_title": "To 189 in, lb",
+            "field": "high",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "center": 18,
+            "low": 5500,
+            "high": 5000
+          },
+          {
+            "id": "r2",
+            "center": 24,
+            "low": 5000,
+            "high": 4500
+          },
+          {
+            "id": "r3",
+            "center": 30,
+            "low": 4400,
+            "high": 3900
+          },
+          {
+            "id": "r4",
+            "center": 36,
+            "low": 3900,
+            "high": 3450
+          },
+          {
+            "id": "r5",
+            "center": 42,
+            "low": 3500,
+            "high": 3050
+          },
+          {
+            "id": "r6",
+            "center": 48,
+            "low": 3150,
+            "high": 2750
+          }
+        ]
+      },
+      "check": {
+        "component": "card",
+        "_title": "Check a load",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "weight": {
+                "component": "numberField",
+                "_label": "Load, lb",
+                "value": 3800
+              },
+              "center": {
+                "component": "numberField",
+                "_label": "Load center, in",
+                "value": 30
+              },
+              "lift": {
+                "component": "selectField",
+                "_label": "Lift height",
+                "options": {
+                  "low": {
+                    "_label": "Up to 150 in"
+                  },
+                  "high": {
+                    "_label": "Up to 189 in"
+                  }
+                },
+                "value": "high"
+              }
+            }
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Close to the rating",
+        "_text": "At 30 in and 189 in the truck is rated 3,900 lb; 3,800 lb leaves 100 lb. Keep the load low."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the load chart",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Capacity: records { id, center, low, high }"
+    },
+    {
+      "path": "children.rows.items",
+      "description": "Capacity: records { id, center, low, high }"
+    },
+    {
+      "path": "children.check.children",
+      "description": "The load to check"
+    },
+    {
+      "path": "children.alert",
+      "description": "The rating notice"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print the load chart"
+    }
+  ],
+  "summary": "A forklift load chart: rated capacity by load center at two lift heights, charted, with a load to check",
+  "category": "data",
+  "purposes": [
+    "read a forklift's capacity at a load center",
+    "chart forklift capacity at two lift heights",
+    "check a load against a forklift's rating"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1e21e64fa6e59131de9d094adc5f42b8f2f275ccb3da8531d559623257b70327"
+  }
+}

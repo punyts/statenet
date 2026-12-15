@@ -1,0 +1,218 @@
+{
+  "@part": {
+    "id": "b1e9c401-0003-5613-859d-e09f70ec01e4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Batch FA-26-311 · furnace 2"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 crucibles · fused 1,050 °C · cupelled 950 °C"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "cru": {
+            "_title": "Crucible",
+            "field": "cru"
+          },
+          "sample": {
+            "_title": "Sample",
+            "field": "sample"
+          },
+          "charge": {
+            "_title": "Charge, g",
+            "field": "charge",
+            "format": "number",
+            "align": "end"
+          },
+          "bead": {
+            "_title": "Au bead, mg",
+            "field": "bead",
+            "format": "number",
+            "align": "end"
+          },
+          "grade": {
+            "_title": "Au, g/t",
+            "field": "grade",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "cru": "C01",
+            "sample": "BG-114-01",
+            "charge": 30,
+            "bead": 0.0036,
+            "grade": 0.12
+          },
+          {
+            "id": "r2",
+            "cru": "C02",
+            "sample": "BG-114-02",
+            "charge": 30,
+            "bead": 0.0852,
+            "grade": 2.84
+          },
+          {
+            "id": "r3",
+            "cru": "C03",
+            "sample": "BG-114-03",
+            "charge": 30,
+            "bead": 0.438,
+            "grade": 14.6
+          },
+          {
+            "id": "r4",
+            "cru": "C04",
+            "sample": "BG-114-04",
+            "charge": 30,
+            "bead": 0.0951,
+            "grade": 3.17
+          },
+          {
+            "id": "r5",
+            "cru": "C05",
+            "sample": "BG-114-05",
+            "charge": 30,
+            "bead": 0.0001,
+            "grade": 0
+          },
+          {
+            "id": "r6",
+            "cru": "C06",
+            "sample": "Blank",
+            "charge": 30,
+            "bead": 0,
+            "grade": 0
+          }
+        ]
+      },
+      "add": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "cru": {
+            "component": "selectField",
+            "_label": "Crucible",
+            "options": {
+              "k1": {
+                "_label": "C01"
+              },
+              "k2": {
+                "_label": "C02"
+              },
+              "k3": {
+                "_label": "C03"
+              },
+              "k4": {
+                "_label": "C04"
+              },
+              "k5": {
+                "_label": "C05"
+              },
+              "k6": {
+                "_label": "C06"
+              }
+            },
+            "value": "k6"
+          },
+          "weight": {
+            "component": "numberField",
+            "_label": "Bead weight, mg",
+            "value": 0
+          },
+          "by": {
+            "component": "textField",
+            "_label": "Weighed by",
+            "value": "M. Delacroix"
+          }
+        }
+      },
+      "note": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "Blank clean",
+        "_text": "The blank bead weighed under the balance's 0.0001 mg limit."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the weights",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Crucibles: records { id, cru, sample, charge, bead, grade }"
+    },
+    {
+      "path": "children.add.children",
+      "description": "The bead being weighed"
+    },
+    {
+      "path": "children.note",
+      "description": "The blank check"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the weights"
+    }
+  ],
+  "summary": "A fire assay batch: each crucible's sample and charge weight with the gold bead weight and grade worked out",
+  "category": "forms",
+  "purposes": [
+    "enter bead weights for a fire assay batch",
+    "work out gold grade from a fire assay bead",
+    "check a fire assay blank came back clean"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:46a517b1d040e66833a7f771f45e20590e48c8982d9d5b20836d1683fee4450f"
+  }
+}

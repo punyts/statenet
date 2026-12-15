@@ -1,0 +1,165 @@
+{
+  "@part": {
+    "id": "08fe3587-8b49-5112-9da4-12806185f60d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Safety audit · Willow Park"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Install job PG-77 · certified inspector R. Haines"
+          }
+        }
+      },
+      "surface": {
+        "component": "card",
+        "_title": "Surfacing and zones",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "s1": {
+            "component": "checkField",
+            "_label": "Wood fiber at 12 in or more",
+            "checked": true
+          },
+          "s2": {
+            "component": "checkField",
+            "_label": "Use zones free of obstructions",
+            "checked": false
+          },
+          "s3": {
+            "component": "checkField",
+            "_label": "No trip edges at borders",
+            "checked": true
+          }
+        }
+      },
+      "parts": {
+        "component": "card",
+        "_title": "Equipment",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "p1": {
+            "component": "checkField",
+            "_label": "No head or neck entrapment openings",
+            "checked": true
+          },
+          "p2": {
+            "component": "checkField",
+            "_label": "Hardware tight and capped",
+            "checked": true
+          },
+          "p3": {
+            "component": "checkField",
+            "_label": "Swing hangers and chains checked",
+            "checked": true
+          },
+          "p4": {
+            "component": "checkField",
+            "_label": "Age signs posted",
+            "checked": true
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "One item open",
+        "_text": "Bench inside the swing use zone. Move it before sign-off."
+      },
+      "sign": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "by": {
+            "component": "textField",
+            "_label": "Inspector",
+            "value": "R. Haines"
+          },
+          "on": {
+            "component": "textField",
+            "_label": "Date",
+            "value": "15 Dec 2026"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "sign": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sign off the audit",
+            "icon": "signature"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.surface.children",
+      "description": "Surfacing and zone checks"
+    },
+    {
+      "path": "children.parts.children",
+      "description": "Equipment checks"
+    },
+    {
+      "path": "children.alert",
+      "description": "Open items"
+    },
+    {
+      "path": "children.sign.children",
+      "description": "Inspector and date"
+    },
+    {
+      "path": "children.actions.children.sign.on.press",
+      "description": "Sign off the audit"
+    }
+  ],
+  "summary": "A playground safety audit: surfacing depth, use zones, entrapment, hardware and signs, with the inspector's sign-off",
+  "category": "forms",
+  "purposes": [
+    "audit a playground before it opens",
+    "check playground surfacing depth and use zones",
+    "sign off a playground safety inspection"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a36be3d0d59993e40e5d0d4037c90e6855ee8e364d718651dd9f3cd1bf2fbe6d"
+  }
+}

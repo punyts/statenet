@@ -1,0 +1,202 @@
+{
+  "@part": {
+    "id": "00918eec-c262-53ea-89c0-d5c3c7cf6ed3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Job ticket · Lindqvist–Okafor invitation"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Ticket LP-1288 · due 9 Jan"
+          }
+        }
+      },
+      "job": {
+        "component": "card",
+        "_title": "Job",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "piece": {
+                "component": "textField",
+                "_label": "Piece",
+                "value": "Invitation 5 × 7"
+              },
+              "qty": {
+                "component": "numberField",
+                "_label": "Quantity",
+                "value": 150
+              },
+              "colors": {
+                "component": "numberField",
+                "_label": "Ink colors",
+                "value": 2
+              }
+            }
+          }
+        }
+      },
+      "stock": {
+        "component": "card",
+        "_title": "Stock and ink",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "paper": {
+                "component": "selectField",
+                "_label": "Stock",
+                "options": {
+                  "cotton": {
+                    "_label": "Cotton 220 lb"
+                  },
+                  "bamboo": {
+                    "_label": "Bamboo 110 lb"
+                  }
+                },
+                "value": "cotton"
+              },
+              "ink": {
+                "component": "textField",
+                "_label": "Inks",
+                "value": "Navy · gold"
+              },
+              "bite": {
+                "component": "selectField",
+                "_label": "Impression",
+                "options": {
+                  "kiss": {
+                    "_label": "Kiss"
+                  },
+                  "deep": {
+                    "_label": "Deep"
+                  }
+                },
+                "value": "deep"
+              }
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "runs": {
+            "component": "stat",
+            "_label": "Press runs",
+            "value": 2
+          },
+          "sheets": {
+            "component": "stat",
+            "_label": "Sheets with overs",
+            "value": 165
+          },
+          "price": {
+            "component": "stat",
+            "_label": "Price",
+            "value": 1240,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Save draft",
+            "icon": "check"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send for approval",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.job.children",
+      "description": "The job"
+    },
+    {
+      "path": "children.stock.children",
+      "description": "Stock and ink"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Runs, sheets and price"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send for approval"
+    }
+  ],
+  "summary": "A letterpress job ticket: piece, quantity, stock and ink, the press run and the price",
+  "category": "forms",
+  "purposes": [
+    "write a letterpress job ticket",
+    "choose letterpress stock, ink and impression",
+    "price a letterpress print run"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9f6a3037ad55dd49df0127839716adb53a4b313840de3e256ea1772e838bf53a"
+  }
+}

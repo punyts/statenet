@@ -1,0 +1,209 @@
+{
+  "@part": {
+    "id": "58923b51-e800-5647-9dfe-086111bfbd51",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Equipment on loan"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Loan closet · free for 90 days"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "o": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 overdue"
+          },
+          "d": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "1 due this week"
+          },
+          "k": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "4 out"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item"
+          },
+          "tag": {
+            "_title": "Tag",
+            "field": "tag"
+          },
+          "who": {
+            "_title": "Borrower",
+            "field": "who"
+          },
+          "out": {
+            "_title": "Lent",
+            "field": "out"
+          },
+          "due": {
+            "_title": "Due back",
+            "field": "due"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Wheelchair, standard",
+            "tag": "WC-07",
+            "who": "G. Hollis",
+            "out": "10 Sep",
+            "due": "9 Dec",
+            "status": "Overdue",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "item": "Walker with seat",
+            "tag": "WK-12",
+            "who": "E. Cole",
+            "out": "20 Sep",
+            "due": "19 Dec",
+            "status": "Due this week",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "item": "Hospital bed",
+            "tag": "HB-02",
+            "who": "D. Kessler",
+            "out": "1 Oct",
+            "due": "30 Dec",
+            "status": "Out",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "item": "Shower chair",
+            "tag": "SC-05",
+            "who": "H. Brandt",
+            "out": "15 Oct",
+            "due": "13 Jan",
+            "status": "Out",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "item": "Knee scooter",
+            "tag": "KS-01",
+            "who": "T. Varga",
+            "out": "2 Nov",
+            "due": "31 Jan",
+            "status": "Out",
+            "tone": "info"
+          },
+          {
+            "id": "r6",
+            "item": "Crutches, adult",
+            "tag": "CR-09",
+            "who": "M. Okafor",
+            "out": "1 Dec",
+            "due": "1 Mar",
+            "status": "Out",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Call the borrower",
+            "icon": "phone"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Lend an item",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Loans: records { id, item, tag, who, out, due, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Lend an item"
+    }
+  ],
+  "summary": "Medical equipment lent from a loan closet: wheelchairs, walkers and beds, the borrower and the date due back",
+  "category": "data",
+  "purposes": [
+    "lend wheelchairs and walkers from a loan closet",
+    "see loan closet equipment overdue for return",
+    "know which loan closet equipment is on the shelf"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f885384a07990b27ba0698071c9a3f0c4727588eaca04bc96432b8163685aefd"
+  }
+}

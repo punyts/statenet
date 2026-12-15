@@ -1,0 +1,136 @@
+{
+  "@part": {
+    "id": "28a6b5dd-6803-5ec8-ae68-2543c290b763",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "month": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "December · Pelican Cove lot 14 · lows under +0.5 ft"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a work day",
+            "icon": "calendar"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "key": "id",
+        "categoryField": "kind",
+        "records": [
+          {
+            "id": "w1",
+            "title": "Low −0.4 · 7:12–10:30",
+            "kind": "work",
+            "start": "2026-12-14",
+            "end": "2026-12-14"
+          },
+          {
+            "id": "w2",
+            "title": "Low −0.6 · 7:58–11:10",
+            "kind": "work",
+            "start": "2026-12-15",
+            "end": "2026-12-15"
+          },
+          {
+            "id": "w3",
+            "title": "Low −0.5 · 8:44–11:50",
+            "kind": "work",
+            "start": "2026-12-16",
+            "end": "2026-12-16"
+          },
+          {
+            "id": "w4",
+            "title": "Low +0.2 · 9:30–11:40",
+            "kind": "short",
+            "start": "2026-12-17",
+            "end": "2026-12-17"
+          },
+          {
+            "id": "w5",
+            "title": "Low +0.9 · no window",
+            "kind": "none",
+            "start": "2026-12-18",
+            "end": "2026-12-18"
+          },
+          {
+            "id": "w6",
+            "title": "Pile delivery",
+            "kind": "delivery",
+            "start": "2026-12-16",
+            "end": "2026-12-16"
+          },
+          {
+            "id": "w7",
+            "title": "Inspection · tie-rods",
+            "kind": "inspect",
+            "start": "2026-12-17",
+            "end": "2026-12-17"
+          },
+          {
+            "id": "w8",
+            "title": "Low −0.3 · 6:30–9:40",
+            "kind": "work",
+            "start": "2026-12-28",
+            "end": "2026-12-28"
+          },
+          {
+            "id": "w9",
+            "title": "Low −0.7 · 7:15–10:20",
+            "kind": "work",
+            "start": "2026-12-29",
+            "end": "2026-12-29"
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "body",
+        "_text": "Toe work needs 3 hours below +0.5 ft in daylight."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Tide windows: records { id, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The month shown"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Add a work day"
+    }
+  ],
+  "summary": "Seawall work windows by low tide: daylight lows to work the toe, short and closed days, deliveries and inspections",
+  "category": "data",
+  "purposes": [
+    "plan seawall work around low tide windows",
+    "see which days have no low tide window",
+    "line up pile deliveries with tide work days"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e09a40e4ab2ea8a42aca6b7201b3cc174c4d433cf24106828ec7e68925d5926f"
+  }
+}

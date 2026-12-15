@@ -1,0 +1,120 @@
+{
+  "@part": {
+    "id": "d50690d8-8716-580e-8612-736cc742a44b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "day": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Tuesday 15 Dec · 40 stations"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a shift",
+            "icon": "calendar"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "hour",
+        "date": "2026-12-15",
+        "key": "id",
+        "resourceField": "res",
+        "categoryField": "kind",
+        "_resource": "Stations",
+        "resources": {
+          "a": {
+            "_label": "Stations 1 to 20"
+          },
+          "b": {
+            "_label": "Stations 21 to 40"
+          }
+        },
+        "records": [
+          {
+            "id": "c1",
+            "res": "a",
+            "title": "Landline · team Hale",
+            "kind": "landline",
+            "start": "2026-12-15T10:00",
+            "end": "2026-12-15T14:00"
+          },
+          {
+            "id": "c2",
+            "res": "a",
+            "title": "Cell · team Osei",
+            "kind": "cell",
+            "start": "2026-12-15T16:00",
+            "end": "2026-12-15T21:00"
+          },
+          {
+            "id": "c3",
+            "res": "b",
+            "title": "Landline · team Mora",
+            "kind": "landline",
+            "start": "2026-12-15T12:00",
+            "end": "2026-12-15T16:00"
+          },
+          {
+            "id": "c4",
+            "res": "b",
+            "title": "Cell, 18 to 34 focus · team Fenn",
+            "kind": "cell",
+            "start": "2026-12-15T17:00",
+            "end": "2026-12-15T21:00"
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "No calls before 09:00 or after 21:00 local time. Supervisors listen to 5 % of calls."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Shifts: records { id, res, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The rows of the calendar"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The first day shown"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Add a shift"
+    }
+  ],
+  "summary": "A polling call center's shifts for a day: interviewer teams by station block, with the evening cell phone shift",
+  "category": "data",
+  "purposes": [
+    "schedule poll interviewers into calling shifts",
+    "see a polling call center's cell phone shifts",
+    "staff poll calling for evening hours"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5c548f6a486efd052cf96cc702a7456591c3a51a99cb08f287571585e92d08df"
+  }
+}

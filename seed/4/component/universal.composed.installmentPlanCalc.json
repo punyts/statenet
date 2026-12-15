@@ -1,0 +1,166 @@
+{
+  "@part": {
+    "id": "fa0e11cb-e11f-5b61-8247-0cea676eb6b3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Installment plan · Pratt, L."
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "2024 balance · CP14 of 4 Nov"
+          }
+        }
+      },
+      "nums": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "bal": {
+            "component": "numberField",
+            "_label": "Balance owed, dollars",
+            "value": 2205
+          },
+          "pen": {
+            "component": "numberField",
+            "_label": "Penalty and interest so far, dollars",
+            "value": 141
+          },
+          "pay": {
+            "component": "numberField",
+            "_label": "Monthly payment, dollars",
+            "value": 200
+          }
+        }
+      },
+      "kind": {
+        "component": "selectField",
+        "_label": "Plan",
+        "options": {
+          "short": {
+            "_label": "Short term, up to 180 days"
+          },
+          "long": {
+            "_label": "Long term, direct debit"
+          },
+          "longc": {
+            "_label": "Long term, by check"
+          }
+        },
+        "value": "long"
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "total": {
+            "component": "stat",
+            "_label": "Total to pay",
+            "value": 2346,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "months": {
+            "component": "stat",
+            "_label": "Months",
+            "value": 12
+          },
+          "fee": {
+            "component": "stat",
+            "_label": "Setup fee",
+            "value": 22,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "note": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Interest keeps running",
+        "_text": "Interest and the 0.25 % a month penalty keep running until the balance is paid. The last payment is smaller."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Save the plan"
+          },
+          "file": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Set up online",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.nums.children",
+      "description": "Balance, penalties and payment"
+    },
+    {
+      "path": "children.kind.value",
+      "description": "The plan"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Total, months and fee"
+    },
+    {
+      "path": "children.actions.children.file.on.press",
+      "description": "Set up online"
+    }
+  ],
+  "summary": "A tax installment plan worked out: the balance, penalties and interest, the monthly payment and the months to pay",
+  "category": "forms",
+  "purposes": [
+    "work out an IRS installment plan for a client",
+    "see how long a tax balance takes to pay off",
+    "set the monthly payment of a tax payment plan"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:51ae16a883b5785f3e5e3da607b0dad3fe4b0ad29800ac132f0117b92e4d1d11"
+  }
+}

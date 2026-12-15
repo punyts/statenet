@@ -1,0 +1,204 @@
+{
+  "@part": {
+    "id": "cfc08f9e-ef77-5f5d-86ec-178c02dc74d8",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Landing buys · 14 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Northwater Wild Rice · public landing"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "canoe": {
+            "_title": "Canoe",
+            "field": "canoe"
+          },
+          "bed": {
+            "_title": "Bed",
+            "field": "bed"
+          },
+          "lbs": {
+            "_title": "Pounds",
+            "field": "lbs",
+            "format": "number",
+            "align": "end"
+          },
+          "price": {
+            "_title": "Per lb",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "canoe": "Canoe 3 · J. Bearheart",
+            "bed": "Bay bed",
+            "lbs": 142,
+            "price": 2.25
+          },
+          {
+            "id": "r2",
+            "canoe": "Canoe 7 · M. Strand",
+            "bed": "Bay bed",
+            "lbs": 118,
+            "price": 2.25
+          },
+          {
+            "id": "r3",
+            "canoe": "Canoe 1 · L. Nayquonabe",
+            "bed": "South flats",
+            "lbs": 164,
+            "price": 2.5
+          },
+          {
+            "id": "r4",
+            "canoe": "Canoe 9 · R. Kingbird",
+            "bed": "South flats",
+            "lbs": 96,
+            "price": 2.5
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "lbs": {
+            "component": "stat",
+            "_label": "Pounds",
+            "value": 520
+          },
+          "paid": {
+            "component": "stat",
+            "_label": "Paid",
+            "value": 1235,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "form": {
+        "component": "card",
+        "_title": "Weigh a canoe",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "canoe": {
+                "component": "textField",
+                "_label": "Canoe and ricer",
+                "value": "Canoe 4 · A. Day"
+              },
+              "bed": {
+                "component": "selectField",
+                "_label": "Bed",
+                "options": {
+                  "bay": {
+                    "_label": "Bay bed"
+                  },
+                  "south": {
+                    "_label": "South flats"
+                  }
+                },
+                "value": "bay"
+              },
+              "lbs": {
+                "component": "numberField",
+                "_label": "Pounds",
+                "value": 128
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "pay": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Weigh and pay",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "Buys: records { id, canoe, bed, lbs, price }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Pounds and paid"
+    },
+    {
+      "path": "children.form.children",
+      "description": "The buy"
+    },
+    {
+      "path": "children.actions.children.pay.on.press",
+      "description": "Weigh and pay"
+    }
+  ],
+  "summary": "Green wild rice bought at the landing: each canoe's bed and pounds at the day's price, with the payout",
+  "category": "forms",
+  "purposes": [
+    "weigh and buy green wild rice from ricers",
+    "pay ricers by the pound at the landing",
+    "record which lake bed green rice came from"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:864f8fc8b622eba0967cc385f52c3780281520babe783a89e79f4271f2d5104b"
+  }
+}

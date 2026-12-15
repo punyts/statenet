@@ -1,0 +1,200 @@
+{
+  "@part": {
+    "id": "70dd839e-f06c-57cd-906d-98992b39f207",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Print royalties · July to December"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Paid by 31 Jan"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Copies sold",
+            "value": 2665
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Royalties due",
+            "value": 2548.06,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Composers",
+            "value": 5
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "title": {
+            "_title": "Title",
+            "field": "title",
+            "width": "2fr"
+          },
+          "composer": {
+            "_title": "Composer",
+            "field": "composer"
+          },
+          "copies": {
+            "_title": "Copies",
+            "field": "copies",
+            "format": "number",
+            "align": "end"
+          },
+          "price": {
+            "_title": "List price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "rate": {
+            "_title": "Rate",
+            "field": "rate"
+          },
+          "due": {
+            "_title": "Royalty",
+            "field": "due",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "title": "Winter Sketches, piano",
+            "composer": "A. Lund",
+            "copies": 412,
+            "price": 12.95,
+            "rate": "10 %",
+            "due": 533.54
+          },
+          {
+            "id": "r2",
+            "title": "Three Hymns, SATB",
+            "composer": "R. Okoye",
+            "copies": 1860,
+            "price": 2.4,
+            "rate": "10 %",
+            "due": 446.4
+          },
+          {
+            "id": "r3",
+            "title": "Prairie Suite, concert band",
+            "composer": "D. Haas",
+            "copies": 64,
+            "price": 95,
+            "rate": "10 %",
+            "due": 608
+          },
+          {
+            "id": "r4",
+            "title": "Etudes for Young Cellists",
+            "composer": "M. Varga",
+            "copies": 238,
+            "price": 14.5,
+            "rate": "12 %",
+            "due": 414.12
+          },
+          {
+            "id": "r5",
+            "title": "Night Train, jazz ensemble",
+            "composer": "T. Ellery",
+            "copies": 91,
+            "price": 60,
+            "rate": "10 %",
+            "due": 546
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export statements",
+            "icon": "download"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Pay composers",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Copies sold, Royalties due, Composers"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Titles: records { id, title, composer, copies, price, rate, due }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Pay composers"
+    }
+  ],
+  "summary": "Print royalties on sheet music by title: copies sold, list price, the composer's rate and the royalty due",
+  "category": "data",
+  "purposes": [
+    "work out composer royalties on printed scores",
+    "list sheet music copies sold by title",
+    "pay sheet music royalties for the half year"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:faebe1a028604b40945e6826f14ae561f24c140f35e2b62963db97adce97ef6a"
+  }
+}

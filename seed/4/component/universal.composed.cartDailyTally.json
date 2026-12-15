@@ -1,0 +1,238 @@
+{
+  "@part": {
+    "id": "36a063e7-d668-511c-bd92-93340668ca6e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Daily tally · Frank's Corner cart"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Wednesday · spot A · courthouse steps"
+          }
+        }
+      },
+      "items": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "loaded": {
+            "_title": "Loaded",
+            "field": "loaded",
+            "format": "number",
+            "align": "end"
+          },
+          "back": {
+            "_title": "Back",
+            "field": "back",
+            "format": "number",
+            "align": "end"
+          },
+          "sold": {
+            "_title": "Sold",
+            "field": "sold",
+            "format": "number",
+            "align": "end"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "total": {
+            "_title": "Total",
+            "field": "total",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "All-beef dog",
+            "loaded": 120,
+            "back": 14,
+            "sold": 106,
+            "price": 4.5,
+            "total": 477
+          },
+          {
+            "id": "r2",
+            "item": "Bratwurst",
+            "loaded": 40,
+            "back": 6,
+            "sold": 34,
+            "price": 6,
+            "total": 204
+          },
+          {
+            "id": "r3",
+            "item": "Chili dog",
+            "loaded": 30,
+            "back": 3,
+            "sold": 27,
+            "price": 5.5,
+            "total": 148.5
+          },
+          {
+            "id": "r4",
+            "item": "Soda",
+            "loaded": 96,
+            "back": 41,
+            "sold": 55,
+            "price": 2,
+            "total": 110
+          },
+          {
+            "id": "r5",
+            "item": "Chips",
+            "loaded": 60,
+            "back": 22,
+            "sold": 38,
+            "price": 1.5,
+            "total": 57
+          }
+        ]
+      },
+      "money": {
+        "component": "card",
+        "_title": "Cash box",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "float": {
+                "component": "numberField",
+                "_label": "Float",
+                "value": 100
+              },
+              "cash": {
+                "component": "numberField",
+                "_label": "Cash less the float",
+                "value": 512.5
+              },
+              "card": {
+                "component": "numberField",
+                "_label": "Card",
+                "value": 484
+              }
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "sales": {
+            "component": "stat",
+            "_label": "Sales",
+            "value": 996.5,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "counted": {
+            "component": "stat",
+            "_label": "Cash and card",
+            "value": 996.5,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "over": {
+            "component": "stat",
+            "_label": "Over or short",
+            "value": 0,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Close the day",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.items.items",
+      "description": "Items: records { id, item, loaded, back, sold, price, total }"
+    },
+    {
+      "path": "children.money.children",
+      "description": "Cash box"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Sales, counted and over or short"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Close the day"
+    }
+  ],
+  "summary": "A hot dog cart's daily tally: what was loaded, what came back, the items sold, cash and card, and the spot",
+  "category": "forms",
+  "purposes": [
+    "tally a hot dog cart's sales at the end of the day",
+    "count what came back on the cart",
+    "balance the hot dog cart's cash box"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ad597f387eaff70b1f576aff0ba4f6d7f7495db849e7d59b28f68fc42b7ede8f"
+  }
+}

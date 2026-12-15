@@ -1,0 +1,131 @@
+{
+  "@part": {
+    "id": "c099ff50-34e0-581e-a9ba-7fba724f426c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "when": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Summer weeks · 3 resorts"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "List a week",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "day",
+        "date": "2027-06-26",
+        "key": "id",
+        "resourceField": "res",
+        "categoryField": "kind",
+        "_resource": "Resort",
+        "resources": {
+          "palm": {
+            "_label": "Palm Shoals"
+          },
+          "pine": {
+            "_label": "Pine Lodge Village"
+          },
+          "bay": {
+            "_label": "Bayview Towers"
+          }
+        },
+        "records": [
+          {
+            "id": "w1",
+            "res": "palm",
+            "title": "Wk 26 · Ortega · $5,400",
+            "kind": "listed",
+            "start": "2027-06-26",
+            "end": "2027-07-02"
+          },
+          {
+            "id": "w2",
+            "res": "palm",
+            "title": "Wk 27 · Lindqvist · $6,900",
+            "kind": "listed",
+            "start": "2027-07-03",
+            "end": "2027-07-09"
+          },
+          {
+            "id": "w3",
+            "res": "pine",
+            "title": "Wk 27 · Abara · under contract",
+            "kind": "contract",
+            "start": "2027-07-03",
+            "end": "2027-07-09"
+          },
+          {
+            "id": "w4",
+            "res": "bay",
+            "title": "Wk 26 · Fenn · sold",
+            "kind": "sold",
+            "start": "2027-06-26",
+            "end": "2027-07-02"
+          },
+          {
+            "id": "w5",
+            "res": "bay",
+            "title": "Wk 28 · Corbin · $3,200",
+            "kind": "listed",
+            "start": "2027-07-10",
+            "end": "2027-07-16"
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Prices are asking prices. Buyers pay the resort transfer fee."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Weeks: records { id, res, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The rows of the calendar"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The first day shown"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "List a week"
+    }
+  ],
+  "summary": "Timeshare weeks listed for resale by resort: each owner's week on the calendar, listed, under contract or sold",
+  "category": "data",
+  "purposes": [
+    "see timeshare resale weeks by resort on a calendar",
+    "find a timeshare week for a buyer's dates",
+    "track resale weeks under contract"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:233f986b91f666c63d38f935d2b868b892c2681f900d323d8b4909b8e2aa8f10"
+  }
+}

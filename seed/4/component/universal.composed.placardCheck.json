@@ -1,0 +1,201 @@
+{
+  "@part": {
+    "id": "c7d065bb-c363-5d70-aa46-3a7269789990",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Placard check · BOL 55102"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Graystone Freight · trailer 418 · classes 3 and 8 · 15,960 lb"
+          }
+        }
+      },
+      "placards": {
+        "component": "card",
+        "_title": "Placards",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "p1": {
+            "component": "checkField",
+            "_label": "Front · FLAMMABLE 3 and CORROSIVE 8",
+            "checked": true
+          },
+          "p2": {
+            "component": "checkField",
+            "_label": "Rear · FLAMMABLE 3 and CORROSIVE 8",
+            "checked": true
+          },
+          "p3": {
+            "component": "checkField",
+            "_label": "Left side · both placards",
+            "checked": true
+          },
+          "p4": {
+            "component": "checkField",
+            "_label": "Right side · both placards",
+            "checked": false
+          },
+          "p5": {
+            "component": "checkField",
+            "_label": "Tractor front · both placards",
+            "checked": true
+          }
+        }
+      },
+      "papers": {
+        "component": "card",
+        "_title": "Papers",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "d1": {
+            "component": "checkField",
+            "_label": "Shipping paper on top, in the door pocket",
+            "checked": true
+          },
+          "d2": {
+            "component": "checkField",
+            "_label": "Response guides 128 and 154 in the cab",
+            "checked": true
+          },
+          "d3": {
+            "component": "checkField",
+            "_label": "Emergency number on the paper",
+            "checked": true
+          }
+        }
+      },
+      "load": {
+        "component": "card",
+        "_title": "Load",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "l1": {
+            "component": "checkField",
+            "_label": "Drums blocked and braced",
+            "checked": true
+          },
+          "l2": {
+            "component": "checkField",
+            "_label": "Corrosive totes away from the flammables",
+            "checked": false
+          },
+          "l3": {
+            "component": "checkField",
+            "_label": "No leaks at the doors",
+            "checked": true
+          }
+        }
+      },
+      "driver": {
+        "component": "card",
+        "_title": "Driver",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "who": {
+            "component": "textField",
+            "_label": "Driver",
+            "value": "C. Abernathy"
+          },
+          "endorse": {
+            "component": "checkField",
+            "_label": "Hazmat endorsement in date",
+            "checked": true
+          },
+          "note": {
+            "component": "textField",
+            "_label": "Notes",
+            "value": "Right side placard holder cracked, replaced"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "hold": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Hold the load"
+          },
+          "sign": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sign off",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.placards.children",
+      "description": "The placards"
+    },
+    {
+      "path": "children.papers.children",
+      "description": "The papers"
+    },
+    {
+      "path": "children.load.children",
+      "description": "The load"
+    },
+    {
+      "path": "children.driver.children",
+      "description": "The driver"
+    },
+    {
+      "path": "children.actions.children.sign.on.press",
+      "description": "Sign off"
+    }
+  ],
+  "summary": "A hazmat placard check before a load leaves: placards on four sides, the papers, the driver's checks and sign-off",
+  "category": "forms",
+  "purposes": [
+    "check hazmat placards on all four sides of a trailer",
+    "confirm hazmat papers are in reach of the driver",
+    "sign off a hazardous materials load before departure"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:00b2bc3936861ee8a9b25f4337c744cba1ab2d168702accab8c975d3267b9356"
+  }
+}

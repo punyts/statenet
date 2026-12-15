@@ -1,0 +1,194 @@
+{
+  "@part": {
+    "id": "e295328c-c42e-5f47-87f5-680b30f071b8",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cue sheet · Dry Creek, reel 3"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Walker: J. Amari · mixer: P. Lund"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "done": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "2 done"
+          },
+          "rec": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "1 recording"
+          },
+          "todo": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "3 to do"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "cue": {
+            "_title": "Cue",
+            "field": "cue"
+          },
+          "tc": {
+            "_title": "Timecode",
+            "field": "tc"
+          },
+          "sound": {
+            "_title": "Sound",
+            "field": "sound",
+            "width": "2fr"
+          },
+          "pit": {
+            "_title": "Pit or prop",
+            "field": "pit"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "cue": "3-01",
+            "tc": "01:02:14:05",
+            "sound": "Footsteps, boots on gravel",
+            "pit": "Gravel",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "cue": "3-02",
+            "tc": "01:02:31:18",
+            "sound": "Door, wooden, slams",
+            "pit": "Door rig",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "cue": "3-03",
+            "tc": "01:03:07:00",
+            "sound": "Footsteps, heels on concrete",
+            "pit": "Concrete",
+            "status": "Recording",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "cue": "3-04",
+            "tc": "01:03:40:12",
+            "sound": "Cloth pass, leather jacket",
+            "pit": "Cloth",
+            "status": "To do",
+            "tone": "neutral"
+          },
+          {
+            "id": "r5",
+            "cue": "3-05",
+            "tc": "01:04:02:20",
+            "sound": "Splash, wading into the creek",
+            "pit": "Water tank",
+            "status": "To do",
+            "tone": "neutral"
+          },
+          {
+            "id": "r6",
+            "cue": "3-06",
+            "tc": "01:04:55:08",
+            "sound": "Leaves, kneeling in the brush",
+            "pit": "Dry leaves",
+            "status": "To do",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Next cue",
+            "icon": "arrow-right"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Cues: records { id, cue, tc, sound, pit, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Next cue"
+    }
+  ],
+  "summary": "A foley cue sheet for a reel: each cue by timecode with the sound, the pit or prop used and whether it is recorded",
+  "category": "data",
+  "purposes": [
+    "list foley cues by timecode for a reel",
+    "record which foley cues are done",
+    "plan foley pits and props for a reel's cues"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8a95dbd52d5ee69b60c515aa94bab509c5a35993818a5ca72a5c3c2f77b1bbd1"
+  }
+}
