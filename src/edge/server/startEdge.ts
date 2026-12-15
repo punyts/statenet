@@ -1445,12 +1445,13 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             const built = (await orgs.of(userId)).filter((org) => atLeast(org.role, 'builder')).map((org) => ({ id: org.workspaceId, kind: 'org' as const, name: org.name, slug: org.slug, role: org.role }));
             return [...own, ...built];
         },
-        workspace: async (_userId, workspaceId) => {
+        workspace: async (userId, workspaceId) => {
             const release = workspaces.retain(workspaceId);
             try {
                 const services = await workspaces.get(workspaceId);
                 return {
-                    tools: toolsOf(services).filter((tool) => !withheldTools(agentBrowser).has(tool.name)),
+                    // The agent's tools: the workspace's and the server's search (data_search, data_similar, knowledge_search)
+                    tools: [...toolsOf(services), ...(search?.tools(userId, workspaceId, services.parts) ?? [])].filter((tool) => !withheldTools(agentBrowser).has(tool.name)),
                     instructions: buildServerInstructions(services.categoryIndex, (services.presets ?? []).map((preset) => preset.name)),
                     release
                 };

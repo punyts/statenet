@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **A remote stateui-mcp gets the server's search tools.** `/agent/tools` lists `data_search`, `data_similar` and
+  `knowledge_search` beside the workspace's tools, as the edge's own agent has them. Covered by statenet-server's
+  `src/server/search.test.ts`.
 - **A hundred and fifty composed parts for a sixth hundred businesses.** The library seed adds the
   screens of the sixth hundred businesses in the catalog: forms and entries (`roundupSheet`, `hullLayup`,
   `sailMeasurements`, `gearInspection`, `bindingRelease`, `seatingAssessment`, `merchantApplication`, `workingLengths`,
