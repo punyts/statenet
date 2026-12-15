@@ -1,0 +1,184 @@
+{
+  "@part": {
+    "id": "2d5f6889-b355-539c-b17b-f7d778074945",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cemetery approvals"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Orders waiting on a cemetery"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "a": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "3 waiting"
+          },
+          "b": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 needs changes"
+          },
+          "c": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "6 approved this month"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "order": {
+            "_title": "Order",
+            "field": "order"
+          },
+          "family": {
+            "_title": "Family",
+            "field": "family",
+            "width": "2fr"
+          },
+          "cemetery": {
+            "_title": "Cemetery",
+            "field": "cemetery"
+          },
+          "sent": {
+            "_title": "Sent",
+            "field": "sent"
+          },
+          "needs": {
+            "_title": "Needs",
+            "field": "needs"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "order": "M-1187",
+            "family": "Halversen",
+            "cemetery": "Lakeside, section 4",
+            "sent": "9 Dec",
+            "needs": "Plot owner signature",
+            "status": "Waiting",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "order": "M-1179",
+            "family": "Okonkwo",
+            "cemetery": "St. Brendan's",
+            "sent": "2 Dec",
+            "needs": "Height under 30 in",
+            "status": "Changes",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "order": "M-1190",
+            "family": "Delacroix",
+            "cemetery": "Greenmount",
+            "sent": "11 Dec",
+            "needs": "—",
+            "status": "Waiting",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "order": "M-1172",
+            "family": "Yates",
+            "cemetery": "Lakeside, section 2",
+            "sent": "25 Nov",
+            "needs": "—",
+            "status": "Approved",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send a design",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The orders: records { id, order, family, cemetery, sent, needs, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Send a design"
+    }
+  ],
+  "summary": "Monument orders sent to cemeteries for approval: the family, cemetery, when sent and what the cemetery needs",
+  "category": "data",
+  "purposes": [
+    "send monument designs to cemeteries for approval",
+    "track cemetery approvals of headstone orders",
+    "see cemetery rules a memorial must meet"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:26b63164f6c78cb80321db2f87a5d3c415e734d95f31d6d144d15e3a7565b24c"
+  }
+}

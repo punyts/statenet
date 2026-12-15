@@ -1,0 +1,198 @@
+{
+  "@part": {
+    "id": "198f4eca-eb34-5a02-b8fe-86f82d0abda3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Caseload board"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "9 attorneys · 1,046 open cases"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Open cases",
+            "value": 1046
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Trials this month",
+            "value": 17
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "New this week",
+            "value": 38
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "attorney": {
+            "_title": "Attorney",
+            "field": "attorney"
+          },
+          "open": {
+            "_title": "Open",
+            "field": "open",
+            "format": "number",
+            "align": "end"
+          },
+          "felony": {
+            "_title": "Felonies",
+            "field": "felony",
+            "format": "number",
+            "align": "end"
+          },
+          "trials": {
+            "_title": "Trials set",
+            "field": "trials",
+            "format": "number",
+            "align": "end"
+          },
+          "next": {
+            "_title": "Next court",
+            "field": "next"
+          },
+          "state": {
+            "_title": "Load",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "attorney": "A. Reyes",
+            "open": 142,
+            "felony": 61,
+            "trials": 3,
+            "next": "15 Dec, 09:00",
+            "status": "Over",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "attorney": "J. Whitcomb",
+            "open": 118,
+            "felony": 44,
+            "trials": 2,
+            "next": "15 Dec, 13:30",
+            "status": "Full",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "attorney": "S. Mahmoud",
+            "open": 96,
+            "felony": 38,
+            "trials": 1,
+            "next": "16 Dec, 09:00",
+            "status": "Open",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "attorney": "L. Duarte",
+            "open": 124,
+            "felony": 52,
+            "trials": 4,
+            "next": "17 Dec, 10:00",
+            "status": "Full",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "attorney": "K. Brennan",
+            "open": 88,
+            "felony": 30,
+            "trials": 1,
+            "next": "18 Dec, 09:00",
+            "status": "Open",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Assign a case",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Open cases, Trials this month, New this week"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Attorneys: records { id, attorney, open, felony, trials, next, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Assign a case"
+    }
+  ],
+  "summary": "A public defender office's caseload by attorney: open cases, felonies, trials set and the next court date",
+  "category": "data",
+  "purposes": [
+    "balance caseloads across public defenders",
+    "see trials set for each defender",
+    "assign a new appointment to a public defender"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:694fcd1c8bdec2d38326c5a53744fb56e9206d9512f5f313c81f9f7d914327f4"
+  }
+}

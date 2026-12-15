@@ -1,0 +1,216 @@
+{
+  "@part": {
+    "id": "d93cc5ba-e342-59a4-8290-6d6202c48ca3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Practical · L. Ferraro"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Evening class · 8 drinks in 7 minutes"
+          }
+        }
+      },
+      "drinks": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "drink": {
+            "_title": "Drink",
+            "field": "drink"
+          },
+          "glass": {
+            "_title": "Glass",
+            "field": "glass"
+          },
+          "method": {
+            "_title": "Method",
+            "field": "method"
+          },
+          "state": {
+            "_title": "Result",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "drink": "Old fashioned",
+            "glass": "Rocks",
+            "method": "Built, stirred",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "drink": "Margarita",
+            "glass": "Coupe, salt rim",
+            "method": "Shaken",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "drink": "Mojito",
+            "glass": "Highball",
+            "method": "Muddled, built",
+            "status": "Over-muddled",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "drink": "Manhattan",
+            "glass": "Coupe",
+            "method": "Stirred",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "drink": "Cosmopolitan",
+            "glass": "Martini",
+            "method": "Shaken",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "drink": "Tom Collins",
+            "glass": "Collins",
+            "method": "Shaken, topped",
+            "status": "Wrong glass",
+            "tone": "danger"
+          }
+        ]
+      },
+      "steps": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "a": {
+            "component": "checkField",
+            "_label": "Pour counts within a quarter ounce",
+            "checked": true
+          },
+          "b": {
+            "component": "checkField",
+            "_label": "Garnish on every drink",
+            "checked": true
+          },
+          "c": {
+            "component": "checkField",
+            "_label": "Station clean at the end",
+            "checked": false
+          },
+          "d": {
+            "component": "checkField",
+            "_label": "Ticket read back to the guest",
+            "checked": true
+          }
+        }
+      },
+      "score": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "time": {
+            "component": "stat",
+            "_label": "Time",
+            "value": 402,
+            "format": "duration"
+          },
+          "limit": {
+            "component": "stat",
+            "_label": "Limit",
+            "value": 420,
+            "format": "duration"
+          },
+          "mark": {
+            "component": "stat",
+            "_label": "Score",
+            "value": 0.84,
+            "format": "percent",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the score",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.drinks.items",
+      "description": "Drinks: records { id, drink, glass, method, status, tone }"
+    },
+    {
+      "path": "children.steps.children",
+      "description": "Station checks"
+    },
+    {
+      "path": "children.score.children",
+      "description": "Time, limit, score"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the score"
+    }
+  ],
+  "summary": "A bartending practical: the drinks called, each one's build checked step by step, the time and the score",
+  "category": "forms",
+  "purposes": [
+    "score a bartending student's drink practical",
+    "check each cocktail build against the recipe",
+    "time a bartending practical against the limit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d21776f3450bd0647af73ee93dd490e48a570ebd37e963af0bca48dfa0f3e1ba"
+  }
+}

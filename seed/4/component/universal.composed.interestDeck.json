@@ -1,0 +1,169 @@
+{
+  "@part": {
+    "id": "52b4ab3e-023c-553f-90c7-62a80790ed63",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Interest deck · Tamsin 4-11H"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "7 owners · deck total 1.00000000"
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "1 owner in suspense",
+        "_text": "Ashby heirs: no signed division order, pay held."
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "owner": {
+            "_title": "Owner",
+            "field": "owner",
+            "width": "2fr"
+          },
+          "type": {
+            "_title": "Type",
+            "field": "type"
+          },
+          "decimal": {
+            "_title": "Decimal",
+            "field": "decimal"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "owner": "Redbank Energy",
+            "type": "Working",
+            "decimal": "0.79687500",
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "owner": "Lindell Mineral Trust",
+            "type": "Royalty",
+            "decimal": "0.00585938",
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "owner": "Ashby heirs",
+            "type": "Royalty",
+            "decimal": "0.01171875",
+            "status": "Suspense",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "owner": "Coyle, R.",
+            "type": "Overriding",
+            "decimal": "0.02500000",
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "owner": "State school lands",
+            "type": "Royalty",
+            "decimal": "0.07812500",
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "owner": "Other royalty owners (2)",
+            "type": "Royalty",
+            "decimal": "0.08242187",
+            "status": "Paid",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Release suspense",
+            "icon": "check"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Export the deck",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.alert",
+      "description": "A notice shown when it applies"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Owners: records { id, owner, type, decimal, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Export the deck"
+    }
+  ],
+  "summary": "A well's interest deck: each owner, interest type and decimal, pay status, and the decimals adding to one",
+  "category": "data",
+  "purposes": [
+    "list each owner's decimal interest in a well",
+    "check a well's interest deck adds to one",
+    "see owners in suspense on a well"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1800e7a13e3306d51c0121d92348540a6f1178599bc461582f3434e98b74da87"
+  }
+}

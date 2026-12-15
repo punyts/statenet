@@ -1,0 +1,223 @@
+{
+  "@part": {
+    "id": "5331a961-b1c9-5276-bdcc-451196977fd2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Dealer settlement · November"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "10 % commission on sales"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Floor sales",
+            "value": 10023.75,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Commission",
+            "value": 1002.38,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Rent",
+            "value": 1575,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "dealer": {
+            "_title": "Dealer",
+            "field": "dealer",
+            "width": "2fr"
+          },
+          "booth": {
+            "_title": "Booth",
+            "field": "booth"
+          },
+          "sales": {
+            "_title": "Sales",
+            "field": "sales",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "com": {
+            "_title": "Commission",
+            "field": "com",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "rent": {
+            "_title": "Rent",
+            "field": "rent",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "net": {
+            "_title": "Net",
+            "field": "net",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "dealer": "Old Mill Finds",
+            "booth": "A1",
+            "sales": 4210,
+            "com": 421,
+            "rent": 325,
+            "net": 3464,
+            "status": "Pay out",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "dealer": "Rust & Rose",
+            "booth": "A2",
+            "sales": 2875.5,
+            "com": 287.55,
+            "rent": 325,
+            "net": 2262.95,
+            "status": "Pay out",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "dealer": "Ladd Clocks",
+            "booth": "A5",
+            "sales": 940,
+            "com": 94,
+            "rent": 325,
+            "net": 521,
+            "status": "Pay out",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "dealer": "Mabry Books",
+            "booth": "B6",
+            "sales": 1388.25,
+            "com": 138.83,
+            "rent": 275,
+            "net": 974.42,
+            "status": "Pay out",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "dealer": "Gable Lamps",
+            "booth": "C6",
+            "sales": 610,
+            "com": 61,
+            "rent": 325,
+            "net": 224,
+            "status": "Pay out",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Pay the dealers",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Floor sales, Commission, Rent"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The dealers: records { id, dealer, booth, sales, com, rent, net, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Pay the dealers"
+    }
+  ],
+  "summary": "Each antique dealer's month: sales on the floor, the mall's commission, booth rent and the payout or balance due",
+  "category": "data",
+  "purposes": [
+    "settle each dealer's sales against booth rent",
+    "take a commission on dealer sales in a mall",
+    "pay antique dealers at month end"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e585a260e0661eca08f4f4bebe2bbdf534b8f33b186c7c5a54330b2d2c533ae4"
+  }
+}

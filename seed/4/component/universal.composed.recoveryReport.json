@@ -1,0 +1,194 @@
+{
+  "@part": {
+    "id": "c35f14c9-031c-5193-b293-125c72f2cbf7",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Case DR-2291 · 2 TB laptop drive"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Fault: read head failure · head swap in clean bench"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Recovered",
+            "value": 1.62,
+            "_unit": "TB"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Files",
+            "value": 184310
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Complete",
+            "value": 0.94,
+            "format": "percent",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "folders": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "folder": {
+            "_title": "Folder",
+            "field": "folder",
+            "width": "2fr"
+          },
+          "files": {
+            "_title": "Files",
+            "field": "files",
+            "format": "number",
+            "align": "end"
+          },
+          "size": {
+            "_title": "Size",
+            "field": "size"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "folder": "Documents",
+            "files": 12406,
+            "size": "18 GB",
+            "status": "Complete",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "folder": "Photos",
+            "files": 98220,
+            "size": "640 GB",
+            "status": "Complete",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "folder": "Accounting",
+            "files": 2210,
+            "size": "4 GB",
+            "status": "Complete",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "folder": "Video projects",
+            "files": 1874,
+            "size": "910 GB",
+            "status": "Partial, 6 % damaged",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "folder": "Mail archive",
+            "files": 1,
+            "size": "48 GB",
+            "status": "Damaged",
+            "tone": "danger"
+          }
+        ]
+      },
+      "deliver": {
+        "component": "descriptionList",
+        "record": {
+          "media": "New 4 TB external drive, encrypted",
+          "price": "$1,480.00",
+          "keep": "14 Jan, then wiped"
+        },
+        "items": {
+          "media": {
+            "_term": "Delivered on",
+            "field": "media"
+          },
+          "price": {
+            "_term": "Price",
+            "field": "price"
+          },
+          "keep": {
+            "_term": "Kept until",
+            "field": "keep"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the report",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.folders.items",
+      "description": "Folders: records { id, folder, files, size, status, tone }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the report"
+    }
+  ],
+  "summary": "A data recovery report: the drive and its fault, what was recovered by folder and how complete, and the delivery",
+  "category": "content",
+  "purposes": [
+    "report data recovered from a failed drive",
+    "list folders recovered by completeness",
+    "send a client the result of a data recovery"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6b59af5584a83f3163c4e0a2e149c1b10af95973ffea20642d3a5dea4c4303b7"
+  }
+}

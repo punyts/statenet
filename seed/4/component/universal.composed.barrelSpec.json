@@ -1,0 +1,143 @@
+{
+  "@part": {
+    "id": "b7446f50-63e1-5250-91a8-778cc91af06e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Order CB-414 · Harrow Creek Cellars"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "24 barrels · ship 15 Feb"
+          }
+        }
+      },
+      "spec": {
+        "component": "descriptionList",
+        "record": {
+          "oak": "American white, Missouri",
+          "seasoning": "36 months air-dried",
+          "size": "59 gal Bordeaux export",
+          "stave": "27 mm",
+          "toast": "Medium plus, 45 minutes",
+          "heads": "Toasted heads",
+          "hoops": "Galvanized, 8"
+        },
+        "items": {
+          "oak": {
+            "_term": "Oak",
+            "field": "oak"
+          },
+          "seasoning": {
+            "_term": "Seasoning",
+            "field": "seasoning"
+          },
+          "size": {
+            "_term": "Size",
+            "field": "size"
+          },
+          "stave": {
+            "_term": "Stave",
+            "field": "stave"
+          },
+          "toast": {
+            "_term": "Toast",
+            "field": "toast"
+          },
+          "heads": {
+            "_term": "Heads",
+            "field": "heads"
+          },
+          "hoops": {
+            "_term": "Hoops",
+            "field": "hoops"
+          }
+        }
+      },
+      "price": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "each": {
+            "component": "stat",
+            "_label": "Each",
+            "value": 685,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "total": {
+            "component": "stat",
+            "_label": "Order",
+            "value": 16440,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "confirm": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Confirm the order",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.spec.record",
+      "description": "The barrel"
+    },
+    {
+      "path": "children.price.children",
+      "description": "Price each and in all"
+    },
+    {
+      "path": "children.actions.children.confirm.on.press",
+      "description": "Confirm the order"
+    }
+  ],
+  "summary": "The specification of an oak barrel order: oak, seasoning, size, toast and the head, for one cooperage order",
+  "category": "content",
+  "purposes": [
+    "read the specification of an oak barrel",
+    "check oak seasoning and toast on a barrel order",
+    "confirm barrel size and heads with a winery"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:16ddde80f3a48179796816cbba4352738a6454956b06021995438c5c0529a6e7"
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "@part": {
+    "id": "dc8a3662-52e7-5c2d-a809-f2f79c515721",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Fleet · Pine Lake dock"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Saturday · 14 boats"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "o": {
+            "component": "stat",
+            "_label": "Out",
+            "value": 9
+          },
+          "r": {
+            "component": "stat",
+            "_label": "Ready",
+            "value": 4
+          },
+          "l": {
+            "component": "stat",
+            "_label": "Overdue",
+            "value": 1
+          },
+          "t": {
+            "component": "stat",
+            "_label": "Takings today",
+            "value": 2860,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "board": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "a": {
+            "component": "card",
+            "_title": "Pontoon 1",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "s": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Out · Harlan party · back 2:00"
+              }
+            }
+          },
+          "b": {
+            "component": "card",
+            "_title": "Pontoon 2",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "s": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Ready"
+              }
+            }
+          },
+          "c": {
+            "component": "card",
+            "_title": "Ski boat 1",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "s": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Overdue 25 min · K. Dunn"
+              }
+            }
+          },
+          "d": {
+            "component": "card",
+            "_title": "Kayak 3",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "s": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Out · back 1:30"
+              }
+            }
+          },
+          "e": {
+            "component": "card",
+            "_title": "Kayak 4",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "s": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Ready"
+              }
+            }
+          },
+          "f": {
+            "component": "card",
+            "_title": "Fishing boat 2",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "s": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Out · back 4:00"
+              }
+            }
+          },
+          "g": {
+            "component": "card",
+            "_title": "Paddleboard 1",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "s": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Ready"
+              }
+            }
+          },
+          "h": {
+            "component": "card",
+            "_title": "Canoe 2",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "s": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Fuel and clean"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "call": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Call the overdue renter",
+            "icon": "phone"
+          },
+          "out": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send a boat out",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Out, ready, overdue and takings"
+    },
+    {
+      "path": "children.board.children",
+      "description": "The boats"
+    },
+    {
+      "path": "children.actions.children.out.on.press",
+      "description": "Send a boat out"
+    }
+  ],
+  "summary": "A boat rental's fleet board: each boat out, due back or ready, with the renter and time left, and today's takings",
+  "category": "data",
+  "purposes": [
+    "see which rental boats are out and due back",
+    "find a rental boat ready for the next customer",
+    "catch rental boats overdue at the dock"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:af0371bcd7ecc6c9b795ebeb2424eb685568dc5e8bcfb2dcafcdef000f8b7f1f"
+  }
+}

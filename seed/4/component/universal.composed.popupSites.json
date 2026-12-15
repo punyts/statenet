@@ -1,0 +1,230 @@
+{
+  "@part": {
+    "id": "957899d4-6f83-582c-afc9-7f1e83ac5fc0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Pop-up sites"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Holiday and Halloween seasons"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "season": {
+            "component": "selectField",
+            "_label": "Season",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "a": {
+                "_label": "Halloween"
+              },
+              "b": {
+                "_label": "Holiday"
+              },
+              "c": {
+                "_label": "Spring"
+              }
+            },
+            "value": "b",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Sites",
+            "value": 4
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Rent",
+            "value": 61400,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Sq ft",
+            "value": 30400
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "site": {
+            "_title": "Site",
+            "field": "site",
+            "width": "2fr"
+          },
+          "season": {
+            "_title": "Season",
+            "field": "season"
+          },
+          "sqft": {
+            "_title": "Sq ft",
+            "field": "sqft",
+            "format": "number",
+            "align": "end"
+          },
+          "rent": {
+            "_title": "Rent",
+            "field": "rent",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "dates": {
+            "_title": "Lease",
+            "field": "dates"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "site": "Westgate Mall, unit 118",
+            "season": "Holiday",
+            "sqft": 6200,
+            "rent": 18600,
+            "dates": "1 Nov – 5 Jan",
+            "status": "Signed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "site": "Old Navy box, Route 9",
+            "season": "Holiday",
+            "sqft": 14000,
+            "rent": 22400,
+            "dates": "1 Nov – 31 Dec",
+            "status": "Signed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "site": "Riverside Plaza, unit 4",
+            "season": "Holiday",
+            "sqft": 4200,
+            "rent": 9800,
+            "dates": "15 Nov – 31 Dec",
+            "status": "Keys due",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "site": "Cedar Crossing, end cap",
+            "season": "Holiday",
+            "sqft": 6000,
+            "rent": 10600,
+            "dates": "20 Nov – 2 Jan",
+            "status": "Draft lease",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a site",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Sites, Rent, Sq ft"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The sites: records { id, site, season, sqft, rent, dates, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Add a site"
+    }
+  ],
+  "summary": "Pop-up store sites by season: the space, size, rent, lease dates and the state of each lease",
+  "category": "data",
+  "purposes": [
+    "track pop-up store sites by season",
+    "compare rent on temporary retail spaces",
+    "see lease dates for seasonal shops"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2fa1553ee3ca51aeb17455e738f26e0383ebd28c86777de3dfbe0d34da759a12"
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "@part": {
+    "id": "6990a9ae-a2da-5b58-96de-1878fa5ee880",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Magazine M-2 · Route 9 warehouse"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Limit 1,000 lb net explosive weight"
+          }
+        }
+      },
+      "when": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "date": {
+            "component": "textField",
+            "_label": "Date",
+            "value": "29 Jun"
+          },
+          "stand": {
+            "component": "selectField",
+            "_label": "Stand",
+            "options": {
+              "a": {
+                "_label": "Stand 4 · Hwy 50"
+              },
+              "b": {
+                "_label": "Stand 7 · Mill Rd"
+              },
+              "c": {
+                "_label": "Return to warehouse"
+              }
+            },
+            "value": "a"
+          },
+          "by": {
+            "component": "textField",
+            "_label": "Moved by",
+            "value": "R. Tate"
+          }
+        }
+      },
+      "lines": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "dir": {
+            "_title": "In or out",
+            "field": "dir"
+          },
+          "cases": {
+            "_title": "Cases",
+            "field": "cases",
+            "format": "number",
+            "align": "end"
+          },
+          "lb": {
+            "_title": "Net lb a case",
+            "field": "lb",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "1.4G 500-gram cakes",
+            "dir": "Out",
+            "cases": 24,
+            "lb": 18
+          },
+          {
+            "id": "r2",
+            "item": "1.4G fountains, assorted",
+            "dir": "Out",
+            "cases": 40,
+            "lb": 6.5
+          },
+          {
+            "id": "r3",
+            "item": "1.4G reloadable shells",
+            "dir": "Out",
+            "cases": 12,
+            "lb": 9.6
+          },
+          {
+            "id": "r4",
+            "item": "1.4G sparklers, case",
+            "dir": "In",
+            "cases": 30,
+            "lb": 2.2
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Change",
+            "value": -741.2,
+            "_unit": "lb"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "In the magazine",
+            "value": 612.4,
+            "_unit": "lb"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Room to limit",
+            "value": 387.6,
+            "_unit": "lb"
+          }
+        }
+      },
+      "ok": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "Under the limit",
+        "_text": "The magazine stays under 1,000 lb after this move."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record the move"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.lines.items",
+      "description": "Items moved: records { id, item, dir, cases, lb }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Change, in the magazine, room"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Record the move"
+    }
+  ],
+  "summary": "A fireworks magazine log: cases moved in and out by item and stand, with the net explosive weight against the limit",
+  "category": "forms",
+  "purposes": [
+    "log consumer fireworks into and out of storage",
+    "keep net explosive weight under the magazine limit",
+    "record cases moved to each fireworks stand"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:40d321fbfad3cd15c549d84468153e34a14544af80157a7fb800bf7416ea8fa4"
+  }
+}

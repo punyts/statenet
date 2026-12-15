@@ -1,0 +1,198 @@
+{
+  "@part": {
+    "id": "6d961f12-94eb-52ae-b4df-5507dc6922fd",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Ewe 2204 · jug 7"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Lambed 22 Mar, 03:40 · Rambouillet × Suffolk"
+          }
+        }
+      },
+      "ewe": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "ewe": {
+            "component": "textField",
+            "_label": "Ewe tag",
+            "value": "2204"
+          },
+          "jug": {
+            "component": "selectField",
+            "_label": "Jug",
+            "options": {
+              "j6": {
+                "_label": "Jug 6"
+              },
+              "j7": {
+                "_label": "Jug 7"
+              },
+              "j8": {
+                "_label": "Jug 8"
+              }
+            },
+            "value": "j7"
+          },
+          "help": {
+            "component": "selectField",
+            "_label": "Help",
+            "options": {
+              "none": {
+                "_label": "None"
+              },
+              "pulled": {
+                "_label": "Pulled"
+              },
+              "grafted": {
+                "_label": "Grafted"
+              }
+            },
+            "value": "pulled"
+          }
+        }
+      },
+      "lambs": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tag": {
+            "_title": "Tag",
+            "field": "tag"
+          },
+          "sex": {
+            "_title": "Sex",
+            "field": "sex"
+          },
+          "wt": {
+            "_title": "Weight, lb",
+            "field": "wt",
+            "format": "number",
+            "align": "end"
+          },
+          "note": {
+            "_title": "Note",
+            "field": "note",
+            "width": "2fr"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tag": "26-118",
+            "sex": "Ewe",
+            "wt": 11.2,
+            "note": "Up and sucking"
+          },
+          {
+            "id": "r2",
+            "tag": "26-119",
+            "sex": "Ram",
+            "wt": 12.6,
+            "note": "Leg back, pulled"
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "born": {
+            "component": "stat",
+            "_label": "Born",
+            "value": 2
+          },
+          "alive": {
+            "component": "stat",
+            "_label": "Alive",
+            "value": 2
+          },
+          "wt": {
+            "component": "stat",
+            "_label": "Total birth weight",
+            "value": 23.8,
+            "_unit": "lb",
+            "fractionDigits": 1
+          }
+        }
+      },
+      "notes": {
+        "component": "textareaField",
+        "_label": "Notes",
+        "rows": 2,
+        "value": "Iodine on navels; colostrum checked."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the lambing"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.ewe.children",
+      "description": "Ewe, jug and help"
+    },
+    {
+      "path": "children.lambs.items",
+      "description": "Lambs: records { id, tag, sex, wt, note }"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the lambing"
+    }
+  ],
+  "summary": "A ewe's lambing in the shed: the jug, the lambs born with sex, weight and tag, and any help given",
+  "category": "forms",
+  "purposes": [
+    "record a ewe lambing in the jug",
+    "tag and weigh newborn lambs",
+    "note assisted births and mothering up"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:654f26b9f7096fe22d01c4aa1c04f0ef5b546c0fcba694ca7a7efc14cf930722"
+  }
+}

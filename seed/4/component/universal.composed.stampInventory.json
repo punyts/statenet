@@ -1,0 +1,186 @@
+{
+  "@part": {
+    "id": "3df8d9a4-6a4d-53ff-a07f-406a5ce46c40",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Tax stamps on hand"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Counted 14 Dec · stamping room"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Stamps",
+            "value": 186000
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Value",
+            "value": 241380,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "stamp": {
+            "_title": "Stamp",
+            "field": "stamp",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "State",
+            "field": "state"
+          },
+          "onHand": {
+            "_title": "On hand",
+            "field": "onHand",
+            "format": "number",
+            "align": "end"
+          },
+          "value": {
+            "_title": "Value",
+            "field": "value",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "reorder": {
+            "_title": "Reorder at",
+            "field": "reorder"
+          },
+          "status": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "stamp": "20-pack",
+            "state": "Ohio",
+            "onHand": 84000,
+            "value": 134400,
+            "reorder": "30,000",
+            "status": "Enough",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "stamp": "20-pack",
+            "state": "Indiana",
+            "onHand": 61000,
+            "value": 60390,
+            "reorder": "30,000",
+            "status": "Enough",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "stamp": "25-pack",
+            "state": "Ohio",
+            "onHand": 9000,
+            "value": 18000,
+            "reorder": "10,000",
+            "status": "Reorder",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "stamp": "20-pack",
+            "state": "Kentucky",
+            "onHand": 32000,
+            "value": 28590,
+            "reorder": "40,000",
+            "status": "Reorder",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Order stamps",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Stamps, Value"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The stamps: records { id, stamp, state, onHand, value, reorder, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Order stamps"
+    }
+  ],
+  "summary": "Cigarette tax stamps on hand by state and denomination, their value and when to reorder",
+  "category": "data",
+  "purposes": [
+    "count cigarette tax stamps on hand by state",
+    "reorder tax stamps before they run out",
+    "value the tax stamps a wholesaler holds"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1f31e0ccebea4851943754e84a25ef2ca312528aba6a7c347082ac0fd6c28c44"
+  }
+}

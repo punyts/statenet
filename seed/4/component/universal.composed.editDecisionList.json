@@ -1,0 +1,179 @@
+{
+  "@part": {
+    "id": "0ea25962-9340-553e-a1a2-7218f4359af8",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Harbor Lights · reel 2, cut 4"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Picture lock 12 Dec · 23.976 fps"
+          }
+        }
+      },
+      "events": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ev": {
+            "_title": "Event",
+            "field": "ev"
+          },
+          "src": {
+            "_title": "Source",
+            "field": "src"
+          },
+          "tr": {
+            "_title": "Trans",
+            "field": "tr"
+          },
+          "srcIn": {
+            "_title": "Source in",
+            "field": "srcIn"
+          },
+          "srcOut": {
+            "_title": "Source out",
+            "field": "srcOut"
+          },
+          "recIn": {
+            "_title": "Record in",
+            "field": "recIn"
+          },
+          "recOut": {
+            "_title": "Record out",
+            "field": "recOut"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ev": "001",
+            "src": "A014C003",
+            "tr": "Cut",
+            "srcIn": "14:22:10:04",
+            "srcOut": "14:22:16:11",
+            "recIn": "01:00:00:00",
+            "recOut": "01:00:06:07"
+          },
+          {
+            "id": "r2",
+            "ev": "002",
+            "src": "B009C011",
+            "tr": "Cut",
+            "srcIn": "09:41:02:18",
+            "srcOut": "09:41:05:00",
+            "recIn": "01:00:06:07",
+            "recOut": "01:00:08:13"
+          },
+          {
+            "id": "r3",
+            "ev": "003",
+            "src": "A014C005",
+            "tr": "Dissolve 24",
+            "srcIn": "14:30:44:00",
+            "srcOut": "14:30:52:12",
+            "recIn": "01:00:08:13",
+            "recOut": "01:00:17:01"
+          },
+          {
+            "id": "r4",
+            "ev": "004",
+            "src": "C002C001",
+            "tr": "Cut",
+            "srcIn": "16:05:19:09",
+            "srcOut": "16:05:21:20",
+            "recIn": "01:00:17:01",
+            "recOut": "01:00:19:12"
+          },
+          {
+            "id": "r5",
+            "ev": "005",
+            "src": "A015C002",
+            "tr": "Cut",
+            "srcIn": "15:02:33:15",
+            "srcOut": "15:02:41:03",
+            "recIn": "01:00:19:12",
+            "recOut": "01:00:27:00"
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Events",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Reel length",
+            "value": 27,
+            "_unit": "s"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Export the EDL",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.events.items",
+      "description": "Events: records { id, ev, src, tr, srcIn, srcOut, recIn, recOut }"
+    },
+    {
+      "path": "children.actions.children.export.on.press",
+      "description": "Export the EDL"
+    }
+  ],
+  "summary": "An edit decision list: each event with its source reel, transition and source and record timecodes",
+  "category": "content",
+  "purposes": [
+    "read an edit decision list of a cut",
+    "list source and record timecodes per edit",
+    "hand a conform list to the online editor"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:64768bcfcbf6b18eb407025c394a56d679c90a3f807a2cdb344cf123850dcc35"
+  }
+}

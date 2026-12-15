@@ -1,0 +1,231 @@
+{
+  "@part": {
+    "id": "b5317f25-4ca0-5d49-ab41-cc65e01440e0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Lesson records · Juniper room"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Primary · ages 3 to 6 · 22 children"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "child": {
+            "component": "selectField",
+            "_label": "Child",
+            "options": {
+              "all": {
+                "_label": "All children"
+              },
+              "ea": {
+                "_label": "Eliza A."
+              },
+              "mb": {
+                "_label": "Mateo B."
+              },
+              "sc": {
+                "_label": "Sofia C."
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "area": {
+            "component": "selectField",
+            "_label": "Area",
+            "options": {
+              "all": {
+                "_label": "All areas"
+              },
+              "pl": {
+                "_label": "Practical life"
+              },
+              "se": {
+                "_label": "Sensorial"
+              },
+              "la": {
+                "_label": "Language"
+              },
+              "ma": {
+                "_label": "Math"
+              },
+              "cu": {
+                "_label": "Culture"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "child": {
+            "_title": "Child",
+            "field": "child"
+          },
+          "area": {
+            "_title": "Area",
+            "field": "area"
+          },
+          "lesson": {
+            "_title": "Lesson",
+            "field": "lesson",
+            "width": "2fr"
+          },
+          "presented": {
+            "_title": "Presented",
+            "field": "presented"
+          },
+          "state": {
+            "_title": "Progress",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "child": "Eliza A.",
+            "area": "Math",
+            "lesson": "Golden beads, addition",
+            "presented": "7 Dec",
+            "status": "Practising",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "child": "Eliza A.",
+            "area": "Language",
+            "lesson": "Sandpaper letters, set 3",
+            "presented": "2 Dec",
+            "status": "Mastered",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "child": "Mateo B.",
+            "area": "Sensorial",
+            "lesson": "Pink tower",
+            "presented": "30 Nov",
+            "status": "Mastered",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "child": "Mateo B.",
+            "area": "Practical life",
+            "lesson": "Pouring water",
+            "presented": "11 Dec",
+            "status": "Presented",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "child": "Sofia C.",
+            "area": "Culture",
+            "lesson": "Land and water forms",
+            "presented": "9 Dec",
+            "status": "Practising",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "child": "Sofia C.",
+            "area": "Math",
+            "lesson": "Teen boards",
+            "presented": "14 Dec",
+            "status": "Presented",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record a lesson",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Lessons: records { id, child, area, lesson, presented, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Record a lesson"
+    }
+  ],
+  "summary": "Montessori lesson records: each lesson presented to a child by area, and whether it is practised or mastered",
+  "category": "data",
+  "purposes": [
+    "record Montessori lessons presented to each child",
+    "see a child's progress through each Montessori area",
+    "plan the next lesson in a Montessori area"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b0755abfb448a8309fdd7f217604206246e4680b495101578a001d7b5071c248"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "@part": {
+    "id": "b0f2401d-3ceb-5ca5-8968-62080ddfea24",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Division order · Tamsin 4-11H"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Operator Redbank Energy · effective first sales"
+          }
+        }
+      },
+      "well": {
+        "component": "descriptionList",
+        "record": {
+          "well": "Tamsin 4-11H",
+          "unit": "Sec 4 and 11, 1,280 ac",
+          "county": "Corwin",
+          "product": "Oil and gas"
+        },
+        "items": {
+          "well": {
+            "_term": "Well",
+            "field": "well"
+          },
+          "unit": {
+            "_term": "Unit",
+            "field": "unit"
+          },
+          "county": {
+            "_term": "County",
+            "field": "county"
+          },
+          "product": {
+            "_term": "Product",
+            "field": "product"
+          }
+        }
+      },
+      "calc": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "step": {
+            "_title": "Step",
+            "field": "step"
+          },
+          "value": {
+            "_title": "Value",
+            "field": "value"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "step": "Net mineral acres",
+            "value": "40.00"
+          },
+          {
+            "id": "r2",
+            "step": "Unit acres",
+            "value": "1,280"
+          },
+          {
+            "id": "r3",
+            "step": "Royalty",
+            "value": "3/16"
+          },
+          {
+            "id": "r4",
+            "step": "Decimal interest",
+            "value": "0.00585938"
+          }
+        ]
+      },
+      "owner": {
+        "component": "descriptionList",
+        "record": {
+          "owner": "Lindell Mineral Trust",
+          "type": "Royalty",
+          "taxId": "On file"
+        },
+        "items": {
+          "owner": {
+            "_term": "Owner",
+            "field": "owner"
+          },
+          "type": {
+            "_term": "Interest",
+            "field": "type"
+          },
+          "taxId": {
+            "_term": "Tax ID",
+            "field": "taxId"
+          }
+        }
+      },
+      "terms": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "The owner certifies the interest above and agrees the operator may pay on it. Pay is held until this order is signed and returned."
+      },
+      "sign": {
+        "component": "textField",
+        "_label": "Signed by",
+        "value": ""
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send for signature",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calc.items",
+      "description": "How the decimal is figured: records { id, step, value }"
+    },
+    {
+      "path": "children.owner.record",
+      "description": "The owner"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send for signature"
+    }
+  ],
+  "summary": "An oil and gas division order: the well, the owner's decimal interest and how it is figured, to sign and return",
+  "category": "content",
+  "purposes": [
+    "prepare a division order for a royalty owner",
+    "show how a decimal interest in a well is figured",
+    "get a mineral owner to sign a division order"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7625b1bcba1f040c05fa9a872a63747ea10c202dbb3c3ff134e0f53f6d9d00eb"
+  }
+}

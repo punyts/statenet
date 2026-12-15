@@ -1,0 +1,193 @@
+{
+  "@part": {
+    "id": "b8b33e64-fa4f-5479-a0b4-0281d4edbe17",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "TAB report · RTU-2"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Bellmont offices floor 2 · 9 Dec · balancer A. Nguyen"
+          }
+        }
+      },
+      "unit": {
+        "component": "descriptionList",
+        "record": {
+          "fan": "1,160 rpm",
+          "supply": "1,420 cfm of 1,500 design",
+          "ext": "0.82 in w.c.",
+          "amps": "6.4 A of 7.6 FLA"
+        },
+        "items": {
+          "fan": {
+            "_term": "Fan",
+            "field": "fan"
+          },
+          "supply": {
+            "_term": "Supply total",
+            "field": "supply"
+          },
+          "ext": {
+            "_term": "External static",
+            "field": "ext"
+          },
+          "amps": {
+            "_term": "Motor amps",
+            "field": "amps"
+          }
+        }
+      },
+      "outlets": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "outlet": {
+            "_title": "Outlet",
+            "field": "outlet"
+          },
+          "room": {
+            "_title": "Room",
+            "field": "room"
+          },
+          "design": {
+            "_title": "Design cfm",
+            "field": "design",
+            "format": "number",
+            "align": "end"
+          },
+          "meas": {
+            "_title": "Measured",
+            "field": "meas",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "outlet": "S-1",
+            "room": "Office A",
+            "design": 220,
+            "meas": 210,
+            "status": "Within 10%",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "outlet": "S-2",
+            "room": "Office B",
+            "design": 220,
+            "meas": 180,
+            "status": "Low",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "outlet": "S-3",
+            "room": "Conference",
+            "design": 250,
+            "meas": 260,
+            "status": "Within 10%",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "outlet": "S-4",
+            "room": "Conference",
+            "design": 250,
+            "meas": 250,
+            "status": "Within 10%",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "outlet": "S-5",
+            "room": "Open office",
+            "design": 280,
+            "meas": 300,
+            "status": "Within 10%",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "outlet": "S-6",
+            "room": "Open office",
+            "design": 280,
+            "meas": 240,
+            "status": "Low",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the report",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.unit.record",
+      "description": "The unit readings"
+    },
+    {
+      "path": "children.outlets.items",
+      "description": "Outlets: records { id, outlet, room, design, meas, status, tone }"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print the report"
+    }
+  ],
+  "summary": "The test and balance report of an air system: each outlet's design and measured airflow, and the unit's readings",
+  "category": "content",
+  "purposes": [
+    "read a test and balance airflow report",
+    "compare measured cfm to design by outlet",
+    "record rooftop unit readings for a report"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:56d11ee0f2b528875aab0d0023eaa6baada52f8d964c7eeba191e7497284a873"
+  }
+}

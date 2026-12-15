@@ -1,0 +1,233 @@
+{
+  "@part": {
+    "id": "ef970b15-7212-5a8c-9bf2-4f98e94f3a86",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Order R-77 · Harlow medallion"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "For the Pembroke dining room"
+          }
+        }
+      },
+      "design": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Design",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 560,
+              "height": 380
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "rug": {
+                "component": "rect",
+                "x": 40,
+                "y": 30,
+                "width": 480,
+                "height": 300,
+                "fill": "{color.danger.soft}",
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2
+              },
+              "border": {
+                "component": "rect",
+                "x": 70,
+                "y": 60,
+                "width": 420,
+                "height": 240,
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 6
+              },
+              "field": {
+                "component": "rect",
+                "x": 90,
+                "y": 80,
+                "width": 380,
+                "height": 200,
+                "fill": "{color.info.soft}",
+                "stroke": "transparent"
+              },
+              "med": {
+                "component": "circle",
+                "cx": 280,
+                "cy": 180,
+                "r": 70,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 3
+              },
+              "core": {
+                "component": "circle",
+                "cx": 280,
+                "cy": 180,
+                "r": 28,
+                "fill": "{color.danger.soft}",
+                "stroke": "{color.danger.base}",
+                "strokeWidth": 2
+              },
+              "c1": {
+                "component": "circle",
+                "cx": 120,
+                "cy": 110,
+                "r": 16,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "c2": {
+                "component": "circle",
+                "cx": 440,
+                "cy": 110,
+                "r": 16,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "c3": {
+                "component": "circle",
+                "cx": 120,
+                "cy": 250,
+                "r": 16,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "c4": {
+                "component": "circle",
+                "cx": 440,
+                "cy": 250,
+                "r": 16,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "la": {
+                "component": "drawText",
+                "x": 55,
+                "y": 50,
+                "_text": "A",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "lb": {
+                "component": "drawText",
+                "x": 78,
+                "y": 72,
+                "_text": "B",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "lc": {
+                "component": "drawText",
+                "x": 180,
+                "y": 110,
+                "_text": "C",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "ld": {
+                "component": "drawText",
+                "x": 274,
+                "y": 136,
+                "_text": "D",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "le": {
+                "component": "drawText",
+                "x": 274,
+                "y": 185,
+                "_text": "E",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "lf": {
+                "component": "drawText",
+                "x": 115,
+                "y": 114,
+                "_text": "F",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "w": {
+                "component": "drawText",
+                "x": 280,
+                "y": 360,
+                "_text": "8 × 5 ft · 6 colours",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send for approval",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.design.children.plan.children",
+      "description": "The design"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send for approval"
+    }
+  ],
+  "summary": "A rug design with its colours by letter: border, field, medallion and corners, and the finished size",
+  "category": "graphics",
+  "purposes": [
+    "draw a hand-tufted rug design",
+    "mark yarn colours on a rug by letter",
+    "confirm a rug design and size with a client"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:675eb14fa0be0cceaddabdf6925a072aacbfe3a65c0c9d4dfb528cfd8cb53ab3"
+  }
+}

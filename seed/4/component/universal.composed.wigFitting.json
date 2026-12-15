@@ -1,0 +1,211 @@
+{
+  "@part": {
+    "id": "074ba1f9-215c-50e8-b123-80d5fa06dbe4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Fitting · D. Whitcomb"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Second fitting · referral from Dr. Hale"
+          }
+        }
+      },
+      "measure": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "circ": {
+            "component": "numberField",
+            "_label": "Circumference, in",
+            "value": 21.75,
+            "step": 0.25
+          },
+          "front": {
+            "component": "numberField",
+            "_label": "Front to nape, in",
+            "value": 14,
+            "step": 0.25
+          },
+          "across": {
+            "component": "numberField",
+            "_label": "Ear to ear across forehead, in",
+            "value": 12.5,
+            "step": 0.25
+          },
+          "over": {
+            "component": "numberField",
+            "_label": "Ear to ear over top, in",
+            "value": 13.25,
+            "step": 0.25
+          },
+          "temple": {
+            "component": "numberField",
+            "_label": "Temple to temple, in",
+            "value": 15,
+            "step": 0.25
+          },
+          "nape": {
+            "component": "numberField",
+            "_label": "Nape width, in",
+            "value": 5,
+            "step": 0.25
+          }
+        }
+      },
+      "order": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "cap": {
+            "component": "selectField",
+            "_label": "Cap size",
+            "options": {
+              "pet": {
+                "_label": "Petite"
+              },
+              "avg": {
+                "_label": "Average"
+              },
+              "large": {
+                "_label": "Large"
+              }
+            },
+            "value": "avg"
+          },
+          "base": {
+            "component": "selectField",
+            "_label": "Base",
+            "options": {
+              "mono": {
+                "_label": "Monofilament"
+              },
+              "lace": {
+                "_label": "Lace front"
+              },
+              "skin": {
+                "_label": "Skin"
+              }
+            },
+            "value": "mono"
+          },
+          "hair": {
+            "component": "selectField",
+            "_label": "Hair",
+            "options": {
+              "human": {
+                "_label": "Human"
+              },
+              "syn": {
+                "_label": "Heat-friendly synthetic"
+              }
+            },
+            "value": "human"
+          }
+        }
+      },
+      "look": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "color": {
+            "component": "textField",
+            "_label": "Colour",
+            "value": "Ash brown 8A, light root"
+          },
+          "length": {
+            "component": "numberField",
+            "_label": "Length, in",
+            "value": 12
+          }
+        }
+      },
+      "med": {
+        "component": "checkField",
+        "_label": "Cranial prosthesis letter for insurance",
+        "checked": true
+      },
+      "notes": {
+        "component": "textareaField",
+        "_label": "Notes",
+        "rows": 3,
+        "value": "Prefers a side part on the left; sensitive scalp, use a silicone grip band."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "order": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Place the order"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.measure.children",
+      "description": "The head measurements"
+    },
+    {
+      "path": "children.order.children",
+      "description": "Cap, base and hair"
+    },
+    {
+      "path": "children.actions.children.order.on.press",
+      "description": "Place the order"
+    }
+  ],
+  "summary": "A wig or hair system fitting: head measurements, cap size and base, hair, colour and length, and the medical letter",
+  "category": "forms",
+  "purposes": [
+    "measure a head for a wig or hair system",
+    "record cap size and base for a hair system order",
+    "write a fitting for a cranial prosthesis"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:124d661f56f7a8ad50a4269f1c13ed1f1c922928edc9749bc22b73eb72d704a8"
+  }
+}

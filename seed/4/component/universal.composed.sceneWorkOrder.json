@@ -1,0 +1,187 @@
+{
+  "@part": {
+    "id": "0e595245-380b-5262-a83b-721c3819b1f1",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Work order SC-0291"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Residence · released by the investigator today 10:20"
+          }
+        }
+      },
+      "scene": {
+        "component": "descriptionList",
+        "record": {
+          "who": "Property owner",
+          "access": "Lockbox, code with dispatch",
+          "insurance": "Homeowner policy, claim opened"
+        },
+        "items": {
+          "who": {
+            "_term": "Requested by",
+            "field": "who"
+          },
+          "access": {
+            "_term": "Access",
+            "field": "access"
+          },
+          "insurance": {
+            "_term": "Insurance",
+            "field": "insurance"
+          }
+        }
+      },
+      "areas": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "area": {
+            "_title": "Area",
+            "field": "area"
+          },
+          "surface": {
+            "_title": "Surface",
+            "field": "surface"
+          },
+          "action": {
+            "_title": "Action",
+            "field": "action"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "area": "Hall",
+            "surface": "Carpet and pad",
+            "action": "Remove and bag"
+          },
+          {
+            "id": "r2",
+            "area": "Hall",
+            "surface": "Subfloor",
+            "action": "Clean, test, seal"
+          },
+          {
+            "id": "r3",
+            "area": "Bathroom",
+            "surface": "Tile, grout",
+            "action": "Clean and disinfect"
+          },
+          {
+            "id": "r4",
+            "area": "Bedroom door",
+            "surface": "Painted wood",
+            "action": "Clean and disinfect"
+          }
+        ]
+      },
+      "ppe": {
+        "component": "card",
+        "_title": "Protective gear",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "a": {
+            "component": "checkField",
+            "_label": "Tyvek suits, double gloves",
+            "checked": true
+          },
+          "b": {
+            "component": "checkField",
+            "_label": "Full-face respirators, P100",
+            "checked": true
+          },
+          "c": {
+            "component": "checkField",
+            "_label": "Boot covers",
+            "checked": true
+          }
+        }
+      },
+      "waste": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "b": {
+            "component": "stat",
+            "_label": "Biohazard boxes",
+            "value": 6
+          },
+          "h": {
+            "component": "stat",
+            "_label": "Crew hours",
+            "value": 14
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Mark the scene cleared",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.areas.items",
+      "description": "Areas: records { id, area, surface, action }"
+    },
+    {
+      "path": "children.waste.children",
+      "description": "Boxes and hours"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Mark the scene cleared"
+    }
+  ],
+  "summary": "A trauma scene cleanup work order: the scene, the areas affected, the crew's steps, protective gear and waste",
+  "category": "content",
+  "purposes": [
+    "write up a biohazard scene cleanup work order",
+    "list affected areas and cleanup steps for a crew",
+    "record protective gear and biohazard waste boxes"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:40dbd2e5875ed9e19df4b7ba50a381b8f51d8566e8b86e69b5b18cf437e957f2"
+  }
+}

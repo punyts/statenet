@@ -1,0 +1,251 @@
+{
+  "@part": {
+    "id": "be53e039-5c91-5046-b5ea-4cfb39625a04",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Tour book · Fernway Analytics"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Thursday 2 pm · 3 buildings · 12–15,000 sf"
+          }
+        }
+      },
+      "stops": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "a": {
+            "component": "card",
+            "_title": "1 · 400 Ledger St",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "d": {
+                "component": "descriptionList",
+                "record": {
+                  "space": "Floor 4, 14,000 sf",
+                  "rent": "$38.50/sf full service",
+                  "ready": "Now"
+                },
+                "items": {
+                  "space": {
+                    "_term": "Space",
+                    "field": "space"
+                  },
+                  "rent": {
+                    "_term": "Asking",
+                    "field": "rent"
+                  },
+                  "ready": {
+                    "_term": "Ready",
+                    "field": "ready"
+                  }
+                }
+              },
+              "n": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Corner light, needs a new kitchen."
+              }
+            }
+          },
+          "b": {
+            "component": "card",
+            "_title": "2 · Mill Yard, Bldg C",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "d": {
+                "component": "descriptionList",
+                "record": {
+                  "space": "Floor 2, 12,600 sf",
+                  "rent": "$34.00/sf + electric",
+                  "ready": "June"
+                },
+                "items": {
+                  "space": {
+                    "_term": "Space",
+                    "field": "space"
+                  },
+                  "rent": {
+                    "_term": "Asking",
+                    "field": "rent"
+                  },
+                  "ready": {
+                    "_term": "Ready",
+                    "field": "ready"
+                  }
+                }
+              },
+              "n": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Open timber ceilings, 2 blocks from the train."
+              }
+            }
+          },
+          "c": {
+            "component": "card",
+            "_title": "3 · 18 Harbor Plaza",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "d": {
+                "component": "descriptionList",
+                "record": {
+                  "space": "Floor 9, 15,200 sf",
+                  "rent": "$42.00/sf full service",
+                  "ready": "Now"
+                },
+                "items": {
+                  "space": {
+                    "_term": "Space",
+                    "field": "space"
+                  },
+                  "rent": {
+                    "_term": "Asking",
+                    "field": "rent"
+                  },
+                  "ready": {
+                    "_term": "Ready",
+                    "field": "ready"
+                  }
+                }
+              },
+              "n": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Built-out, furniture can stay."
+              }
+            }
+          }
+        }
+      },
+      "compare": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "building": {
+            "_title": "Building",
+            "field": "building"
+          },
+          "sf": {
+            "_title": "Square feet",
+            "field": "sf",
+            "format": "number",
+            "align": "end"
+          },
+          "rent": {
+            "_title": "Rent per sf",
+            "field": "rent",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "annual": {
+            "_title": "First year rent",
+            "field": "annual",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "building": "400 Ledger St",
+            "sf": 14000,
+            "rent": 38.5,
+            "annual": 539000
+          },
+          {
+            "id": "r2",
+            "building": "Mill Yard, Bldg C",
+            "sf": 12600,
+            "rent": 34,
+            "annual": 428400
+          },
+          {
+            "id": "r3",
+            "building": "18 Harbor Plaza",
+            "sf": 15200,
+            "rent": 42,
+            "annual": 638400
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the tour book",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.stops.children",
+      "description": "The tour stops"
+    },
+    {
+      "path": "children.compare.items",
+      "description": "Buildings compared: records { id, building, sf, rent, annual }"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print the tour book"
+    }
+  ],
+  "summary": "A tenant rep broker's tour book: the buildings on a tour with the space, asking rent, and notes for each stop",
+  "category": "content",
+  "purposes": [
+    "put together an office space tour book",
+    "compare buildings on a tenant tour",
+    "note asking rent and space for each tour stop"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a301c48cc40d572b092b51593213abe64f08107c8d48ea3173a222617ec4f834"
+  }
+}

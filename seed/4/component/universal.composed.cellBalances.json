@@ -1,0 +1,209 @@
+{
+  "@part": {
+    "id": "2a0d7b5f-84b8-5ae5-a6c7-668a97b19315",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cell balances · Q3"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Granite Bay Captive, PCC"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Cells",
+            "value": 4
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Premium",
+            "value": 6240000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Capital",
+            "value": 3910000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "cell": {
+            "_title": "Cell",
+            "field": "cell",
+            "width": "2fr"
+          },
+          "owner": {
+            "_title": "Participant",
+            "field": "owner"
+          },
+          "premium": {
+            "_title": "Premium",
+            "field": "premium",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "paid": {
+            "_title": "Paid losses",
+            "field": "paid",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "reserve": {
+            "_title": "Reserves",
+            "field": "reserve",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "capital": {
+            "_title": "Capital",
+            "field": "capital",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "cell": "Cell A · workers' comp",
+            "owner": "Halden Foods",
+            "premium": 2100000,
+            "paid": 980000,
+            "reserve": 640000,
+            "capital": 1250000,
+            "status": "Above minimum",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "cell": "Cell B · auto",
+            "owner": "Ridge Drayage",
+            "premium": 1640000,
+            "paid": 1210000,
+            "reserve": 520000,
+            "capital": 410000,
+            "status": "Below minimum",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "cell": "Cell C · general liability",
+            "owner": "Mercer Homes",
+            "premium": 1300000,
+            "paid": 220000,
+            "reserve": 310000,
+            "capital": 1180000,
+            "status": "Above minimum",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "cell": "Cell D · medical stop-loss",
+            "owner": "Brightsmile Dental",
+            "premium": 1200000,
+            "paid": 690000,
+            "reserve": 280000,
+            "capital": 1070000,
+            "status": "Above minimum",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Call for capital",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Cells, Premium, Capital"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The cells: records { id, cell, owner, premium, paid, reserve, capital, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Call for capital"
+    }
+  ],
+  "summary": "Balances of each protected cell of a captive: premium, paid losses, reserves and capital against the minimum",
+  "category": "data",
+  "purposes": [
+    "see balances of each cell of a captive",
+    "check cell capital against its required minimum",
+    "report premium and losses by protected cell"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:85bb3d867bca3dabb0f8d882393c013cdcd5e9b43a27c77416f24e624205a16d"
+  }
+}

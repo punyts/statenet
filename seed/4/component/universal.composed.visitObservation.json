@@ -1,0 +1,154 @@
+{
+  "@part": {
+    "id": "b6cee493-15a7-5a5d-89ba-0f30f573e368",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Visit observation"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Case SV-3307 · Room 2 · monitor on duty"
+          }
+        }
+      },
+      "times": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "start": {
+            "component": "textField",
+            "_label": "Started",
+            "value": "10:02"
+          },
+          "end": {
+            "component": "textField",
+            "_label": "Ended",
+            "value": "11:00"
+          },
+          "arrive": {
+            "component": "textField",
+            "_label": "Parent arrived",
+            "value": "9:55"
+          }
+        }
+      },
+      "present": {
+        "component": "card",
+        "_title": "Present",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "a": {
+            "component": "checkField",
+            "_label": "Visiting parent",
+            "checked": true
+          },
+          "b": {
+            "component": "checkField",
+            "_label": "Child",
+            "checked": true
+          },
+          "c": {
+            "component": "checkField",
+            "_label": "Other adult approved by the court",
+            "checked": false
+          }
+        }
+      },
+      "seen": {
+        "component": "textareaField",
+        "_label": "What the monitor saw",
+        "rows": 4,
+        "value": "Parent brought a puzzle and lunch. Child engaged and relaxed. Talk stayed on school and the puzzle."
+      },
+      "warnings": {
+        "component": "selectField",
+        "_label": "Warnings given",
+        "options": {
+          "none": {
+            "_label": "None"
+          },
+          "one": {
+            "_label": "One, redirected"
+          },
+          "ended": {
+            "_label": "Visit ended early"
+          }
+        },
+        "value": "none"
+      },
+      "ready": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Facts only",
+        "_text": "Write what was seen and heard. No opinions on custody."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the observation",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.seen",
+      "description": "The observation text"
+    },
+    {
+      "path": "children.warnings",
+      "description": "Warnings given"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the observation"
+    }
+  ],
+  "summary": "A supervised visit's observation for the court: who came, when, what the monitor saw, and any time the visit was stopped",
+  "category": "forms",
+  "purposes": [
+    "write up a supervised visit observation",
+    "record a parent and child visit for the court",
+    "note a warning or end to a supervised visit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:81db33f70a013d8e955fb5df91c2da03316fb71e8e58c6d22e1c697b0ae4d0f7"
+  }
+}

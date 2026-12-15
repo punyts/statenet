@@ -1,0 +1,228 @@
+{
+  "@part": {
+    "id": "c6fa1c28-84fb-597d-82d7-1bc30b49b8a1",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Bolts"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Thread & Thimble · 412 bolts"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "kind": {
+            "component": "selectField",
+            "_label": "Department",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "a": {
+                "_label": "Quilting cotton"
+              },
+              "b": {
+                "_label": "Apparel"
+              },
+              "c": {
+                "_label": "Home decor"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Bolts",
+            "value": 412
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Low",
+            "value": 23
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Yards on hand",
+            "value": 6180,
+            "_unit": "yd"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "fabric": {
+            "_title": "Fabric",
+            "field": "fabric",
+            "width": "2fr"
+          },
+          "bolt": {
+            "_title": "Bolt",
+            "field": "bolt"
+          },
+          "content": {
+            "_title": "Content",
+            "field": "content"
+          },
+          "yards": {
+            "_title": "Yards left",
+            "field": "yards",
+            "format": "number",
+            "align": "end"
+          },
+          "price": {
+            "_title": "Per yard",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "fabric": "Meadow calico, blue",
+            "bolt": "QC-1182",
+            "content": "100 % cotton",
+            "yards": 2.5,
+            "price": 11.99,
+            "status": "Low",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "fabric": "Linen blend, natural",
+            "bolt": "AP-0440",
+            "content": "55 % linen, 45 % rayon",
+            "yards": 14,
+            "price": 16.5,
+            "status": "In stock",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "fabric": "Canvas duck, olive",
+            "bolt": "HD-0310",
+            "content": "100 % cotton",
+            "yards": 0.75,
+            "price": 14.99,
+            "status": "Remnant",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "fabric": "Rayon challis, floral",
+            "bolt": "AP-0612",
+            "content": "100 % rayon",
+            "yards": 9,
+            "price": 12.99,
+            "status": "In stock",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Reorder low bolts",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Bolts, Low, Yards on hand"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The bolts: records { id, fabric, bolt, content, yards, price, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Reorder low bolts"
+    }
+  ],
+  "summary": "Fabric bolts in stock: content, yards left on each bolt, price per yard and the bolts running low",
+  "category": "data",
+  "purposes": [
+    "track yards left on each fabric bolt",
+    "reorder fabric bolts running low",
+    "find a fabric by fibre content and price"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9786136137fb03b293708e8e3fe2975dcc2936ff51da1eef90e4d5708859fad8"
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "@part": {
+    "id": "4ba8a932-a9ed-52eb-a698-6171b1cbf99f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Panel SG-31 · sunrise over hills"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "For the Ashby stair landing"
+          }
+        }
+      },
+      "cartoon": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Cartoon",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 420,
+              "height": 520
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "20rem"
+            },
+            "children": {
+              "sky": {
+                "component": "rect",
+                "x": 40,
+                "y": 20,
+                "width": 340,
+                "height": 460,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.text.base}",
+                "strokeWidth": 4
+              },
+              "sun": {
+                "component": "circle",
+                "cx": 290,
+                "cy": 120,
+                "r": 46,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.text.base}",
+                "strokeWidth": 3
+              },
+              "hillBack": {
+                "component": "path",
+                "d": "M40 300 Q130 230 220 285 Q300 220 380 265 L380 480 L40 480 Z",
+                "fill": "{color.success.soft}",
+                "stroke": "{color.text.base}",
+                "strokeWidth": 3
+              },
+              "hillFront": {
+                "component": "path",
+                "d": "M40 390 Q160 330 260 380 Q330 350 380 370 L380 480 L40 480 Z",
+                "fill": "{color.success.base}",
+                "stroke": "{color.text.base}",
+                "strokeWidth": 3
+              },
+              "lead1": {
+                "component": "line",
+                "points": [
+                  [
+                    40,
+                    180
+                  ],
+                  [
+                    244,
+                    120
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 3
+              },
+              "lead2": {
+                "component": "line",
+                "points": [
+                  [
+                    336,
+                    120
+                  ],
+                  [
+                    380,
+                    150
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 3
+              },
+              "lead3": {
+                "component": "line",
+                "points": [
+                  [
+                    150,
+                    20
+                  ],
+                  [
+                    186,
+                    137
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 3
+              },
+              "n1": {
+                "component": "drawText",
+                "x": 90,
+                "y": 80,
+                "_text": "1",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "n2": {
+                "component": "drawText",
+                "x": 250,
+                "y": 60,
+                "_text": "2",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "n3": {
+                "component": "drawText",
+                "x": 285,
+                "y": 125,
+                "_text": "3",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "n4": {
+                "component": "drawText",
+                "x": 90,
+                "y": 230,
+                "_text": "4",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "n5": {
+                "component": "drawText",
+                "x": 330,
+                "y": 210,
+                "_text": "5",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "n6": {
+                "component": "drawText",
+                "x": 120,
+                "y": 330,
+                "_text": "6",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "n7": {
+                "component": "drawText",
+                "x": 200,
+                "y": 440,
+                "_text": "7",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "size": {
+                "component": "drawText",
+                "x": 210,
+                "y": 505,
+                "_text": "24 × 36 in · 7 pieces",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "cut": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Make the cut list"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.cartoon.children.plan.children",
+      "description": "The cartoon"
+    },
+    {
+      "path": "children.actions.children.cut.on.press",
+      "description": "Make the cut list"
+    }
+  ],
+  "summary": "The full-size cartoon of a stained glass panel: the pieces numbered, the lead lines and the size",
+  "category": "graphics",
+  "purposes": [
+    "draw a stained glass panel cartoon",
+    "number the glass pieces of a panel",
+    "show lead lines before cutting glass"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:789f4cc05f2fa76d2b10c3cc4030b560b34d902f84938cdad0931f2fa1f33396"
+  }
+}

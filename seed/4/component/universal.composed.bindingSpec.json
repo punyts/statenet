@@ -1,0 +1,143 @@
+{
+  "@part": {
+    "id": "98117282-9df5-550e-81be-cfd70daf8e8d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Job BJ-2290 · Hollis Family Recipes"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "For Thornapple Press · 300 copies"
+          }
+        }
+      },
+      "spec": {
+        "component": "descriptionList",
+        "record": {
+          "trim": "8 × 10 in",
+          "block": "224 pages, 14 signatures",
+          "sewing": "Smyth sewn, 4 stations",
+          "boards": "98 pt binder board",
+          "cover": "Cloth, sage linen, debossed title",
+          "finish": "Head and tail bands, ribbon marker, jacket",
+          "due": "20 Jan"
+        },
+        "items": {
+          "trim": {
+            "_term": "Trim size",
+            "field": "trim"
+          },
+          "block": {
+            "_term": "Book block",
+            "field": "block"
+          },
+          "sewing": {
+            "_term": "Sewing",
+            "field": "sewing"
+          },
+          "boards": {
+            "_term": "Boards",
+            "field": "boards"
+          },
+          "cover": {
+            "_term": "Cover",
+            "field": "cover"
+          },
+          "finish": {
+            "_term": "Finishing",
+            "field": "finish"
+          },
+          "due": {
+            "_term": "Due",
+            "field": "due"
+          }
+        }
+      },
+      "qty": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "qty": {
+            "component": "numberField",
+            "_label": "Copies",
+            "value": 300
+          },
+          "overs": {
+            "component": "numberField",
+            "_label": "Overs",
+            "value": 6
+          },
+          "boxes": {
+            "component": "numberField",
+            "_label": "Per box",
+            "value": 12
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "approve": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Approve the spec",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.spec.record",
+      "description": "The binding"
+    },
+    {
+      "path": "children.qty.children",
+      "description": "Copies, overs and packing"
+    },
+    {
+      "path": "children.actions.children.approve.on.press",
+      "description": "Approve the spec"
+    }
+  ],
+  "summary": "The binding specification of a bindery job: the book block, sewing, cover, finishing and the quantity",
+  "category": "content",
+  "purposes": [
+    "read the binding spec of a book job",
+    "check sewing and cover materials for a binding",
+    "confirm finishing details of a bound book"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7e93b049984c74a188ea344e391c47a64112579963ab42f40f1f48a35b9fe050"
+  }
+}

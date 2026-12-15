@@ -1,0 +1,312 @@
+{
+  "@part": {
+    "id": "e332c3d3-f384-5d4c-9dbc-bf8d940fa1f9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Frame F-208 · gravel, 54"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "For R. Castellano · fit of 3 Nov"
+          }
+        }
+      },
+      "drawing": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Geometry",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 700,
+              "height": 350
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "rw": {
+                "component": "circle",
+                "cx": 150,
+                "cy": 255,
+                "r": 85,
+                "fill": "transparent",
+                "stroke": "{color.border.base}",
+                "strokeWidth": 2
+              },
+              "fw": {
+                "component": "circle",
+                "cx": 600,
+                "cy": 255,
+                "r": 85,
+                "fill": "transparent",
+                "stroke": "{color.border.base}",
+                "strokeWidth": 2
+              },
+              "seat": {
+                "component": "line",
+                "points": [
+                  [
+                    330,
+                    275
+                  ],
+                  [
+                    295,
+                    105
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 5
+              },
+              "top": {
+                "component": "line",
+                "points": [
+                  [
+                    295,
+                    105
+                  ],
+                  [
+                    525,
+                    110
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 5
+              },
+              "head": {
+                "component": "line",
+                "points": [
+                  [
+                    525,
+                    110
+                  ],
+                  [
+                    545,
+                    170
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 6
+              },
+              "down": {
+                "component": "line",
+                "points": [
+                  [
+                    330,
+                    275
+                  ],
+                  [
+                    545,
+                    170
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 5
+              },
+              "chain": {
+                "component": "line",
+                "points": [
+                  [
+                    330,
+                    275
+                  ],
+                  [
+                    150,
+                    255
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 4
+              },
+              "stay": {
+                "component": "line",
+                "points": [
+                  [
+                    295,
+                    105
+                  ],
+                  [
+                    150,
+                    255
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 3
+              },
+              "fork": {
+                "component": "line",
+                "points": [
+                  [
+                    545,
+                    170
+                  ],
+                  [
+                    600,
+                    255
+                  ]
+                ],
+                "stroke": "{color.text.muted}",
+                "strokeWidth": 4
+              },
+              "bbDot": {
+                "component": "circle",
+                "cx": 330,
+                "cy": 275,
+                "r": 7,
+                "fill": "{color.text.base}"
+              },
+              "lTop": {
+                "component": "drawText",
+                "x": 410,
+                "y": 92,
+                "_text": "Top tube 565 effective",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "lHead": {
+                "component": "drawText",
+                "x": 560,
+                "y": 105,
+                "_text": "Head 71.5°",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "lSeat": {
+                "component": "drawText",
+                "x": 314,
+                "y": 165,
+                "_text": "Seat 73.5°",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "lBb": {
+                "component": "drawText",
+                "x": 345,
+                "y": 300,
+                "_text": "BB drop 70",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "sizes": {
+                "component": "drawText",
+                "x": 20,
+                "y": 25,
+                "_text": "Stack 588 · reach 392 · steel, lugless",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              }
+            }
+          }
+        }
+      },
+      "spec": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "chain": {
+            "component": "numberField",
+            "_label": "Chainstay, mm",
+            "value": 425
+          },
+          "wheel": {
+            "component": "selectField",
+            "_label": "Wheels",
+            "options": {
+              "w700": {
+                "_label": "700c × 42"
+              },
+              "w650": {
+                "_label": "650b × 48"
+              }
+            },
+            "value": "w700"
+          },
+          "steel": {
+            "component": "textField",
+            "_label": "Tubing",
+            "value": "Columbus Zona"
+          },
+          "color": {
+            "component": "textField",
+            "_label": "Paint",
+            "value": "Olive, cream panels"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send for approval",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.drawing.children.plan.children",
+      "description": "The frame"
+    },
+    {
+      "path": "children.spec.children",
+      "description": "Chainstay, wheels, tubing and paint"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send for approval"
+    }
+  ],
+  "summary": "A bicycle frame drawn to the rider: the tubes, angles, stack and reach, and the wheels it carries",
+  "category": "graphics",
+  "purposes": [
+    "draw a custom bicycle frame geometry",
+    "show head and seat angles of a frame",
+    "confirm stack and reach with a rider"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1b272f3ab7550dd1d37b90ede7bf5de593a88ec174ba8ee240b131e98929815f"
+  }
+}

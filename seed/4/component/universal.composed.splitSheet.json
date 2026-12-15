@@ -1,0 +1,167 @@
+{
+  "@part": {
+    "id": "c8feb03e-7dc5-5fd5-a376-abf20309bb05",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "\"Gravel Road Home\""
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Written 3 Dec · Blue Room Studio"
+          }
+        }
+      },
+      "writers": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "who": {
+            "_title": "Writer",
+            "field": "who",
+            "width": "2fr"
+          },
+          "role": {
+            "_title": "Role",
+            "field": "role"
+          },
+          "pro": {
+            "_title": "Society",
+            "field": "pro"
+          },
+          "publisher": {
+            "_title": "Publisher",
+            "field": "publisher"
+          },
+          "share": {
+            "_title": "Share, %",
+            "field": "share",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "who": "Nora Vance",
+            "role": "Lyrics and melody",
+            "pro": "BMI",
+            "publisher": "Tall Pine Songs",
+            "share": 40
+          },
+          {
+            "id": "r2",
+            "who": "Eli Brandt",
+            "role": "Music",
+            "pro": "ASCAP",
+            "publisher": "Brandt Tunes",
+            "share": 35
+          },
+          {
+            "id": "r3",
+            "who": "Kay Moreau",
+            "role": "Lyrics",
+            "pro": "BMI",
+            "publisher": "Unpublished",
+            "share": 25
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Writers",
+            "value": 3
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Shares",
+            "value": 1,
+            "format": "percent",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Each writer signs",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to sign",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.writers.items",
+      "description": "Writers: records { id, who, role, pro, publisher, share }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send to sign"
+    }
+  ],
+  "summary": "A song split sheet: each writer with role, rights society and share, adding to 100 %, signed by all",
+  "category": "content",
+  "purposes": [
+    "record songwriter splits for a song",
+    "sign a split sheet among co-writers",
+    "register ownership shares of a composition"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4fa8147de6826b83bccf144363d4d688c9bb85ae1cf2965ebd01eec4a66c1f0c"
+  }
+}

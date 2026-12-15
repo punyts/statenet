@@ -1,0 +1,198 @@
+{
+  "@part": {
+    "id": "3fa1c1d7-c4e4-5ffa-b023-7658a92d4f2c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Hides in stock"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "14 hides · 268 sq ft"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Hides",
+            "value": 14
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Area",
+            "value": 268,
+            "_unit": "sq ft"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Value",
+            "value": 3216,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "hide": {
+            "_title": "Hide",
+            "field": "hide"
+          },
+          "tannage": {
+            "_title": "Tannage",
+            "field": "tannage"
+          },
+          "oz": {
+            "_title": "Weight",
+            "field": "oz"
+          },
+          "area": {
+            "_title": "Sq ft",
+            "field": "area",
+            "format": "number",
+            "align": "end"
+          },
+          "grade": {
+            "_title": "Grade",
+            "field": "grade"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "hide": "H-0388",
+            "tannage": "Veg-tan shoulder",
+            "oz": "8–9 oz",
+            "area": 22,
+            "grade": "A",
+            "status": "For T-112",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "hide": "H-0391",
+            "tannage": "Veg-tan side",
+            "oz": "6–7 oz",
+            "area": 24,
+            "grade": "A",
+            "status": "Free",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "hide": "H-0394",
+            "tannage": "Chromexcel",
+            "oz": "5–6 oz",
+            "area": 20,
+            "grade": "B",
+            "status": "Free",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "hide": "H-0396",
+            "tannage": "Horween shell",
+            "oz": "4–5 oz",
+            "area": 6,
+            "grade": "A",
+            "status": "For W-31",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "hide": "H-0401",
+            "tannage": "Pebbled chrome",
+            "oz": "3–4 oz",
+            "area": 26,
+            "grade": "B",
+            "status": "Free",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Receive hides",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Hides, Area, Value"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Hides: records { id, hide, tannage, oz, area, grade, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Receive hides"
+    }
+  ],
+  "summary": "Hides in stock by tannage, weight and area, with the grade and what each is set aside for",
+  "category": "data",
+  "purposes": [
+    "list leather hides in stock by weight",
+    "see hide area and grade before cutting",
+    "set a hide aside for a leather order"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:822eec1aebb5bfdbe7b510ea34fc2c48f6f39b2735e1d8ff22dda3831ef4cf5e"
+  }
+}

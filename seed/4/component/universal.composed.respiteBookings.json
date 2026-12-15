@@ -1,0 +1,187 @@
+{
+  "@part": {
+    "id": "07e8c79d-3487-5a7d-9838-15d66ad8b6ea",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Respite house · week of 7 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "4 beds · 3 open bed-nights"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "g": {
+            "component": "stat",
+            "_label": "Guests this week",
+            "value": 6
+          },
+          "o": {
+            "component": "stat",
+            "_label": "Open bed-nights",
+            "value": 3
+          },
+          "u": {
+            "component": "stat",
+            "_label": "Use",
+            "value": 0.89,
+            "format": "percent",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "beds": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "bed": {
+            "_title": "Bed",
+            "field": "bed"
+          },
+          "mon": {
+            "_title": "Mon",
+            "field": "mon"
+          },
+          "tue": {
+            "_title": "Tue",
+            "field": "tue"
+          },
+          "wed": {
+            "_title": "Wed",
+            "field": "wed"
+          },
+          "thu": {
+            "_title": "Thu",
+            "field": "thu"
+          },
+          "fri": {
+            "_title": "Fri",
+            "field": "fri"
+          },
+          "sat": {
+            "_title": "Sat",
+            "field": "sat"
+          },
+          "sun": {
+            "_title": "Sun",
+            "field": "sun"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "bed": "Bed 1",
+            "mon": "H. Lund",
+            "tue": "H. Lund",
+            "wed": "H. Lund",
+            "thu": "Open",
+            "fri": "P. Shaw",
+            "sat": "P. Shaw",
+            "sun": "P. Shaw"
+          },
+          {
+            "id": "r2",
+            "bed": "Bed 2",
+            "mon": "C. Ames",
+            "tue": "C. Ames",
+            "wed": "C. Ames",
+            "thu": "C. Ames",
+            "fri": "C. Ames",
+            "sat": "Open",
+            "sun": "Open"
+          },
+          {
+            "id": "r3",
+            "bed": "Bed 3",
+            "mon": "R. Diaz",
+            "tue": "R. Diaz",
+            "wed": "T. Moss",
+            "thu": "T. Moss",
+            "fri": "T. Moss",
+            "sat": "T. Moss",
+            "sun": "T. Moss"
+          },
+          {
+            "id": "r4",
+            "bed": "Bed 4",
+            "mon": "J. Fern",
+            "tue": "J. Fern",
+            "wed": "J. Fern",
+            "thu": "J. Fern",
+            "fri": "J. Fern",
+            "sat": "J. Fern",
+            "sun": "J. Fern"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "book": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a stay",
+            "icon": "calendar"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Guests, open nights and use"
+    },
+    {
+      "path": "children.beds.items",
+      "description": "Beds by night: records { id, bed, mon, tue, wed, thu, fri, sat, sun }"
+    },
+    {
+      "path": "children.actions.children.book.on.press",
+      "description": "Book a stay"
+    }
+  ],
+  "summary": "A respite care house's bookings: beds by night for the week, with each guest's stay and the beds still open",
+  "category": "data",
+  "purposes": [
+    "book respite stays by bed and night",
+    "see open respite beds for the week",
+    "plan respite guests arriving and leaving"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:11fd847eea76d987802130851b8629696ebebb06a56be16c4f0d24d5ba5af2e5"
+  }
+}

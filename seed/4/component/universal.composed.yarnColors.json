@@ -1,0 +1,199 @@
+{
+  "@part": {
+    "id": "f2346e5b-a449-5fd1-b112-298e6594d382",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Yarn · R-77 Harlow"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "40 sq ft · New Zealand wool"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Colours",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Yarn",
+            "value": 38.5,
+            "_unit": "lb",
+            "fractionDigits": 1
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "To order",
+            "value": 9,
+            "_unit": "lb"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "letter": {
+            "_title": "Letter",
+            "field": "letter"
+          },
+          "color": {
+            "_title": "Colour",
+            "field": "color"
+          },
+          "area": {
+            "_title": "Sq ft",
+            "field": "area",
+            "format": "number",
+            "align": "end"
+          },
+          "lb": {
+            "_title": "Pounds",
+            "field": "lb",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "letter": "A",
+            "color": "Brick",
+            "area": 7.1,
+            "lb": 6.8,
+            "status": "In stock",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "letter": "B",
+            "color": "Saffron",
+            "area": 6.4,
+            "lb": 6.1,
+            "status": "In stock",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "letter": "C",
+            "color": "Slate blue",
+            "area": 16,
+            "lb": 15.2,
+            "status": "Order 9 lb",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "letter": "D",
+            "color": "Wheat",
+            "area": 5.3,
+            "lb": 5,
+            "status": "In stock",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "letter": "E",
+            "color": "Madder",
+            "area": 1.2,
+            "lb": 1.2,
+            "status": "In stock",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "letter": "F",
+            "color": "Sage",
+            "area": 4,
+            "lb": 4.2,
+            "status": "In stock",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Order the yarn",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Colours, Yarn, To order"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Colours: records { id, letter, color, area, lb, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Order the yarn"
+    }
+  ],
+  "summary": "The yarn a rug needs by colour: each colour's area, the pounds to tuft it and what is in stock",
+  "category": "data",
+  "purposes": [
+    "work out yarn pounds by rug colour",
+    "check yarn stock before tufting a rug",
+    "order yarn short for a rug design"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a998f45f535b16dd2a8cb00d294ad8bde899a276aaaac267acb14250fc5a006a"
+  }
+}

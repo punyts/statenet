@@ -1,0 +1,269 @@
+{
+  "@part": {
+    "id": "36788644-36a5-5f19-b80b-7a625a74d894",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Order K-0612 · 7 in chef"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "For J. Moreau · deposit paid"
+          }
+        }
+      },
+      "spec": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "steel": {
+            "component": "selectField",
+            "_label": "Steel",
+            "options": {
+              "mg": {
+                "_label": "Magnacut"
+              },
+              "aeb": {
+                "_label": "AEB-L"
+              },
+              "w2": {
+                "_label": "W2 carbon"
+              }
+            },
+            "value": "mg"
+          },
+          "grind": {
+            "component": "selectField",
+            "_label": "Grind",
+            "options": {
+              "ff": {
+                "_label": "Full flat"
+              },
+              "sab": {
+                "_label": "Sabre"
+              },
+              "con": {
+                "_label": "Convex"
+              }
+            },
+            "value": "ff"
+          },
+          "handle": {
+            "component": "textField",
+            "_label": "Handle",
+            "value": "Stabilized maple burl"
+          },
+          "hrc": {
+            "component": "numberField",
+            "_label": "Hardness, HRC",
+            "value": 62
+          }
+        }
+      },
+      "drawing": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Knife",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 700,
+              "height": 250
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "handle": {
+                "component": "rect",
+                "x": 40,
+                "y": 108,
+                "width": 220,
+                "height": 46,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2
+              },
+              "blade": {
+                "component": "path",
+                "d": "M260 108 L560 108 Q640 114 664 140 Q600 152 260 154 Z",
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2
+              },
+              "grind": {
+                "component": "line",
+                "points": [
+                  [
+                    270,
+                    136
+                  ],
+                  [
+                    620,
+                    136
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1,
+                "dash": [
+                  5,
+                  4
+                ]
+              },
+              "pin1": {
+                "component": "circle",
+                "cx": 100,
+                "cy": 131,
+                "r": 6,
+                "fill": "{color.text.muted}"
+              },
+              "pin2": {
+                "component": "circle",
+                "cx": 200,
+                "cy": 131,
+                "r": 6,
+                "fill": "{color.text.muted}"
+              },
+              "plunge": {
+                "component": "drawText",
+                "x": 262,
+                "y": 96,
+                "_text": "Plunge line",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "grindT": {
+                "component": "drawText",
+                "x": 540,
+                "y": 96,
+                "_text": "Grind line",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "dimH": {
+                "component": "line",
+                "points": [
+                  [
+                    40,
+                    190
+                  ],
+                  [
+                    258,
+                    190
+                  ]
+                ],
+                "stroke": "{color.text.muted}",
+                "strokeWidth": 1
+              },
+              "dimHT": {
+                "component": "drawText",
+                "x": 150,
+                "y": 210,
+                "_text": "Handle 4 ¾ in",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "dimB": {
+                "component": "line",
+                "points": [
+                  [
+                    262,
+                    190
+                  ],
+                  [
+                    664,
+                    190
+                  ]
+                ],
+                "stroke": "{color.text.muted}",
+                "strokeWidth": 1
+              },
+              "dimBT": {
+                "component": "drawText",
+                "x": 462,
+                "y": 210,
+                "_text": "Blade 7 in · 2.4 mm spine",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send for approval",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.spec.children",
+      "description": "Steel, grind, handle and hardness"
+    },
+    {
+      "path": "children.drawing.children.plan.children",
+      "description": "The knife"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send for approval"
+    }
+  ],
+  "summary": "A custom knife drawn to the order: blade and handle lengths, grind, steel and the handle pins",
+  "category": "graphics",
+  "purposes": [
+    "draw a custom knife blade to the order",
+    "show blade length grind and handle pins",
+    "confirm a knife design with the buyer"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f485a7f84da460e5477cc92f3ad6669ade492a28c10c049ed3be6f29f63083b0"
+  }
+}

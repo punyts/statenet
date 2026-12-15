@@ -1,0 +1,174 @@
+{
+  "@part": {
+    "id": "0d37c653-a39e-54a8-b9f9-72e557752765",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Clearance · 9 Larch Ln"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Sampled by Fennick Environmental · lab results in"
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "Bath failed",
+        "_text": "Clean again, run the scrubber 24 hours, and resample."
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Outdoor control",
+            "value": 840,
+            "_unit": "spores/m³"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Rooms passed",
+            "value": 2
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Rooms failed",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "room": {
+            "_title": "Room",
+            "field": "room",
+            "width": "2fr"
+          },
+          "total": {
+            "_title": "Spores/m³",
+            "field": "total",
+            "format": "number",
+            "align": "end"
+          },
+          "asp": {
+            "_title": "Aspergillus/Pen",
+            "field": "asp",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "room": "Bedroom 2",
+            "total": 310,
+            "asp": 40,
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "room": "Bath",
+            "total": 1980,
+            "asp": 1420,
+            "status": "Fail",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "room": "Hall",
+            "total": 520,
+            "asp": 60,
+            "status": "Pass",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Schedule a resample",
+            "icon": "calendar"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.alert",
+      "description": "A notice shown when it applies"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Outdoor control, Rooms passed, Rooms failed"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Rooms: records { id, room, total, asp, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Schedule a resample"
+    }
+  ],
+  "summary": "Mold clearance tests after remediation: spore counts by room against the outdoor sample, passed or failed",
+  "category": "data",
+  "purposes": [
+    "record mold clearance air sample results",
+    "compare indoor spore counts to the outdoor control",
+    "see which rooms passed mold clearance"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:036cfbe2720a9168c9d7aca458bf309748effbfcb7574068747a3320d4763898"
+  }
+}

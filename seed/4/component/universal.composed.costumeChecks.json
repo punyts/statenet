@@ -1,0 +1,157 @@
+{
+  "@part": {
+    "id": "99e68272-566d-5822-b18b-c0a299d4d450",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Costume check-in"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Returns today · 6"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "costume": {
+            "_title": "Costume",
+            "field": "costume",
+            "width": "2fr"
+          },
+          "renter": {
+            "_title": "Renter",
+            "field": "renter"
+          },
+          "pieces": {
+            "_title": "Pieces",
+            "field": "pieces"
+          },
+          "deposit": {
+            "_title": "Deposit",
+            "field": "deposit",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "costume": "Victorian gown, plum",
+            "renter": "Ellery Players",
+            "pieces": "5 of 5",
+            "deposit": 150,
+            "status": "Refund",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "costume": "Pirate captain",
+            "renter": "J. Moreau",
+            "pieces": "6 of 7 · hat missing",
+            "deposit": 75,
+            "status": "Keep $25",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "costume": "Dragon, two-person",
+            "renter": "Westfield School",
+            "pieces": "3 of 3",
+            "deposit": 200,
+            "status": "Cleaning",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "costume": "1920s flapper",
+            "renter": "A. Sato",
+            "pieces": "4 of 4",
+            "deposit": 60,
+            "status": "Refund",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "costume": "Knight armour",
+            "renter": "Ellery Players",
+            "pieces": "8 of 8 · torn strap",
+            "deposit": 120,
+            "status": "Repair",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Check in a costume",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Returns: records { id, costume, renter, pieces, deposit, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Check in a costume"
+    }
+  ],
+  "summary": "A costume rental's check-ins: each costume returned with its pieces counted, damage noted and the deposit to refund",
+  "category": "data",
+  "purposes": [
+    "check in rented costumes piece by piece",
+    "note damage on a returned costume",
+    "refund or keep a costume rental deposit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6bf89538d21ec5654ead0c7cb814f839a47d3b8318f85227327f5be0ac7628ed"
+  }
+}

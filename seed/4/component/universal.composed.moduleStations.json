@@ -1,0 +1,202 @@
+{
+  "@part": {
+    "id": "c6399833-8b90-50d1-a3b2-bf03de55db9a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Line 1 · week 50"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "14 modules · 4 houses"
+          }
+        }
+      },
+      "board": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "floor": {
+            "component": "card",
+            "_title": "Floor and walls",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "a": {
+                "component": "badge",
+                "tone": "info",
+                "_text": "H-118 A"
+              },
+              "b": {
+                "component": "badge",
+                "tone": "info",
+                "_text": "H-118 B"
+              },
+              "c": {
+                "component": "badge",
+                "tone": "info",
+                "_text": "H-119 A"
+              }
+            }
+          },
+          "roof": {
+            "component": "card",
+            "_title": "Roof set",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "a": {
+                "component": "badge",
+                "tone": "info",
+                "_text": "H-117 A"
+              },
+              "b": {
+                "component": "badge",
+                "tone": "danger",
+                "_text": "H-117 B · hold, truss short"
+              }
+            }
+          },
+          "mep": {
+            "component": "card",
+            "_title": "Plumbing and electric",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "a": {
+                "component": "badge",
+                "tone": "warning",
+                "_text": "H-116 A"
+              },
+              "b": {
+                "component": "badge",
+                "tone": "warning",
+                "_text": "H-116 B"
+              },
+              "c": {
+                "component": "badge",
+                "tone": "warning",
+                "_text": "H-116 C"
+              }
+            }
+          },
+          "finish": {
+            "component": "card",
+            "_title": "Finish and inspection",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "a": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "H-115 A"
+              },
+              "b": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "H-115 B · inspector Thu"
+              }
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "wip": {
+            "component": "stat",
+            "_label": "On the line",
+            "value": 10
+          },
+          "held": {
+            "component": "stat",
+            "_label": "Held",
+            "value": 1
+          },
+          "ship": {
+            "component": "stat",
+            "_label": "Ready to ship",
+            "value": 4
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "move": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Move a module",
+            "icon": "arrow-right"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.board.children",
+      "description": "Stations with their modules"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Line totals"
+    },
+    {
+      "path": "children.actions.children.move.on.press",
+      "description": "Move a module"
+    }
+  ],
+  "summary": "Modules of factory-built homes moving down the line: each station with the modules in it and what holds them",
+  "category": "data",
+  "purposes": [
+    "see modular home boxes by line station",
+    "find modules held at a station",
+    "track house modules from floor to shipping"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d468b0b837ee550146071bd42428ed247fa3f29739e415dade69389f039cfbc5"
+  }
+}

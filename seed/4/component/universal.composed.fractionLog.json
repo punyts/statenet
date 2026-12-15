@@ -1,0 +1,187 @@
+{
+  "@part": {
+    "id": "cec25ab4-f978-5eec-a7d5-0fc08f7874e2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Fractions · patient 4471-C"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Left breast · 4005 cGy in 15"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Given",
+            "value": 9
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Dose so far",
+            "value": 2403,
+            "_unit": "cGy"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Left",
+            "value": 6
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "fx": {
+            "_title": "Fraction",
+            "field": "fx"
+          },
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "dose": {
+            "_title": "Dose cGy",
+            "field": "dose",
+            "format": "number",
+            "align": "end"
+          },
+          "total": {
+            "_title": "Total cGy",
+            "field": "total",
+            "format": "number",
+            "align": "end"
+          },
+          "imaging": {
+            "_title": "Imaging",
+            "field": "imaging"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "fx": "Fx 7",
+            "date": "Mon",
+            "dose": 267,
+            "total": 1869,
+            "imaging": "kV pair",
+            "status": "Given",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "fx": "Fx 8",
+            "date": "Tue",
+            "dose": 267,
+            "total": 2136,
+            "imaging": "None",
+            "status": "Given",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "fx": "Fx 9",
+            "date": "Wed",
+            "dose": 267,
+            "total": 2403,
+            "imaging": "CBCT",
+            "status": "Given",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "fx": "Fx 10",
+            "date": "Thu",
+            "dose": 267,
+            "total": 2670,
+            "imaging": "kV pair",
+            "status": "Today",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record today's fraction",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Given, Dose so far, Left"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Fractions: records { id, fx, date, dose, total, imaging, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Record today's fraction"
+    }
+  ],
+  "summary": "A course of radiation treatment fraction by fraction: date, dose given, the dose so far, imaging and notes",
+  "category": "data",
+  "purposes": [
+    "log each radiation treatment fraction given",
+    "track cumulative dose against the prescription",
+    "see imaging done before each fraction"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e91dce79b10ba794292ad27d41ad935d6928963a88ae7f4aacf60fc12d036819"
+  }
+}

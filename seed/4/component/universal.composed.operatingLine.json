@@ -1,0 +1,216 @@
+{
+  "@part": {
+    "id": "6f8f6aab-f8e8-5180-8da6-8e308b1a78c4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Operating line · Brandt Farms"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "2027 crop year · limit $400,000"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "d": {
+            "component": "stat",
+            "_label": "Drawn",
+            "value": 312000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "r": {
+            "component": "stat",
+            "_label": "Repaid",
+            "value": 96000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "b": {
+            "component": "stat",
+            "_label": "Balance",
+            "value": 216000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "a": {
+            "component": "stat",
+            "_label": "Available",
+            "value": 184000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "month",
+        "_title": "Draws and repayments by month",
+        "min": 0,
+        "series": {
+          "draw": {
+            "field": "draw",
+            "_label": "Drawn"
+          },
+          "repay": {
+            "field": "repay",
+            "_label": "Repaid"
+          }
+        },
+        "records": [
+          {
+            "id": "mar",
+            "month": "Mar",
+            "draw": 84000,
+            "repay": 0
+          },
+          {
+            "id": "apr",
+            "month": "Apr",
+            "draw": 112000,
+            "repay": 0
+          },
+          {
+            "id": "may",
+            "month": "May",
+            "draw": 61000,
+            "repay": 0
+          },
+          {
+            "id": "jun",
+            "month": "Jun",
+            "draw": 22000,
+            "repay": 0
+          },
+          {
+            "id": "jul",
+            "month": "Jul",
+            "draw": 18000,
+            "repay": 0
+          },
+          {
+            "id": "aug",
+            "month": "Aug",
+            "draw": 15000,
+            "repay": 36000
+          },
+          {
+            "id": "sep",
+            "month": "Sep",
+            "draw": 0,
+            "repay": 60000
+          }
+        ]
+      },
+      "budget": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "use": {
+            "_title": "Use",
+            "field": "use"
+          },
+          "budget": {
+            "_title": "Budget",
+            "field": "budget",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "spent": {
+            "_title": "Spent",
+            "field": "spent",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "use": "Seed",
+            "budget": 96000,
+            "spent": 94100
+          },
+          {
+            "id": "r2",
+            "use": "Fertilizer",
+            "budget": 118000,
+            "spent": 121400
+          },
+          {
+            "id": "r3",
+            "use": "Chemicals",
+            "budget": 52000,
+            "spent": 47800
+          },
+          {
+            "id": "r4",
+            "use": "Fuel and repairs",
+            "budget": 44000,
+            "spent": 48700
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Drawn, repaid, balance and available"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Months: records { id, month, draw, repay }"
+    },
+    {
+      "path": "children.budget.items",
+      "description": "Uses against budget: records { id, use, budget, spent }"
+    }
+  ],
+  "summary": "A farm operating line of credit through the season: drawn and repaid by month against the limit, with what is left",
+  "category": "data",
+  "purposes": [
+    "track draws on a farm operating line by month",
+    "see how much of a crop loan line is left",
+    "compare farm line draws to the season budget"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dd9e158d5834da3eca6b6a4f41919d404daa9f6f86af31f9adf48db7e7bcb6d4"
+  }
+}

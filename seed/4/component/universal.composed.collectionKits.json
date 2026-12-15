@@ -1,0 +1,182 @@
+{
+  "@part": {
+    "id": "b60b786e-06c6-51a8-ba6d-b033216e9769",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Collection kits"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "28 out · 3 births this week"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "a": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "22 with families"
+          },
+          "b": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "3 due this week"
+          },
+          "c": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "3 collected, in transit"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "kit": {
+            "_title": "Kit",
+            "field": "kit"
+          },
+          "family": {
+            "_title": "Family",
+            "field": "family",
+            "width": "2fr"
+          },
+          "due": {
+            "_title": "Due date",
+            "field": "due"
+          },
+          "hospital": {
+            "_title": "Hospital",
+            "field": "hospital"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "kit": "CK-8812",
+            "family": "Family 2291",
+            "due": "9 Dec",
+            "hospital": "St Brigid's",
+            "status": "In transit",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "kit": "CK-8820",
+            "family": "Family 2304",
+            "due": "12 Dec",
+            "hospital": "Lakeview",
+            "status": "Due this week",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "kit": "CK-8831",
+            "family": "Family 2310",
+            "due": "14 Dec",
+            "hospital": "Mercy North",
+            "status": "Due this week",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "kit": "CK-8840",
+            "family": "Family 2322",
+            "due": "2 Jan",
+            "hospital": "St Brigid's",
+            "status": "With family",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send a kit",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a courier",
+            "icon": "truck"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Kits: records { id, kit, family, due, hospital, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Book a courier"
+    }
+  ],
+  "summary": "A cord blood bank's collection kits: each family's kit by due date, where it is, and the courier on standby",
+  "category": "data",
+  "purposes": [
+    "track cord blood collection kits to families",
+    "see which collection kits are near the due date",
+    "arrange a courier pickup after a birth"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c2ba7b44d66a2d4a81acd6d7c6817960e9c22603e7aa68fad81d09d271ed822b"
+  }
+}

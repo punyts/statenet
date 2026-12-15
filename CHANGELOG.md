@@ -1,6 +1,16 @@
 # Changelog
 
 ## Unreleased
+- **A hundred and forty-one composed parts for a fifth hundred businesses.** The library seed adds the
+  screens of the fifth hundred businesses in the catalog: forms and entries (`kilnLog`, `phLog`, `lambingRecord`,
+  `cuppingScores`, `provisionOrder`, `lamenessExam`, `visitObservation`, `scaleTests`), documents (`scheduledProcess`,
+  `orthoticPrescription`, `escrowAnalysis`, `divisionOrder`, `splitSheet`, `editDecisionList`, `wardAccounting`,
+  `simulationOrder`), lists and boards (`lossTriangle`, `interestDeck`, `delinquencyQueue`, `respiteBookings`,
+  `recordingQueue`, `indexBook`, `caseloadBoard`) and drawings and maps (`bogMap`, `trellisMap`, `bladeSpec`,
+  `panelCartoon`, `frameGeometry`, `hideNesting`, `railingElevation`, `turbineLayout`, `uldPlan`, `kitchenLayout`,
+  `boothMap`, `stoneLayout`, `ladderDiagram`, `towerElevation`, `stackingPlan`, `noiseContours`, `dewarMap`,
+  `discCourseMap`, `midwayMap`, `bodyChart`, `audioWiring`).
+  Test: `test/library.test.ts`, `test/libraryTake.test.ts`.
 - **A hundred and twenty-six composed parts for a fourth hundred businesses.** The library seed adds the
   screens of the fourth hundred businesses in the catalog: forms and entries (`hiveInspections`, `serveAttempts`,
   `intakeDiagnostics`, `saddleFit`, `shoeingRecord`, `feedingLog`, `screeningOrder`), documents (`deviceHistoryRecord`,

@@ -1,0 +1,198 @@
+{
+  "@part": {
+    "id": "d34c0304-1f0a-583c-b43b-17948937b853",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Lot positions"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Pinecrest Green Coffee · 14 Dec"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Bags afloat",
+            "value": 1250
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Bags in warehouse",
+            "value": 2140
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Unsold value",
+            "value": 1148600,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "lot": {
+            "_title": "Lot",
+            "field": "lot"
+          },
+          "origin": {
+            "_title": "Origin",
+            "field": "origin",
+            "width": "2fr"
+          },
+          "bags": {
+            "_title": "Bags",
+            "field": "bags",
+            "format": "number",
+            "align": "end"
+          },
+          "position": {
+            "_title": "Position",
+            "field": "position"
+          },
+          "eta": {
+            "_title": "Arrives",
+            "field": "eta"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "lot": "HU-2219",
+            "origin": "Colombia, Huila washed",
+            "bags": 275,
+            "position": "Afloat",
+            "eta": "6 Jan Oakland",
+            "status": "Sold 200",
+            "tone": "accent"
+          },
+          {
+            "id": "r2",
+            "lot": "YI-1180",
+            "origin": "Ethiopia, Yirgacheffe natural",
+            "bags": 320,
+            "position": "In warehouse",
+            "eta": "—",
+            "status": "Available",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "lot": "SC-0921",
+            "origin": "Brazil, Sul de Minas",
+            "bags": 640,
+            "position": "Landed",
+            "eta": "Customs 16 Dec",
+            "status": "Available",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "lot": "HN-3310",
+            "origin": "Honduras, Marcala",
+            "bags": 275,
+            "position": "Afloat",
+            "eta": "19 Jan Houston",
+            "status": "Available",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "lot": "SU-0412",
+            "origin": "Sumatra, wet-hulled",
+            "bags": 300,
+            "position": "In warehouse",
+            "eta": "—",
+            "status": "Low, 40 bags",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Offer a lot",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Bags afloat, Bags in warehouse, Unsold value"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The lots: records { id, lot, origin, bags, position, eta, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Offer a lot"
+    }
+  ],
+  "summary": "Green coffee lots by position: origin, bags, afloat, landed or in the warehouse, and when each arrives",
+  "category": "data",
+  "purposes": [
+    "see coffee lots afloat, landed and in warehouse",
+    "track bags of green coffee by position",
+    "plan sales from green coffee lots arriving"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dbb5678b9c691a82cf5a9f55ab8dadde2088bb0b2d418eda91514d608d5f155f"
+  }
+}

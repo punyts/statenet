@@ -1,0 +1,202 @@
+{
+  "@part": {
+    "id": "99bcdf93-9756-5e75-8842-1f66494f7801",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Exhibit entries"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Harlan County Fair · 2,140 entries"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "dept": {
+            "component": "selectField",
+            "_label": "Department",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "home": {
+                "_label": "Home arts"
+              },
+              "ag": {
+                "_label": "Agriculture"
+              },
+              "youth": {
+                "_label": "4-H and youth"
+              },
+              "art": {
+                "_label": "Fine arts"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "entry": {
+            "_title": "Entry",
+            "field": "entry"
+          },
+          "klass": {
+            "_title": "Class",
+            "field": "klass",
+            "width": "2fr"
+          },
+          "exhibitor": {
+            "_title": "Exhibitor",
+            "field": "exhibitor"
+          },
+          "judge": {
+            "_title": "Judge",
+            "field": "judge"
+          },
+          "state": {
+            "_title": "Ribbon",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "entry": "H-0412",
+            "klass": "Pies, fruit, two-crust",
+            "exhibitor": "M. Pruitt",
+            "judge": "J. Sorensen",
+            "status": "Blue",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "entry": "A-1180",
+            "klass": "Largest pumpkin",
+            "exhibitor": "D. Kessler",
+            "judge": "R. Amos",
+            "status": "Grand",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "entry": "Y-0233",
+            "klass": "Market lamb, light",
+            "exhibitor": "E. Calder",
+            "judge": "T. Brandt",
+            "status": "Red",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "entry": "F-0067",
+            "klass": "Quilts, hand pieced",
+            "exhibitor": "L. Yoder",
+            "judge": "J. Sorensen",
+            "status": "Not judged",
+            "tone": "neutral"
+          },
+          {
+            "id": "r5",
+            "entry": "A-1194",
+            "klass": "Sweet corn, 6 ears",
+            "exhibitor": "B. Lund",
+            "judge": "R. Amos",
+            "status": "White",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print tags",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add an entry",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Entries: records { id, entry, klass, exhibitor, judge, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add an entry"
+    }
+  ],
+  "summary": "County fair exhibit entries by department and class: the exhibitor, the entry, the judge and the ribbon",
+  "category": "data",
+  "purposes": [
+    "take county fair exhibit entries by class",
+    "record ribbons the fair judges award",
+    "print entry tags for fair exhibits"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:eef71a2ffd94b77a15a00ba3aefc9d15f6b6528f170317444a42c86af8ff7619"
+  }
+}

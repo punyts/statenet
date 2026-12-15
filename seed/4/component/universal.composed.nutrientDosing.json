@@ -1,0 +1,172 @@
+{
+  "@part": {
+    "id": "ec75eba7-6322-5d4d-b68a-98da28a34e69",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Reservoir R2 · leafy greens"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Towers 1–6 · 400 gal"
+          }
+        }
+      },
+      "before": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "ec": {
+            "component": "numberField",
+            "_label": "EC before, mS/cm",
+            "value": 1.2
+          },
+          "ph": {
+            "component": "numberField",
+            "_label": "pH before",
+            "value": 6.4
+          },
+          "temp": {
+            "component": "numberField",
+            "_label": "Water, °F",
+            "value": 68
+          },
+          "target": {
+            "component": "numberField",
+            "_label": "EC target",
+            "value": 1.6
+          }
+        }
+      },
+      "adds": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "stock": {
+            "_title": "Stock",
+            "field": "stock",
+            "width": "2fr"
+          },
+          "ml": {
+            "_title": "Added, ml",
+            "field": "ml",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "stock": "A · calcium nitrate",
+            "ml": 1800
+          },
+          {
+            "id": "r2",
+            "stock": "B · grow base",
+            "ml": 1800
+          },
+          {
+            "id": "r3",
+            "stock": "pH down",
+            "ml": 120
+          }
+        ]
+      },
+      "after": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "ec": {
+            "component": "numberField",
+            "_label": "EC after",
+            "value": 1.6
+          },
+          "ph": {
+            "component": "numberField",
+            "_label": "pH after",
+            "value": 5.9
+          }
+        }
+      },
+      "ok": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "In range",
+        "_text": "EC and pH are inside the leafy greens recipe."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the dose"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.before.children",
+      "description": "Readings before"
+    },
+    {
+      "path": "children.adds.items",
+      "description": "Stock added: records { id, stock, ml }"
+    },
+    {
+      "path": "children.after.children",
+      "description": "Readings after"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the dose"
+    }
+  ],
+  "summary": "A nutrient dose to a hydroponic reservoir: EC and pH before and after and the stock solutions added",
+  "category": "forms",
+  "purposes": [
+    "dose a hydroponic reservoir with nutrients",
+    "record EC and pH before and after dosing",
+    "track stock solution used by reservoir"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ec114de95a0fc45c8b2caf73f39c17b8de86bb0ca9f033b91e54a3f9510f5e1e"
+  }
+}

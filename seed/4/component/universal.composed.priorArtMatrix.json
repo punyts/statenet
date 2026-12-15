@@ -1,0 +1,175 @@
+{
+  "@part": {
+    "id": "9e5de034-bc0e-5692-af3b-5753a0f67700",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Prior art · self-leveling feeder"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Search PS-0882 · claim 1, 5 elements"
+          }
+        }
+      },
+      "note": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Element D is open",
+        "_text": "No reference found discloses the float-actuated gate."
+      },
+      "matrix": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ref": {
+            "_title": "Reference",
+            "field": "ref"
+          },
+          "a": {
+            "_title": "A hopper",
+            "field": "a"
+          },
+          "b": {
+            "_title": "B auger",
+            "field": "b"
+          },
+          "c": {
+            "_title": "C sensor",
+            "field": "c"
+          },
+          "d": {
+            "_title": "D gate",
+            "field": "d"
+          },
+          "e": {
+            "_title": "E timer",
+            "field": "e"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ref": "Ref 1 · Garvey",
+            "a": "Yes",
+            "b": "Yes",
+            "c": "Partly",
+            "d": "No",
+            "e": "Yes"
+          },
+          {
+            "id": "r2",
+            "ref": "Ref 2 · Holm",
+            "a": "Yes",
+            "b": "No",
+            "c": "Yes",
+            "d": "No",
+            "e": "No"
+          },
+          {
+            "id": "r3",
+            "ref": "Ref 3 · Prentiss",
+            "a": "Yes",
+            "b": "Yes",
+            "c": "No",
+            "d": "No",
+            "e": "Yes"
+          },
+          {
+            "id": "r4",
+            "ref": "Ref 4 · Ikeda",
+            "a": "No",
+            "b": "No",
+            "c": "Yes",
+            "d": "Partly",
+            "e": "No"
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "r": {
+            "component": "stat",
+            "_label": "References read",
+            "value": 46
+          },
+          "k": {
+            "component": "stat",
+            "_label": "Kept",
+            "value": 4
+          },
+          "o": {
+            "component": "stat",
+            "_label": "Elements open",
+            "value": 1
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "report": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Write the report",
+            "icon": "file-text"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.matrix.items",
+      "description": "References by element: records { id, ref, a, b, c, d, e }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Read, kept and open"
+    },
+    {
+      "path": "children.actions.children.report.on.press",
+      "description": "Write the report"
+    }
+  ],
+  "summary": "A patent search's prior art matrix: each reference against each claim element, showing which disclose it",
+  "category": "data",
+  "purposes": [
+    "map prior art references to claim elements",
+    "see which claim elements no reference discloses",
+    "summarize a patentability search for a client"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c36a0f50a409f3b30a29fd56186348ff52f1d1452c552da95015136d4da4095a"
+  }
+}

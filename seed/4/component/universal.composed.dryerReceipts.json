@@ -1,0 +1,189 @@
+{
+  "@part": {
+    "id": "f22bef2e-a093-55fa-8543-4db9e1988a8a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Dryer receipts · harvest 2026"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Delta Grain dryer · lot by field"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Loads",
+            "value": 46
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Dry weight",
+            "value": 1840200,
+            "_unit": "lb"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Average shrink",
+            "value": 0.071,
+            "format": "percent",
+            "fractionDigits": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ticket": {
+            "_title": "Ticket",
+            "field": "ticket"
+          },
+          "field": {
+            "_title": "Field",
+            "field": "field"
+          },
+          "wet": {
+            "_title": "Wet, lb",
+            "field": "wet",
+            "format": "number",
+            "align": "end"
+          },
+          "mIn": {
+            "_title": "Moisture in",
+            "field": "mIn"
+          },
+          "mOut": {
+            "_title": "Out",
+            "field": "mOut"
+          },
+          "dry": {
+            "_title": "Dry, lb",
+            "field": "dry",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ticket": "D-2210",
+            "field": "F1",
+            "wet": 52400,
+            "mIn": "19.8%",
+            "mOut": "12.5%",
+            "dry": 48120
+          },
+          {
+            "id": "r2",
+            "ticket": "D-2211",
+            "field": "F1",
+            "wet": 51900,
+            "mIn": "20.4%",
+            "mOut": "12.5%",
+            "dry": 47320
+          },
+          {
+            "id": "r3",
+            "ticket": "D-2212",
+            "field": "F3",
+            "wet": 49800,
+            "mIn": "18.6%",
+            "mOut": "12.5%",
+            "dry": 46280
+          },
+          {
+            "id": "r4",
+            "ticket": "D-2213",
+            "field": "F3",
+            "wet": 50600,
+            "mIn": "18.9%",
+            "mOut": "12.5%",
+            "dry": 46900
+          },
+          {
+            "id": "r5",
+            "ticket": "D-2214",
+            "field": "F2",
+            "wet": 48700,
+            "mIn": "21.2%",
+            "mOut": "12.5%",
+            "dry": 43860
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the settlement",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Loads, Dry weight, Average shrink"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Loads: records { id, ticket, field, wet, mIn, mOut, dry }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Print the settlement"
+    }
+  ],
+  "summary": "Loads of rough rice received at the dryer: weight, moisture in and out, shrink and the dry weight credited",
+  "category": "data",
+  "purposes": [
+    "record rice loads received at the dryer",
+    "see moisture shrink on each rice load",
+    "credit dry weight of rough rice by field"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ccaed90468c781ce5b5b097d0360c96626f87b9fb5debc1a85ddc57c75fb8064"
+  }
+}

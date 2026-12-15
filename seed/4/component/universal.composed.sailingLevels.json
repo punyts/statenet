@@ -1,0 +1,201 @@
+{
+  "@part": {
+    "id": "060db58a-b597-5092-85c4-12d9eb8847de",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Sailing levels"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Season 2026 · 64 students"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "level": {
+            "component": "selectField",
+            "_label": "Level",
+            "options": {
+              "all": {
+                "_label": "All levels"
+              },
+              "l1": {
+                "_label": "Basic keelboat"
+              },
+              "l2": {
+                "_label": "Coastal cruising"
+              },
+              "l3": {
+                "_label": "Bareboat"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "student": {
+            "_title": "Student",
+            "field": "student"
+          },
+          "passed": {
+            "_title": "Passed",
+            "field": "passed"
+          },
+          "working": {
+            "_title": "Working on",
+            "field": "working",
+            "width": "2fr"
+          },
+          "hours": {
+            "_title": "Hours",
+            "field": "hours",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "student": "M. Tanaka",
+            "passed": "Basic keelboat",
+            "working": "Coastal cruising · anchoring",
+            "hours": 22,
+            "status": "On track",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "student": "R. Albright",
+            "passed": "Coastal cruising",
+            "working": "Bareboat · night passage",
+            "hours": 48,
+            "status": "On track",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "student": "J. Osei",
+            "passed": "—",
+            "working": "Basic keelboat · man overboard",
+            "hours": 9,
+            "status": "Needs a lesson",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "student": "P. Lindqvist",
+            "passed": "Basic keelboat",
+            "working": "Coastal cruising · reefing",
+            "hours": 18,
+            "status": "On track",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "student": "C. Romero",
+            "passed": "Bareboat",
+            "working": "—",
+            "hours": 96,
+            "status": "Certified",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Book a lesson",
+            "icon": "calendar"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sign a skill",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Students: records { id, student, passed, working, hours, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Sign a skill"
+    }
+  ],
+  "summary": "Sailing school levels by student: the course passed, skills still to show, and hours on the water",
+  "category": "data",
+  "purposes": [
+    "track each sailing student's certification level",
+    "see sailing skills a student still has to show",
+    "log sailing students' hours on the water"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8c7f71feec12eda4cf0001bbdf573f8556d7fb6b3159258f9bd78f9e786d3981"
+  }
+}

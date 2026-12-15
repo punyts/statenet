@@ -1,0 +1,190 @@
+{
+  "@part": {
+    "id": "60ca615a-045c-5053-96b1-503bba25cc2a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Resource requests · winter storm"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Activation level 2 · operational period 3"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "open": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "5 open"
+          },
+          "urgent": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "2 urgent"
+          },
+          "filled": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "14 filled"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "req": {
+            "_title": "Request",
+            "field": "req"
+          },
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "from": {
+            "_title": "From",
+            "field": "from"
+          },
+          "priority": {
+            "_title": "Priority",
+            "field": "priority"
+          },
+          "source": {
+            "_title": "Filled by",
+            "field": "source"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "req": "R-031",
+            "item": "Generator, 60 kW, for the shelter",
+            "from": "Shelter at Lincoln High",
+            "priority": "Urgent",
+            "source": "County fleet",
+            "status": "En route",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "req": "R-032",
+            "item": "Cots, 80",
+            "from": "Red Cross liaison",
+            "priority": "High",
+            "source": "—",
+            "status": "Open",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "req": "R-033",
+            "item": "Plow truck with operator",
+            "from": "Roads division",
+            "priority": "Urgent",
+            "source": "—",
+            "status": "Open",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "req": "R-029",
+            "item": "Bottled water, 20 pallets",
+            "from": "Shelter at Lincoln High",
+            "priority": "High",
+            "source": "Grocer agreement",
+            "status": "Filled",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Assign",
+            "icon": "user"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "New request",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Requests: records { id, req, item, from, priority, source, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "New request"
+    }
+  ],
+  "summary": "Resource requests during an emergency activation: what was asked for, by whom, priority and who fills it",
+  "category": "data",
+  "purposes": [
+    "track resource requests in an emergency operations center",
+    "assign a supplier to an emergency resource request",
+    "see unfilled emergency requests by priority"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:df9b363953658412857b1cef22617521fc36fe437aa4e90b1001b5709829df85"
+  }
+}

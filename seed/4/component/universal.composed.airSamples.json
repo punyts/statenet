@@ -1,0 +1,185 @@
+{
+  "@part": {
+    "id": "b61b76b9-15ba-5522-9355-a92069fe20ae",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Air samples · Pruett Elementary, wing B"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Abatement AB-0417 · PCM analysis"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Samples",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Limit",
+            "value": 0.01,
+            "fractionDigits": 2,
+            "_unit": "f/cc"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Over the limit",
+            "value": 0
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "loc": {
+            "_title": "Location",
+            "field": "loc",
+            "width": "2fr"
+          },
+          "type": {
+            "_title": "Type",
+            "field": "type"
+          },
+          "fcc": {
+            "_title": "Fibres per cc",
+            "field": "fcc"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "loc": "Inside work area, room 12",
+            "type": "Clearance",
+            "fcc": "0.004",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "loc": "Inside work area, room 14",
+            "type": "Clearance",
+            "fcc": "0.006",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "loc": "Outside containment, hall",
+            "type": "Daily",
+            "fcc": "0.002",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "loc": "Clean room exit",
+            "type": "Daily",
+            "fcc": "0.003",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "loc": "Worker breathing zone, crew 1",
+            "type": "Personal",
+            "fcc": "0.021",
+            "status": "Under PEL",
+            "tone": "info"
+          },
+          {
+            "id": "r6",
+            "loc": "Field blank",
+            "type": "Blank",
+            "fcc": "0.000",
+            "status": "Pass",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a sample",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Samples, Limit, Over the limit"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Samples: records { id, loc, type, fcc, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Add a sample"
+    }
+  ],
+  "summary": "Asbestos air samples during and after abatement: location, type, fibre count against the limit, and the result",
+  "category": "data",
+  "purposes": [
+    "log asbestos air samples by location and type",
+    "compare fibre counts to the clearance limit",
+    "see which abatement air samples passed"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b857375a00a94e79188ebaec1b111a85982692e4b880946269d0a06aaf732eae"
+  }
+}

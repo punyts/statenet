@@ -1,0 +1,183 @@
+{
+  "@part": {
+    "id": "f6c7a3cc-0cfb-5d26-85c7-9a250909534e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Thursday feeder sale · 18 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Prairie Junction Livestock · ring starts 11:00"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Lots",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Head",
+            "value": 188
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Consignors",
+            "value": 6
+          }
+        }
+      },
+      "order": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "lot": {
+            "_title": "Lot",
+            "field": "lot"
+          },
+          "who": {
+            "_title": "Consignor",
+            "field": "who",
+            "width": "2fr"
+          },
+          "head": {
+            "_title": "Head",
+            "field": "head",
+            "format": "number",
+            "align": "end"
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind"
+          },
+          "avg": {
+            "_title": "Avg lb",
+            "field": "avg",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "lot": "L1",
+            "who": "Dorsey Ranch",
+            "head": 42,
+            "kind": "Black steers",
+            "avg": 610
+          },
+          {
+            "id": "r2",
+            "lot": "L2",
+            "who": "K. Albrecht",
+            "head": 18,
+            "kind": "Mixed heifers",
+            "avg": 545
+          },
+          {
+            "id": "r3",
+            "lot": "L3",
+            "who": "Twin Creek Cattle",
+            "head": 65,
+            "kind": "Red Angus steers",
+            "avg": 720
+          },
+          {
+            "id": "r4",
+            "lot": "L4",
+            "who": "H. Moreno",
+            "head": 9,
+            "kind": "Bred cows",
+            "avg": 1180
+          },
+          {
+            "id": "r5",
+            "lot": "L5",
+            "who": "Prairie Gold",
+            "head": 30,
+            "kind": "Black heifers",
+            "avg": 590
+          },
+          {
+            "id": "r6",
+            "lot": "L6",
+            "who": "Sand Hill",
+            "head": 24,
+            "kind": "Charolais steers",
+            "avg": 805
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Bred cows sell after the feeders. Weights are pencil weights at check-in, before the shrink."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the sale order",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.order.items",
+      "description": "Lots: records { id, lot, who, head, kind, avg }"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print the sale order"
+    }
+  ],
+  "summary": "A livestock sale order: lots in the order they go through the ring, with consignor, head, kind and average weight",
+  "category": "content",
+  "purposes": [
+    "set the sale order of livestock consignments",
+    "print the run order for a sale barn ring",
+    "list consignors and head count for an auction"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d46a7a583c0520d8066ce0df7695d68264f491f15a8025743e415bd34dd460ea"
+  }
+}

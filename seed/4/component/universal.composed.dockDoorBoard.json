@@ -1,0 +1,510 @@
+{
+  "@part": {
+    "id": "2632d080-b1d2-50ef-9ae7-592c897e4f15",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cross-dock · Mill Creek"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "10 doors · shift 2"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "inb": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "4 unloading"
+          },
+          "outb": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "3 loading"
+          },
+          "late": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 late"
+          },
+          "open": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "2 open"
+          }
+        }
+      },
+      "board": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Doors",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 760,
+              "height": 250
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "wall": {
+                "component": "rect",
+                "x": 20,
+                "y": 20,
+                "width": 720,
+                "height": 14,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.text.muted}"
+              },
+              "wallT": {
+                "component": "drawText",
+                "x": 380,
+                "y": 14,
+                "_text": "Building · door 1 west",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "raa": {
+                "component": "rect",
+                "x": 30,
+                "y": 44,
+                "width": 62,
+                "height": 150,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "daa": {
+                "component": "drawText",
+                "x": 61,
+                "y": 66,
+                "_text": "D1",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "taa": {
+                "component": "drawText",
+                "x": 61,
+                "y": 100,
+                "_text": "T-4410",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "waa": {
+                "component": "drawText",
+                "x": 61,
+                "y": 126,
+                "_text": "In",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "rab": {
+                "component": "rect",
+                "x": 101,
+                "y": 44,
+                "width": 62,
+                "height": 150,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}"
+              },
+              "dab": {
+                "component": "drawText",
+                "x": 132,
+                "y": 66,
+                "_text": "D2",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "tab": {
+                "component": "drawText",
+                "x": 132,
+                "y": 100,
+                "_text": "T-2281",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "wab": {
+                "component": "drawText",
+                "x": 132,
+                "y": 126,
+                "_text": "In",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "rac": {
+                "component": "rect",
+                "x": 172,
+                "y": 44,
+                "width": 62,
+                "height": 150,
+                "fill": "transparent",
+                "stroke": "{color.border.base}",
+                "dash": [
+                  4,
+                  3
+                ]
+              },
+              "dac": {
+                "component": "drawText",
+                "x": 203,
+                "y": 66,
+                "_text": "D3",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "tac": {
+                "component": "drawText",
+                "x": 203,
+                "y": 100,
+                "_text": "Open",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "rad": {
+                "component": "rect",
+                "x": 243,
+                "y": 44,
+                "width": 62,
+                "height": 150,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}"
+              },
+              "dad": {
+                "component": "drawText",
+                "x": 274,
+                "y": 66,
+                "_text": "D4",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "tad": {
+                "component": "drawText",
+                "x": 274,
+                "y": 100,
+                "_text": "T-5502",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "wad": {
+                "component": "drawText",
+                "x": 274,
+                "y": 126,
+                "_text": "Out",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "rae": {
+                "component": "rect",
+                "x": 314,
+                "y": 44,
+                "width": 62,
+                "height": 150,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}"
+              },
+              "dae": {
+                "component": "drawText",
+                "x": 345,
+                "y": 66,
+                "_text": "D5",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "tae": {
+                "component": "drawText",
+                "x": 345,
+                "y": 100,
+                "_text": "T-1190",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "wae": {
+                "component": "drawText",
+                "x": 345,
+                "y": 126,
+                "_text": "Out",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "raf": {
+                "component": "rect",
+                "x": 385,
+                "y": 44,
+                "width": 62,
+                "height": 150,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "daf": {
+                "component": "drawText",
+                "x": 416,
+                "y": 66,
+                "_text": "D6",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "taf": {
+                "component": "drawText",
+                "x": 416,
+                "y": 100,
+                "_text": "T-3307",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "waf": {
+                "component": "drawText",
+                "x": 416,
+                "y": 126,
+                "_text": "In",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "rag": {
+                "component": "rect",
+                "x": 456,
+                "y": 44,
+                "width": 62,
+                "height": 150,
+                "fill": "transparent",
+                "stroke": "{color.border.base}",
+                "dash": [
+                  4,
+                  3
+                ]
+              },
+              "dag": {
+                "component": "drawText",
+                "x": 487,
+                "y": 66,
+                "_text": "D7",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "tag": {
+                "component": "drawText",
+                "x": 487,
+                "y": 100,
+                "_text": "Open",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "rah": {
+                "component": "rect",
+                "x": 527,
+                "y": 44,
+                "width": 62,
+                "height": 150,
+                "fill": "{color.danger.soft}",
+                "stroke": "{color.danger.base}"
+              },
+              "dah": {
+                "component": "drawText",
+                "x": 558,
+                "y": 66,
+                "_text": "D8",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "tah": {
+                "component": "drawText",
+                "x": 558,
+                "y": 100,
+                "_text": "T-6621",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "wah": {
+                "component": "drawText",
+                "x": 558,
+                "y": 126,
+                "_text": "Out",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "rai": {
+                "component": "rect",
+                "x": 598,
+                "y": 44,
+                "width": 62,
+                "height": 150,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}"
+              },
+              "dai": {
+                "component": "drawText",
+                "x": 629,
+                "y": 66,
+                "_text": "D9",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "tai": {
+                "component": "drawText",
+                "x": 629,
+                "y": 100,
+                "_text": "T-0814",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "wai": {
+                "component": "drawText",
+                "x": 629,
+                "y": 126,
+                "_text": "Out",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "raj": {
+                "component": "rect",
+                "x": 669,
+                "y": 44,
+                "width": 62,
+                "height": 150,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "daj": {
+                "component": "drawText",
+                "x": 700,
+                "y": 66,
+                "_text": "D10",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "taj": {
+                "component": "drawText",
+                "x": 700,
+                "y": 100,
+                "_text": "T-7745",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "waj": {
+                "component": "drawText",
+                "x": 700,
+                "y": 126,
+                "_text": "In",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "yard": {
+                "component": "drawText",
+                "x": 380,
+                "y": 230,
+                "_text": "Yard ↓ · drop trailers in row C",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "assign": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Assign a door",
+            "icon": "arrow-right"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.counts.children",
+      "description": "Doors by state"
+    },
+    {
+      "path": "children.board.children.plan.children",
+      "description": "The doors"
+    },
+    {
+      "path": "children.actions.children.assign.on.press",
+      "description": "Assign a door"
+    }
+  ],
+  "summary": "The dock doors of a cross-dock along the building wall: the trailer at each, inbound or outbound, and its state",
+  "category": "graphics",
+  "purposes": [
+    "see trailers at each dock door",
+    "find an open dock door for a trailer",
+    "tell inbound from outbound doors at a cross-dock"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c49905a38e2a4ab1818433f1ff4792618070bd96329ec1387f84b3e0599787bb"
+  }
+}

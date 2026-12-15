@@ -1,0 +1,167 @@
+{
+  "@part": {
+    "id": "2a14f098-7398-59a6-96b2-3894ffd4cbd9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Playgroups · Monday 14 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "31 dogs checked in · 4 yards"
+          }
+        }
+      },
+      "yards": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "big": {
+            "component": "card",
+            "_title": "Big yard · large, easy",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "dogs": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "Moose, Bella, Diesel, Juno, Ranger, Koda, Bear, Willow"
+              },
+              "state": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "8 dogs · 2 handlers"
+              }
+            }
+          },
+          "small": {
+            "component": "card",
+            "_title": "Small yard · under 25 lb",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "dogs": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "Pip, Biscuit, Lulu, Taco, Mochi, Peanut, Gizmo"
+              },
+              "state": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "7 dogs · 1 handler"
+              }
+            }
+          },
+          "play": {
+            "component": "card",
+            "_title": "Play yard · high energy",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "dogs": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "Ziggy, Blue, Nova, Ace, Rocket, Scout, Echo, Maverick, Sky"
+              },
+              "state": {
+                "component": "badge",
+                "tone": "warning",
+                "_text": "9 dogs · rest at 11:00"
+              }
+            }
+          },
+          "calm": {
+            "component": "card",
+            "_title": "Quiet room · seniors and new",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "dogs": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "Gus, Daisy, Otis, Rosie, Hank, Pearl, Milo"
+              },
+              "state": {
+                "component": "badge",
+                "tone": "info",
+                "_text": "7 dogs · 1 handler"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "move": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Move a dog"
+          },
+          "rest": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start a rest break",
+            "icon": "bell"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.yards.children",
+      "description": "The yards and their dogs"
+    },
+    {
+      "path": "children.actions.children.rest.on.press",
+      "description": "Start a rest break"
+    }
+  ],
+  "summary": "Dog daycare playgroups for today: dogs in each yard by size and temperament, with who needs a rest break",
+  "category": "data",
+  "purposes": [
+    "see dogs in each daycare playgroup today",
+    "move a dog between daycare yards",
+    "note dogs due a rest break in daycare"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5c6cb53c65ab20c31337b969bffe074ed8c41e2bed2c4b505a5f66c9987b00af"
+  }
+}

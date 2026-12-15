@@ -1,0 +1,151 @@
+{
+  "@part": {
+    "id": "ef205a19-12df-590c-9949-2f44b1aeeb24",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Scheduled process SP-03"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Filed with the FDA · process authority letter 2026-118"
+          }
+        }
+      },
+      "sum": {
+        "component": "descriptionList",
+        "record": {
+          "product": "Ghost Pepper Mango, Habanero Gold",
+          "container": "5 oz woozy glass",
+          "ph": "4.2 or less",
+          "fill": "180 °F or more",
+          "hold": "Invert 2 minutes",
+          "authority": "Dr. L. Okafor, Riverbend Food Lab"
+        },
+        "items": {
+          "product": {
+            "_term": "Products",
+            "field": "product"
+          },
+          "container": {
+            "_term": "Container",
+            "field": "container"
+          },
+          "ph": {
+            "_term": "Equilibrium pH",
+            "field": "ph"
+          },
+          "fill": {
+            "_term": "Fill temperature",
+            "field": "fill"
+          },
+          "hold": {
+            "_term": "Hold",
+            "field": "hold"
+          },
+          "authority": {
+            "_term": "Process authority",
+            "field": "authority"
+          }
+        }
+      },
+      "factors": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "factor": {
+            "_title": "Critical factor",
+            "field": "factor",
+            "width": "2fr"
+          },
+          "check": {
+            "_title": "How checked",
+            "field": "check"
+          },
+          "freq": {
+            "_title": "How often",
+            "field": "freq"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "factor": "pH of the batch",
+            "check": "Calibrated meter",
+            "freq": "Each batch"
+          },
+          {
+            "id": "r2",
+            "factor": "Fill temperature",
+            "check": "Probe at the filler",
+            "freq": "Every 30 min"
+          },
+          {
+            "id": "r3",
+            "factor": "Cap seal",
+            "check": "Visual and torque",
+            "freq": "Every 100 bottles"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the process",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.sum.record",
+      "description": "The process"
+    },
+    {
+      "path": "children.factors.items",
+      "description": "Critical factors: records { id, factor, check, freq }"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print the process"
+    }
+  ],
+  "summary": "The scheduled process an acidified food is filed under: the product, critical factors and the authority's letter",
+  "category": "content",
+  "purposes": [
+    "show the scheduled process of a sauce",
+    "list critical factors for an acidified food",
+    "find the process filing for a product label"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2152282508d9fef2434b894e36097cf9fad424c493c37e035d05dcb8eeccc1eb"
+  }
+}

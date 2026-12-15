@@ -1,0 +1,244 @@
+{
+  "@part": {
+    "id": "d3c7223f-8c66-5576-92da-429fcd0edc43",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Group loans"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Eastside branch · 6 groups"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Outstanding",
+            "value": 48600,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Members",
+            "value": 31
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "On time",
+            "value": 0.94,
+            "format": "percent",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "a": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "4 current"
+          },
+          "b": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "1 late"
+          },
+          "c": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 in arrears"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "group": {
+            "_title": "Group",
+            "field": "group",
+            "width": "2fr"
+          },
+          "members": {
+            "_title": "Members",
+            "field": "members",
+            "format": "number",
+            "align": "end"
+          },
+          "amount": {
+            "_title": "Outstanding",
+            "field": "amount",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "cycle": {
+            "_title": "Cycle",
+            "field": "cycle"
+          },
+          "next": {
+            "_title": "Next meeting",
+            "field": "next"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "group": "Marigold Circle",
+            "members": 6,
+            "amount": 9200,
+            "cycle": "3rd",
+            "next": "Tue 9:00",
+            "status": "Current",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "group": "Union St Vendors",
+            "members": 5,
+            "amount": 7400,
+            "cycle": "2nd",
+            "next": "Tue 11:00",
+            "status": "Current",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "group": "Riverside Seamstresses",
+            "members": 5,
+            "amount": 8800,
+            "cycle": "4th",
+            "next": "Wed 10:00",
+            "status": "Late",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "group": "Harvest Kitchen",
+            "members": 4,
+            "amount": 6100,
+            "cycle": "1st",
+            "next": "Wed 14:00",
+            "status": "Current",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "group": "Lantern Market",
+            "members": 6,
+            "amount": 10300,
+            "cycle": "2nd",
+            "next": "Thu 9:30",
+            "status": "In arrears",
+            "tone": "danger"
+          },
+          {
+            "id": "r6",
+            "group": "Bright Path",
+            "members": 5,
+            "amount": 6800,
+            "cycle": "1st",
+            "next": "Fri 10:00",
+            "status": "Current",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record a repayment",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Outstanding, Members, On time"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Borrower groups: records { id, group, members, amount, cycle, next, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Record a repayment"
+    }
+  ],
+  "summary": "A microlender's loans by borrower group: members, amount, cycle, the next meeting and repayment status",
+  "category": "data",
+  "purposes": [
+    "list microloans by borrower group",
+    "see repayment status of each lending circle",
+    "plan the next group repayment meeting"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9a0f981f517289524bbeb6bb5deac6b92e94ef35f1d30b58b792f48f94881a49"
+  }
+}
