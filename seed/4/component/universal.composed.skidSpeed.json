@@ -1,0 +1,237 @@
+{
+  "@part": {
+    "id": "ab2ca4a3-03bf-5efc-ac09-11430321d6cd",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Skid speed"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Minimum speed at the start of the skid · S = √(30 × d × f × n)"
+          }
+        }
+      },
+      "fields": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "d": {
+            "component": "numberField",
+            "_label": "Skid length (ft)",
+            "value": 84,
+            "min": 0
+          },
+          "surf": {
+            "component": "selectField",
+            "_label": "Road surface",
+            "options": {
+              "dry": {
+                "_label": "Dry asphalt · 0.70"
+              },
+              "wet": {
+                "_label": "Wet asphalt · 0.50"
+              },
+              "gravel": {
+                "_label": "Gravel · 0.55"
+              },
+              "snow": {
+                "_label": "Packed snow · 0.35"
+              },
+              "ice": {
+                "_label": "Ice · 0.15"
+              }
+            },
+            "value": "dry"
+          },
+          "n": {
+            "component": "numberField",
+            "_label": "Braking efficiency %",
+            "value": 100,
+            "min": 0,
+            "max": 100
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "d": {
+            "component": "stat",
+            "_label": "Skid length",
+            "value": 84,
+            "_unit": "ft"
+          },
+          "f": {
+            "component": "stat",
+            "_label": "Drag factor",
+            "value": 0.7,
+            "fractionDigits": 2
+          },
+          "n": {
+            "component": "stat",
+            "_label": "Braking",
+            "value": 1,
+            "format": "percent",
+            "fractionDigits": 0
+          },
+          "s": {
+            "component": "stat",
+            "_label": "Minimum speed",
+            "value": 42,
+            "fractionDigits": 1,
+            "_unit": "mph"
+          }
+        }
+      },
+      "worked": {
+        "component": "text",
+        "textRole": "body",
+        "_text": "Worked: S = √(30 × 84 × 0.70 × 1.00) = √1,764 = 42.0 mph."
+      },
+      "surfaces": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "surface": {
+            "_title": "Same skid on",
+            "field": "surface",
+            "width": "2fr"
+          },
+          "f": {
+            "_title": "Drag factor",
+            "field": "f"
+          },
+          "mph": {
+            "_title": "Minimum mph",
+            "field": "mph"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "surface": "Dry asphalt",
+            "f": "0.70",
+            "mph": "42.0"
+          },
+          {
+            "id": "r2",
+            "surface": "Wet asphalt",
+            "f": "0.50",
+            "mph": "35.5"
+          },
+          {
+            "id": "r3",
+            "surface": "Gravel",
+            "f": "0.55",
+            "mph": "37.2"
+          },
+          {
+            "id": "r4",
+            "surface": "Packed snow",
+            "f": "0.35",
+            "mph": "29.7"
+          },
+          {
+            "id": "r5",
+            "surface": "Ice",
+            "f": "0.15",
+            "mph": "19.4"
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "The speed is a minimum: energy lost in the crash itself is not counted. Measure the drag factor on the day with a test skid where you can."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "reset": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Clear"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add to the report",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.fields.children",
+      "description": "Skid length, surface and braking efficiency"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Inputs and the minimum speed, computed in app logic"
+    },
+    {
+      "path": "children.worked._text",
+      "description": "The worked formula"
+    },
+    {
+      "path": "children.surfaces.items",
+      "description": "By surface: records { id, surface, f, mph }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add to the report"
+    }
+  ],
+  "summary": "A skid speed calculator: skid length, the surface's drag factor and braking efficiency give the minimum speed in mph",
+  "category": "forms",
+  "purposes": [
+    "estimate a minimum speed from skid marks",
+    "compare one skid's speed across road surfaces",
+    "show the skid speed formula worked for a report"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f1ae3d0582e02e878a745e8059e95288bb13764d25a494f97a2395258f9b2f0b"
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "@part": {
+    "id": "c3f5ba69-094e-5a45-af5d-ac5b60dcb4e0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Pool 3 · Open épée"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 fencers · 15 bouts · top 4 advance"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "fencers": {
+            "component": "stat",
+            "_label": "Fencers",
+            "value": 6
+          },
+          "bouts": {
+            "component": "stat",
+            "_label": "Bouts",
+            "value": 15
+          },
+          "touches": {
+            "component": "stat",
+            "_label": "Touches scored",
+            "value": 113
+          },
+          "advance": {
+            "component": "stat",
+            "_label": "Advance",
+            "value": 4
+          }
+        }
+      },
+      "pool": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "no": {
+            "_title": "#",
+            "field": "no",
+            "width": "2.5rem"
+          },
+          "fencer": {
+            "_title": "Fencer",
+            "field": "fencer",
+            "width": "2fr"
+          },
+          "c1": {
+            "_title": "1",
+            "field": "c1",
+            "align": "center",
+            "width": "3rem"
+          },
+          "c2": {
+            "_title": "2",
+            "field": "c2",
+            "align": "center",
+            "width": "3rem"
+          },
+          "c3": {
+            "_title": "3",
+            "field": "c3",
+            "align": "center",
+            "width": "3rem"
+          },
+          "c4": {
+            "_title": "4",
+            "field": "c4",
+            "align": "center",
+            "width": "3rem"
+          },
+          "c5": {
+            "_title": "5",
+            "field": "c5",
+            "align": "center",
+            "width": "3rem"
+          },
+          "c6": {
+            "_title": "6",
+            "field": "c6",
+            "align": "center",
+            "width": "3rem"
+          },
+          "v": {
+            "_title": "V",
+            "field": "v",
+            "format": "number",
+            "align": "end"
+          },
+          "ts": {
+            "_title": "TS",
+            "field": "ts",
+            "format": "number",
+            "align": "end"
+          },
+          "tr": {
+            "_title": "TR",
+            "field": "tr",
+            "format": "number",
+            "align": "end"
+          },
+          "ind": {
+            "_title": "Ind",
+            "field": "ind",
+            "align": "end"
+          },
+          "pl": {
+            "_title": "Pl",
+            "field": "pl",
+            "format": "number",
+            "align": "end"
+          },
+          "status": {
+            "_title": "Result",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "f1",
+            "no": "1",
+            "fencer": "Ines Varga · Salle Corvin",
+            "c1": "■",
+            "c2": "V5",
+            "c3": "V5",
+            "c4": "2",
+            "c5": "V5",
+            "c6": "V5",
+            "v": 4,
+            "ts": 22,
+            "tr": 15,
+            "ind": "+7",
+            "pl": 2,
+            "status": "Advances",
+            "tone": "success"
+          },
+          {
+            "id": "f2",
+            "no": "2",
+            "fencer": "Tomas Reyes · Harbor Fencing",
+            "c1": "3",
+            "c2": "■",
+            "c3": "V5",
+            "c4": "4",
+            "c5": "V5",
+            "c6": "3",
+            "v": 2,
+            "ts": 20,
+            "tr": 20,
+            "ind": "0",
+            "pl": 5,
+            "status": "Out",
+            "tone": "neutral"
+          },
+          {
+            "id": "f3",
+            "no": "3",
+            "fencer": "Lena Okafor · Salle Corvin",
+            "c1": "4",
+            "c2": "2",
+            "c3": "■",
+            "c4": "V4",
+            "c5": "V5",
+            "c6": "4",
+            "v": 2,
+            "ts": 19,
+            "tr": 18,
+            "ind": "+1",
+            "pl": 4,
+            "status": "Advances",
+            "tone": "success"
+          },
+          {
+            "id": "f4",
+            "no": "4",
+            "fencer": "Mira Lindholm · North Gate FC",
+            "c1": "V5",
+            "c2": "V5",
+            "c3": "3",
+            "c4": "■",
+            "c5": "V5",
+            "c6": "V5",
+            "v": 4,
+            "ts": 23,
+            "tr": 15,
+            "ind": "+8",
+            "pl": 1,
+            "status": "Advances",
+            "tone": "success"
+          },
+          {
+            "id": "f5",
+            "no": "5",
+            "fencer": "Pavel Dunn · Harbor Fencing",
+            "c1": "1",
+            "c2": "3",
+            "c3": "0",
+            "c4": "2",
+            "c5": "■",
+            "c6": "3",
+            "v": 0,
+            "ts": 9,
+            "tr": 25,
+            "ind": "-16",
+            "pl": 6,
+            "status": "Out",
+            "tone": "neutral"
+          },
+          {
+            "id": "f6",
+            "no": "6",
+            "fencer": "Ada Moreau · North Gate FC",
+            "c1": "2",
+            "c2": "V5",
+            "c3": "V5",
+            "c4": "3",
+            "c5": "V5",
+            "c6": "■",
+            "v": 3,
+            "ts": 20,
+            "tr": 20,
+            "ind": "0",
+            "pl": 3,
+            "status": "Advances",
+            "tone": "success"
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Read across: the score in a row is that fencer's touches against the column's. V marks a win; V4 is a win on time. Places go by victories, then indicator (TS − TR), then touches scored."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the sheet",
+            "icon": "printer"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the directoire",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Fencers, bouts, touches and the leader"
+    },
+    {
+      "path": "children.pool.items",
+      "description": "Fencers: records { id, no, fencer, c1…c6, v, ts, tr, ind, pl, status, tone }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send to the directoire"
+    }
+  ],
+  "summary": "A fencing pool sheet: each bout in a matrix with wins marked V, and every fencer's victories, touches, indicator, place",
+  "category": "data",
+  "purposes": [
+    "score a fencing pool bout by bout",
+    "rank fencers by victories and indicator",
+    "seed fencers from pool results into the tableau"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:49738f68fc79ee5ff5a7ddcc8ce4278e5c9c9515f39d0802ddafe27627488257"
+  }
+}

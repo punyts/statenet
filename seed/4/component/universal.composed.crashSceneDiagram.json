@@ -1,0 +1,908 @@
+{
+  "@part": {
+    "id": "e04ca781-387c-5433-8565-aeff6ec3f842",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Scene diagram · Main St at Oak Ave"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Case 26-11873 · 14 Dec 2026 07:52 · measured by tape, drawn to the scale bar"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "s1": {
+            "component": "stat",
+            "_label": "V1 skid",
+            "value": 62,
+            "_unit": "ft"
+          },
+          "s2": {
+            "component": "stat",
+            "_label": "V2 skid",
+            "value": 28,
+            "_unit": "ft"
+          },
+          "p1": {
+            "component": "stat",
+            "_label": "V1 after impact",
+            "value": 38,
+            "_unit": "ft"
+          },
+          "p2": {
+            "component": "stat",
+            "_label": "V2 after impact",
+            "value": 37,
+            "_unit": "ft"
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Scene",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 900,
+              "height": 560
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "36rem"
+            },
+            "children": {
+              "road": {
+                "component": "rect",
+                "x": 20,
+                "y": 20,
+                "width": 860,
+                "height": 530,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.border.strong}"
+              },
+              "nw": {
+                "component": "rect",
+                "x": 20,
+                "y": 20,
+                "width": 336,
+                "height": 196,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "ne": {
+                "component": "rect",
+                "x": 484,
+                "y": 20,
+                "width": 396,
+                "height": 196,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "sw": {
+                "component": "rect",
+                "x": 20,
+                "y": 344,
+                "width": 336,
+                "height": 206,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "se": {
+                "component": "rect",
+                "x": 484,
+                "y": 344,
+                "width": 396,
+                "height": 206,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "cMain1": {
+                "component": "line",
+                "points": [
+                  [
+                    20,
+                    280
+                  ],
+                  [
+                    366,
+                    280
+                  ]
+                ],
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 1.5,
+                "dash": [
+                  10,
+                  8
+                ]
+              },
+              "cMain2": {
+                "component": "line",
+                "points": [
+                  [
+                    474,
+                    280
+                  ],
+                  [
+                    880,
+                    280
+                  ]
+                ],
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 1.5,
+                "dash": [
+                  10,
+                  8
+                ]
+              },
+              "cOak1": {
+                "component": "line",
+                "points": [
+                  [
+                    420,
+                    20
+                  ],
+                  [
+                    420,
+                    226
+                  ]
+                ],
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 1.5,
+                "dash": [
+                  10,
+                  8
+                ]
+              },
+              "cOak2": {
+                "component": "line",
+                "points": [
+                  [
+                    420,
+                    334
+                  ],
+                  [
+                    420,
+                    550
+                  ]
+                ],
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 1.5,
+                "dash": [
+                  10,
+                  8
+                ]
+              },
+              "mainT": {
+                "component": "drawText",
+                "x": 110,
+                "y": 240,
+                "_text": "Main St",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "oakT": {
+                "component": "drawText",
+                "x": 374,
+                "y": 520,
+                "_text": "Oak Ave",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "v1Path": {
+                "component": "line",
+                "points": [
+                  [
+                    30,
+                    307
+                  ],
+                  [
+                    216,
+                    307
+                  ]
+                ],
+                "stroke": "{color.text.muted}",
+                "strokeWidth": 1.5,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              "v1Before": {
+                "component": "polyline",
+                "points": [
+                  [
+                    216,
+                    298
+                  ],
+                  [
+                    261,
+                    298
+                  ],
+                  [
+                    261,
+                    316
+                  ],
+                  [
+                    216,
+                    316
+                  ],
+                  [
+                    216,
+                    298
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 1.5,
+                "fill": "transparent",
+                "dash": [
+                  4,
+                  3
+                ]
+              },
+              "v1BeforeT": {
+                "component": "drawText",
+                "x": 238.5,
+                "y": 293,
+                "_text": "V1",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "v1SkidA": {
+                "component": "line",
+                "points": [
+                  [
+                    261,
+                    299.5
+                  ],
+                  [
+                    447,
+                    299.5
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2.5
+              },
+              "v1SkidB": {
+                "component": "line",
+                "points": [
+                  [
+                    261,
+                    314.5
+                  ],
+                  [
+                    447,
+                    314.5
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2.5
+              },
+              "v1SkidT": {
+                "component": "drawText",
+                "x": 313.5,
+                "y": 328,
+                "_text": "Skid 62 ft",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "v2Path": {
+                "component": "line",
+                "points": [
+                  [
+                    447,
+                    548
+                  ],
+                  [
+                    447,
+                    436
+                  ]
+                ],
+                "stroke": "{color.text.muted}",
+                "strokeWidth": 1.5,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              "v2Before": {
+                "component": "polyline",
+                "points": [
+                  [
+                    456,
+                    391
+                  ],
+                  [
+                    456,
+                    436
+                  ],
+                  [
+                    438,
+                    436
+                  ],
+                  [
+                    438,
+                    391
+                  ],
+                  [
+                    456,
+                    391
+                  ]
+                ],
+                "stroke": "{color.info.base}",
+                "strokeWidth": 1.5,
+                "fill": "transparent",
+                "dash": [
+                  4,
+                  3
+                ]
+              },
+              "v2BeforeT": {
+                "component": "drawText",
+                "x": 463,
+                "y": 417,
+                "_text": "V2",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "v2SkidA": {
+                "component": "line",
+                "points": [
+                  [
+                    439.5,
+                    391
+                  ],
+                  [
+                    439.5,
+                    307
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2.5
+              },
+              "v2SkidB": {
+                "component": "line",
+                "points": [
+                  [
+                    454.5,
+                    391
+                  ],
+                  [
+                    454.5,
+                    307
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2.5
+              },
+              "v2SkidT": {
+                "component": "drawText",
+                "x": 490,
+                "y": 375,
+                "_text": "Skid 28 ft",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}"
+              },
+              "post1": {
+                "component": "line",
+                "points": [
+                  [
+                    447,
+                    307
+                  ],
+                  [
+                    552,
+                    262
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 1.5,
+                "dash": [
+                  3,
+                  3
+                ]
+              },
+              "post2": {
+                "component": "line",
+                "points": [
+                  [
+                    447,
+                    307
+                  ],
+                  [
+                    510,
+                    214
+                  ]
+                ],
+                "stroke": "{color.info.base}",
+                "strokeWidth": 1.5,
+                "dash": [
+                  3,
+                  3
+                ]
+              },
+              "rest1": {
+                "component": "polyline",
+                "points": [
+                  [
+                    527.8,
+                    261.2
+                  ],
+                  [
+                    570.1,
+                    245.8
+                  ],
+                  [
+                    576.2,
+                    262.8
+                  ],
+                  [
+                    533.9,
+                    278.2
+                  ],
+                  [
+                    527.8,
+                    261.2
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 2,
+                "fill": "{color.accent.soft}"
+              },
+              "rest1T": {
+                "component": "drawText",
+                "x": 582,
+                "y": 266,
+                "_text": "V1 at rest · 38 ft",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}"
+              },
+              "rest2": {
+                "component": "polyline",
+                "points": [
+                  [
+                    502.4,
+                    191
+                  ],
+                  [
+                    531.4,
+                    225.5
+                  ],
+                  [
+                    517.6,
+                    237
+                  ],
+                  [
+                    488.6,
+                    202.5
+                  ],
+                  [
+                    502.4,
+                    191
+                  ]
+                ],
+                "stroke": "{color.info.base}",
+                "strokeWidth": 2,
+                "fill": "{color.info.soft}"
+              },
+              "rest2T": {
+                "component": "drawText",
+                "x": 536,
+                "y": 204,
+                "_text": "V2 at rest · 37 ft",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}"
+              },
+              "poi": {
+                "component": "circle",
+                "cx": 447,
+                "cy": 307,
+                "r": 7,
+                "fill": "{color.danger.base}"
+              },
+              "poiT": {
+                "component": "drawText",
+                "x": 460,
+                "y": 330,
+                "_text": "POI",
+                "fontSize": 11,
+                "fill": "{color.danger.base}"
+              },
+              "nArrow": {
+                "component": "polyline",
+                "points": [
+                  [
+                    840,
+                    90
+                  ],
+                  [
+                    840,
+                    46
+                  ],
+                  [
+                    832,
+                    60
+                  ],
+                  [
+                    848,
+                    60
+                  ],
+                  [
+                    840,
+                    46
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2,
+                "fill": "transparent"
+              },
+              "nT": {
+                "component": "drawText",
+                "x": 840,
+                "y": 40,
+                "_text": "N",
+                "fontSize": 13,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "sBar": {
+                "component": "line",
+                "points": [
+                  [
+                    30,
+                    536
+                  ],
+                  [
+                    150,
+                    536
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 3
+              },
+              "sTick0": {
+                "component": "line",
+                "points": [
+                  [
+                    30,
+                    530
+                  ],
+                  [
+                    30,
+                    538
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 1.5
+              },
+              "sT0": {
+                "component": "drawText",
+                "x": 30,
+                "y": 526,
+                "_text": "0",
+                "fontSize": 9.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "sTick20": {
+                "component": "line",
+                "points": [
+                  [
+                    90,
+                    530
+                  ],
+                  [
+                    90,
+                    538
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 1.5
+              },
+              "sT20": {
+                "component": "drawText",
+                "x": 90,
+                "y": 526,
+                "_text": "20",
+                "fontSize": 9.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "sTick40": {
+                "component": "line",
+                "points": [
+                  [
+                    150,
+                    530
+                  ],
+                  [
+                    150,
+                    538
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 1.5
+              },
+              "sT40": {
+                "component": "drawText",
+                "x": 150,
+                "y": 526,
+                "_text": "40",
+                "fontSize": 9.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "sUnit": {
+                "component": "drawText",
+                "x": 158,
+                "y": 539,
+                "_text": "ft",
+                "fontSize": 9.5,
+                "fill": "{color.text.base}"
+              },
+              "keyH": {
+                "component": "drawText",
+                "x": 30,
+                "y": 372,
+                "_text": "Key",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "kSkidS": {
+                "component": "line",
+                "points": [
+                  [
+                    30,
+                    390
+                  ],
+                  [
+                    46,
+                    390
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2.5
+              },
+              "kSkidT": {
+                "component": "drawText",
+                "x": 52,
+                "y": 394,
+                "_text": "Skid marks",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "kPathS": {
+                "component": "line",
+                "points": [
+                  [
+                    30,
+                    410
+                  ],
+                  [
+                    46,
+                    410
+                  ]
+                ],
+                "stroke": "{color.text.muted}",
+                "strokeWidth": 1.5,
+                "dash": [
+                  6,
+                  5
+                ]
+              },
+              "kPathT": {
+                "component": "drawText",
+                "x": 52,
+                "y": 414,
+                "_text": "Path before braking",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "kPostS": {
+                "component": "line",
+                "points": [
+                  [
+                    30,
+                    430
+                  ],
+                  [
+                    46,
+                    430
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 1.5,
+                "dash": [
+                  3,
+                  3
+                ]
+              },
+              "kPostT": {
+                "component": "drawText",
+                "x": 52,
+                "y": 434,
+                "_text": "Path after impact",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "kPoi": {
+                "component": "circle",
+                "cx": 38,
+                "cy": 450,
+                "r": 5,
+                "fill": "{color.danger.base}"
+              },
+              "kPoiT": {
+                "component": "drawText",
+                "x": 52,
+                "y": 454,
+                "_text": "Point of impact",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "kV": {
+                "component": "drawText",
+                "x": 30,
+                "y": 476,
+                "_text": "V1 sedan eastbound · V2 pickup northbound",
+                "fontSize": 10,
+                "fill": "{color.text.muted}"
+              }
+            }
+          }
+        }
+      },
+      "meas": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "mark": {
+            "_title": "Mark",
+            "field": "mark"
+          },
+          "what": {
+            "_title": "Measured",
+            "field": "what",
+            "width": "2fr"
+          },
+          "feet": {
+            "_title": "Feet",
+            "field": "feet",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "mark": "M1",
+            "what": "V1 skid, start to POI",
+            "feet": 62
+          },
+          {
+            "id": "r2",
+            "mark": "M2",
+            "what": "V2 skid, start to POI",
+            "feet": 28
+          },
+          {
+            "id": "r3",
+            "mark": "M3",
+            "what": "POI to V1 at rest",
+            "feet": 38
+          },
+          {
+            "id": "r4",
+            "mark": "M4",
+            "what": "POI to V2 at rest",
+            "feet": 37
+          },
+          {
+            "id": "r5",
+            "mark": "M5",
+            "what": "POI to the west curb of Oak Ave",
+            "feet": 27
+          },
+          {
+            "id": "r6",
+            "mark": "M6",
+            "what": "POI to the south curb of Main St",
+            "feet": 9
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the diagram",
+            "icon": "printer"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a measurement",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Skids and travel after impact"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "Roads, paths, skids, impact and rest positions"
+    },
+    {
+      "path": "children.meas.items",
+      "description": "Measurements: records { id, mark, what, feet }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add a measurement"
+    }
+  ],
+  "summary": "A crash scene diagram at an intersection: paths before and after, skids, point of impact and rest positions to scale",
+  "category": "graphics",
+  "purposes": [
+    "diagram a vehicle crash at an intersection",
+    "mark skid marks and the point of impact to scale",
+    "show where vehicles came to rest after a crash"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9286cde76a2567c03f4122deb2fb72d6fc1d5ab1ec7ce00b31586a255d5c0205"
+  }
+}

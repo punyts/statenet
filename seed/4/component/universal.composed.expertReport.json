@@ -1,0 +1,409 @@
+{
+  "@part": {
+    "id": "84022b70-6c25-5c5c-ab29-02e057207ffa",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "document",
+    "_title": "Expert report",
+    "_exportName": "Expert report",
+    "toolbar": {
+      "component": "toolbar",
+      "align": "end",
+      "overflow": "wrap",
+      "children": {
+        "print": {
+          "component": "button",
+          "variant": "outline",
+          "_title": "Print",
+          "icon": "printer",
+          "on": {
+            "press": {
+              "command": "print",
+              "target": "#expertReport"
+            }
+          }
+        },
+        "export": {
+          "component": "button",
+          "variant": "outline",
+          "_title": "Export",
+          "icon": "download",
+          "on": {
+            "press": {
+              "command": "export",
+              "target": "#expertReport"
+            }
+          }
+        }
+      }
+    },
+    "children": {
+      "page": {
+        "component": "page",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "head": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "Condition and valuation survey"
+              },
+              "by": {
+                "component": "text",
+                "textRole": "label",
+                "_text": "Tidewater Marine Surveys"
+              },
+              "address": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "12 Quay Lane · Gull Point · (555) 014-3376"
+              }
+            }
+          },
+          "rule": {
+            "component": "divider"
+          },
+          "about": {
+            "component": "descriptionList",
+            "record": {
+              "report": "MS-2026-0417",
+              "date": "11 Dec 2026",
+              "client": "Nora Halvorsen, prospective buyer",
+              "subject": "Kestrel Wing, 34 ft fiberglass sloop, built 2008, hull no. TMS34017C808",
+              "where": "Gull Point Boatyard, hauled out, 9–10 Dec 2026",
+              "purpose": "Pre-purchase condition and market value"
+            },
+            "items": {
+              "report": {
+                "_term": "Report",
+                "field": "report"
+              },
+              "date": {
+                "_term": "Date",
+                "field": "date"
+              },
+              "client": {
+                "_term": "Client",
+                "field": "client"
+              },
+              "subject": {
+                "_term": "Subject",
+                "field": "subject"
+              },
+              "where": {
+                "_term": "Examined at",
+                "field": "where"
+              },
+              "purpose": {
+                "_term": "Purpose",
+                "field": "purpose"
+              }
+            },
+            "columns": 2,
+            "stackBelow": "sm",
+            "density": "compact",
+            "termWidth": 9
+          },
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 4,
+              "gap": "md"
+            },
+            "children": {
+              "findings": {
+                "component": "stat",
+                "_label": "Findings",
+                "value": 6
+              },
+              "a": {
+                "component": "stat",
+                "_label": "Fix before use",
+                "value": 2
+              },
+              "exhibits": {
+                "component": "stat",
+                "_label": "Exhibits",
+                "value": 5
+              },
+              "value": {
+                "component": "stat",
+                "_label": "Market value",
+                "value": 68500,
+                "format": "currency",
+                "currency": "USD",
+                "fractionDigits": 0
+              }
+            }
+          },
+          "scopeH": {
+            "component": "text",
+            "element": "h3",
+            "textRole": "heading",
+            "_text": "Scope and method"
+          },
+          "scope": {
+            "component": "text",
+            "textRole": "body",
+            "_text": "The vessel was examined out of the water over two days. The hull was sounded with a phenolic hammer and read with a moisture meter; the rig was examined from deck level and by photographs from aloft; systems were operated at the dock on shore power. No sea trial was made and nothing was taken apart."
+          },
+          "findH": {
+            "component": "text",
+            "element": "h3",
+            "textRole": "heading",
+            "_text": "Findings"
+          },
+          "findKey": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "A: fix before use · B: recommended · C: noted"
+          },
+          "findings": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "f1": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "1. (A) Hull bottom: moisture readings of 24 to 28 percent in a 0.6 m² area aft of the keel stub, against 9 to 12 percent elsewhere. Percussion sounding found no voids. Monitor and test again after a season ashore."
+              },
+              "f2": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "2. (A) Propeller shaft: the cutless bearing has 2.5 mm of play, over the 1 mm limit for a 25 mm shaft. Replace before launch."
+              },
+              "f3": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "3. (B) Standing rigging: the swaged terminals are original from 2008. Two show hairline cracks at the upper shrouds (Exhibit 3). Re-rig before offshore use."
+              },
+              "f4": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "4. (B) Through-hull fittings: six of seven bronze seacocks operate freely; the galley drain seacock is seized open. Service or replace."
+              },
+              "f5": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "5. (C) Electrical: the house bank is two 105 Ah batteries dated 2022, holding 12.7 V at rest. Wiring is tinned and labelled."
+              },
+              "f6": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "6. (C) Deck and cockpit: no soft spots found by sounding. Gelcoat crazing at the bow pulpit bases is cosmetic."
+              }
+            }
+          },
+          "exH": {
+            "component": "text",
+            "element": "h3",
+            "textRole": "heading",
+            "_text": "Exhibits and items examined"
+          },
+          "exhibits": {
+            "component": "table",
+            "key": "id",
+            "stackBelow": "none",
+            "columns": {
+              "ex": {
+                "_title": "Exhibit",
+                "field": "ex"
+              },
+              "item": {
+                "_title": "Item examined",
+                "field": "item",
+                "width": "2fr"
+              },
+              "result": {
+                "_title": "Result",
+                "field": "result",
+                "width": "2fr"
+              }
+            },
+            "items": [
+              {
+                "id": "r1",
+                "ex": "E1",
+                "item": "Hull bottom, 14 moisture readings",
+                "result": "Wet area aft of keel stub"
+              },
+              {
+                "id": "r2",
+                "ex": "E2",
+                "item": "Propeller shaft and cutless bearing",
+                "result": "2.5 mm play"
+              },
+              {
+                "id": "r3",
+                "ex": "E3",
+                "item": "Upper shroud terminals, photos 31–34",
+                "result": "Two hairline cracks"
+              },
+              {
+                "id": "r4",
+                "ex": "E4",
+                "item": "Seven seacocks",
+                "result": "One seized"
+              },
+              {
+                "id": "r5",
+                "ex": "E5",
+                "item": "House batteries and charging",
+                "result": "12.7 V at rest"
+              }
+            ]
+          },
+          "opH": {
+            "component": "text",
+            "element": "h3",
+            "textRole": "heading",
+            "_text": "Opinion"
+          },
+          "opinion": {
+            "component": "text",
+            "textRole": "body",
+            "_text": "In my opinion the vessel is in fair to good condition for her age, fit for coastal use once the 2 findings marked A are put right. Her fair market value as surveyed is $68,500, from four sales of similar sloops in the last 12 months."
+          },
+          "limits": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Limiting conditions: this report covers what could be seen and reached on the dates above without removing fittings, linings or fastenings. It is not a warranty of hidden defects. It is written for the client named and for no other use."
+          },
+          "signatures": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "lg",
+              "align": "start",
+              "wrap": true
+            },
+            "children": {
+              "expert": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "column",
+                  "gap": "none"
+                },
+                "placement": {
+                  "grow": 1,
+                  "minWidth": "0"
+                },
+                "children": {
+                  "space": {
+                    "component": "panel",
+                    "padding": "lg",
+                    "children": {}
+                  },
+                  "line": {
+                    "component": "divider"
+                  },
+                  "who": {
+                    "component": "text",
+                    "textRole": "caption",
+                    "_text": "Owen Castell · accredited marine surveyor, yachts and small craft · accreditation no. 4418 · 11 Dec 2026"
+                  }
+                }
+              },
+              "client": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "column",
+                  "gap": "none"
+                },
+                "placement": {
+                  "grow": 1,
+                  "minWidth": "0"
+                },
+                "children": {
+                  "space": {
+                    "component": "panel",
+                    "padding": "lg",
+                    "children": {}
+                  },
+                  "line": {
+                    "component": "divider"
+                  },
+                  "who": {
+                    "component": "text",
+                    "textRole": "caption",
+                    "_text": "Received by the client · date"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.page.children.head",
+      "description": "The firm or expert's name and address: link the texts with <-_text"
+    },
+    {
+      "path": "children.page.children.about.record",
+      "description": "The report, date, client, subject, where examined and purpose: { report, date, client, subject, where, purpose }"
+    },
+    {
+      "path": "children.page.children.totals.children",
+      "description": "Findings, findings to fix before use, exhibits and the valuation"
+    },
+    {
+      "path": "children.page.children.scope._text",
+      "description": "The scope and method of the examination"
+    },
+    {
+      "path": "children.page.children.findings.children",
+      "description": "The findings as numbered paragraphs"
+    },
+    {
+      "path": "children.page.children.exhibits.items",
+      "description": "Exhibits: records { id, ex, item, method, result }"
+    },
+    {
+      "path": "children.page.children.opinion._text",
+      "description": "The opinion or conclusion"
+    },
+    {
+      "path": "children.page.children.limits._text",
+      "description": "The limiting conditions"
+    },
+    {
+      "path": "children.page.children.signatures.children.expert.children.who._text",
+      "description": "The expert who signs, with credentials and the date"
+    }
+  ],
+  "summary": "A signed expert report on a paper page: client and subject, scope, numbered findings, exhibits, opinion and limits",
+  "category": "content",
+  "purposes": [
+    "write a signed expert report on an item examined",
+    "list the exhibits examined for an expert opinion",
+    "state an expert opinion with its limiting conditions"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1ff30492456e16856645a28c8bbb2ffa770904c00e718d01eed43a9fd9c45e8e"
+  }
+}

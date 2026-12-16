@@ -1,0 +1,651 @@
+{
+  "@part": {
+    "id": "bb17a79e-026f-5dfb-b102-4b07599a9e34",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cornea evaluation · tissue CT-26-0911 OD"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Donor age 62 · death to preservation 7.6 h · Optisol, expires 24 Dec 2026 06:15"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "ecd": {
+            "component": "stat",
+            "_label": "Cell density",
+            "value": 2450,
+            "_unit": "cells/mm²"
+          },
+          "cv": {
+            "component": "stat",
+            "_label": "Polymegathism CV",
+            "value": 0.32,
+            "format": "percent",
+            "fractionDigits": 0
+          },
+          "hex": {
+            "component": "stat",
+            "_label": "Hexagonal cells",
+            "value": 0.58,
+            "format": "percent",
+            "fractionDigits": 0
+          },
+          "days": {
+            "component": "stat",
+            "_label": "Days to expiry",
+            "value": 12
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Cornea",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 860,
+              "height": 380
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "36rem"
+            },
+            "children": {
+              "sclera": {
+                "component": "circle",
+                "cx": 200,
+                "cy": 200,
+                "r": 161.70000000000002,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1.5
+              },
+              "cornea": {
+                "component": "circle",
+                "cx": 200,
+                "cy": 200,
+                "r": 135.70000000000002,
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2
+              },
+              "zone": {
+                "component": "circle",
+                "cx": 200,
+                "cy": 200,
+                "r": 92,
+                "fill": "transparent",
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1,
+                "dash": [
+                  4,
+                  4
+                ]
+              },
+              "arcus": {
+                "component": "circle",
+                "cx": 200,
+                "cy": 200,
+                "r": 127.70000000000002,
+                "fill": "transparent",
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 6,
+                "dash": [
+                  2,
+                  3
+                ]
+              },
+              "title": {
+                "component": "drawText",
+                "x": 200,
+                "y": 30,
+                "_text": "Front view · 11.8 mm cornea on its scleral rim",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "epi": {
+                "component": "polyline",
+                "points": [
+                  [
+                    234.5,
+                    310.4
+                  ],
+                  [
+                    231.9,
+                    319.2
+                  ],
+                  [
+                    224.4,
+                    326.7
+                  ],
+                  [
+                    213.2,
+                    331.6
+                  ],
+                  [
+                    200,
+                    333.4
+                  ],
+                  [
+                    186.8,
+                    331.6
+                  ],
+                  [
+                    175.6,
+                    326.7
+                  ],
+                  [
+                    168.1,
+                    319.2
+                  ],
+                  [
+                    165.5,
+                    310.4
+                  ],
+                  [
+                    168.1,
+                    301.6
+                  ],
+                  [
+                    175.6,
+                    294.1
+                  ],
+                  [
+                    186.8,
+                    289.2
+                  ],
+                  [
+                    200,
+                    287.4
+                  ],
+                  [
+                    213.2,
+                    289.2
+                  ],
+                  [
+                    224.4,
+                    294.1
+                  ],
+                  [
+                    231.9,
+                    301.6
+                  ],
+                  [
+                    234.5,
+                    310.4
+                  ]
+                ],
+                "stroke": "{color.danger.base}",
+                "strokeWidth": 1.5,
+                "fill": "{color.danger.soft}"
+              },
+              "fold0": {
+                "component": "polyline",
+                "points": [
+                  [
+                    160,
+                    182
+                  ],
+                  [
+                    186,
+                    190
+                  ],
+                  [
+                    214,
+                    186
+                  ],
+                  [
+                    240,
+                    194
+                  ]
+                ],
+                "stroke": "{color.info.base}",
+                "strokeWidth": 1.5,
+                "fill": "transparent"
+              },
+              "fold1": {
+                "component": "polyline",
+                "points": [
+                  [
+                    160,
+                    194
+                  ],
+                  [
+                    186,
+                    202
+                  ],
+                  [
+                    214,
+                    198
+                  ],
+                  [
+                    240,
+                    206
+                  ]
+                ],
+                "stroke": "{color.info.base}",
+                "strokeWidth": 1.5,
+                "fill": "transparent"
+              },
+              "fold2": {
+                "component": "polyline",
+                "points": [
+                  [
+                    160,
+                    206
+                  ],
+                  [
+                    186,
+                    214
+                  ],
+                  [
+                    214,
+                    210
+                  ],
+                  [
+                    240,
+                    218
+                  ]
+                ],
+                "stroke": "{color.info.base}",
+                "strokeWidth": 1.5,
+                "fill": "transparent"
+              },
+              "sup": {
+                "component": "drawText",
+                "x": 200,
+                "y": 56.3,
+                "_text": "Superior",
+                "fontSize": 9.5,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "layH": {
+                "component": "drawText",
+                "x": 420,
+                "y": 50,
+                "_text": "Layers · not to scale",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "lepi": {
+                "component": "rect",
+                "x": 420,
+                "y": 70,
+                "width": 120,
+                "height": 26,
+                "fill": "{color.danger.soft}",
+                "stroke": "{color.danger.base}"
+              },
+              "lepiT": {
+                "component": "drawText",
+                "x": 552,
+                "y": 87,
+                "_text": "Epithelium · Inferior epithelial defect, 2 × 3 mm",
+                "fontSize": 10,
+                "fill": "{color.text.base}"
+              },
+              "lbow": {
+                "component": "rect",
+                "x": 420,
+                "y": 96,
+                "width": 120,
+                "height": 10,
+                "fill": "{color.neutral.soft}",
+                "stroke": "{color.neutral.base}"
+              },
+              "lbowT": {
+                "component": "drawText",
+                "x": 552,
+                "y": 105,
+                "_text": "Bowman layer",
+                "fontSize": 10,
+                "fill": "{color.text.base}"
+              },
+              "lstroma": {
+                "component": "rect",
+                "x": 420,
+                "y": 106,
+                "width": 120,
+                "height": 90,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}"
+              },
+              "lstromaT": {
+                "component": "drawText",
+                "x": 552,
+                "y": 155,
+                "_text": "Stroma · Peripheral arcus; clear centrally",
+                "fontSize": 10,
+                "fill": "{color.text.base}"
+              },
+              "ldm": {
+                "component": "rect",
+                "x": 420,
+                "y": 196,
+                "width": 120,
+                "height": 14,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}"
+              },
+              "ldmT": {
+                "component": "drawText",
+                "x": 552,
+                "y": 207,
+                "_text": "Descemet membrane · Mild folds, central",
+                "fontSize": 10,
+                "fill": "{color.text.base}"
+              },
+              "lendo": {
+                "component": "rect",
+                "x": 420,
+                "y": 210,
+                "width": 120,
+                "height": 14,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "lendoT": {
+                "component": "drawText",
+                "x": 552,
+                "y": 221,
+                "_text": "Endothelium · Even mosaic, no guttae",
+                "fontSize": 10,
+                "fill": "{color.text.base}"
+              },
+              "keyH": {
+                "component": "drawText",
+                "x": 420,
+                "y": 260,
+                "_text": "Marked",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "kEpiS": {
+                "component": "rect",
+                "x": 420,
+                "y": 274,
+                "width": 14,
+                "height": 12,
+                "fill": "{color.danger.soft}",
+                "stroke": "{color.danger.base}"
+              },
+              "kEpiT": {
+                "component": "drawText",
+                "x": 442,
+                "y": 284,
+                "_text": "Epithelial defect",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "kArcS": {
+                "component": "line",
+                "points": [
+                  [
+                    420,
+                    302
+                  ],
+                  [
+                    436,
+                    302
+                  ]
+                ],
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 6,
+                "dash": [
+                  2,
+                  3
+                ]
+              },
+              "kArcT": {
+                "component": "drawText",
+                "x": 442,
+                "y": 306,
+                "_text": "Arcus",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "kFoldS": {
+                "component": "line",
+                "points": [
+                  [
+                    420,
+                    324
+                  ],
+                  [
+                    436,
+                    324
+                  ]
+                ],
+                "stroke": "{color.info.base}",
+                "strokeWidth": 1.5
+              },
+              "kFoldT": {
+                "component": "drawText",
+                "x": 442,
+                "y": 328,
+                "_text": "Descemet folds",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "kZoneS": {
+                "component": "line",
+                "points": [
+                  [
+                    420,
+                    346
+                  ],
+                  [
+                    436,
+                    346
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1,
+                "dash": [
+                  4,
+                  4
+                ]
+              },
+              "kZoneT": {
+                "component": "drawText",
+                "x": 442,
+                "y": 350,
+                "_text": "Central 8 mm, the graft zone",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              }
+            }
+          }
+        }
+      },
+      "count": {
+        "component": "text",
+        "textRole": "body",
+        "_text": "Specular count: 98 cells in a 0.04 mm² frame = 2,450 cells/mm². Evaluated 11 Dec 2026 09:00; preserved 10 Dec 2026 06:15, good for 14 days."
+      },
+      "slit": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "layer": {
+            "_title": "Layer",
+            "field": "layer"
+          },
+          "finding": {
+            "_title": "Slit lamp finding",
+            "field": "finding",
+            "width": "2fr"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "layer": "Epithelium",
+            "finding": "Inferior epithelial defect, 2 × 3 mm"
+          },
+          {
+            "id": "r2",
+            "layer": "Stroma",
+            "finding": "Peripheral arcus; clear centrally"
+          },
+          {
+            "id": "r3",
+            "layer": "Descemet membrane",
+            "finding": "Mild folds, central"
+          },
+          {
+            "id": "r4",
+            "layer": "Endothelium",
+            "finding": "Even mosaic, no guttae"
+          }
+        ]
+      },
+      "suit": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "use": {
+            "_title": "Graft",
+            "field": "use",
+            "width": "2fr"
+          },
+          "rule": {
+            "_title": "Rule",
+            "field": "rule",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "Suitable",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "use": "Full thickness (PK)",
+            "rule": "ECD ≥ 2,000, CV ≤ 40%, no central stromal scar",
+            "status": "Yes",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "use": "Endothelial, with stroma (DSAEK)",
+            "rule": "ECD ≥ 2,300, CV ≤ 40%, hexagonal cells ≥ 50%",
+            "status": "Yes",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "use": "Descemet membrane only (DMEK)",
+            "rule": "ECD ≥ 2,500, donor 50 or older, no Descemet folds",
+            "status": "No",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "hold": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Hold for review"
+          },
+          "release": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Release for PK or DSAEK",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Cell density, CV, hexagonal cells and days to expiry"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "The cornea with its defects and the layers"
+    },
+    {
+      "path": "children.slit.items",
+      "description": "Slit lamp: records { id, layer, finding }"
+    },
+    {
+      "path": "children.suit.items",
+      "description": "Suitability: records { id, use, rule, status, tone }"
+    },
+    {
+      "path": "children.actions.children.release.on.press",
+      "description": "Release the tissue"
+    }
+  ],
+  "summary": "An eye bank's donor cornea evaluation: cell density, slit lamp by layer, defects drawn, graft suitability and expiry",
+  "category": "graphics",
+  "purposes": [
+    "evaluate a donor cornea for transplant",
+    "decide if a donor cornea suits PK, DSAEK or DMEK",
+    "record endothelial cell density of donor tissue"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c28fac2c88bfe1db8242c751651fcd984cc8bc12901e0192c5929a211cca4c08"
+  }
+}

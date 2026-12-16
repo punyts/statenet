@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **Sixteen composed parts for an eleventh hundred businesses, filled reuse first.** The library seed adds the parts
+  the eleventh hundred businesses' screens needed that no part already served: `skidSpeed`, `expertReport`, `pileDrivingLog`, `siteForecast`, `roundRobinPool`,
+  `terrazzoFloor`, `pondLinerPlan`, `pilePlan`, `securementPlan`, `cabinDeckPlan`, `gemGradingReport`, `crashSceneDiagram`, `corneaEvaluation`, `spineCurve`, `bmxTrackMap`, `masterKeyChart`. `expertReport` is a signed report written for the job rather than one trade, and fills five
+  businesses' report screens. The hundred's other screens are patterns (97) or existing parts (87).
+  Test: `src/seed.test.ts`.
 - **A hundred and ninety-seven composed parts for a tenth hundred businesses.** The library seed adds the
   screens of the tenth hundred businesses in the catalog: forms and entries (`velvetAntlerHarvest`, `greenRiceBuys`,
   `barrelMeasurements`, `letterpressTicket`, `playgroundAudit`, `foamTakeoff`, `foamThicknessCheck`, `coinGrading`,
