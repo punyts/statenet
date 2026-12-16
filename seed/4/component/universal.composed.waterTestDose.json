@@ -1,0 +1,257 @@
+{
+  "@part": {
+    "id": "d0413c86-0db4-596f-9427-4c3ce9242855",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Water test · G. Albright"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "18,000 gal in-ground · chlorine · tested 15 Dec"
+          }
+        }
+      },
+      "readings": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "test": {
+            "_title": "Test",
+            "field": "test"
+          },
+          "reading": {
+            "_title": "Reading",
+            "field": "reading"
+          },
+          "range": {
+            "_title": "Ideal",
+            "field": "range"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "test": "Free chlorine",
+            "reading": "0.5 ppm",
+            "range": "1–3 ppm",
+            "status": "Low",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "test": "pH",
+            "reading": "7.9",
+            "range": "7.4–7.6",
+            "status": "High",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "test": "Total alkalinity",
+            "reading": "110 ppm",
+            "range": "80–120 ppm",
+            "status": "OK",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "test": "Calcium hardness",
+            "reading": "240 ppm",
+            "range": "200–400 ppm",
+            "status": "OK",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "test": "Cyanuric acid",
+            "reading": "95 ppm",
+            "range": "30–50 ppm",
+            "status": "Too high",
+            "tone": "danger"
+          }
+        ]
+      },
+      "form": {
+        "component": "card",
+        "_title": "Sample",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "gallons": {
+                "component": "numberField",
+                "_label": "Gallons",
+                "value": 18000
+              },
+              "surface": {
+                "component": "selectField",
+                "_label": "Surface",
+                "options": {
+                  "plaster": {
+                    "_label": "Plaster"
+                  },
+                  "vinyl": {
+                    "_label": "Vinyl"
+                  },
+                  "fiberglass": {
+                    "_label": "Fiberglass"
+                  }
+                },
+                "value": "vinyl"
+              },
+              "clear": {
+                "component": "selectField",
+                "_label": "Water",
+                "options": {
+                  "clear": {
+                    "_label": "Clear"
+                  },
+                  "cloudy": {
+                    "_label": "Cloudy"
+                  },
+                  "green": {
+                    "_label": "Green"
+                  }
+                },
+                "value": "cloudy"
+              }
+            }
+          }
+        }
+      },
+      "add": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "step": {
+            "_title": "Step",
+            "field": "step"
+          },
+          "product": {
+            "_title": "Add",
+            "field": "product",
+            "width": "2fr"
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "step": "First",
+            "product": "pH down",
+            "amount": "1 lb 8 oz"
+          },
+          {
+            "id": "r2",
+            "step": "After 4 hours",
+            "product": "Liquid chlorine",
+            "amount": "1 gal"
+          },
+          {
+            "id": "r3",
+            "step": "This week",
+            "product": "Drain and refill a third",
+            "amount": "about 6,000 gal"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the steps",
+            "icon": "printer"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the test",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.readings.items",
+      "description": "Readings: records { id, test, reading, range, status, tone }"
+    },
+    {
+      "path": "children.form.children",
+      "description": "The sample"
+    },
+    {
+      "path": "children.add.items",
+      "description": "What to add: records { id, step, product, amount }"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the test"
+    }
+  ],
+  "summary": "A water test: the sample's readings against their ranges and the amount of each chemical to add for the volume",
+  "category": "forms",
+  "purposes": [
+    "test a water sample against target ranges",
+    "work out chemicals to add by water volume",
+    "print water treatment steps for a customer"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1715f84015b63d8dada251c88d8b039ecd308b7acab823a341506653b1545267"
+  }
+}

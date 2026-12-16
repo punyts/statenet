@@ -1,0 +1,181 @@
+{
+  "@part": {
+    "id": "a34482f4-2649-5f36-97e1-98cd70f8842f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Level 2 inspection · 9 Birch Lane"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Sale of the home · 12 Dec · camera scan"
+          }
+        }
+      },
+      "unit": {
+        "component": "descriptionList",
+        "record": {
+          "appliance": "Masonry fireplace",
+          "flue": "Clay tile liner, 8×12",
+          "height": "24 ft"
+        },
+        "items": {
+          "appliance": {
+            "_term": "Appliance",
+            "field": "appliance"
+          },
+          "flue": {
+            "_term": "Flue",
+            "field": "flue"
+          },
+          "height": {
+            "_term": "Height",
+            "field": "height"
+          }
+        }
+      },
+      "parts": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "part": {
+            "_title": "Part",
+            "field": "part",
+            "width": "2fr"
+          },
+          "note": {
+            "_title": "Note",
+            "field": "note",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "part": "Crown",
+            "note": "Hairline cracks",
+            "status": "Seal",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "part": "Cap and screen",
+            "note": "Missing",
+            "status": "Install",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "part": "Flue tiles",
+            "note": "Gap at joint 6, 14 ft up",
+            "status": "Repair",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "part": "Smoke chamber",
+            "note": "Rough, parged partly",
+            "status": "Advise",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "part": "Damper",
+            "note": "Opens and seals",
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "part": "Creosote",
+            "note": "Stage 1, swept today",
+            "status": "Good",
+            "tone": "success"
+          }
+        ]
+      },
+      "verdict": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "Not safe to use until the liner is repaired",
+        "_text": "A gap in the flue tiles lets heat reach the framing."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "quote": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Quote the repairs"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the report",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.unit",
+      "description": "The appliance and flue"
+    },
+    {
+      "path": "children.parts.items",
+      "description": "Parts: records { id, part, note, status, tone }"
+    },
+    {
+      "path": "children.verdict",
+      "description": "Whether it is safe to use"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the report"
+    }
+  ],
+  "summary": "An inspection report: what was inspected, each part's condition and notes, the findings and the repairs advised",
+  "category": "content",
+  "purposes": [
+    "write a report of a site or system inspection",
+    "record the condition of each part inspected",
+    "advise repairs found on an inspection"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b8de0d41468fdcf90764ef5785adf9686a921e50248ffc242e6d040a383a32f7"
+  }
+}

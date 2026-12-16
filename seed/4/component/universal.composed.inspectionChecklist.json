@@ -1,0 +1,164 @@
+{
+  "@part": {
+    "id": "11453e83-e0fe-54c3-861c-af96f764d6bf",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Daily airfield inspection · 14 Dec 06:15"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Harbor Point Municipal · inspector T. Banks"
+          }
+        }
+      },
+      "items": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "a": {
+            "component": "checkField",
+            "_label": "Runway 4/22 pavement and markings",
+            "checked": true
+          },
+          "b": {
+            "component": "checkField",
+            "_label": "Runway edge and threshold lights",
+            "checked": false
+          },
+          "c": {
+            "component": "checkField",
+            "_label": "Taxiway signs lit and legible",
+            "checked": true
+          },
+          "d": {
+            "component": "checkField",
+            "_label": "Wind cones and beacon",
+            "checked": true
+          },
+          "e": {
+            "component": "checkField",
+            "_label": "No foreign object debris",
+            "checked": true
+          },
+          "f": {
+            "component": "checkField",
+            "_label": "No wildlife on the field",
+            "checked": false
+          },
+          "g": {
+            "component": "checkField",
+            "_label": "Fencing and gates secure",
+            "checked": true
+          },
+          "h": {
+            "component": "checkField",
+            "_label": "Fuel farm and spill kit",
+            "checked": true
+          }
+        }
+      },
+      "found": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "what": {
+            "_title": "Discrepancy",
+            "field": "what",
+            "width": "2fr"
+          },
+          "where": {
+            "_title": "Where",
+            "field": "where"
+          },
+          "action": {
+            "_title": "Action",
+            "field": "action"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "what": "Two edge lights out",
+            "where": "Runway 22, north side",
+            "action": "Work order; NOTAM not needed"
+          },
+          {
+            "id": "r2",
+            "what": "Deer near the fence",
+            "where": "East of taxiway B",
+            "action": "Dispersed; checked the fence"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "notam": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Issue a NOTAM"
+          },
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sign the inspection"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.items.children",
+      "description": "The inspection items"
+    },
+    {
+      "path": "children.found.items",
+      "description": "Discrepancies: records { id, what, where, action }"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Sign the inspection"
+    }
+  ],
+  "summary": "A daily inspection checklist: each item checked pass or fail, the discrepancies found and who signed it off",
+  "category": "forms",
+  "purposes": [
+    "run a daily safety inspection item by item",
+    "record discrepancies found on an inspection round",
+    "sign off a facility as safe to open"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:92f5fa523d6da62030130342eea3e50ce8e87eedb9cbbe640404970fafc6feb6"
+  }
+}
