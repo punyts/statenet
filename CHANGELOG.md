@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **Two composed parts for a twelfth hundred businesses.** The library seed adds the drawings the twelfth hundred
+  businesses' screens needed that no part already served: `lightningProtectionPlan` (air terminals, the conductor loop,
+  down conductors and ground rods on a roof) and `courtLayout` (a court's lines, net posts, fence and drainage slope).
+  The other 198 screens are patterns or reuse 38 existing parts. The library holds 473 parts.
+  Test: `src/seed.test.ts`.
 - **Composed parts consolidated: pattern-shaped parts removed, near copies merged.** Breaking. The library seed drops the
   1,148 parts whose components a screen pattern already places (a table, filters, stats, alerts, a chart, a calendar, a
   board or a form, with made-up rows), keeping those that fill three or more screens, those on a shared app's screen and
