@@ -1,14 +1,16 @@
 # Changelog
 
 ## Unreleased
-- **Composed parts consolidated: plain lists removed, near copies merged.** Breaking. The library seed drops the 496 parts that
-  were a single table with stats, badges or one filter around it, which a list report, worklist or other pattern draws
-  from the model, and merges 40 parts that copied another for a different trade into 28. Thirteen of those are renamed
-  for the job: `bookmobileStops` is `stopRouteMap`, `chimneyReport` `inspectionReport`, `airfieldInspection`
-  `inspectionChecklist`, `horseHaulStops` `haulStops`, `poolWaterTest` `waterTestDose`, `aquariumReadings`
-  `waterReadingsChart`, `beadWall` `stockBinWall`, `culinaryStations` `kitchenStations`, `guestCounts` `mealCounts`,
-  `intakeDiagnostics` `deviceIntake`, `sewingRepairQueue` `repairQueueBoard`, `sheriffPatrolZones` `patrolZones` and
-  `skillSheet` `skillCheckoff`. The library holds 1,153 parts.
+- **Composed parts consolidated: pattern-shaped parts removed, near copies merged.** Breaking. The library seed drops the
+  1,148 parts whose components a screen pattern already places (a table, filters, stats, alerts, a chart, a calendar, a
+  board or a form, with made-up rows), keeping those that fill three or more screens, those on a shared app's screen and
+  the building blocks; merges 64 parts that copied another for a different trade into the one they copied; and drops 6
+  that no screen uses. Parts renamed for the job: `bookmobileStops` is `stopRouteMap`, `chimneyReport`
+  `inspectionReport`, `airfieldInspection` `inspectionChecklist`, `horseHaulStops` `haulStops`, `poolWaterTest`
+  `waterTestDose`, `aquariumReadings` `waterReadingsChart`, `beadWall` `stockBinWall`, `culinaryStations`
+  `kitchenStations`, `intakeDiagnostics` `deviceIntake`, `sheriffPatrolZones` `patrolZones`, `treeBlocks` `blockMap`,
+  `rentalFleetBoard` `fleetStatusBoard`, `complaintMap` `caseMap`, `discCourseMap` `holeCourseMap`, `cheeseCase`
+  `displayCase`, `stallBoard` `horseStalls` and `hoopPlacement` `embroideryPlacement`. The library holds 471 parts.
   Test: `src/seed.test.ts`.
 - **Sixteen composed parts for an eleventh hundred businesses, filled reuse first.** The library seed adds the parts
   the eleventh hundred businesses' screens needed that no part already served: `skidSpeed`, `expertReport`, `pileDrivingLog`, `siteForecast`, `roundRobinPool`,
