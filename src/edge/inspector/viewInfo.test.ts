@@ -2,6 +2,7 @@ import { layoutOf, modesOf, ownerTreeOf, rootOf, screenInfoOf, themeTokensOf, TR
 
 /** The shapes of the components the app places: which properties are content, and which the component keeps while it runs */
 const SHAPES = {
+    panel: { layout: true, properties: {} },
     text: { properties: { _text: { type: 'string', kind: 'content' } } },
     list: { properties: { items: { type: ['array', 'object'] }, selected: { type: 'string' }, total: { type: 'integer', runtime: true } } },
     textField: { properties: { value: { type: 'string' }, touched: { type: 'boolean', runtime: true } } }
@@ -43,13 +44,25 @@ const DOCUMENT = {
 describe("The editor's views of an app", () => {
     it('should lay a screen out as nested boxes with each layout and its settings, and nothing for another screen', () => {
         // Act
-        const layout = layoutOf(DOCUMENT, 'home');
+        const layout = layoutOf(DOCUMENT, 'home', SHAPES);
 
         // Assert
         expect(layout).toMatchObject({ path: '$.screens.home', key: 'home', layout: 'column', note: 'gap md' });
         expect(layout?.children.map((child) => [child.key, child.layout])).toEqual([['header', 'row'], ['list', null], ['weather', null]]);
         expect(layout?.children[0]?.children[0]).toMatchObject({ path: '$.screens.home.children.header.children.title', layout: null });
-        expect(layoutOf(DOCUMENT, 'nowhere')).toBeUndefined();
+        expect(layoutOf(DOCUMENT, 'nowhere', SHAPES)).toBeUndefined();
+    });
+
+    it('should mark the containers: a node with a layout or of a component that lays out children, also while it holds none', () => {
+        // Arrange
+        const document = { screens: { home: { root: { component: 'panel', children: { empty: { component: 'panel' }, framed: { component: 'list', layout: { type: 'row' } }, tip: { component: 'tooltip', trigger: { component: 'text' } } } } } } };
+
+        // Act
+        const layout = layoutOf(document, 'home', SHAPES);
+
+        // Assert
+        expect(layout?.container).toBe(true);
+        expect(layout?.children.map((child) => [child.key, child.container])).toEqual([['empty', true], ['framed', true], ['tip', false]]);
     });
 
     it('should list the parts of a screen that show records, with the property they take them in and what it holds', () => {

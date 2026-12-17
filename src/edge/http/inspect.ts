@@ -747,6 +747,44 @@ function followZones(mine) {
     requestAnimationFrame(() => followZones(mine));
 }
 
+/**
+ * The container a + of the Layout layer aimed the library at (shell.placeInto): the next component pressed in the
+ * library is added at its end. A drag from the library, Cancel and Escape let go of it
+ */
+let aimed = null;
+function aimAt(path, key, layout) {
+    if (placing) stopPlacing();
+    aimed = { path, key, layout };
+    if (blockLayer !== 'components') void showLayer('components');
+    shell.showBlocks(true);
+    const message = fill(T['inspect.placeInto'], { part: key });
+    says(message);
+    placingLine(message);
+}
+function letGoOfAim(message) {
+    if (!aimed) return false;
+    aimed = null;
+    placingLine(null);
+    if (message !== undefined) says(message);
+    return true;
+}
+/** Adds a component pressed in the library at the end of the container aimed at, as a drop there would, and selects it */
+async function addInto(target, name) {
+    const what = libraryPick(name, false);
+    const value = what.value ? JSON.parse(JSON.stringify(what.value)) : { component: what.component };
+    if (what.value && (target.layout === 'row' || target.layout === 'column')) value.placement = { grow: 1 };
+    else if (what.value && target.layout === 'adhoc') value.placement = { x: '0px', y: '0px', width: '100%', height: '100%' };
+    else if (target.layout === 'adhoc') value.placement = { x: '0px', y: '0px' };
+    let chosen = false;
+    const result = await writeNodes([{ op: 'add', path: target.path, value }], undefined, (added) => {
+        if (typeof added[0] !== 'string') return;
+        chosen = true;
+        requestAnimationFrame(() => select(added[0], true));
+    });
+    const key = result && !chosen ? addedKey(result) : null;
+    if (key) setTimeout(() => select(target.path + '.children.' + key), 300);
+}
+
 function stopPlacing(message) {
     const back = placing && placing.block && placing.tool !== 'place' ? placing.tool : 'select';
     placing = null;
@@ -3471,16 +3509,18 @@ function onHeard(name, payload) {
         case 'blockLayer': { const next = String(valueOf(payload) ?? 'components'); if (next !== blockLayer) void showLayer(next); return; }
         case 'place':
             if (typeof payload !== 'string') return;
-            if (blockLayer !== 'components') { pickBlock(payload); return; }
+            if (blockLayer !== 'components') { letGoOfAim(); pickBlock(payload); return; }
             shell.showBlocks(false);
+            if (aimed) { const target = aimed; letGoOfAim(''); void addInto(target, payload); return; }
             startPlacing(libraryPick(payload, false));
             return;
         case 'grab':
             if (typeof payload !== 'string' || blockLayer !== 'components') return;
+            letGoOfAim();
             shell.showBlocks(false);
             startPlacing(libraryPick(payload, true));
             return;
-        case 'placingCancel': if (placing) stopPlacing(T['inspect.cancelled']); return;
+        case 'placingCancel': if (placing) stopPlacing(T['inspect.cancelled']); else if (letGoOfAim(T['inspect.cancelled'])) shell.showBlocks(false); return;
         case 'dragMove': dragMoved(payload); return;
         case 'dragEnd': void dragEnded(payload); return;
         case 'path': {
@@ -3509,6 +3549,7 @@ function typing(event) { const target = event.composedPath()[0]; return target i
 // Escape lets go of what is being placed, then closes an open Link chooser, then lets go of the selection
 function letGo() {
     if (placing) { stopPlacing(T['inspect.cancelled']); return true; }
+    if (letGoOfAim(T['inspect.cancelled'])) { shell.showBlocks(false); return true; }
     if (closeLink()) return true;
     if (selected) { unselect(); return true; }
     return false;
@@ -3560,6 +3601,8 @@ document.addEventListener('keydown', (event) => {
     shell.inspectPart = (path) => { void select(path); };
     /** The state path of the part selected, or null: the Code pane opens it (/assets/code.js) */
     shell.selectedPath = () => (selected ? selected.path : null);
+    /** A + of the Layout layer: the library opens aimed at the container, and the component pressed goes at its end */
+    shell.placeInto = (path, key, layout) => aimAt(path, key, layout);
     // The editor writes again what it shows each time it (re)loads
     editor.onReady(() => { showLibrary(); showFeed(); if (selected) showProperties(selected.info); else clearProperties(); });
     try {

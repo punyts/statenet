@@ -52,6 +52,11 @@ export interface LayoutBox {
     readonly component: string;
     /** Its layout type, `column` when it has children and no layout; null for a leaf */
     readonly layout: string | null;
+    /**
+     * Whether it is a container: it has a layout of its own, or its component's shape lays out children (a panel, a
+     * card, a form), also while it holds none. Any other node is a part of its container, even one with slots
+     */
+    readonly container: boolean;
     /** The layout's settings in words, such as "gap md · align center" */
     readonly note: string;
     readonly children: readonly LayoutBox[];
@@ -66,7 +71,13 @@ function layoutNote(layout: unknown): string {
         .join(' · ');
 }
 
-function boxOf(node: JsonRecord, path: string, key: string, depth: number): LayoutBox {
+/** Whether a component's shape lays out children of its own (`layout: true`) */
+function laysOut(shapes: Shapes, component: unknown): boolean {
+    const shape = typeof component === 'string' ? shapes[component] : undefined;
+    return isRecord(shape) && shape['layout'] === true;
+}
+
+function boxOf(node: JsonRecord, path: string, key: string, depth: number, shapes: Shapes): LayoutBox {
     const layout = node['layout'];
     const children = [...childrenOf(node).map(([childKey, child]) => ({ child, path: `${path}.children.${childKey}`, key: childKey })), ...slotsOf(node).map(([slot, child]) => ({ child, path: `${path}.${slot}`, key: slot }))];
     const type = isRecord(layout) && typeof layout['type'] === 'string' ? layout['type'] : children.length > 0 ? 'column' : null;
@@ -75,16 +86,17 @@ function boxOf(node: JsonRecord, path: string, key: string, depth: number): Layo
         key,
         component: String(node['component']),
         layout: type,
+        container: isRecord(layout) || laysOut(shapes, node['component']),
         note: layoutNote(layout),
         // A tree is bounded: a screen is never deeper than this in practice, and the schematic stays drawable
-        children: depth >= 24 ? [] : children.map((entry) => boxOf(entry.child, entry.path, entry.key, depth + 1))
+        children: depth >= 24 ? [] : children.map((entry) => boxOf(entry.child, entry.path, entry.key, depth + 1, shapes))
     };
 }
 
-/** A screen's layout as nested boxes, its root first; undefined when there is no such screen */
-export function layoutOf(document: JsonRecord, screen: string): LayoutBox | undefined {
+/** A screen's layout as nested boxes, its root first, each container marked by the library's `shapes`; undefined when there is no such screen */
+export function layoutOf(document: JsonRecord, screen: string, shapes: Shapes): LayoutBox | undefined {
     const root = screenRoot(document, screen);
-    return root === undefined ? undefined : boxOf(root, `$.screens.${screen}`, screen, 0);
+    return root === undefined ? undefined : boxOf(root, `$.screens.${screen}`, screen, 0, shapes);
 }
 
 // ---- A screen's data and logic -------------------------------------------------------------------------------------
@@ -331,7 +343,7 @@ export function screenInfoOf(document: JsonRecord, screen: string, shapes: Shape
     const units = unitsOf(document).filter((unit) => [...unit.reads, ...unit.writes].some((path) => used.some((mine) => meets(path, mine))));
     const touching = new Set(units.map((unit) => `logic:${unit.group}.${unit.name}`));
     navigates.push(...logicNavigates(document).filter((navigate) => touching.has(navigate.from)));
-    return { screen, layout: boxOf(root, `$.screens.${screen}`, screen, 0), paths: [...paths.values()], handlers, navigates, units, pressed, records };
+    return { screen, layout: boxOf(root, `$.screens.${screen}`, screen, 0, shapes), paths: [...paths.values()], handlers, navigates, units, pressed, records };
 }
 
 // ---- The statenet tree ---------------------------------------------------------------------------------------------

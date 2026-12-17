@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- **The Layout layer is an x-ray of the screen's containers.** Breaking. The layer no longer outlines every node or
+  draws a schematic: it shows one container at a time over the app dimmed, its child containers as cards and its parts
+  as rows, a breadcrumb back to the root, and a + on each container that opens the library's Components aimed at it;
+  the component pressed is added at the container's end and selected. Pressing a part selects it in the inspector;
+  pressing a container focuses it. On a live tile the focus lies over the container's real box. `LayoutBox` gains
+  `container` (a layout of its own, or a shape with `layout: true`), and `layoutOf` takes the library's shapes.
+  Test: `src/edge/inspector/viewInfo.test.ts` ("should mark the containers …").
 - **Two composed parts for a twelfth hundred businesses.** The library seed adds the drawings the twelfth hundred
   businesses' screens needed that no part already served: `lightningProtectionPlan` (air terminals, the conductor loop,
   down conductors and ground rods on a roof) and `courtLayout` (a court's lines, net posts, fence and drainage slope).

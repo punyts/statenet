@@ -24,9 +24,9 @@ import { LOGIC_FUNCTION_NAMES } from '@punyts/stateui-app/core';
  * browser:
  *
  * - **Screens**: the board of screens, with the rail's tools. The rail's layers draw on every screen card, each in a
- *   layer that follows its card (`magneticScreens.cards`) and scales with the canvas: Layout outlines each node that
- *   lays out others with its key and layout (measured in the live app, a schematic drawn from the document on a
- *   preview); Data lists the state paths the screen reads and writes down its right edge, `$.external` ones as from
+ *   layer that follows its card (`magneticScreens.cards`) and scales with the canvas: Layout is an x-ray of the
+ *   screen's structure over the app dimmed, one container at a time, its children a list with a + that opens the
+ *   library aimed at it (docs/design/editor-layout-xray.md); Data lists the state paths the screen reads and writes down its right edge, `$.external` ones as from
  *   outside; Logic marks the nodes with handlers, lists the app's units that touch the screen down its left edge,
  *   each marked Server or Browser, and draws an arrow to each screen it leads to.
  * - **Statenet**: the owner's tree by state path from `GET /edit/<id>/views/graph`, shown by Magnetic's page
@@ -64,11 +64,21 @@ export const VIEWS_LAYERS_CSS = [
     '.views-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }',
     '.views-layer[hidden] { display: none; }',
     '.tile-layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; font: calc(12px / var(--zoom, 1)) system-ui, sans-serif; }',
-    '.tile-layer .lbox { position: absolute; border: calc(1.5px / var(--zoom, 1)) dashed #7c4dff; border-radius: calc(4px / var(--zoom, 1)); }',
-    '.tile-layer .lbox > span { position: absolute; left: 0; top: 0; transform: translateY(-100%); background: #7c4dff; color: #fff; padding: 0 calc(4px / var(--zoom, 1)); border-radius: calc(3px / var(--zoom, 1)); white-space: nowrap; }',
-    '.tile-layer .schematic { position: absolute; inset: 8%; display: flex; }',
-    '.tile-layer .schematic div { flex: 1; display: flex; gap: 4%; padding: 3%; border: calc(1.5px / var(--zoom, 1)) dashed #7c4dff; border-radius: calc(4px / var(--zoom, 1)); min-height: 8%; position: relative; }',
-    '.tile-layer .schematic span { position: absolute; left: 2px; top: 1px; color: #7c4dff; font-size: .9em; }',
+    '.tile-layer .xdim { position: absolute; inset: 0; background: rgba(12, 12, 20, .55); }',
+    '.tile-layer .xreal { position: absolute; border: calc(1.5px / var(--zoom, 1)) dashed #7c4dff; border-radius: calc(4px / var(--zoom, 1)); }',
+    '.tile-layer .xray { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; gap: calc(6px / var(--zoom, 1)); padding: calc(8px / var(--zoom, 1)); border: calc(1.5px / var(--zoom, 1)) solid #7c4dff; border-radius: calc(8px / var(--zoom, 1)); background: color-mix(in srgb, var(--paper, #1b1b22) 92%, transparent); color: var(--ink, #eee); overflow: auto; pointer-events: auto; }',
+    '.tile-layer .xcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2px / var(--zoom, 1)); flex: none; }',
+    '.tile-layer .xcrumb { border: 0; background: none; color: #9b7bff; font: inherit; padding: 0 calc(4px / var(--zoom, 1)); cursor: pointer; } .tile-layer .xcrumb.now { color: inherit; font-weight: 600; cursor: default; } .tile-layer .xcrumb:not(.now)::after { content: " ›"; opacity: .6; }',
+    '.tile-layer .xflow { flex: 1 1 auto; display: flex; gap: calc(6px / var(--zoom, 1)); min-height: 0; } .tile-layer .xflow.down { flex-direction: column; } .tile-layer .xflow.across { flex-direction: row; } .tile-layer .xflow.grid { flex-flow: row wrap; }',
+    '.tile-layer .xflow > * { flex: 1 1 0; min-width: 0; } .tile-layer .xflow > .xrow { flex: none; }',
+    '.tile-layer .xcard { display: flex; flex-direction: column; gap: calc(3px / var(--zoom, 1)); padding: calc(6px / var(--zoom, 1)); border: calc(1.5px / var(--zoom, 1)) dashed #7c4dff; border-radius: calc(6px / var(--zoom, 1)); min-height: 0; overflow: auto; }',
+    '.tile-layer .xlist { display: flex; flex-direction: column; gap: calc(2px / var(--zoom, 1)); }',
+    '.tile-layer .xhead, .tile-layer .xrow { display: flex; align-items: center; gap: calc(6px / var(--zoom, 1)); width: 100%; box-sizing: border-box; padding: calc(3px / var(--zoom, 1)) calc(6px / var(--zoom, 1)); border: 0; border-radius: calc(4px / var(--zoom, 1)); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }',
+    '.tile-layer .xhead { color: #9b7bff; font-weight: 600; } .tile-layer .xrow { background: color-mix(in srgb, currentColor 6%, transparent); }',
+    '.tile-layer .xhead:hover, .tile-layer .xrow:hover { background: color-mix(in srgb, #7c4dff 22%, transparent); }',
+    '.tile-layer .xhead span, .tile-layer .xrow span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tile-layer .xhead em, .tile-layer .xrow em { font-style: normal; opacity: .6; font-weight: 400; } .tile-layer .xhead b, .tile-layer .xrow b { margin-left: auto; }',
+    '.tile-layer .xadd { align-self: flex-start; flex: none; display: inline-flex; align-items: center; justify-content: center; width: calc(22px / var(--zoom, 1)); height: calc(22px / var(--zoom, 1)); padding: 0; border: calc(1px / var(--zoom, 1)) dashed #7c4dff; border-radius: 999px; background: none; color: #9b7bff; font: inherit; font-weight: 600; cursor: pointer; }',
+    '.tile-layer .xadd:hover { background: #7c4dff; color: #fff; border-style: solid; }',
     '.tile-layer .side { position: absolute; top: 0; display: flex; flex-direction: column; gap: calc(6px / var(--zoom, 1)); width: calc(220px / var(--zoom, 1)); pointer-events: auto; }',
     '.tile-layer .side.right { left: calc(100% + 12px / var(--zoom, 1)); } .tile-layer .side.left { right: calc(100% + 12px / var(--zoom, 1)); align-items: flex-end; }',
     '.tile-layer .chip { display: block; max-width: 100%; box-sizing: border-box; padding: calc(3px / var(--zoom, 1)) calc(8px / var(--zoom, 1)); border-radius: calc(999px / var(--zoom, 1)); background: var(--paper, #fff); border: calc(1px / var(--zoom, 1)) solid var(--line, #ccc); color: var(--ink, #111); font: inherit; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }',
@@ -2258,19 +2268,90 @@ async function infoOf(name) {
     return infos.get(name);
 }
 
-function boxesOf(layout, out = []) {
-    if (layout.layout !== null) out.push(layout);
-    for (const child of layout.children) boxesOf(child, out);
+/** The focused container of each screen's tile, by the screen's name: its path; the screen's root when none */
+const focus = new Map();
+
+/** The box at a path of a layout tree, or null */
+function boxAt(layout, path) {
+    if (layout.path === path) return layout;
+    for (const child of layout.children) if (path === child.path || path.startsWith(child.path + '.')) return boxAt(child, path);
+    return null;
+}
+/** The container a tile shows: the one focused, while it is still a container of the screen; else the root */
+function focusOf(name, layout) {
+    const path = focus.get(name);
+    const found = path ? boxAt(layout, path) : null;
+    return found && found.container ? found : layout;
+}
+/** The containers from the root down to a box */
+function trailTo(layout, path, out = []) {
+    out.push(layout);
+    for (const child of layout.children) if (path === child.path || path.startsWith(child.path + '.')) return trailTo(child, path, out);
     return out;
 }
-
-function schematic(layout) {
-    const box = element('div');
-    box.style.flexDirection = layout.layout === 'row' ? 'row' : 'column';
-    if (layout.layout === 'grid') { box.style.flexWrap = 'wrap'; box.style.flexDirection = 'row'; }
-    box.append(element('span', { text: layout.key }));
-    for (const child of layout.children) if (child.layout !== null) box.append(schematic(child));
-    return box;
+function focusOn(name, path) {
+    focus.set(name, path);
+    void drawLayers();
+}
+function xrayButton(className, children, title, onclick) {
+    const made = element('button', { type: 'button', className, title }, children);
+    made.addEventListener('click', (event) => { event.stopPropagation(); onclick(); });
+    return made;
+}
+/** A child in a container's list: a part selects it in the inspector, a container becomes the focus */
+function xrayRow(box, name) {
+    const label = [element('span', { text: box.key }), element('em', { text: box.container ? (box.layout || 'column') : box.component })];
+    if (box.container) return xrayButton('xrow in', [...label, element('b', { text: '›' })], box.path, () => focusOn(name, box.path));
+    return xrayButton('xrow', label, box.path, () => shell.inspectPart(box.path));
+}
+/** The + of a container: the library opens aimed at it, and the component pressed there is added at its end */
+function xrayAdd(box) {
+    const title = fill(T['views.addToPart'], { part: box.key });
+    const add = xrayButton('xadd', [element('span', { text: '+' })], title, () => shell.placeInto(box.path, box.key, box.layout || 'column'));
+    add.setAttribute('aria-label', title);
+    return add;
+}
+/** A container inside the focus: its key and layout, which focus it, its children a row each, and its + */
+function xrayCard(box, name) {
+    const head = xrayButton('xhead', [element('span', { text: box.key }), element('em', { text: box.layout || 'column' }), element('b', { text: '›' })], box.path, () => focusOn(name, box.path));
+    return element('div', { className: 'xcard', 'data-xray-path': box.path }, [head, element('div', { className: 'xlist' }, box.children.map((child) => xrayRow(child, name))), xrayAdd(box)]);
+}
+/**
+ * The focus of a tile: the containers from the root to it as a breadcrumb, then its children as its layout lays them
+ * out (each container a card, each part a row), and its +
+ */
+function xrayFocus(layout, focused, name) {
+    const crumbs = trailTo(layout, focused.path).map((box, index, all) => (index === all.length - 1
+        ? element('span', { className: 'xcrumb now', text: box.key })
+        : xrayButton('xcrumb', [element('span', { text: box.key })], box.path, () => focusOn(name, box.path))));
+    const flow = element('div', { className: 'xflow ' + (focused.layout === 'row' ? 'across' : focused.layout === 'grid' ? 'grid' : 'down') }, focused.children.map((child) => (child.container ? xrayCard(child, name) : xrayRow(child, name))));
+    return element('div', { className: 'xray', 'data-xray-focus': focused.path }, [element('nav', { className: 'xcrumbs' }, crumbs), flow, xrayAdd(focused)]);
+}
+/**
+ * The Layout layer of a tile as an x-ray: the app dimmed under it, and the focused container's structure over it. On
+ * the live tile the focus lies over the container's real box, grown to a size its lists fit in and kept in the tile,
+ * the real box outlined; on a preview and for the root it fills the tile
+ */
+function drawLayout(layer, tile, info, rects) {
+    const focused = focusOf(tile.name, info.layout);
+    const width = tile.element.offsetWidth || 1;
+    const height = tile.element.offsetHeight || 1;
+    layer.append(element('div', { className: 'xdim' }));
+    const shown = xrayFocus(info.layout, focused, tile.name);
+    const rect = focused === info.layout ? null : rects.get(focused.path);
+    if (rect) {
+        const real = element('div', { className: 'xreal' });
+        Object.assign(real.style, { left: rect.x + 'px', top: rect.y + 'px', width: rect.width + 'px', height: rect.height + 'px' });
+        layer.append(real);
+        const w = Math.min(width, Math.max(rect.width, width * 0.45));
+        const h = Math.min(height, Math.max(rect.height, height * 0.4));
+        const x = Math.min(Math.max(0, rect.x - (w - rect.width) / 2), width - w);
+        const y = Math.min(Math.max(0, rect.y), height - h);
+        Object.assign(shown.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+    } else {
+        Object.assign(shown.style, { left: '3%', top: '3%', width: '94%', height: '94%' });
+    }
+    layer.append(shown);
 }
 
 async function drawTile(tile, run) {
@@ -2282,25 +2363,14 @@ async function drawTile(tile, run) {
     drawn.push({ tile, layer, at: '' });
     const mounted = tile.inspect !== null;
     let rects = new Map();
-    const wanted = [...(layers.layout ? boxesOf(info.layout).map((box) => box.path) : []), ...(layers.logic ? [...info.handlers.map((handler) => handler.node), ...info.pressed.map((each) => each.node)] : [])];
+    const focused = focusOf(tile.name, info.layout);
+    const wanted = [...(layers.layout && focused !== info.layout ? [focused.path] : []), ...(layers.logic ? [...info.handlers.map((handler) => handler.node), ...info.pressed.map((each) => each.node)] : [])];
     if (mounted && wanted.length > 0) {
         const answer = await tile.inspect({ paths: [...new Set(wanted)] }).catch(() => undefined);
         if (run !== drawing) return;
         rects = new Map(((answer && answer.nodes) || []).filter((node) => node.rect).map((node) => [node.path, node.rect]));
     }
-    if (layers.layout) {
-        if (rects.size > 0) {
-            for (const box of boxesOf(info.layout)) {
-                const rect = rects.get(box.path);
-                if (!rect) continue;
-                const outline = element('div', { className: 'lbox', title: box.note }, [element('span', { text: box.key + ' · ' + box.layout })]);
-                Object.assign(outline.style, { left: rect.x + 'px', top: rect.y + 'px', width: rect.width + 'px', height: rect.height + 'px' });
-                layer.append(outline);
-            }
-        } else {
-            layer.append(element('div', { className: 'schematic' }, [schematic(info.layout)]));
-        }
-    }
+    if (layers.layout) drawLayout(layer, tile, info, rects);
     if (layers.data && info.paths.length > 0) {
         layer.append(element('div', { className: 'side right' }, info.paths.map((path) => {
             const marks = (path.reads ? T['views.reads'] : '') + (path.reads && path.writes ? ' · ' : '') + (path.writes ? T['views.writes'] : '');
