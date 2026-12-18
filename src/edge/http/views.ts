@@ -64,7 +64,7 @@ export const VIEWS_LAYERS_CSS = [
     '.views-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }',
     '.views-layer[hidden] { display: none; }',
     '.tile-layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; font: calc(12px / var(--zoom, 1)) system-ui, sans-serif; }',
-    '.tile-layer .xdim { position: absolute; inset: 0; background: rgba(12, 12, 20, .55); } .tile-layer .xdim.layout { background: var(--paper, #14141b); }',
+    '.tile-layer .xdim { position: absolute; inset: 0; background: var(--paper, #14141b); }',
     '.tile-layer .xbox { position: absolute; box-sizing: border-box; overflow: hidden; border: calc(1px / var(--zoom, 1)) solid rgba(124, 77, 255, .45); pointer-events: auto; cursor: pointer; }',
     '.tile-layer .xbox.holds { border: calc(1.5px / var(--zoom, 1)) dashed #7c4dff; }',
     '.tile-layer .xbox.hot { border: calc(2px / var(--zoom, 1)) solid #9b7bff; background: rgba(124, 77, 255, .08); }',
@@ -2441,8 +2441,8 @@ function drawXray(kind, layer, tile, info, rects) {
     const focused = focusOf(tile.name, info.layout);
     const width = tile.element.offsetWidth || 1;
     const height = tile.element.offsetHeight || 1;
-    // Layout covers the app: its structure, not the app laid out (Boxes shows that); Data and Logic dim it
-    layer.append(element('div', { className: 'xdim ' + kind }));
+    // The x-ray covers the app: its structure, not the app laid out (Boxes shows that)
+    layer.append(element('div', { className: 'xdim' }));
     const shown = xrayFocus(kind, info.layout, focused, tile.name, info);
     const rect = focused === info.layout ? null : rects.get(focused.path);
     if (rect) {
