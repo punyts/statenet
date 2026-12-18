@@ -73,6 +73,8 @@ export const VIEWS_LAYERS_CSS = [
     '.tile-layer .xflow > * { flex: 1 1 0; min-width: 0; } .tile-layer .xflow > .xrow { flex: none; }',
     '.tile-layer .xcard { display: flex; flex-direction: column; gap: calc(3px / var(--zoom, 1)); padding: calc(6px / var(--zoom, 1)); border: calc(1.5px / var(--zoom, 1)) dashed #7c4dff; border-radius: calc(6px / var(--zoom, 1)); min-height: 0; overflow: auto; }',
     '.tile-layer .xlist { display: flex; flex-direction: column; gap: calc(2px / var(--zoom, 1)); }',
+    '.tile-layer .xcard > .xline:first-child, .tile-layer .xtop { padding-bottom: calc(3px / var(--zoom, 1)); border-bottom: calc(1px / var(--zoom, 1)) solid color-mix(in srgb, #7c4dff 45%, transparent); }',
+    '.tile-layer .xbody { display: flex; flex-direction: column; align-items: flex-start; gap: calc(3px / var(--zoom, 1)); margin-left: calc(6px / var(--zoom, 1)); padding-left: calc(8px / var(--zoom, 1)); border-left: calc(2px / var(--zoom, 1)) solid color-mix(in srgb, #7c4dff 35%, transparent); } .tile-layer .xbody > .xlist, .tile-layer .xbody > .xlines { align-self: stretch; }',
     '.tile-layer .xhead, .tile-layer .xrow { display: flex; align-items: center; gap: calc(6px / var(--zoom, 1)); width: 100%; box-sizing: border-box; padding: calc(3px / var(--zoom, 1)) calc(6px / var(--zoom, 1)); border: 0; border-radius: calc(4px / var(--zoom, 1)); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }',
     '.tile-layer .xhead { color: #9b7bff; font-weight: 600; } .tile-layer .xrow { background: color-mix(in srgb, currentColor 6%, transparent); }',
     '.tile-layer .xhead:hover, .tile-layer .xrow:hover { background: color-mix(in srgb, #7c4dff 22%, transparent); }',
@@ -2347,9 +2349,9 @@ function xrayLines(seen) {
 }
 /**
  * A box's tools beside its name, shown while the pointer is over it: its properties in the inspector, and in Layout its
- * removal from its container. The screen's root has neither: it is the screen
+ * removal from its container. The screen's root has the ⚙ only: it is the screen, which no container holds
  */
-function xrayTools(kind, box) {
+function xrayTools(kind, box, root = false) {
     const tool = (className, glyph, title, onclick) => {
         const made = xrayButton('xtool ' + className, [element('span', { text: glyph })], title, onclick);
         made.setAttribute('aria-label', title);
@@ -2357,7 +2359,7 @@ function xrayTools(kind, box) {
     };
     return element('span', { className: 'xtools' }, [
         tool('props', '⚙', fill(T['views.propertiesOf'], { part: box.key }), () => shell.inspectPart(box.path)),
-        kind === 'layout' ? tool('remove', '✕', fill(T['views.removePart'], { part: box.key }), () => shell.removePart(box.path)) : null
+        kind === 'layout' && !root ? tool('remove', '✕', fill(T['views.removePart'], { part: box.key }), () => shell.removePart(box.path)) : null
     ]);
 }
 /** A name and its tools on one line */
@@ -2386,7 +2388,9 @@ function xrayCard(kind, box, name, info) {
     const seen = xrayOf(kind, box, info);
     const own = kind !== 'layout' && seen.has ? xrayLines(seen) : null;
     const rows = box.children.filter((child) => keepFor(kind, child, info)).map((child) => xrayRow(kind, child, name, info));
-    return element('div', { className: 'xcard', 'data-xray-path': box.path }, [xrayLine(head, kind, box), own, element('div', { className: 'xlist' }, rows), kind === 'layout' ? xrayAdd(box) : null]);
+    // The head over a rule, then what the container holds set in under it, so its children read as inside it
+    const body = element('div', { className: 'xbody' }, [own, element('div', { className: 'xlist' }, rows), kind === 'layout' ? xrayAdd(box) : null]);
+    return element('div', { className: 'xcard', 'data-xray-path': box.path }, [xrayLine(head, kind, box), body]);
 }
 /**
  * The focus of a tile: the containers from the root to it as a breadcrumb, its own lines, then its children as its
@@ -2402,7 +2406,7 @@ function xrayFocus(kind, layout, focused, name, info) {
     const flow = shown.length > 0
         ? element('div', { className: 'xflow ' + (focused.layout === 'row' ? 'across' : focused.layout === 'grid' ? 'grid' : 'down') }, shown.map((child) => (child.container ? xrayCard(kind, child, name, info) : xrayRow(kind, child, name, info))))
         : kind === 'layout' ? null : element('div', { className: 'xempty', text: fill(T['views.xrayEmpty'], { part: focused.key }) });
-    const top = element('div', { className: 'xline xtop' }, [element('nav', { className: 'xcrumbs' }, crumbs), focused === layout ? null : xrayTools(kind, focused)]);
+    const top = element('div', { className: 'xline xtop' }, [element('nav', { className: 'xcrumbs' }, crumbs), xrayTools(kind, focused, focused === layout)]);
     return element('div', { className: 'xray ' + kind, 'data-xray-focus': focused.path }, [top, own, flow, kind === 'layout' ? xrayAdd(focused) : null]);
 }
 /**

@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **An x-ray card's children sit inside it, and the screen has a ⚙.** A card's head stands over a rule and its children
+  and + are set in behind a line down the left, so a part reads as inside its container, not beside it. The focus's
+  breadcrumb has a ⚙ at the root too, which selects the screen's node in the inspector. Checked in the editor.
 - **A part of a toolbar has no Place in its parent.** A parent that arranges its children itself (`takesChildren` or
   `childComponents` without `layout`) gives them no parent layout, so the inspector draws no placement fields for them.
   Test: `reads.test.ts` ("should give a part of a parent that arranges its children itself, a toolbar, no parent
