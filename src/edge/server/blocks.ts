@@ -1,5 +1,5 @@
 import type { ReleasedBody } from '../../stateui/domain/releasedBody.js';
-import { FIELDS_PROPERTY } from '../inspector/editInfo.js';
+import { FIELDS_PROPERTY } from '@punyts/stateui-app/document';
 
 /**
  * The layers of blocks the editor's Blocks modal offers, in its order (docs/design/magnetic-editor-blocks.md): the

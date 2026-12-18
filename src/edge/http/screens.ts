@@ -130,6 +130,8 @@ let touched = false;
  * of the app that goes to another screen) reaches that card once the app is no longer on it, and is not a press on the card
  */
 let leftCard = null;
+/** The container the x-ray of the live card shows, by node path; empty for the screen's root */
+let xrayFocus = '';
 addEventListener('keydown', () => { touched = true; leftCard = null; }, true);
 
 function says(message) {
@@ -255,12 +257,19 @@ function mostInView() {
 function tiles() {
     const [width, height] = shell.canvas.size();
     if (screens.length === 0) {
-        return [{ id: '-add', app: appId, title: T['screens.addFirst'], note: '', live: false, active: false, width, height, column: lane(0), row: 0, add: true, noAdd: false, noHead: true, noMore: true, noClose: true, moreLabel: '', closeLabel: '' }];
+        return [{ id: '-add', app: appId, title: T['screens.addFirst'], note: '', live: false, active: false, width, height, measure: [], noBoxes: true, noInspect: true, marks: [], xray: '', focus: '', noXray: true, overlayZoom: 1, viewBox: { x: 0, y: 0, width, height }, column: lane(0), row: 0, add: true, noAdd: false, noHead: true, noMore: true, noClose: true, moreLabel: '', closeLabel: '' }];
     }
     return screens.map((screen, index) => {
         const live = isLive(screen.name);
         // The one app mounted is the live one: out of names the screen worked on, in names the selected one
         const active = live;
+        // The Boxes layer is the board's own overlay on the live card: it measures every node of the screen shown
+        const boxes = live && layerOn('boxes');
+        // The x-ray (Layout, Data or Logic) is the app node's own read of the screen shown, drawn over the live card
+        const xray = live ? ['layout', 'data', 'logic'].find(layerOn) || '' : '';
+        // The Select and Place tools lay the inspector's drawing over the live card, unless an x-ray covers the app; the
+        // Move tool keeps it, so what is selected stays outlined while the board pans
+        const inspecting = live && (selectingTool() || shell.tool() === 'move') && xray === '';
         return {
             id: screen.name,
             app: appId,
@@ -270,6 +279,16 @@ function tiles() {
             active,
             width,
             height,
+            measure: boxes || inspecting ? 'screen' : [],
+            noBoxes: !boxes,
+            noInspect: !inspecting,
+            marks: inspecting ? marksOf() : [],
+            xray,
+            focus: xray === '' ? '' : xrayFocus,
+            noXray: xray === '',
+            // The x-ray is laid out at the board's zoom, so its text keeps its size on screen
+            overlayZoom: xray === '' ? 1 : Number(view.zoom.toFixed(3)),
+            viewBox: { x: 0, y: 0, width, height },
             column: lane(index % columns),
             row: Math.floor(index / columns),
             add: false,
@@ -412,6 +431,27 @@ function namesWanted() {
 
 /** Names on or off, and the cards in view active: written when they change. Names ending ends the selection */
 let lastTiles = '';
+
+/** The parts the inspector points out on the live card, each { path, tag }: the selected one and the one under the pointer */
+const marks = { selected: null, hovered: null };
+function selectingTool() { const tool = shell.tool ? shell.tool() : 'use'; return tool === 'select' || tool === 'place'; }
+/**
+ * The live card's marks: the selection outlined solid, the part under the pointer dashed with the gaps of its layout.
+ * They are drawn in the app's pixels, so their lines and tags are sized by the board's zoom to keep their size on screen
+ */
+function marksOf() {
+    const unit = 1 / (view.zoom || 1);
+    const size = (value) => Number((value * unit).toFixed(2));
+    const list = [];
+    if (marks.selected) list.push({ path: marks.selected.path, tag: marks.selected.tag, strokeWidth: size(2), dash: [], tagSize: size(12) });
+    if (marks.hovered && !(marks.selected && marks.hovered.path === marks.selected.path)) list.push({ path: marks.hovered.path, tag: marks.hovered.tag, strokeWidth: size(1), dash: [size(4), size(3)], tagSize: size(12), layout: true });
+    return list;
+}
+/** The selected part, or null: the inspector says which it shows */
+function markSelected(selection) {
+    marks.selected = selection && typeof selection.path === 'string' ? { path: selection.path, tag: String(selection.tag || '') } : null;
+    settle();
+}
 function settle() {
     if (!page) return;
     const wanted = namesWanted();
@@ -425,6 +465,11 @@ function settle() {
     if (text === lastTiles) return;
     lastTiles = text;
     page.panel.write(ownWrites(OWN, [{ path: S + '.tiles', value: next }, { path: S + '.names', value: names }, { path: page.board + '.theme', value: theme }]));
+}
+
+/** Whether a layer of the views is shown (shell.layers) */
+function layerOn(name) {
+    return Boolean(shell.layers && shell.layers()[name]);
 }
 
 /** The view kept on the server, read once: the board opens on it, or on the view the address names */
@@ -709,22 +754,20 @@ function choose(name, how) {
 }
 
 /**
- * One change to the screens, after the page's writes before it (magneticShell.write) and at the revision the page
+ * One change to the screens, the editor's screens write effect (magneticShell.send), after the page's writes before it and at the revision the page
  * holds then; the answer is the new list and the revision it left. A change refused because the app is at another
  * revision now (the agent or another window wrote it) reads the list again and says so in the person's words
  */
 async function change(body) {
     says('');
     try {
-        return await shell.write(async (revision) => {
-            const response = await fetch(base + '/screens', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, revision }) });
-            const answer = await response.json().catch(() => ({}));
-            if (response.status === 409) { await load(); says(T['views.changedElsewhere']); return false; }
-            if (!response.ok) { says(answer.message || T['inspect.changeRefused']); return false; }
-            shell.revised(answer.revision);
-            apply(answer);
-            return true;
-        });
+        const response = await shell.send('screens', body);
+        const answer = await response.json().catch(() => ({}));
+        if (response.status === 409) { await load(); says(T['views.changedElsewhere']); return false; }
+        if (!response.ok) { says(answer.message || T['inspect.changeRefused']); return false; }
+        shell.revised(answer.revision);
+        apply(answer);
+        return true;
     } catch {
         says(T['inspect.requestFailed']);
         return false;
@@ -753,8 +796,27 @@ async function onBoard(name, payload) {
         case 'deselect': deselect(); return;
         case 'canvas': deselect(); return;
         // Space pressed and released on the canvas, whose own bindings set its hand: the inspector's shield lets presses through meanwhile
-        case 'hand': if (holder) holder.toggleAttribute('data-hand', payload === 'on'); return;
+        case 'hand':
+            if (holder) holder.toggleAttribute('data-hand', payload === 'on');
+            // The Move tool keeps the hand when Space is let go
+            if (payload !== 'on' && shell.tool && shell.tool() === 'move') pageWrite({ hand: true });
+            return;
+        // The pointer over a part of the live card, with the Select or Place tool
+        case 'pickHover':
+            if (payload && typeof payload.path === 'string' && selectingTool()) {
+                const tag = String(payload.component || '') + ' · ' + payload.path.slice(payload.path.lastIndexOf('.') + 1);
+                if (!marks.hovered || marks.hovered.path !== payload.path) { marks.hovered = { path: payload.path, tag }; settle(); }
+            }
+            return;
         case 'navigated': followed(screenOf(payload)); return;
+        // A press on a box of the Boxes layer selects its node
+        case 'box': if (typeof payload === 'string' && shell.inspectPart) shell.inspectPart(payload); return;
+        // The x-ray's presses: a container to show, a part to delete, a + to add into, a unit to open, a path to ask about
+        case 'xrayFocus': xrayFocus = typeof payload === 'string' ? payload : ''; lastTiles = ''; settle(); return;
+        case 'xrayRemove': if (typeof payload === 'string' && shell.removePart) shell.removePart(payload); return;
+        case 'xrayAdd': if (payload && typeof payload.path === 'string' && shell.placeInto) shell.placeInto(payload.path, payload.key, payload.layout || 'column', payload.accepts); return;
+        case 'xrayUnit': if (typeof payload === 'string' && payload !== '' && shell.openUnit) shell.openUnit(payload); return;
+        case 'xrayAsk': if (typeof payload === 'string' && shell.ask) shell.ask(payload, payload); return;
         case 'add': {
             const added = freeName('home');
             if (await change({ action: 'add', name: added })) choose(added);
@@ -889,7 +951,7 @@ function panBy(dx, dy) {
 }
 
 /** What /assets/views.js and /assets/inspect.js ask of the screens */
-window.magneticScreens = { choose: (name) => choose(name), current: () => current, liveApp, cards, panBy };
+window.magneticScreens = { choose: (name) => choose(name), current: () => current, liveApp, cards, panBy, settle: () => settle(), markSelected };
 
 if (shell && editor && host) {
     editor.onHeard((name, payload) => void onHeard(name, payload));
@@ -905,6 +967,13 @@ if (shell && editor && host) {
     });
     addEventListener('resize', () => { pageWrite({ inset: insetOf() }); settle(); });
     shell.onEscape(() => deselect());
+    // The Move tool pans with every press (the canvas's hand); leaving Select or Place lets the hovered part go
+    if (shell.onTool) shell.onTool((tool) => {
+        if (page) pageWrite({ hand: tool === 'move' });
+        if (tool !== 'select' && tool !== 'place') marks.hovered = null;
+        lastTiles = '';
+        settle();
+    });
     shell.onZoomIn(zoomPick);
     shell.address.onChange((address) => addressMoved(address));
     // A new document: the list again. A screen just added or renamed was chosen before the live app had the document

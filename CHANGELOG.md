@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **Fix: the inspector draws no boxes over an x-ray.** While Layout, Data or Logic covers the app (`shell.appCovered`), the
+  selected node's tag and the hover and drop boxes are not drawn over the x-ray; Boxes still shows them. Checked in the
+  editor.
+- **Fix: a press on an x-ray's backdrop no longer reaches the hidden app.** The backdrop takes presses and stops them
+  there. Checked in the editor.
 - **The x-ray layers hide the app under them.** The backdrop of Layout, Data and Logic is solid (`.xdim`), so the
   components no longer show through around the x-ray; Boxes shows the app as laid out. Checked in the editor.
 - **The Boxes layer shows the real layout of the live app.** A fourth layer on the rail outlines every node at its measured

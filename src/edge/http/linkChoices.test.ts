@@ -1,8 +1,8 @@
 import { runInNewContext } from 'node:vm';
-import { describeLink, LINK_CHOICES_JS, linkDrawn, linkFits, linkGroups, linkWrites, unlinkWrites } from './linkChoices.js';
+import { describeLink, linkDrawn, linkFits, linkGroups, propertyLinkWrites as linkWrites, unlinkWrites } from '@punyts/stateui-app/document';
 import { INSPECT_JS } from './inspect.js';
 import { textsOf } from './text.js';
-import type { LinkGroup } from './linkChoices.js';
+import type { LinkGroup } from '@punyts/stateui-app/document';
 
 const HOME = '$.screens.home.children';
 
@@ -290,27 +290,5 @@ describe("The inspector's Link chooser", () => {
         // Assert
         expect(worded).toBe('What this links to is no longer there');
         expect(elsewhere).toBe('Link target x is missing');
-    });
-
-    it('should be the same functions in the page script, which holds their text', () => {
-        // Arrange
-        const page = runInNewContext(`${LINK_CHOICES_JS}({ linkGroups, linkWrites, unlinkWrites, describeLink })`) as {
-            linkGroups: typeof linkGroups;
-            linkWrites: typeof linkWrites;
-            unlinkWrites: typeof unlinkWrites;
-            describeLink: typeof describeLink;
-        };
-        const plain = (value: unknown): unknown => JSON.parse(JSON.stringify(value));
-
-        // Act
-        const groups = page.linkGroups(SCOPE, FIELD, 'value', { type: 'string' });
-        const writes = page.linkWrites(FIELD, 'value', { value: 'Draft' }, groups[0] as LinkGroup, (groups[0] as LinkGroup).targets[0]!);
-
-        // Assert
-        expect(plain(groups)).toEqual(linkGroups(SCOPE, FIELD, 'value', { type: 'string' }));
-        expect(plain(writes)).toEqual(linkWrites(FIELD, 'value', { value: 'Draft' }, groups[0] as LinkGroup, (groups[0] as LinkGroup).targets[0]!));
-        expect(plain(page.unlinkWrites(FIELD, 'value', { '<-value': '#title.value' }, {}, 'x'))).toEqual(unlinkWrites(FIELD, 'value', { '<-value': '#title.value' }, {}, 'x'));
-        expect(plain(page.describeLink('$row.title', SCOPE))).toEqual({ kind: 'row', field: 'title' });
-        expect(INSPECT_JS).toContain(LINK_CHOICES_JS);
     });
 });

@@ -13,7 +13,7 @@ import { SCRIPT_TEXTS } from './text.js';
  * the app runs (patterns, composed components, theme layers and model chains applied) and is read only. Save (or
  * Ctrl/Cmd+S in the editor) posts the whole part (`POST /edit/<id>/views/code`), which the server turns into the
  * operations of the tool that writes it; a write of the app goes after the page's other writes of it
- * (magneticShell.write). A refusal marks its problems on their lines; a part changed elsewhere since it was read
+ * (magneticShell.written). A refusal marks its problems on their lines; a part changed elsewhere since it was read
  * (409) is said, and Reload reads it again. Leaving Code mode selects the node at the cursor in the inspector.
  */
 export const CODE_JS = String.raw`${SCRIPT_TEXTS}(function code() {
@@ -182,7 +182,9 @@ async function save() {
     };
     let result;
     try {
-        result = OF_APP.includes(part.kind) ? await shell.write(() => send()) : await send();
+        // A part of the app carries its own revision: it goes after the page's writes of the app before it
+        if (OF_APP.includes(part.kind)) await shell.written();
+        result = await send();
     } catch {
         says(T['code.unreachable']);
         return;

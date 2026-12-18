@@ -1,7 +1,7 @@
 import { testCatalog as loadCatalogFile, testLibrary } from '../../stateui/testing/library.js';
 
 const loadComponentOverlay = (name: string, code: string): unknown => testLibrary().overlay(name, code);
-import { localeInfo, localeLibrary } from './localeInfo.js';
+import { localeInfo, localeLibrary } from '@punyts/stateui-app/document';
 
 const library = localeLibrary(loadCatalogFile(), loadComponentOverlay);
 

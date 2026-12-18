@@ -1,10 +1,10 @@
 import { libraryFromCatalog, validateDocument } from '@punyts/stateui-app/core';
 import type { CatalogSource } from '@punyts/stateui-app/core';
 import { testCatalog as loadCatalogFile } from '../../stateui/testing/library.js';
-import { scopeOf } from '../inspector/editInfo.js';
-import type { ScopeParts, Shapes } from '../inspector/editInfo.js';
-import { actionChoices, actionKind, actionWrites, placeValue, withName } from './pressActions.js';
-import type { ActionChoices, ActionKind, NodeOperation } from './pressActions.js';
+import { scopeOf } from '@punyts/stateui-app/document';
+import type { ScopeParts, Shapes } from '@punyts/stateui-app/document';
+import { actionChoices, actionKind, actionWrites, placeValue, withName } from '@punyts/stateui-app/document';
+import type { ActionChoices, ActionKind, ActionOperation as NodeOperation } from '@punyts/stateui-app/document';
 
 /**
  * The sweep of the When pressed sentences over the whole component library: every component with events or commands,

@@ -1,10 +1,9 @@
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
-import { INSPECT_JS } from './inspect.js';
-import { scopeOf } from '../inspector/editInfo.js';
-import { LINK_CHOICES_JS } from './linkChoices.js';
-import { COMMANDS_TEXT_JS, PRESS_ACTIONS_JS, actionChoices, actionKind, actionWrites, actionsOf, commandsText, placeValue, screenFits, tellWords, withName } from './pressActions.js';
-import type { ActionChoices, WhereTarget } from './pressActions.js';
+import { scopeOf } from '@punyts/stateui-app/document';
+import { COMMANDS_TEXT_JS } from './pressActions.js';
+import { actionChoices, actionKind, actionWrites, actionsOf, commandsText, placeValue, screenFits, tellWords, withName } from '@punyts/stateui-app/document';
+import type { ActionChoices, WhereTarget } from '@punyts/stateui-app/document';
 import { textsOf } from './text.js';
 import { VIEWS_JS } from './views.js';
 
@@ -318,32 +317,10 @@ describe('what an event of a part does', () => {
 
     it('should be the same functions in the page scripts, which hold their text', () => {
         // Arrange
-        // Vitest calls an imported function through its module (linkGroups); the built script calls it by its name
-        const script = (PRESS_ACTIONS_JS + LINK_CHOICES_JS).replace(/__vite_ssr_import_[0-9]+__[.]/g, '');
-        const page = runInNewContext(`${script}({ commandsText, actionsOf, actionKind, actionWrites, screenFits, actionChoices, tellWords })`) as {
-            actionChoices: typeof actionChoices;
-            tellWords: typeof tellWords;
-            commandsText: typeof commandsText;
-            actionsOf: typeof actionsOf;
-            actionKind: typeof actionKind;
-            actionWrites: typeof actionWrites;
-            screenFits: typeof screenFits;
-        };
-        const on = { press: [about, { command: 'set', target: '#note.hidden', value: true }] };
+        const page = runInNewContext(`${COMMANDS_TEXT_JS}({ commandsText })`) as { commandsText: typeof commandsText };
 
-        // Act
-        const actions = page.actionsOf(on, 'press');
-        const writes = page.actionWrites(P, on, 'press', [about]);
-
-        // Assert
-        expect(JSON.parse(JSON.stringify(actions))).toEqual(on.press);
-        expect(actions.map((action) => page.actionKind(action, ['about']))).toEqual(['navigate', 'other']);
-        expect(page.commandsText(actions[1])).toBe('set #note.hidden');
-        expect(JSON.parse(JSON.stringify(writes))).toEqual(actionWrites(P, on, 'press', [about]));
-        expect(page.screenFits({ params: ['id'], needs: ['id'] }, [])).toBe(false);
-        expect(JSON.parse(JSON.stringify(page.actionChoices(scopeOfGo(), P, 'press')))).toEqual(actionChoices(scopeOfGo(), P, 'press'));
-        expect(page.tellWords({ kind: 'parent', component: 'form', label: '' }, textsOf('de'))).toBe('Form darum');
-        expect(INSPECT_JS).toContain(PRESS_ACTIONS_JS);
+        // Act and Assert
+        expect(page.commandsText({ command: 'set', target: '#note.hidden', value: true })).toBe('set #note.hidden');
         expect(VIEWS_JS).toContain(COMMANDS_TEXT_JS);
     });
 });

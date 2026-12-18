@@ -1,8 +1,6 @@
-import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
-import { INSPECT_JS } from './inspect.js';
-import { chosenSources, freeUnit, guardedParts, guardParts, leftOut, partFits, preselect, recordForm, requiredMarks, SAVE_RECORD_JS, saveGuard, saveReady, saveUnits, staleSave } from './saveRecord.js';
-import type { SaveDataset, SaveMade, SavePart, SaveScope } from './saveRecord.js';
+import { chosenSources, freeUnit, guardedParts, guardParts, leftOut, partFits, preselect, recordForm, requiredMarks, saveGuard, saveReady, saveUnits, staleSave } from '@punyts/stateui-app/document';
+import type { SaveDataset, SaveMade, SavePart, SaveScope } from '@punyts/stateui-app/document';
 
 const HOME = '$.screens.home.root';
 
@@ -198,16 +196,5 @@ describe('Save a record', () => {
         expect(staleSave({ into: BOOKS.path, fields: {} }, scope)).toBe(false);
         // A model the person does not hold has no fields to judge by
         expect(staleSave({ into: '$.data.shared', fields: { anything: 'title' } }, scope)).toBe(false);
-    });
-
-    it('should be the same functions in the inspector script, which holds their text', () => {
-        // Arrange
-        const page = runInNewContext(`${SAVE_RECORD_JS}({ saveUnits, saveReady, recordForm })`) as { saveUnits: typeof saveUnits; saveReady: typeof saveReady; recordForm: typeof recordForm };
-        const scope: SaveScope = { datasets: [BOOKS], parts: [TEXT('title', 'Title')], unitNames: ['rules.addBookPressed'] };
-
-        // Act and Assert
-        expect(JSON.parse(JSON.stringify(page.saveUnits(scope, made(), 'addBook')))).toEqual({ press: 'rules.addBookPressed2', result: 'rules.addBookSaved', required: 'rules.addBookRequired' });
-        expect(page.saveReady(scope, made({ title: `${HOME}.children.title` }))).toBe(true);
-        expect(INSPECT_JS).toContain(SAVE_RECORD_JS);
     });
 });

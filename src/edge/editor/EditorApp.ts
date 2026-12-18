@@ -46,6 +46,8 @@ export const EDITOR_HEARING: Hearing = {
     'crumb.select': { name: 'crumb' },
     'addToChat.press': { name: 'addToChat' },
     'remove.press': { name: 'remove' },
+    'undoLast.press': { name: 'undoLast' },
+    'redoLast.press': { name: 'redoLast' },
     'connectionAsk.press': { name: 'connectionAsk', from: 'row.id' },
     'sharedAsk.press': { name: 'sharedAsk', from: 'row.id' },
     'screenColumns.change': { name: 'screenColumns' },
@@ -298,6 +300,40 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         // The line over the board while a component is being placed: what to do, and whether it is hidden
         { op: 'set', field: 'placingHint', type: 'string', default: '' },
         ...flags('notPlacing')
+    ],
+    // The app's document writes (docs/design/editor-all-stateui.md, stage 3): the revision the editor holds, and each
+    // write effect's holder (request, status, value, error)
+    writes: [
+        { op: 'set', field: 'heldRevision', type: 'number', default: 0 },
+        { op: 'set', field: 'nodesWrite', type: 'object', default: {} },
+        { op: 'set', field: 'screensWrite', type: 'object', default: {} },
+        { op: 'set', field: 'viewsWrite', type: 'object', default: {} }
+    ],
+    // The inspector's sections (stage 4c): the node read and its scope, a part to select, and per section the intent
+    // the person gave and the write made of it; what a section shows is its nodes' own state
+    inspect: [
+        { op: 'set', field: 'nodeInfo', type: 'any' },
+        { op: 'set', field: 'nodeScope', type: 'any' },
+        { op: 'set', field: 'goTo', type: 'string', default: '' },
+        // Undo and Redo of the inspector's writes: what each takes back or makes again, empty while there is none
+        { op: 'set', field: 'undoTitle', type: 'string', default: '' },
+        { op: 'set', field: 'redoTitle', type: 'string', default: '' },
+        { op: 'set', field: 'noUndo', type: 'boolean', default: true },
+        { op: 'set', field: 'noRedo', type: 'boolean', default: true },
+        { op: 'set', field: 'nameIntent', type: 'any' },
+        { op: 'set', field: 'nameWrite', type: 'any' },
+        { op: 'set', field: 'dataIntent', type: 'any' },
+        { op: 'set', field: 'dataWrite', type: 'any' },
+        { op: 'set', field: 'layoutIntent', type: 'any' },
+        { op: 'set', field: 'layoutWrite', type: 'any' },
+        { op: 'set', field: 'eventsIntent', type: 'any' },
+        { op: 'set', field: 'eventsWrite', type: 'any' },
+        { op: 'set', field: 'eventsHeld', type: 'any' },
+        { op: 'set', field: 'propertiesIntent', type: 'any' },
+        { op: 'set', field: 'propertiesWrite', type: 'any' },
+        { op: 'set', field: 'propertiesHeld', type: 'any' },
+        { op: 'set', field: 'propertiesLanguages', type: 'any' },
+        { op: 'set', field: 'propertiesTyped', type: 'object', default: {} }
     ],
     // The Shared data panel: the same for the datasets shared with the workspace
     sharedPanel: [...texts('sharedStatus'), ...flags('noSharedStatus', 'cannotManageData')]

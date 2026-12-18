@@ -180,7 +180,10 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         ],
         '$.data.inspector.noSelection': [
             'crumb.hidden',
-            'actionsPart.hidden'
+            'actionsPart.hidden',
+            'layoutPart.hidden',
+            'namePart.hidden',
+            'eventsPart.hidden'
         ],
         '$.data.inspector.cannotRemove': [
             'remove.hidden'

@@ -1,10 +1,10 @@
 import { LOGIC_FUNCTIONS, libraryFromCatalog, validateDocument } from '@punyts/stateui-app/core';
 import type { CatalogSource } from '@punyts/stateui-app/core';
 import { testCatalog as loadCatalogFile } from '../../stateui/testing/library.js';
-import { scopeOf } from '../inspector/editInfo.js';
-import type { ScopeParts, Shapes } from '../inspector/editInfo.js';
-import { computedChoices, computedOf, computedRule, computedTakes, expressionCalls, expressionFieldMiss, expressionPaths, expressionProblem, expressionTrigger } from './computedValue.js';
-import type { ComputedChoice } from './computedValue.js';
+import { scopeOf } from '@punyts/stateui-app/document';
+import type { ScopeParts, Shapes } from '@punyts/stateui-app/document';
+import { computedChoices, computedOf, computedRule, computedTakes, expressionCalls, expressionFieldMiss, expressionPaths, expressionProblem, expressionTrigger } from '@punyts/stateui-app/document';
+import type { ComputedChoice } from '@punyts/stateui-app/document';
 
 type Json = Record<string, unknown>;
 

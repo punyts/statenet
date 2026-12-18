@@ -74,7 +74,8 @@
  *   the page surface, a runtime on an element of the page instead, whose `embeddedApp` nodes reach `apps`), driven by the page alone: it
  *   is loaded in `standalone` mode with the document given and the page's language and mode (`data-locale`,
  *   `data-mode`, `data-motion` on the body), takes the page's writes and commands, and raises the reports of its nodes with an
- *   `@id` on `element` (not on `window`) as `stateui:raised`; a chord named in `keys` comes to `window` as `stateui:key`. It never syncs.
+ *   `@id` on `element` (not on `window`) as `stateui:raised`, and what its store changed (its logic's writes, an effect's
+ *   answer) as `stateui:change` ({ path, op, value }); a chord named in `keys` comes to `window` as `stateui:key`. It never syncs.
  *   The panel it returns also has `inspect` (as above, of its own frame), `watch(paths, listener)` (where those nodes
  *   are, now and whenever they move, and the popovers open in the frame), `view({ locale?, mode?, motion? })` and `frame()`. Magnetic draws its whole editor, and
  *   its sign-in and link pages, with it.
@@ -101,7 +102,7 @@
 
 import { createMemoryLocalStore, createSyncClient, forgetNamespace, openIndexedDbLocalStore, randomId } from '@punyts/state-sync';
 import { isLanguageCode, isMountPath, mountOf, OWN_MOUNT } from '@punyts/stateui-app/protocol';
-import type { MountLayer } from '@punyts/stateui-app/protocol';
+import type { InspectedNode, MountLayer } from '@punyts/stateui-app/protocol';
 import { forgetListed } from './forgetListed.js';
 import { MAX_WRITES, SEGMENT, copy, deepEqual, diffComplete, expandComposed, isJson, isRecord, planDocumentUpdate } from './documentUpdate.js';
 import type { Json, JsonRecord, PathWrite } from './documentUpdate.js';
@@ -624,6 +625,11 @@ export class LiveView {
     /** The `inspect` messages waiting for their answer, by id */
     private readonly inspections = new Map<number, (answer: JsonRecord | undefined) => void>();
     private inspection = 0;
+    /** Those the attached `embeddedApp` follows the document with (`EmbeddedApp.document`) */
+    private readonly documentListeners = new Set<(document: Json) => void>();
+    /** What the attached `embeddedApp` measures (`EmbeddedApp.measure`): told each time the runtime's `watched` comes */
+    private measurer: (() => void) | undefined;
+    private measuredPaths: string[] = [];
     /**
      * Where the app runs: `frame`, a sandboxed frame from the runtime origin, or `page`, the page itself
      * (`data-surface="page"` on the body and the page bundle loaded), where the runtime is mounted on an element
@@ -933,6 +939,7 @@ export class LiveView {
     private onApp(app: AppMessage): void {
         const previous = this.app;
         this.app = app;
+        for (const listener of [...this.documentListeners]) listener(app.document as Json);
         this.client?.setPaths(markedPaths(app.document));
         this.ensureFrame();
         if (!this.frameLoaded) return;
@@ -1145,6 +1152,9 @@ export class LiveView {
             case 'inspected':
                 if (typeof message['id'] === 'number') this.inspections.get(message['id'])?.({ ...message } as JsonRecord);
                 break;
+            case 'watched':
+                this.measurer?.();
+                break;
             case 'error':
                 if (Array.isArray(message['errors'])) this.onRuntimeErrors(message['errors']);
                 break;
@@ -1248,6 +1258,11 @@ export class LiveView {
 
     private onReady(): void {
         this.ready = true;
+        // A new runtime knows nothing of what the attached embeddedApp measures: ask it to watch again
+        if (this.measurer !== undefined) {
+            this.post({ type: 'watch', paths: this.measuredPaths });
+            this.measurer();
+        }
         this.body.dataset['revision'] = String(this.revision);
         this.setStatus('ready');
         if (this.frame !== undefined) this.frame.style.visibility = '';
@@ -1282,8 +1297,18 @@ export class LiveView {
                 this.navigate(screen);
                 return undefined;
             },
+            document: (changed) => {
+                const listener = (document: Json): void => {
+                    if (this.attached === request) changed(document as never);
+                };
+                this.documentListeners.add(listener);
+                if (this.app !== undefined) listener(this.app.document as Json);
+                return () => this.documentListeners.delete(listener);
+            },
+            measure: (paths, report) => this.measure(paths, report),
             dispose: () => {
                 if (this.attached !== request) return;
+                this.measure([], () => undefined);
                 this.unmount();
                 this.holder = undefined;
                 this.attached = undefined;
@@ -1362,6 +1387,41 @@ export class LiveView {
         const local: LocalChange = { id: randomId(), ...synced };
         for (const listener of [...this.listeners]) listener([local]);
         changed(synced.path, synced.value, 'user');
+    }
+
+    /**
+     * Follows where some nodes of the app are (`EmbeddedApp.measure`): the runtime's `watch` says when they move, and
+     * each time their descriptions are asked for and reported, every rect in the app's own pixels. An empty list stops
+     */
+    private measure(paths: readonly string[], report: (nodes: readonly InspectedNode[]) => void): () => void {
+        const asked = paths.slice();
+        let asking = false;
+        let again = false;
+        const ask = (): void => {
+            if (asking) {
+                again = true;
+                return;
+            }
+            asking = true;
+            void this.inspect({ paths: asked }).then((answer) => {
+                asking = false;
+                if (this.measurer !== measurer) return;
+                if (answer !== undefined && Array.isArray(answer['nodes'])) report(answer['nodes'] as unknown as InspectedNode[]);
+                if (again) {
+                    again = false;
+                    ask();
+                }
+            });
+        };
+        const measurer = asked.length === 0 ? undefined : ask;
+        this.measurer = measurer;
+        this.measuredPaths = asked;
+        if (this.ready) this.post({ type: 'watch', paths: asked });
+        return () => {
+            if (this.measurer !== measurer) return;
+            this.measurer = undefined;
+            if (this.ready) this.post({ type: 'watch', paths: [] });
+        };
     }
 
     /** Asks the frame about its nodes; undefined when it is not loaded or does not answer in time */
@@ -1729,6 +1789,9 @@ class PageView {
             this.watcher?.(message['nodes'] as { path: string; rect: JsonRecord }[], Array.isArray(message['floating']) ? (message['floating'] as JsonRecord[]) : []);
         } else if (message['type'] === 'key' && typeof message['key'] === 'string') {
             window.dispatchEvent(new CustomEvent('stateui:key', { detail: { key: message['key'] } }));
+        } else if (message['type'] === 'change' && isRecord(message['change'])) {
+            // What the panel's own logic changed (an effect's answer): the page hears it on the element
+            this.element.dispatchEvent(new CustomEvent('stateui:change', { detail: message['change'] }));
         }
     }
 }

@@ -1,10 +1,10 @@
 import { libraryFromCatalog, validateDocument } from '@punyts/stateui-app/core';
 import type { CatalogSource } from '@punyts/stateui-app/core';
 import { testCatalog as loadCatalogFile } from '../../stateui/testing/library.js';
-import { scopeOf } from '../inspector/editInfo.js';
-import type { ScopeParts, Shapes } from '../inspector/editInfo.js';
-import { linkDrawn, linkGroups, linkWrites, unlinkWrites } from './linkChoices.js';
-import type { LinkOperation, LinkProperty } from './linkChoices.js';
+import { scopeOf } from '@punyts/stateui-app/document';
+import type { ScopeParts, Shapes } from '@punyts/stateui-app/document';
+import { linkDrawn, linkGroups, propertyLinkWrites as linkWrites, unlinkWrites } from '@punyts/stateui-app/document';
+import type { LinkOperation, LinkProperty } from '@punyts/stateui-app/document';
 
 /**
  * The sweep of the Link chooser over the whole component library: every component, placed on a screen and in a list's

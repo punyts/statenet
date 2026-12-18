@@ -1,16 +1,14 @@
 import { libraryFromCatalog, validateDocument } from '@punyts/stateui-app/core';
 import type { CatalogSource } from '@punyts/stateui-app/core';
 import { testCatalog as loadCatalogFile } from '../../stateui/testing/library.js';
-import { slotsOf } from '../inspector/editInfo.js';
-import type { Shapes } from '../inspector/editInfo.js';
-import { INSPECT_JS } from './inspect.js';
+import { slotsOf } from '@punyts/stateui-app/document';
+import type { Shapes } from '@punyts/stateui-app/document';
 import {
     columnKey,
     columnsOf,
     columnTitle,
     columnTitleWrites,
     columnWrites,
-    DATA_CHOICES_JS,
     dataKind,
     itemsPath,
     knownFields,
@@ -18,8 +16,8 @@ import {
     rowMisfits,
     rowWrites,
     showsWrites
-} from './dataChoices.js';
-import type { DataField, DataOperation, DataSet, DataSlot } from './dataChoices.js';
+} from '@punyts/stateui-app/document';
+import type { DataField, DataOperation, DataSet, DataSlot } from '@punyts/stateui-app/document';
 
 type Json = Record<string, unknown>;
 
@@ -251,11 +249,6 @@ describe('columnsOf, columnWrites and columnTitleWrites', () => {
         expect(removed.back).toEqual([{ op: 'set', path: `${P}.columns`, value: { pages: { _title: 'Other', field: 'other' } } }]);
         expect(titled).toEqual({ operations: [{ op: 'set', path: `${P}.columns.pages._title`, value: 'Pages' }], back: [{ op: 'set', path: `${P}.columns.pages._title`, value: 'Other' }] });
         expect(columnTitleWrites(P, settings, 'pages', 'Other').operations).toEqual([]);
-    });
-
-    it('should be the page script\'s own', () => {
-        // Act and Assert
-        expect(INSPECT_JS).toContain(DATA_CHOICES_JS);
     });
 });
 

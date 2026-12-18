@@ -131,7 +131,7 @@ describe('HISTORY_JS', () => {
 
     it('should replay a unit step through the logic route, and the Logic view keep its saves as steps', () => {
         // Act and Assert
-        expect(INSPECT_JS).toContain('write.units ? sendUnits(write.units, revision, REPLAY)');
+        expect(INSPECT_JS).toContain('write.units ? sendUnits(write.units, REPLAY)');
         expect(INSPECT_JS).toContain('shell.keepLogicStep = (step, revision)');
         expect(VIEWS_JS).toContain(unitStep.toString());
         expect(VIEWS_JS).toContain('shell.keepLogicStep(step, answer.appRevision)');

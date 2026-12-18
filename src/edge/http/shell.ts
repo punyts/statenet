@@ -10,7 +10,6 @@ import { STATENET_APP } from '../statenet/StatenetPage.js';
 import { THEME_APP } from '../theme/ThemePage.js';
 import { ZOOM_CSS } from './zoom.js';
 import { EDITOR, EDITOR_FIELDS, EDITOR_HEARING } from '../editor/EditorApp.js';
-import { LOST_WRITE_JS } from './lostWrite.js';
 import { HEARING_JS, hearingJs } from './raised.js';
 import { SCRIPT_TEXTS, textBlock, textsOf } from './text.js';
 
@@ -191,7 +190,7 @@ export const LAYERS_CSS = `.inspect-layer { position: absolute; left: 0; top: 0;
  * (`onHeard`, or `onRaised` for the report itself). `/assets/inspect.js` adds the selection, the
  * properties, the component library and the state, through the same editor (`magneticShell.editor`)
  */
-export const SHELL_JS = String.raw`${SCRIPT_TEXTS}${HEARING_JS}${hearingJs('editorHearing', EDITOR_HEARING)}${LOST_WRITE_JS}const appId = document.body.dataset.appId;
+export const SHELL_JS = String.raw`${SCRIPT_TEXTS}${HEARING_JS}${hearingJs('editorHearing', EDITOR_HEARING)}const appId = document.body.dataset.appId;
 const base = '/edit/' + encodeURIComponent(appId);
 const host = window.stateuiHost;
 const holder = document.getElementById('editor');
@@ -273,6 +272,8 @@ const pending = [];
 /** The icons the writes held until the editor is ready name */
 const pendingIcons = {};
 const heardListeners = [];
+/** Who hears the editor's state change (stateui:change on its panel): the inspector's sections' writes */
+const changeListeners = [];
 const raisedListeners = [];
 const readyListeners = [];
 const editorState = {};
@@ -283,6 +284,8 @@ let noScreens = false;
 const OWN = ${JSON.stringify(EDITOR.own)};
 /** The data path of each field of the editor, in the namespace it belongs to (EDITOR_FIELDS: status is $.data.chat.status) */
 const FIELDS = ${JSON.stringify(EDITOR_FIELDS)};
+/** Each field by its data path: a change the app makes there is what ed compares its next write with */
+const FIELD_AT = new Map(Object.entries(FIELDS).map(([name, path]) => [path, name]));
 
 /**
  * Writes fields of the editor, each by its name alone, at its path in FIELDS; the same value written again changes
@@ -299,12 +302,21 @@ function ed(fields) {
         editorState[name] = value;
         writes.push({ path, value });
     }
-    write(writes);
+    // What the inspector's sections read (the part read, its scope, an intent let go of) starts the editor's logic, as
+    // the app's own writes do; the rest is only shown
+    const sections = writes.filter((each) => each.path.startsWith(SECTIONS_AT));
+    write(writes.filter((each) => !each.path.startsWith(SECTIONS_AT)));
+    if (sections.length > 0) write(sections, undefined, true);
 }
-/** Writes paths of the editor's data, with the path data of icons by name that the data names (the Blocks cards') */
-function write(writes, icons) {
+/** The record of the inspector's sections, whose writes the editor's logic reacts to */
+const SECTIONS_AT = '$.data.inspect.';
+/**
+ * Writes paths of the editor's data, with the path data of icons by name that the data names (the Blocks cards'); with
+ * logic, as the app's own writes, which its logic reacts to
+ */
+function write(writes, icons, logic) {
     if (writes.length === 0) return;
-    if (panel && ready) panel.write(ownWrites(OWN, writes), icons ? { icons } : {});
+    if (panel && ready) panel.write(ownWrites(OWN, writes), { ...(icons ? { icons } : {}), ...(logic ? { logic: true } : {}) });
     else { pending.push(...writes); if (icons) Object.assign(pendingIcons, icons); }
 }
 /** Writes a list of the editor's data as records by id */
@@ -369,6 +381,9 @@ async function mountEditor(which) {
     const response = await fetch('/assets/editor.json' + (which === 'own' ? '' : '?editor=' + which));
     if (!response.ok) throw new Error('The editor could not load');
     const editor = await response.json();
+    // The writes out are lost with the panel whose logic sent them: each fails as a dropped connection does
+    for (const waiter of writeWaiters.splice(0)) { clearTimeout(waiter.timer); wroteBack(); waiter.reject(new TypeError('The editor reloaded')); }
+    for (const name of Object.keys(writesMirror)) delete writesMirror[name];
     editorDocument = editor.document;
     editorId = editor.id;
     holder.replaceChildren();
@@ -386,6 +401,9 @@ async function mountEditor(which) {
             for (const name of Object.keys(pendingIcons)) delete pendingIcons[name];
             if (queued.length > 0) panel.write(queued, icons);
             if (editor.fallback) ed({ notice: T['editor.fallback'], noNotice: false });
+            // The editor's write effects send the revision the page holds
+            if (appRevision !== null) ed({ heldRevision: appRevision });
+            for (const resolve of readyWaiters.splice(0)) resolve();
             for (const listener of readyListeners) listener();
             resolve();
         };
@@ -1287,25 +1305,24 @@ function editorChanged() {
 // listener reads that again
 let appRevision = null;
 const revisionListeners = [];
-// A revision read while a write of the page is being sent is held until its answer: the write's own revision, read
-// before its answer came back, is then not taken for a change made elsewhere
-let sending = false;
+// A revision read while a write of the page is out is held until its answer: the write's own revision, read before
+// its answer came back, is then not taken for a change made elsewhere
 let heldRead = null;
+/** The revision held moves on (never back), in the editor's state too, where the write effects send it from */
 function revised(next, read) {
     if (typeof next !== 'number' || (appRevision !== null && next <= appRevision)) return;
-    if (read === true && sending && appRevision !== null) { heldRead = heldRead === null ? next : Math.max(heldRead, next); return; }
+    if (read === true && writesOut > 0 && appRevision !== null) { heldRead = heldRead === null ? next : Math.max(heldRead, next); return; }
     appRevision = next;
+    ed({ heldRevision: next });
     for (const listener of revisionListeners) listener(next, read === true);
 }
 // The app's revision comes with each document the live view gets over its sync (stateui:document, the app part's
-// revision the document was assembled from): the page asks the server for none. A write whose answer was lost is
-// settled by the first one after it
+// revision the document was assembled from): the page asks the server for none
 let documentWaiters = [];
 addEventListener('stateui:document', (event) => {
     const part = event.detail ? event.detail.part : undefined;
     if (typeof part !== 'number') return;
-    if (lostWrite !== null) settleLostWrite(part);
-    else revised(part, true);
+    revised(part, true);
     const waiting = documentWaiters;
     documentWaiters = [];
     for (const resolve of waiting) resolve();
@@ -1314,9 +1331,8 @@ addEventListener('stateui:document', (event) => {
 const REVISION_WAIT_MS = 5000;
 /**
  * The app's revision, newer than the one the page holds when there is one: the part revision of the document the live
- * view shows or one heard while a write was being sent, else of the next document it gets (a refused write's newer
- * revision is on its way over the sync). It is taken at once, even while a write is sent: a write asks for it only
- * once it was refused, so the revision is not its own. The one the page then holds, null when none came
+ * view shows or one heard while a write was out, else of the next document it gets (a refused write's newer revision
+ * is on its way over the sync). The one the page then holds, null when none came
  */
 async function readRevision() {
     const held = appRevision;
@@ -1329,6 +1345,7 @@ async function readRevision() {
         const next = newest();
         if (next === null || (appRevision !== null && next <= appRevision)) return false;
         appRevision = next;
+        ed({ heldRevision: next });
         for (const listener of revisionListeners) listener(next, true);
         return true;
     };
@@ -1340,47 +1357,132 @@ async function readRevision() {
     take();
     return appRevision;
 }
-// The page's writes of the app go one at a time, whichever script makes them: each is sent at the revision the one
-// before it left, so two of the page's own changes never leave at the same revision and conflict with each other.
-// send(revision) makes the request; before the first one the revision is read
-let appWrites = Promise.resolve();
-function writeApp(send) {
-    const sent = appWrites.then(async () => {
-        const revision = appRevision === null ? await readRevision() : appRevision;
-        sending = true;
-        try {
-            return await send(revision);
-        } catch (error) {
-            // The connection dropped while the write was sent (fetch refuses with a TypeError): its answer is lost
-            if (error instanceof TypeError && typeof revision === 'number') {
-                lostWrite = lostWrite === null ? revision : Math.min(lostWrite, revision);
-            }
-            throw error;
-        } finally {
-            sending = false;
-            const held = heldRead;
-            heldRead = null;
-            if (held !== null) revised(held, true);
-        }
-    });
-    appWrites = sent.catch(() => undefined);
-    return sent;
+// The page's writes of the app are the editor's document write effects (docs/design/editor-all-stateui.md, stage 3):
+// nodesWrite, screensWrite and viewsWrite, sent one at a time in the order asked, each at the revision the one before
+// it left. send(kind, fields) writes the request in the editor's state once the writes before it answered, and answers
+// once the effect has
+const WRITES_AT = '$.data.writes.';
+let writesSent = 0;
+let writesOut = 0;
+let writeWaiters = [];
+let writesDone = [];
+const writesMirror = {};
+/** The value at a path of what the editor's logic wrote of its writes, kept from its changes */
+function mirrored(path) {
+    let current = writesMirror;
+    for (const step of path.slice(WRITES_AT.length).split('.')) {
+        if (!current || typeof current !== 'object') return undefined;
+        current = current[step];
+    }
+    return current;
 }
-// The revision the first write whose answer was lost was sent at, until the server's revision says whether it was made
-let lostWrite = null;
-// Those who hear whether a write whose answer was lost was made (onLostWrite): views.js says it in its view's line
-const lostWriteListeners = [];
+function mirror(path, op, value) {
+    const steps = path.slice(WRITES_AT.length).split('.');
+    let current = writesMirror;
+    for (const step of steps.slice(0, -1)) {
+        if (!current[step] || typeof current[step] !== 'object') current[step] = {};
+        current = current[step];
+    }
+    const last = steps[steps.length - 1];
+    if (op === 'delete' || value === undefined) delete current[last];
+    else if (op === 'merge' && current[last] && typeof current[last] === 'object') Object.assign(current[last], value);
+    else current[last] = value;
+}
+function wroteBack() {
+    writesOut -= 1;
+    if (writesOut > 0) return;
+    const held = heldRead;
+    heldRead = null;
+    if (held !== null) revised(held, true);
+    const done = writesDone;
+    writesDone = [];
+    for (const resolve of done) resolve();
+}
+holder.addEventListener('stateui:change', (event) => {
+    const change = event.detail;
+    if (change && typeof change.path === 'string') {
+        // A field the app wrote (a section's intent, set by its on commands) is no longer what the page last wrote there
+        const field = FIELD_AT.get(change.path);
+        if (field !== undefined) editorState[field] = change.op === 'delete' ? undefined : change.value;
+        for (const listener of changeListeners) listener(change);
+    }
+    if (!change || typeof change.path !== 'string' || !change.path.startsWith(WRITES_AT)) return;
+    mirror(change.path, change.op, change.value);
+    const moved = mirrored(WRITES_AT + 'heldRevision');
+    if (typeof moved === 'number' && (appRevision === null || moved > appRevision)) {
+        appRevision = moved;
+        editorState.heldRevision = moved;
+        for (const listener of revisionListeners) listener(moved, false);
+    }
+    const first = writeWaiters[0];
+    if (!first) return;
+    const status = mirrored(first.holder + '.status');
+    if (!status || typeof status !== 'object') return;
+    if (first.token === undefined) {
+        if (status.state === 'loading' && status.token !== first.before) { first.token = status.token; clearTimeout(first.timer); }
+        return;
+    }
+    if (status.token !== first.token || (status.state !== 'ready' && status.state !== 'error')) return;
+    writeWaiters.shift();
+    wroteBack();
+    startNext();
+    if (status.state === 'ready') {
+        const value = mirrored(first.holder + '.value');
+        first.resolve({ ok: true, status: 200, json: () => Promise.resolve(value === undefined ? {} : value) });
+        return;
+    }
+    const error = mirrored(first.holder + '.error') || {};
+    // A write the server never answered fails as fetch does, with a TypeError
+    if (typeof error.status !== 'number') { first.reject(new TypeError(error.reason || 'The write was not answered')); return; }
+    first.resolve({ ok: false, status: error.status, json: () => Promise.resolve(error.value && typeof error.value === 'object' ? error.value : { message: error.reason }) });
+});
+/** How long the first write waiting may take to leave before it is taken for one the editor's logic never sent */
+const WRITE_START_MS = 10000;
 /**
- * With a write whose answer was lost, the app's revision in the next document the live view gets (its reconnect sends
- * one): the inspector's line says Saved when the revision moved past the one the write was sent at, else Not saved
+ * Writes the request of the first write waiting, which must leave soon: one that does not fails as a dropped connection
+ * does, and the next is first. A request path holds one request, so each is written once the one before it answered
  */
-function settleLostWrite(now) {
-    const saved = lostWriteSaved(lostWrite, now);
-    if (saved === null) return;
-    lostWrite = null;
-    revised(now, true);
-    ed({ inspectorStatus: T[saved ? 'inspect.saved' : 'inspect.notSaved'] });
-    for (const listener of lostWriteListeners) listener(saved);
+function startNext() {
+    const first = writeWaiters[0];
+    if (!first || first.token !== undefined || first.timer !== undefined) return;
+    first.before = (mirrored(first.holder + '.status') || {}).token;
+    panel.write([{ path: first.holder + '.request', value: first.request }], { logic: true });
+    first.timer = setTimeout(() => {
+        if (writeWaiters[0] !== first || first.token !== undefined) return;
+        writeWaiters.shift();
+        wroteBack();
+        first.reject(new TypeError('The write was not sent'));
+        startNext();
+    }, WRITE_START_MS);
+}
+/** The editor's panel, once it is ready: a write effect runs in its logic */
+function panelReady() {
+    return panel && ready ? Promise.resolve() : new Promise((resolve) => readyWaiters.push(resolve));
+}
+const readyWaiters = [];
+/**
+ * Sends one write of the app (kind nodes, screens or views; a views write names its view's route in what) with the
+ * revision held when it leaves: a response's ok, status and json(), as fetch gives them
+ */
+async function send(kind, fields) {
+    writesOut += 1;
+    try {
+        if (appRevision === null) await readRevision();
+        await panelReady();
+    } catch (error) {
+        wroteBack();
+        throw error;
+    }
+    writesSent += 1;
+    const holder = WRITES_AT + kind + 'Write';
+    return new Promise((resolve, reject) => {
+        writeWaiters.push({ holder, request: { app: appId, ...fields, sent: writesSent }, before: undefined, token: undefined, timer: undefined, resolve, reject });
+        startNext();
+    });
+}
+/** Done when the writes sent so far have their answers */
+function written() {
+    return writesOut === 0 ? Promise.resolve() : new Promise((resolve) => writesDone.push(resolve));
 }
 // The page holds a revision from the start, so its first write is never sent without one
 if (document.body.classList.contains('editing')) void readRevision();
@@ -1512,9 +1614,9 @@ const magneticShell = {
     appChanged,
     /**
      * The app's revision the page holds, or null before it read one. revised(next, read) moves it on (never back);
-     * onRevision(listener(next, read)) hears it move; readRevision() reads it from the server. write(send) makes one
-     * write of the app after the ones before it, with the revision held then; written() is done when those sent so
-     * far are
+     * onRevision(listener(next, read)) hears it move; readRevision() reads it from the server. send(kind, fields) makes one
+     * write of the app through the editor's write effects (nodes, screens or views), after the ones before it, at the
+     * revision held then, and answers as fetch does; written() is done when those sent so far are
      */
     revision: () => appRevision,
     /** Sends a request to the agent as if typed in the chat bar: the Blocks modal asks for a library screen or module */
@@ -1524,13 +1626,8 @@ const magneticShell = {
     revised,
     readRevision,
     onRevision: (listener) => revisionListeners.push(listener),
-    write: writeApp,
-    written: () => appWrites,
-    /**
-     * Hears whether a write whose answer was lost (its fetch refused with a TypeError inside write) was made, once the
-     * server can be read again: listener(saved)
-     */
-    onLostWrite: (listener) => lostWriteListeners.push(listener),
+    send,
+    written,
     onEscape: (listener) => escapeListeners.push(listener),
     /** Lets go of the first thing Escape lets go of; true when there was one */
     escape: () => TOOL_KEYS.escape(),
@@ -1574,6 +1671,7 @@ const magneticShell = {
         onHeard: (listener) => heardListeners.push(listener),
         onRaised: (listener) => raisedListeners.push(listener),
         onReady: (listener) => readyListeners.push(listener),
+        onChange: (listener) => changeListeners.push(listener),
         frame: () => (panel ? panel.frame() : null),
         /** Runs a command of a node of the editor by its state path (focus on a control the inspector drew) */
         command: (target, command, value) => { if (panel && ready) panel.command(target, command, value); },

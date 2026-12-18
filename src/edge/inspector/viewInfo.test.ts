@@ -1,4 +1,7 @@
-import { layoutOf, modesOf, ownerTreeOf, rootOf, screenInfoOf, themeTokensOf, TREE_RECORDS, unitFailures, unitsOf } from './viewInfo.js';
+import { screenLayout } from '@punyts/stateui-app/document';
+import type { LayoutBox } from '@punyts/stateui-app/document';
+import { rootOf, screenInfoOf, unitFailures, unitsOf } from '@punyts/stateui-app/document';
+import { modesOf, ownerTreeOf, themeTokensOf, TREE_RECORDS } from './viewInfo.js';
 
 /** The shapes of the components the app places: which properties are content, and which the component keeps while it runs */
 const SHAPES = {
@@ -47,13 +50,13 @@ const DOCUMENT = {
 describe("The editor's views of an app", () => {
     it('should lay a screen out as nested boxes with each layout and its settings, and nothing for another screen', () => {
         // Act
-        const layout = layoutOf(DOCUMENT, 'home', SHAPES);
+        const layout = screenLayout(DOCUMENT, 'home', SHAPES);
 
         // Assert
         expect(layout).toMatchObject({ path: '$.screens.home', key: 'home', layout: 'column', note: 'gap md' });
-        expect(layout?.children.map((child) => [child.key, child.layout])).toEqual([['header', 'row'], ['list', null], ['weather', null]]);
+        expect(layout?.children.map((child: LayoutBox) => [child.key, child.layout])).toEqual([['header', 'row'], ['list', null], ['weather', null]]);
         expect(layout?.children[0]?.children[0]).toMatchObject({ path: '$.screens.home.children.header.children.title', layout: null });
-        expect(layoutOf(DOCUMENT, 'nowhere', SHAPES)).toBeUndefined();
+        expect(screenLayout(DOCUMENT, 'nowhere', SHAPES)).toBeUndefined();
     });
 
     it('should mark the containers: a node with a layout or of a component that lays out children, also while it holds none', () => {
@@ -61,11 +64,11 @@ describe("The editor's views of an app", () => {
         const document = { screens: { home: { root: { component: 'panel', children: { empty: { component: 'panel' }, framed: { component: 'list', layout: { type: 'row' } }, tip: { component: 'tooltip', trigger: { component: 'text' } } } } } } };
 
         // Act
-        const layout = layoutOf(document, 'home', SHAPES);
+        const layout = screenLayout(document, 'home', SHAPES);
 
         // Assert
         expect(layout?.container).toBe(true);
-        expect(layout?.children.map((child) => [child.key, child.container])).toEqual([['empty', true], ['framed', true], ['tip', false]]);
+        expect(layout?.children.map((child: LayoutBox) => [child.key, child.container])).toEqual([['empty', true], ['framed', true], ['tip', false]]);
     });
 
     it('should make a component that arranges its children itself a container named by it, with the children it accepts', () => {
@@ -73,7 +76,7 @@ describe("The editor's views of an app", () => {
         const document = { screens: { home: { root: { component: 'panel', children: { bar: { component: 'toolbar' }, more: { component: 'menu' } } } } } };
 
         // Act
-        const layout = layoutOf(document, 'home', SHAPES);
+        const layout = screenLayout(document, 'home', SHAPES);
 
         // Assert
         expect(layout?.children[0]).toMatchObject({ key: 'bar', container: true, layout: 'toolbar', accepts: null });
@@ -86,10 +89,10 @@ describe("The editor's views of an app", () => {
         const document = { screens: { home: { root: { component: 'panel', children: { go: { component: 'button' }, tasks: { component: 'list', '<-items': '$.data.tasks' }, name: { component: 'textField', '<-value': '$.data.name', '<-_label': '$.app.label' } } } } } };
 
         // Act
-        const layout = layoutOf(document, 'home', SHAPES);
+        const layout = screenLayout(document, 'home', SHAPES);
 
         // Assert
-        expect(layout?.children.map((child) => [child.key, child.events, child.takesData])).toEqual([['go', ['press'], false], ['tasks', ['select'], true], ['name', [], true]]);
+        expect(layout?.children.map((child: LayoutBox) => [child.key, child.events, child.takesData])).toEqual([['go', ['press'], false], ['tasks', ['select'], true], ['name', [], true]]);
         expect(layout?.children[2]?.links).toEqual([{ property: 'value', path: '$.data.name', writes: true }, { property: '_label', path: '$.app.label', writes: false }]);
     });
 

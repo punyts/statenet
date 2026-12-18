@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { APP_PAGE_CSP, COMMON_HEADERS, copyAppParts, HttpError, installStarters, isNetworkRequest, loadChunk3d, loadHostScript, loadReadsScript, loadRuntimeBundle, MemoryGrantKeys, PathTokens, requestHostName, startHttpServer } from '../../stateui/index.js';
 import { buildServerInstructions, createAgentTools, createStateUiServices, StateUiComponentCatalog, toComponentView } from '../../stateui/index.js';
-import { editorLibrary, editorSourceParts } from '../inspector/reads.js';
+import { editorLibrary, editorSourceParts } from '@punyts/stateui-app/document';
 import { appNamespace, defaultsPersonOf, starterId } from '../../stateui/index.js';
 import type { GrantKeys, HttpTenant, NetworkListener, PreviewBrowser, TenantAnswer, UiToolDefinition } from '../../stateui/index.js';
 import type { StateUiServices } from '../../stateui/index.js';
@@ -46,7 +46,7 @@ import { HOME_MODELS, HOME_PAGE, homeData, isTabKey, keepTab, keptTab } from '..
 import { fill, textsOf } from '../http/text.js';
 import { INSPECT_JS } from '../http/inspect.js';
 import { SCREENS_JS } from '../http/screens.js';
-import { VIEWS_JS, VIEWS_LAYERS_CSS } from '../http/views.js';
+import { VIEWS_JS } from '../http/views.js';
 import { CODE_JS } from '../http/code.js';
 import type { Mailer } from '../mail/Mailer.js';
 import { connectionFacts, paramsOf } from '../connections/facts.js';
@@ -67,9 +67,9 @@ import { ERROR_PAGE, ERROR_TITLES, errorKindOf, errorPageData } from '../http/er
 import { Stripe } from '../billing/Stripe.js';
 import type { StripeOptions } from '../billing/Stripe.js';
 import { orgTextsOf } from '../http/orgText.js';
-import { bindingsOf, childPlacements, copiedTree, isUnsafeOperation, scopePartsFor, layoutTypeOf, logicOf, nameClashes, nodeAt, ownSettings, parentPath, appScopeOf, scopeOf, screensOf, slotsOf, titleOf, treeOf } from '../inspector/editInfo.js';
-import type { ScopeParts } from '../inspector/editInfo.js';
-import type { Shapes } from '../inspector/editInfo.js';
+import { bindingsOf, childPlacements, copiedTree, isUnsafeOperation, scopePartsFor, layoutTypeOf, logicOf, nameClashes, nodeAt, ownSettings, parentPath, appScopeOf, scopeOf, screensOf, slotsOf, titleOf, treeOf } from '@punyts/stateui-app/document';
+import type { ScopeParts } from '@punyts/stateui-app/document';
+import type { Shapes } from '@punyts/stateui-app/document';
 import { COMPONENT_CATEGORIES, DEMO_WORKSPACE_ID, ICONS_WORKSPACE_ID, IMAGES_WORKSPACE_ID, isMadeAppId, LIBRARY_WORKSPACE_ID, SCENE_WORKSPACE_ID, SHAPES_WORKSPACE_ID, THEMES_WORKSPACE_ID, MAX_NODE_OPERATIONS, PAGES_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, SYSTEM_USER_ID } from '../inspector/constants.js';
 import { appLanguages, isLanguageCode, LAYOUTS, matchLanguage } from '@punyts/stateui-app/core';
 import { EDITOR, EDITOR_APP, EDITOR_MODELS, EditorApps } from '../editor/EditorApp.js';
@@ -83,7 +83,7 @@ import { SCREENS } from '../screens/ScreensPage.js';
 import { STATENET } from '../statenet/StatenetPage.js';
 import { THEME } from '../theme/ThemePage.js';
 import { LOCALE } from '../locale/LocalePage.js';
-import { localeLibrary, nodeLocale } from '../locale/localeInfo.js';
+import { localeLibrary, nodeLocale } from '@punyts/stateui-app/document';
 import { LOGIC } from '../logic/LogicPage.js';
 import { SIDE } from '../side/SidePage.js';
 import type { PageAppDocument } from '../pages/SeedPages.js';
@@ -2070,7 +2070,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         }
         // The layers over the board, linked into the board page's shadow root
         if (method === 'GET' && path === '/assets/layers.css') {
-            sendAsset(response, 'text/css', LAYERS_CSS + '\n' + VIEWS_LAYERS_CSS);
+            sendAsset(response, 'text/css', LAYERS_CSS);
             return true;
         }
         if (method === 'GET' && path === '/assets/app-page.css') {

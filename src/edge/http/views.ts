@@ -56,57 +56,6 @@ import { LOGIC_FUNCTION_NAMES } from '@punyts/stateui-app/core';
  * a refusal shows the tool's message, and a change elsewhere meanwhile a sentence of the page's. The views' text is `T` (the page's texts), and the agent's next request is told
  * about the view shown (`magneticShell.contextOf`).
  */
-/**
- * The views' layers on the screen cards, each in its app's own pixels, following the card and scaled as the canvas
- * scales it: part of `/assets/layers.css`, which the shell links into the board page's shadow root, where they are drawn
- */
-export const VIEWS_LAYERS_CSS = [
-    '.views-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }',
-    '.views-layer[hidden] { display: none; }',
-    '.tile-layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; font: calc(12px / var(--zoom, 1)) system-ui, sans-serif; }',
-    '.tile-layer .xdim { position: absolute; inset: 0; background: var(--paper, #14141b); }',
-    '.tile-layer .xbox { position: absolute; box-sizing: border-box; overflow: hidden; border: calc(1px / var(--zoom, 1)) solid rgba(124, 77, 255, .45); pointer-events: auto; cursor: pointer; }',
-    '.tile-layer .xbox.holds { border: calc(1.5px / var(--zoom, 1)) dashed #7c4dff; }',
-    '.tile-layer .xbox.hot { border: calc(2px / var(--zoom, 1)) solid #9b7bff; background: rgba(124, 77, 255, .08); }',
-    '.tile-layer .xtag { position: absolute; left: 0; top: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 calc(4px / var(--zoom, 1)); background: #7c4dff; color: #fff; font-size: calc(10px / var(--zoom, 1)); line-height: 1.5; border-bottom-right-radius: calc(4px / var(--zoom, 1)); display: none; z-index: 1; }',
-    '.tile-layer .xbox.holds > .xtag, .tile-layer .xbox.hot > .xtag { display: block; } .tile-layer .xbox.hot > .xtag { background: #9b7bff; z-index: 2; }',
-    '.tile-layer .xpad, .tile-layer .xgap { position: absolute; pointer-events: none; display: none; }',
-    '.tile-layer .xpad { box-shadow: 0 0 0 100vmax rgba(110, 200, 120, .28); }',
-    '.tile-layer .xgap { background: repeating-linear-gradient(45deg, rgba(124, 77, 255, .35) 0 calc(3px / var(--zoom, 1)), transparent 0 calc(6px / var(--zoom, 1))); }',
-    '.tile-layer .xbox.hot > .xpad, .tile-layer .xbox.around > .xpad, .tile-layer .xbox.hot > .xgap, .tile-layer .xbox.around > .xgap { display: block; }',
-    '.tile-layer .xreal { position: absolute; border: calc(1.5px / var(--zoom, 1)) dashed #7c4dff; border-radius: calc(4px / var(--zoom, 1)); }',
-    '.tile-layer .xray { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; gap: calc(6px / var(--zoom, 1)); padding: calc(8px / var(--zoom, 1)); border: calc(1.5px / var(--zoom, 1)) solid #7c4dff; border-radius: calc(8px / var(--zoom, 1)); background: color-mix(in srgb, var(--paper, #1b1b22) 92%, transparent); color: var(--ink, #eee); overflow: auto; pointer-events: auto; }',
-    '.tile-layer .xcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2px / var(--zoom, 1)); flex: none; }',
-    '.tile-layer .xcrumb { border: 0; background: none; color: #9b7bff; font: inherit; padding: 0 calc(4px / var(--zoom, 1)); cursor: pointer; } .tile-layer .xcrumb.now { color: inherit; font-weight: 600; cursor: default; } .tile-layer .xcrumb:not(.now)::after { content: " ›"; opacity: .6; }',
-    '.tile-layer .xflow { flex: 1 1 auto; display: flex; gap: calc(6px / var(--zoom, 1)); min-height: 0; } .tile-layer .xflow.down { flex-direction: column; } .tile-layer .xflow.across { flex-direction: row; } .tile-layer .xflow.grid { flex-flow: row wrap; }',
-    '.tile-layer .xflow > * { flex: 1 1 0; min-width: 0; } .tile-layer .xflow > .xrow { flex: none; }',
-    '.tile-layer .xcard { display: flex; flex-direction: column; gap: calc(3px / var(--zoom, 1)); padding: calc(6px / var(--zoom, 1)); border: calc(1.5px / var(--zoom, 1)) dashed #7c4dff; border-radius: calc(6px / var(--zoom, 1)); min-height: 0; overflow: auto; }',
-    '.tile-layer .xlist { display: flex; flex-direction: column; gap: calc(2px / var(--zoom, 1)); }',
-    '.tile-layer .xcard > .xline:first-child, .tile-layer .xtop { padding-bottom: calc(3px / var(--zoom, 1)); border-bottom: calc(1px / var(--zoom, 1)) solid color-mix(in srgb, #7c4dff 45%, transparent); }',
-    '.tile-layer .xbody { display: flex; flex-direction: column; align-items: flex-start; gap: calc(3px / var(--zoom, 1)); margin-left: calc(6px / var(--zoom, 1)); padding-left: calc(8px / var(--zoom, 1)); border-left: calc(2px / var(--zoom, 1)) solid color-mix(in srgb, #7c4dff 35%, transparent); } .tile-layer .xbody > .xlist, .tile-layer .xbody > .xlines { align-self: stretch; }',
-    '.tile-layer .xhead, .tile-layer .xrow { display: flex; align-items: center; gap: calc(6px / var(--zoom, 1)); width: 100%; box-sizing: border-box; padding: calc(3px / var(--zoom, 1)) calc(6px / var(--zoom, 1)); border: 0; border-radius: calc(4px / var(--zoom, 1)); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }',
-    '.tile-layer .xhead { color: #9b7bff; font-weight: 600; } .tile-layer .xrow { background: color-mix(in srgb, currentColor 6%, transparent); }',
-    '.tile-layer .xhead:hover, .tile-layer .xrow:hover { background: color-mix(in srgb, #7c4dff 22%, transparent); }',
-    '.tile-layer .xhead span, .tile-layer .xrow span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tile-layer .xhead em, .tile-layer .xrow em { font-style: normal; opacity: .6; font-weight: 400; } .tile-layer .xhead b, .tile-layer .xrow b { margin-left: auto; }',
-    '.tile-layer .xadd { align-self: flex-start; flex: none; display: inline-flex; align-items: center; justify-content: center; width: calc(22px / var(--zoom, 1)); height: calc(22px / var(--zoom, 1)); padding: 0; border: calc(1px / var(--zoom, 1)) dashed #7c4dff; border-radius: 999px; background: none; color: #9b7bff; font: inherit; font-weight: 600; cursor: pointer; }',
-    '.tile-layer .xpart { display: flex; flex-direction: column; flex: none; border-radius: calc(4px / var(--zoom, 1)); background: color-mix(in srgb, currentColor 6%, transparent); } .tile-layer .xpart > .xrow { background: none; } .tile-layer .xpart.dim { opacity: .5; }',
-    '.tile-layer .xlines { display: flex; flex-direction: column; gap: calc(1px / var(--zoom, 1)); padding: 0 calc(6px / var(--zoom, 1)) calc(4px / var(--zoom, 1)) calc(14px / var(--zoom, 1)); font-size: .9em; opacity: .85; } .tile-layer .xlines span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',
-    '.tile-layer .xray.logic .xlines { color: #ffb74d; } .tile-layer .xray.data .xlines { color: #4fc3f7; } .tile-layer .xpart.dim .xlines { color: inherit; font-style: italic; }',
-    '.tile-layer .xunit { align-self: flex-start; border: 0; padding: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }',
-    '.tile-layer .xempty { opacity: .6; font-style: italic; padding: calc(6px / var(--zoom, 1)); }',
-    '.tile-layer .xline { display: flex; align-items: center; gap: calc(2px / var(--zoom, 1)); min-width: 0; } .tile-layer .xline > .xrow, .tile-layer .xline > .xhead, .tile-layer .xline > .xcrumbs { flex: 1 1 auto; min-width: 0; } .tile-layer .xflow > .xline { flex: none; }',
-    '.tile-layer .xtools { display: inline-flex; flex: none; gap: calc(2px / var(--zoom, 1)); opacity: 0; } .tile-layer .xline:hover > .xtools, .tile-layer .xline:focus-within > .xtools, .tile-layer .xtop > .xtools { opacity: 1; }',
-    '.tile-layer .xtool { display: inline-flex; align-items: center; justify-content: center; width: calc(20px / var(--zoom, 1)); height: calc(20px / var(--zoom, 1)); padding: 0; border: 0; border-radius: calc(4px / var(--zoom, 1)); background: none; color: inherit; font: inherit; cursor: pointer; } .tile-layer .xtool:hover { background: color-mix(in srgb, #7c4dff 30%, transparent); } .tile-layer .xtool.remove:hover { background: #c62828; color: #fff; }',
-    '.tile-layer .xadd:hover { background: #7c4dff; color: #fff; border-style: solid; } .tile-layer .xadd svg { display: block; width: 50%; height: 50%; fill: none; }',
-    '.tile-layer .side { position: absolute; top: 0; display: flex; flex-direction: column; gap: calc(6px / var(--zoom, 1)); width: calc(220px / var(--zoom, 1)); pointer-events: auto; }',
-    '.tile-layer .side.right { left: calc(100% + 12px / var(--zoom, 1)); } .tile-layer .side.left { right: calc(100% + 12px / var(--zoom, 1)); align-items: flex-end; }',
-    '.tile-layer .chip { display: block; max-width: 100%; box-sizing: border-box; padding: calc(3px / var(--zoom, 1)) calc(8px / var(--zoom, 1)); border-radius: calc(999px / var(--zoom, 1)); background: var(--paper, #fff); border: calc(1px / var(--zoom, 1)) solid var(--line, #ccc); color: var(--ink, #111); font: inherit; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }',
-    '.tile-layer .chip.outside { border-style: dashed; } .tile-layer .chip.data { border-color: #00897b; } .tile-layer .chip.unit { border-color: #f57c00; }',
-    '.tile-layer .chip em { font-style: normal; opacity: .7; margin-left: .4em; }',
-    '.leads { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }',
-    '.leads path { fill: none; stroke: #f57c00; stroke-width: 3px; }'
-].join('\n');
-
 export const VIEWS_JS = String.raw`${SCRIPT_TEXTS}(function views() {
 ${HEARING_JS}${COMMANDS_TEXT_JS}${LOCALE_FIELDS_JS}${RECORD_LABEL_JS}${LOGIC_FORMS_JS}${COMPUTED_VALUE_JS}${unitStep.toString()}
 /** The functions a logic expression may call by name: the fixed library and the logic engine's lookup */
@@ -211,35 +160,19 @@ function writesApp(what, body) {
 
 /**
  * A change through the person's tools; the answer, or undefined after saying why it was refused. A change of the app
- * itself (writesApp) is made after the page's writes before it and carries the app's revision the page holds then
- * (magneticShell.write). A change refused because what it changes is at another revision now (the agent or another
+ * itself (writesApp) is the editor's views write effect (magneticShell.send), made after the page's writes before it at
+ * the app's revision the page holds then. A change refused because what it changes is at another revision now (the agent or another
  * window wrote it: 409) is not the person's mistake: what they see is read again (reread, or else the view's own
  * load), with the app's revision, and they are told so in their words, not the tool's, which are written for the agent
  */
 function change(what, body, reread, step) {
-    if (!writesApp(what, body)) return sendChange(what, body, reread, false, step);
-    // A write whose answer was lost goes on to the shell (magneticShell.write), which asks the server once it is back
-    return shell.write((revision) => sendChange(what, { ...body, revision }, reread, true, step)).catch(() => undefined);
+    return sendChange(what, body, reread, writesApp(what, body), step);
 }
 
-/**
- * Said when the connection dropped while a change was sent: of the app, the shell then says Saved or Not saved once
- * the server can be read (onLostWrite), and this line says it too; else the server could not be reached. A write of the
- * app lets the fetch's TypeError reach the shell
- */
-let lostSaid = false;
-function connectionLost(error, ofApp) {
-    if (!(error instanceof TypeError)) { says(T['views.refused'], true); return; }
-    if (!ofApp) { says(T['views.unreachable'], true); return; }
-    lostSaid = true;
-    says(T['views.lost'], true);
-    throw error;
+/** Said when a change was not sent or not answered: the server could not be reached */
+function connectionLost(error) {
+    says(T[error instanceof TypeError ? 'views.unreachable' : 'views.refused'], true);
 }
-shell.onLostWrite((saved) => {
-    if (!lostSaid) return;
-    lostSaid = false;
-    says(T[saved ? 'views.saved' : 'views.notSaved'], !saved);
-});
 
 /** The errors of the last change refused, which a view may say in its own words */
 let lastRefusal = [];
@@ -247,7 +180,7 @@ async function sendChange(what, body, reread, ofApp, step) {
     lastRefusal = [];
     says(T['views.saving']);
     try {
-        const response = await fetch(base + '/' + what, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const response = ofApp ? await shell.send('views', { what, ...body }) : await fetch(base + '/' + what, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         const answer = await response.json().catch(() => ({}));
         if (response.status === 409) {
             try { await (reread ? reread() : load()); } catch { /* what shows stays; the sentence says to try again */ }
@@ -271,7 +204,7 @@ async function sendChange(what, body, reread, ofApp, step) {
         says(T['views.saved']);
         saidClear = setTimeout(() => says(''), 1500);
         return answer;
-    } catch (error) { connectionLost(error, ofApp); return undefined; }
+    } catch (error) { connectionLost(error); return undefined; }
 }
 /** A typed value as JSON when it reads as JSON (a number, true, an object), else as the text typed */
 function typed(text) { try { return JSON.parse(text); } catch { return text; } }
@@ -330,7 +263,6 @@ function setView(name, led) {
     shell.appView(view !== 'screens');
     if (view === 'screens') {
         closeSide();
-        void drawLayers();
         return;
     }
     shell.setTool('use');
@@ -362,7 +294,8 @@ editor.onHeard((name, payload) => {
         layers[key] = on;
         store(LAYERS_KEY, layers);
         showSelector();
-        void drawLayers();
+        if (shell.overlayChanged) shell.overlayChanged();
+        if (window.magneticScreens) window.magneticScreens.settle();
     }
 });
 shell.onEscape(() => { if (view !== 'screens' && sideOpen) { closeSide(); return true; } return false; });
@@ -824,22 +757,19 @@ function above(node, levels) {
 async function added(answer) { if (answer && typeof answer.path === 'string') graphMade.add(answer.path); closeSide(); shell.editorChanged(); await loadGraph(); }
 /**
  * A screen added from the tree's +, through the Screens panel's route: a write of the app, after the page's writes
- * before it and at the revision the page holds then (magneticShell.write). The answer, or undefined after saying why not
+ * before it and at the revision the page holds then (magneticShell.send). The answer, or undefined after saying why not
  */
-function addScreen(name) {
-    const sent = shell.write(async (revision) => {
-        says(T['views.saving']);
-        try {
-            const response = await fetch('/edit/' + encodeURIComponent(appId) + '/screens', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ action: 'add', name, revision }) });
-            const answer = await response.json().catch(() => ({}));
-            if (response.status === 409) { await shell.readRevision(); says(T['views.changedElsewhere'], true); return undefined; }
-            if (!response.ok) { says(answer.message || T['views.refused'], true); return undefined; }
-            shell.revised(answer.revision);
-            says(T['views.saved']);
-            return answer;
-        } catch (error) { connectionLost(error, true); return undefined; }
-    });
-    return sent.catch(() => undefined);
+async function addScreen(name) {
+    says(T['views.saving']);
+    try {
+        const response = await shell.send('screens', { action: 'add', name });
+        const answer = await response.json().catch(() => ({}));
+        if (response.status === 409) { await shell.readRevision(); says(T['views.changedElsewhere'], true); return undefined; }
+        if (!response.ok) { says(answer.message || T['views.refused'], true); return undefined; }
+        shell.revised(answer.revision);
+        says(T['views.saved']);
+        return answer;
+    } catch (error) { connectionLost(error); return undefined; }
 }
 function namesOf(kind) { return graph.nodes.filter((node) => node.kind === kind && node.parent && node.parent.split('.').length === 2).map(nameOf); }
 
@@ -2260,409 +2190,14 @@ async function unitEditor(unit) {
     drawLogic();
 }
 
-// ---- The layers on the screen tiles --------------------------------------------------------------------------------
-
-const infos = new Map();
-let infoRevision = null;
-let drawing = 0;
-// The layers sit in one layer on the board page, under the editor's panels; each follows its card (see follow below)
-const holder = document.createElement('div');
-holder.className = 'views-layer';
-holder.hidden = true;
-const leads = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-leads.setAttribute('class', 'leads');
-holder.append(leads);
-shell.boardLayer(holder);
-/** The layers drawn, each on the element of its card */
-let drawn = [];
-/** The leads between screens, by the names of the screens they join */
-let leadPairs = [];
-
-/** The screens' cards in the page (magneticScreens.cards): the live app is asked about its nodes, a preview is not */
-function tiles() {
-    const cards = window.magneticScreens && window.magneticScreens.cards ? window.magneticScreens.cards() : [];
-    return cards.map((card) => ({ name: card.name, element: card.element, inspect: card.live && host ? (query) => host.inspect(query) : null }));
-}
-
-async function infoOf(name) {
-    const revision = document.body.dataset.revision || '';
-    if (revision !== infoRevision) { infos.clear(); infoRevision = revision; }
-    if (!infos.has(name)) infos.set(name, window.magneticReads.screen(name).then((info) => info || null, () => null));
-    return infos.get(name);
-}
-
-/**
- * The focused container of each screen's tile, by the screen's name: its path; the screen's root when none. The three
- * layers share it, so switching layers stays in the same container
- */
-const focus = new Map();
-
-/** The box at a path of a layout tree, or null */
-function boxAt(layout, path) {
-    if (layout.path === path) return layout;
-    for (const child of layout.children) if (path === child.path || path.startsWith(child.path + '.')) return boxAt(child, path);
-    return null;
-}
-/** The container a tile shows: the one focused, while it is still a container of the screen; else the root */
-function focusOf(name, layout) {
-    const path = focus.get(name);
-    const found = path ? boxAt(layout, path) : null;
-    return found && found.container ? found : layout;
-}
-/** The containers from the root down to a box */
-function trailTo(layout, path, out = []) {
-    out.push(layout);
-    for (const child of layout.children) if (path === child.path || path.startsWith(child.path + '.')) return trailTo(child, path, out);
-    return out;
-}
-function focusOn(name, path) {
-    focus.set(name, path);
-    void drawLayers();
-}
-function xrayButton(className, children, title, onclick) {
-    const made = element('button', { type: 'button', className, title }, children);
-    made.addEventListener('click', (event) => { event.stopPropagation(); onclick(); });
-    return made;
-}
-
-/**
- * What the x-ray of a layer shows of a box: its lines (what its handlers run, or what it links), and whether it has
- * any; a part that could have some and has none is dimmed. Layout shows every box and no lines
- */
-function xrayOf(kind, box, info) {
-    if (kind === 'logic') {
-        const lines = [
-            ...info.handlers.filter((each) => each.node === box.path).map((each) => ({ text: each.event + ' → ' + commandsText(each.commands) })),
-            ...info.pressed.filter((each) => each.node === box.path).map((each) => ({ text: '⚙ ' + each.unit.slice(each.unit.indexOf('.') + 1), unit: each.unit }))
-        ];
-        return { lines, has: lines.length > 0, could: box.events.length > 0, none: T['views.noHandler'] };
-    }
-    if (kind === 'data') {
-        const lines = box.links.map((link) => ({ text: link.property + (link.writes ? ' ⇄ ' : ' ← ') + link.path }));
-        return { lines, has: lines.length > 0, could: box.takesData, none: T['views.noLink'] };
-    }
-    return { lines: [], has: true, could: true, none: '' };
-}
-/** Whether a box is drawn in a layer: one with something of the layer, or that could have it, or a container holding one */
-function keepFor(kind, box, info) {
-    if (kind === 'layout') return true;
-    const seen = xrayOf(kind, box, info);
-    if (seen.has || (!box.container && seen.could)) return true;
-    return box.container && box.children.some((child) => keepFor(kind, child, info));
-}
-/** A box's lines under its name: each a line of text, a rule that runs on its press a button that opens the rule */
-function xrayLines(seen) {
-    if (!seen.has) return seen.none ? element('div', { className: 'xlines' }, [element('span', { text: seen.none })]) : null;
-    return element('div', { className: 'xlines' }, seen.lines.map((line) => (line.unit
-        ? xrayButton('xunit', [element('span', { text: line.text })], line.text, () => shell.openUnit && shell.openUnit(line.unit))
-        : element('span', { text: line.text, title: line.text }))));
-}
-/**
- * A box's tools beside its name, shown while the pointer is over it: its properties in the inspector, and in Layout its
- * removal from its container. The screen's root has the ⚙ only: it is the screen, which no container holds
- */
-function xrayTools(kind, box, root = false) {
-    const tool = (className, glyph, title, onclick) => {
-        const made = xrayButton('xtool ' + className, [element('span', { text: glyph })], title, onclick);
-        made.setAttribute('aria-label', title);
-        return made;
-    };
-    return element('span', { className: 'xtools' }, [
-        tool('props', '⚙', fill(T['views.propertiesOf'], { part: box.key }), () => shell.inspectPart(box.path)),
-        kind === 'layout' && !root ? tool('remove', '✕', fill(T['views.removePart'], { part: box.key }), () => shell.removePart(box.path)) : null
-    ]);
-}
-/** A name and its tools on one line */
-function xrayLine(main, kind, box) {
-    return element('div', { className: 'xline' }, [main, xrayTools(kind, box)]);
-}
-/** A child in a container's list: a part selects it in the inspector, a container becomes the focus */
-function xrayRow(kind, box, name, info) {
-    const label = [element('span', { text: box.key }), element('em', { text: box.container ? (box.layout || 'column') : box.component })];
-    if (box.container) return xrayLine(xrayButton('xrow in', [...label, element('b', { text: '›' })], box.path, () => focusOn(name, box.path)), kind, box);
-    const seen = xrayOf(kind, box, info);
-    const head = xrayLine(xrayButton('xrow', label, box.path, () => shell.inspectPart(box.path)), kind, box);
-    if (kind === 'layout') return head;
-    return element('div', { className: 'xpart' + (seen.has ? '' : ' dim') }, [head, xrayLines(seen)]);
-}
-/** A plus drawn as two strokes, centred in its box: a text "+" sits on the font's baseline, off the circle's centre */
-function plusMark() {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('viewBox', '0 0 12 12');
-    svg.setAttribute('aria-hidden', 'true');
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', 'M6 1.5v9M1.5 6h9');
-    path.setAttribute('stroke', 'currentColor');
-    path.setAttribute('stroke-width', '1.6');
-    path.setAttribute('stroke-linecap', 'round');
-    svg.append(path);
-    return svg;
-}
-/** The + of a container: the library opens aimed at it, and the component pressed there is added at its end */
-function xrayAdd(box) {
-    const title = fill(T['views.addToPart'], { part: box.key });
-    const add = xrayButton('xadd', [plusMark()], title, () => shell.placeInto(box.path, box.key, box.layout || 'column', box.accepts));
-    add.setAttribute('aria-label', title);
-    return add;
-}
-/** A container inside the focus: its key and layout, which focus it, its own lines, its children a row each, and its + in Layout */
-function xrayCard(kind, box, name, info) {
-    const head = xrayButton('xhead', [element('span', { text: box.key }), element('em', { text: box.layout || 'column' }), element('b', { text: '›' })], box.path, () => focusOn(name, box.path));
-    const seen = xrayOf(kind, box, info);
-    const own = kind !== 'layout' && seen.has ? xrayLines(seen) : null;
-    const rows = box.children.filter((child) => keepFor(kind, child, info)).map((child) => xrayRow(kind, child, name, info));
-    // The head over a rule, then what the container holds set in under it, so its children read as inside it
-    const body = element('div', { className: 'xbody' }, [own, element('div', { className: 'xlist' }, rows), kind === 'layout' ? xrayAdd(box) : null]);
-    return element('div', { className: 'xcard', 'data-xray-path': box.path }, [xrayLine(head, kind, box), body]);
-}
-/**
- * The focus of a tile: the containers from the root to it as a breadcrumb, its own lines, then its children as its
- * layout lays them out (each container a card, each part a row), and its + in Layout
- */
-function xrayFocus(kind, layout, focused, name, info) {
-    const crumbs = trailTo(layout, focused.path).map((box, index, all) => (index === all.length - 1
-        ? element('span', { className: 'xcrumb now', text: box.key })
-        : xrayButton('xcrumb', [element('span', { text: box.key })], box.path, () => focusOn(name, box.path))));
-    const seen = xrayOf(kind, focused, info);
-    const own = kind !== 'layout' && seen.has ? xrayLines(seen) : null;
-    const shown = focused.children.filter((child) => keepFor(kind, child, info));
-    const flow = shown.length > 0
-        ? element('div', { className: 'xflow ' + (focused.layout === 'row' ? 'across' : focused.layout === 'grid' ? 'grid' : 'down') }, shown.map((child) => (child.container ? xrayCard(kind, child, name, info) : xrayRow(kind, child, name, info))))
-        : kind === 'layout' ? null : element('div', { className: 'xempty', text: fill(T['views.xrayEmpty'], { part: focused.key }) });
-    const top = element('div', { className: 'xline xtop' }, [element('nav', { className: 'xcrumbs' }, crumbs), xrayTools(kind, focused, focused === layout)]);
-    return element('div', { className: 'xray ' + kind, 'data-xray-focus': focused.path }, [top, own, flow, kind === 'layout' ? xrayAdd(focused) : null]);
-}
-/**
- * A layer of a tile as an x-ray: the app dimmed under it, and the focused container's structure over it, as the layer
- * sees it. On the live tile the focus lies over the container's real box, grown to a size its lists fit in and kept in
- * the tile, the real box outlined; on a preview and for the root it fills the tile
- */
-function drawXray(kind, layer, tile, info, rects) {
-    const focused = focusOf(tile.name, info.layout);
-    const width = tile.element.offsetWidth || 1;
-    const height = tile.element.offsetHeight || 1;
-    // The x-ray covers the app: its structure, not the app laid out (Boxes shows that)
-    layer.append(element('div', { className: 'xdim' }));
-    const shown = xrayFocus(kind, info.layout, focused, tile.name, info);
-    const rect = focused === info.layout ? null : rects.get(focused.path);
-    if (rect) {
-        const real = element('div', { className: 'xreal' });
-        Object.assign(real.style, { left: rect.x + 'px', top: rect.y + 'px', width: rect.width + 'px', height: rect.height + 'px' });
-        layer.append(real);
-        const w = Math.min(width, Math.max(rect.width, width * 0.45));
-        const h = Math.min(height, Math.max(rect.height, height * 0.4));
-        const x = Math.min(Math.max(0, rect.x - (w - rect.width) / 2), width - w);
-        const y = Math.min(Math.max(0, rect.y), height - h);
-        Object.assign(shown.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
-    } else {
-        Object.assign(shown.style, { left: '3%', top: '3%', width: '94%', height: '94%' });
-    }
-    layer.append(shown);
-}
-
-/** Every path of a screen's layout tree, the root first */
-function pathsOf(box, out = []) {
-    out.push(box.path);
-    for (const child of box.children) pathsOf(child, out);
-    return out;
-}
-/** Puts an element at a box in the tile's pixels, or at one relative to another box */
-function placeAt(made, rect, from) {
-    const x = from ? rect.x - from.x : rect.x;
-    const y = from ? rect.y - from.y : rect.y;
-    Object.assign(made.style, { left: x + 'px', top: y + 'px', width: Math.max(0, rect.width) + 'px', height: Math.max(0, rect.height) + 'px' });
-}
-/**
- * The space a container leaves, drawn in its box: its padding, as a content box whose shadow fills the rest of the box,
- * and the gaps between its children laid in a row or a column, each where two children that follow each other meet
- */
-function shadeSpace(made, node) {
-    if (!node.area) return;
-    const pad = element('div', { className: 'xpad' });
-    placeAt(pad, node.area.rect, node.rect);
-    made.append(pad);
-    const flow = node.area.flow;
-    if (flow !== 'row' && flow !== 'column') return;
-    const across = flow === 'row';
-    const kids = node.children.map((child) => child.rect).filter((rect) => rect && rect.width > 0 && rect.height > 0)
-        .sort((a, b) => (across ? a.x - b.x : a.y - b.y));
-    for (let index = 1; index < kids.length; index++) {
-        const before = kids[index - 1];
-        const after = kids[index];
-        const start = across ? before.x + before.width : before.y + before.height;
-        const end = across ? after.x : after.y;
-        if (end - start < 1) continue;
-        const gap = element('div', { className: 'xgap' });
-        const content = node.area.rect;
-        placeAt(gap, across
-            ? { x: start, y: content.y, width: end - start, height: content.height }
-            : { x: content.x, y: start, width: content.width, height: end - start }, node.rect);
-        made.append(gap);
-    }
-}
-/**
- * The Boxes layer of the live tile: every node outlined at its real box, a container dashed with its tag (key, layout
- * and settings) and a part thin with its tag shown on hover. The pointer over a box lights it and shades the padding and
- * gaps of the container holding it, and its own when it is a container; a press selects it in the inspector
- */
-function drawBoxes(layer, info, nodes) {
-    const measured = new Map(nodes.filter((node) => node.rect).map((node) => [node.path, node]));
-    const drawnBoxes = new Map();
-    const walk = (box, parent) => {
-        const node = measured.get(box.path);
-        if (node && (node.rect.width > 0 || node.rect.height > 0)) {
-            const kind = box.container ? (box.layout || 'column') : box.component;
-            const tag = box.key + ' · ' + kind + (box.container && box.note ? ' · ' + box.note : '');
-            const made = element('div', { className: 'xbox' + (box.container ? ' holds' : ''), 'data-box-path': box.path, title: tag }, [element('span', { className: 'xtag', text: tag })]);
-            placeAt(made, node.rect);
-            if (box.container) shadeSpace(made, node);
-            const holder = parent ? drawnBoxes.get(parent.path) : null;
-            made.addEventListener('pointerenter', () => { made.classList.add('hot'); if (holder) holder.classList.add('around'); });
-            made.addEventListener('pointerleave', () => { made.classList.remove('hot'); if (holder) holder.classList.remove('around'); });
-            made.addEventListener('click', (event) => { event.stopPropagation(); shell.inspectPart(box.path); });
-            drawnBoxes.set(box.path, made);
-            layer.append(made);
-        }
-        for (const child of box.children) walk(child, box);
-    };
-    walk(info.layout, null);
-}
-
-async function drawTile(tile, run) {
-    const kind = LAYERS.find((name) => layers[name]);
-    if (view !== 'screens' || !kind) return;
-    const info = await infoOf(tile.name);
-    if (!info || run !== drawing) return;
-    const layer = element('div', { className: 'tile-layer', 'data-layer-screen': tile.name });
-    holder.append(layer);
-    drawn.push({ tile, layer, at: '' });
-    if (kind === 'boxes') {
-        // Only the live tile is measured; a preview shows no boxes
-        if (tile.inspect === null) return;
-        const answer = await tile.inspect({ paths: pathsOf(info.layout) }).catch(() => undefined);
-        if (run !== drawing) return;
-        drawBoxes(layer, info, (answer && answer.nodes) || []);
-        return;
-    }
-    let rects = new Map();
-    const focused = focusOf(tile.name, info.layout);
-    if (tile.inspect !== null && focused !== info.layout) {
-        const answer = await tile.inspect({ paths: [focused.path] }).catch(() => undefined);
-        if (run !== drawing) return;
-        rects = new Map(((answer && answer.nodes) || []).filter((node) => node.rect).map((node) => [node.path, node.rect]));
-    }
-    drawXray(kind, layer, tile, info, rects);
-    if (kind === 'data' && info.paths.length > 0) {
-        layer.append(element('div', { className: 'side right' }, info.paths.map((path) => {
-            const marks = (path.reads ? T['views.reads'] : '') + (path.reads && path.writes ? ' · ' : '') + (path.writes ? T['views.writes'] : '');
-            const chip = element('button', { type: 'button', className: 'chip data' + (path.outside ? ' outside' : ''), title: path.path }, [document.createTextNode(path.path), element('em', { text: marks })]);
-            chip.addEventListener('click', () => shell.ask(path.path, path.path));
-            return chip;
-        })));
-    }
-    if (kind === 'logic') {
-        const chips = info.units.map((unit) => {
-            const chip = element('button', { type: 'button', className: 'chip unit', title: unit.reads.concat(unit.writes).join(', ') }, [document.createTextNode((T['views.unit.' + unit.kind] || unit.kind) + ' ' + unit.name), element('em', { text: T['views.runs.' + unit.runs] })]);
-            chip.addEventListener('click', () => { setView('logic'); });
-            return chip;
-        });
-        if (info.handlers.length > 0) chips.unshift(element('span', { className: 'chip', text: fill(T['views.handlerCount'], { count: info.handlers.length }) + ' · ' + T['views.runs.browser'] }));
-        if (chips.length > 0) layer.append(element('div', { className: 'side left' }, chips));
-    }
-}
-
-/** Which screens lead to which, for the logic layer: drawn between the cards by placeLeads */
-function drawLeads(all, run) {
-    leadPairs = [];
-    if (view !== 'screens' || !layers.logic) { placeLeads(); return; }
-    const names = new Set(all.map((tile) => tile.name));
-    void Promise.all(all.map((tile) => infoOf(tile.name))).then((list) => {
-        if (run !== drawing) return;
-        list.forEach((info) => {
-            if (!info) return;
-            for (const lead of new Set(info.navigates.filter((each) => each.to !== info.screen).map((each) => each.to))) {
-                if (names.has(info.screen) && names.has(lead)) leadPairs.push([info.screen, lead]);
-            }
-        });
-        placeLeads();
-    });
-}
-
-/** The leads in the page's pixels, from the bottom of a card to the top of the one it leads to */
-function placeLeads() {
-    leads.replaceChildren();
-    const boxes = new Map(drawn.map((each) => [each.tile.name, each.tile.element.getBoundingClientRect()]));
-    const origin = shell.boardOrigin();
-    for (const [fromName, toName] of leadPairs) {
-        const from = boxes.get(fromName);
-        const to = boxes.get(toName);
-        if (!from || !to) continue;
-        const x1 = from.left + from.width / 2 - origin.left;
-        const y1 = from.bottom - origin.top;
-        const x2 = to.left + to.width / 2 - origin.left;
-        const y2 = to.top - origin.top;
-        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        const dip = Math.max(40, Math.abs(x2 - x1) / 3);
-        path.setAttribute('d', 'M' + x1 + ',' + y1 + ' C' + x1 + ',' + (y1 + dip) + ' ' + x2 + ',' + (y2 - dip) + ' ' + x2 + ',' + y2);
-        path.setAttribute('data-lead', fromName + '>' + toName);
-        leads.append(path);
-    }
-}
-
-let layerTimer = null;
-function drawLayers() {
-    clearTimeout(layerTimer);
-    return new Promise((resolve) => {
-        layerTimer = setTimeout(() => {
-            const run = ++drawing;
-            for (const each of drawn) each.layer.remove();
-            drawn = [];
-            const all = tiles();
-            cardsSeen = signature(all);
-            holder.hidden = !layersShown();
-            void Promise.all(all.map((tile) => drawTile(tile, run))).then(() => { placed(); drawLeads(all, run); resolve(); }, resolve);
-        }, 120);
-    });
-}
-
-// Drawn again when the cards change (one mounts, names start or end, the screens change), the document changes or
-// the app navigates; between, each layer follows its card as the canvas pans and zooms
-function layersShown() { return view === 'screens' && LAYERS.some((name) => layers[name]); }
-/** How many frames pass between two looks at which cards are in the page */
-const LOOK_AGAIN_FRAMES = 20;
-let cardsSeen = '';
-let looked = 0;
-function signature(all) { return all.map((tile) => tile.name + (tile.inspect ? '*' : '') + (tile.element.className || '')).join(' '); }
-/** Puts each layer on its card: its app's own size, moved and scaled as the card is; true when one moved */
-function placed() {
-    let moved = false;
-    const origin = shell.boardOrigin();
-    for (const each of drawn) {
-        const element = each.tile.element;
-        const box = element.getBoundingClientRect();
-        const scale = box.width / (element.offsetWidth || 1) || 1;
-        const left = box.left - origin.left;
-        const top = box.top - origin.top;
-        const at = [left, top, element.offsetWidth, element.offsetHeight, scale].join(' ');
-        if (at === each.at) continue;
-        each.at = at;
-        moved = true;
-        Object.assign(each.layer.style, { width: element.offsetWidth + 'px', height: element.offsetHeight + 'px', transform: 'translate(' + left + 'px, ' + top + 'px) scale(' + scale + ')' });
-        each.layer.style.setProperty('--zoom', String(scale));
-    }
-    return moved;
-}
-function follow() {
-    if (layersShown()) {
-        if (++looked >= LOOK_AGAIN_FRAMES) {
-            looked = 0;
-            if (signature(tiles()) !== cardsSeen) void drawLayers();
-        }
-        if (placed()) placeLeads();
-    }
-    requestAnimationFrame(follow);
-}
-requestAnimationFrame(follow);
+// ---- The layers on the screen cards ------------------------------------------------------------------------------
+// The Layout, Data and Logic x-rays and the Boxes layer are the screens board's own StateUI over the live card (its app
+// node's xray and measure); the board reads which is on here
+function layersShown() { return view === 'screens' && LAYERS.some((name) => layers[name] && name !== 'boxes'); }
+/** Whether an x-ray covers the app (Layout, Data or Logic): the inspector then draws no boxes over it */
+shell.appCovered = () => layersShown();
+/** The layers shown, which the screens board reads */
+shell.layers = () => (view === 'screens' ? { ...layers } : {});
 // A change to the app redraws the view; while a field of the side panel or of the page shown is being edited, once it
 // is left
 let reloadWaiting = false;
@@ -2679,21 +2214,17 @@ const editing = () => {
     return inside && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName);
 };
 new MutationObserver(() => {
-    if (view === 'screens') { if (layersShown()) void drawLayers(); return; }
+    if (view === 'screens') return;
     // The revision is written again as it was (a reconnect): Statenet's tree is read only for a new one
     if (view === 'statenet' && graph && (document.body.dataset.revision || null) === graphRevision) return;
     if (editing()) reloadWaiting = true; else void load();
 }).observe(document.body, { attributes: true, attributeFilter: ['data-revision'] });
 const reloadLeft = () => setTimeout(() => { if (reloadWaiting && !editing()) { reloadWaiting = false; if (view !== 'screens') void load(); } }, 0);
-addEventListener('stateui:change', (event) => {
-    const path = event.detail && typeof event.detail.path === 'string' ? event.detail.path : '';
-    if (path.startsWith('$.route') && view === 'screens') void drawLayers();
-});
 
 editor.onReady(() => showSelector());
 takeNetPage();
 takeViewPages();
 setTimeout(() => setView(view), 0);
-window.magneticViews = { setView, view: () => view, theme: () => chosenTheme, drawLayers };
+window.magneticViews = { setView, view: () => view, theme: () => chosenTheme };
 })();
 `;

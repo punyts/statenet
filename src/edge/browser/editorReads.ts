@@ -12,8 +12,8 @@
  * as written.
  */
 
-import { libraryOf, readAppScope, readNode, readScope, readScreen, readScreens, readState } from '../inspector/reads.js';
-import type { EditorLibrary, EditorSource, Library } from '../inspector/reads.js';
+import { libraryOf, appScope, nodeInfo, nodeScope, readScreen, readScreens, readState } from '@punyts/stateui-app/document';
+import type { EditorLibrary, EditorSource, Library } from '@punyts/stateui-app/document';
 import { drawnDocument } from '../inspector/drawWrite.js';
 
 type JsonRecord = Record<string, unknown>;
@@ -128,13 +128,13 @@ page.magneticReads = {
     /** The node at a path as the inspector reads it */
     node: async (path: string) => {
         const at = await context();
-        return at === undefined ? undefined : readNode(at.snapshot.document, at.source, at.library, path);
+        return at === undefined ? undefined : nodeInfo(at.snapshot.document, at.source, at.library, path);
     },
     /** What the node at a path may name; with no path, what a logic unit may name across the app */
     scope: async (path?: string) => {
         const at = await context();
         if (at === undefined) return undefined;
-        return path === undefined ? readAppScope(at.snapshot.document, at.source, at.library) : readScope(at.snapshot.document, at.source, at.library, path);
+        return path === undefined ? appScope(at.snapshot.document, at.source, at.library) : nodeScope(at.snapshot.document, at.source, at.library, path);
     },
     /** The app's screens and the one it opens on */
     screens: async () => {
