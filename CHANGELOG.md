@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **The Layout layer hides the app under it.** Its backdrop is solid (`.xdim.layout`), so the components no longer show
+  through around the x-ray; Data and Logic still dim the app, and Boxes shows it as laid out. Checked in the editor.
 - **The Boxes layer shows the real layout of the live app.** A fourth layer on the rail outlines every node at its measured
   box (`inspect`): containers dashed with a tag of their key, layout and settings, parts thin with their tag on hover. The
   pointer over a box shades the padding and the gaps between children of its container, and its own when it is one; a
