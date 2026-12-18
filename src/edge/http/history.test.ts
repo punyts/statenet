@@ -1,61 +1,35 @@
-import { HISTORY_JS, UNDO_STEPS, linkBack, overlayPath, recorded, redone, translationStep, undone, unitStep } from './history.js';
-import type { History, HistoryStep } from './history.js';
+import { HISTORY_JS, effectWrite, linkBack, overlayPath, translationStep, undoOf, unitStep } from './history.js';
 import { INSPECT_JS } from './inspect.js';
 import { VIEWS_JS } from './views.js';
 
-/** A step that sets a part's title, and sets it back */
-function step(what: string): HistoryStep {
-    return { what, forward: [{ operations: [{ op: 'set', path: '$.app.' + what, value: 1 }] }], back: [{ operations: [{ op: 'remove', path: '$.app.' + what }] }] };
-}
-
-const EMPTY: History = { undo: [], redo: [] };
-
-describe('recorded, undone and redone', () => {
-    it('should make a step written the next Undo and leave nothing to redo', () => {
+describe('effectWrite and undoOf', () => {
+    it('should send a node write, logic units and translations through their write effects, with the app', () => {
         // Arrange
-        const before: History = { undo: [step('a')], redo: [step('b')] };
+        const operations = [{ op: 'remove' as const, path: '$.app.title' }];
+        const units = [{ unit: 'rules.flip', remove: true as const }];
+        const writes = [{ tree: 'home', op: 'set' as const, path: 'root.title', value: 'Hallo' }];
 
         // Act
-        const after = recorded(before, step('c'), UNDO_STEPS);
+        const nodes = effectWrite('a1', { operations });
+        const logic = effectWrite('a1', { units });
+        const locale = effectWrite('a1', { language: 'de', writes });
 
         // Assert
-        expect(after.undo.map((each) => each.what)).toEqual(['a', 'c']);
-        expect(after.redo).toEqual([]);
+        expect(nodes).toEqual({ effect: 'nodesWrite', request: { app: 'a1', operations } });
+        expect(logic).toEqual({ effect: 'viewsWrite', request: { app: 'a1', what: 'logic', units } });
+        expect(locale).toEqual({ effect: 'viewsWrite', request: { app: 'a1', what: 'locale', language: 'de', writes } });
     });
 
-    it('should keep only the last steps up to the most it keeps', () => {
+    it('should make the undo field of a step: what it is and its writes back, in order', () => {
         // Arrange
-        let history = EMPTY;
+        const back = linkBack([{ op: 'set', path: '$.app.title', value: 'Hi' }], { de: 'Hallo' }, 'app', 'root.title');
 
         // Act
-        for (let index = 0; index < 22; index++) history = recorded(history, step('s' + index), UNDO_STEPS);
+        const undo = undoOf('a1', 'Link title', back);
 
         // Assert
-        expect(UNDO_STEPS).toBe(20);
-        expect(history.undo).toHaveLength(20);
-        expect(history.undo[0]?.what).toBe('s2');
-        expect(history.undo[19]?.what).toBe('s21');
-    });
-
-    it('should move three Undos to Redo, the last first, and a Redo back', () => {
-        // Arrange
-        const written = ['a', 'b', 'c', 'd'].reduce((history, what) => recorded(history, step(what), UNDO_STEPS), EMPTY);
-
-        // Act
-        const three = undone(undone(undone(written)));
-        const again = redone(three);
-
-        // Assert
-        expect(three.undo.map((each) => each.what)).toEqual(['a']);
-        expect(three.redo.map((each) => each.what)).toEqual(['d', 'c', 'b']);
-        expect(again.undo.map((each) => each.what)).toEqual(['a', 'b']);
-        expect(again.redo.map((each) => each.what)).toEqual(['d', 'c']);
-    });
-
-    it('should leave the stacks as they are when there is nothing to undo or redo', () => {
-        // Act and Assert
-        expect(undone(EMPTY)).toBe(EMPTY);
-        expect(redone(EMPTY)).toBe(EMPTY);
+        expect(undo.what).toBe('Link title');
+        expect(undo.back.map((write) => write.effect)).toEqual(['nodesWrite', 'viewsWrite']);
     });
 });
 
@@ -129,11 +103,11 @@ describe('HISTORY_JS', () => {
         expect(INSPECT_JS).toContain(HISTORY_JS);
     });
 
-    it('should replay a unit step through the logic route, and the Logic view keep its saves as steps', () => {
+    it('should send the steps in the undo field of the writes, the Logic view its unit steps too', () => {
         // Act and Assert
-        expect(INSPECT_JS).toContain('write.units ? sendUnits(write.units, REPLAY)');
-        expect(INSPECT_JS).toContain('shell.keepLogicStep = (step, revision)');
+        expect(INSPECT_JS).toContain("shell.send('nodes', { operations, ...(undo ? { undo } : {}) })");
+        expect(INSPECT_JS).toContain("shell.stepHistory(event.shiftKey ? 'redo' : 'undo')");
         expect(VIEWS_JS).toContain(unitStep.toString());
-        expect(VIEWS_JS).toContain('shell.keepLogicStep(step, answer.appRevision)');
+        expect(VIEWS_JS).toContain('undo: undoOf(appId, step.what, step.back)');
     });
 });

@@ -13,7 +13,7 @@ import { COMMANDS_TEXT_JS } from './pressActions.js';
 import { RECORD_LABEL_JS } from '../side/recordLabel.js';
 import { LOGIC_FORMS_JS } from './logicForms.js';
 import { COMPUTED_VALUE_JS } from './computedValue.js';
-import { unitStep } from './history.js';
+import { effectWrite, undoOf, unitStep } from './history.js';
 import { LOGIC_FUNCTION_NAMES } from '@punyts/stateui-app/core';
 
 /**
@@ -57,7 +57,9 @@ import { LOGIC_FUNCTION_NAMES } from '@punyts/stateui-app/core';
  * about the view shown (`magneticShell.contextOf`).
  */
 export const VIEWS_JS = String.raw`${SCRIPT_TEXTS}(function views() {
-${HEARING_JS}${COMMANDS_TEXT_JS}${LOCALE_FIELDS_JS}${RECORD_LABEL_JS}${LOGIC_FORMS_JS}${COMPUTED_VALUE_JS}${unitStep.toString()}
+${HEARING_JS}${COMMANDS_TEXT_JS}${LOCALE_FIELDS_JS}${RECORD_LABEL_JS}${LOGIC_FORMS_JS}${COMPUTED_VALUE_JS}${effectWrite.toString()}
+${undoOf.toString()}
+${unitStep.toString()}
 /** The functions a logic expression may call by name: the fixed library and the logic engine's lookup */
 const EXPRESSION_FUNCTIONS = ${JSON.stringify(LOGIC_FUNCTION_NAMES)};
 const NET_OWN = ${JSON.stringify(STATENET.own)};
@@ -180,7 +182,7 @@ async function sendChange(what, body, reread, ofApp, step) {
     lastRefusal = [];
     says(T['views.saving']);
     try {
-        const response = ofApp ? await shell.send('views', { what, ...body }) : await fetch(base + '/' + what, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const response = ofApp ? await shell.send('views', { what, ...body, ...(step ? { undo: undoOf(appId, step.what, step.back) } : {}) }) : await fetch(base + '/' + what, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         const answer = await response.json().catch(() => ({}));
         if (response.status === 409) {
             try { await (reread ? reread() : load()); } catch { /* what shows stays; the sentence says to try again */ }
@@ -197,8 +199,6 @@ async function sendChange(what, body, reread, ofApp, step) {
             says((first && first.message) || answer.message || T['views.refused'], true);
             return undefined;
         }
-        // A logic save is the next step of the inspector's Undo, kept before the revision moves so the steps stay
-        if (step && shell.keepLogicStep) shell.keepLogicStep(step, answer.appRevision);
         // The page's one revision of the app: the answer of a change that wrote the app has the one it left
         shell.revised(answer.appRevision);
         says(T['views.saved']);

@@ -186,6 +186,7 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
             'eventsPart.hidden'
         ],
         '$.data.inspector.cannotRemove': [
+            'moveSelected.hidden',
             'remove.hidden'
         ],
         '$.data.inspector.noDetail': [

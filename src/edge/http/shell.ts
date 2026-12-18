@@ -145,41 +145,18 @@ body.shell.editing .hint { display: none; }
 ${ZOOM_CSS}`;
 
 /**
- * `/assets/layers.css`: the inspector's layer (`/assets/inspect.js`) and the views' layers (`/assets/views.js`) over
+ * `/assets/layers.css`: the zones of a block (`/assets/inspect.js`) and the views' layers (`/assets/views.js`) over
  * the board. They are drawn in the board page's own element, inside its embeddedApp's shadow root, where the page's
  * sheets do not reach: the shell links this sheet there (`magneticShell.boardLayer`). The colours are the page's custom
  * properties, which the shadow root inherits
  */
-export const LAYERS_CSS = `.inspect-layer { position: absolute; left: 0; top: 0; z-index: 2; transform-origin: 0 0; pointer-events: none; }
-.inspect-layer[hidden], .inspect-layer .shield[hidden] { display: none; }
-.inspect-layer .shield { position: absolute; inset: 0; z-index: 1; pointer-events: auto; }
-.inspect-layer.selecting .shield { cursor: crosshair; }
-.inspect-layer.moving .shield { cursor: grab; }
-.inspect-layer.dragging .shield { cursor: grabbing; }
-/* Space held on the board's canvas (screens.js): presses go through the shield to the canvas, which pans */
-[data-hand] > .inspect-layer .shield { pointer-events: none; }
-.overlay { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.overlay .box { position: absolute; box-sizing: border-box; border: calc(1.5px / var(--zoom, 1)) solid var(--accent); border-radius: calc(3px / var(--zoom, 1)); }
-.overlay .box.hover { border-style: dashed; opacity: 0.8; }
-/* A layout shown while the pointer is over it: its area, its children, its gaps and the cells of a grid */
-.overlay .box.layout { border-style: dotted; background: color-mix(in srgb, var(--accent) 4%, transparent); }
-.overlay .item { position: absolute; box-sizing: border-box; border: calc(1px / var(--zoom, 1)) solid color-mix(in srgb, var(--accent) 70%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
-.overlay .cell { position: absolute; box-sizing: border-box; border: calc(1px / var(--zoom, 1)) dashed color-mix(in srgb, var(--accent) 45%, transparent); }
-.overlay .gutter { position: absolute; background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--accent) 40%, transparent) 0 calc(1.5px / var(--zoom, 1)), transparent 0 calc(5px / var(--zoom, 1))); }
-.overlay .box.target { background: color-mix(in srgb, var(--accent) 8%, transparent); }
-/* While a component is dragged: every layout section of the screen, its name and layout inside its top left */
-.overlay .box.section { border-style: dashed; border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
-/* A block's zones on the board (inspect.js): the whole board, or the gaps between the screens' cards; each takes a press */
+export const LAYERS_CSS = `/* A block's zones on the board (inspect.js): the whole board, or the gaps between the screens' cards; each takes a press */
 .zone-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .zone-layer[hidden] { display: none; }
 .zone-layer .zone { position: absolute; box-sizing: border-box; pointer-events: auto; cursor: copy; border: 2px dashed color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--accent) 6%, transparent); }
 .zone-layer .zone:hover { border-style: solid; background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .zone-layer .zone.whole .tag { left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 4px 12px; font-size: 14px; }
 .zone-layer .zone .tag { position: absolute; left: 8px; top: 8px; padding: 1px 6px; border-radius: 4px; background: var(--accent); color: var(--paper); font: 12px system-ui, sans-serif; white-space: nowrap; }
-.overlay .box.section .tag { bottom: auto; top: 0; left: 0; margin: 0; background: color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 0 0 calc(3px / var(--zoom, 1)) 0; }
-.overlay .tag { position: absolute; left: -1px; bottom: 100%; margin-bottom: calc(2px / var(--zoom, 1)); padding: calc(1px / var(--zoom, 1)) calc(5px / var(--zoom, 1)); font: calc(11px / var(--zoom, 1)) system-ui, sans-serif; color: var(--paper); background: var(--accent); border-radius: calc(3px / var(--zoom, 1)); white-space: nowrap; }
-.overlay .drop { position: absolute; background: var(--accent); border-radius: calc(2px / var(--zoom, 1)); }
-.overlay .dot { position: absolute; width: calc(10px / var(--zoom, 1)); height: calc(10px / var(--zoom, 1)); margin: calc(-5px / var(--zoom, 1)); border-radius: 50%; background: var(--accent); }
 `;
 
 /**
@@ -1480,6 +1457,11 @@ async function send(kind, fields) {
         startNext();
     });
 }
+/** Undo or Redo of the write effects' history: the next step's writes go back (or forward again) in the editor's logic */
+function stepHistory(direction) {
+    if (!panel) return;
+    panel.write([{ path: WRITES_AT + 'history.run', value: direction }], { logic: true });
+}
 /** Done when the writes sent so far have their answers */
 function written() {
     return writesOut === 0 ? Promise.resolve() : new Promise((resolve) => writesDone.push(resolve));
@@ -1627,6 +1609,8 @@ const magneticShell = {
     readRevision,
     onRevision: (listener) => revisionListeners.push(listener),
     send,
+    /** Undo (undo) or Redo (redo) of the write effects' history */
+    stepHistory,
     written,
     onEscape: (listener) => escapeListeners.push(listener),
     /** Lets go of the first thing Escape lets go of; true when there was one */

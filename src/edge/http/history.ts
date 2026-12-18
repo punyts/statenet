@@ -1,18 +1,16 @@
 /**
- * The inspector's Undo and Redo.
+ * The steps of the editor's Undo and Redo.
  *
- * Undo is a stack of the inspector's last setting writes, each with the writes that take it back (`back`) and the
- * writes that make it again (`forward`), which Redo sends. A write is a node write (`operations`, through
- * `POST /edit/<id>/nodes`), one language's translations (`language` and `writes`, through
- * `POST /edit/<id>/views/locale`) or logic units set or removed (`units`, through `POST /edit/<id>/views/logic`, as the
- * Logic view's forms save them). The page script keeps the stacks; these functions only say what they hold next.
+ * The editor's write effects keep the history (`$.data.writes.history`, stateui-app's `LogicRevision.history`): a
+ * write sent with a step in its `undo` field (`{ what, back }`) is the next Undo, and Undo and Redo replay the steps'
+ * writes, each `{ effect, request }`. A write the page makes is a node write (`operations`, the `nodesWrite` effect,
+ * `POST /edit/<id>/nodes`), one language's translations (`language` and `writes`, `viewsWrite` at
+ * `POST /edit/<id>/views/locale`) or logic units set or removed (`units`, `viewsWrite` at `POST /edit/<id>/views/logic`).
+ * These functions say what a step holds and turn it into the effects' form.
  *
- * These functions are also the page script's own: `HISTORY_JS` is their text. So each must stay self-contained, using
+ * These functions are also the page scripts' own: `HISTORY_JS` is their text. So each must stay self-contained, using
  * only its arguments, the language and the others of this file by name
  */
-
-/** The most steps Undo keeps: the oldest goes when one more is written */
-export const UNDO_STEPS = 20;
 
 /** An operation of a node write, or of a language's translations (with the tree it is in) */
 export interface HistoryOperation {
@@ -44,29 +42,22 @@ export interface HistoryStep {
     readonly back: readonly HistoryWrite[];
 }
 
-/** The two stacks, the next step last */
-export interface History {
-    readonly undo: readonly HistoryStep[];
-    readonly redo: readonly HistoryStep[];
+/** A write of the history: the write effect's name and the request it is sent (app included, revision left to the effect) */
+export interface EffectWrite {
+    readonly effect: 'nodesWrite' | 'viewsWrite';
+    readonly request: Readonly<Record<string, unknown>>;
 }
 
-/** The stacks after a step was written: it is the next Undo, the oldest goes past max, and nothing is left to redo */
-export function recorded(history: History, step: HistoryStep, max: number): History {
-    return { undo: [...history.undo, step].slice(-max), redo: [] };
+/** A write of a step in the form the editor's write effects replay it */
+export function effectWrite(app: string, write: HistoryWrite): EffectWrite {
+    if (write.operations) return { effect: 'nodesWrite', request: { app, operations: write.operations } };
+    if (write.units) return { effect: 'viewsWrite', request: { app, what: 'logic', units: write.units } };
+    return { effect: 'viewsWrite', request: { app, what: 'locale', language: write.language, writes: write.writes } };
 }
 
-/** The stacks after the next Undo was written: its step is the next Redo */
-export function undone(history: History): History {
-    const step = history.undo[history.undo.length - 1];
-    if (!step) return history;
-    return { undo: history.undo.slice(0, -1), redo: [...history.redo, step] };
-}
-
-/** The stacks after the next Redo was written: its step is the next Undo again */
-export function redone(history: History): History {
-    const step = history.redo[history.redo.length - 1];
-    if (!step) return history;
-    return { undo: [...history.undo, step], redo: history.redo.slice(0, -1) };
+/** The `undo` field of a write that is a step: what it is, and the writes that take it back (its own request makes it again) */
+export function undoOf(app: string, what: string, back: readonly HistoryWrite[]): { what: string; back: EffectWrite[] } {
+    return { what, back: back.map((write) => effectWrite(app, write)) };
 }
 
 /** A node's path below its tree, as an overlay names it: $.screens.home.children.title is root.children.title */
@@ -105,4 +96,4 @@ export function unitStep(what: string, unit: string, value: unknown, held: unkno
 }
 
 /** The functions' text, for the page script */
-export const HISTORY_JS = `const UNDO_STEPS = ${UNDO_STEPS};\n${[recorded, undone, redone, overlayPath, translationStep, linkBack, unitStep].map((each) => each.toString()).join('\n')}\n`;
+export const HISTORY_JS = `${[effectWrite, undoOf, overlayPath, translationStep, linkBack, unitStep].map((each) => each.toString()).join('\n')}\n`;

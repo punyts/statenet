@@ -257,7 +257,7 @@ function mostInView() {
 function tiles() {
     const [width, height] = shell.canvas.size();
     if (screens.length === 0) {
-        return [{ id: '-add', app: appId, title: T['screens.addFirst'], note: '', live: false, active: false, width, height, measure: [], noBoxes: true, noInspect: true, marks: [], xray: '', focus: '', noXray: true, overlayZoom: 1, viewBox: { x: 0, y: 0, width, height }, column: lane(0), row: 0, add: true, noAdd: false, noHead: true, noMore: true, noClose: true, moreLabel: '', closeLabel: '' }];
+        return [{ id: '-add', app: appId, title: T['screens.addFirst'], note: '', live: false, active: false, width, height, measure: [], noBoxes: true, noInspect: true, marks: [], xray: '', focus: '', noXray: true, overlayZoom: 1, drop: {}, dropAt: '', viewBox: { x: 0, y: 0, width, height }, column: lane(0), row: 0, add: true, noAdd: false, noHead: true, noMore: true, noClose: true, moreLabel: '', closeLabel: '' }];
     }
     return screens.map((screen, index) => {
         const live = isLive(screen.name);
@@ -288,6 +288,9 @@ function tiles() {
             noXray: xray === '',
             // The x-ray is laid out at the board's zoom, so its text keeps its size on screen
             overlayZoom: xray === '' ? 1 : Number(view.zoom.toFixed(3)),
+            // While a part is placed, the live app tiles its containers with drop zones; the one under the pointer shows
+            drop: inspecting && dropping ? { ...dropping, unit: Number((1 / (view.zoom || 1)).toFixed(4)) } : {},
+            dropAt: inspecting && dropping ? dropAt : '',
             viewBox: { x: 0, y: 0, width, height },
             column: lane(index % columns),
             row: Math.floor(index / columns),
@@ -446,6 +449,15 @@ function marksOf() {
     if (marks.selected) list.push({ path: marks.selected.path, tag: marks.selected.tag, strokeWidth: size(2), dash: [], tagSize: size(12) });
     if (marks.hovered && !(marks.selected && marks.hovered.path === marks.selected.path)) list.push({ path: marks.hovered.path, tag: marks.hovered.tag, strokeWidth: size(1), dash: [size(4), size(3)], tagSize: size(12), layout: true });
     return list;
+}
+/** What is placed on the live card ({ kind: part or records, move? }), or null; and the key of the drop zone under the pointer */
+let dropping = null;
+let dropAt = '';
+/** The inspector starts or stops placing: the live card shows the drop zones of what is placed */
+function placing(what) {
+    dropping = what && (what.kind === 'part' || what.kind === 'records') ? { kind: what.kind, ...(typeof what.move === 'string' ? { move: what.move } : {}) } : null;
+    dropAt = '';
+    settle();
 }
 /** The selected part, or null: the inspector says which it shows */
 function markSelected(selection) {
@@ -808,6 +820,9 @@ async function onBoard(name, payload) {
                 if (!marks.hovered || marks.hovered.path !== payload.path) { marks.hovered = { path: payload.path, tag }; settle(); }
             }
             return;
+        // The pointer over a drop zone of the live card, and a press or a drag let go there: the inspector places it
+        case 'dropHover': if (dropping && typeof payload === 'string' && payload !== dropAt) { dropAt = payload; settle(); } return;
+        case 'dropZone': if (dropping && payload && typeof payload.target === 'string' && shell.dropInto) shell.dropInto(payload); return;
         case 'navigated': followed(screenOf(payload)); return;
         // A press on a box of the Boxes layer selects its node
         case 'box': if (typeof payload === 'string' && shell.inspectPart) shell.inspectPart(payload); return;
@@ -951,7 +966,7 @@ function panBy(dx, dy) {
 }
 
 /** What /assets/views.js and /assets/inspect.js ask of the screens */
-window.magneticScreens = { choose: (name) => choose(name), current: () => current, liveApp, cards, panBy, settle: () => settle(), markSelected };
+window.magneticScreens = { choose: (name) => choose(name), current: () => current, liveApp, cards, panBy, settle: () => settle(), markSelected, placing };
 
 if (shell && editor && host) {
     editor.onHeard((name, payload) => void onHeard(name, payload));

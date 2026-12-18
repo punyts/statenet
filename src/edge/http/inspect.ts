@@ -11,10 +11,9 @@ import { localeRefusal } from '../locale/localeFields.js';
  * The inspector's tabs are part of the editor app (`magneticShell.editor`): this script writes what they show into the
  * editor's data (its records, such as `$.data.inspector`, and the lists `components`, `paths`, `feed`), fills its
  * `propertyFields` panel with
- * a field per property, and acts on what it hears from the editor. It asks the live app about its nodes with `stateuiHost.inspect` and
- * draws the hover, the selection and where a node lands on an overlay above it, in the app's own pixels: a layer that
- * follows the live app's element on its card (`magneticScreens.liveApp`) and scales with the canvas. With the Move
- * tool a drag on the layer pans the board (`magneticScreens.panBy`), which leaves the live app's own presses to it.
+ * a field per property, and acts on what it hears from the editor. The board draws the selection, the hover and where a
+ * part lands over the live app (`magneticScreens.markSelected`, `magneticScreens.placing`: its card's inspect drawing
+ * over the live app's boxes and drop zones, docs/design/editor-all-stateui.md 4d).
  * Every change goes to the server as one checked
  * `ui_nodes_write` (`POST /edit/<id>/nodes`) at the revision the page holds (`magneticShell.revision`), one write at a
  * time with the page's other writes of the app (`magneticShell.send`, the editor's write effects), and the app follows through its sync, as it does for the agent. A write refused because the app is at another
@@ -64,14 +63,14 @@ import { localeRefusal } from '../locale/localeFields.js';
  * - The library (a panel of the editor beside the rail): drag a component onto the app, or press it and then click
  *   where it goes. Its Layout category starts with the layouts (row, column, grid, adhoc), each dropped as an empty
  *   bordered panel with that layout that takes all of its container (grow 1 in a row or a column, the whole area of an
- *   adhoc layout, the cell of a grid), a section that takes components and more layouts in turn. A card holds the pointer while it is dragged and is heard as `grab`, `dragMove` and `dragEnd` with the
- *   pointer in the editor's frame, which covers the window, so in the page's own pixels: over the app frame the drop
- *   shows where it would land, let go there it lands, and anywhere else (or Escape) it is cancelled. It lands in the
- *   innermost node under the pointer whose component lays out children, an empty one too, and never in the app node,
- *   whose children are the screens. Dragging the
- *   selected node moves it; Alt+Arrow moves it before or after its sibling. Where it lands: between the children of a column or row, beside the nearest child in a
- *   grid, at the point in an `adhoc` layout (its placement in pixels). While a component is placed or a part moved,
- *   every layout section of the screen is outlined with its name and layout, so the places it can go show.
+ *   adhoc layout, the cell of a grid), a section that takes components and more layouts in turn. Placing, the live
+ *   app's `embeddedApp` tiles every container of the screen with drop zones (`drop`, `dropZones`): between the
+ *   children of a column or row, the halves of each child of a grid, all of an `adhoc` layout (at the point, in
+ *   pixels), never the app node, whose children are the screens. The board draws them over the live card, the one under
+ *   the pointer with its container and line, and every section dashed with its name and layout; a press on a zone, or
+ *   a library card's drag let go on one, places it there (`shell.dropInto`), and a drag let go anywhere else (or
+ *   Escape) is cancelled. Move places the selected part again the same way; Alt+Arrow moves it before or after its
+ *   sibling.
  * - State: `$.data` as a tree, what shows, reads and writes each path (a part whose component writes a property linked
  *   to it, such as a field's value, and the logic units), and the changes as they happen.
  */
@@ -80,59 +79,13 @@ const appId = document.body.dataset.appId;
 const base = '/edit/' + encodeURIComponent(appId);
 const shell = window.magneticShell;
 const host = window.stateuiHost;
-// The inspector's layer over the live app: the shield takes the tools' presses and the overlay draws, both in the app's
-// own pixels. The layer follows the element the live app runs on, on its card (magneticScreens.liveApp), and scales
-// with the canvas around it
-const layer = document.createElement('div');
-layer.className = 'inspect-layer';
-layer.hidden = true;
-const shield = document.createElement('div');
-shield.className = 'shield';
-shield.hidden = true;
-const overlay = document.createElement('div');
-overlay.className = 'overlay';
-overlay.setAttribute('aria-hidden', 'true');
-layer.append(shield, overlay);
-// On the board page the editor places: the layer is part of the canvas, under the editor's panels
-if (shell) shell.boardLayer(layer);
 // The zones of a block over the board, in the board's own pixels: each takes the press that places the block there
 const zoneLayer = document.createElement('div');
 zoneLayer.className = 'zone-layer';
 zoneLayer.hidden = true;
 if (shell) shell.boardLayer(zoneLayer);
-/** How many frames the live app's element is kept before it is looked for again */
-const LOOK_AGAIN_FRAMES = 20;
-/** The live app: its element and screen, or null while none is on the board */
-let live = null;
-let looked = 0;
-let placed = '';
-function follow() {
-    if (!live || !live.element.isConnected || ++looked >= LOOK_AGAIN_FRAMES) {
-        looked = 0;
-        live = window.magneticScreens ? window.magneticScreens.liveApp() : null;
-    }
-    let next = 'none';
-    if (live) {
-        const box = live.element.getBoundingClientRect();
-        const scale = box.width / (live.element.offsetWidth || 1) || 1;
-        // The layer is placed from the board's own element, which it is drawn in
-        const origin = shell.boardOrigin();
-        const left = box.left - origin.left;
-        const top = box.top - origin.top;
-        next = [left, top, live.element.offsetWidth, live.element.offsetHeight, scale].join(' ');
-        if (next !== placed) {
-            layer.style.width = live.element.offsetWidth + 'px';
-            layer.style.height = live.element.offsetHeight + 'px';
-            layer.style.transform = 'translate(' + left + 'px, ' + top + 'px) scale(' + scale + ')';
-            layer.style.setProperty('--zoom', String(scale));
-        }
-    }
-    if (next !== placed) { placed = next; layer.hidden = live === null; }
-    requestAnimationFrame(follow);
-}
-requestAnimationFrame(follow);
-/** The live app's element, or the layer while there is none (its box is then empty) */
-function appElement() { return live ? live.element : layer; }
+/** The live app on the board: its element and screen, or null while none is on it */
+function liveApp() { return window.magneticScreens ? window.magneticScreens.liveApp() : null; }
 const editor = shell ? shell.editor : null;
 const TEXT_SAVE_MS = 600;
 const FLASH_MS = 1200;
@@ -140,15 +93,9 @@ const MAX_PATHS = 400;
 const MAX_FEED = 40;
 
 let selected = null;
-let hover = null;
-/** Where the pointer was when hover was found: over the gaps of a layout rather than one of its children, the layout shows */
-let hoverAt = null;
 let placing = null;
-let drop = null;
-/** While a component is placed or a part moved: the screen's layout sections, each a box with its name and layout */
-let sections = [];
-/** Bumped by each start and stop of placing, so a late answer for an earlier one is dropped */
-let sectionsRun = 0;
+/** Bumped by each start and stop of placing, so a late read for an earlier one is dropped */
+let placingRun = 0;
 /**
  * While a block other than a component is placed, its zones on the board, outside the live app: the whole board for a
  * theme, a logic module or a dataset the screen has no part for, the gaps between the screens' cards for a screen
@@ -157,19 +104,6 @@ let zones = null;
 let crumbPaths = [];
 /** A name logic, links and on targets find a part by */
 const NAME = /^[A-Za-z_][A-Za-z0-9_-]*$/;
-/**
- * Undo and Redo: the last setting writes of the inspector (history.ts), each with its way back and forward. A write
- * the stacks cannot take back, a conflict and a reload empty them
- */
-let history = { undo: [], redo: [] };
-/** The app's revision the stacks fit: the one the page's last write they know of left; any other empties them */
-let stackRevision = null;
-/** The page's own writes being sent: the revision one leaves can come over sync before its answer, and is not another's */
-let pageWrites = 0;
-/** Undo and Redo pressed run one after the other, each on the stacks as the one before left them */
-let historyRun = Promise.resolve();
-/** What sendNodes and sendLocale are given for a write of Undo or Redo: the stacks follow its revision, nothing is added */
-const REPLAY = 'replay';
 /** True while a computed value is written and read again: a second change waits, or it would be built from what the part was */
 let savingActions = false;
 /** The changes made while one is written, in order: each runs from the part as read again once the one before ends */
@@ -250,24 +184,12 @@ const MAX_NODE_OPERATIONS = ${MAX_NODE_OPERATIONS};
  * One checked write of nodes, after the page's writes before it (the inspector's, the Screens panel's, a view's): each
  * goes at the revision the page holds then, which the answer moves on. way is how a setting write is taken back,
  * { what, operations } (the node write back) or { what, back } (the writes back, history.ts), and makes it the next
- * Undo; a write without one empties Undo and Redo. drawn hears the node paths the write's adds made once it is drawn in
+ * Undo of the write effects' history; a write without one empties Undo and Redo. drawn hears the node paths the write's adds made once it is drawn in
  * the live app, before the server answers (a drop selects its node then)
  */
 function writeNodes(operations, way, drawn) {
-    const step = way ? { what: way.what, forward: [{ operations }], back: way.back || [{ operations: way.operations }] } : undefined;
-    return sendNodes(operations, step, drawn);
-}
-
-/**
- * Keeps what a write of the page did to Undo and Redo, before the revision it left moves the page on: a step written
- * is the next Undo, a write of Undo or Redo (REPLAY) leaves the stacks to the caller, and any other write empties them
- */
-function keepStep(step, revision) {
-    if (step === REPLAY) stackRevision = revision;
-    else if (step) {
-        history = recorded(history, step, UNDO_STEPS);
-        stackRevision = revision;
-    } else forgetUndo();
+    const undo = way ? undoOf(appId, way.what, way.back || [{ operations: way.operations }]) : undefined;
+    return sendNodes(operations, undo, drawn);
 }
 
 /** What a refusal says in the person's words, by its code; any other shows the tool's message */
@@ -293,11 +215,7 @@ function refusalText(error, operations) {
  * Sends one node write. The live app draws it at once (reads.draw), before the server answers; the server's document
  * confirms it, and a write refused or not sent shows the server's again
  */
-async function sendNodes(...given) {
-    pageWrites++;
-    try { return await sendNodesNow(...given); } finally { pageWrites--; }
-}
-async function sendNodesNow(operations, step, heard) {
+async function sendNodes(operations, undo, heard) {
     says(T['inspect.saving']);
     let drawn = false;
     let response;
@@ -305,7 +223,7 @@ async function sendNodesNow(operations, step, heard) {
         const added = reads ? reads.draw(operations) : undefined;
         drawn = Boolean(added);
         if (added && heard) heard(added);
-        response = await shell.send('nodes', { operations });
+        response = await shell.send('nodes', { operations, ...(undo ? { undo } : {}) });
     } catch (error) {
         if (drawn) reads.undraw();
         throw error;
@@ -314,8 +232,7 @@ async function sendNodesNow(operations, step, heard) {
     if (!response.ok && drawn) reads.undraw();
     if (response.status === 409) {
         // The app changed elsewhere: what is shown is read again, the field written included (what was typed was not
-        // written), and the step back no longer fits
-        forgetUndo();
+        // written); the write effects empty Undo and Redo
         await reread(true, true);
         says(T['views.changedElsewhere']);
         return undefined;
@@ -327,10 +244,7 @@ async function sendNodesNow(operations, step, heard) {
         await reread(false, true);
         return undefined;
     }
-    // Undo and Redo follow the write first, so the revision it leaves is the one they fit
-    keepStep(step, body.revision);
     shell.revised(body.revision);
-    showUndo();
     says(T['inspect.saved']);
     shell.editorChanged();
     shell.appChanged();
@@ -338,136 +252,11 @@ async function sendNodesNow(operations, step, heard) {
     return body;
 }
 
-// The app's own pixels: the overlay fills the layer, which is the live app's element scaled as the canvas scales it
-function zoom() { const element = appElement(); return element.getBoundingClientRect().width / element.offsetWidth || 1; }
-function framePoint(event) {
-    const box = appElement().getBoundingClientRect();
-    const scale = zoom();
-    return { x: (event.clientX - box.left) / scale, y: (event.clientY - box.top) / scale };
-}
-function inside(rect, point) { return point.x >= rect.x && point.y >= rect.y && point.x <= rect.x + rect.width && point.y <= rect.y + rect.height; }
-
 function rectStyle(element, rect) {
     element.style.left = rect.x + 'px';
     element.style.top = rect.y + 'px';
     element.style.width = rect.width + 'px';
     element.style.height = rect.height + 'px';
-}
-
-/** Drawn again when a layer over the app turns on or off */
-shell.overlayChanged = () => draw();
-
-function addBox(rect, className, label) {
-    const box = document.createElement('div');
-    box.className = 'box ' + className;
-    rectStyle(box, rect);
-    if (label) {
-        const tag = document.createElement('span');
-        tag.className = 'tag';
-        tag.textContent = label;
-        box.append(tag);
-    }
-    overlay.append(box);
-}
-
-function draw() {
-    overlay.replaceChildren();
-    // An x-ray layer covers the app: the boxes of its hidden nodes would show over the x-ray
-    if (shell.appCovered && shell.appCovered()) return;
-    if (placing) for (const section of sections) addBox(section.rect, 'section', section.label);
-    if (placing && drop && drop.part) addBox(drop.rect, 'target', drop.label);
-    else if (placing && drop) {
-        addBox(drop.target.rect, 'target', 'into ' + nodeLabel(drop.target));
-        if (drop.line) {
-            const line = document.createElement('div');
-            line.className = 'drop';
-            rectStyle(line, drop.line);
-            overlay.append(line);
-        }
-        if (drop.kind === 'adhoc') {
-            const dot = document.createElement('div');
-            dot.className = 'dot';
-            dot.style.left = drop.point.x + 'px';
-            dot.style.top = drop.point.y + 'px';
-            overlay.append(dot);
-        }
-    }
-}
-
-// One question to the frame at a time; the last point asked for wins
-let asking = false;
-let waiting = null;
-async function inspectAt(point) {
-    waiting = point;
-    if (asking) return;
-    asking = true;
-    try {
-        while (waiting) {
-            const at = waiting;
-            waiting = null;
-            const answer = await host.inspect({ at });
-            if (placing && placing.block) drop = partAt(at);
-            else if (placing) dropAt(answer, at);
-            else {
-                hover = answer && answer.nodes[0] ? answer.nodes[0] : null;
-                hoverAt = at;
-            }
-            draw();
-        }
-    } finally {
-        asking = false;
-    }
-}
-
-/** True when a node's component lays out children of its own (a panel, card, form...), also while it holds none */
-function takesChildren(node) {
-    const entry = library.find((component) => component.name === node.component);
-    return Boolean(node.layout || node.children.length > 0 || (entry && entry.layout));
-}
-
-// Where a node lands: the innermost node under the pointer that lays out children, but never the node being moved,
-// and never the app node, whose children are the screens
-function dropAt(answer, point) {
-    drop = null;
-    if (!answer) return;
-    const moving = placing.move;
-    for (const node of answer.nodes) {
-        if (moving && (node.path === moving || node.path.startsWith(moving + '.'))) continue;
-        if (node.path === '$.app') continue;
-        if (!takesChildren(node)) continue;
-        if (node.layout === 'region') continue;
-        drop = landing(node, point, moving);
-        return;
-    }
-}
-
-function landing(node, point, moving) {
-    const kind = node.layout || 'column';
-    const children = node.children.filter((child) => child.path !== moving);
-    if (kind === 'adhoc') return { target: node, kind, point, x: Math.round(point.x - node.rect.x), y: Math.round(point.y - node.rect.y) };
-    if (children.length === 0) return { target: node, kind, line: { x: node.rect.x + 4, y: node.rect.y + 4, width: Math.max(8, node.rect.width - 8), height: 3 } };
-    if (kind === 'grid') {
-        let nearest = children[0];
-        let best = Infinity;
-        for (const child of children) {
-            const distance = Math.hypot(child.rect.x + child.rect.width / 2 - point.x, child.rect.y + child.rect.height / 2 - point.y);
-            if (distance < best) { best = distance; nearest = child; }
-        }
-        const before = point.x < nearest.rect.x + nearest.rect.width / 2;
-        const edge = before ? nearest.rect.x - 3 : nearest.rect.x + nearest.rect.width;
-        return { target: node, kind, ...(before ? { before: lastKey(nearest.path) } : { after: lastKey(nearest.path) }), line: { x: edge, y: nearest.rect.y, width: 3, height: nearest.rect.height } };
-    }
-    const across = kind === 'row';
-    for (const child of children) {
-        const middle = across ? child.rect.x + child.rect.width / 2 : child.rect.y + child.rect.height / 2;
-        if ((across ? point.x : point.y) < middle) {
-            const line = across ? { x: child.rect.x - 3, y: child.rect.y, width: 3, height: child.rect.height } : { x: child.rect.x, y: child.rect.y - 3, width: child.rect.width, height: 3 };
-            return { target: node, kind, before: lastKey(child.path), line };
-        }
-    }
-    const last = children[children.length - 1];
-    const line = across ? { x: last.rect.x + last.rect.width, y: last.rect.y, width: 3, height: last.rect.height } : { x: last.rect.x, y: last.rect.y + last.rect.height, width: last.rect.width, height: 3 };
-    return { target: node, kind, after: lastKey(last.path), line };
 }
 
 /** The line over the board while a component is being placed (the stage's placing); none hides it */
@@ -481,78 +270,50 @@ function placingMessage(what) {
         const key = { data: 'inspect.placeData', themes: 'inspect.placeTheme', logic: 'inspect.placeLogic', screens: 'inspect.placeScreen' }[what.layer];
         return fill(T[key], { title: what.label });
     }
+    if (what.move) return fill(T['inspect.placeMove'], { part: what.label });
     return what.component ? fill(T['inspect.placeComponent'], { component: what.label || what.component }) : T['inspect.placeDrop'];
 }
 
 /**
- * Starts placing what was chosen, with its zones: a component or a moved part goes in a layout section of the screen,
- * a dataset on a part that shows records (or the board, when the screen has none), a theme or a logic module on the
- * board, a screen in a gap between the screens' cards
+ * Starts placing what was chosen, with its zones: a component or a moved part goes in a layout section of the screen
+ * (the live app's drop zones, drawn by the board: magneticScreens.placing), a dataset on a part that shows records (or
+ * the board, when the screen shows none), a theme or a logic module on the board, a screen in a gap between the
+ * screens' cards
  */
 function startPlacing(what) {
     // A block goes back to the tool it was picked with; a component placed is selected
     placing = what.block ? { ...what, tool: shell.tool() } : what;
-    drop = null;
-    showShield();
-    hover = null;
+    placingRun += 1;
     zones = null;
     shell.setTool('place');
     const message = placingMessage(what);
     says(message);
     placingLine(message);
-    draw();
-    if (!what.block || what.layer === 'data') void showSections();
+    if (!what.block) placeOnApp({ kind: 'part', ...(what.move ? { move: what.move } : {}) });
+    else if (what.layer === 'data') void placeRecords();
     else showZones(what.layer === 'screens' ? 'gaps' : 'board');
 }
 
-/** The smallest part that shows records under a point of the live app, as a drop */
-function partAt(point) {
-    let best = null;
-    for (const section of sections) {
-        if (!section.part || !inside(section.rect, point)) continue;
-        if (!best || section.rect.width * section.rect.height < best.rect.width * best.rect.height) best = section;
-    }
-    return best;
+/** The live card shows the drop zones of what is placed; null hides them */
+function placeOnApp(what) {
+    if (window.magneticScreens && window.magneticScreens.placing) window.magneticScreens.placing(what);
 }
 
-/** The nodes of a layout tree that lay out others, and the screen's root even while it is empty */
-function sectionsOf(box, out = [], root = true) {
-    if (root || box.layout !== null) out.push(box);
-    for (const child of box.children) sectionsOf(child, out, false);
-    return out;
-}
-
-/**
- * Shows where a component can go: every layout section of the screen worked on, outlined with its name and layout,
- * from the screen's layout tree (the page's reads) measured in the live frame. A dataset goes on the screen's parts that
- * show records instead (its records); a screen with none shown takes it on the board
- */
-async function showSections() {
-    const run = ++sectionsRun;
-    sections = [];
-    const data = Boolean(placing && placing.block);
-    const screen = live ? live.screen : null;
-    if (!screen) { if (data) showZones('board'); return; }
+/** A dataset goes on the parts of the screen shown that show records; a screen with none takes it on the board */
+async function placeRecords() {
+    const run = placingRun;
+    const live = liveApp();
+    let records = [];
     try {
-        const info = await reads.screen(screen);
-        if (!info || !info.layout || run !== sectionsRun) return;
-        const boxes = data ? (info.records || []).slice(0, MAX_PATHS) : sectionsOf(info.layout).slice(0, MAX_PATHS);
-        const pathOf = (box) => (data ? box.node : box.path);
-        const answer = await host.inspect({ paths: boxes.map(pathOf) });
-        if (!answer || run !== sectionsRun) return;
-        const rects = new Map(answer.nodes.filter((node) => node.rect && node.rect.width > 0 && node.rect.height > 0).map((node) => [node.path, node.rect]));
-        const shown = boxes.filter((box) => rects.has(pathOf(box)));
-        sections = data
-            ? shown.map((box) => ({ rect: rects.get(box.node), label: box.key + ' · ' + box.component, part: box }))
-            : shown.map((box) => ({ rect: rects.get(box.path), label: box.layout === null ? box.key : box.key + ' · ' + box.layout }));
-        if (data && sections.length === 0) {
-            const message = fill(T['inspect.placeDataApp'], { title: placing.label });
-            says(message);
-            placingLine(message);
-            showZones('board');
-        }
-        draw();
-    } catch { if (data && run === sectionsRun) showZones('board'); }
+        const info = live && live.screen ? await reads.screen(live.screen) : null;
+        records = info && Array.isArray(info.records) ? info.records : [];
+    } catch { records = []; }
+    if (run !== placingRun) return;
+    if (records.length > 0) { placeOnApp({ kind: 'records' }); return; }
+    const message = fill(T['inspect.placeDataApp'], { title: placing.label });
+    says(message);
+    placingLine(message);
+    showZones('board');
 }
 
 /**
@@ -651,15 +412,12 @@ async function addInto(target, name) {
 function stopPlacing(message) {
     const back = placing && placing.block && placing.tool !== 'place' ? placing.tool : 'select';
     placing = null;
-    drop = null;
-    showShield();
+    placingRun += 1;
+    placeOnApp(null);
     placingLine(null);
     clearZones();
-    sections = [];
-    sectionsRun += 1;
     if (shell.tool() === 'place') shell.setTool(back);
     if (message !== undefined) says(message);
-    draw();
 }
 
 function addedKey(result) {
@@ -670,117 +428,98 @@ function addedKey(result) {
     return null;
 }
 
-async function commitDrop() {
+/**
+ * A drop zone of the live card pressed, or a drag let go on it (the board hears it: shell.dropInto): the zone says the
+ * container (target), its layout (flow) and where the part goes (before or after a child, the point in an adhoc
+ * layout), or for records the part that shows them
+ */
+async function commitDrop(where) {
     const what = placing;
-    const where = drop;
-    // A block's drop on the live app: a dataset on a part that shows records; a screen, theme or logic goes on the board
+    if (!what) return;
     if (what.block) {
-        if (what.layer === 'data' && where && where.part) { await commitBlock({ part: where.part }); return; }
-        const point = T[what.layer === 'data' && !zones ? 'inspect.pointData' : what.layer === 'screens' ? 'inspect.pointGap' : 'inspect.pointInside'];
-        says(point, true);
-        placingLine(point);
+        if (what.layer === 'data' && where.part) await commitBlock({ part: where.part });
         return;
     }
-    // A click outside every layout keeps the component in hand and says where it can go; a drag let go there drops it
-    if (!where && !what.dragged) { says(T['inspect.pointInside'], true); placingLine(T['inspect.pointInside']); return; }
-    if (!where) { stopPlacing(); says(T['inspect.pointInside'], true); return; }
     const position = where.before ? { before: where.before } : where.after ? { after: where.after } : {};
+    const kind = where.flow;
+    const at = where.at && typeof where.at.x === 'number' ? where.at : null;
+    const x = at ? Math.max(0, Math.round(at.x - (where.innerX || 0))) : 0;
+    const y = at ? Math.max(0, Math.round(at.y - (where.innerY || 0))) : 0;
     stopPlacing();
     if (what.component) {
         const value = what.value ? JSON.parse(JSON.stringify(what.value)) : { component: what.component };
         // A layout takes all of its container: the space left in a row or a column, the whole area of an adhoc layout;
         // a grid's cell stretches it already. A component lands at its own size, at the point in an adhoc layout
-        if (what.value && (where.kind === 'row' || where.kind === 'column')) value.placement = { grow: 1 };
-        else if (what.value && where.kind === 'adhoc') value.placement = { x: '0px', y: '0px', width: '100%', height: '100%' };
-        else if (where.kind === 'adhoc') value.placement = { x: where.x + 'px', y: where.y + 'px' };
+        if (what.value && (kind === 'row' || kind === 'column')) value.placement = { grow: 1 };
+        else if (what.value && kind === 'adhoc') value.placement = { x: '0px', y: '0px', width: '100%', height: '100%' };
+        else if (kind === 'adhoc') value.placement = { x: x + 'px', y: y + 'px' };
+        // The page names the new node, so Undo can take it away again
+        const key = await freeKey(where.target, what.component);
+        const way = key ? { what: fill(T['inspect.undoPlace'], { part: what.label || what.component }), operations: [{ op: 'remove', path: where.target + '.children.' + key }] } : undefined;
         // The new node is selected once it is drawn; when it could not be drawn, once the server answers
         let chosen = false;
-        const result = await writeNodes([{ op: 'add', path: where.target.path, value, ...position }], undefined, (added) => {
+        const result = await writeNodes([{ op: 'add', path: where.target, value, ...(key ? { key } : {}), ...position }], way, (added) => {
             if (typeof added[0] !== 'string') return;
             chosen = true;
             requestAnimationFrame(() => select(added[0], true));
         });
-        const key = result && !chosen ? addedKey(result) : null;
-        if (key) setTimeout(() => select(where.target.path + '.children.' + key), 300);
+        const added = result && !chosen ? addedKey(result) : null;
+        if (added) setTimeout(() => select(where.target + '.children.' + added), 300);
         return;
     }
     const key = lastKey(what.move);
-    const operations = [{ op: 'move', path: what.move, to: where.target.path + '.children', ...position }];
-    if (where.kind === 'adhoc') operations.push({ op: 'merge', path: where.target.path + '.children.' + key, value: { placement: { x: where.x + 'px', y: where.y + 'px' } } });
-    if (await writeNodes(operations)) setTimeout(() => select(where.target.path + '.children.' + key), 300);
+    const moved = where.target + '.children.' + key;
+    const operations = [{ op: 'move', path: what.move, to: where.target + '.children', ...position }];
+    if (kind === 'adhoc') operations.push({ op: 'merge', path: moved, value: { placement: { x: x + 'px', y: y + 'px' } } });
+    const back = await moveBack(what.move, moved, kind === 'adhoc');
+    const way = back ? { what: fill(T['inspect.undoMove'], { part: what.label || key }), operations: back } : undefined;
+    if (await writeNodes(operations, way)) setTimeout(() => select(moved), 300);
 }
 
-// A component dragged from the library: where the pointer is, in the page's pixels, as a point of the app frame when
-// it is over it
-function overFrame(payload) {
-    if (!payload || typeof payload.x !== 'number' || typeof payload.y !== 'number') return null;
-    if (!live) return null;
-    const box = live.element.getBoundingClientRect();
-    if (payload.x < box.left || payload.x > box.right || payload.y < box.top || payload.y > box.bottom) return null;
-    return framePoint({ clientX: payload.x, clientY: payload.y });
-}
-function dragMoved(payload) {
-    if (!placing || !placing.dragged) return;
-    const point = overFrame(payload);
-    if (point) void inspectAt(point);
-    else if (drop) { drop = null; draw(); }
-}
-async function dragEnded(payload) {
-    if (!placing || !placing.dragged) return;
-    const point = payload && payload.cancelled !== true ? overFrame(payload) : null;
-    if (!point) { stopPlacing(T['inspect.cancelled']); return; }
-    dropAt(await host.inspect({ at: point }), point);
-    await commitDrop();
+/** A child key of the container not taken yet, from the component's name: the name of a part the page adds */
+async function freeKey(container, component) {
+    const answer = await host.inspect({ paths: [container] });
+    const node = answer && answer.nodes[0];
+    if (!node) return null;
+    const taken = new Set(node.children.map((child) => lastKey(child.path)));
+    const base = String(component).replace(/[^A-Za-z0-9]/g, '') || 'part';
+    if (!taken.has(base)) return base;
+    for (let n = 2; ; n++) if (!taken.has(base + n)) return base + n;
 }
 
-/** Takes the focus out of the field that has it, in whichever app's shadow DOM it is */
-function leaveField() {
-    let active = document.activeElement;
-    while (active && active.shadowRoot && active.shadowRoot.activeElement) active = active.shadowRoot.activeElement;
-    if (active instanceof HTMLElement && (active.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName))) active.blur();
-}
-
-
-
-
-// The Select tool works on the shield over the live app, and the Move tool pans the board from it
-function selecting() { const tool = shell.tool(); return tool === 'select' || tool === 'place'; }
-let press = null;
-/** The shield is placing's: selecting, hovering and the Move tool's pan are the board's own (its inspect drawing, its canvas's hand) */
-function showShield() {
-    shield.hidden = !placing;
-    layer.classList.toggle('selecting', Boolean(placing));
-}
-shield.addEventListener('pointerdown', (event) => {
-    if (!selecting() || event.button !== 0) return;
-    event.preventDefault();
-    // The press is kept from the browser, so it would leave the focus in a field of the inspector: Delete and Alt+Arrow
-    // would then go to that field, not to the part pressed. The field is left, which also saves what was typed in it
-    leaveField();
-    shield.setPointerCapture(event.pointerId);
-    press = { x: event.clientX, y: event.clientY, point: framePoint(event), dragging: false };
-});
-shield.addEventListener('pointermove', (event) => {
-    if (!selecting()) return;
-    const point = framePoint(event);
-    void inspectAt(point);
-});
-shield.addEventListener('pointerup', async (event) => {
-    if (!press) return;
-    const was = press;
-    press = null;
-    const point = framePoint(event);
-    if (placing) {
-        if (placing.block) drop = partAt(point);
-        else dropAt(await host.inspect({ at: point }), point);
-        await commitDrop();
-        return;
+/**
+ * The node writes that take a move back: the part goes back into its old container before the sibling it was before
+ * (last when it was last), with the placement it had there when the move set one
+ */
+async function moveBack(from, moved, placed) {
+    const parent = parentOf(from);
+    if (parent === null) return null;
+    const answer = await host.inspect({ paths: [parent, from] });
+    const container = answer && answer.nodes[0];
+    if (!container) return null;
+    const keys = container.children.map((child) => lastKey(child.path));
+    const at = keys.indexOf(lastKey(from));
+    if (at < 0) return null;
+    const next = keys[at + 1];
+    const back = [{ op: 'move', path: moved, to: parent + '.children', ...(next ? { before: next } : {}) }];
+    if (placed) {
+        const node = answer.nodes[1];
+        const placement = node && node.settings && node.settings.placement;
+        back.push(placement ? { op: 'set', path: from + '.placement', value: placement } : { op: 'remove', path: from + '.placement' });
     }
-    if (was.dragging) return;
-    const answer = await host.inspect({ at: point });
-    if (answer && answer.nodes.length > 0) void select(answer.nodes.map((node) => node.path));
-});
-shield.addEventListener('pointerleave', () => { if (!press) { hover = null; draw(); } });
+    return back;
+}
+shell.dropInto = (zone) => void commitDrop(zone);
+
+/**
+ * A drag from the library let go: on a drop zone the board hears the drop first and places it (shell.dropInto); let go
+ * anywhere else, or cancelled, the drag ends and nothing is placed
+ */
+function dragEnded() {
+    if (!placing || !placing.dragged) return;
+    const was = placing;
+    setTimeout(() => { if (placing === was) stopPlacing(T['inspect.cancelled']); }, 120);
+}
 
 // The Select tool opens the inspector. Closing it, or going back to using the app, lets the selection go too: nothing
 // stays outlined in an app you are using. Panning with the hand keeps both, to move around what you inspect
@@ -789,14 +528,10 @@ function closeInspector() {
     if (selected) unselect();
 }
 
-showShield();
 shell.onTool((tool) => {
-    showShield();
-    if (tool !== 'place' && placing) { placing = null; drop = null; placingLine(null); clearZones(); }
-    if (tool !== 'select' && tool !== 'place') hover = null;
+    if (tool !== 'place' && placing) { placing = null; placingRun += 1; placeOnApp(null); placingLine(null); clearZones(); }
     if (tool === 'select') shell.showInspector(true);
     if (tool === 'use') closeInspector();
-    draw();
 });
 
 /** The words of the breadcrumb (crumbsOf) */
@@ -827,53 +562,6 @@ const CRUMB_WORDS = { app: T['inspect.app'], row: T['inspect.slotRow'], empty: T
 
 
 
-/** Undo and Redo, in a row at the top: each says what it takes back or makes again, and shows while it has a step */
-/** Shows Undo and Redo as the stacks are: what the next of each takes back or makes again */
-function showUndo() {
-    const back = history.undo[history.undo.length - 1];
-    const again = history.redo[history.redo.length - 1];
-    editor.set({
-        undoTitle: back ? fill(T['inspect.undo'], { what: back.what }) : '',
-        redoTitle: again ? fill(T['inspect.redo'], { what: again.what }) : '',
-        noUndo: !back,
-        noRedo: !again
-    });
-}
-
-function forgetUndo() {
-    stackRevision = null;
-    if (history.undo.length === 0 && history.redo.length === 0) return;
-    history = { undo: [], redo: [] };
-    showUndo();
-}
-
-/** Undo (or Redo, again true) pressed: after the ones pressed before it */
-function stepHistory(again) {
-    historyRun = historyRun.then(() => replay(again)).catch(() => undefined);
-}
-
-/**
- * Takes the next Undo step back (or makes the next Redo step again): its writes in order, each at the page's revision.
- * Done, the step moves to the other stack and the part is read again; a write refused or in conflict empties both
- */
-async function replay(again) {
-    const list = again ? history.redo : history.undo;
-    const step = list[list.length - 1];
-    if (!step) return;
-    for (const write of again ? step.forward : step.back) {
-        const done = await (write.operations ? sendNodes(write.operations, REPLAY) : write.units ? sendUnits(write.units, REPLAY) : sendLocale(write.language, write.writes, null, REPLAY));
-        if (!done) { forgetUndo(); return; }
-    }
-    // A write of the page between them empties the stacks, and the step is gone with them
-    const now = again ? history.redo : history.undo;
-    if (now[now.length - 1] === step) history = again ? redone(history) : undone(history);
-    showUndo();
-    await reread(true);
-}
-
-
-
-
 /** One write of logic units after the page's writes before it; the part is read again, and the form closes, once it is made */
 async function writeUnits(units) {
     const node = selected;
@@ -886,18 +574,13 @@ async function writeUnits(units) {
 /** The code of the error the last refused write of logic units was refused with */
 let unitsRefused = null;
 
-/** Logic units written, with what the write does to Undo and Redo (keepStep): an Undo or Redo of a unit is REPLAY */
-async function sendUnits(...given) {
-    pageWrites++;
-    try { return await sendUnitsNow(...given); } finally { pageWrites--; }
-}
-async function sendUnitsNow(units, step) {
+/** Logic units written; undo makes the write a step of Undo (history.ts) */
+async function sendUnits(units, undo) {
     says(T['inspect.saving']);
     unitsRefused = null;
-    const response = await shell.send('views', { what: 'logic', units });
+    const response = await shell.send('views', { what: 'logic', units, ...(undo ? { undo } : {}) });
     const body = await response.json().catch(() => ({}));
     if (response.status === 409) {
-        forgetUndo();
         await reread(true, true);
         says(T['views.changedElsewhere']);
         return undefined;
@@ -910,11 +593,7 @@ async function sendUnitsNow(units, step) {
         await reread(false, true);
         return undefined;
     }
-    if (step !== undefined) keepStep(step, body.appRevision);
     shell.revised(body.appRevision);
-    if (step !== undefined) showUndo();
-    // The Logic view draws its units again when Undo or Redo wrote one
-    if (step === REPLAY && shell.logicReplayed) shell.logicReplayed();
     says(T['inspect.saved']);
     shell.editorChanged();
     shell.appChanged();
@@ -936,18 +615,14 @@ async function sendUnitsNow(units, step) {
  * A conflict reads the part again; a refusal says why, in words for a text that is gone or a linked one, and draws the
  * fields again; both call drop first, when given, so the fields show what the app holds. When the server is not
  * reached, the text stays as typed and the status says it was not saved. step is what the write does to Undo
- * (keepStep)
+ * (a step, history.ts)
  */
-async function sendLocale(...given) {
-    pageWrites++;
-    try { return await sendLocaleNow(...given); } finally { pageWrites--; }
-}
-async function sendLocaleNow(code, writes, drop, step) {
+async function sendLocale(code, writes, drop, step) {
     says(T['inspect.saving']);
     let response;
     let body;
     try {
-        response = await shell.send('views', { what: 'locale', language: code, writes });
+        response = await shell.send('views', { what: 'locale', language: code, writes, ...(step ? { undo: undoOf(appId, step.what, step.back) } : {}) });
         body = await response.json().catch(() => ({}));
     } catch {
         says(T['inspect.translationNotSaved'], true);
@@ -955,7 +630,6 @@ async function sendLocaleNow(code, writes, drop, step) {
     }
     if (response.status === 409) {
         // The person's own write was not made: the fields show what the app holds, not the text typed (typedFields)
-        forgetUndo();
         if (drop) drop();
         await reread(true, true);
         says(T['views.changedElsewhere']);
@@ -970,9 +644,7 @@ async function sendLocaleNow(code, writes, drop, step) {
         await reread(true, true);
         return false;
     }
-    keepStep(step, body.appRevision);
     shell.revised(body.appRevision);
-    showUndo();
     says(T['inspect.saved']);
     shell.editorChanged();
     shell.appChanged();
@@ -1044,7 +716,6 @@ async function reread(redraw, inWrite) {
  * dropped node, selected before the server answers)
  */
 async function select(pathOrPaths, drawn) {
-    hover = null;
     const paths = Array.isArray(pathOrPaths) ? pathOrPaths : [pathOrPaths];
     let read;
     let path;
@@ -1085,7 +756,6 @@ function unselect() {
     selected = null;
     markOnBoard();
     clearProperties();
-    draw();
 }
 
 async function removeSelected() {
@@ -1521,8 +1191,8 @@ function onHeard(name, payload) {
             return;
         }
         case 'remove': void removeSelected(); return;
-        case 'undoLast': stepHistory(false); return;
-        case 'redoLast': stepHistory(true); return;
+        // Move: the selected part is placed again, in a drop zone of the live card (its own place and what it holds have none)
+        case 'moveSelected': if (selected && parentOf(selected.path) !== null) startPlacing({ move: selected.path, label: lastKey(selected.path) }); return;
         case 'search': search = String(valueOf(payload) ?? ''); showLibrary(); return;
         case 'category': category = String(valueOf(payload) ?? 'all'); showLibrary(); return;
         case 'blockLayer': { const next = String(valueOf(payload) ?? 'components'); if (next !== blockLayer) void showLayer(next); return; }
@@ -1540,8 +1210,7 @@ function onHeard(name, payload) {
             startPlacing(libraryPick(payload, true));
             return;
         case 'placingCancel': if (placing) stopPlacing(T['inspect.cancelled']); else if (letGoOfAim(T['inspect.cancelled'])) shell.showBlocks(false); return;
-        case 'dragMove': dragMoved(payload); return;
-        case 'dragEnd': void dragEnded(payload); return;
+        case 'dragEnd': dragEnded(); return;
         case 'path': {
             const chosen = valueOf(payload);
             const key = Array.isArray(chosen) ? chosen[0] : chosen;
@@ -1561,6 +1230,23 @@ function addSelectedToChat() {
     if (!selected) return;
     shell.ask(selected.path, selected.label, false);
     says(T['inspect.addedToChat']);
+}
+
+/** The write effects' history (Undo and Redo, history.ts) */
+const HISTORY_AT = '$.data.writes.history';
+let replayed = 0;
+/**
+ * Undo or Redo replayed a step (the history's replayed counted up): the part is read again, the Logic view draws its
+ * units again, and the app and the editor follow
+ */
+function historyChanged(change) {
+    const count = change.path === HISTORY_AT ? (change.value && change.value.replayed) : change.path === HISTORY_AT + '.replayed' ? change.value : undefined;
+    if (typeof count !== 'number' || count === replayed) return;
+    replayed = count;
+    void reread(true);
+    if (shell.logicReplayed) shell.logicReplayed();
+    shell.editorChanged();
+    shell.appChanged();
 }
 
 /** The person is typing: the key's own target, inside any app's shadow DOM, is a field */
@@ -1587,7 +1273,7 @@ document.addEventListener('keydown', (event) => {
     // Ctrl+Z takes the last setting write back and Ctrl+Shift+Z makes it again, while no text field has the focus
     if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'z' && !typing(event)) {
         event.preventDefault();
-        stepHistory(event.shiftKey);
+        shell.stepHistory(event.shiftKey ? 'redo' : 'undo');
         return;
     }
     if (event.ctrlKey || event.metaKey) return;
@@ -1611,7 +1297,10 @@ document.addEventListener('keydown', (event) => {
 (async function start() {
     if (!host || !shell) return;
     editor.onRaised(onRaised);
-    editor.onChange((change) => { if (change.path.startsWith('$.data.inspect.')) void onSection(change); });
+    editor.onChange((change) => {
+        if (change.path.startsWith('$.data.inspect.')) void onSection(change);
+        else if (change.path.startsWith(HISTORY_AT)) historyChanged(change);
+    });
     editor.onHeard(onHeard);
     // Any other write of the page (a property, the Screens panel, a view) moves the revision on and empties Undo and Redo.
     // A revision the page read (a view's load, a list read again) instead of getting as its own write's answer means
@@ -1620,11 +1309,8 @@ document.addEventListener('keydown', (event) => {
     // The board shown in another language: the selected part's Translations put that one first
     if (shell.onShownIn) shell.onShownIn(() => editor.set({ propertiesLanguages: languagesShown() }));
     shell.onRevision((next, read) => {
-        if (pageWrites === 0 && next !== stackRevision) forgetUndo();
         if (read && selected && selected.info.revision !== next) void reread(true);
     });
-    // A logic unit saved from the Logic view's forms is the next step of Undo, kept before the revision moves on
-    shell.keepLogicStep = (step, revision) => { keepStep(step, revision); showUndo(); };
     // The part an inspector-made rule is about, selected from the Logic view
     shell.inspectPart = (path) => { void select(path); };
     /** A part removed from its container by the Layout layer; the part selected goes with it when it is in it */

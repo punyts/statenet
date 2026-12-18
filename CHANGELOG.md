@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+- **Placing and moving a part are drawn by the board, and Undo is the write effects' history.** The live card's
+  `dropZones` are drawn in the board's inspect drawing, which hears a zone's hover, press and drop; `inspect.ts`
+  only makes the node write (`commitDrop`). The inspector's Move button places the selected part again. The
+  inspector's own layer, shield, overlay and follow loop are removed. Writes carry their step as `undo`
+  (`history.ts`: `effectWrite`, `undoOf`); placing names the new node so its step removes it, and a move's step
+  moves the part back. Ctrl+Z and Ctrl+Shift+Z write `history.run` (`shell.stepHistory`); a replayed step reads
+  the part again. Breaking: `recorded`, `undone`, `redone`, `UNDO_STEPS` and `shell.keepLogicStep` are removed.
+  Test: `src/edge/http/history.test.ts`; checked in the editor.
 - **Fix: the inspector draws no boxes over an x-ray.** While Layout, Data or Logic covers the app (`shell.appCovered`), the
   selected node's tag and the hover and drop boxes are not drawn over the x-ray; Boxes still shows them. Checked in the
   editor.
