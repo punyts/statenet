@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **Fix: the x-ray's + is centred in its circle.** It is a plus drawn as two strokes (`plusMark`), not a text "+", which sat
+  on the font's baseline off the centre. Checked in the editor.
 - **An x-ray card's children sit inside it, and the screen has a ⚙.** A card's head stands over a rule and its children
   and + are set in behind a line down the left, so a part reads as inside its container, not beside it. The focus's
   breadcrumb has a ⚙ at the root too, which selects the screen's node in the inspector. Checked in the editor.

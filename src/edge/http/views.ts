@@ -88,7 +88,7 @@ export const VIEWS_LAYERS_CSS = [
     '.tile-layer .xline { display: flex; align-items: center; gap: calc(2px / var(--zoom, 1)); min-width: 0; } .tile-layer .xline > .xrow, .tile-layer .xline > .xhead, .tile-layer .xline > .xcrumbs { flex: 1 1 auto; min-width: 0; } .tile-layer .xflow > .xline { flex: none; }',
     '.tile-layer .xtools { display: inline-flex; flex: none; gap: calc(2px / var(--zoom, 1)); opacity: 0; } .tile-layer .xline:hover > .xtools, .tile-layer .xline:focus-within > .xtools, .tile-layer .xtop > .xtools { opacity: 1; }',
     '.tile-layer .xtool { display: inline-flex; align-items: center; justify-content: center; width: calc(20px / var(--zoom, 1)); height: calc(20px / var(--zoom, 1)); padding: 0; border: 0; border-radius: calc(4px / var(--zoom, 1)); background: none; color: inherit; font: inherit; cursor: pointer; } .tile-layer .xtool:hover { background: color-mix(in srgb, #7c4dff 30%, transparent); } .tile-layer .xtool.remove:hover { background: #c62828; color: #fff; }',
-    '.tile-layer .xadd:hover { background: #7c4dff; color: #fff; border-style: solid; }',
+    '.tile-layer .xadd:hover { background: #7c4dff; color: #fff; border-style: solid; } .tile-layer .xadd svg { display: block; width: 50%; height: 50%; fill: none; }',
     '.tile-layer .side { position: absolute; top: 0; display: flex; flex-direction: column; gap: calc(6px / var(--zoom, 1)); width: calc(220px / var(--zoom, 1)); pointer-events: auto; }',
     '.tile-layer .side.right { left: calc(100% + 12px / var(--zoom, 1)); } .tile-layer .side.left { right: calc(100% + 12px / var(--zoom, 1)); align-items: flex-end; }',
     '.tile-layer .chip { display: block; max-width: 100%; box-sizing: border-box; padding: calc(3px / var(--zoom, 1)) calc(8px / var(--zoom, 1)); border-radius: calc(999px / var(--zoom, 1)); background: var(--paper, #fff); border: calc(1px / var(--zoom, 1)) solid var(--line, #ccc); color: var(--ink, #111); font: inherit; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }',
@@ -2375,10 +2375,23 @@ function xrayRow(kind, box, name, info) {
     if (kind === 'layout') return head;
     return element('div', { className: 'xpart' + (seen.has ? '' : ' dim') }, [head, xrayLines(seen)]);
 }
+/** A plus drawn as two strokes, centred in its box: a text "+" sits on the font's baseline, off the circle's centre */
+function plusMark() {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 12 12');
+    svg.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'M6 1.5v9M1.5 6h9');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '1.6');
+    path.setAttribute('stroke-linecap', 'round');
+    svg.append(path);
+    return svg;
+}
 /** The + of a container: the library opens aimed at it, and the component pressed there is added at its end */
 function xrayAdd(box) {
     const title = fill(T['views.addToPart'], { part: box.key });
-    const add = xrayButton('xadd', [element('span', { text: '+' })], title, () => shell.placeInto(box.path, box.key, box.layout || 'column', box.accepts));
+    const add = xrayButton('xadd', [plusMark()], title, () => shell.placeInto(box.path, box.key, box.layout || 'column', box.accepts));
     add.setAttribute('aria-label', title);
     return add;
 }
