@@ -132,6 +132,17 @@ export interface NodeRead {
     readonly component?: InspectorComponent;
 }
 
+/**
+ * The layout a parent lays its children out with, which gives them their Placement fields; null for a parent that
+ * arranges its children itself (a toolbar, tabs, a menu: `takesChildren` or `childComponents` without `layout`),
+ * whose children take no placement
+ */
+function parentLayoutOf(parent: JsonRecord | undefined, shapes: Shapes): string | null {
+    const shape = parent === undefined ? undefined : shapes[String(parent['component'])];
+    const arranges = isRecord(shape) && shape['layout'] !== true && (shape['takesChildren'] === true || Array.isArray(shape['childComponents']));
+    return arranges ? null : (layoutTypeOf(parent) ?? null);
+}
+
 /** The node at a path of the assembled document, as the inspector reads it; undefined when there is none */
 export function readNode(document: JsonRecord, source: EditorSource, library: Library, path: string): NodeRead | undefined {
     const node = nodeAt(document, path);
@@ -148,7 +159,7 @@ export function readNode(document: JsonRecord, source: EditorSource, library: Li
         settings: ownSettings(node),
         slots: slotsOf(node, library.shapes),
         children: Object.keys(isRecord(node['children']) ? node['children'] : {}),
-        parentLayout: parent === undefined ? null : (layoutTypeOf(nodeAt(document, parent)) ?? null),
+        parentLayout: parent === undefined ? null : parentLayoutOf(nodeAt(document, parent), library.shapes),
         childPlacements: childPlacements(node),
         languages: translated.languages,
         translations: translated.translations,

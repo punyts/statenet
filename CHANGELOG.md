@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **A part of a toolbar has no Place in its parent.** A parent that arranges its children itself (`takesChildren` or
+  `childComponents` without `layout`) gives them no parent layout, so the inspector draws no placement fields for them.
+  Test: `reads.test.ts` ("should give a part of a parent that arranges its children itself, a toolbar, no parent
+  layout").
 - **A component that arranges its children itself is an x-ray container.** A toolbar, tabs, a menu, an accordion and
   the other components whose shape takes children (`takesChildren` or `childComponents`) are cards with a + in the
   Layout layer, their layout named by the component (`LayoutBox.accepts` lists what their children may be). Aimed at

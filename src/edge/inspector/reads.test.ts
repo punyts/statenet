@@ -2,7 +2,7 @@ import { editorLibrary, editorSourceParts, readNode, readScreens } from './reads
 import type { EditorSource, Library } from './reads.js';
 
 const library: Library = {
-    shapes: { panel: {}, text: {} },
+    shapes: { panel: {}, text: {}, toolbar: { takesChildren: true }, button: {} },
     components: { text: { name: 'text', summary: 'Text', properties: {}, events: {}, layout: false } },
     locale: { library: {}, codes: [], overlays: () => ({}) }
 };
@@ -35,6 +35,17 @@ describe('the editor reads', () => {
         // Assert
         expect(node).toMatchObject({ path: '$.screens.home.children.title', tree: 'home', revision: 7, id: 'title', settings: { _text: 'Hi' }, children: [], parentLayout: 'stack', component: { name: 'text' } });
         expect(missing).toBeUndefined();
+    });
+
+    it('should give a part of a parent that arranges its children itself, a toolbar, no parent layout', () => {
+        // Arrange
+        const bar = { screens: { home: { root: { component: 'toolbar', children: { save: { component: 'button' } } } } }, start: 'home' };
+
+        // Act
+        const node = readNode(bar, source, library, '$.screens.home.children.save');
+
+        // Assert
+        expect(node?.parentLayout).toBeNull();
     });
 
     it("should read the screens with the revision, and make the library's file from the catalog and the components' texts", () => {
