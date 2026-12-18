@@ -83,6 +83,9 @@ export const VIEWS_LAYERS_CSS = [
     '.tile-layer .xray.logic .xlines { color: #ffb74d; } .tile-layer .xray.data .xlines { color: #4fc3f7; } .tile-layer .xpart.dim .xlines { color: inherit; font-style: italic; }',
     '.tile-layer .xunit { align-self: flex-start; border: 0; padding: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }',
     '.tile-layer .xempty { opacity: .6; font-style: italic; padding: calc(6px / var(--zoom, 1)); }',
+    '.tile-layer .xline { display: flex; align-items: center; gap: calc(2px / var(--zoom, 1)); min-width: 0; } .tile-layer .xline > .xrow, .tile-layer .xline > .xhead, .tile-layer .xline > .xcrumbs { flex: 1 1 auto; min-width: 0; } .tile-layer .xflow > .xline { flex: none; }',
+    '.tile-layer .xtools { display: inline-flex; flex: none; gap: calc(2px / var(--zoom, 1)); opacity: 0; } .tile-layer .xline:hover > .xtools, .tile-layer .xline:focus-within > .xtools, .tile-layer .xtop > .xtools { opacity: 1; }',
+    '.tile-layer .xtool { display: inline-flex; align-items: center; justify-content: center; width: calc(20px / var(--zoom, 1)); height: calc(20px / var(--zoom, 1)); padding: 0; border: 0; border-radius: calc(4px / var(--zoom, 1)); background: none; color: inherit; font: inherit; cursor: pointer; } .tile-layer .xtool:hover { background: color-mix(in srgb, #7c4dff 30%, transparent); } .tile-layer .xtool.remove:hover { background: #c62828; color: #fff; }',
     '.tile-layer .xadd:hover { background: #7c4dff; color: #fff; border-style: solid; }',
     '.tile-layer .side { position: absolute; top: 0; display: flex; flex-direction: column; gap: calc(6px / var(--zoom, 1)); width: calc(220px / var(--zoom, 1)); pointer-events: auto; }',
     '.tile-layer .side.right { left: calc(100% + 12px / var(--zoom, 1)); } .tile-layer .side.left { right: calc(100% + 12px / var(--zoom, 1)); align-items: flex-end; }',
@@ -2342,12 +2345,31 @@ function xrayLines(seen) {
         ? xrayButton('xunit', [element('span', { text: line.text })], line.text, () => shell.openUnit && shell.openUnit(line.unit))
         : element('span', { text: line.text, title: line.text }))));
 }
+/**
+ * A box's tools beside its name, shown while the pointer is over it: its properties in the inspector, and in Layout its
+ * removal from its container. The screen's root has neither: it is the screen
+ */
+function xrayTools(kind, box) {
+    const tool = (className, glyph, title, onclick) => {
+        const made = xrayButton('xtool ' + className, [element('span', { text: glyph })], title, onclick);
+        made.setAttribute('aria-label', title);
+        return made;
+    };
+    return element('span', { className: 'xtools' }, [
+        tool('props', '⚙', fill(T['views.propertiesOf'], { part: box.key }), () => shell.inspectPart(box.path)),
+        kind === 'layout' ? tool('remove', '✕', fill(T['views.removePart'], { part: box.key }), () => shell.removePart(box.path)) : null
+    ]);
+}
+/** A name and its tools on one line */
+function xrayLine(main, kind, box) {
+    return element('div', { className: 'xline' }, [main, xrayTools(kind, box)]);
+}
 /** A child in a container's list: a part selects it in the inspector, a container becomes the focus */
 function xrayRow(kind, box, name, info) {
     const label = [element('span', { text: box.key }), element('em', { text: box.container ? (box.layout || 'column') : box.component })];
-    if (box.container) return xrayButton('xrow in', [...label, element('b', { text: '›' })], box.path, () => focusOn(name, box.path));
+    if (box.container) return xrayLine(xrayButton('xrow in', [...label, element('b', { text: '›' })], box.path, () => focusOn(name, box.path)), kind, box);
     const seen = xrayOf(kind, box, info);
-    const head = xrayButton('xrow', label, box.path, () => shell.inspectPart(box.path));
+    const head = xrayLine(xrayButton('xrow', label, box.path, () => shell.inspectPart(box.path)), kind, box);
     if (kind === 'layout') return head;
     return element('div', { className: 'xpart' + (seen.has ? '' : ' dim') }, [head, xrayLines(seen)]);
 }
@@ -2364,7 +2386,7 @@ function xrayCard(kind, box, name, info) {
     const seen = xrayOf(kind, box, info);
     const own = kind !== 'layout' && seen.has ? xrayLines(seen) : null;
     const rows = box.children.filter((child) => keepFor(kind, child, info)).map((child) => xrayRow(kind, child, name, info));
-    return element('div', { className: 'xcard', 'data-xray-path': box.path }, [head, own, element('div', { className: 'xlist' }, rows), kind === 'layout' ? xrayAdd(box) : null]);
+    return element('div', { className: 'xcard', 'data-xray-path': box.path }, [xrayLine(head, kind, box), own, element('div', { className: 'xlist' }, rows), kind === 'layout' ? xrayAdd(box) : null]);
 }
 /**
  * The focus of a tile: the containers from the root to it as a breadcrumb, its own lines, then its children as its
@@ -2380,7 +2402,8 @@ function xrayFocus(kind, layout, focused, name, info) {
     const flow = shown.length > 0
         ? element('div', { className: 'xflow ' + (focused.layout === 'row' ? 'across' : focused.layout === 'grid' ? 'grid' : 'down') }, shown.map((child) => (child.container ? xrayCard(kind, child, name, info) : xrayRow(kind, child, name, info))))
         : kind === 'layout' ? null : element('div', { className: 'xempty', text: fill(T['views.xrayEmpty'], { part: focused.key }) });
-    return element('div', { className: 'xray ' + kind, 'data-xray-focus': focused.path }, [element('nav', { className: 'xcrumbs' }, crumbs), own, flow, kind === 'layout' ? xrayAdd(focused) : null]);
+    const top = element('div', { className: 'xline xtop' }, [element('nav', { className: 'xcrumbs' }, crumbs), focused === layout ? null : xrayTools(kind, focused)]);
+    return element('div', { className: 'xray ' + kind, 'data-xray-focus': focused.path }, [top, own, flow, kind === 'layout' ? xrayAdd(focused) : null]);
 }
 /**
  * A layer of a tile as an x-ray: the app dimmed under it, and the focused container's structure over it, as the layer

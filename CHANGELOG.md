@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **The x-ray's rows open their properties and, in Layout, delete.** A ⚙ and a ✕ beside each row, card head and the
+  focus (not the screen's root), shown while the pointer is over them: the ⚙ selects the box in the inspector, a
+  container included, and the ✕ removes it from its container (`shell.removePart`), unselecting it when it held the
+  selection. Checked in the editor; no test covers it.
 - **Data and Logic layers as x-rays, one layer at a time, and an aimed library of components only.** Breaking. The
   Screens view's layers are one at a time and share one focus per screen. Logic lists the parts whose component fires
   events, with what their handlers run and the rules that run on their press, and a part with none dimmed; its badges

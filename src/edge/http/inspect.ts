@@ -3603,6 +3603,12 @@ document.addEventListener('keydown', (event) => {
     shell.keepLogicStep = (step, revision) => { keepStep(step, revision); showUndo(); };
     // The part an inspector-made rule is about, selected from the Logic view
     shell.inspectPart = (path) => { void select(path); };
+    /** A part removed from its container by the Layout layer; the part selected goes with it when it is in it */
+    shell.removePart = async (path) => {
+        if (parentOf(path) === null) return;
+        const held = selected && (selected.path === path || selected.path.startsWith(path + '.'));
+        if ((await writeNodes([{ op: 'remove', path }])) && held) unselect();
+    };
     /** The state path of the part selected, or null: the Code pane opens it (/assets/code.js) */
     shell.selectedPath = () => (selected ? selected.path : null);
     /** A + of the Layout layer: the library opens aimed at the container, and the component pressed goes at its end */
