@@ -59,7 +59,20 @@ export interface LayoutBox {
     readonly container: boolean;
     /** The layout's settings in words, such as "gap md · align center" */
     readonly note: string;
+    /** The events its component fires, from its shape: what a handler of it can be on */
+    readonly events: readonly string[];
+    /** Its links to state paths: the property, the path, and whether the component writes it */
+    readonly links: readonly BoxLink[];
+    /** Whether its component could take data: a field (it has a `value`) or a part that shows records */
+    readonly takesData: boolean;
     readonly children: readonly LayoutBox[];
+}
+
+/** A node's link of one of its properties to a state path */
+export interface BoxLink {
+    readonly property: string;
+    readonly path: string;
+    readonly writes: boolean;
 }
 
 /** The settings of a layout in a few words, `type` left out */
@@ -77,6 +90,20 @@ function laysOut(shapes: Shapes, component: unknown): boolean {
     return isRecord(shape) && shape['layout'] === true;
 }
 
+/** The events a component fires, from its shape */
+function eventsOf(shapes: Shapes, component: unknown): string[] {
+    const shape = typeof component === 'string' ? shapes[component] : undefined;
+    const events = isRecord(shape) ? shape['events'] : undefined;
+    return Array.isArray(events) ? events.filter((event): event is string => typeof event === 'string') : isRecord(events) ? Object.keys(events) : [];
+}
+
+/** Whether a component could take data: its shape has a `value` or a records property */
+function takesData(shapes: Shapes, component: unknown): boolean {
+    const shape = typeof component === 'string' ? shapes[component] : undefined;
+    const properties = isRecord(shape) && isRecord(shape['properties']) ? shape['properties'] : {};
+    return 'value' in properties || recordsProperty(shapes, component) !== null;
+}
+
 function boxOf(node: JsonRecord, path: string, key: string, depth: number, shapes: Shapes): LayoutBox {
     const layout = node['layout'];
     const children = [...childrenOf(node).map(([childKey, child]) => ({ child, path: `${path}.children.${childKey}`, key: childKey })), ...slotsOf(node).map(([slot, child]) => ({ child, path: `${path}.${slot}`, key: slot }))];
@@ -88,6 +115,11 @@ function boxOf(node: JsonRecord, path: string, key: string, depth: number, shape
         layout: type,
         container: isRecord(layout) || laysOut(shapes, node['component']),
         note: layoutNote(layout),
+        events: eventsOf(shapes, node['component']),
+        links: Object.entries(node)
+            .filter((entry): entry is [string, string] => entry[0].startsWith('<-') && typeof entry[1] === 'string')
+            .map(([name, target]) => ({ property: name.slice(2), path: target, writes: linkWrites(shapes, node['component'], name.slice(2)) })),
+        takesData: takesData(shapes, node['component']),
         // A tree is bounded: a screen is never deeper than this in practice, and the schematic stays drawable
         children: depth >= 24 ? [] : children.map((entry) => boxOf(entry.child, entry.path, entry.key, depth + 1, shapes))
     };

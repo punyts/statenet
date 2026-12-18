@@ -37,6 +37,9 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
             'toolSelect.tone',
             'toolSelectTop.tone'
         ],
+        '$.data.blocks.blockAimed': [
+            'blockLayer.hidden'
+        ],
         '$.data.blocks.libraryOpen': [
             'libraryPane.open'
         ],

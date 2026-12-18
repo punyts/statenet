@@ -291,6 +291,8 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'blockGroup', type: 'string', default: 'all' },
         { op: 'set', field: 'blockGroups', type: 'object', default: {} },
         { op: 'set', field: 'blockHint', type: 'string', default: '' },
+        // The library opened by a + of the Layout layer: its components only, its tabs hidden
+        { op: 'set', field: 'blockAimed', type: 'boolean', default: false },
         // The line over the board while a component is being placed: what to do, and whether it is hidden
         { op: 'set', field: 'placingHint', type: 'string', default: '' },
         ...flags('notPlacing')

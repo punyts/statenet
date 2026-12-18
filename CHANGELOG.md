@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- **Data and Logic layers as x-rays, one layer at a time, and an aimed library of components only.** Breaking. The
+  Screens view's layers are one at a time and share one focus per screen. Logic lists the parts whose component fires
+  events, with what their handlers run and the rules that run on their press, and a part with none dimmed; its badges
+  on the real boxes are gone. Data lists the parts that link state paths, with each link, and a field or records part
+  with none dimmed. Containers with nothing of the layer are left out. The library opened by a Layout + shows its
+  Components only, its tabs hidden (`$.data.blocks.blockAimed`). `LayoutBox` gains `events`, `links` and `takesData`.
+  Test: `src/edge/inspector/viewInfo.test.ts` ("should give each box the events its component fires …").
 - **The Layout layer is an x-ray of the screen's containers.** Breaking. The layer no longer outlines every node or
   draws a schematic: it shows one container at a time over the app dimmed, its child containers as cards and its parts
   as rows, a breadcrumb back to the root, and a + on each container that opens the library's Components aimed at it;

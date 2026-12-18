@@ -78,14 +78,17 @@ export const VIEWS_LAYERS_CSS = [
     '.tile-layer .xhead:hover, .tile-layer .xrow:hover { background: color-mix(in srgb, #7c4dff 22%, transparent); }',
     '.tile-layer .xhead span, .tile-layer .xrow span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tile-layer .xhead em, .tile-layer .xrow em { font-style: normal; opacity: .6; font-weight: 400; } .tile-layer .xhead b, .tile-layer .xrow b { margin-left: auto; }',
     '.tile-layer .xadd { align-self: flex-start; flex: none; display: inline-flex; align-items: center; justify-content: center; width: calc(22px / var(--zoom, 1)); height: calc(22px / var(--zoom, 1)); padding: 0; border: calc(1px / var(--zoom, 1)) dashed #7c4dff; border-radius: 999px; background: none; color: #9b7bff; font: inherit; font-weight: 600; cursor: pointer; }',
+    '.tile-layer .xpart { display: flex; flex-direction: column; flex: none; border-radius: calc(4px / var(--zoom, 1)); background: color-mix(in srgb, currentColor 6%, transparent); } .tile-layer .xpart > .xrow { background: none; } .tile-layer .xpart.dim { opacity: .5; }',
+    '.tile-layer .xlines { display: flex; flex-direction: column; gap: calc(1px / var(--zoom, 1)); padding: 0 calc(6px / var(--zoom, 1)) calc(4px / var(--zoom, 1)) calc(14px / var(--zoom, 1)); font-size: .9em; opacity: .85; } .tile-layer .xlines span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }',
+    '.tile-layer .xray.logic .xlines { color: #ffb74d; } .tile-layer .xray.data .xlines { color: #4fc3f7; } .tile-layer .xpart.dim .xlines { color: inherit; font-style: italic; }',
+    '.tile-layer .xunit { align-self: flex-start; border: 0; padding: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }',
+    '.tile-layer .xempty { opacity: .6; font-style: italic; padding: calc(6px / var(--zoom, 1)); }',
     '.tile-layer .xadd:hover { background: #7c4dff; color: #fff; border-style: solid; }',
     '.tile-layer .side { position: absolute; top: 0; display: flex; flex-direction: column; gap: calc(6px / var(--zoom, 1)); width: calc(220px / var(--zoom, 1)); pointer-events: auto; }',
     '.tile-layer .side.right { left: calc(100% + 12px / var(--zoom, 1)); } .tile-layer .side.left { right: calc(100% + 12px / var(--zoom, 1)); align-items: flex-end; }',
     '.tile-layer .chip { display: block; max-width: 100%; box-sizing: border-box; padding: calc(3px / var(--zoom, 1)) calc(8px / var(--zoom, 1)); border-radius: calc(999px / var(--zoom, 1)); background: var(--paper, #fff); border: calc(1px / var(--zoom, 1)) solid var(--line, #ccc); color: var(--ink, #111); font: inherit; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }',
     '.tile-layer .chip.outside { border-style: dashed; } .tile-layer .chip.data { border-color: #00897b; } .tile-layer .chip.unit { border-color: #f57c00; }',
     '.tile-layer .chip em { font-style: normal; opacity: .7; margin-left: .4em; }',
-    '.tile-layer .badge { position: absolute; transform: translate(-50%, -50%); background: #f57c00; color: #fff; border-radius: 999px; padding: 0 calc(5px / var(--zoom, 1)); font-size: .9em; }',
-    '.tile-layer .badge.pressed { border: 0; font: inherit; cursor: pointer; pointer-events: auto; }',
     '.leads { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }',
     '.leads path { fill: none; stroke: #f57c00; stroke-width: 3px; }'
 ].join('\n');
@@ -130,6 +133,8 @@ function store(key, value) { try { localStorage.setItem(key, JSON.stringify(valu
 
 let view = VIEWS.includes(stored(VIEW_KEY, 'screens')) ? stored(VIEW_KEY, 'screens') : 'screens';
 const layers = Object.assign({ layout: false, data: false, logic: false }, stored(LAYERS_KEY, {}));
+// One layer at a time: of several stored on, the first stays
+for (const name of LAYERS.filter((each) => layers[each]).slice(1)) layers[name] = false;
 
 // ---- Elements ------------------------------------------------------------------------------------------------------
 
@@ -335,8 +340,11 @@ editor.onHeard((name, payload) => {
     if (name === 'view' && typeof value === 'string') { if (value !== view) setView(value); return; }
     const layer = /^layer(Layout|Data|Logic)$/.exec(name);
     if (layer) {
+        // One layer at a time: the one on turns off, another switches to it
         const key = layer[1].toLowerCase();
-        layers[key] = !layers[key];
+        const on = !layers[key];
+        for (const name of LAYERS) layers[name] = false;
+        layers[key] = on;
         store(LAYERS_KEY, layers);
         showSelector();
         void drawLayers();
@@ -2268,7 +2276,10 @@ async function infoOf(name) {
     return infos.get(name);
 }
 
-/** The focused container of each screen's tile, by the screen's name: its path; the screen's root when none */
+/**
+ * The focused container of each screen's tile, by the screen's name: its path; the screen's root when none. The three
+ * layers share it, so switching layers stays in the same container
+ */
 const focus = new Map();
 
 /** The box at a path of a layout tree, or null */
@@ -2298,11 +2309,47 @@ function xrayButton(className, children, title, onclick) {
     made.addEventListener('click', (event) => { event.stopPropagation(); onclick(); });
     return made;
 }
+
+/**
+ * What the x-ray of a layer shows of a box: its lines (what its handlers run, or what it links), and whether it has
+ * any; a part that could have some and has none is dimmed. Layout shows every box and no lines
+ */
+function xrayOf(kind, box, info) {
+    if (kind === 'logic') {
+        const lines = [
+            ...info.handlers.filter((each) => each.node === box.path).map((each) => ({ text: each.event + ' → ' + commandsText(each.commands) })),
+            ...info.pressed.filter((each) => each.node === box.path).map((each) => ({ text: '⚙ ' + each.unit.slice(each.unit.indexOf('.') + 1), unit: each.unit }))
+        ];
+        return { lines, has: lines.length > 0, could: box.events.length > 0, none: T['views.noHandler'] };
+    }
+    if (kind === 'data') {
+        const lines = box.links.map((link) => ({ text: link.property + (link.writes ? ' ⇄ ' : ' ← ') + link.path }));
+        return { lines, has: lines.length > 0, could: box.takesData, none: T['views.noLink'] };
+    }
+    return { lines: [], has: true, could: true, none: '' };
+}
+/** Whether a box is drawn in a layer: one with something of the layer, or that could have it, or a container holding one */
+function keepFor(kind, box, info) {
+    if (kind === 'layout') return true;
+    const seen = xrayOf(kind, box, info);
+    if (seen.has || (!box.container && seen.could)) return true;
+    return box.container && box.children.some((child) => keepFor(kind, child, info));
+}
+/** A box's lines under its name: each a line of text, a rule that runs on its press a button that opens the rule */
+function xrayLines(seen) {
+    if (!seen.has) return seen.none ? element('div', { className: 'xlines' }, [element('span', { text: seen.none })]) : null;
+    return element('div', { className: 'xlines' }, seen.lines.map((line) => (line.unit
+        ? xrayButton('xunit', [element('span', { text: line.text })], line.text, () => shell.openUnit && shell.openUnit(line.unit))
+        : element('span', { text: line.text, title: line.text }))));
+}
 /** A child in a container's list: a part selects it in the inspector, a container becomes the focus */
-function xrayRow(box, name) {
+function xrayRow(kind, box, name, info) {
     const label = [element('span', { text: box.key }), element('em', { text: box.container ? (box.layout || 'column') : box.component })];
     if (box.container) return xrayButton('xrow in', [...label, element('b', { text: '›' })], box.path, () => focusOn(name, box.path));
-    return xrayButton('xrow', label, box.path, () => shell.inspectPart(box.path));
+    const seen = xrayOf(kind, box, info);
+    const head = xrayButton('xrow', label, box.path, () => shell.inspectPart(box.path));
+    if (kind === 'layout') return head;
+    return element('div', { className: 'xpart' + (seen.has ? '' : ' dim') }, [head, xrayLines(seen)]);
 }
 /** The + of a container: the library opens aimed at it, and the component pressed there is added at its end */
 function xrayAdd(box) {
@@ -2311,33 +2358,41 @@ function xrayAdd(box) {
     add.setAttribute('aria-label', title);
     return add;
 }
-/** A container inside the focus: its key and layout, which focus it, its children a row each, and its + */
-function xrayCard(box, name) {
+/** A container inside the focus: its key and layout, which focus it, its own lines, its children a row each, and its + in Layout */
+function xrayCard(kind, box, name, info) {
     const head = xrayButton('xhead', [element('span', { text: box.key }), element('em', { text: box.layout || 'column' }), element('b', { text: '›' })], box.path, () => focusOn(name, box.path));
-    return element('div', { className: 'xcard', 'data-xray-path': box.path }, [head, element('div', { className: 'xlist' }, box.children.map((child) => xrayRow(child, name))), xrayAdd(box)]);
+    const seen = xrayOf(kind, box, info);
+    const own = kind !== 'layout' && seen.has ? xrayLines(seen) : null;
+    const rows = box.children.filter((child) => keepFor(kind, child, info)).map((child) => xrayRow(kind, child, name, info));
+    return element('div', { className: 'xcard', 'data-xray-path': box.path }, [head, own, element('div', { className: 'xlist' }, rows), kind === 'layout' ? xrayAdd(box) : null]);
 }
 /**
- * The focus of a tile: the containers from the root to it as a breadcrumb, then its children as its layout lays them
- * out (each container a card, each part a row), and its +
+ * The focus of a tile: the containers from the root to it as a breadcrumb, its own lines, then its children as its
+ * layout lays them out (each container a card, each part a row), and its + in Layout
  */
-function xrayFocus(layout, focused, name) {
+function xrayFocus(kind, layout, focused, name, info) {
     const crumbs = trailTo(layout, focused.path).map((box, index, all) => (index === all.length - 1
         ? element('span', { className: 'xcrumb now', text: box.key })
         : xrayButton('xcrumb', [element('span', { text: box.key })], box.path, () => focusOn(name, box.path))));
-    const flow = element('div', { className: 'xflow ' + (focused.layout === 'row' ? 'across' : focused.layout === 'grid' ? 'grid' : 'down') }, focused.children.map((child) => (child.container ? xrayCard(child, name) : xrayRow(child, name))));
-    return element('div', { className: 'xray', 'data-xray-focus': focused.path }, [element('nav', { className: 'xcrumbs' }, crumbs), flow, xrayAdd(focused)]);
+    const seen = xrayOf(kind, focused, info);
+    const own = kind !== 'layout' && seen.has ? xrayLines(seen) : null;
+    const shown = focused.children.filter((child) => keepFor(kind, child, info));
+    const flow = shown.length > 0
+        ? element('div', { className: 'xflow ' + (focused.layout === 'row' ? 'across' : focused.layout === 'grid' ? 'grid' : 'down') }, shown.map((child) => (child.container ? xrayCard(kind, child, name, info) : xrayRow(kind, child, name, info))))
+        : kind === 'layout' ? null : element('div', { className: 'xempty', text: fill(T['views.xrayEmpty'], { part: focused.key }) });
+    return element('div', { className: 'xray ' + kind, 'data-xray-focus': focused.path }, [element('nav', { className: 'xcrumbs' }, crumbs), own, flow, kind === 'layout' ? xrayAdd(focused) : null]);
 }
 /**
- * The Layout layer of a tile as an x-ray: the app dimmed under it, and the focused container's structure over it. On
- * the live tile the focus lies over the container's real box, grown to a size its lists fit in and kept in the tile,
- * the real box outlined; on a preview and for the root it fills the tile
+ * A layer of a tile as an x-ray: the app dimmed under it, and the focused container's structure over it, as the layer
+ * sees it. On the live tile the focus lies over the container's real box, grown to a size its lists fit in and kept in
+ * the tile, the real box outlined; on a preview and for the root it fills the tile
  */
-function drawLayout(layer, tile, info, rects) {
+function drawXray(kind, layer, tile, info, rects) {
     const focused = focusOf(tile.name, info.layout);
     const width = tile.element.offsetWidth || 1;
     const height = tile.element.offsetHeight || 1;
     layer.append(element('div', { className: 'xdim' }));
-    const shown = xrayFocus(info.layout, focused, tile.name);
+    const shown = xrayFocus(kind, info.layout, focused, tile.name, info);
     const rect = focused === info.layout ? null : rects.get(focused.path);
     if (rect) {
         const real = element('div', { className: 'xreal' });
@@ -2355,23 +2410,22 @@ function drawLayout(layer, tile, info, rects) {
 }
 
 async function drawTile(tile, run) {
-    if (view !== 'screens' || !LAYERS.some((name) => layers[name])) return;
+    const kind = LAYERS.find((name) => layers[name]);
+    if (view !== 'screens' || !kind) return;
     const info = await infoOf(tile.name);
     if (!info || run !== drawing) return;
     const layer = element('div', { className: 'tile-layer', 'data-layer-screen': tile.name });
     holder.append(layer);
     drawn.push({ tile, layer, at: '' });
-    const mounted = tile.inspect !== null;
     let rects = new Map();
     const focused = focusOf(tile.name, info.layout);
-    const wanted = [...(layers.layout && focused !== info.layout ? [focused.path] : []), ...(layers.logic ? [...info.handlers.map((handler) => handler.node), ...info.pressed.map((each) => each.node)] : [])];
-    if (mounted && wanted.length > 0) {
-        const answer = await tile.inspect({ paths: [...new Set(wanted)] }).catch(() => undefined);
+    if (tile.inspect !== null && focused !== info.layout) {
+        const answer = await tile.inspect({ paths: [focused.path] }).catch(() => undefined);
         if (run !== drawing) return;
         rects = new Map(((answer && answer.nodes) || []).filter((node) => node.rect).map((node) => [node.path, node.rect]));
     }
-    if (layers.layout) drawLayout(layer, tile, info, rects);
-    if (layers.data && info.paths.length > 0) {
+    drawXray(kind, layer, tile, info, rects);
+    if (kind === 'data' && info.paths.length > 0) {
         layer.append(element('div', { className: 'side right' }, info.paths.map((path) => {
             const marks = (path.reads ? T['views.reads'] : '') + (path.reads && path.writes ? ' · ' : '') + (path.writes ? T['views.writes'] : '');
             const chip = element('button', { type: 'button', className: 'chip data' + (path.outside ? ' outside' : ''), title: path.path }, [document.createTextNode(path.path), element('em', { text: marks })]);
@@ -2379,25 +2433,7 @@ async function drawTile(tile, run) {
             return chip;
         })));
     }
-    if (layers.logic) {
-        for (const handler of info.handlers) {
-            const rect = rects.get(handler.node);
-            if (!rect) continue;
-            const badge = element('span', { className: 'badge', title: handler.event + ' → ' + commandsText(handler.commands), text: '⚡' });
-            Object.assign(badge.style, { left: rect.x + rect.width + 'px', top: rect.y + 'px' });
-            layer.append(badge);
-        }
-        // A part a rule runs on a press of is badged as one with handlers is, a step lower, and opens that rule
-        for (const each of info.pressed) {
-            const rect = rects.get(each.node);
-            if (!rect) continue;
-            const name = each.unit.slice(each.unit.indexOf('.') + 1);
-            const badge = element('button', { type: 'button', className: 'badge pressed', title: fill(T['views.runsWhenPressed'], { part: each.part }) + ' · ' + name, text: '⚙' });
-            badge.setAttribute('aria-label', badge.title);
-            Object.assign(badge.style, { left: rect.x + rect.width + 'px', top: rect.y + 16 + 'px' });
-            badge.addEventListener('click', () => shell.openUnit(each.unit));
-            layer.append(badge);
-        }
+    if (kind === 'logic') {
         const chips = info.units.map((unit) => {
             const chip = element('button', { type: 'button', className: 'chip unit', title: unit.reads.concat(unit.writes).join(', ') }, [document.createTextNode((T['views.unit.' + unit.kind] || unit.kind) + ' ' + unit.name), element('em', { text: T['views.runs.' + unit.runs] })]);
             chip.addEventListener('click', () => { setView('logic'); });

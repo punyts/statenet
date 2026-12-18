@@ -756,6 +756,7 @@ function aimAt(path, key, layout) {
     if (placing) stopPlacing();
     aimed = { path, key, layout };
     if (blockLayer !== 'components') void showLayer('components');
+    else showLibrary();
     shell.showBlocks(true);
     const message = fill(T['inspect.placeInto'], { part: key });
     says(message);
@@ -765,6 +766,7 @@ function letGoOfAim(message) {
     if (!aimed) return false;
     aimed = null;
     placingLine(null);
+    showLibrary();
     if (message !== undefined) says(message);
     return true;
 }
@@ -3109,7 +3111,9 @@ function showLibrary() {
     for (const entry of shown) if (entry.icon && blockIcons[entry.icon]) icons[entry.icon] = blockIcons[entry.icon];
     const rows = Object.fromEntries(shown.map((entry, index) => ['k' + index, { id: 'k' + index, name: entry.block ? entry.block.name : entry.name, title: entry.title, summary: brief(entry.summary), icon: entry.icon || 'box' }]));
     editor.write([{ path: '$.data.components', value: null }, { path: '$.data.components', value: rows }], Object.keys(icons).length > 0 ? icons : undefined);
-    editor.set({ blockLayer, blockGroup: category, blockGroups: layerGroups(), blockHint: T[blockLayer === 'components' ? 'inspector.pick' : 'blocks.hint'] });
+    // Aimed at a container, the library is its components only: no screen, theme, dataset or logic goes inside a block
+    const hint = aimed ? fill(T['inspect.placeIntoHint'], { part: aimed.key }) : T[blockLayer === 'components' ? 'inspector.pick' : 'blocks.hint'];
+    editor.set({ blockLayer, blockGroup: category, blockGroups: layerGroups(), blockHint: hint, blockAimed: aimed !== null });
 }
 
 /** Shows a layer of the Blocks modal, reading its blocks the first time */

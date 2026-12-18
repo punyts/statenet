@@ -4,7 +4,8 @@ import { layoutOf, modesOf, ownerTreeOf, rootOf, screenInfoOf, themeTokensOf, TR
 const SHAPES = {
     panel: { layout: true, properties: {} },
     text: { properties: { _text: { type: 'string', kind: 'content' } } },
-    list: { properties: { items: { type: ['array', 'object'] }, selected: { type: 'string' }, total: { type: 'integer', runtime: true } } },
+    button: { events: ['press'], properties: {} },
+    list: { events: ['select'], properties: { items: { type: ['array', 'object'] }, selected: { type: 'string' }, total: { type: 'integer', runtime: true } } },
     textField: { properties: { value: { type: 'string' }, touched: { type: 'boolean', runtime: true } } }
 };
 
@@ -63,6 +64,18 @@ describe("The editor's views of an app", () => {
         // Assert
         expect(layout?.container).toBe(true);
         expect(layout?.children.map((child) => [child.key, child.container])).toEqual([['empty', true], ['framed', true], ['tip', false]]);
+    });
+
+    it('should give each box the events its component fires, its links and whether it could take data', () => {
+        // Arrange
+        const document = { screens: { home: { root: { component: 'panel', children: { go: { component: 'button' }, tasks: { component: 'list', '<-items': '$.data.tasks' }, name: { component: 'textField', '<-value': '$.data.name', '<-_label': '$.app.label' } } } } } };
+
+        // Act
+        const layout = layoutOf(document, 'home', SHAPES);
+
+        // Assert
+        expect(layout?.children.map((child) => [child.key, child.events, child.takesData])).toEqual([['go', ['press'], false], ['tasks', ['select'], true], ['name', [], true]]);
+        expect(layout?.children[2]?.links).toEqual([{ property: 'value', path: '$.data.name', writes: true }, { property: '_label', path: '$.app.label', writes: false }]);
     });
 
     it('should list the parts of a screen that show records, with the property they take them in and what it holds', () => {
