@@ -1,6 +1,17 @@
 # Changelog
 
 ## Unreleased
+- **A component that arranges its children itself is an x-ray container.** A toolbar, tabs, a menu, an accordion and
+  the other components whose shape takes children (`takesChildren` or `childComponents`) are cards with a + in the
+  Layout layer, their layout named by the component (`LayoutBox.accepts` lists what their children may be). Aimed at
+  one that lists its children's components, the library shows only those. Test: `viewInfo.test.ts` ("should make a
+  component that arranges its children itself a container …").
+- **The inspector's properties are in groups that open and close.** Text, Settings, Options, Look, Motion and
+  interaction, Layout and Place in its parent, each a disclosure; Text and Settings open at first, and what the person
+  opens or closes is kept in the browser for every part. A property's Look or Motion group comes from the editor
+  library (`InspectorComponent.groups`, from the catalog's shared properties and partials). Every property is drawn:
+  the cap of 30 is gone. Test: `reads.test.ts` ("should group the properties a component merged from a shared
+  set …").
 - **The x-ray's rows open their properties and, in Layout, delete.** A ⚙ and a ✕ beside each row, card head and the
   focus (not the screen's root), shown while the pointer is over them: the ⚙ selects the box in the inspector, a
   container included, and the ✕ removes it from its container (`shell.removePart`), unselecting it when it held the

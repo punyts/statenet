@@ -30,6 +30,33 @@ export interface InspectorComponent {
     readonly properties: unknown;
     readonly events: unknown;
     readonly layout: boolean;
+    /**
+     * The inspector group of each property merged from a shared set: `look` for the shared appearance properties (tone,
+     * size, corners…) and paint, `motion` for transform, motion and interaction. A property not named is the
+     * component's own
+     */
+    readonly groups: Readonly<Record<string, 'look' | 'motion'>>;
+}
+
+/** The inspector group of the properties of a shared shape partial, by its name; null keeps them the component's own */
+function partialGroup(name: string): 'look' | 'motion' | null {
+    if (name === 'paint') return 'look';
+    return /^(transform|motion|interaction)/.test(name) ? 'motion' : null;
+}
+
+/** The groups of a component's properties that came from a shared set: its shared properties and the catalog's partials */
+function groupsOf(entry: JsonRecord, partials: unknown, properties: unknown): Record<string, 'look' | 'motion'> {
+    const groups: Record<string, 'look' | 'motion'> = {};
+    if (!isRecord(properties)) return groups;
+    if (isRecord(partials)) {
+        for (const [name, names] of Object.entries(partials)) {
+            const group = partialGroup(name);
+            if (group !== null && Array.isArray(names)) for (const property of names) if (typeof property === 'string' && property in properties) groups[property] = group;
+        }
+    }
+    const shared = entry['shared'];
+    if (Array.isArray(shared)) for (const property of shared) if (typeof property === 'string' && property !== 'hidden' && property in properties) groups[property] = 'look';
+    return groups;
 }
 
 /**
@@ -67,7 +94,7 @@ export function editorLibrary(catalog: EditorLibrary['catalog'], component: (nam
     for (const entry of catalog.components) {
         const view = component(entry.name);
         if (view !== undefined) {
-            components[entry.name] = { name: entry.name, summary: view['summary'], properties: view['properties'], events: view['events'], layout: view['layout'] === true };
+            components[entry.name] = { name: entry.name, summary: view['summary'], properties: view['properties'], events: view['events'], layout: view['layout'] === true, groups: groupsOf(entry, catalog['partials'], view['properties']) };
         }
         for (const code of entry.locales) {
             const texts = overlay(entry.name, code);

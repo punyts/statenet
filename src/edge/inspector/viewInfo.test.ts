@@ -6,7 +6,9 @@ const SHAPES = {
     text: { properties: { _text: { type: 'string', kind: 'content' } } },
     button: { events: ['press'], properties: {} },
     list: { events: ['select'], properties: { items: { type: ['array', 'object'] }, selected: { type: 'string' }, total: { type: 'integer', runtime: true } } },
-    textField: { properties: { value: { type: 'string' }, touched: { type: 'boolean', runtime: true } } }
+    textField: { properties: { value: { type: 'string' }, touched: { type: 'boolean', runtime: true } } },
+    toolbar: { takesChildren: true, properties: {} },
+    menu: { childComponents: ['menuItem', 'divider'], properties: {} }
 };
 
 /** An app with a home screen of a header and a list, a details screen, and logic on both sides */
@@ -64,6 +66,19 @@ describe("The editor's views of an app", () => {
         // Assert
         expect(layout?.container).toBe(true);
         expect(layout?.children.map((child) => [child.key, child.container])).toEqual([['empty', true], ['framed', true], ['tip', false]]);
+    });
+
+    it('should make a component that arranges its children itself a container named by it, with the children it accepts', () => {
+        // Arrange
+        const document = { screens: { home: { root: { component: 'panel', children: { bar: { component: 'toolbar' }, more: { component: 'menu' } } } } } };
+
+        // Act
+        const layout = layoutOf(document, 'home', SHAPES);
+
+        // Assert
+        expect(layout?.children[0]).toMatchObject({ key: 'bar', container: true, layout: 'toolbar', accepts: null });
+        expect(layout?.children[1]).toMatchObject({ key: 'more', container: true, layout: 'menu', accepts: ['menuItem', 'divider'] });
+        expect(layout?.accepts).toBeNull();
     });
 
     it('should give each box the events its component fires, its links and whether it could take data', () => {

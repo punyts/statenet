@@ -2376,7 +2376,7 @@ function xrayRow(kind, box, name, info) {
 /** The + of a container: the library opens aimed at it, and the component pressed there is added at its end */
 function xrayAdd(box) {
     const title = fill(T['views.addToPart'], { part: box.key });
-    const add = xrayButton('xadd', [element('span', { text: '+' })], title, () => shell.placeInto(box.path, box.key, box.layout || 'column'));
+    const add = xrayButton('xadd', [element('span', { text: '+' })], title, () => shell.placeInto(box.path, box.key, box.layout || 'column', box.accepts));
     add.setAttribute('aria-label', title);
     return add;
 }

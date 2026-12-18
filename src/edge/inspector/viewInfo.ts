@@ -50,13 +50,19 @@ export interface LayoutBox {
     /** The node's key in its parent, or the screen's name for its root */
     readonly key: string;
     readonly component: string;
-    /** Its layout type, `column` when it has children and no layout; null for a leaf */
+    /**
+     * Its layout type, `column` when it has children and no layout; the component's name for one that arranges its
+     * children itself (a toolbar, tabs); null for a leaf
+     */
     readonly layout: string | null;
     /**
      * Whether it is a container: it has a layout of its own, or its component's shape lays out children (a panel, a
-     * card, a form), also while it holds none. Any other node is a part of its container, even one with slots
+     * card, a form) or takes children it arranges itself (a toolbar, tabs, a menu), also while it holds none. Any other
+     * node is a part of its container, even one with slots
      */
     readonly container: boolean;
+    /** The components its children may be (an accordion's disclosures, a menu's items); null when any */
+    readonly accepts: readonly string[] | null;
     /** The layout's settings in words, such as "gap md · align center" */
     readonly note: string;
     /** The events its component fires, from its shape: what a handler of it can be on */
@@ -90,6 +96,19 @@ function laysOut(shapes: Shapes, component: unknown): boolean {
     return isRecord(shape) && shape['layout'] === true;
 }
 
+/** The components a component's children may be, from its shape's `childComponents`; null when any */
+function acceptsOf(shapes: Shapes, component: unknown): string[] | null {
+    const shape = typeof component === 'string' ? shapes[component] : undefined;
+    const names = isRecord(shape) ? shape['childComponents'] : undefined;
+    return Array.isArray(names) ? names.filter((name): name is string => typeof name === 'string') : null;
+}
+
+/** Whether a component takes children it arranges itself, with no `layout` (a toolbar, tabs, a menu) */
+function arranges(shapes: Shapes, component: unknown): boolean {
+    const shape = typeof component === 'string' ? shapes[component] : undefined;
+    return isRecord(shape) && shape['layout'] !== true && (shape['takesChildren'] === true || Array.isArray(shape['childComponents']));
+}
+
 /** The events a component fires, from its shape */
 function eventsOf(shapes: Shapes, component: unknown): string[] {
     const shape = typeof component === 'string' ? shapes[component] : undefined;
@@ -107,13 +126,15 @@ function takesData(shapes: Shapes, component: unknown): boolean {
 function boxOf(node: JsonRecord, path: string, key: string, depth: number, shapes: Shapes): LayoutBox {
     const layout = node['layout'];
     const children = [...childrenOf(node).map(([childKey, child]) => ({ child, path: `${path}.children.${childKey}`, key: childKey })), ...slotsOf(node).map(([slot, child]) => ({ child, path: `${path}.${slot}`, key: slot }))];
-    const type = isRecord(layout) && typeof layout['type'] === 'string' ? layout['type'] : children.length > 0 ? 'column' : null;
+    const own = arranges(shapes, node['component']);
+    const type = isRecord(layout) && typeof layout['type'] === 'string' ? layout['type'] : own ? String(node['component']) : children.length > 0 ? 'column' : null;
     return {
         path,
         key,
         component: String(node['component']),
         layout: type,
-        container: isRecord(layout) || laysOut(shapes, node['component']),
+        container: isRecord(layout) || own || laysOut(shapes, node['component']),
+        accepts: acceptsOf(shapes, node['component']),
         note: layoutNote(layout),
         events: eventsOf(shapes, node['component']),
         links: Object.entries(node)

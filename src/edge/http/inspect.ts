@@ -239,6 +239,8 @@ const keptLiterals = new Map();
 const unlinking = new Set();
 /** The fields panel as last drawn, so a control in it can be found to take the focus */
 let drawnFields = null;
+/** The group of each property field drawn, by its index (fieldNames): where focusIn finds it */
+let fieldGroups = [];
 /** The datasets Data's Shows offers, by the index of their options (d<i>) */
 let dataSets = [];
 /** The fields Data's "Each row shows" offers, by the index of their options (r<i>) */
@@ -752,9 +754,9 @@ function followZones(mine) {
  * library is added at its end. A drag from the library, Cancel and Escape let go of it
  */
 let aimed = null;
-function aimAt(path, key, layout) {
+function aimAt(path, key, layout, accepts) {
     if (placing) stopPlacing();
-    aimed = { path, key, layout };
+    aimed = { path, key, layout, accepts: Array.isArray(accepts) ? accepts : null };
     if (blockLayer !== 'components') void showLayer('components');
     else showLibrary();
     shell.showBlocks(true);
@@ -1191,9 +1193,12 @@ function focusIn(name, steps) {
     const at = editor.pathOf('propertyFields');
     if (index < 0 || !at || !editor.command || !drawnFields) return false;
     let node = drawnFields;
-    for (const step of ['f' + index, ...steps]) node = node && node.children ? node.children[step] : undefined;
+    const route = ['g_' + fieldGroups[index], 'f' + index, ...steps];
+    for (const step of route) node = node && node.children ? node.children[step] : undefined;
     if (!node) return false;
-    editor.command(at + '.children.f' + index + steps.map((step) => '.children.' + step).join(''), 'focus');
+    // A field in a closed group is opened to, so the control can take the focus
+    if (!groupOpen(fieldGroups[index])) { groupToggled(fieldGroups[index], true); writeFields(drawnFields); }
+    editor.command(at + route.map((step) => '.children.' + step).join(''), 'focus');
     return true;
 }
 
@@ -2494,15 +2499,19 @@ function fieldsOf(info) {
     const data = dataKind(properties) !== null;
     // What the component keeps while it runs (a field's Touched, Dirty, Score) is not a setting: it is not drawn
     const entries = Object.entries(properties).filter(([name, shape]) => shape && linkDrawn(shape) !== null && !(data && name === 'items'));
-    entries.sort((a, b) => Number(b[1].kind === 'content') - Number(a[1].kind === 'content'));
-    const children = {};
     fieldNames = [];
     screenChoices = [];
     const translating = languagesOf(info);
     translationLanguages = translating.languages;
-    for (const [name, shape] of entries.slice(0, 30)) {
+    const groups = (info.component && info.component.groups) || {};
+    const grouped = {};
+    fieldGroups = [];
+    for (const [name, shape] of entries) {
         const index = fieldNames.length;
         fieldNames.push(name);
+        const group = groupOfProperty(name, shape, groups);
+        fieldGroups.push(group);
+        const children = (grouped[group] ??= {});
         const key = 'f' + index;
         const label = labelFor(name);
         const linked = settings['<-' + name];
@@ -2536,12 +2545,67 @@ function fieldsOf(info) {
         }
         else children[key] = withLink({ component: 'textField', size: 'sm', _label: label, value: typeof value === 'string' ? value : '', ...on }, index, label);
     }
-    // Undo first; then what its events do, a button's press before anything else; then layout and placement, where
-    // they are found without scrolling past the component's own properties; under the properties the events that
-    // have no section yet; the name line last
-    const sections = { ...dataSection(info, scope), ...eventSections(info, scope), ...layoutSections(info) };
-    const title = Object.keys(sections).length === 0 ? {} : { propertiesTitle: { component: 'text', textRole: 'label', _text: T['inspector.properties'] } };
-    return { component: 'panel', padding: 'none', children: { history: historyRow(), ...sections, ...title, ...children, ...moreEventsField(info), ...nameSection(info, scope) } };
+    // Undo first; then the part's texts, what it shows (Data) and what its events do, a button's press before
+    // anything else; then its own settings and options, its look, motion, layout and place, each a group that opens
+    // and closes; under them the events that have no section yet; the name line last
+    const layout = layoutSections(info);
+    const pick = (test) => Object.fromEntries(Object.entries(layout).filter(([key]) => test(key)));
+    return {
+        component: 'panel',
+        padding: 'none',
+        children: {
+            history: historyRow(),
+            ...groupOf('text', grouped.text),
+            ...dataSection(info, scope),
+            ...eventSections(info, scope),
+            ...groupOf('settings', grouped.settings),
+            ...groupOf('options', grouped.options),
+            ...groupOf('look', grouped.look),
+            ...groupOf('motion', grouped.motion),
+            ...groupOf('layout', pick((key) => key === 'layoutType' || key.startsWith('lay'))),
+            ...groupOf('place', pick((key) => key.startsWith('place'))),
+            ...moreEventsField(info),
+            ...nameSection(info, scope)
+        }
+    };
+}
+
+/**
+ * The inspector's group of a property: its texts; then, of the rest, those merged from a shared set (look, motion,
+ * from the library's groups); the component's own switches (options); and its own settings
+ */
+function groupOfProperty(name, shape, groups) {
+    if (name.startsWith('_') || shape.kind === 'content') return 'text';
+    if (groups[name] === 'look' || groups[name] === 'motion') return groups[name];
+    return shape.type === 'boolean' ? 'options' : 'settings';
+}
+
+const GROUP_TITLES = { text: 'inspector.groupText', settings: 'inspector.groupSettings', options: 'inspector.groupOptions', look: 'inspector.groupLook', motion: 'inspector.groupMotion', layout: 'inspector.layout', place: 'inspector.placement' };
+/** The groups open while nothing says otherwise: what is set most often */
+const GROUPS_OPEN = ['text', 'settings'];
+const GROUPS_KEY = 'magnetic.inspectorGroups';
+/** Which groups the person opened or closed, by group, kept in the browser for every part and visit */
+const groupsOpen = (() => {
+    try {
+        const held = JSON.parse(localStorage.getItem(GROUPS_KEY) || '{}');
+        return held && typeof held === 'object' && !Array.isArray(held) ? held : {};
+    } catch { return {}; }
+})();
+function groupOpen(key) {
+    return typeof groupsOpen[key] === 'boolean' ? groupsOpen[key] : GROUPS_OPEN.includes(key);
+}
+/** A toggle of a group's disclosure: kept, so the next part selected shows the same groups open */
+function groupToggled(key, open) {
+    if (!(key in GROUP_TITLES) || groupOpen(key) === open) return;
+    groupsOpen[key] = open;
+    try { localStorage.setItem(GROUPS_KEY, JSON.stringify(groupsOpen)); } catch { /* kept for this visit only */ }
+    if (drawnFields && drawnFields.children && drawnFields.children['g_' + key]) drawnFields.children['g_' + key].open = open;
+}
+
+/** A group of the inspector: a section that opens and closes, keyed g_<group>; none when it would be empty */
+function groupOf(key, children) {
+    if (!children || Object.keys(children).length === 0) return {};
+    return { ['g_' + key]: { component: 'disclosure', '@id': 'grp_' + key, open: groupOpen(key), _title: T[GROUP_TITLES[key]], layout: { type: 'column', gap: 'sm' }, children } };
 }
 
 /** Whether a property of the part is a text it holds that a translation may set (/node lists it in translations) */
@@ -2705,7 +2769,6 @@ function layoutSections(info) {
     const type = layoutTypeOf(info);
     if (type && layouts[type]) {
         const current = info.settings.layout && typeof info.settings.layout === 'object' ? info.settings.layout : {};
-        children.layoutTitle = { component: 'text', textRole: 'label', _text: T['inspector.layout'] };
         children.layoutType = {
             component: 'selectField',
             size: 'sm',
@@ -2723,7 +2786,6 @@ function layoutSections(info) {
     const parent = info.parentLayout;
     if (parent && layouts[parent] && Object.keys(layouts[parent].placement || {}).length > 0) {
         const placement = info.settings.placement && typeof info.settings.placement === 'object' ? info.settings.placement : {};
-        children.placeTitle = { component: 'text', textRole: 'label', _text: T['inspector.placement'] };
         for (const [name, spec] of Object.entries(layouts[parent].placement)) {
             const index = placeFieldNames.length;
             placeFieldNames.push(name);
@@ -3091,7 +3153,11 @@ function libraryPick(name, dragged) {
  * each in its group (a component's category, the first part of a library name)
  */
 function layerEntries() {
-    if (blockLayer === 'components') return library.map((component) => ({ ...component, title: component.name }));
+    if (blockLayer === 'components') {
+        // Aimed at a container that takes only some components (a menu's items), the library is those
+        const fits = aimed && aimed.accepts ? library.filter((component) => aimed.accepts.includes(libraryPick(component.name, false).component)) : library;
+        return fits.map((component) => ({ ...component, title: component.name }));
+    }
     return (blocksOf[blockLayer] || []).map((block) => ({ name: block.title, category: block.group, summary: block.summary, purposes: block.purposes, title: block.title, icon: block.icon, block }));
 }
 
@@ -3394,6 +3460,11 @@ function onPressed(name) {
  */
 function onRaised(report) {
     if (!report || typeof report.id !== 'string') return;
+    const group = /^grp_(\w+)$/.exec(report.id);
+    if (group) {
+        if (report.event === 'toggle') groupToggled(group[1], Boolean(report.value && report.value.open));
+        return;
+    }
     if ((report.event === 'change' || report.event === 'input') && typedBy(focusedControl(), valueOf(report.value))) noteTyped(report.id, valueOf(report.value));
     if (report.event === 'press') { onPressed(report.id); return; }
     if (report.id === 'nameField' && (report.event === 'change' || report.event === 'input')) {
@@ -3612,7 +3683,7 @@ document.addEventListener('keydown', (event) => {
     /** The state path of the part selected, or null: the Code pane opens it (/assets/code.js) */
     shell.selectedPath = () => (selected ? selected.path : null);
     /** A + of the Layout layer: the library opens aimed at the container, and the component pressed goes at its end */
-    shell.placeInto = (path, key, layout) => aimAt(path, key, layout);
+    shell.placeInto = (path, key, layout, accepts) => aimAt(path, key, layout, accepts);
     // The editor writes again what it shows each time it (re)loads
     editor.onReady(() => { showLibrary(); showFeed(); if (selected) showProperties(selected.info); else clearProperties(); });
     try {

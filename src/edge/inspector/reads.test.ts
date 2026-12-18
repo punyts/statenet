@@ -47,7 +47,22 @@ describe('the editor reads', () => {
 
         // Assert
         expect(screens).toMatchObject({ revision: 7, start: 'home' });
-        expect(file.components['text']).toEqual({ name: 'text', summary: 'Text', properties: {}, events: {}, layout: false });
+        expect(file.components['text']).toEqual({ name: 'text', summary: 'Text', properties: {}, events: {}, layout: false, groups: {} });
         expect(file.overlays['de']).toEqual({ text: { de: { hello: 'de' } } });
+    });
+
+    it('should group the properties a component merged from a shared set: the shared ones and paint as look, transform and motion as motion', () => {
+        // Arrange
+        const catalog = {
+            components: [{ name: 'circle', locales: [], shape: {}, shared: ['tone', 'hidden'] }],
+            partials: { paint: ['fill'], transform: ['x'], motion: ['animate'], strip: ['scrollButtons'] }
+        };
+        const properties = { r: {}, fill: {}, x: {}, animate: {}, tone: {}, hidden: {}, scrollButtons: {} };
+
+        // Act
+        const file = editorLibrary(catalog, () => ({ summary: 'Circle', properties, events: [] }), () => undefined);
+
+        // Assert
+        expect(file.components['circle']?.groups).toEqual({ fill: 'look', x: 'motion', animate: 'motion', tone: 'look' });
     });
 });
