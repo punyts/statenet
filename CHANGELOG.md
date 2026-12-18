@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **The Boxes layer shows the real layout of the live app.** A fourth layer on the rail outlines every node at its measured
+  box (`inspect`): containers dashed with a tag of their key, layout and settings, parts thin with their tag on hover. The
+  pointer over a box shades the padding and the gaps between children of its container, and its own when it is one; a
+  press selects it in the inspector. The agent is told the Layout context for it. Checked in the editor
+  (`docs/design/editor-boxes-layer.md`).
 - **Fix: the x-ray's + is centred in its circle.** It is a plus drawn as two strokes (`plusMark`), not a text "+", which sat
   on the font's baseline off the centre. Checked in the editor.
 - **An x-ray card's children sit inside it, and the screen has a ⚙.** A card's head stands over a rule and its children

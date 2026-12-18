@@ -98,6 +98,7 @@ export const EDITOR_HEARING: Hearing = {
     'layerLayout.press': { name: 'layerLayout' },
     'layerData.press': { name: 'layerData' },
     'layerLogic.press': { name: 'layerLogic' },
+    'layerBoxes.press': { name: 'layerBoxes' },
     'library.press': { name: 'library' },
     'screensPanel.press': { name: 'screensPanel' },
     'connectionsPanel.press': { name: 'connectionsPanel' },
@@ -108,6 +109,7 @@ export const EDITOR_HEARING: Hearing = {
     'layerLayoutTop.press': { name: 'layerLayout' },
     'layerDataTop.press': { name: 'layerData' },
     'layerLogicTop.press': { name: 'layerLogic' },
+    'layerBoxesTop.press': { name: 'layerBoxes' },
     'libraryTop.press': { name: 'library' },
     'screensPanelTop.press': { name: 'screensPanel' },
     'connectionsPanelTop.press': { name: 'connectionsPanel' },
@@ -268,11 +270,11 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     // off, the accent while on, the ink while off (the page writes the looks with the tool, the layers and the panels)
     rail: [
         { op: 'set', field: 'tool', type: 'string', default: 'use' },
-        { op: 'set', field: 'layers', type: 'object', default: { layout: false, data: false, logic: false } },
+        { op: 'set', field: 'layers', type: 'object', default: { layout: false, data: false, logic: false, boxes: false } },
         { op: 'set', field: 'toolLook', type: 'object', default: { use: 'solid', move: 'ghost', select: 'ghost' } },
         { op: 'set', field: 'toolTone', type: 'object', default: { use: 'accent', move: 'neutral', select: 'neutral' } },
-        { op: 'set', field: 'layerLook', type: 'object', default: { layout: 'ghost', data: 'ghost', logic: 'ghost' } },
-        { op: 'set', field: 'layerTone', type: 'object', default: { layout: 'neutral', data: 'neutral', logic: 'neutral' } },
+        { op: 'set', field: 'layerLook', type: 'object', default: { layout: 'ghost', data: 'ghost', logic: 'ghost', boxes: 'ghost' } },
+        { op: 'set', field: 'layerTone', type: 'object', default: { layout: 'neutral', data: 'neutral', logic: 'neutral', boxes: 'neutral' } },
         ...['library', 'screens', 'connections', 'shared'].flatMap((panel) => [
             { op: 'set', field: `${panel}Look`, type: 'string', default: 'ghost' },
             { op: 'set', field: `${panel}Tone`, type: 'string', default: 'neutral' }

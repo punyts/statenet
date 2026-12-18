@@ -102,6 +102,14 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
             'layerLogic.tone',
             'layerLogicTop.tone'
         ],
+        '$.data.rail.layerLook.boxes': [
+            'layerBoxes.variant',
+            'layerBoxesTop.variant'
+        ],
+        '$.data.rail.layerTone.boxes': [
+            'layerBoxes.tone',
+            'layerBoxesTop.tone'
+        ],
         '$.data.canvas.notScreensView': [
             'toolsPart.hidden',
             'linePart.hidden',

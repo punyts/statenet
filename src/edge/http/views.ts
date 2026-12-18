@@ -65,6 +65,15 @@ export const VIEWS_LAYERS_CSS = [
     '.views-layer[hidden] { display: none; }',
     '.tile-layer { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; font: calc(12px / var(--zoom, 1)) system-ui, sans-serif; }',
     '.tile-layer .xdim { position: absolute; inset: 0; background: rgba(12, 12, 20, .55); }',
+    '.tile-layer .xbox { position: absolute; box-sizing: border-box; overflow: hidden; border: calc(1px / var(--zoom, 1)) solid rgba(124, 77, 255, .45); pointer-events: auto; cursor: pointer; }',
+    '.tile-layer .xbox.holds { border: calc(1.5px / var(--zoom, 1)) dashed #7c4dff; }',
+    '.tile-layer .xbox.hot { border: calc(2px / var(--zoom, 1)) solid #9b7bff; background: rgba(124, 77, 255, .08); }',
+    '.tile-layer .xtag { position: absolute; left: 0; top: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 calc(4px / var(--zoom, 1)); background: #7c4dff; color: #fff; font-size: calc(10px / var(--zoom, 1)); line-height: 1.5; border-bottom-right-radius: calc(4px / var(--zoom, 1)); display: none; z-index: 1; }',
+    '.tile-layer .xbox.holds > .xtag, .tile-layer .xbox.hot > .xtag { display: block; } .tile-layer .xbox.hot > .xtag { background: #9b7bff; z-index: 2; }',
+    '.tile-layer .xpad, .tile-layer .xgap { position: absolute; pointer-events: none; display: none; }',
+    '.tile-layer .xpad { box-shadow: 0 0 0 100vmax rgba(110, 200, 120, .28); }',
+    '.tile-layer .xgap { background: repeating-linear-gradient(45deg, rgba(124, 77, 255, .35) 0 calc(3px / var(--zoom, 1)), transparent 0 calc(6px / var(--zoom, 1))); }',
+    '.tile-layer .xbox.hot > .xpad, .tile-layer .xbox.around > .xpad, .tile-layer .xbox.hot > .xgap, .tile-layer .xbox.around > .xgap { display: block; }',
     '.tile-layer .xreal { position: absolute; border: calc(1.5px / var(--zoom, 1)) dashed #7c4dff; border-radius: calc(4px / var(--zoom, 1)); }',
     '.tile-layer .xray { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; gap: calc(6px / var(--zoom, 1)); padding: calc(8px / var(--zoom, 1)); border: calc(1.5px / var(--zoom, 1)) solid #7c4dff; border-radius: calc(8px / var(--zoom, 1)); background: color-mix(in srgb, var(--paper, #1b1b22) 92%, transparent); color: var(--ink, #eee); overflow: auto; pointer-events: auto; }',
     '.tile-layer .xcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: calc(2px / var(--zoom, 1)); flex: none; }',
@@ -118,7 +127,7 @@ const VIEWS = ['screens', 'statenet', 'theme', 'logic', 'locale'];
 const PAGE_VIEWS = ['theme', 'logic', 'locale'];
 const PAGE_OWN = { theme: THEME_OWN, logic: LOGIC_OWN, locale: LOCALE_OWN };
 const PAGE_HEARING = { theme: themeHearing, logic: logicHearing, locale: localeHearing };
-const LAYERS = ['layout', 'data', 'logic'];
+const LAYERS = ['layout', 'data', 'logic', 'boxes'];
 const VIEW_KEY = 'magnetic.editorView.' + appId;
 const LAYERS_KEY = 'magnetic.layers';
 const UNIT_KINDS = { machines: 'machine', rules: 'rule', tables: 'table', computes: 'compute', effects: 'effect' };
@@ -137,7 +146,7 @@ function stored(key, fallback) { try { const value = localStorage.getItem(key); 
 function store(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage may be blocked */ } }
 
 let view = VIEWS.includes(stored(VIEW_KEY, 'screens')) ? stored(VIEW_KEY, 'screens') : 'screens';
-const layers = Object.assign({ layout: false, data: false, logic: false }, stored(LAYERS_KEY, {}));
+const layers = Object.assign({ layout: false, data: false, logic: false, boxes: false }, stored(LAYERS_KEY, {}));
 // One layer at a time: of several stored on, the first stays
 for (const name of LAYERS.filter((each) => layers[each]).slice(1)) layers[name] = false;
 
@@ -275,7 +284,8 @@ function contextOf() {
     if (view === 'statenet') return ['data'];
     if (view === 'logic') return ['logic'];
     if (view === 'locale') return ['locale'];
-    return ['screens', ...LAYERS.filter((name) => layers[name])];
+    // Boxes shows the layout as laid out: the agent is told the Layout context for it
+    return ['screens', ...new Set(LAYERS.filter((name) => layers[name]).map((name) => (name === 'boxes' ? 'layout' : name)))];
 }
 shell.contextOf = contextOf;
 shell.showView = (name) => setView(name);
@@ -343,7 +353,7 @@ editor.onHeard((name, payload) => {
     const value = payload && typeof payload === 'object' && 'value' in payload ? payload.value : payload;
     // The selector echoes a view set from here: only a different view is a change
     if (name === 'view' && typeof value === 'string') { if (value !== view) setView(value); return; }
-    const layer = /^layer(Layout|Data|Logic)$/.exec(name);
+    const layer = /^layer(Layout|Data|Logic|Boxes)$/.exec(name);
     if (layer) {
         // One layer at a time: the one on turns off, another switches to it
         const key = layer[1].toLowerCase();
@@ -2449,6 +2459,74 @@ function drawXray(kind, layer, tile, info, rects) {
     layer.append(shown);
 }
 
+/** Every path of a screen's layout tree, the root first */
+function pathsOf(box, out = []) {
+    out.push(box.path);
+    for (const child of box.children) pathsOf(child, out);
+    return out;
+}
+/** Puts an element at a box in the tile's pixels, or at one relative to another box */
+function placeAt(made, rect, from) {
+    const x = from ? rect.x - from.x : rect.x;
+    const y = from ? rect.y - from.y : rect.y;
+    Object.assign(made.style, { left: x + 'px', top: y + 'px', width: Math.max(0, rect.width) + 'px', height: Math.max(0, rect.height) + 'px' });
+}
+/**
+ * The space a container leaves, drawn in its box: its padding, as a content box whose shadow fills the rest of the box,
+ * and the gaps between its children laid in a row or a column, each where two children that follow each other meet
+ */
+function shadeSpace(made, node) {
+    if (!node.area) return;
+    const pad = element('div', { className: 'xpad' });
+    placeAt(pad, node.area.rect, node.rect);
+    made.append(pad);
+    const flow = node.area.flow;
+    if (flow !== 'row' && flow !== 'column') return;
+    const across = flow === 'row';
+    const kids = node.children.map((child) => child.rect).filter((rect) => rect && rect.width > 0 && rect.height > 0)
+        .sort((a, b) => (across ? a.x - b.x : a.y - b.y));
+    for (let index = 1; index < kids.length; index++) {
+        const before = kids[index - 1];
+        const after = kids[index];
+        const start = across ? before.x + before.width : before.y + before.height;
+        const end = across ? after.x : after.y;
+        if (end - start < 1) continue;
+        const gap = element('div', { className: 'xgap' });
+        const content = node.area.rect;
+        placeAt(gap, across
+            ? { x: start, y: content.y, width: end - start, height: content.height }
+            : { x: content.x, y: start, width: content.width, height: end - start }, node.rect);
+        made.append(gap);
+    }
+}
+/**
+ * The Boxes layer of the live tile: every node outlined at its real box, a container dashed with its tag (key, layout
+ * and settings) and a part thin with its tag shown on hover. The pointer over a box lights it and shades the padding and
+ * gaps of the container holding it, and its own when it is a container; a press selects it in the inspector
+ */
+function drawBoxes(layer, info, nodes) {
+    const measured = new Map(nodes.filter((node) => node.rect).map((node) => [node.path, node]));
+    const drawnBoxes = new Map();
+    const walk = (box, parent) => {
+        const node = measured.get(box.path);
+        if (node && (node.rect.width > 0 || node.rect.height > 0)) {
+            const kind = box.container ? (box.layout || 'column') : box.component;
+            const tag = box.key + ' · ' + kind + (box.container && box.note ? ' · ' + box.note : '');
+            const made = element('div', { className: 'xbox' + (box.container ? ' holds' : ''), 'data-box-path': box.path, title: tag }, [element('span', { className: 'xtag', text: tag })]);
+            placeAt(made, node.rect);
+            if (box.container) shadeSpace(made, node);
+            const holder = parent ? drawnBoxes.get(parent.path) : null;
+            made.addEventListener('pointerenter', () => { made.classList.add('hot'); if (holder) holder.classList.add('around'); });
+            made.addEventListener('pointerleave', () => { made.classList.remove('hot'); if (holder) holder.classList.remove('around'); });
+            made.addEventListener('click', (event) => { event.stopPropagation(); shell.inspectPart(box.path); });
+            drawnBoxes.set(box.path, made);
+            layer.append(made);
+        }
+        for (const child of box.children) walk(child, box);
+    };
+    walk(info.layout, null);
+}
+
 async function drawTile(tile, run) {
     const kind = LAYERS.find((name) => layers[name]);
     if (view !== 'screens' || !kind) return;
@@ -2457,6 +2535,14 @@ async function drawTile(tile, run) {
     const layer = element('div', { className: 'tile-layer', 'data-layer-screen': tile.name });
     holder.append(layer);
     drawn.push({ tile, layer, at: '' });
+    if (kind === 'boxes') {
+        // Only the live tile is measured; a preview shows no boxes
+        if (tile.inspect === null) return;
+        const answer = await tile.inspect({ paths: pathsOf(info.layout) }).catch(() => undefined);
+        if (run !== drawing) return;
+        drawBoxes(layer, info, (answer && answer.nodes) || []);
+        return;
+    }
     let rects = new Map();
     const focused = focusOf(tile.name, info.layout);
     if (tile.inspect !== null && focused !== info.layout) {
