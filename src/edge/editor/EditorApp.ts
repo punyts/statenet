@@ -338,6 +338,8 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'themesRead', type: 'object', default: {} },
         { op: 'set', field: 'themesRows', type: 'any', default: [] },
         { op: 'set', field: 'themesShownOptions', type: 'object', default: {} },
+        // the mode the screens show, the edited app's own and apart from the editor's: system follows the editor's setting
+        { op: 'set', field: 'themesShownMode', type: 'string', default: 'system' },
         { op: 'set', field: 'themesWrite', type: 'object', default: { error: { reason: '' } } },
         { op: 'set', field: 'themesOpen', type: 'boolean', default: false }
     ]

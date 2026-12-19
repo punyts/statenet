@@ -939,6 +939,8 @@ async function choose(change) {
 // The person's settings changed (here, on another page or another device): the editor and the app show the new look,
 // and the Appearance sheet the persona this device uses among the person's personas ('-' for the base settings)
 let personaNow = '-';
+/** The mode the screens show (the Themes panel's): system follows the person's mode, light or dark wins over it */
+let screensMode = 'system';
 /**
  * The look in use, which the Appearance sheet's menus show (the appearance record): the editor's own $.theme.active
  * and $.locale are not set while a setting is the system's, and the editor runs in the app's language
@@ -959,7 +961,9 @@ window.addEventListener('magnetic:settings', (event) => {
     const changed = detail.changed;
     if (Object.keys(changed).length === 0) return;
     if (panel) panel.view(changed);
-    host.view(changed);
+    // a mode the Themes panel chose for the screens wins over the person's there
+    const { mode, ...rest } = changed;
+    host.view(screensMode === 'system' ? changed : rest);
 });
 
 heardListeners.push((name, payload) => {
@@ -1526,6 +1530,11 @@ changeListeners.push((change) => {
         if (sharedOpen) showSharedPanel(false);
     }
     if (change.path === FIELDS.themesShownName && typeof change.value === 'string' && change.value !== '' && host && host.view) host.view({ theme: change.value });
+    // The mode the screens show, apart from the editor's: system gives them the person's mode again
+    if (change.path === FIELDS.themesShownMode && typeof change.value === 'string' && change.value !== '' && host && host.view) {
+        screensMode = change.value;
+        host.view({ mode: screensMode === 'system' ? document.documentElement.dataset.mode || 'system' : screensMode });
+    }
 });
 // Each load of the live app (the first, and one a change of the app's document needs) says again what it shows
 window.addEventListener('stateui:ready', readShownIn);
