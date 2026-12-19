@@ -10,7 +10,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
             'size.hidden',
             'frame.hidden',
             'turn.hidden',
-            'codeMode.hidden',
             'views.hidden'
         ],
         '$.data.rail.toolLook.use': [
@@ -354,35 +353,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
     'magnetic-theme': {
         '$.data.theme.noBack': [
             'back.hidden'
-        ],
-        '$.data.theme.noTheme': [
-            'choose.hidden',
-            'specimensPart.hidden',
-            'tokensPart.hidden'
-        ],
-        '$.data.theme.noDefault': [
-            'makeDefault.hidden'
-        ],
-        '$.data.theme.noClone': [
-            'clone.hidden'
-        ],
-        '$.data.theme.noRemove': [
-            'remove.hidden'
-        ],
-        '$.data.theme.noOthers': [
-            'add.hidden'
-        ],
-        '$.data.theme.noRefusal': [
-            'refused.hidden'
-        ],
-        '$.data.theme.refusalOpen': [
-            'refused.open'
-        ],
-        '$.data.theme.hasTheme': [
-            'nonePart.hidden'
-        ],
-        '$.data.theme.notShared': [
-            'sharedPart.hidden'
         ]
     },
     'magnetic-logic': {

@@ -41,7 +41,7 @@ export interface ThemeFacetChoice {
     readonly title: string;
 }
 
-/** The theme org's facets, by kind and then name. A facet taken from a preset (`universal.shape.nightOwl`) is titled as its preset is */
+/** The theme org's facets, by kind and then name. A facet taken from a preset (`universal.typography.nightOwl`) is titled as its preset is */
 export function themeFacetChoices(): readonly ThemeFacetChoice[] {
     const presets = new Map(themePresetChoices().map((preset) => [preset.name, preset.title]));
     return themeOrgPresets()
@@ -52,25 +52,9 @@ export function themeFacetChoices(): readonly ThemeFacetChoice[] {
         });
 }
 
-/**
- * What the page script hears of the Theme view (src/http/raised.ts): a token's value cell sends its row with the new
- * value in the field of its column, and the preset and the new theme's name are kept as they change, for Create and Clone
- */
+/** What the page script hears of the Theme view: only Back, to Statenet; the page reads and writes through its own logic */
 export const THEME_HEARING: Hearing = {
-    'back.press': { name: 'back' },
-    'choose.change': { name: 'choose' },
-    'makeDefault.press': { name: 'default' },
-    'clone.press': { name: 'clone' },
-    'cloneShared.press': { name: 'clone' },
-    'remove.press': { name: 'remove' },
-    'add.change': { name: 'add' },
-    'newName.change': { keep: '$.data.theme.newName' },
-    'preset.change': { keep: '$.data.theme.preset' },
-    'create.press': { name: 'create', from: '$.data.theme.preset' },
-    'editAll.press': { name: 'editAll' },
-    'refused.close': { name: 'dismiss' },
-    ...Object.fromEntries(PAGE_FACET_KINDS.map((kind) => [`${kind}Facet.change`, { name: `${kind}Facet` }])),
-    ...Object.fromEntries(['all', ...THEME_MODES].map((column) => [`${column}Value.change`, { name: 'token', from: 'row', merge: column }]))
+    'back.press': { name: 'back' }
 };
 
 /** The Theme view's contract with `views.ts` */

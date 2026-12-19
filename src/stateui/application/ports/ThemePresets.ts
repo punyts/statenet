@@ -1,4 +1,4 @@
-import type { ThemePart } from '@punyts/stateui-app/core';
+import type { FacetedTheme, ThemePart } from '@punyts/stateui-app/core';
 
 /**
  * A theme of the theme org (owner 5) as a preset to start from: its short name (the last segment of its part name,
@@ -25,6 +25,8 @@ export interface ThemeFacetSummary {
     readonly address: string;
     readonly kind: string;
     readonly summary: string;
+    /** Its body: the tokens and mode overlays it sets */
+    readonly theme: FacetedTheme;
 }
 
 /** The theme org's themes as presets (docs/design/shared-themes.md), in the org's order, and its facets */

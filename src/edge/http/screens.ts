@@ -257,7 +257,7 @@ function mostInView() {
 function tiles() {
     const [width, height] = shell.canvas.size();
     if (screens.length === 0) {
-        return [{ id: '-add', app: appId, title: T['screens.addFirst'], note: '', live: false, active: false, width, height, measure: [], noBoxes: true, noInspect: true, marks: [], xray: '', focus: '', noXray: true, overlayZoom: 1, drop: {}, dropAt: '', viewBox: { x: 0, y: 0, width, height }, column: lane(0), row: 0, add: true, noAdd: false, noHead: true, noMore: true, noClose: true, moreLabel: '', closeLabel: '' }];
+        return [{ id: '-add', app: appId, title: T['screens.addFirst'], note: '', live: false, active: false, width, height, measure: [], noBoxes: true, noInspect: true, marks: [], xray: '', focus: '', noXray: true, overlayZoom: 1, drop: {}, dropAt: '', viewBox: { x: 0, y: 0, width, height }, column: lane(0), row: 0, add: true, noAdd: false, noHead: true, noCode: true, mode: 'preview', noMore: true, noClose: true, moreLabel: '', closeLabel: '' }];
     }
     return screens.map((screen, index) => {
         const live = isLive(screen.name);
@@ -297,6 +297,9 @@ function tiles() {
             add: false,
             noAdd: true,
             noHead: names,
+            // Preview and Code are the live card's: Code shows the part this screen is
+            noCode: !live || names,
+            mode: live && window.magneticCode && window.magneticCode.mode() === 'code' ? 'code' : 'preview',
             noMore: !names,
             noClose: !(names && selected === screen.name),
             moreLabel: fill(T['screens.more'], { name: screen.title }),
@@ -805,6 +808,15 @@ async function onBoard(name, payload) {
     switch (name) {
         case 'press': { const screen = screenOf(payload); if (screen) press(screen); return; }
         case 'menu': { const screen = screenOf(payload); if (screen) openMenu(screen); return; }
+        // the live card's Preview and Code: Code opens the part this screen is (code.js)
+        case 'codeMode': {
+            const code = window.magneticCode;
+            const value = valueOf(payload);
+            if (code && value === 'code' && code.mode() !== 'code') await code.enter();
+            else if (code && value === 'preview' && code.mode() !== 'preview') code.leave();
+            draw();
+            return;
+        }
         case 'deselect': deselect(); return;
         case 'canvas': deselect(); return;
         // Space pressed and released on the canvas, whose own bindings set its hand: the inspector's shield lets presses through meanwhile
@@ -966,7 +978,7 @@ function panBy(dx, dy) {
 }
 
 /** What /assets/views.js and /assets/inspect.js ask of the screens */
-window.magneticScreens = { choose: (name) => choose(name), current: () => current, liveApp, cards, panBy, settle: () => settle(), markSelected, placing };
+window.magneticScreens = { choose: (name) => choose(name), current: () => current, redraw: () => draw(), liveApp, cards, panBy, settle: () => settle(), markSelected, placing };
 
 if (shell && editor && host) {
     editor.onHeard((name, payload) => void onHeard(name, payload));

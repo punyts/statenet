@@ -43,6 +43,13 @@ export interface PageStatus {
     readonly newer: boolean;
 }
 
+/** A page copied into a workspace: its app's id and revision, and the parts the copy made beside it */
+export interface MadePage {
+    readonly id: string;
+    readonly revision: number;
+    readonly parts: readonly { readonly kind: string; readonly name: string }[];
+}
+
 /** A part as a publish keeps it: what `copyAppParts` needs to make it again */
 interface KeptPart {
     readonly id: string;
@@ -253,14 +260,14 @@ export class SeedPages implements PageSource {
     }
 
     /** Copies Magnetic's version of a page into a workspace (a person's own editor): the published edit, else the seed's */
-    async make(name: string, services: StateUiServices): Promise<{ id: string; revision: number }> {
+    async make(name: string, services: StateUiServices): Promise<MadePage> {
         const published = await this.published(name);
-        const copy = async (from: Parameters<typeof copyAppParts>[0], id: string): Promise<{ id: string; revision: number }> => {
+        const copy = async (from: Parameters<typeof copyAppParts>[0], id: string): Promise<MadePage> => {
             const copied = await copyAppParts(from, services.parts, id, { name });
             if (copied.kind !== 'copied') throw new Error(`The page ${name} could not be copied: ${copied.kind === 'failed' ? copied.reason : 'not found'}`);
-            return { id: copied.app.id, revision: copied.app.revision };
+            return { id: copied.app.id, revision: copied.app.revision, parts: copied.parts.map((part) => ({ kind: part.kind, name: part.name })) };
         };
-        let made: { id: string; revision: number };
+        let made: MadePage;
         if (published !== undefined && published.parts.length > 0) made = await copy(memoryParts([...published.parts]), (published.parts[0] as KeptPart).id);
         else {
             const { services: system, release } = await this.system();

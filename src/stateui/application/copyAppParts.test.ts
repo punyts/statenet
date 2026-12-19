@@ -75,6 +75,24 @@ describe('copyAppParts', () => {
         expect((await target.findByName('themes', 'brand'))?.body).toEqual({ tokens: {} });
     });
 
+    it('should reuse an earlier numbered copy with the same body rather than copy the part again', async () => {
+        // Arrange
+        const { parts, appId } = await source();
+        const target = new InMemoryUiPartRepository();
+        await target.create({ kind: 'themes', name: 'brand', body: body<'themes'>({ tokens: {} }) });
+        await target.create({ kind: 'themes', name: 'brand-3', body: BRAND });
+
+        // Act
+        const again = await copyAppParts(parts, target, appId);
+
+        // Assert
+        expect(again.kind).toBe('copied');
+        if (again.kind !== 'copied') return;
+        expect(again.parts.some((part) => part.kind === 'themes')).toBe(false);
+        expect((again.app.body as unknown as { uses: { themes: string[] } }).uses.themes).toEqual(['brand-3']);
+        expect((await target.list('themes')).map((theme) => theme.name).sort()).toEqual(['brand', 'brand-3']);
+    });
+
     it('should copy a linked part as its link, never as the release it reads', async () => {
         // Arrange
         const { parts, appId } = await source();

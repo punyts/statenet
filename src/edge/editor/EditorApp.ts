@@ -83,7 +83,7 @@ export const EDITOR_HEARING: Hearing = {
     'frame.change': { name: 'frame' },
     'frameTop.change': { name: 'frame' },
     'views.change': { name: 'view' },
-    'codeMode.change': { name: 'codeMode' },
+    'codePreview.press': { name: 'codeMode', send: 'preview' },
     'codePart.change': { name: 'codePart' },
     'codeShown.change': { name: 'codeShown' },
     'codeFormat.press': { name: 'codeFormat' },
@@ -330,7 +330,17 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'propertiesTyped', type: 'object', default: {} }
     ],
     // The Shared data panel: the same for the datasets shared with the workspace
-    sharedPanel: [...texts('sharedStatus'), ...flags('noSharedStatus', 'cannotManageData')]
+    sharedPanel: [...texts('sharedStatus'), ...flags('noSharedStatus', 'cannotManageData')],
+    // The Themes panel: its reads and writes are the editor page's own logic; the page script writes its app
+    themesPanel: [
+        ...texts('themesApp', 'themesShown', 'themesShownName', 'themesShownKey', 'themesToggle', 'themesDefault'),
+        { op: 'set', field: 'themesStale', type: 'number', default: 0 },
+        { op: 'set', field: 'themesRead', type: 'object', default: {} },
+        { op: 'set', field: 'themesRows', type: 'any', default: [] },
+        { op: 'set', field: 'themesShownOptions', type: 'object', default: {} },
+        { op: 'set', field: 'themesWrite', type: 'object', default: { error: { reason: '' } } },
+        { op: 'set', field: 'themesOpen', type: 'boolean', default: false }
+    ]
 };
 
 /** The model of a namespace of the editor's data */

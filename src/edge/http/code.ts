@@ -3,7 +3,7 @@ import { SCRIPT_TEXTS } from './text.js';
 /**
  * `/assets/code.js`: the editor's Code mode (docs/design/magnetic-code-mode.md), after `/assets/views.js`.
  *
- * The Preview/Code switch at the top right (heard as `codeMode`) shows the Code pane over the area the panels leave. The
+ * The Preview/Code switch on the live screen's card (screens.js calls enter and leave) shows the Code pane over the area the panels leave. The
  * pane lists the app's parts (`GET /edit/<id>/views/code`): its screens, its app node, its own logic, and the modules,
  * themes and models it uses. Entering Code mode opens the part the view is about: the inspector's selection (its node
  * at the cursor), else the screen worked on, the theme chosen in the Theme view, or the app's logic in the Logic view.
@@ -148,6 +148,8 @@ function defaultPlace(listed) {
 async function enter() {
     mode = 'code';
     editor.set({ codeMode: 'code', codeHidden: false });
+    // the live screen card's switch shows the mode (screens.js)
+    if (window.magneticScreens) window.magneticScreens.redraw();
     let listed;
     try { listed = await listParts(); } catch (error) { says(error.message); return; }
     const place = defaultPlace(listed);
@@ -159,6 +161,7 @@ async function enter() {
 function leave() {
     mode = 'preview';
     editor.set({ codeMode: 'preview', codeHidden: true });
+    if (window.magneticScreens) window.magneticScreens.redraw();
     const node = nodePathOf(open, cursor);
     const selected = shell.selectedPath ? shell.selectedPath() : null;
     if (node && node !== selected && shell.inspectPart && shown === 'stored') shell.inspectPart(node);

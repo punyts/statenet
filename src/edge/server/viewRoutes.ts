@@ -8,21 +8,22 @@ import { CallRefused } from '../connections/guard.js';
 import { isKeptView, keptPlaceOf } from '../editor/EditorViews.js';
 import type { EditorViews } from '../editor/EditorViews.js';
 import { LOGIC_GROUPS as GROUPS } from '../logic/LogicPage.js';
-import { PAGE_FACET_KINDS, THEME_DEFAULT_PRESET, themeFacetChoices, themePresetChoices } from '../theme/ThemePage.js';
+import { THEME_DEFAULT_PRESET, themeFacetChoices, themePresetChoices } from '../theme/ThemePage.js';
 import { screenInfoOf, unitFailures, unitsOf } from '@punyts/stateui-app/document';
-import { ownerTreeOf, themeTokensOf } from '../inspector/viewInfo.js';
+import { ownerTreeOf } from '../inspector/viewInfo.js';
 import type { GraphConnection, PartHeaderView, StatenetInput, ThemeBody } from '../inspector/viewInfo.js';
 import { heldContent, logicDataProblems, scopePartsFor } from '@punyts/stateui-app/document';
 import type { Shapes } from '@punyts/stateui-app/document';
 import { DEFAULT_LOCALE, isLanguageCode } from '@punyts/stateui-app/core';
 import { APP_TREE, localeInfo, overlayPaths } from '@punyts/stateui-app/document';
-import { FACET_KINDS, isFacetKind, namedFacets, resolveModel, resolveTheme } from '@punyts/stateui-app/core';
+import { FACET_KINDS, facetOfPath, isFacetKind, namedFacets, resolveModel, resolveTheme } from '@punyts/stateui-app/core';
 import type { FacetedTheme } from '@punyts/stateui-app/core';
 import { CodeRefusal, MOST_OPERATIONS, batches, codePath, componentsOf, logicOperations as logicCodeOperations, modelOperations, sameJson, themeOperations, treeOperations } from './codeDiff.js';
 import type { LocaleLibrary } from '@punyts/stateui-app/document';
 import { bindingOfSample, fieldsFill, freeName, isLibraryLayer, LAYER_ICONS, libraryBlocks, themeBlocks } from './blocks.js';
 import type { Block } from './blocks.js';
 import { themeOrgPresets } from '../../stateui/infrastructure/ThemeOrgPresets.js';
+import { themeLayerParts } from '../theme/themeLayers.js';
 
 type JsonRecord = Record<string, unknown>;
 type AppPart = NonNullable<Awaited<ReturnType<StateUiServices['instanceViews']['find']>>>;
@@ -113,7 +114,8 @@ class Refused extends Error {
  *   dataset, model or logic module. `POST add`: what a + of the tree makes (`addPart`). `GET state?path=` and
  *   `POST state`: a path of the running state. `POST data`: a dataset's records or a model's fields.
  *   `POST connections`: a change to a connection, for those who manage them.
- * - `GET theme?theme=` and `POST theme`: the app's themes and one theme's tokens in each mode; its changes.
+ * - `GET theme`: the workspace's themes and facets and the theme org's facets, each with its values in light at the
+ *   paths the Theme view's cards draw (`themeLayerParts`). `POST theme`: a change to the app's themes or a theme's tokens.
  * - `GET logic` and `POST logic`: the app's units with where each runs; one unit set or removed.
  *   A `POST add`, `POST theme` or `POST logic` that writes the app (a part put to use in it, a theme taken into or
  *   out of use, a unit of its own) takes `revision`, the app's revision the change was made at (400 without one, 409
@@ -155,6 +157,23 @@ export function viewRoutes(context: ViewRouteContext) {
     function themesOf(app: AppPart): string[] {
         const themes = usesOf(app)['themes'];
         return Array.isArray(themes) ? themes.filter((name): name is string => typeof name === 'string') : [];
+    }
+
+    /** The operations that remove a theme's own tokens of one facet kind, at its base and in each overlay */
+    function ownTokenRemovals(theme: FacetedTheme, kind: string): JsonRecord[] {
+        const removals: JsonRecord[] = [];
+        const walk = (tree: unknown, prefix: string[], overlay: string | undefined): void => {
+            if (!isRecord(tree)) return;
+            for (const [key, value] of Object.entries(tree)) {
+                const path = [...prefix, ...key.split('.')];
+                if (isRecord(value)) walk(value, path, overlay);
+                else if (facetOfPath(path) === kind) removals.push({ op: 'remove', path: path.join('.'), ...(overlay !== undefined && { overlay }) });
+            }
+        };
+        const body = theme as unknown as JsonRecord;
+        walk(body['tokens'], [], undefined);
+        for (const [overlay, value] of Object.entries(isRecord(body['overlays']) ? body['overlays'] : {})) walk(isRecord(value) ? value['tokens'] : undefined, [], overlay);
+        return removals;
     }
 
     /** The other apps of the workspace that use each theme, by theme name */
@@ -412,35 +431,23 @@ export function viewRoutes(context: ViewRouteContext) {
         };
     }
 
-    async function theme(place: ViewPlace, wanted: string | null): Promise<JsonRecord> {
+    /**
+     * The Theme view's read: every theme and facet of the workspace and every facet of the theme org, each with its
+     * values in light at the paths the cards draw, the themes it names or that name it, and the apps that use it. The
+     * page lays them out as layers of cards in the browser
+     */
+    async function theme(place: ViewPlace): Promise<JsonRecord> {
         const app = await appNow(place);
-        const themes = themesOf(app);
         const readers = await themeReaders(place);
-        // The workspace's facets are themes too, but not ones an app lists: they are chosen per kind instead
         const bodies = new Map<string, FacetedTheme>();
+        const revisions = new Map<string, number>();
         for (const summary of await place.services.parts.list('themes')) {
             const part = await place.services.parts.findByName('themes', summary.name);
-            if (part !== undefined) bodies.set(summary.name, part.body as unknown as FacetedTheme);
+            if (part === undefined) continue;
+            bodies.set(summary.name, part.body as unknown as FacetedTheme);
+            revisions.set(summary.name, part.revision);
         }
-        const workspaceThemes = [...bodies].filter(([, each]) => each.facet === undefined).map(([each]) => each);
-        const workspaceFacets = [...bodies].filter(([, each]) => each.facet !== undefined).map(([each]) => each);
-        const name = wanted !== null && themes.includes(wanted) ? wanted : themes[0];
-        const facetChoices = Object.fromEntries(PAGE_FACET_KINDS.map((kind) => {
-            // A facet linked from the theme org keeps the org's title; one of the workspace's own is called by its name
-            const own = [...bodies].filter(([, each]) => each.facet === kind).map(([each]) => ({ name: each, title: themeFacetChoices().find((org) => org.name === each)?.title ?? each }));
-            const org = themeFacetChoices().filter((each) => each.kind === kind && !bodies.has(each.name)).map((each) => ({ name: each.name, title: each.title }));
-            return [kind, [...own, ...org]];
-        }));
-        const base = { appRevision: app.revision, themes: themes.map((each, index) => ({ name: each, isDefault: index === 0, usedBy: readers.get(each) ?? [] })), workspaceThemes, presets: themePresetChoices().map((preset) => preset.name), facetChoices, workspaceFacets };
-        if (name === undefined) return { ...base, theme: null };
-        const found = await place.services.parts.findByName('themes', name);
-        if (found === undefined) return { ...base, theme: null };
-        const body = found.body as unknown as ThemeBody;
-        // The values shown are the theme's with its facets applied; what it writes is its own
-        const resolved = resolveTheme(name, body as unknown as FacetedTheme, Object.fromEntries(bodies), '$');
-        const { modes, tokens } = themeTokensOf(body, {}, resolved.theme as unknown as ThemeBody);
-        const overlays = Object.fromEntries(Object.entries(body.overlays ?? {}).map(([overlay, value]) => [overlay, { kind: value.kind }]));
-        return { ...base, theme: name, revision: found.revision, usedBy: readers.get(name) ?? [], modes, overlays, tokens, facets: namedFacets(body as unknown as FacetedTheme) };
+        return { appRevision: app.revision, appThemes: themesOf(app), parts: themeLayerParts(bodies, readers, revisions) };
     }
 
     async function changeTheme(place: ViewPlace, body: JsonRecord): Promise<JsonRecord> {
@@ -466,13 +473,13 @@ export function viewRoutes(context: ViewRouteContext) {
                 return { revision: written['revision'], contrast: written['contrast'] ?? [], warnings: written['warnings'] ?? [] };
             }
             case 'facet': {
-                // A facet of the theme org is linked first, under its org name; an empty one takes the kind's facet away
+                // Any theme of the workspace, which the Theme view manages, used by this app or not. A facet of the theme
+                // org is linked first, under its org name; an empty one takes the kind's facet away
                 const kind = typeof body['facet'] === 'string' ? body['facet'] : '';
                 const facet = typeof body['name'] === 'string' ? body['name'] : '';
-                if (!themes.includes(name)) throw new Refused(404, 'The app does not use that theme.');
                 if (!isFacetKind(kind)) throw new Refused(400, `Say which facet: ${FACET_KINDS.join(', ')}.`);
                 const current = await place.services.parts.findByName('themes', name);
-                if (current === undefined) throw new Refused(404, 'No theme with that name.');
+                if (current === undefined || (current.body as unknown as FacetedTheme).facet !== undefined) throw new Refused(404, 'No theme with that name.');
                 // A theme written since the page read it is read again before anything is linked for it
                 if (typeof body['revision'] === 'number' && body['revision'] !== current.revision) throw new Refused(409, 'The theme changed since you read it.');
                 if (facet !== '' && (await place.services.parts.findByName('themes', facet)) === undefined) {
@@ -480,9 +487,18 @@ export function viewRoutes(context: ViewRouteContext) {
                     if (org === undefined) throw new Refused(404, 'No facet with that name.');
                     await call(place.services, 'ui_version', { take: 'link', from: org.address, kind: 'themes' });
                 }
-                const operation = facet === '' ? { op: 'remove-facet', facet: kind } : { op: 'set-facet', facet: kind, name: facet };
-                const written = await call(place.services, 'ui_theme_write', { theme: name, expectedRevision: typeof body['revision'] === 'number' ? body['revision'] : undefined, operations: [operation] });
+                // A facet named takes the kind's values: the theme's own tokens of that kind, which would win over it, go
+                const operations = facet === '' ? [{ op: 'remove-facet', facet: kind }] : [{ op: 'set-facet', facet: kind, name: facet }, ...ownTokenRemovals(current.body as unknown as FacetedTheme, kind)];
+                const written = await call(place.services, 'ui_theme_write', { theme: name, expectedRevision: typeof body['revision'] === 'number' ? body['revision'] : undefined, operations });
                 return { theme: name, revision: written['revision'], contrast: written['contrast'] ?? [], warnings: written['warnings'] ?? [] };
+            }
+            case 'delete': {
+                // A workspace theme no app uses, this one or another, goes from the workspace
+                const current = await place.services.parts.findByName('themes', name);
+                if (current === undefined || (current.body as unknown as FacetedTheme).facet !== undefined) throw new Refused(404, 'No theme with that name.');
+                if (themes.includes(name) || ((await themeReaders(place)).get(name) ?? []).length > 0) throw new Refused(400, 'An app uses that theme.', [], { reason: 'themeUsed', name });
+                await call(place.services, 'ui_delete', { kind: 'themes', name, expectedRevision: typeof body['revision'] === 'number' ? body['revision'] : current.revision });
+                return { theme: name, deleted: true };
             }
             case 'clone': {
                 // The app gets its own copy: the clone takes the theme's place in the app's list
@@ -1125,7 +1141,7 @@ export function viewRoutes(context: ViewRouteContext) {
                     answer = await changeConnection(place, await body());
                     break;
                 case 'GET theme':
-                    answer = await theme(place, url.searchParams.get('theme'));
+                    answer = await theme(place);
                     break;
                 case 'POST theme':
                     answer = await changeTheme(place, await body());

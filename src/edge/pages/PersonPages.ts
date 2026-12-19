@@ -5,13 +5,14 @@ import type { UiToolDefinition } from '../../stateui/index.js';
 import { alone, type Exclusive, userAppsLock } from '../stores/storage.js';
 import { msSince } from '../http/reporting.js';
 import { run } from '../stateui/run.js';
+import type { MadePage } from './SeedPages.js';
 
 /** Where a person's copy of a page comes from: Magnetic's version of it now, an admin's published edit or the seed's */
 export interface PageSource {
     /** Changes whenever Magnetic's version of the page does */
     stamp(name: string): Promise<string>;
-    /** Copies Magnetic's version of the page into a workspace, under its name; answers its id and revision */
-    make(name: string, services: StateUiServices): Promise<{ id: string; revision: number }>;
+    /** Copies Magnetic's version of the page into a workspace, under its name; answers its id, revision and the parts it made */
+    make(name: string, services: StateUiServices): Promise<MadePage>;
 }
 
 /** A person's copy of a page as the page mounts it: its id, assembled document and icons */
@@ -21,10 +22,14 @@ export interface PersonPageDocument {
     readonly icons: Record<string, string>;
 }
 
-/** What is kept of a person's copy: the version of Magnetic's it was made from, and the revision it was left at */
+/**
+ * What is kept of a person's copy: the version of Magnetic's it was made from, the revision it was left at, and the parts
+ * the copy made beside the app (its theme, models, data…), which go when a later copy replaces it and nothing else uses them
+ */
 interface Kept {
     readonly stamp?: string;
     readonly revision?: number;
+    readonly parts?: readonly { readonly kind: string; readonly name: string }[];
 }
 
 /**
@@ -104,10 +109,39 @@ export class PersonPages {
     private async make(services: StateUiServices, userId: string, stamp: string): Promise<string> {
         const started = performance.now();
         const existing = await this.existing(services);
+        const before = (await this.stamps.get<Kept>(userId, this.stampName))?.parts ?? [];
         if (existing !== undefined) await run(this.toolsOf(services), 'ui_delete', { kind: 'apps', name: this.name, expectedRevision: existing.revision });
         const made = await this.source().make(this.name, services);
-        await this.stamps.set(userId, this.stampName, { stamp, revision: made.revision });
-        report('statenet.edge.pages', "Person's copy made", { page: this.name, userId, replaced: existing !== undefined, ms: msSince(started) });
+        await this.stamps.set(userId, this.stampName, { stamp, revision: made.revision, parts: made.parts });
+        const swept = await this.sweep(services, before.filter((part) => !made.parts.some((each) => each.kind === part.kind && each.name === part.name)));
+        report('statenet.edge.pages', "Person's copy made", { page: this.name, userId, replaced: existing !== undefined, swept, ms: msSince(started) });
         return made.id;
+    }
+
+    /**
+     * Deletes the parts an earlier copy made that nothing uses now, and returns how many went. A part still in use (by
+     * the new copy, another app or another part) is refused and stays; one a later round frees goes in that round
+     */
+    private async sweep(services: StateUiServices, parts: readonly { readonly kind: string; readonly name: string }[]): Promise<number> {
+        const tools = this.toolsOf(services);
+        let left = [...parts];
+        let swept = 0;
+        for (let progress = true; progress && left.length > 0; ) {
+            progress = false;
+            const next: typeof left = [];
+            for (const part of left) {
+                const found = await services.parts.findByName(part.kind as never, part.name);
+                if (found === undefined) continue;
+                try {
+                    await run(tools, 'ui_delete', { kind: part.kind, name: part.name, expectedRevision: found.revision });
+                    swept += 1;
+                    progress = true;
+                } catch {
+                    next.push(part);
+                }
+            }
+            left = next;
+        }
+        return swept;
     }
 }

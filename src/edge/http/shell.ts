@@ -279,14 +279,15 @@ function ed(fields) {
         editorState[name] = value;
         writes.push({ path, value });
     }
-    // What the inspector's sections read (the part read, its scope, an intent let go of) starts the editor's logic, as
-    // the app's own writes do; the rest is only shown
-    const sections = writes.filter((each) => each.path.startsWith(SECTIONS_AT));
-    write(writes.filter((each) => !each.path.startsWith(SECTIONS_AT)));
+    // What the inspector's sections read (the part read, its scope, an intent let go of) and the Themes panel's app and
+    // opening start the editor's logic, as the app's own writes do; the rest is only shown
+    const reacts = (each) => LOGIC_AT.some((at) => each.path.startsWith(at));
+    const sections = writes.filter(reacts);
+    write(writes.filter((each) => !reacts(each)));
     if (sections.length > 0) write(sections, undefined, true);
 }
-/** The record of the inspector's sections, whose writes the editor's logic reacts to */
-const SECTIONS_AT = '$.data.inspect.';
+/** The records whose writes the editor's logic reacts to: the inspector's sections and the Themes panel */
+const LOGIC_AT = ['$.data.inspect.', '$.data.themesPanel.'];
 /**
  * Writes paths of the editor's data, with the path data of icons by name that the data names (the Blocks cards'); with
  * logic, as the app's own writes, which its logic reacts to
@@ -644,6 +645,7 @@ function showLibraryPanel(open) {
 function showScreensPanel(open) {
     const before = openStart();
     screensOpen = open;
+    if (open) ed({ themesOpen: false });
     if (open && connectionsOpen) showConnectionsPanel(false);
     if (open && sharedOpen) showSharedPanel(false);
     ed({ screensHidden: !open, screensLook: open ? 'soft' : 'ghost', screensTone: open ? 'accent' : 'neutral' });
@@ -657,6 +659,7 @@ function showScreensPanel(open) {
 function showConnectionsPanel(open) {
     const before = openStart();
     connectionsOpen = open;
+    if (open) ed({ themesOpen: false });
     if (open && screensOpen) showScreensPanel(false);
     if (open && sharedOpen) showSharedPanel(false);
     ed({ connectionsHidden: !open, connectionsLook: open ? 'soft' : 'ghost', connectionsTone: open ? 'accent' : 'neutral' });
@@ -694,6 +697,7 @@ async function loadConnections() {
 function showSharedPanel(open) {
     const before = openStart();
     sharedOpen = open;
+    if (open) ed({ themesOpen: false });
     if (open && screensOpen) showScreensPanel(false);
     if (open && connectionsOpen) showConnectionsPanel(false);
     ed({ sharedHidden: !open, sharedLook: open ? 'soft' : 'ghost', sharedTone: open ? 'accent' : 'neutral' });
@@ -1511,6 +1515,18 @@ function showIn(change) {
     host.view({ locale: change.locale });
     readShownIn();
 }
+/**
+ * The Themes panel is the editor page's own (magnetic's editor.mjs, THEMES_LOGIC): opened, the other panels beside the
+ * rail close; the theme its choice names is the one the screens show, the live view's own (view({ theme }))
+ */
+changeListeners.push((change) => {
+    if (change.path === FIELDS.themesOpen && change.value === true) {
+        if (screensOpen) showScreensPanel(false);
+        if (connectionsOpen) showConnectionsPanel(false);
+        if (sharedOpen) showSharedPanel(false);
+    }
+    if (change.path === FIELDS.themesShownName && typeof change.value === 'string' && change.value !== '' && host && host.view) host.view({ theme: change.value });
+});
 // Each load of the live app (the first, and one a change of the app's document needs) says again what it shows
 window.addEventListener('stateui:ready', readShownIn);
 heardListeners.push((name) => {
@@ -1687,6 +1703,7 @@ function showAll() {
     const blank = document.body.dataset.blank === 'true' && messages.length === 0;
     ed({
         appName: document.body.dataset.appName || '',
+        themesApp: appId,
         workspaceName: document.body.dataset.workspaceName || T['shell.ownWorkspace'],
         size,
         frame,

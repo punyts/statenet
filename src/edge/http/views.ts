@@ -6,7 +6,7 @@ import { SCREENS_APP } from '../screens/ScreensPage.js';
 import { METHODS } from '../stores/connections.js';
 import { FIELD_TYPES, SIDE, SIDE_APP, SIDE_BLANK, SIDE_FIELDS, SIDE_HEARING } from '../side/SidePage.js';
 import { STATENET, STATENET_APP, STATENET_HEARING } from '../statenet/StatenetPage.js';
-import { THEME, THEME_APP, THEME_DEFAULT_PRESET, THEME_HEARING, themePresetChoices } from '../theme/ThemePage.js';
+import { THEME, THEME_APP, THEME_HEARING, themePresetChoices } from '../theme/ThemePage.js';
 import { SCRIPT_TEXTS } from './text.js';
 import { HEARING_JS, hearingJs } from './raised.js';
 import { COMMANDS_TEXT_JS } from './pressActions.js';
@@ -150,13 +150,13 @@ async function getJson(path) {
 /**
  * Whether a change writes the app itself, and so goes at the app's revision the page holds: a unit of the app's own
  * logic, a + of the tree that puts a part to use in the app (all but a new model), a theme taken into or out of use.
- * A theme's tokens, a module's unit, a dataset's records and a model's fields are parts with revisions of their own
+ * A theme's tokens or its deletion, a module's unit, a dataset's records and a model's fields are parts with revisions of their own
  */
 function writesApp(what, body) {
     if (what === 'locale') return true;
     if (what === 'logic') return body.module === undefined;
     if (what === 'add') return body.what !== 'model';
-    if (what === 'theme') return body.action !== 'write' && body.action !== 'facet';
+    if (what === 'theme') return body.action !== 'write' && body.action !== 'facet' && body.action !== 'delete';
     return false;
 }
 
@@ -275,7 +275,7 @@ function setView(name, led) {
 
 function load() {
     if (view === 'statenet') return loadGraph();
-    if (view === 'theme') return loadTheme(chosenTheme);
+    if (view === 'theme') return readTheme();
     if (view === 'logic') return loadLogic();
     if (view === 'locale') return loadLocale();
     return Promise.resolve();
@@ -924,7 +924,7 @@ function themeEditor(node) {
         return sideShow(node.id, { title: name, ...notes(T['views.note.unused']), ...use.fields }, use.acts);
     }
     return sideShow(node.id, { title: name, ...notes(node.isDefault ? T['views.note.defaultTheme'] : T['views.kind.theme']), noEditTheme: false, noMakeDefault: Boolean(node.isDefault), noRemoveTheme: false }, {
-        editTheme: () => { chosenTheme = name; setView('theme', true); },
+        editTheme: () => { openTheme = name; setView('theme', true); },
         makeDefault: () => act('default'),
         removeTheme: () => { if (confirm(fill(T['views.removeThemeConfirm'], { name }))) return act('remove'); return undefined; }
     });
@@ -1212,11 +1212,11 @@ let page = null;
 /** Whether a card of Statenet led to the view shown, so the page offers the way back */
 let fromGraph = false;
 
-/** The page's data, below $.data.<view> */
-function pageWrite(fields) {
+/** The page's data, below $.data.<view>; logic says the page's own logic hears the writes (the Theme view's) */
+function pageWrite(fields, logic) {
     if (!page) return;
     for (const [name, value] of Object.entries(fields)) PAGE_HEARING[page.view].keep('$.data.' + page.view + '.' + name, value);
-    page.panel.write(ownWrites(PAGE_OWN[page.view], Object.entries(fields).map(([name, value]) => ({ path: '$.data.' + page.view + '.' + name, value }))));
+    page.panel.write(ownWrites(PAGE_OWN[page.view], Object.entries(fields).map(([name, value]) => ({ path: '$.data.' + page.view + '.' + name, value }))), logic ? { logic: true } : undefined);
 }
 function viewHeard(event) {
     if (!page) return;
@@ -1225,8 +1225,7 @@ function viewHeard(event) {
     const { name, payload } = heard;
     if (name === 'back') { setView('statenet'); return; }
     if (name === 'dismiss') { says(''); return; }
-    if (page.view === 'theme') void themeHeard(name, payload);
-    else if (page.view === 'logic') void logicHeard(name, payload);
+    if (page.view === 'logic') void logicHeard(name, payload);
     else if (page.view === 'locale') localeHeard(name, payload);
 }
 // The editor places every page; the shell hands each over once it is mounted, and each time it is mounted again. A page
@@ -1237,17 +1236,17 @@ const takeViewPages = () => PAGE_VIEWS.forEach((name) => {
         mounted: (panel, element) => {
             viewPages[name] = { panel, element };
             element.addEventListener('stateui:raised', viewHeard);
+            if (name === 'theme') element.addEventListener('stateui:change', themeChanged);
             element.addEventListener('focusout', reloadLeft);
             viewArrived[name]();
             if (view !== name) return;
             page = { view: name, panel, element };
-            if (name === 'theme') themeRows = new Map();
             pageWrite({ noBack: !fromGraph });
             void load();
         },
         disposed: () => {
             const gone = viewPages[name];
-            if (gone) { gone.element.removeEventListener('stateui:raised', viewHeard); gone.element.removeEventListener('focusout', reloadLeft); }
+            if (gone) { gone.element.removeEventListener('stateui:raised', viewHeard); gone.element.removeEventListener('stateui:change', themeChanged); gone.element.removeEventListener('focusout', reloadLeft); }
             if (name === 'locale') flushTranslations();
             delete viewPages[name];
             if (page && page.view === name) page = null;
@@ -1272,192 +1271,47 @@ function leavePage() {
 
 // ---- Theme ---------------------------------------------------------------------------------------------------------
 
-/** The modes the page has a column and a specimen for (THEME_MODES) */
-const THEME_MODES = ['light', 'dark', 'contrast'];
+/*
+ * The Theme view reads and writes through its page's own logic (magnetic's theme.mjs, docs/design/editor-all-stateui.md
+ * 5a). Until the shell is StateUI (stage 6) this glue tells the page its app, the app's name and the editor's revision
+ * of the app, reads it again when another writer moves that revision, and hands the revision its own writes leave, and
+ * the editor's reload, back to the shell
+ */
+/** The theme the page shows, as it last said: what Statenet's card leads to and the code panel opens */
 let chosenTheme = null;
-let theme = null;
-/** The token records last written to the page, by path: what a changed record is compared with */
-let themeRows = new Map();
-/** The shared themes this person chose to edit for every app that uses them, this visit */
-const editShared = new Set();
+/** The app revision the page holds, as it last said */
+let themeHeld = null;
+/** The theme Statenet's card asked the Theme view to open, until the page is told */
+let openTheme = null;
+/** Shows the Theme view: the page reads its app's themes with a new stamp, and opens the theme Statenet asked for */
+async function readTheme() {
+    if (!(await enterPage('theme')) || view !== 'theme') return;
+    const revision = shell.revision();
+    const open = openTheme;
+    openTheme = null;
+    pageWrite({ app: appId, appName: document.body.dataset.appName || '', ...(typeof revision === 'number' && { appRevision: revision }), ...(open !== null && { mapSelected: open }), stale: Date.now() }, true);
+}
+/** What the page changed: the theme chosen, the app revision its write left, a write answered */
+function themeChanged(event) {
+    const change = event.detail;
+    if (!change || typeof change.path !== 'string' || !change.path.startsWith('$.data.theme.')) return;
+    const path = change.path.slice('$.data.theme.'.length);
+    if (path === 'chosen' && typeof change.value === 'string') chosenTheme = change.value || null;
+    else if (path === 'appRevision' && typeof change.value === 'number') { themeHeld = change.value; shell.revised(change.value); }
+    else if (/^(appWrite|partWrite)\.status(\.state)?$/.test(path)) {
+        const state = change.value && typeof change.value === 'object' ? change.value.state : change.value;
+        if (state === 'ready') shell.editorChanged();
+    }
+}
+// Another writer (the inspector, the agent, another window) moved the app on: the page holds the new revision and reads again
+shell.onRevision((next) => {
+    if (view !== 'theme' || !page || page.view !== 'theme' || next === themeHeld) return;
+    themeHeld = next;
+    pageWrite({ appRevision: next, stale: Date.now() }, true);
+});
 
-/** A facet's option key in its select: its name with __ for each dot, as a key is one segment of a state path */
-function facetKey(name) { return String(name).split('.').join('__'); }
-function valueIn(mode, path) { const token = theme.tokens.find((each) => each.path === path); return token ? token.values[mode] : undefined; }
-
-/** The reads of the Theme, Logic and Locale views in flight: only the last one started draws, so a read that began before a write cannot undo what the write showed */
+/** The reads of the Logic and Locale views in flight: only the last one started draws, so a read that began before a write cannot undo what the write showed */
 let readTurn = 0;
-async function loadTheme(name) {
-    // The theme asked for is the one chosen from here on: a new revision (a theme just made changes the app) reads the
-    // view again while this read is under way, and must read this theme, not the one shown before
-    chosenTheme = name;
-    const turn = ++readTurn;
-    let answer;
-    try { answer = await getJson('/theme' + (name ? '?theme=' + encodeURIComponent(name) : '')); } catch (error) { if (turn === readTurn) says(error.message, true); return; }
-    if (turn !== readTurn) return;
-    theme = answer;
-    if (view !== 'theme' || !(await enterPage('theme')) || view !== 'theme') return;
-    chosenTheme = theme.theme;
-    const current = theme.themes.find((each) => each.name === theme.theme);
-    const others = theme.workspaceThemes.filter((each) => !theme.themes.some((used) => used.name === each));
-    const fields = {
-        themes: Object.fromEntries(theme.themes.map((each) => [each.name, { _label: (each.isDefault ? '★ ' : '') + each.name }])),
-        chosen: theme.theme || '',
-        others: Object.fromEntries(others.map((each) => [each, { _label: each }])),
-        adding: '',
-        noTheme: !theme.theme,
-        hasTheme: Boolean(theme.theme),
-        noDefault: !current || current.isDefault,
-        noClone: !current || theme.usedBy.length === 0,
-        noRemove: !current,
-        noOthers: others.length === 0
-    };
-    for (const kind of Object.keys(theme.facetChoices || {})) {
-        // A facet the theme names that no choice lists (a part since removed) still shows, so the field is not blank.
-        // The options are keyed with __ for each dot of a facet's name: a key is a segment of the path the select reads its label at
-        const named = theme.facets && theme.facets[kind] || '';
-        const choices = theme.facetChoices[kind].map((each) => [facetKey(each.name), { _label: each.title }]);
-        if (named && !choices.some(([each]) => each === facetKey(named))) choices.unshift([facetKey(named), { _label: named }]);
-        fields[kind + 'Facets'] = Object.fromEntries([['-', { _label: T['views.facetNone'] }], ...choices]);
-        fields[kind + 'Facet'] = named ? facetKey(named) : '-';
-    }
-    if (!theme.theme) { themeRows = new Map(); pageWrite({ ...fields, tokens: [], notShared: true }); return; }
-    const locked = theme.usedBy.length > 0 && !editShared.has(theme.theme);
-    const specimens = Object.fromEntries(THEME_MODES.map((mode) => [mode, {
-        surface: shown(valueIn(mode, 'color.surface.base')),
-        border: shown(valueIn(mode, 'color.border.base')),
-        text: shown(valueIn(mode, 'color.text.base')),
-        accent: shown(valueIn(mode, 'color.accent.base')),
-        accentOn: shown(valueIn(mode, 'color.accent.on'))
-    }]));
-    let group = '';
-    const tokens = theme.tokens.map((token) => {
-        const first = token.group !== group;
-        group = token.group;
-        const row = { id: token.path, group: first ? group : '', name: token.path.slice(group.length + 1) || token.path, locked, modesLocked: locked || !token.moded };
-        const own = 'own' in token;
-        row.all = own ? shown(token.own) : '';
-        row.allShown = '';
-        row.allLabel = token.path + ' ' + T['views.allModes'];
-        for (const mode of THEME_MODES) {
-            // A mode's own value wins over the value for all modes, so it shows whether or not the base sets one
-            const set = Object.hasOwn(token.modes, mode);
-            row[mode] = set ? shown(token.modes[mode]) : '';
-            row[mode + 'Shown'] = theme.modes.includes(mode) ? shown(token.values[mode]) : '';
-            row[mode + 'Label'] = token.path + ' ' + (T['views.mode.' + mode] || mode);
-        }
-        return row;
-    });
-    // Copies: the page writes a field typed into the record it was given, which would leave nothing to compare with
-    themeRows = new Map(tokens.map((row) => [row.id, { ...row }]));
-    pageWrite({ ...fields, specimens, tokens, facetsLocked: locked, notShared: !locked, sharedText: locked ? fill(T['views.sharedTheme'], { apps: theme.usedBy.join(', ') }) : '' });
-}
-
-async function themeHeard(name, payload) {
-    // Create sends the preset kept; a field's change sends { value }
-    const value = typeof payload === 'string' ? payload : payload && typeof payload.value === 'string' ? payload.value : '';
-    const act = async (action, extra) => {
-        const answer = await change('theme', { action, theme: theme && theme.theme, ...extra });
-        if (answer) await loadTheme(answer.theme || null);
-    };
-    switch (name) {
-        case 'choose': if (value && (!theme || value !== theme.theme)) await loadTheme(value); return;
-        case 'token': if (payload && typeof payload === 'object') await tokenChanged(payload); return;
-        case 'paletteFacet': case 'typographyFacet': case 'spacingFacet': case 'shapeFacet': case 'elevationFacet': case 'motionFacet': {
-            // A facet chosen for its kind; the empty choice takes the kind's facet away
-            const kind = name.slice(0, -'Facet'.length);
-            const chosen = value === '-' ? '' : String(value).split('__').join('.');
-            if (!theme || !theme.theme || chosen === ((theme.facets || {})[kind] || '')) return;
-            const answer = await change('theme', { action: 'facet', theme: theme.theme, facet: kind, name: chosen, revision: theme.revision });
-            await loadTheme(theme.theme);
-            if (answer) shell.editorChanged();
-            return;
-        }
-        case 'editAll': if (theme && theme.theme) { editShared.add(theme.theme); await loadTheme(theme.theme); } return;
-        case 'clone': if (theme && theme.theme) await cloneTheme(); return;
-        case 'default': if (theme && theme.theme) await act('default'); return;
-        case 'remove': if (theme && theme.theme && confirm(fill(T['views.removeThemeConfirm'], { name: theme.theme }))) await act('remove'); return;
-        case 'add': if (value) { const answer = await change('theme', { action: 'add', theme: value }); if (answer) await loadTheme(answer.theme); else pageWrite({ adding: '' }); } return;
-        case 'create': {
-            // The name is the one typed in the page, beside the preset
-            const preset = theme && theme.presets.includes(value) ? value : ${JSON.stringify(THEME_DEFAULT_PRESET)};
-            const chosen = newThemeName();
-            if (!chosen) { says(T['views.themeNameNeeded'], true); return; }
-            const answer = await change('theme', { action: 'create', theme: chosen, preset });
-            if (answer) { pageWrite({ newName: '' }); await loadTheme(answer.theme); }
-            return;
-        }
-        default:
-    }
-}
-
-/**
- * A token's record came back with a value changed in one column: all modes, or one mode. A value cleared for all modes
- * takes the theme's own value away; one cleared in a mode, or a record that changed nothing, is shown as it was
- */
-async function tokenChanged(record) {
-    const before = themeRows.get(record.id);
-    const token = theme && theme.tokens.find((each) => each.path === record.id);
-    if (!before || !token) return;
-    const column = ['all', ...THEME_MODES].find((each) => typeof record[each] === 'string' && record[each] !== before[each]);
-    if (column === undefined) return;
-    const text = record[column].trim();
-    if (text !== '') await writeToken(token, column === 'all' ? null : column, typed(text));
-    else if (column === 'all' && 'own' in token) await writeTheme([{ op: 'remove', path: token.path }]);
-    else await loadTheme(theme.theme);
-}
-
-/**
- * Writes a token for all modes or in one. The runtime lays the base over light and over each mode the theme writes
- * itself, a mode's own value over the base, and leaves a shipped mode the theme does not write (dark without its own,
- * high contrast) as shipped. So a value for one mode of a token the base sets moves the base's value into light and
- * each mode the theme writes that has no value of its own: the others keep what they showed. A value for all modes
- * takes the token out of each mode the theme writes, whose own value would hide it there; a shipped mode the theme
- * leaves alone keeps its shipped value
- */
-async function writeToken(token, mode, value) {
-    if (mode === null) return writeTheme([{ op: 'set', path: token.path, value }, ...Object.keys(token.modes).map((other) => ({ op: 'remove', path: token.path, overlay: other }))]);
-    const operations = [];
-    const overlay = (name) => { if (!theme.overlays[name] && !operations.some((each) => each.op === 'add-overlay' && each.overlay === name)) operations.push({ op: 'add-overlay', overlay: name, kind: 'mode' }); };
-    if ('own' in token) {
-        operations.push({ op: 'remove', path: token.path });
-        for (const other of theme.modes) {
-            // A mode with its own value showed that one, and a shipped mode the theme leaves alone its shipped value
-            if (other === mode || Object.hasOwn(token.modes, other) || (other !== THEME_MODES[0] && !theme.overlays[other])) continue;
-            overlay(other);
-            operations.push({ op: 'set', path: token.path, value: token.own, overlay: other });
-        }
-    }
-    overlay(mode);
-    operations.push({ op: 'set', path: token.path, value, overlay: mode });
-    return writeTheme(operations);
-}
-
-async function writeTheme(operations) {
-    const answer = await change('theme', { action: 'write', theme: theme.theme, revision: theme.revision, operations });
-    if (!answer) { await loadTheme(theme.theme); return; }
-    const failing = (answer.contrast || []).filter((pair) => pair.passesAA === false);
-    await loadTheme(theme.theme);
-    if (failing.length > 0) says(fill(T['views.contrast'], { count: failing.length, pairs: failing.slice(0, 3).map((pair) => pair.mode + ': ' + pair.text + ' / ' + pair.surface + ' ' + pair.ratio.toFixed(1)).join(', ') }), true);
-}
-
-function freeThemeName(stem) {
-    const names = new Set([...theme.workspaceThemes, ...(theme.workspaceFacets || []), ...theme.themes.map((each) => each.name)]);
-    let name = stem;
-    for (let count = 2; names.has(name); count++) name = stem + '-' + count;
-    return name;
-}
-/** The name typed in the Theme page for a new theme, trimmed; empty when none is */
-function newThemeName() {
-    const typed = themeHearing.known('$.data.theme.newName');
-    return typeof typed === 'string' ? typed.trim() : '';
-}
-/** A copy of the theme for this app, under the name typed in the page, or else a free one made from the theme's and the app's */
-async function cloneTheme() {
-    const name = newThemeName() || freeThemeName(theme.theme + '-' + (document.body.dataset.appName || 'app').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
-    const answer = await change('theme', { action: 'clone', theme: theme.theme, to: name });
-    if (answer) { pageWrite({ newName: '' }); shell.editorChanged(); await loadTheme(answer.theme); }
-}
 
 // ---- Locale --------------------------------------------------------------------------------------------------------
 

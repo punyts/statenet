@@ -54,10 +54,11 @@
  * - `inspect({ at: { x, y } } | { paths })` asks the app frame about its nodes (the `inspect` message of the runtime)
  *   and resolves with its `inspected` answer, or undefined when the frame does not answer within `INSPECT_TIMEOUT_MS`.
  * - `navigate(screen, params?)` moves the app frame to a screen, as `?screen=` does (once it is ready, if it is not yet).
- * - `view({ locale?, mode?, motion? })` shows the live app in another language, as the server's `locale` message does: a `locale`
+ * - `view({ locale?, mode?, motion?, theme? })` shows the live app in another language, as the server's `locale` message does: a `locale`
  *   message to the runtime once it is ready, else the language of its next load. A mode or motion is the person's
  *   settings (docs/design/person-settings.md): applied as a view-only overlay, and skipped in an instance whose person
- *   chose that kind inside the app (`$.theme.active.<kind>` in the synced instance), which wins there. It is the view's own: nothing is synced
+ *   chose that kind inside the app (`$.theme.active.<kind>` in the synced instance), which wins there. A `theme` shows the app in
+ *   another of its `appThemes` (an editor's choice of the theme its screens show). It is the view's own: nothing is synced
  *   (the runtime writes an overlay with origin `locale`), and later loads keep it. Text that is not a language code
  *   (`isLanguageCode`) is ignored. A code the app and the library lack is refused by the runtime with
  *   `SUI-LOCALE-UNKNOWN`: the view keeps the language it shows (a refused load shows the app's own), and the error is
@@ -605,6 +606,8 @@ export class LiveView {
     /** Counts the loads and in-place renders, so the server can drop the errors an earlier one reported */
     private load = 0;
     private mode: string | undefined;
+    /** The app theme the view shows the app in (`view({ theme })`), the view's own: never synced */
+    private shownTheme: string | undefined;
     /** True when the address asked for the mode (`?mode=`): it wins over the person's choice inside the app */
     private readonly modeAsked: boolean;
     /** The person's motion setting (`data-motion`), sent with each load as the mode is */
@@ -1052,6 +1055,8 @@ export class LiveView {
         this.windows.clear();
         // The person's settings sit under their instance of the app: a mode or motion chosen inside it wins there
         const active: Record<string, string> = {};
+        // The theme first: the overlays after it are looked up in it
+        if (this.shownTheme !== undefined) active['theme'] = this.shownTheme;
         if (this.mode !== undefined && (this.modeAsked || !this.instanceChose('mode'))) active['mode'] = this.mode;
         if (this.motion !== undefined && !this.instanceChose('motion')) active['motion'] = this.motion;
         this.post({
@@ -1199,8 +1204,12 @@ export class LiveView {
      * Shows the app in another language, as the server's `locale` message does: posted to the runtime when it is ready,
      * else held and sent with the next load. Nothing is synced. Text that is not a language code is ignored
      */
-    view(change: { readonly locale?: string; readonly mode?: string; readonly motion?: string }): void {
+    view(change: { readonly locale?: string; readonly mode?: string; readonly motion?: string; readonly theme?: string }): void {
         if (change.locale !== undefined) this.onServerMessage({ type: 'locale', locale: change.locale });
+        if (change.theme !== undefined) {
+            this.shownTheme = change.theme;
+            if (this.ready) this.postViewTheme('theme', change.theme);
+        }
         if (change.mode !== undefined && !this.modeAsked) {
             this.mode = change.mode;
             if (this.ready && !this.instanceChose('mode')) this.postViewTheme('mode', change.mode);

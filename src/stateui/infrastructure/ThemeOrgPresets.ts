@@ -52,7 +52,7 @@ export class ThemeOrgPresets implements ThemePresets {
         for (const [partName, state] of states) {
             if (typeof state['facet'] === 'string') {
                 const summary = typeof state['summary'] === 'string' ? state['summary'] : '';
-                facets.push({ name: partName, address: `${THEMES_ADDRESS_OWNER}.theme.${partName}`, kind: state['facet'], summary });
+                facets.push({ name: partName, address: `${THEMES_ADDRESS_OWNER}.theme.${partName}`, kind: state['facet'], summary, theme: state as FacetedTheme });
                 continue;
             }
             const summary = typeof state['summary'] === 'string' ? state['summary'] : '';

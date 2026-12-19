@@ -50,20 +50,32 @@ function freeName(name: string, taken: (candidate: string) => boolean): string {
     }
 }
 
+/** The name of a numbered copy of the part in the target (`name-N`) whose body is the part's, if there is one */
+async function earlierCopy(to: Pick<UiPartRepository, 'findByName' | 'list'>, part: UiPart): Promise<string | undefined> {
+    const stem = part.name.replace(/-+$/, '');
+    for (const { name } of await to.list(part.kind)) {
+        if (!name.startsWith(`${stem}-`) || !/^\d+$/.test(name.slice(stem.length + 1))) continue;
+        const there = await to.findByName(part.kind, name);
+        if (there !== undefined && JSON.stringify(there.body) === JSON.stringify(part.body)) return name;
+    }
+    return undefined;
+}
+
 /**
  * Copies an app and every part it reaches (its themes, datasets and models, logic modules and composed components,
  * and what those reach in turn, and the icon parts any of them names) from one owner's parts to another's, as a remix does. The copy is the definition only:
  * no person's state and none of the app's uploaded files come along.
  *
  * A reached part the target already has under its name with the same body is reused. One whose name the target uses for
- * something else is copied under a free name (`theme-2`), and every copied body that names it is rewritten to match;
+ * something else is copied under a free name (`theme-2`), and every copied body that names it is rewritten to match; an
+ * earlier copy under such a name with the same body is reused rather than copied again;
  * an icon part is the exception, as a node names an icon by a plain string: the target's own icon of that name stays and
  * wins.
  * The parts and the app are made together (`createAll`): all of them, or none
  */
 export async function copyAppParts(
     from: Pick<UiPartRepository, 'findById' | 'findByName' | 'list'>,
-    to: Pick<UiPartRepository, 'findByName' | 'createAll'>,
+    to: Pick<UiPartRepository, 'findByName' | 'createAll' | 'list'>,
     appId: string,
     options: CopyAppOptions = {}
 ): Promise<CopyAppResult> {
@@ -106,6 +118,12 @@ export async function copyAppParts(
         if (existing !== undefined && (part.kind === 'icons' || JSON.stringify(existing.body) === JSON.stringify(part.body))) continue;
         let name = part.name;
         if (existing !== undefined) {
+            // An earlier copy of the part with the same body (`theme-7`) is used as it is, whatever number it took
+            const earlier = await earlierCopy(to, part);
+            if (earlier !== undefined) {
+                renames.push({ kind: part.kind, from: part.name, to: earlier });
+                continue;
+            }
             const names: string[] = [];
             // Free in the target, not planned, and not the name of another reached part of the kind
             for (let tries = 0; tries < 50; tries++) {

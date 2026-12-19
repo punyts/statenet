@@ -15,6 +15,8 @@ export const SCREENS_KEYS = { canvas: 'canvas' } as const;
 /** What the page script hears of the screens board (src/http/raised.ts) */
 export const SCREENS_HEARING: Hearing = {
     'headMore.press': { name: 'menu', from: 'row.id' },
+    // the live card's Preview and Code, heard as the editor's own switch (src/http/code.ts)
+    'headCode.change': { name: 'codeMode' },
     'cornerMore.press': { name: 'menu', from: 'row.id' },
     'close.press': { name: 'deselect', from: 'row.id' },
     'app.press': { name: 'press' },
