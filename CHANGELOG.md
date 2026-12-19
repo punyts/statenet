@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+- **The Theme view's layers and the Themes panel are served, and page copies stop piling up copies of parts.** The
+  theme route gives every theme and facet with its light and dark values (`themeLayers.ts`, dark now including
+  `elevation.`) and takes `facet`, `add`, `default`, `remove` and `delete` (a theme no app uses). A person's copy of
+  a Magnetic page reuses an earlier numbered copy of a part whose body is the same (`earlierCopy`), and a remade copy
+  deletes the parts its last copy made that nothing uses (`PersonPages.sweep`). The screens board carries the live
+  card's Preview and Code (`screens.ts` calls `code.js`'s enter and leave; `code.js` redraws the board); the top
+  bar's switch is gone. The seed's duplicate shape, spacing and elevation facets are merged. Test:
+  `src/stateui/application/copyAppParts.test.ts`; checked in the editor.
 - **Placing and moving a part are drawn by the board, and Undo is the write effects' history.** The live card's
   `dropZones` are drawn in the board's inspect drawing, which hears a zone's hover, press and drop; `inspect.ts`
   only makes the node write (`commitDrop`). The inspector's Move button places the selected part again. The
