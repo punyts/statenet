@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **Fix: an attached site page no longer keeps a scrollbar's width free.** The panel a site page fills in an
+  `embeddedApp` drops `scrollbar-gutter: stable`, so a page that fits, such as the editor's board, reaches the frame's
+  right edge instead of stopping about 15px short; a page that overflows still scrolls. Test: none (layout only).
 - **The Locale view offers stateui-app's `TRANSLATION_LANGUAGES`.** `LOCALE_LANGUAGES` is that list, so the view and
   the inspector's "Add a language" offer the same languages. Test: `src/edge/locale/localeFields.test.ts`.
 - **The editor's inspector has Style, Events values and Data.** The component view keeps `writtenOn`;

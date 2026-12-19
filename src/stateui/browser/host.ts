@@ -1656,8 +1656,9 @@ class PageView {
             // In the page: the runtime on an element of its own, its messages handed over by call as a frame's are posted
             const holder = document.createElement('div');
             holder.className = 'stateui-panel';
-            // An attached site page fills its embeddedApp's frame, which page CSS does not reach
-            if (app.fill === true) holder.style.cssText = 'block-size: 100%; overflow: auto; scrollbar-gutter: stable;';
+            // An attached site page fills its embeddedApp's frame, which page CSS does not reach; a scrollbar takes room only
+            // when the page overflows, so a page that fits (the editor's board) reaches the frame's far edge
+            if (app.fill === true) holder.style.cssText = 'block-size: 100%; overflow: auto;';
             holder.setAttribute('role', 'region');
             holder.setAttribute('aria-label', title);
             element.append(holder);
