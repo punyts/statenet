@@ -461,7 +461,14 @@ export function viewRoutes(context: ViewRouteContext) {
         };
         /** The app's themes written at the revision the change was made at; the revision that left */
         const configure = async (revision: number, next: string[]): Promise<number> => {
-            await call(place.services, 'ui_app_configure', { name: app.name, expectedRevision: revision, uses: { ...usesOf(app), themes: next } });
+            try {
+                await call(place.services, 'ui_app_configure', { name: app.name, expectedRevision: revision, uses: { ...usesOf(app), themes: next } });
+            } catch (error) {
+                // The Themes panel says one message: the first problem a theme would bring (its path), not only that there are some
+                const first = error instanceof Refused && Array.isArray(error.errors) && isRecord(error.errors[0]) ? error.errors[0]['message'] : undefined;
+                if (error instanceof Refused && typeof first === 'string') throw new Refused(error.status, 'The app cannot use that theme: ' + first, error.errors);
+                throw error;
+            }
             return (await appNow(place)).revision;
         };
         switch (action) {
