@@ -20,7 +20,9 @@ import { localeRefusal } from '../locale/localeFields.js';
  * revision now (the agent or another window wrote it) reads the part again and says so in the person's words.
  *
  * - Select (S): hover outlines a node, a click selects it; the breadcrumb selects a parent; Escape lets go.
- * - Properties: a field per property of the node's component a person sets (what the component keeps while it runs,
+ * - Properties: first the part's State (its component's `state` properties as the live app holds them, followed while
+ *   it is selected: changing one changes the running app only, and Start like this saves the live value as the part's
+ *   own), then a field per property of the node's component a person sets (what the component keeps while it runs,
  *   such as a field's Touched, is left out), saved as a `set`; Delete removes the node. Each has a Link button
  *   beside it, and a property that takes no literal field (a union, an object, a list, a url) is a line "Not linked"
  *   with the same button. Link opens the chooser in its place: From (This row, Selected in a list, each binding of
@@ -661,6 +663,7 @@ function showProperties(info) {
     const items = Object.fromEntries(crumbs.map((crumb, index) => ['c' + index, { _label: crumb.label }]));
     const summary = info.component && info.component.summary ? '. ' + info.component.summary : '';
     editor.set({ crumbs: items, crumb: 'c' + (crumbs.length - 1), noSelection: false, heading: info.settings.component + summary, cannotRemove: parentOf(info.path) === null, propertiesLanguages: languagesShown(), nodeInfo: info, nodeScope: selected && selected.path === info.path ? selected.scope : null });
+    followLive(info);
 }
 
 /** The languages the properties section draws translations in besides the app's: those the Locale view holds unsaved and the one the board shows */
@@ -668,7 +671,28 @@ function languagesShown() {
     return { held: shell.languagesHeld ? shell.languagesHeld() : [], shown: shell.previewLocale ? shell.previewLocale() : null };
 }
 
+/**
+ * The selected part's state as the live app holds it (the state properties of its component), followed while it is
+ * selected: the properties section's State group shows it and changes the running app, never the document
+ */
+let stopLive = () => undefined;
+function followLive(info) {
+    stopLive();
+    stopLive = () => undefined;
+    const liveNode = host && host.liveNode;
+    const properties = info && info.component && info.component.properties ? info.component.properties : {};
+    const names = Object.keys(properties).filter((name) => properties[name] && properties[name].state === true);
+    if (!liveNode || names.length === 0) { editor.set({ liveState: {} }); return; }
+    const path = info.path;
+    const read = () => { if (selected && selected.path === path) editor.set({ liveState: liveNode.read(path, names) }); };
+    read();
+    stopLive = liveNode.follow(path, names, read);
+}
+
 function clearProperties() {
+    stopLive();
+    stopLive = () => undefined;
+    editor.set({ liveState: {} });
     crumbPaths = [];
     actionQueue.length = 0;
     editor.set({ crumbs: {}, crumb: '', noSelection: true, heading: T['inspect.pressS'], cannotRemove: true, nodeInfo: null, nodeScope: null });
@@ -1165,6 +1189,8 @@ async function onSection(change) {
 function onInspector(event, value) {
     if (!value || typeof value !== 'object') return;
     if (event === 'change' && typeof value.name === 'string') { void saveProperty(value.name, value.value, 0); return; }
+    // A State field changes the running app only
+    if (event === 'state' && typeof value.name === 'string' && selected && host && host.liveNode) { host.liveNode.set(selected.path, value.name, value.value); return; }
     // A field's Link button opens the properties section's chooser on it
     if (event === 'link' && typeof value.name === 'string') editor.set({ propertiesIntent: { link: value.name } });
 }
@@ -1299,8 +1325,8 @@ document.addEventListener('keydown', (event) => {
     editor.onRaised(onRaised);
     editor.onChange((change) => {
         if (change.path.startsWith('$.data.inspect.')) void onSection(change);
-        // the inspector closed from its rail button lets the selection go, as its close does
-        else if (change.path === '$.data.rail.inspectorOpen' && change.value === false && selected) unselect();
+        // the inspector closed, or another side panel opened in its place, lets the selection go, as its close does
+        else if (change.path === '$.data.rail.sidePanel' && change.value !== 'inspector' && selected) unselect();
         else if (change.path.startsWith(HISTORY_AT)) historyChanged(change);
     });
     editor.onHeard(onHeard);

@@ -448,9 +448,14 @@ function selectingTool() { const tool = shell.tool ? shell.tool() : 'use'; retur
 function marksOf() {
     const unit = 1 / (view.zoom || 1);
     const size = (value) => Number((value * unit).toFixed(2));
+    // A tag is a square-cornered chip resting on the part's top edge at its left corner: its width is reckoned from the tag's length, since the board reads no layout
+    const chip = (tag) => {
+        const height = 18;
+        return { tagSize: size(11), tagWidth: size(Math.ceil(tag.length * 6.4) + 10), tagHeight: size(height), tagTop: size(-height), tagTextX: size(5), tagTextY: size(-5), tagRadius: 0 };
+    };
     const list = [];
-    if (marks.selected) list.push({ path: marks.selected.path, tag: marks.selected.tag, strokeWidth: size(2), dash: [], tagSize: size(12) });
-    if (marks.hovered && !(marks.selected && marks.hovered.path === marks.selected.path)) list.push({ path: marks.hovered.path, tag: marks.hovered.tag, strokeWidth: size(1), dash: [size(4), size(3)], tagSize: size(12), layout: true });
+    if (marks.selected) list.push({ path: marks.selected.path, tag: marks.selected.tag, strokeWidth: size(2), dash: [], ...chip(marks.selected.tag) });
+    if (marks.hovered && !(marks.selected && marks.hovered.path === marks.selected.path)) list.push({ path: marks.hovered.path, tag: marks.hovered.tag, strokeWidth: size(1), dash: [size(4), size(3)], ...chip(marks.hovered.tag), layout: true });
     return list;
 }
 /** What is placed on the live card ({ kind: part or records, move? }), or null; and the key of the drop zone under the pointer */

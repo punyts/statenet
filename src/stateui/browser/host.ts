@@ -1663,7 +1663,7 @@ class PageView {
             element.append(holder);
             this.holder = holder;
             this.frame = undefined;
-            const runtime = page.createRuntime({ host: holder, nonce: this.nonce, post: (message) => queueMicrotask(() => this.receive(message)), apps, ...(app.leave === true && { leave: leaveWindow }) });
+            const runtime = page.createRuntime({ host: holder, nonce: this.nonce, post: (message) => { const copy = structuredClone(message); queueMicrotask(() => this.receive(copy)); }, apps, ...(app.leave === true && { leave: leaveWindow }) });
             this.runtime = runtime;
             this.keys = (event) => runtime.key(event);
             if ((app.keys ?? []).length > 0) window.addEventListener('keydown', this.keys, true);
@@ -1768,8 +1768,12 @@ class PageView {
         else this.queued.push(message);
     }
 
+    /**
+     * A message to the runtime. The runtime in the page is handed a copy, as a frame's is by postMessage: its store keeps
+     * what it is written, and a write merged into it later must not change an object of the host's (a library entry)
+     */
     private send(message: Record<string, unknown>): void {
-        if (this.runtime !== undefined) this.runtime.handle({ v: PROTOCOL_VERSION, nonce: this.nonce, ...message });
+        if (this.runtime !== undefined) this.runtime.handle(structuredClone({ v: PROTOCOL_VERSION, nonce: this.nonce, ...message }));
         else this.frame?.contentWindow?.postMessage({ v: PROTOCOL_VERSION, nonce: this.nonce, ...message }, this.runtimeOrigin);
     }
 
@@ -1893,6 +1897,29 @@ export function installHostApi(live: LiveView | undefined): void {
         navigate: (screen: string, params?: Json) => live?.navigate(screen, params),
         view: (change: { locale?: string; mode?: string; motion?: string }) => live?.view(change),
         snapshot: () => live?.snapshot(),
+        /**
+         * A node's own state as the live app in the page holds it, for an editor's State group: `read` its values by
+         * name, `set` one (the running app only: nothing is saved or synced, as a press in the app would change it),
+         * `follow` them as they change (returns the stop). Nothing while no app is mounted in the page
+         */
+        liveNode: {
+            read: (path: string, names: readonly string[]): Record<string, unknown> => {
+                const store = live?.liveStore();
+                if (store === undefined) return {};
+                return Object.fromEntries(names.map((name) => [name, copy(store.peek(`${path}.${name}`) as Json)]).filter(([, value]) => value !== undefined));
+            },
+            set: (path: string, name: string, value: Json): void => {
+                live?.liveStore()?.set(`${path}.${name}`, copy(value) as never);
+            },
+            follow: (path: string, names: readonly string[], changed: () => void): (() => void) => {
+                const store = live?.liveStore();
+                if (store === undefined || names.length === 0) return () => undefined;
+                const paths = names.map((name) => `${path}.${name}`);
+                const listener = (): void => changed();
+                store.on(paths, listener);
+                return () => store.off(paths, listener);
+            }
+        },
         draw: (document: JsonRecord) => live?.draw(document),
         undraw: () => live?.undraw(),
         apps,

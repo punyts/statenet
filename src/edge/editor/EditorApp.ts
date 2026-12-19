@@ -268,8 +268,6 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'layerTone', type: 'object', default: { layout: 'neutral', data: 'neutral', logic: 'neutral', boxes: 'neutral' } },
         { op: 'set', field: 'sidePanel', type: 'string', default: '' },
         { op: 'set', field: 'sidePanelAsk', type: 'string', default: '' },
-        // whether the inspector shows: its rail button and its close keep it, the Select tool opens it (INSPECTOR_LOGIC)
-        { op: 'set', field: 'inspectorOpen', type: 'boolean', default: false },
         ...['library'].flatMap((panel) => [
             { op: 'set', field: `${panel}Look`, type: 'string', default: 'ghost' },
             { op: 'set', field: `${panel}Tone`, type: 'string', default: 'neutral' }
@@ -322,7 +320,8 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'propertiesWrite', type: 'any' },
         { op: 'set', field: 'propertiesHeld', type: 'any' },
         { op: 'set', field: 'propertiesLanguages', type: 'any' },
-        { op: 'set', field: 'propertiesTyped', type: 'object', default: {} }
+        { op: 'set', field: 'propertiesTyped', type: 'object', default: {} },
+        { op: 'set', field: 'liveState', type: 'object', default: {} }
     ],
     // The Shared data panel: the same for the datasets shared with the workspace
     sharedPanel: [...texts('sharedStatus'), ...flags('noSharedStatus', 'cannotManageData')],

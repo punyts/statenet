@@ -1,6 +1,15 @@
 # Changelog
 
 ## Unreleased
+- **The inspector is a side panel, board tags are chips on the outline, and the host sends plain copies.** The editor's
+  inspector opens from the rail as one of the side panels (`inspectorOpen` is gone) and unselects when another panel
+  opens; a board shape's tag is a square accent chip on its outline; `host.ts` structured-clones what it sends and
+  posts, so no store proxy crosses. Test: statenet-server's editor routes.
+- **The editor's inspector reads and sets the running app's state.** `stateuiHost.liveNode` reads, sets and follows a
+  node's values in the live app; `inspect.ts` follows the selected node's `state` properties into the editor's
+  `liveState` and sets them on the property-inspector's `state` event. The library's component views keep
+  `appliesWhen` and the `state`, `part`, `wording` and `written` flags, and `ui_component_get`'s description names
+  them. Fix: `limits.test.ts` expects the 20000 node limit stateui-app has. Test: `src/stateui/domain/limits.test.ts`.
 - **A screen pattern reads the models of the app's data.** `patternModels` reads each `uses.data` binding's dataset, model
   (its base merged) and code references, and `ui_screen_create` and `ui_app_create` pass them to `applyPattern`, so a
   general pattern's field params are checked against the model and filled from it. The library seed has the nine

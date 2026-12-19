@@ -286,8 +286,8 @@ function ed(fields) {
     write(writes.filter((each) => !reacts(each)));
     if (sections.length > 0) write(sections, undefined, true);
 }
-/** The records whose writes the editor's logic reacts to: the inspector's sections, the Themes panel and whether the inspector shows */
-const LOGIC_AT = ['$.data.inspect.', '$.data.themesPanel.', '$.data.rail.inspectorOpen'];
+/** The records whose writes the editor's logic reacts to: the inspector's sections, the Themes panel and which side panel shows */
+const LOGIC_AT = ['$.data.inspect.', '$.data.themesPanel.', '$.data.rail.sidePanel'];
 /**
  * Writes paths of the editor's data, with the path data of icons by name that the data names (the Blocks cards'); with
  * logic, as the app's own writes, which its logic reacts to
@@ -634,7 +634,7 @@ async function branchChange(path, body, said) {
  */
 let libraryOpen = false;
 /**
- * The side panel beside the rail (Screens, Connections, Shared data, Themes): the editor page's own sidePanel, which its
+ * The side panel beside the rail (Screens, Connections, Shared data, Themes, the inspector): the editor page's own sidePanel, which its
  * buttons, closes and rules keep, one open at a time (magnetic's SIDE_LOGIC). The page script follows it for the address,
  * the lists it fetches and the room the frame has, and asks for one from a key or the address
  */
@@ -1095,12 +1095,11 @@ function freeArea(overlays = true) {
     const corner = box('nameCorner');
     const bar = box('chatBar');
     const zoomBox = box('zoom');
-    const inspector = overlays ? box('inspector') : null;
     // The panel beside the rail, when it shows down the side rather than as a sheet across the bottom
-    const library = overlays && ['screens', 'connections', 'shared'].includes(sidePanel) ? box(sidePanel) : null;
+    const library = overlays && ['screens', 'connections', 'shared', 'inspector'].includes(sidePanel) ? box(sidePanel) : null;
     const left = library && library.height > innerHeight / 2 && library.x < innerWidth / 2 ? library.x + library.width + 24 : upright ? rail.x + rail.width + 24 : 24;
     const top = Math.max(corner ? corner.y + corner.height : 0, rail && !upright ? rail.y + rail.height : 0) + 32;
-    const right = (inspector && inspector.height > innerHeight / 2 ? inspector.x : innerWidth) - 24;
+    const right = innerWidth - 24;
     const bottom = Math.min(bar ? bar.y : innerHeight, zoomBox ? zoomBox.y : innerHeight) - 24;
     return { left, top, width: Math.max(1, right - left), height: Math.max(1, bottom - top) };
 }
@@ -1618,7 +1617,7 @@ const magneticShell = {
     onEscape: (listener) => escapeListeners.push(listener),
     /** Lets go of the first thing Escape lets go of; true when there was one */
     escape: () => TOOL_KEYS.escape(),
-    showInspector: (open) => ed({ inspectorOpen: open }),
+    showInspector: (open) => openSide('inspector', open),
     /**
      * Shows the board's live app in a language (the Locale view's Show on the board): { locale }. Held by the live view,
      * not saved and not kept across a reload; while it is not the app's default a line in the chat bar says it, with
