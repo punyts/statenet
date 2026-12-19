@@ -1,3 +1,4 @@
+import { TRANSLATION_LANGUAGES } from '@punyts/stateui-app/core';
 import { contractOf } from '../pages/contracts.js';
 import type { PageContract } from '../pages/contracts.js';
 import { hearingIds } from '../http/raised.js';
@@ -10,7 +11,7 @@ export const LOCALE_APP = 'magnetic-locale';
  * The languages Add a language offers (Decision 9), by code: any other is typed as Another code. Shown by their names in
  * the editor's language, without the app's default and the languages the app or the page already holds
  */
-export const LOCALE_LANGUAGES: readonly string[] = ['ar', 'bn', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 'fi', 'fr', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'ko', 'nb', 'nl', 'pl', 'pt', 'pt-BR', 'ro', 'ru', 'sv', 'th', 'tr', 'uk', 'vi', 'zh', 'zh-TW'];
+export const LOCALE_LANGUAGES: readonly string[] = TRANSLATION_LANGUAGES;
 
 /** The most texts the list shows before Show more, and how many more each press shows */
 export const LOCALE_PAGE_ROWS = 100;

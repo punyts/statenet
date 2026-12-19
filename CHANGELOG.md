@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **The Locale view offers stateui-app's `TRANSLATION_LANGUAGES`.** `LOCALE_LANGUAGES` is that list, so the view and
+  the inspector's "Add a language" offer the same languages. Test: `src/edge/locale/localeFields.test.ts`.
 - **The editor's inspector has Style, Events values and Data.** The component view keeps `writtenOn`;
   `inspect.ts` gives the Style tab the component's tokens and the node's theme (`styleTokens`, `styleTheme`,
   `styleNoteHidden`), saves the node theme on `style` as one node edit, and follows the written-on values into
