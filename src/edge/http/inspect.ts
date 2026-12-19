@@ -662,7 +662,7 @@ function showProperties(info) {
     crumbPaths = crumbs.map((crumb) => crumb.path);
     const items = Object.fromEntries(crumbs.map((crumb, index) => ['c' + index, { _label: crumb.label }]));
     const summary = info.component && info.component.summary ? '. ' + info.component.summary : '';
-    editor.set({ crumbs: items, crumb: 'c' + (crumbs.length - 1), noSelection: false, heading: info.settings.component + summary, cannotRemove: parentOf(info.path) === null, propertiesLanguages: languagesShown(), nodeInfo: info, nodeScope: selected && selected.path === info.path ? selected.scope : null });
+    editor.set({ crumbs: items, crumb: 'c' + (crumbs.length - 1), noSelection: false, heading: info.settings.component + summary, cannotRemove: parentOf(info.path) === null, propertiesLanguages: languagesShown(), styleTokens: (info.component && info.component.tokens) || [], styleNoteHidden: Boolean(info.component && info.component.tokens && info.component.tokens.length > 0), styleTheme: info.settings.theme || {}, nodeInfo: info, nodeScope: selected && selected.path === info.path ? selected.scope : null });
     followLive(info);
 }
 
@@ -672,8 +672,8 @@ function languagesShown() {
 }
 
 /**
- * The selected part's state as the live app holds it (the state properties of its component), followed while it is
- * selected: the properties section's State group shows it and changes the running app, never the document
+ * The values the selected part's events write (its component's writtenOn properties) as the live app holds them,
+ * followed while it is selected: the Events tab shows them and changes the running app, never the document
  */
 let stopLive = () => undefined;
 function followLive(info) {
@@ -681,7 +681,7 @@ function followLive(info) {
     stopLive = () => undefined;
     const liveNode = host && host.liveNode;
     const properties = info && info.component && info.component.properties ? info.component.properties : {};
-    const names = Object.keys(properties).filter((name) => properties[name] && properties[name].state === true);
+    const names = Object.keys(properties).filter((name) => properties[name] && Array.isArray(properties[name].writtenOn));
     if (!liveNode || names.length === 0) { editor.set({ liveState: {} }); return; }
     const path = info.path;
     const read = () => { if (selected && selected.path === path) editor.set({ liveState: liveNode.read(path, names) }); };
@@ -692,7 +692,7 @@ function followLive(info) {
 function clearProperties() {
     stopLive();
     stopLive = () => undefined;
-    editor.set({ liveState: {} });
+    editor.set({ liveState: {}, styleTokens: [], styleTheme: {}, styleNoteHidden: true });
     crumbPaths = [];
     actionQueue.length = 0;
     editor.set({ crumbs: {}, crumb: '', noSelection: true, heading: T['inspect.pressS'], cannotRemove: true, nodeInfo: null, nodeScope: null });
@@ -818,6 +818,25 @@ function currentValue(name) {
     if (name in settings) return settings[name];
     const shape = selected.info.component && selected.info.component.properties[name];
     return shape ? shape.default : undefined;
+}
+
+/** Saves the selected part's theme, its own values for its component's tokens; an empty one is taken out */
+async function saveTheme(theme) {
+    if (!selected) return;
+    const node = selected;
+    const empty = Object.keys(theme).length === 0;
+    if (JSON.stringify(theme) === JSON.stringify(node.info.settings.theme || {})) return;
+    if (empty && node.info.settings.theme === undefined) return;
+    const path = node.path + '.theme';
+    if (await writeNodes([empty ? { op: 'remove', path } : { op: 'set', path, value: theme }])) {
+        const settings = { ...node.info.settings };
+        if (empty) delete settings.theme;
+        else settings.theme = theme;
+        node.info.settings = settings;
+        if (selected === node) editor.set({ styleTheme: theme, nodeInfo: { ...node.info, settings } });
+    } else if (selected === node) {
+        editor.set({ styleTheme: node.info.settings.theme || {} });
+    }
 }
 
 function saveProperty(name, value, wait) {
@@ -1183,13 +1202,15 @@ async function onSection(change) {
 }
 
 /**
- * The property inspector's events: a property's value changed (typed text once typing paused), its link button
- * pressed, a group opened or closed
+ * The property inspectors' events: a property's value changed (typed text once typing paused), its link button
+ * pressed, a group opened or closed, a value its events write changed in the running app, its style changed
  */
 function onInspector(event, value) {
     if (!value || typeof value !== 'object') return;
     if (event === 'change' && typeof value.name === 'string') { void saveProperty(value.name, value.value, 0); return; }
-    // A State field changes the running app only
+    // A field of the Style tab gives the node's new theme
+    if (event === 'style' && value.theme && typeof value.theme === 'object') { void saveTheme(value.theme); return; }
+    // A value of the Events tab changes the running app only
     if (event === 'state' && typeof value.name === 'string' && selected && host && host.liveNode) { host.liveNode.set(selected.path, value.name, value.value); return; }
     // A field's Link button opens the properties section's chooser on it
     if (event === 'link' && typeof value.name === 'string') editor.set({ propertiesIntent: { link: value.name } });
@@ -1205,7 +1226,8 @@ function onInspector(event, value) {
  */
 function onRaised(report) {
     if (!report || typeof report.id !== 'string') return;
-    if (report.id === 'props') { onInspector(report.event, report.value); return; }
+    // The Properties, Events and Style tabs each draw the part with a property inspector
+    if (report.id === 'props' || report.id === 'eventValues' || report.id === 'styleProps') { onInspector(report.event, report.value); return; }
 }
 
 /** What the script hears of the editor's own nodes (EDITOR_HEARING) */
@@ -1246,7 +1268,7 @@ function onHeard(name, payload) {
         }
         case 'ask': if (chosenPath) shell.ask(chosenPath); return;
         case 'addToChat': addSelectedToChat(); return;
-        case 'tab': if (String(valueOf(payload)) === 'state') void loadState(); return;
+        case 'tab': if (String(valueOf(payload)) === 'data') void loadState(); return;
         case 'inspectorClose': closeInspector(); if (shell.tool() !== 'use') shell.setTool('use'); return;
     }
 }

@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **The editor's inspector has Style, Events values and Data.** The component view keeps `writtenOn`;
+  `inspect.ts` gives the Style tab the component's tokens and the node's theme (`styleTokens`, `styleTheme`,
+  `styleNoteHidden`), saves the node theme on `style` as one node edit, and follows the written-on values into
+  `liveState` for the Events tab; `ui_component_get`'s description names `writtenOn`. The old `inspector.state`
+  texts are gone. Test: `npm test` (`src/edge/http`), `e2e/editor.spec.ts`.
 - **Sync frames follow the sync message limit, and a link message may be 24 MiB.** The statenet service, the
   client server and the StateUI sync socket take frames up to `DEFAULT_SYNC_LIMITS.maxMessageSize` (16 MiB, from 4 MiB);
   `MAX_LINK_MESSAGE_BYTES` went from 16 MiB to 24 MiB so a link carries a message at that limit. Test:

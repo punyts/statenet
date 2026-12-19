@@ -6,10 +6,10 @@ import type { JsonObject, JsonValue } from '../domain/JsonValue.js';
 const SHAPE_KEYS_ANSWERED_ELSEWHERE = new Set(['summary', 'properties', 'events', 'commands', 'tokens']);
 
 /** Property keys kept as they are when present */
-const PROPERTY_KEYS_KEPT = ['description', 'requiredWhen', 'appliesWhen', 'default', 'values', 'items', 'kind'] as const;
+const PROPERTY_KEYS_KEPT = ['description', 'requiredWhen', 'appliesWhen', 'writtenOn', 'default', 'values', 'items', 'kind'] as const;
 
 /** Boolean property flags kept only when true; `reflect` (whether the prop shows as an attribute for styling) is internal and dropped */
-const PROPERTY_FLAGS_KEPT = ['required', 'runtime', 'row', 'exposed', 'state', 'part', 'wording', 'written'] as const;
+const PROPERTY_FLAGS_KEPT = ['required', 'runtime', 'row', 'exposed', 'part', 'wording', 'written'] as const;
 
 /**
  * One component as `ui_component_get` answers it: the catalog entry without what the agent already has or can't use.

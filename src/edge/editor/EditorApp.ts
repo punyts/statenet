@@ -321,7 +321,10 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'propertiesHeld', type: 'any' },
         { op: 'set', field: 'propertiesLanguages', type: 'any' },
         { op: 'set', field: 'propertiesTyped', type: 'object', default: {} },
-        { op: 'set', field: 'liveState', type: 'object', default: {} }
+        { op: 'set', field: 'liveState', type: 'object', default: {} },
+        { op: 'set', field: 'styleTokens', type: 'array', default: [] },
+        { op: 'set', field: 'styleTheme', type: 'object', default: {} },
+        { op: 'set', field: 'styleNoteHidden', type: 'boolean', default: true }
     ],
     // The Shared data panel: the same for the datasets shared with the workspace
     sharedPanel: [...texts('sharedStatus'), ...flags('noSharedStatus', 'cannotManageData')],

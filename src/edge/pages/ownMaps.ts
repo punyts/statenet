@@ -156,6 +156,7 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
             'actionsPart.hidden',
             'layoutPart.hidden',
             'namePart.hidden',
+            'styleProps.hidden',
             'eventsPart.hidden'
         ],
         '$.data.inspector.cannotRemove': [
@@ -164,6 +165,9 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         ],
         '$.data.inspector.noDetail': [
             'detailPart.hidden'
+        ],
+        '$.data.inspect.styleNoteHidden': [
+            'styleNotePart.hidden'
         ],
         '$.data.sharing.notInOrg': [
             'orgOpen.hidden',
