@@ -7,9 +7,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
     'magnetic-editor': {
         '$.data.app.isNarrow': [
             'workspacePart.hidden',
-            'size.hidden',
-            'frame.hidden',
-            'turn.hidden',
             'views.hidden'
         ],
         '$.data.rail.toolLook.use': [
@@ -52,30 +49,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         '$.data.rail.libraryTone': [
             'library.tone',
             'libraryTop.tone'
-        ],
-        '$.data.rail.screensLook': [
-            'screensPanel.variant',
-            'screensPanelTop.variant'
-        ],
-        '$.data.rail.screensTone': [
-            'screensPanel.tone',
-            'screensPanelTop.tone'
-        ],
-        '$.data.rail.connectionsLook': [
-            'connectionsPanel.variant',
-            'connectionsPanelTop.variant'
-        ],
-        '$.data.rail.connectionsTone': [
-            'connectionsPanel.tone',
-            'connectionsPanelTop.tone'
-        ],
-        '$.data.rail.sharedLook': [
-            'sharedPanel.variant',
-            'sharedPanelTop.variant'
-        ],
-        '$.data.rail.sharedTone': [
-            'sharedPanel.tone',
-            'sharedPanelTop.tone'
         ],
         '$.data.rail.layerLook.layout': [
             'layerLayout.variant',
@@ -239,15 +212,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         ],
         '$.data.panes.narrowHidden': [
             'narrowPane.hidden'
-        ],
-        '$.data.panes.screensHidden': [
-            'screensPane.hidden'
-        ],
-        '$.data.panes.connectionsHidden': [
-            'connectionsPane.hidden'
-        ],
-        '$.data.panes.sharedHidden': [
-            'sharedPane.hidden'
         ],
         '$.data.panes.feedbackHidden': [
             'feedbackPane.hidden'

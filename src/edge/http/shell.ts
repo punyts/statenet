@@ -633,39 +633,35 @@ async function branchChange(path, body, said) {
  * logic, opened by the rail's button or A over the editor. The button is soft while it shows. inspect.js fills it
  */
 let libraryOpen = false;
-let screensOpen = false;
-let connectionsOpen = false;
-let sharedOpen = false;
+/**
+ * The side panel beside the rail (Screens, Connections, Shared data, Themes): the editor page's own sidePanel, which its
+ * buttons, closes and rules keep, one open at a time (magnetic's SIDE_LOGIC). The page script follows it for the address,
+ * the lists it fetches and the room the frame has, and asks for one from a key or the address
+ */
+let sidePanel = '';
+function sideChanged(name) {
+    if (name === sidePanel) return;
+    const before = openStart();
+    sidePanel = name;
+    if (name === 'connections') void loadConnections();
+    if (name === 'shared') void loadShared();
+    openEnd(before);
+}
+function openSide(name, open) {
+    const next = open ? name : sidePanel === name ? '' : sidePanel;
+    ed({ sidePanel: next });
+    sideChanged(next);
+}
 function showLibraryPanel(open) {
     if (libraryOpen === open) return;
     libraryOpen = open;
     ed({ libraryOpen: open, libraryLook: open ? 'soft' : 'ghost', libraryTone: open ? 'accent' : 'neutral' });
 }
-/** The Screens panel takes the library's place beside the rail: opening one closes the other */
-function showScreensPanel(open) {
-    const before = openStart();
-    screensOpen = open;
-    if (open) ed({ themesOpen: false });
-    if (open && connectionsOpen) showConnectionsPanel(false);
-    if (open && sharedOpen) showSharedPanel(false);
-    ed({ screensHidden: !open, screensLook: open ? 'soft' : 'ghost', screensTone: open ? 'accent' : 'neutral' });
-    openEnd(before);
-}
 /**
- * The Connections panel, in the library's place too: the outside APIs the app's workspace has and their endpoints, from
- * GET /edit/<id>/connections (never a key or secret). Pressing an endpoint asks the agent to show what it answers in
- * the app; Manage opens the Connections page of the workspace, for those who manage it
+ * The Connections panel's list: the outside APIs the app's workspace has and their endpoints, from GET
+ * /edit/<id>/connections (never a key or secret). Pressing an endpoint asks the agent to show what it answers in the
+ * app; Manage opens the Connections page of the workspace, for those who manage it
  */
-function showConnectionsPanel(open) {
-    const before = openStart();
-    connectionsOpen = open;
-    if (open) ed({ themesOpen: false });
-    if (open && screensOpen) showScreensPanel(false);
-    if (open && sharedOpen) showSharedPanel(false);
-    ed({ connectionsHidden: !open, connectionsLook: open ? 'soft' : 'ghost', connectionsTone: open ? 'accent' : 'neutral' });
-    if (open) void loadConnections();
-    openEnd(before);
-}
 let connectionsManage = null;
 const endpointsById = new Map();
 async function loadConnections() {
@@ -690,20 +686,7 @@ async function loadConnections() {
     const status = answer.off ? T['connectionsPanel.off'] : (answer.connections || []).length === 0 ? T['connectionsPanel.none'] : '';
     ed({ connectionsStatus: status, noConnectionsStatus: status === '', cannotManage: connectionsManage === null });
 }
-/**
- * The Shared data panel, in the library's place too: the datasets other owners shared with the app's workspace, from
- * GET /edit/<id>/shared-data. Pressing one asks the agent to show it in the app; Manage data opens the Data page
- */
-function showSharedPanel(open) {
-    const before = openStart();
-    sharedOpen = open;
-    if (open) ed({ themesOpen: false });
-    if (open && screensOpen) showScreensPanel(false);
-    if (open && connectionsOpen) showConnectionsPanel(false);
-    ed({ sharedHidden: !open, sharedLook: open ? 'soft' : 'ghost', sharedTone: open ? 'accent' : 'neutral' });
-    if (open) void loadShared();
-    openEnd(before);
-}
+/** The Shared data panel's list: the datasets other owners shared with the app's workspace, from GET /edit/<id>/shared-data */
 let sharedManage = null;
 const sharedById = new Map();
 async function loadShared() {
@@ -789,9 +772,7 @@ function openNamed(name, open) {
         case 'prefs': ed({ prefsStatus: '' }); showSheet('prefs', open); return;
         case 'mounts': ed({ mountsStatus: '' }); showSheet('mounts', open); if (open) void loadMounts(); return;
         case 'feedback': ed({ feedbackStatus: '' }); showSheet('feedback', open); return;
-        case 'screens': showScreensPanel(open); return;
-        case 'connections': showConnectionsPanel(open); return;
-        case 'shared': showSharedPanel(open); return;
+        case 'screens': case 'connections': case 'shared': case 'themes': openSide(name, open); return;
     }
 }
 
@@ -808,7 +789,7 @@ function openNamed(name, open) {
  * inspector follows the selection, and a view is kept per app.
  */
 const SCREEN_NAME = /^[a-z][a-z0-9-]*$/;
-const OPEN_NAMES = ['screens', 'connections', 'shared', 'share', 'prefs', 'mounts', 'feedback'];
+const OPEN_NAMES = ['screens', 'connections', 'shared', 'themes', 'share', 'prefs', 'mounts', 'feedback'];
 /** The address read: { editing, screen, view, open } */
 function addressNow() {
     const parts = location.pathname.split('/');
@@ -838,9 +819,10 @@ function go(change, how = {}) {
     if (how.push) history.pushState(how.state || null, '', url);
     else history.replaceState(history.state, '', url);
 }
+const SIDE_NAMES = ['screens', 'connections', 'shared', 'themes'];
 /** What is open now, as the address names it */
 function openNow() {
-    return OPEN_NAMES.filter((name) => (name === 'screens' ? screensOpen : name === 'connections' ? connectionsOpen : name === 'shared' ? sharedOpen : sheet === name));
+    return OPEN_NAMES.filter((name) => (SIDE_NAMES.includes(name) ? sidePanel === name : sheet === name));
 }
 /** A panel or sheet opening closes others: only the outermost change is remembered, once, and none made from the address */
 let openDepth = 0;
@@ -940,7 +922,12 @@ async function choose(change) {
 // and the Appearance sheet the persona this device uses among the person's personas ('-' for the base settings)
 let personaNow = '-';
 /** The mode the screens show (the Themes panel's): system follows the person's mode, light or dark wins over it */
+// The mode the Themes panel chose for the screens, kept for the app on this device (the editor page's state does not sync)
+const SCREENS_MODE_KEY = 'magnetic.screensMode.' + appId;
 let screensMode = 'system';
+try { screensMode = localStorage.getItem(SCREENS_MODE_KEY) || 'system'; } catch { /* storage may be blocked */ }
+if (screensMode !== 'system' && host && host.view) host.view({ mode: screensMode });
+readyListeners.push(() => ed({ themesShownMode: screensMode }));
 /**
  * The look in use, which the Appearance sheet's menus show (the appearance record): the editor's own $.theme.active
  * and $.locale are not set while a setting is the system's, and the editor runs in the app's language
@@ -1055,18 +1042,12 @@ heardListeners.push((name, payload) => {
         case 'tab': if (typeof value === 'string') editorState.tab = value; return;
         case 'library': showLibraryPanel(!libraryOpen); return;
         case 'libraryClose': showLibraryPanel(false); return;
-        case 'screensPanel': showScreensPanel(!screensOpen); return;
-        case 'screensClose': showScreensPanel(false); return;
-        case 'connectionsPanel': showConnectionsPanel(!connectionsOpen); return;
-        case 'connectionsClose': showConnectionsPanel(false); return;
         case 'connectionsManage': if (connectionsManage) window.open(connectionsManage, '_blank', 'noopener'); return;
         case 'connectionAsk': {
             const chosen = typeof value === 'string' ? endpointsById.get(value) : undefined;
             if (chosen) void sendRequest(fill(T['connectionsPanel.askText'], chosen));
             return;
         }
-        case 'sharedPanel': showSharedPanel(!sharedOpen); return;
-        case 'sharedClose': showSharedPanel(false); return;
         case 'sharedManage': if (sharedManage) window.open(sharedManage, '_blank', 'noopener'); return;
         case 'sharedAsk': {
             const chosen = typeof value === 'string' ? sharedById.get(value) : undefined;
@@ -1116,7 +1097,7 @@ function freeArea(overlays = true) {
     const zoomBox = box('zoom');
     const inspector = overlays ? box('inspector') : null;
     // The panel beside the rail, when it shows down the side rather than as a sheet across the bottom
-    const library = !overlays ? null : screensOpen ? box('screens') : connectionsOpen ? box('connections') : sharedOpen ? box('shared') : null;
+    const library = overlays && ['screens', 'connections', 'shared'].includes(sidePanel) ? box(sidePanel) : null;
     const left = library && library.height > innerHeight / 2 && library.x < innerWidth / 2 ? library.x + library.width + 24 : upright ? rail.x + rail.width + 24 : 24;
     const top = Math.max(corner ? corner.y + corner.height : 0, rail && !upright ? rail.y + rail.height : 0) + 32;
     const right = (inspector && inspector.height > innerHeight / 2 ? inspector.x : innerWidth) - 24;
@@ -1189,9 +1170,9 @@ const TOOL_KEYS = {
     '0': () => zoom('zoomReset'),
     '1': () => zoom('zoomFit'),
     a: () => showLibraryPanel(!libraryOpen),
-    p: () => showScreensPanel(!screensOpen),
-    c: () => showConnectionsPanel(!connectionsOpen),
-    d: () => showSharedPanel(!sharedOpen),
+    p: () => openSide('screens', sidePanel !== 'screens'),
+    c: () => openSide('connections', sidePanel !== 'connections'),
+    d: () => openSide('shared', sidePanel !== 'shared'),
     // The Blocks modal first: the page's handling of the key stops the dialog's own cancel
     escape: () => { if (libraryOpen) { showLibraryPanel(false); return true; } for (const listener of escapeListeners) if (listener()) return true; if (chatOpen) { showChat(false); return true; } return false; }
 };
@@ -1524,15 +1505,12 @@ function showIn(change) {
  * rail close; the theme its choice names is the one the screens show, the live view's own (view({ theme }))
  */
 changeListeners.push((change) => {
-    if (change.path === FIELDS.themesOpen && change.value === true) {
-        if (screensOpen) showScreensPanel(false);
-        if (connectionsOpen) showConnectionsPanel(false);
-        if (sharedOpen) showSharedPanel(false);
-    }
+    if (change.path === FIELDS.sidePanel && typeof change.value === 'string') sideChanged(change.value);
     if (change.path === FIELDS.themesShownName && typeof change.value === 'string' && change.value !== '' && host && host.view) host.view({ theme: change.value });
     // The mode the screens show, apart from the editor's: system gives them the person's mode again
     if (change.path === FIELDS.themesShownMode && typeof change.value === 'string' && change.value !== '' && host && host.view) {
         screensMode = change.value;
+        try { localStorage.setItem(SCREENS_MODE_KEY, screensMode); } catch { /* storage may be blocked */ }
         host.view({ mode: screensMode === 'system' ? document.documentElement.dataset.mode || 'system' : screensMode });
     }
 });
@@ -1658,7 +1636,7 @@ const magneticShell = {
         appView = on;
         ed({ hintHidden: hintHidden() });
         showShownIn();
-        if (on) { showLibraryPanel(false); showScreensPanel(false); showConnectionsPanel(false); showSharedPanel(false); }
+        if (on) { showLibraryPanel(false); openSide(sidePanel, false); }
         showWidth();
     },
     /** What the next request tells the agent about, by what views.js shows: set by views.js */

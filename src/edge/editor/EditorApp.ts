@@ -101,9 +101,6 @@ export const EDITOR_HEARING: Hearing = {
     'layerLogic.press': { name: 'layerLogic' },
     'layerBoxes.press': { name: 'layerBoxes' },
     'library.press': { name: 'library' },
-    'screensPanel.press': { name: 'screensPanel' },
-    'connectionsPanel.press': { name: 'connectionsPanel' },
-    'sharedPanel.press': { name: 'sharedPanel' },
     'toolUseTop.press': { name: 'tool', send: 'use' },
     'toolMoveTop.press': { name: 'tool', send: 'move' },
     'toolSelectTop.press': { name: 'tool', send: 'select' },
@@ -112,9 +109,6 @@ export const EDITOR_HEARING: Hearing = {
     'layerLogicTop.press': { name: 'layerLogic' },
     'layerBoxesTop.press': { name: 'layerBoxes' },
     'libraryTop.press': { name: 'library' },
-    'screensPanelTop.press': { name: 'screensPanel' },
-    'connectionsPanelTop.press': { name: 'connectionsPanel' },
-    'sharedPanelTop.press': { name: 'sharedPanel' },
     'idea1.press': { name: 'idea1' },
     'idea2.press': { name: 'idea2' },
     'idea3.press': { name: 'idea3' },
@@ -131,14 +125,11 @@ export const EDITOR_HEARING: Hearing = {
     'chatClose.press': { name: 'chatClose' },
     'hintClose.press': { name: 'hintClose' },
     'previewBack.press': { name: 'previewBack' },
-    'connectionsClose.press': { name: 'connectionsClose' },
     'connectionsManage.press': { name: 'connectionsManage' },
-    'sharedClose.press': { name: 'sharedClose' },
     'sharedManage.press': { name: 'sharedManage' },
     // The Blocks modal's own close (its button, Escape, the backdrop): the page keeps its flag in step
     'libraryPane.close': { name: 'libraryClose' },
     'blockLayer.change': { name: 'blockLayer' },
-    'screensClose.press': { name: 'screensClose' },
     'screenNew.change': { name: 'screenNew' },
     'screenRenameText.change': { name: 'screenRenameText' },
     'screenAdd.press': { name: 'screenAdd' },
@@ -172,7 +163,7 @@ const HIDDEN_AT_FIRST = [
  * script still names them by the flag it sets (`chatHidden`), and writes the pane's `hidden` by its `@id`
  */
 export const EDITOR_PANES: Readonly<Record<string, string>> = Object.fromEntries(
-    ['chat', 'inspector', 'share', 'prefs', 'mounts', 'hint', 'drawer', 'narrow', 'screens', 'connections', 'shared', 'feedback', 'side', 'statenet', 'theme', 'logic', 'locale', 'wide', 'board', 'code'].map((name) => [`${name}Hidden`, `${name}Pane`])
+    ['chat', 'inspector', 'share', 'prefs', 'mounts', 'hint', 'drawer', 'narrow', 'feedback', 'side', 'statenet', 'theme', 'logic', 'locale', 'wide', 'board', 'code'].map((name) => [`${name}Hidden`, `${name}Pane`])
 );
 
 type Operation = Record<string, unknown>;
@@ -275,7 +266,9 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'toolTone', type: 'object', default: { use: 'accent', move: 'neutral', select: 'neutral' } },
         { op: 'set', field: 'layerLook', type: 'object', default: { layout: 'ghost', data: 'ghost', logic: 'ghost', boxes: 'ghost' } },
         { op: 'set', field: 'layerTone', type: 'object', default: { layout: 'neutral', data: 'neutral', logic: 'neutral', boxes: 'neutral' } },
-        ...['library', 'screens', 'connections', 'shared'].flatMap((panel) => [
+        { op: 'set', field: 'sidePanel', type: 'string', default: '' },
+        { op: 'set', field: 'sidePanelAsk', type: 'string', default: '' },
+        ...['library'].flatMap((panel) => [
             { op: 'set', field: `${panel}Look`, type: 'string', default: 'ghost' },
             { op: 'set', field: `${panel}Tone`, type: 'string', default: 'neutral' }
         ])
@@ -340,8 +333,7 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'themesShownOptions', type: 'object', default: {} },
         // the mode the screens show, the edited app's own and apart from the editor's: system follows the editor's setting
         { op: 'set', field: 'themesShownMode', type: 'string', default: 'system' },
-        { op: 'set', field: 'themesWrite', type: 'object', default: { error: { reason: '' } } },
-        { op: 'set', field: 'themesOpen', type: 'boolean', default: false }
+        { op: 'set', field: 'themesWrite', type: 'object', default: { error: { reason: '' } } }
     ]
 };
 
