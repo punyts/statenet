@@ -1,0 +1,147 @@
+{
+  "@part": {
+    "id": "ad3d4763-3b82-58b8-af57-5287c65a60c5",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "children": {
+      "frame": {
+        "component": "panel",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "map": {
+            "component": "drawing",
+            "_title": "Log",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 480,
+              "height": 420
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "28rem"
+            },
+            "children": {
+              "scale": {
+                "component": "line",
+                "points": [
+                  [
+                    60,
+                    20
+                  ],
+                  [
+                    60,
+                    400
+                  ]
+                ],
+                "stroke": "{color.border.strong}"
+              },
+              "layers": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "drawGroup",
+                  "x": 70,
+                  "<-y": "$row.top",
+                  "children": {
+                    "band": {
+                      "component": "rect",
+                      "width": 90,
+                      "<-height": "$row.thickness",
+                      "<-fill": "$row.tone",
+                      "stroke": "{color.border.base}",
+                      "<-_label": "$row.name"
+                    },
+                    "depth": {
+                      "component": "drawText",
+                      "x": -14,
+                      "y": 12,
+                      "fontSize": 11,
+                      "fill": "{color.text.muted}",
+                      "anchor": "end",
+                      "<-_text": "$row.depth"
+                    },
+                    "name": {
+                      "component": "drawText",
+                      "x": 104,
+                      "y": 14,
+                      "fontSize": 13,
+                      "fill": "{color.text.base}",
+                      "weight": 600,
+                      "<-_text": "$row.name"
+                    },
+                    "reading": {
+                      "component": "drawText",
+                      "x": 104,
+                      "y": 30,
+                      "fontSize": 11,
+                      "fill": "{color.text.muted}",
+                      "<-_text": "$row.reading"
+                    }
+                  }
+                },
+                "records": [
+                  {
+                    "id": "l1",
+                    "name": "Topsoil",
+                    "depth": "0 ft",
+                    "top": 20,
+                    "thickness": 40,
+                    "reading": "",
+                    "tone": "{color.warning.soft}"
+                  },
+                  {
+                    "id": "l2",
+                    "name": "Clay",
+                    "depth": "4 ft",
+                    "top": 60,
+                    "thickness": 140,
+                    "reading": "",
+                    "tone": "{color.neutral.soft}"
+                  },
+                  {
+                    "id": "l3",
+                    "name": "Sand",
+                    "depth": "18 ft",
+                    "top": 200,
+                    "thickness": 120,
+                    "reading": "",
+                    "tone": "{color.info.soft}"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.frame.children.map.viewBox",
+      "description": "The size of the log in drawing units"
+    },
+    {
+      "path": "children.frame.children.map.children.layers.records",
+      "description": "The layers: records { id, name, depth, top, thickness, reading, note, tone }, top and thickness in drawing units from the depth scale, written by a rule; tone is a theme colour token by the layer's kind"
+    }
+  ],
+  "summary": "Layers or readings by depth down one hole (a boring, well or pile), each layer with its description",
+  "category": "graphics",
+  "purposes": [
+    "log of layers by depth in a boring or well",
+    "readings down a hole by depth",
+    "strata with their descriptions and depths",
+    "blows or counts per foot of depth"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4aca94fc220e0d342b5f18e486ca5bd1257656f43057619250f88e7ec15d1db4"
+  }
+}

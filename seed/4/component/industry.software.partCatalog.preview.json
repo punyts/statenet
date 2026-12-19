@@ -333,78 +333,10 @@
           }
         }
       }
-    },
-    "installations": {
-      "title": "Who installed which part, as a link or a copy, since when",
-      "root": {
-        "component": "panel",
-        "_title": "Installations",
-        "children": {
-          "tools": {
-            "component": "toolbar",
-            "align": "end",
-            "overflow": "wrap",
-            "children": {
-              "search": {
-                "component": "searchBox",
-                "@id": "installationsSearch",
-                "_label": "Search",
-                "_placeholder": "Search"
-              }
-            }
-          },
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.installations",
-            "columns": {
-              "listingTitle": {
-                "_title": "Part",
-                "field": "listingTitle",
-                "sortable": true,
-                "minWidth": "8.75rem"
-              },
-              "partyName": {
-                "_title": "Installed by",
-                "field": "partyName",
-                "sortable": true
-              },
-              "mode": {
-                "_title": "Mode",
-                "field": "mode",
-                "sortable": true,
-                "hideBelow": "sm",
-                "options": {
-                  "link": {
-                    "_label": "Link"
-                  },
-                  "copy": {
-                    "_label": "Copy"
-                  }
-                }
-              },
-              "range": {
-                "_title": "Range",
-                "field": "range",
-                "sortable": true,
-                "hideBelow": "sm"
-              },
-              "fromDate": {
-                "_title": "Since",
-                "field": "fromDate",
-                "sortable": true,
-                "hideBelow": "sm"
-              }
-            },
-            "<-filter": "#installationsSearch.value",
-            "_empty": "Nothing here yet"
-          }
-        }
-      }
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:a56807bb07cad497398472d6e1cfdf185657416169a8e5571ce784136de97646"
+    "version": "2.0.0",
+    "hash": "sha256:250d74a75906c7d8b104c1844caf30eb3cb3a825cf39b007ba12166407ed80cd"
   }
 }

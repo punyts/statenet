@@ -132,49 +132,6 @@
         }
       }
     },
-    "transect-map": {
-      "title": "Transects pinned at their start on a map beside their lengths",
-      "root": {
-        "component": "panel",
-        "_title": "Transect map",
-        "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
-        },
-        "children": {
-          "map": {
-            "component": "map",
-            "_label": "Transects",
-            "lat": 54.1,
-            "lng": -2.72,
-            "zoom": 10,
-            "<-markers": "$.data.transects",
-            "placement": {
-              "span": 2
-            }
-          },
-          "list": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.transects",
-            "columns": {
-              "code": {
-                "_title": "Code",
-                "field": "code",
-                "minWidth": "7.5rem"
-              },
-              "lengthM": {
-                "_title": "Length (m)",
-                "field": "lengthM",
-                "align": "end"
-              }
-            }
-          }
-        }
-      }
-    },
     "transect-detail": {
       "title": "One transect: its ends and length beside its segments",
       "root": {
@@ -328,7 +285,7 @@
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:6a55d098ee43b5523d4c00a3327a12ff959e04c2c67d0a8698a8dd8299ef69dd"
+    "version": "2.0.0",
+    "hash": "sha256:7a18c160f570acc17aefb2d4d1d5ed13c3e8d6c4f00928720f561388a0b97b49"
   }
 }

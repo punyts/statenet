@@ -362,48 +362,10 @@
           }
         }
       }
-    },
-    "booking-board": {
-      "title": "Bookings in a column per status, from held to travelled",
-      "root": {
-        "component": "panel",
-        "_title": "Bookings",
-        "children": {
-          "board": {
-            "component": "board",
-            "<-records": "$.data.bookings",
-            "columnField": "status",
-            "columns": {
-              "held": {
-                "_title": "Held"
-              },
-              "ticketed": {
-                "_title": "Ticketed"
-              },
-              "checkedIn": {
-                "_title": "Checked in"
-              },
-              "flown": {
-                "_title": "Travelled"
-              },
-              "cancelled": {
-                "_title": "Cancelled"
-              }
-            },
-            "card": {
-              "component": "card",
-              "padding": "sm",
-              "<-_title": "$row.locator",
-              "<-_subtitle": "$row.contactName"
-            },
-            "labelField": "locator"
-          }
-        }
-      }
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:538a2128bede966867201abf65bee6514b3cf8aafc346abab1b86275b5890df4"
+    "version": "2.0.0",
+    "hash": "sha256:42ccb3637e004b30f62988ba8244cf7231756b1ffca988f0e153cd4e151d82dc"
   }
 }

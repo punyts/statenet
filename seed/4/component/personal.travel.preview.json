@@ -213,65 +213,10 @@
           }
         }
       }
-    },
-    "bookings": {
-      "title": "Bookings of a trip with their confirmation and cost",
-      "root": {
-        "component": "panel",
-        "_title": "Bookings",
-        "children": {
-          "tools": {
-            "component": "toolbar",
-            "align": "end",
-            "overflow": "wrap",
-            "children": {
-              "search": {
-                "component": "searchBox",
-                "@id": "bookingsSearch",
-                "_label": "Search",
-                "_placeholder": "Search"
-              },
-              "add": {
-                "component": "button",
-                "icon": "plus",
-                "_title": "Add booking"
-              }
-            }
-          },
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.bookings",
-            "columns": {
-              "provider": {
-                "_title": "Provider",
-                "field": "provider",
-                "sortable": true,
-                "minWidth": "8.75rem"
-              },
-              "cost": {
-                "_title": "Cost",
-                "field": "cost",
-                "sortable": true,
-                "align": "end",
-                "format": "number"
-              },
-              "confirmation": {
-                "_title": "Confirmation",
-                "field": "confirmation",
-                "sortable": true,
-                "hideBelow": "sm"
-              }
-            },
-            "<-filter": "#bookingsSearch.value",
-            "_empty": "Nothing here yet"
-          }
-        }
-      }
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:d2b450c93cda229ae26f40725179b583228a66c0a986a2869f94782bc7744ead"
+    "version": "2.0.0",
+    "hash": "sha256:2670bd44885c141405fcce83be6bcb4b37b1e49954e2cb73dcc8e3b9cf1c19c8"
   }
 }

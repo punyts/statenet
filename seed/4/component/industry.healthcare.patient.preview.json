@@ -36,85 +36,6 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Patients",
-        "children": {
-          "tools": {
-            "component": "toolbar",
-            "align": "end",
-            "overflow": "wrap",
-            "children": {
-              "search": {
-                "component": "searchBox",
-                "@id": "patientsSearch",
-                "_label": "Search",
-                "_placeholder": "Search"
-              },
-              "add": {
-                "component": "button",
-                "icon": "plus",
-                "_title": "New patient"
-              }
-            }
-          },
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.patients",
-            "columns": {
-              "familyName": {
-                "_title": "Family name",
-                "field": "familyName",
-                "sortable": true,
-                "minWidth": "8.75rem"
-              },
-              "givenName": {
-                "_title": "Given name",
-                "field": "givenName",
-                "sortable": true
-              },
-              "gender": {
-                "_title": "Gender",
-                "field": "gender",
-                "sortable": true,
-                "hideBelow": "sm",
-                "options": {
-                  "female": {
-                    "_label": "Female"
-                  },
-                  "male": {
-                    "_label": "Male"
-                  },
-                  "other": {
-                    "_label": "Other"
-                  },
-                  "unknown": {
-                    "_label": "Unknown"
-                  }
-                }
-              },
-              "registeredOn": {
-                "_title": "Registered",
-                "field": "registeredOn",
-                "sortable": true,
-                "hideBelow": "sm"
-              },
-              "active": {
-                "_title": "Active",
-                "field": "active",
-                "sortable": true,
-                "hideBelow": "sm"
-              }
-            },
-            "<-filter": "#patientsSearch.value",
-            "_empty": "Nothing here yet"
-          }
-        }
-      }
-    },
-    "patient-chart": {
-      "title": "One patient: details beside their encounters and related people",
-      "root": {
-        "component": "panel",
         "<-_title": "$.data.patients.maria.familyName",
         "layout": {
           "type": "grid",
@@ -320,7 +241,7 @@
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:ba50cbe575eeb64eec9b7f5704b2d3fd9f707b70c3765b0260c3fcab708a3c97"
+    "version": "2.0.0",
+    "hash": "sha256:dd84fe11bbe491513d731c8c56077a61c1c9c57db1eb86873ca7adec585df70a"
   }
 }

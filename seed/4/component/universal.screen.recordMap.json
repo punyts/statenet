@@ -1,0 +1,106 @@
+{
+  "@part": {
+    "id": "6f3f054d-c8f8-5aa8-925e-32aa4e010b2b",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A map of any dataset whose records have lat and lng, with a list of the records beside it",
+  "purposes": [
+    "show records on a map",
+    "where sites, stops or assets are",
+    "map with a list of places",
+    "locations of records"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Map",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "placement": {
+          "span": 2
+        },
+        "_label": "Map",
+        "lat": 40,
+        "lng": -95,
+        "zoom": 4,
+        "<-markers": "$.data.records"
+      },
+      "list": {
+        "component": "list",
+        "divided": true,
+        "<-items": "$.data.records",
+        "row": {
+          "component": "text",
+          "<-_text": "$row.name"
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Map",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.records",
+      "paths": [
+        "children.map.<-markers",
+        "children.list.<-items"
+      ],
+      "description": "The records, each with lat and lng"
+    },
+    "label": {
+      "type": "field",
+      "of": "records",
+      "pick": "label",
+      "default": "name",
+      "paths": [],
+      "rows": [
+        "children.list.row.<-_text"
+      ],
+      "description": "The field each listed record shows"
+    },
+    "lat": {
+      "type": "number",
+      "default": 40,
+      "paths": [
+        "children.map.lat"
+      ],
+      "description": "The latitude the map opens on"
+    },
+    "lng": {
+      "type": "number",
+      "default": -95,
+      "paths": [
+        "children.map.lng"
+      ],
+      "description": "The longitude the map opens on"
+    },
+    "zoom": {
+      "type": "number",
+      "default": 4,
+      "paths": [
+        "children.map.zoom"
+      ],
+      "description": "The zoom the map opens at"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:39287e06086b6516469dc7960e0aaf6142266e36f32b398ffe168463354961f4"
+  }
+}

@@ -39,52 +39,6 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Manuscripts",
-        "children": {
-          "board": {
-            "component": "board",
-            "<-records": "$.data.manuscripts",
-            "columnField": "status",
-            "labelField": "title",
-            "movable": true,
-            "theme": {
-              "board": {
-                "card": "calc({size.control.md} * 3)"
-              }
-            },
-            "columns": {
-              "drafting": {
-                "_title": "Drafting"
-              },
-              "underReview": {
-                "_title": "Under review"
-              },
-              "revising": {
-                "_title": "Revising"
-              },
-              "published": {
-                "_title": "Published"
-              }
-            },
-            "card": {
-              "component": "card",
-              "padding": "sm",
-              "<-_title": "$row.title",
-              "<-_subtitle": "$row.targetVenue"
-            }
-          },
-          "packCredit": {
-            "component": "text",
-            "textRole": "caption",
-            "_text": "Credit: CRediT taxonomy (CC BY 4.0)"
-          }
-        }
-      }
-    },
-    "submission-timeline": {
-      "title": "The submissions of a manuscript and their decisions",
-      "root": {
-        "component": "panel",
         "_title": "eDNA tracks trout through a warm summer",
         "layout": {
           "type": "grid",
@@ -185,94 +139,18 @@
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "author-list": {
-      "title": "The authors of a manuscript in order, with their contribution",
-      "root": {
-        "component": "panel",
-        "_title": "Authors",
-        "children": {
-          "tools": {
-            "component": "toolbar",
-            "align": "end",
-            "overflow": "wrap",
-            "children": {
-              "add": {
-                "component": "button",
-                "icon": "plus",
-                "_title": "Add author"
-              }
-            }
           },
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.authorships",
-            "columns": {
-              "name": {
-                "_title": "Author",
-                "field": "name",
-                "sortable": true,
-                "minWidth": "8.75rem"
-              },
-              "sequence": {
-                "_title": "Order",
-                "field": "sequence",
-                "sortable": true,
-                "align": "end"
-              },
-              "role": {
-                "_title": "Contribution",
-                "field": "role",
-                "sortable": true,
-                "options": {
-                  "conceptualization": {
-                    "_label": "Conceptualization"
-                  },
-                  "methodology": {
-                    "_label": "Methodology"
-                  },
-                  "investigation": {
-                    "_label": "Investigation"
-                  },
-                  "software": {
-                    "_label": "Software"
-                  },
-                  "formalAnalysis": {
-                    "_label": "Formal analysis"
-                  },
-                  "writingOriginalDraft": {
-                    "_label": "Writing, original draft"
-                  },
-                  "writingReview": {
-                    "_label": "Writing, review and editing"
-                  },
-                  "supervision": {
-                    "_label": "Supervision"
-                  },
-                  "fundingAcquisition": {
-                    "_label": "Funding acquisition"
-                  }
-                }
-              },
-              "corresponding": {
-                "_title": "Corresponding",
-                "field": "corresponding",
-                "sortable": true,
-                "hideBelow": "sm"
-              }
-            },
-            "_empty": "Nothing here yet"
+          "packCredit": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Credit: CRediT taxonomy (CC BY 4.0)"
           }
         }
       }
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:62c830a9d545a86e5c72cb4c8a24f434dc2588eba89af23faa604d60a74ac183"
+    "version": "2.0.0",
+    "hash": "sha256:7f142eeb350ba6ef72a4a041638fa499ca2937a71a27dc26cc7f454c8f62dab9"
   }
 }

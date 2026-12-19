@@ -33,41 +33,6 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Waitlist",
-        "children": {
-          "board": {
-            "component": "board",
-            "<-records": "$.data.waitlist",
-            "columnField": "status",
-            "columns": {
-              "waiting": {
-                "_title": "Waiting"
-              },
-              "invited": {
-                "_title": "Invited"
-              },
-              "joined": {
-                "_title": "Joined"
-              },
-              "declined": {
-                "_title": "Declined"
-              }
-            },
-            "card": {
-              "component": "card",
-              "padding": "sm",
-              "<-_title": "$row.name",
-              "<-_subtitle": "$row.note"
-            },
-            "labelField": "name"
-          }
-        }
-      }
-    },
-    "places-admin": {
-      "title": "Each beta with its places taken against its capacity",
-      "root": {
-        "component": "panel",
         "_title": "Beta places",
         "children": {
           "totals": {
@@ -141,84 +106,10 @@
           }
         }
       }
-    },
-    "waitlist-list": {
-      "title": "Every waitlist entry with when they joined and their status",
-      "root": {
-        "component": "panel",
-        "_title": "Waitlist",
-        "children": {
-          "tools": {
-            "component": "toolbar",
-            "align": "end",
-            "overflow": "wrap",
-            "children": {
-              "search": {
-                "component": "searchBox",
-                "@id": "waitlistListSearch",
-                "_label": "Search",
-                "_placeholder": "Search"
-              }
-            }
-          },
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.waitlist",
-            "columns": {
-              "name": {
-                "_title": "Name",
-                "field": "name",
-                "sortable": true,
-                "minWidth": "8.75rem"
-              },
-              "status": {
-                "_title": "Status",
-                "field": "status",
-                "sortable": true,
-                "options": {
-                  "waiting": {
-                    "_label": "Waiting"
-                  },
-                  "invited": {
-                    "_label": "Invited"
-                  },
-                  "joined": {
-                    "_label": "Joined"
-                  },
-                  "declined": {
-                    "_label": "Declined"
-                  }
-                }
-              },
-              "joinedAt": {
-                "_title": "Joined",
-                "field": "joinedAt",
-                "sortable": true,
-                "hideBelow": "sm"
-              },
-              "invitedOn": {
-                "_title": "Invited",
-                "field": "invitedOn",
-                "sortable": true,
-                "hideBelow": "sm"
-              },
-              "note": {
-                "_title": "Why",
-                "field": "note",
-                "sortable": true,
-                "hideBelow": "sm"
-              }
-            },
-            "<-filter": "#waitlistListSearch.value",
-            "_empty": "Nothing here yet"
-          }
-        }
-      }
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:6968aa955ea262b4799f1a8b8f17a9de1ba2754f43285ad9650c63351b67bbb8"
+    "version": "2.0.0",
+    "hash": "sha256:df295b770db261cc164b8920fa139002f0d8559ea03a3ff345c9259bc6c25c96"
   }
 }

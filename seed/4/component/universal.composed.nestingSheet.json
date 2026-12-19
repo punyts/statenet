@@ -1,0 +1,143 @@
+{
+  "@part": {
+    "id": "33a20c9b-510c-50de-a726-6d6ac2356631",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "children": {
+      "frame": {
+        "component": "panel",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "map": {
+            "component": "drawing",
+            "_title": "Sheet",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 640,
+              "height": 320
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "28rem"
+            },
+            "children": {
+              "stock": {
+                "component": "rect",
+                "x": 10,
+                "y": 10,
+                "width": 620,
+                "height": 300,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.border.strong}"
+              },
+              "pieces": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "drawGroup",
+                  "<-x": "$row.x",
+                  "<-y": "$row.y",
+                  "children": {
+                    "piece": {
+                      "component": "rect",
+                      "interactive": true,
+                      "<-width": "$row.w",
+                      "<-height": "$row.h",
+                      "<-fill": "$row.tone",
+                      "stroke": "{color.border.strong}",
+                      "<-_label": "$row.name"
+                    },
+                    "name": {
+                      "component": "drawText",
+                      "x": 6,
+                      "y": 16,
+                      "fontSize": 12,
+                      "fill": "{color.text.base}",
+                      "<-_text": "$row.name"
+                    },
+                    "size": {
+                      "component": "drawText",
+                      "x": 6,
+                      "y": 32,
+                      "fontSize": 11,
+                      "fill": "{color.text.muted}",
+                      "<-_text": "$row.size"
+                    }
+                  }
+                },
+                "records": [
+                  {
+                    "id": "p1",
+                    "name": "Part A",
+                    "job": "j1",
+                    "x": 20,
+                    "y": 20,
+                    "w": 240,
+                    "h": 130,
+                    "size": "24 × 13",
+                    "tone": "{color.primary.soft}"
+                  },
+                  {
+                    "id": "p2",
+                    "name": "Part B",
+                    "job": "j1",
+                    "x": 270,
+                    "y": 20,
+                    "w": 160,
+                    "h": 130,
+                    "size": "16 × 13",
+                    "tone": "{color.primary.soft}"
+                  },
+                  {
+                    "id": "p3",
+                    "name": "Part C",
+                    "job": "j2",
+                    "x": 20,
+                    "y": 160,
+                    "w": 300,
+                    "h": 140,
+                    "size": "30 × 14",
+                    "tone": "{color.info.soft}"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.frame.children.map.viewBox",
+      "description": "The size of the stock in drawing units"
+    },
+    {
+      "path": "children.frame.children.map.children.stock",
+      "description": "The stock the pieces sit on: a sheet, hide outline, roll or deck"
+    },
+    {
+      "path": "children.frame.children.map.children.pieces.records",
+      "description": "The pieces: records { id, name, job, x, y, w, h, size, note, tone }; tone is a theme colour token written by a rule from job or stop through the app's lookup table, not stored by hand"
+    }
+  ],
+  "summary": "Pieces placed on a sheet, hide, roll or deck (a cut layout or a load plan), each piece by its job and size",
+  "category": "graphics",
+  "purposes": [
+    "nest parts on a sheet for cutting",
+    "load plan of pieces in a truck or container",
+    "gang jobs on a roll or press sheet",
+    "how pieces fit on stock with the waste"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:708a7a1d0c9fd031dc5833159e05fd0a71890587d93f05c6ac602b5e7b5b5ffe"
+  }
+}

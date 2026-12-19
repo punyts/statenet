@@ -38,109 +38,6 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Portfolio",
-        "children": {
-          "stats": {
-            "component": "panel",
-            "padding": "none",
-            "layout": {
-              "type": "grid",
-              "cols": 3,
-              "collapseBelow": "md",
-              "gap": "lg"
-            },
-            "children": {
-              "active": {
-                "component": "stat",
-                "_label": "Active projects",
-                "value": 2
-              },
-              "budget": {
-                "component": "stat",
-                "_label": "Budget",
-                "format": "currency",
-                "currency": "USD",
-                "value": 305000
-              },
-              "risk": {
-                "component": "stat",
-                "_label": "At risk or off track",
-                "value": 2,
-                "tone": "danger"
-              }
-            }
-          },
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.projects",
-            "columns": {
-              "name": {
-                "_title": "Project",
-                "field": "name",
-                "minWidth": "8.75rem"
-              },
-              "health": {
-                "_title": "Health",
-                "field": "health",
-                "options": {
-                  "onTrack": {
-                    "_label": "On track"
-                  },
-                  "atRisk": {
-                    "_label": "At risk"
-                  },
-                  "offTrack": {
-                    "_label": "Off track"
-                  }
-                }
-              },
-              "status": {
-                "_title": "Status",
-                "field": "status",
-                "options": {
-                  "proposed": {
-                    "_label": "Proposed"
-                  },
-                  "approved": {
-                    "_label": "Approved"
-                  },
-                  "active": {
-                    "_label": "Active"
-                  },
-                  "onHold": {
-                    "_label": "On hold"
-                  },
-                  "closed": {
-                    "_label": "Closed"
-                  }
-                },
-                "hideBelow": "sm"
-              },
-              "spent": {
-                "_title": "Spent",
-                "field": "spent",
-                "align": "end",
-                "format": "currency",
-                "currency": "USD",
-                "hideBelow": "sm"
-              },
-              "progress": {
-                "_title": "Progress",
-                "field": "progress",
-                "align": "end",
-                "format": "number",
-                "hideBelow": "sm"
-              }
-            }
-          }
-        }
-      }
-    },
-    "project-overview": {
-      "title": "One project: its facts and progress, the milestones and the team",
-      "root": {
-        "component": "panel",
         "<-_title": "$.data.projects.web.name",
         "layout": {
           "type": "grid",
@@ -302,72 +199,6 @@
         }
       }
     },
-    "risk-matrix": {
-      "title": "Risks plotted by likelihood and impact beside the risk register",
-      "root": {
-        "component": "panel",
-        "_title": "Risks",
-        "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
-          "gap": "md"
-        },
-        "children": {
-          "chart": {
-            "component": "panel",
-            "bordered": true,
-            "children": {
-              "chart": {
-                "component": "chart",
-                "type": "scatter",
-                "x": "likelihood",
-                "legend": "none",
-                "<-records": "$.data.risks",
-                "series": {
-                  "impact": {
-                    "field": "impact",
-                    "_label": "Impact"
-                  }
-                },
-                "_title": "Likelihood and impact"
-              }
-            }
-          },
-          "register": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Register",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.risks",
-                "sortBy": "score",
-                "sortDir": "desc",
-                "columns": {
-                  "title": {
-                    "_title": "Risk",
-                    "field": "title"
-                  },
-                  "score": {
-                    "_title": "Score",
-                    "field": "score",
-                    "align": "end",
-                    "format": "number"
-                  },
-                  "owner": {
-                    "_title": "Owner",
-                    "field": "owner",
-                    "hideBelow": "sm"
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "milestone-timeline": {
       "title": "The milestones of a project in order, reached or not",
       "root": {
@@ -383,7 +214,7 @@
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:e4d1f5e91d419bfab1b0c468aeca84c4a821cc6db54acaaa9dc32cbc05a10a9c"
+    "version": "2.0.0",
+    "hash": "sha256:d65bfa90fd57382d4b874903b2b72ef11ecbba64c59cef1fd6af619e3aba0878"
   }
 }

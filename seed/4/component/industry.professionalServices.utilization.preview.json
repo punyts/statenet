@@ -122,97 +122,6 @@
         }
       }
     },
-    "staffing-timeline": {
-      "title": "Each person’s assignments on a timeline by engagement",
-      "root": {
-        "component": "panel",
-        "_title": "Resource plan",
-        "children": {
-          "timeline": {
-            "component": "calendar",
-            "view": "timeline",
-            "date": "2026-11-01",
-            "startField": "fromDate",
-            "titleField": "engagementTitle",
-            "<-records": "$.data.staffing",
-            "scale": "month",
-            "endField": "thruDate",
-            "resourceField": "personName",
-            "_resource": "Person"
-          }
-        }
-      }
-    },
-    "utilization-chart": {
-      "title": "Billable and other hours per person this period, with stats",
-      "root": {
-        "component": "panel",
-        "_title": "Utilization",
-        "children": {
-          "totals": {
-            "component": "panel",
-            "padding": "none",
-            "layout": {
-              "type": "grid",
-              "cols": 3,
-              "collapseBelow": "md",
-              "gap": "md"
-            },
-            "children": {
-              "team": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Team utilization",
-                    "value": 65.8,
-                    "format": "percent"
-                  }
-                }
-              },
-              "billable": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Billable hours",
-                    "value": 484
-                  }
-                }
-              },
-              "under": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Under target",
-                    "value": 3
-                  }
-                }
-              }
-            }
-          },
-          "chart": {
-            "component": "chart",
-            "type": "bar",
-            "<-records": "$.data.utilization",
-            "x": "personName",
-            "series": {
-              "billableHours": {
-                "field": "billableHours",
-                "_label": "Billable"
-              },
-              "otherHours": {
-                "field": "otherHours",
-                "_label": "Other"
-              }
-            },
-            "_title": "Hours in November",
-            "stacked": true
-          }
-        }
-      }
-    },
     "utilization-table": {
       "title": "Utilization by person and period against target",
       "root": {
@@ -288,7 +197,7 @@
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:f13793df917c052e28a0457d76378277549b844439be7d2a9b9df331bcf2bb3a"
+    "version": "2.0.0",
+    "hash": "sha256:76ecaa740061fd8beff073d85c0420f9a54944c51c3eb70299d1ca0f7a47159d"
   }
 }

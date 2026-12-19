@@ -431,79 +431,10 @@
           }
         }
       }
-    },
-    "hours-chart": {
-      "title": "Hours and amount by timekeeper with headline billing stats",
-      "root": {
-        "component": "panel",
-        "_title": "Billing",
-        "children": {
-          "totals": {
-            "component": "panel",
-            "padding": "none",
-            "layout": {
-              "type": "grid",
-              "cols": 3,
-              "collapseBelow": "md",
-              "gap": "md"
-            },
-            "children": {
-              "hours": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Hours",
-                    "value": 11.6
-                  }
-                }
-              },
-              "billable": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Billable",
-                    "value": 4379,
-                    "format": "currency",
-                    "currency": "USD"
-                  }
-                }
-              },
-              "writtenOff": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Written off",
-                    "value": 204,
-                    "format": "currency",
-                    "currency": "USD"
-                  }
-                }
-              }
-            }
-          },
-          "chart": {
-            "component": "chart",
-            "type": "bar",
-            "<-records": "$.data.legalTime",
-            "x": "timekeeperName",
-            "series": {
-              "hours": {
-                "field": "hours",
-                "_label": "Hours"
-              }
-            },
-            "_title": "Hours by timekeeper",
-            "legend": "none"
-          }
-        }
-      }
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:b3bfc5d3cfb52f294c23d06de83099d74a386c1d35153433d8e28ee4d1a74da1"
+    "version": "2.0.0",
+    "hash": "sha256:6f204be05b3213fe1f05984c40682adf7a5532079d068708b59d7edcbd66a857"
   }
 }

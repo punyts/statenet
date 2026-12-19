@@ -100,66 +100,6 @@
         }
       }
     },
-    "expiry-list": {
-      "title": "Lots by expiry date, the expired ones marked",
-      "root": {
-        "component": "panel",
-        "_title": "Expiry",
-        "children": {
-          "tools": {
-            "component": "toolbar",
-            "align": "end",
-            "overflow": "wrap",
-            "children": {
-              "search": {
-                "component": "searchBox",
-                "@id": "expiryListSearch",
-                "_label": "Search",
-                "_placeholder": "Search"
-              }
-            }
-          },
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.lots",
-            "columns": {
-              "name": {
-                "_title": "Material",
-                "field": "name",
-                "sortable": true,
-                "minWidth": "8.75rem"
-              },
-              "expires": {
-                "_title": "Expires",
-                "field": "expires",
-                "sortable": true
-              },
-              "expired": {
-                "_title": "Expired",
-                "field": "expired",
-                "sortable": true,
-                "hideBelow": "sm"
-              },
-              "location": {
-                "_title": "Location",
-                "field": "location",
-                "sortable": true,
-                "hideBelow": "sm"
-              },
-              "lotNumber": {
-                "_title": "Lot",
-                "field": "lotNumber",
-                "sortable": true,
-                "hideBelow": "sm"
-              }
-            },
-            "<-filter": "#expiryListSearch.value",
-            "_empty": "Nothing here yet"
-          }
-        }
-      }
-    },
     "safety-card": {
       "title": "A material’s hazards and storage, with its safety data sheet",
       "root": {
@@ -240,7 +180,7 @@
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:41ad0b7837720286d36c33897e9322102e8257d261eb0b17c30f361aef5dd02f"
+    "version": "2.0.0",
+    "hash": "sha256:566d433e98aa8cefd79ed2b7e7fc2ac375ef65f36214a1df574205ec69584868"
   }
 }

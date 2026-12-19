@@ -114,66 +114,6 @@
         }
       }
     },
-    "arm-cards": {
-      "title": "A trial’s arms as cards with their type, size and description",
-      "root": {
-        "component": "panel",
-        "_title": "Arms",
-        "children": {
-          "cards": {
-            "component": "recordGrid",
-            "<-records": "$.data.trialArms",
-            "theme": {
-              "recordgrid": {
-                "itemmin": "calc({size.control.md} * 9)"
-              }
-            },
-            "row": {
-              "component": "card",
-              "<-_title": "$row.label",
-              "<-_subtitle": "$row.description",
-              "children": {
-                "terms": {
-                  "component": "descriptionList",
-                  "<-record": "$row",
-                  "items": {
-                    "type": {
-                      "_term": "Type",
-                      "field": "type",
-                      "options": {
-                        "experimental": {
-                          "_label": "Experimental"
-                        },
-                        "activeComparator": {
-                          "_label": "Active comparator"
-                        },
-                        "placeboComparator": {
-                          "_label": "Placebo comparator"
-                        },
-                        "shamComparator": {
-                          "_label": "Sham comparator"
-                        },
-                        "noIntervention": {
-                          "_label": "No intervention"
-                        }
-                      }
-                    },
-                    "plannedSize": {
-                      "_term": "Planned size",
-                      "field": "plannedSize"
-                    },
-                    "allocationRatio": {
-                      "_term": "Allocation ratio",
-                      "field": "allocationRatio"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "dosing-schedule": {
       "title": "The interventions of each arm with dose, route and schedule",
       "root": {
@@ -306,7 +246,7 @@
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:1f5a9ab6e0ad8bc05017fa19bf72f81cae53cb9593ab340b941eb2ac65df851c"
+    "version": "2.0.0",
+    "hash": "sha256:2290759b67f00e49cd8013234a5ec561c307392d727105a5a7d1e8c9bebe6b3e"
   }
 }

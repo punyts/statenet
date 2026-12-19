@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { treeOf } from './partAppCheck.js';
+import { patternModels, treeOf } from './partAppCheck.js';
 import type { PatternCatalog, PatternEntry } from './ports/PatternCatalog.js';
 
 const CHECKOUT: PatternEntry = Object.freeze({
@@ -80,5 +80,27 @@ describe('treeOf', () => {
         // Assert
         expect(outcome.kind).toBe('pattern-params');
         expect(outcome.kind === 'pattern-params' && outcome.problems.map((problem) => problem.param).sort()).toEqual(['colour', 'title']);
+    });
+});
+
+describe('patternModels', () => {
+    it('should read a binding as its dataset model\'s fields, a code field with its reference\'s codes', async () => {
+        // Arrange
+        const bodies: Record<string, unknown> = {
+            'data/runs': { model: 'run', records: {} },
+            'models/run': { fields: { number: { type: 'string', label: 'Number', required: true }, status: { type: 'code', reference: 'runStatus', label: 'Status' } } },
+            'references/runStatus': { values: { planned: { label: 'Planned' }, done: { label: 'Done' } } }
+        };
+        const parts = { findByName: async (kind: string, name: string) => (bodies[`${kind}/${name}`] === undefined ? undefined : { body: bodies[`${kind}/${name}`] }) };
+
+        // Act
+        const models = await patternModels(parts as never, { productionRuns: { dataset: 'runs' } });
+
+        // Assert
+        expect(models('$.data.productionRuns.mo1')).toEqual({ fields: {
+            number: { type: 'string', label: 'Number', required: true },
+            status: { type: 'code', label: 'Status', codes: { planned: 'Planned', done: 'Done' } }
+        } });
+        expect(models('$.data.other')).toBeUndefined();
     });
 });

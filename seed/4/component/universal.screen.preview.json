@@ -24,6 +24,9 @@
       },
       "items": {
         "dataset": "universal.status.sampleItems"
+      },
+      "records": {
+        "dataset": "universal.collection.sampleRecords"
       }
     },
     "logic": {}
@@ -878,6 +881,468 @@
         }
       }
     },
+    "record-board": {
+      "title": "A board of any dataset with a column per code of a status or stage field, each r",
+      "root": {
+        "component": "panel",
+        "_title": "Board",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.records",
+            "columnField": "status",
+            "labelField": "title",
+            "movable": true,
+            "columns": {
+              "open": {
+                "_title": "open"
+              },
+              "done": {
+                "_title": "done"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.title",
+              "<-_subtitle": "$row.description"
+            }
+          }
+        }
+      }
+    },
+    "record-calendar": {
+      "title": "A calendar of any dataset with dates, each record placed from its start to its e",
+      "root": {
+        "component": "panel",
+        "_title": "Calendar",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "week",
+            "<-records": "$.data.records",
+            "startField": "updated",
+            "endField": "end",
+            "titleField": "title"
+          }
+        }
+      }
+    },
+    "record-cards": {
+      "title": "A grid of cards, one per record of any dataset, each with a title, a subtitle an",
+      "root": {
+        "component": "panel",
+        "_title": "Records",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "cardsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add"
+              }
+            }
+          },
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.records",
+            "<-where": "#cardsSearch.value",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 8)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.title",
+              "<-_subtitle": "$row.description",
+              "children": {
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "title": {
+                      "_term": "Title",
+                      "field": "title"
+                    },
+                    "description": {
+                      "_term": "Description",
+                      "field": "description"
+                    },
+                    "status": {
+                      "_term": "Status",
+                      "field": "status"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "record-chart": {
+      "title": "A chart of any dataset beside a table of the same records",
+      "root": {
+        "component": "panel",
+        "_title": "Chart",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "chart": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
+            },
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "line",
+                "<-records": "$.data.records",
+                "x": "updated",
+                "series": {
+                  "amount": {
+                    "field": "amount",
+                    "_label": "Amount"
+                  }
+                }
+              }
+            }
+          },
+          "table": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.records",
+                "columns": {
+                  "title": {
+                    "_title": "Title",
+                    "field": "title",
+                    "sortable": true
+                  },
+                  "description": {
+                    "_title": "Description",
+                    "field": "description",
+                    "sortable": true
+                  },
+                  "status": {
+                    "_title": "Status",
+                    "field": "status",
+                    "sortable": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "record-detail": {
+      "title": "One record of any dataset described field by field, with room for related record",
+      "root": {
+        "component": "panel",
+        "_title": "Record",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "record": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
+            },
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.records.r1",
+                "items": {
+                  "title": {
+                    "_term": "Title",
+                    "field": "title"
+                  },
+                  "description": {
+                    "_term": "Description",
+                    "field": "description"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status"
+                  },
+                  "amount": {
+                    "_term": "Amount",
+                    "field": "amount"
+                  },
+                  "updated": {
+                    "_term": "Updated",
+                    "field": "updated"
+                  }
+                }
+              }
+            }
+          },
+          "related": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Related",
+            "children": {}
+          }
+        }
+      }
+    },
+    "record-map": {
+      "title": "A map of any dataset whose records have lat and lng, with a list of the records ",
+      "root": {
+        "component": "panel",
+        "_title": "Map",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "map": {
+            "component": "map",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Map",
+            "lat": 40,
+            "lng": -95,
+            "zoom": 4,
+            "<-markers": "$.data.records"
+          },
+          "list": {
+            "component": "list",
+            "divided": true,
+            "<-items": "$.data.records",
+            "row": {
+              "component": "text",
+              "<-_text": "$row.title"
+            }
+          }
+        }
+      }
+    },
+    "record-table": {
+      "title": "A searchable table of any dataset, its columns taken from the fields of the data",
+      "root": {
+        "component": "panel",
+        "_title": "Records",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "recordsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "stackBelow": "sm",
+            "<-items": "$.data.records",
+            "<-filter": "#recordsSearch.value",
+            "_empty": "Nothing here yet",
+            "columns": {
+              "title": {
+                "_title": "Title",
+                "field": "title",
+                "sortable": true
+              },
+              "description": {
+                "_title": "Description",
+                "field": "description",
+                "sortable": true
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "sortable": true
+              },
+              "updated": {
+                "_title": "Updated",
+                "field": "updated",
+                "sortable": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "record-totals": {
+      "title": "Headline figures in cards above a chart and a table of any dataset",
+      "root": {
+        "component": "panel",
+        "_title": "Totals",
+        "children": {
+          "figures": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "first": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Total",
+                    "value": 0
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "<-records": "$.data.records",
+            "x": "title",
+            "series": {
+              "amount": {
+                "field": "amount",
+                "_label": "Amount"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "stackBelow": "sm",
+            "<-items": "$.data.records",
+            "columns": {
+              "title": {
+                "_title": "Title",
+                "field": "title",
+                "sortable": true
+              },
+              "description": {
+                "_title": "Description",
+                "field": "description",
+                "sortable": true
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "sortable": true
+              },
+              "updated": {
+                "_title": "Updated",
+                "field": "updated",
+                "sortable": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "record-tree": {
+      "title": "A tree of any dataset whose records name their parent, with the selected record ",
+      "root": {
+        "component": "panel",
+        "_title": "Tree",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "tree": {
+            "component": "tree",
+            "<-records": "$.data.records",
+            "parentField": "parent",
+            "labelField": "title",
+            "selectable": "single",
+            "row": {
+              "component": "text",
+              "truncate": 1,
+              "<-_text": "$row.title"
+            }
+          },
+          "detail": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
+            },
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.records.r1",
+                "items": {
+                  "title": {
+                    "_term": "Title",
+                    "field": "title"
+                  },
+                  "description": {
+                    "_term": "Description",
+                    "field": "description"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status"
+                  },
+                  "amount": {
+                    "_term": "Amount",
+                    "field": "amount"
+                  },
+                  "updated": {
+                    "_term": "Updated",
+                    "field": "updated"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "settings": {
       "title": "A settings screen: a side menu of sections, each a form with a save button",
       "root": {
@@ -1406,7 +1871,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:39cfdfcb98ab795409394e60015dd1db1d16e82af6da886f2a6cad3f6a92a5aa"
+    "version": "1.2.0",
+    "hash": "sha256:daac6d6809fb757acce5bbacd227bd079ff97d3ed5ff36599e81d94ea891af52"
   }
 }

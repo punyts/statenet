@@ -1,0 +1,140 @@
+{
+  "@part": {
+    "id": "f0a778b3-18e1-5b33-b590-4f7c8a266f58",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Headline figures in cards above a chart and a table of any dataset",
+  "purposes": [
+    "totals of a dataset at a glance",
+    "figures above a chart and a table",
+    "summary of records by category",
+    "how much or how many by group"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Totals",
+    "children": {
+      "figures": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "first": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Total",
+                "value": 0
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.records",
+        "x": "name",
+        "series": {
+          "amount": {
+            "field": "amount",
+            "_label": "Amount"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "stackBelow": "sm",
+        "<-items": "$.data.records",
+        "columns": {
+          "name": {
+            "_title": "Name",
+            "field": "name"
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "figures": {
+      "path": "children.figures.children",
+      "description": "The figure cards: link each stat value with <-value, or add a card"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Totals",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.records",
+      "paths": [
+        "children.chart.<-records",
+        "children.table.<-items"
+      ],
+      "description": "The records, a dataset bound in uses.data"
+    },
+    "x": {
+      "type": "field",
+      "of": "records",
+      "pick": "label",
+      "default": "name",
+      "paths": [
+        "children.chart.x"
+      ],
+      "description": "The field the chart groups by"
+    },
+    "series": {
+      "type": "fields",
+      "of": "records",
+      "pick": "number",
+      "count": 2,
+      "default": [
+        "amount"
+      ],
+      "each": {
+        "field": "{field}",
+        "_label": "{label}"
+      },
+      "paths": [
+        "children.chart.series"
+      ],
+      "description": "The number fields charted"
+    },
+    "columns": {
+      "type": "fields",
+      "of": "records",
+      "count": 5,
+      "default": [
+        "name"
+      ],
+      "each": {
+        "_title": "{label}",
+        "field": "{field}",
+        "sortable": true,
+        "options": "{options}"
+      },
+      "paths": [
+        "children.table.columns"
+      ],
+      "description": "The fields of the table"
+    }
+  },
+  "@version": {
+    "version": "1.1.0",
+    "hash": "sha256:f96d189199731bc5d06a2044e1bb669e7632149642acf3532bfb5dc6ce681495"
+  }
+}

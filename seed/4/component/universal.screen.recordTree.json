@@ -1,0 +1,129 @@
+{
+  "@part": {
+    "id": "3c97b98e-aedc-5f35-bce3-2699f7799c25",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A tree of any dataset whose records name their parent, with the selected record described beside it",
+  "purposes": [
+    "records in a hierarchy",
+    "tree of accounts, sites or categories",
+    "parent and child records",
+    "browse nested records"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Tree",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "tree": {
+        "component": "tree",
+        "<-records": "$.data.records",
+        "parentField": "parent",
+        "labelField": "name",
+        "selectable": "single",
+        "row": {
+          "component": "text",
+          "truncate": 1,
+          "<-_text": "$row.name"
+        }
+      },
+      "detail": {
+        "component": "panel",
+        "bordered": true,
+        "placement": {
+          "span": 2
+        },
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.records.r1",
+            "items": {
+              "name": {
+                "_term": "Name",
+                "field": "name"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Tree",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.records",
+      "paths": [
+        "children.tree.<-records"
+      ],
+      "description": "The records, a dataset bound in uses.data"
+    },
+    "parent": {
+      "type": "field",
+      "of": "records",
+      "pick": "parent",
+      "default": "parent",
+      "paths": [
+        "children.tree.parentField"
+      ],
+      "description": "The field naming each record's parent"
+    },
+    "label": {
+      "type": "field",
+      "of": "records",
+      "pick": "label",
+      "default": "name",
+      "paths": [
+        "children.tree.labelField"
+      ],
+      "rows": [
+        "children.tree.row.<-_text"
+      ],
+      "description": "The field each row shows"
+    },
+    "record": {
+      "type": "path",
+      "default": "$.data.records.r1",
+      "paths": [
+        "children.detail.children.terms.<-record"
+      ],
+      "description": "The record described beside the tree"
+    },
+    "terms": {
+      "type": "fields",
+      "of": "record",
+      "count": 6,
+      "default": [
+        "name"
+      ],
+      "each": {
+        "_term": "{label}",
+        "field": "{field}",
+        "options": "{options}"
+      },
+      "paths": [
+        "children.detail.children.terms.items"
+      ],
+      "description": "The fields described"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:369c15d699ca251ab5db7e1fc27d107719d31bcc4d0e33ae837a553ebed4ef3e"
+  }
+}

@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **A screen pattern reads the models of the app's data.** `patternModels` reads each `uses.data` binding's dataset, model
+  (its base merged) and code references, and `ui_screen_create` and `ui_app_create` pass them to `applyPattern`, so a
+  general pattern's field params are checked against the model and filled from it. The library seed has the nine
+  general screen patterns and eight general drawn parts, and drops 290 per-model patterns and 131 family parts. Test:
+  `src/stateui/application/partAppCheck.test.ts`.
 - **The Theme view's layers and the Themes panel are served, and page copies stop piling up copies of parts.** The
   theme route gives every theme and facet with its light and dark values (`themeLayers.ts`, dark now including
   `elevation.`) and takes `facet`, `add`, `default`, `remove` and `delete` (a theme no app uses). A person's copy of

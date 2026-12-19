@@ -39,199 +39,6 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Station A logger",
-        "children": {
-          "latest": {
-            "component": "panel",
-            "layout": {
-              "type": "grid",
-              "cols": 3,
-              "gap": "lg"
-            },
-            "children": {
-              "now": {
-                "component": "stat",
-                "_label": "Latest",
-                "<-value": "$.data.readings.r0915.value",
-                "_unit": "°C",
-                "fractionDigits": 2
-              },
-              "raw": {
-                "component": "stat",
-                "_label": "Raw",
-                "<-value": "$.data.readings.r0915.raw",
-                "_unit": "°C",
-                "fractionDigits": 2
-              },
-              "interval": {
-                "component": "stat",
-                "_label": "Every",
-                "value": 15,
-                "_unit": "min"
-              }
-            }
-          },
-          "chart": {
-            "component": "chart",
-            "type": "line",
-            "_title": "Readings",
-            "x": "at",
-            "fractionDigits": 2,
-            "<-records": "$.data.readings",
-            "series": {
-              "raw": {
-                "field": "raw",
-                "_label": "Raw"
-              },
-              "value": {
-                "field": "value",
-                "_label": "Calibrated"
-              }
-            }
-          },
-          "packCredit": {
-            "component": "text",
-            "textRole": "caption",
-            "_text": "Credit: QUDT (CC BY 4.0)"
-          }
-        }
-      }
-    },
-    "series-table": {
-      "title": "The readings of a series with raw, calibrated and range flags",
-      "root": {
-        "component": "panel",
-        "_title": "Readings",
-        "children": {
-          "tools": {
-            "component": "toolbar",
-            "align": "end",
-            "overflow": "wrap",
-            "children": {
-              "search": {
-                "component": "searchBox",
-                "@id": "seriesTableSearch",
-                "_label": "Search",
-                "_placeholder": "Search"
-              }
-            }
-          },
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.readings",
-            "columns": {
-              "at": {
-                "_title": "At",
-                "field": "at",
-                "sortable": true,
-                "minWidth": "12rem"
-              },
-              "value": {
-                "_title": "Calibrated",
-                "field": "value",
-                "sortable": true,
-                "align": "end",
-                "format": "number"
-              },
-              "raw": {
-                "_title": "Raw",
-                "field": "raw",
-                "sortable": true,
-                "hideBelow": "sm",
-                "align": "end",
-                "format": "number"
-              },
-              "outOfRange": {
-                "_title": "Out of range",
-                "field": "outOfRange",
-                "sortable": true,
-                "hideBelow": "sm"
-              }
-            },
-            "<-filter": "#seriesTableSearch.value",
-            "_empty": "Nothing here yet"
-          }
-        }
-      }
-    },
-    "calibration-log": {
-      "title": "Every calibration of the instruments, with factor, offset and who did it",
-      "root": {
-        "component": "panel",
-        "_title": "Calibrations",
-        "children": {
-          "tools": {
-            "component": "toolbar",
-            "align": "end",
-            "overflow": "wrap",
-            "children": {
-              "search": {
-                "component": "searchBox",
-                "@id": "calibrationLogSearch",
-                "_label": "Search",
-                "_placeholder": "Search"
-              },
-              "add": {
-                "component": "button",
-                "icon": "plus",
-                "_title": "Log calibration"
-              }
-            }
-          },
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.calibrations",
-            "columns": {
-              "at": {
-                "_title": "On",
-                "field": "at",
-                "sortable": true,
-                "minWidth": "8.75rem"
-              },
-              "instrumentName": {
-                "_title": "Instrument",
-                "field": "instrumentName",
-                "sortable": true
-              },
-              "factor": {
-                "_title": "Factor",
-                "field": "factor",
-                "sortable": true,
-                "hideBelow": "sm",
-                "align": "end"
-              },
-              "offset": {
-                "_title": "Offset",
-                "field": "offset",
-                "sortable": true,
-                "hideBelow": "sm",
-                "align": "end"
-              },
-              "by": {
-                "_title": "By",
-                "field": "by",
-                "sortable": true,
-                "hideBelow": "sm"
-              },
-              "note": {
-                "_title": "Note",
-                "field": "note",
-                "sortable": true,
-                "hideBelow": "sm"
-              }
-            },
-            "<-filter": "#calibrationLogSearch.value",
-            "_empty": "Nothing here yet"
-          }
-        }
-      }
-    },
-    "uncertainty-budget": {
-      "title": "The components of an uncertainty budget and their squares, summed into the combi",
-      "root": {
-        "component": "panel",
         "_title": "Uncertainty budget",
         "children": {
           "summary": {
@@ -337,13 +144,18 @@
             "where": {
               "series": "loggerA"
             }
+          },
+          "packCredit": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Credit: QUDT (CC BY 4.0)"
           }
         }
       }
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:c62d0e5cbca830a024bbe12b7967f45fac9caf253c3584f0e1147550dc0475cc"
+    "version": "2.0.0",
+    "hash": "sha256:b88dfd4fbac4e7694091d89018cca99deff2914bbb463f2c802385fbb125d80a"
   }
 }

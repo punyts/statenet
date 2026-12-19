@@ -151,42 +151,6 @@
         }
       }
     },
-    "field-map": {
-      "title": "Fields as pins on a map beside their names and areas",
-      "root": {
-        "component": "panel",
-        "_title": "Farm map",
-        "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
-        },
-        "children": {
-          "map": {
-            "component": "map",
-            "_label": "Fields",
-            "lat": 41.882,
-            "lng": -93.095,
-            "zoom": 13,
-            "<-markers": "$.data.farmFields",
-            "placement": {
-              "span": 2
-            }
-          },
-          "list": {
-            "component": "list",
-            "divided": true,
-            "<-items": "$.data.farmFields",
-            "row": {
-              "component": "text",
-              "<-_text": "$row.name",
-              "truncate": 1
-            }
-          }
-        }
-      }
-    },
     "field-detail": {
       "title": "One field: its area and soil beside its soil tests",
       "root": {
@@ -349,83 +313,10 @@
           }
         }
       }
-    },
-    "soil-chart": {
-      "title": "Nutrients of each field’s last soil test as bars, with the averages",
-      "root": {
-        "component": "panel",
-        "_title": "Soil tests",
-        "children": {
-          "totals": {
-            "component": "panel",
-            "padding": "none",
-            "layout": {
-              "type": "grid",
-              "cols": 3,
-              "collapseBelow": "md",
-              "gap": "md"
-            },
-            "children": {
-              "ph": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Average pH",
-                    "value": 6.3
-                  }
-                }
-              },
-              "om": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Organic matter",
-                    "value": 3.4,
-                    "format": "percent"
-                  }
-                }
-              },
-              "fields": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Fields tested",
-                    "value": 4
-                  }
-                }
-              }
-            }
-          },
-          "chart": {
-            "component": "chart",
-            "type": "bar",
-            "<-records": "$.data.soilSamples",
-            "x": "fieldName",
-            "series": {
-              "nitrogen": {
-                "field": "nitrogen",
-                "_label": "Nitrogen"
-              },
-              "phosphorus": {
-                "field": "phosphorus",
-                "_label": "Phosphorus"
-              },
-              "potassium": {
-                "field": "potassium",
-                "_label": "Potassium"
-              }
-            },
-            "_title": "Nutrients (ppm)"
-          }
-        }
-      }
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:18ca4ae71f8a3370eb88223dbbd515ecfa9c285b05cf5289bfbc4115b586f9f2"
+    "version": "2.0.0",
+    "hash": "sha256:b9f2f8a5b9da1f3a9106aa9690be0454675f9b6ba192a2522059d50fb03ac794"
   }
 }

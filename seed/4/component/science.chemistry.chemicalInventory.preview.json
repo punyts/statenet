@@ -147,73 +147,6 @@
         }
       }
     },
-    "expiry-list": {
-      "title": "Containers by expiry date with when they were opened",
-      "root": {
-        "component": "panel",
-        "_title": "Expiry",
-        "children": {
-          "tools": {
-            "component": "toolbar",
-            "align": "end",
-            "overflow": "wrap",
-            "children": {
-              "search": {
-                "component": "searchBox",
-                "@id": "containerExpirySearch",
-                "_label": "Search",
-                "_placeholder": "Search"
-              }
-            }
-          },
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.chemicalContainers",
-            "columns": {
-              "name": {
-                "_title": "Chemical",
-                "field": "name",
-                "sortable": true,
-                "minWidth": "8.75rem"
-              },
-              "expiresOn": {
-                "_title": "Expires",
-                "field": "expiresOn",
-                "sortable": true
-              },
-              "openedOn": {
-                "_title": "Opened",
-                "field": "openedOn",
-                "sortable": true,
-                "hideBelow": "sm"
-              },
-              "barcode": {
-                "_title": "Barcode",
-                "field": "barcode",
-                "sortable": true,
-                "hideBelow": "sm"
-              },
-              "location": {
-                "_title": "Location",
-                "field": "location",
-                "sortable": true,
-                "hideBelow": "sm"
-              },
-              "keeper": {
-                "_title": "Keeper",
-                "field": "keeper",
-                "sortable": true,
-                "hideBelow": "sm"
-              }
-            },
-            "<-filter": "#containerExpirySearch.value",
-            "_empty": "Nothing here yet",
-            "sortBy": "expiresOn"
-          }
-        }
-      }
-    },
     "cabinets": {
       "title": "Storage cabinets as cards with their hazard and how full they are",
       "root": {
@@ -490,7 +423,7 @@
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:118dd2b5094a7779aadb28bea4e045e5b98bf8c4a5806bfaa5007060cdee6e96"
+    "version": "2.0.0",
+    "hash": "sha256:5b6d4d134889cbd659dc679047c48d75201b4892b4b71850df31eb5c28566369"
   }
 }

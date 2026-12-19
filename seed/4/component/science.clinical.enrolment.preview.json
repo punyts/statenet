@@ -268,104 +268,10 @@
           }
         }
       }
-    },
-    "visit-calendar": {
-      "title": "Study visits on a month calendar by planned day",
-      "root": {
-        "component": "panel",
-        "_title": "Visits",
-        "children": {
-          "totals": {
-            "component": "panel",
-            "padding": "none",
-            "layout": {
-              "type": "grid",
-              "cols": 3,
-              "collapseBelow": "md",
-              "gap": "md"
-            },
-            "children": {
-              "due": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Due this month",
-                    "value": 2
-                  }
-                }
-              },
-              "late": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Out of window",
-                    "value": 1
-                  }
-                }
-              },
-              "missed": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Missed",
-                    "value": 1
-                  }
-                }
-              }
-            }
-          },
-          "calendar": {
-            "component": "calendar",
-            "view": "month",
-            "date": "2026-12-01",
-            "startField": "plannedOn",
-            "titleField": "studyId",
-            "<-records": "$.data.studyVisits"
-          }
-        }
-      }
-    },
-    "visit-board": {
-      "title": "Study visits in a column per status",
-      "root": {
-        "component": "panel",
-        "_title": "Visit tracker",
-        "children": {
-          "board": {
-            "component": "board",
-            "<-records": "$.data.studyVisits",
-            "columnField": "status",
-            "columns": {
-              "scheduled": {
-                "_title": "Scheduled"
-              },
-              "completed": {
-                "_title": "Completed"
-              },
-              "outOfWindow": {
-                "_title": "Out of window"
-              },
-              "missed": {
-                "_title": "Missed"
-              }
-            },
-            "card": {
-              "component": "card",
-              "padding": "sm",
-              "<-_title": "$row.studyId",
-              "<-_subtitle": "$row.visit"
-            },
-            "labelField": "studyId"
-          }
-        }
-      }
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:ac3219c89079694ae2e98de815b7d898db33fe5cb7107ba92e4bb34a45990b4d"
+    "version": "2.0.0",
+    "hash": "sha256:c031178a0e119ccddb6ef9ea458623382bd4756428323f27d9f11bf2e9e38db0"
   }
 }

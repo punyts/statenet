@@ -33,128 +33,6 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Filings",
-        "children": {
-          "tools": {
-            "component": "toolbar",
-            "align": "end",
-            "overflow": "wrap",
-            "children": {
-              "search": {
-                "component": "searchBox",
-                "@id": "filingsSearch",
-                "_label": "Search",
-                "_placeholder": "Search"
-              },
-              "add": {
-                "component": "button",
-                "icon": "plus",
-                "_title": "New filing"
-              }
-            }
-          },
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.filings",
-            "columns": {
-              "title": {
-                "_title": "Filing",
-                "field": "title",
-                "sortable": true,
-                "minWidth": "8.75rem"
-              },
-              "status": {
-                "_title": "Status",
-                "field": "status",
-                "sortable": true,
-                "options": {
-                  "draft": {
-                    "_label": "Draft"
-                  },
-                  "filed": {
-                    "_label": "Filed"
-                  },
-                  "accepted": {
-                    "_label": "Accepted"
-                  },
-                  "rejected": {
-                    "_label": "Rejected"
-                  }
-                }
-              },
-              "kind": {
-                "_title": "Kind",
-                "field": "kind",
-                "sortable": true,
-                "hideBelow": "sm",
-                "options": {
-                  "complaint": {
-                    "_label": "Complaint"
-                  },
-                  "answer": {
-                    "_label": "Answer"
-                  },
-                  "motion": {
-                    "_label": "Motion"
-                  },
-                  "brief": {
-                    "_label": "Brief"
-                  },
-                  "discovery": {
-                    "_label": "Discovery"
-                  },
-                  "notice": {
-                    "_label": "Notice"
-                  }
-                }
-              },
-              "court": {
-                "_title": "Court",
-                "field": "court",
-                "sortable": true,
-                "hideBelow": "sm"
-              },
-              "docketNumber": {
-                "_title": "Docket",
-                "field": "docketNumber",
-                "sortable": true,
-                "hideBelow": "sm"
-              },
-              "filedOn": {
-                "_title": "Filed",
-                "field": "filedOn",
-                "sortable": true,
-                "hideBelow": "sm"
-              }
-            },
-            "<-filter": "#filingsSearch.value",
-            "_empty": "Nothing here yet"
-          }
-        }
-      }
-    },
-    "deadline-calendar": {
-      "title": "Court deadlines on a month calendar by due date",
-      "root": {
-        "component": "panel",
-        "_title": "Deadlines",
-        "children": {
-          "calendar": {
-            "component": "calendar",
-            "view": "month",
-            "date": "2026-12-01",
-            "startField": "dueOn",
-            "titleField": "title",
-            "<-records": "$.data.courtDeadlines"
-          }
-        }
-      }
-    },
-    "docket": {
-      "title": "A matter’s docket as a timeline beside its upcoming deadlines",
-      "root": {
-        "component": "panel",
         "_title": "Docket",
         "layout": {
           "type": "grid",
@@ -253,7 +131,7 @@
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:aaaacb7db063bc1dc37e9e35b1bbbda23b524a3d6289005bea5535ce89d38a8d"
+    "version": "2.0.0",
+    "hash": "sha256:745b29fc2c031be4265e6ad1361a9fce662ee91e869fa6d59c62daad27f82c08"
   }
 }

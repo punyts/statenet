@@ -81,83 +81,6 @@
         }
       }
     },
-    "review-queue": {
-      "title": "Review a flash card: its front, the answer and a grade",
-      "root": {
-        "component": "panel",
-        "_title": "Review",
-        "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
-        },
-        "children": {
-          "card": {
-            "component": "card",
-            "placement": {
-              "span": 2
-            },
-            "<-_title": "$.data.flashCards.fc1.front",
-            "_subtitle": "Spanish · 4 due today",
-            "children": {
-              "answer": {
-                "component": "text",
-                "muted": true,
-                "<-_text": "$.data.flashCards.fc1.back"
-              },
-              "grade": {
-                "component": "toolbar",
-                "align": "end",
-                "overflow": "wrap",
-                "children": {
-                  "again": {
-                    "component": "button",
-                    "variant": "soft",
-                    "tone": "danger",
-                    "_title": "Again"
-                  },
-                  "hard": {
-                    "component": "button",
-                    "variant": "soft",
-                    "_title": "Hard"
-                  },
-                  "good": {
-                    "component": "button",
-                    "variant": "soft",
-                    "tone": "success",
-                    "_title": "Good"
-                  }
-                }
-              }
-            }
-          },
-          "due": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Due",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.flashCards",
-                "columns": {
-                  "front": {
-                    "_title": "Card",
-                    "field": "front",
-                    "minWidth": "7.5rem"
-                  },
-                  "due": {
-                    "_title": "Due",
-                    "field": "due"
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "progress-chart": {
       "title": "Minutes studied per session as a chart",
       "root": {
@@ -214,7 +137,7 @@
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:7d872e25cb07196cc66748b5a4e1db5ce4d7073cad2e26d74a228ed71fb09ed0"
+    "version": "2.0.0",
+    "hash": "sha256:c1d48347b55156391ccad26673a88e290f232b9ce493e9533d7ae73aa31f22cb"
   }
 }

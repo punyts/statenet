@@ -36,97 +36,6 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Habits",
-        "children": {
-          "cards": {
-            "component": "recordGrid",
-            "<-records": "$.data.habits",
-            "theme": {
-              "recordgrid": {
-                "itemmin": "calc({size.control.md} * 9)"
-              }
-            },
-            "row": {
-              "component": "card",
-              "<-_title": "$row.name",
-              "children": {
-                "terms": {
-                  "component": "descriptionList",
-                  "<-record": "$row",
-                  "items": {
-                    "schedule": {
-                      "_term": "How often",
-                      "field": "schedule",
-                      "options": {
-                        "daily": {
-                          "_label": "Daily"
-                        },
-                        "weekly": {
-                          "_label": "Weekly"
-                        },
-                        "monthly": {
-                          "_label": "Monthly"
-                        },
-                        "yearly": {
-                          "_label": "Yearly"
-                        }
-                      }
-                    },
-                    "streak": {
-                      "_term": "Streak",
-                      "field": "streak"
-                    },
-                    "best": {
-                      "_term": "Best",
-                      "field": "best"
-                    },
-                    "lastDone": {
-                      "_term": "Last done",
-                      "field": "lastDone"
-                    }
-                  }
-                },
-                "done": {
-                  "component": "toolbar",
-                  "align": "end",
-                  "children": {
-                    "tick": {
-                      "component": "button",
-                      "size": "sm",
-                      "variant": "soft",
-                      "tone": "success",
-                      "icon": "check",
-                      "_title": "Done today"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "streak-calendar": {
-      "title": "The days habits were done, on a month calendar",
-      "root": {
-        "component": "panel",
-        "_title": "November",
-        "children": {
-          "calendar": {
-            "component": "calendar",
-            "view": "month",
-            "date": "2026-11-01",
-            "startField": "date",
-            "titleField": "title",
-            "<-records": "$.data.checkIns"
-          }
-        }
-      }
-    },
-    "goal-progress": {
-      "title": "Goals with a progress bar toward each target",
-      "root": {
-        "component": "panel",
         "_title": "Goals",
         "children": {
           "cards": {
@@ -175,7 +84,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:134414bdceb0619cc2ca2bc9a54eea5844646e8bfc094e5a0b483166bf6586c5"
+    "version": "2.0.0",
+    "hash": "sha256:fa7df8b5fd90de48e927131e85c35b9e6041bc11aa9f5d83d421a90092ec7e54"
   }
 }

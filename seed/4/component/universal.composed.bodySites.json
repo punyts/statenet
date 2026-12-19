@@ -1,0 +1,164 @@
+{
+  "@part": {
+    "id": "5d67c581-229b-58af-b4b3-2e3fa082a9a6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "children": {
+      "frame": {
+        "component": "panel",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "map": {
+            "component": "drawing",
+            "_title": "Sites",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 400,
+              "height": 420
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "28rem"
+            },
+            "children": {
+              "outline": {
+                "component": "drawGroup",
+                "children": {
+                  "head": {
+                    "component": "circle",
+                    "cx": 200,
+                    "cy": 50,
+                    "r": 34,
+                    "fill": "none",
+                    "stroke": "{color.border.strong}"
+                  },
+                  "body": {
+                    "component": "rect",
+                    "x": 140,
+                    "y": 90,
+                    "width": 120,
+                    "height": 180,
+                    "radius": 40,
+                    "fill": "none",
+                    "stroke": "{color.border.strong}"
+                  },
+                  "legs": {
+                    "component": "polyline",
+                    "points": [
+                      [
+                        160,
+                        270
+                      ],
+                      [
+                        150,
+                        400
+                      ],
+                      [
+                        200,
+                        290
+                      ],
+                      [
+                        250,
+                        400
+                      ],
+                      [
+                        240,
+                        270
+                      ]
+                    ],
+                    "fill": "none",
+                    "stroke": "{color.border.strong}"
+                  }
+                }
+              },
+              "sites": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "drawGroup",
+                  "<-x": "$row.x",
+                  "<-y": "$row.y",
+                  "children": {
+                    "dot": {
+                      "component": "circle",
+                      "cx": 0,
+                      "cy": 0,
+                      "r": 8,
+                      "interactive": true,
+                      "<-fill": "$row.tone",
+                      "stroke": "{color.border.strong}",
+                      "<-_label": "$row.name"
+                    },
+                    "finding": {
+                      "component": "drawText",
+                      "x": 12,
+                      "y": 4,
+                      "fontSize": 11,
+                      "fill": "{color.text.base}",
+                      "<-_text": "$row.finding"
+                    }
+                  }
+                },
+                "records": [
+                  {
+                    "id": "s1",
+                    "name": "Left shoulder",
+                    "x": 150,
+                    "y": 110,
+                    "side": "left",
+                    "finding": "Tender",
+                    "status": "positive",
+                    "tone": "{color.danger.base}"
+                  },
+                  {
+                    "id": "s2",
+                    "name": "Right knee",
+                    "x": 240,
+                    "y": 330,
+                    "side": "right",
+                    "finding": "",
+                    "status": "negative",
+                    "tone": "{color.surface.base}"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.frame.children.map.viewBox",
+      "description": "The size of the outline in drawing units"
+    },
+    {
+      "path": "children.frame.children.map.children.outline.children",
+      "description": "The outline the sites sit on: a body, both feet, a face or a frame"
+    },
+    {
+      "path": "children.frame.children.map.children.sites.records",
+      "description": "The sites: records { id, name, x, y, side, finding, status, note, tone }; tone is a theme colour token written by a rule from status through the app's lookup table, not stored by hand"
+    }
+  ],
+  "summary": "An outline (a body, foot, face or frame) with sites marked on it, each with its finding and a tone",
+  "category": "graphics",
+  "purposes": [
+    "mark sites on a body or foot outline",
+    "findings at points on a diagram of a body",
+    "chart where on the body something was found",
+    "sites tested or treated on an outline"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8b3312fdeca231b601448b0eba1ea7ab775e57590b2d0d9716828f3a4aad6f06"
+  }
+}

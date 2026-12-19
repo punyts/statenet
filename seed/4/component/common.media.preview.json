@@ -29,31 +29,6 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Gallery",
-        "children": {
-          "grid": {
-            "component": "recordGrid",
-            "<-records": "$.data.mediaItems",
-            "row": {
-              "component": "card",
-              "<-_title": "$row.title",
-              "<-_subtitle": "$row.takenAt",
-              "children": {
-                "kind": {
-                  "component": "badge",
-                  "variant": "soft",
-                  "<-_text": "$row.kind"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "player": {
-      "title": "Play a video or recording, with its details beside it",
-      "root": {
-        "component": "panel",
         "_title": "Keynote",
         "layout": {
           "type": "grid",
@@ -158,43 +133,10 @@
           }
         }
       }
-    },
-    "album-board": {
-      "title": "Media items in a column per album, moved between albums by drag",
-      "root": {
-        "component": "panel",
-        "_title": "Albums",
-        "children": {
-          "board": {
-            "component": "board",
-            "<-records": "$.data.mediaItems",
-            "columnField": "album",
-            "labelField": "title",
-            "movable": true,
-            "columns": {
-              "launch": {
-                "_title": "Launch"
-              },
-              "office": {
-                "_title": "Office"
-              },
-              "team": {
-                "_title": "Team day"
-              }
-            },
-            "card": {
-              "component": "card",
-              "padding": "sm",
-              "<-_title": "$row.title",
-              "<-_subtitle": "$row.kind"
-            }
-          }
-        }
-      }
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:9d936ef9d94f148c127a7f9a942048ef8dd92bd50be36e4f79b923c6c2b3ef9c"
+    "version": "2.0.0",
+    "hash": "sha256:9a8715839bb2f27fb32e67023f870728fe4cd6f7cab00d8a592210dacecc6ef6"
   }
 }

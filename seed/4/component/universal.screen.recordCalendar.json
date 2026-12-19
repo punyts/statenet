@@ -1,0 +1,90 @@
+{
+  "@part": {
+    "id": "ab9ecf04-5750-552a-9802-e6c9e1a4529c",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A calendar of any dataset with dates, each record placed from its start to its end",
+  "purposes": [
+    "show dated records on a calendar",
+    "week or month view of bookings or visits",
+    "schedule of appointments or shifts",
+    "plan dated work on a calendar"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Calendar",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "week",
+        "<-records": "$.data.records",
+        "startField": "start",
+        "endField": "end",
+        "titleField": "title"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Calendar",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.records",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The records, a dataset bound in uses.data"
+    },
+    "start": {
+      "type": "field",
+      "of": "records",
+      "pick": "date",
+      "default": "start",
+      "paths": [
+        "children.calendar.startField"
+      ],
+      "description": "The date or time a record starts"
+    },
+    "end": {
+      "type": "field",
+      "of": "records",
+      "pick": "end",
+      "default": "end",
+      "paths": [
+        "children.calendar.endField"
+      ],
+      "description": "The date or time a record ends"
+    },
+    "label": {
+      "type": "field",
+      "of": "records",
+      "pick": "label",
+      "default": "title",
+      "paths": [
+        "children.calendar.titleField"
+      ],
+      "description": "The field each entry is titled by"
+    },
+    "view": {
+      "type": "string",
+      "default": "week",
+      "paths": [
+        "children.calendar.view"
+      ],
+      "description": "The view the calendar opens on: day, week or month"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:997d573549b8536ab28b278087f5de86a7b56a4baa7141fc139ef4181fae3b9c"
+  }
+}

@@ -42,85 +42,6 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "People",
-        "children": {
-          "tools": {
-            "component": "toolbar",
-            "align": "end",
-            "overflow": "wrap",
-            "children": {
-              "search": {
-                "component": "searchBox",
-                "@id": "staffDirectorySearch",
-                "_label": "Search",
-                "_placeholder": "Search"
-              },
-              "add": {
-                "component": "button",
-                "icon": "plus",
-                "_title": "Add person"
-              }
-            }
-          },
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.employees",
-            "columns": {
-              "name": {
-                "_title": "Name",
-                "field": "name",
-                "sortable": true,
-                "minWidth": "8.75rem"
-              },
-              "jobTitle": {
-                "_title": "Job title",
-                "field": "jobTitle",
-                "sortable": true
-              },
-              "department": {
-                "_title": "Department",
-                "field": "department",
-                "sortable": true,
-                "hideBelow": "sm"
-              },
-              "employmentType": {
-                "_title": "Employment",
-                "field": "employmentType",
-                "sortable": true,
-                "hideBelow": "sm",
-                "options": {
-                  "fullTime": {
-                    "_label": "Full time"
-                  },
-                  "partTime": {
-                    "_label": "Part time"
-                  },
-                  "contractor": {
-                    "_label": "Contractor"
-                  },
-                  "volunteer": {
-                    "_label": "Volunteer"
-                  }
-                }
-              },
-              "employeeNumber": {
-                "_title": "Number",
-                "field": "employeeNumber",
-                "sortable": true,
-                "hideBelow": "sm"
-              }
-            },
-            "<-filter": "#staffDirectorySearch.value",
-            "_empty": "Nothing here yet"
-          }
-        }
-      }
-    },
-    "reporting-chart": {
-      "title": "Who reports to whom, as a chart from the top down",
-      "root": {
-        "component": "panel",
         "_title": "Reporting lines",
         "children": {
           "chart": {
@@ -139,24 +60,6 @@
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "leave-calendar": {
-      "title": "Leave on a month calendar, who is away when",
-      "root": {
-        "component": "panel",
-        "_title": "Leave",
-        "children": {
-          "calendar": {
-            "component": "calendar",
-            "view": "month",
-            "date": "2026-12-01",
-            "startField": "fromDate",
-            "endField": "thruDate",
-            "titleField": "employeeName",
-            "<-records": "$.data.leaveRequests"
           }
         }
       }
@@ -320,7 +223,7 @@
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:58a8256a157b94ebdb50442c8a03f44eef04f9cb17d31456c258a81b85422226"
+    "version": "2.0.0",
+    "hash": "sha256:593b11ad7b167d0d1a734809dd007192b7daeb02a96a13697e201ff0f2a38262"
   }
 }

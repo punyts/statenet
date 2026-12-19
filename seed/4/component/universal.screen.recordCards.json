@@ -1,0 +1,133 @@
+{
+  "@part": {
+    "id": "3618bac5-f471-5b99-8e5a-7db1c1ffc7c0",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A grid of cards, one per record of any dataset, each with a title, a subtitle and a few fields",
+  "purposes": [
+    "show records as a grid of cards",
+    "catalog or gallery of items",
+    "browse records as tiles",
+    "card per record with its key facts"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Records",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "cardsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add"
+          }
+        }
+      },
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.records",
+        "<-where": "#cardsSearch.value",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 8)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.code",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "status": {
+                  "_term": "Status",
+                  "field": "status"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the records, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Records",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.records",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The records, a dataset bound in uses.data"
+    },
+    "label": {
+      "type": "field",
+      "of": "records",
+      "pick": "label",
+      "default": "name",
+      "paths": [],
+      "rows": [
+        "children.cards.row.<-_title"
+      ],
+      "description": "The field each card is titled by"
+    },
+    "subtitle": {
+      "type": "field",
+      "of": "records",
+      "pick": "text",
+      "default": "code",
+      "paths": [],
+      "rows": [
+        "children.cards.row.<-_subtitle"
+      ],
+      "description": "The field under each card's title"
+    },
+    "terms": {
+      "type": "fields",
+      "of": "records",
+      "count": 3,
+      "default": [
+        "status"
+      ],
+      "each": {
+        "_term": "{label}",
+        "field": "{field}",
+        "options": "{options}"
+      },
+      "paths": [
+        "children.cards.row.children.terms.items"
+      ],
+      "description": "The fields listed on each card"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fcabf53a8864865271ae71316ff896af923ca720c70cfa54ddacc0dfb55669b0"
+  }
+}

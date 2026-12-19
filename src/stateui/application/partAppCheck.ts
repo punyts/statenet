@@ -1,5 +1,5 @@
-import { applyPattern } from '@punyts/stateui-app/core';
-import type { PartSource } from '@punyts/stateui-app/core';
+import { applyPattern, extendedModel, parsePartReference } from '@punyts/stateui-app/core';
+import type { ModelPart, PartSource, PatternModel, PatternModels, ReferencePart } from '@punyts/stateui-app/core';
 import { isBlockingError, isValid } from '../domain/UiBuildError.js';
 import { loadPartSource } from './partSource.js';
 import { nearestNames } from '../domain/nearestNames.js';
@@ -91,11 +91,11 @@ export type TreeOutcome =
  * written at its paths. The copy is ordinary nodes: nothing refers to the pattern afterwards. `base` is the node path
  * of the screen in the app (`$.screens.<name>`), which the slot paths start from
  */
-export function treeOf(choice: TreeChoice, patterns: PatternCatalog, base: string): TreeOutcome {
+export function treeOf(choice: TreeChoice, patterns: PatternCatalog, base: string, models?: PatternModels): TreeOutcome {
     if ('node' in choice) return { kind: 'tree', tree: choice.node, slots: [] };
     const pattern = patterns.get(choice.pattern);
     if (pattern === undefined) return { kind: 'unknown-pattern', pattern: choice.pattern, nearest: nearestNames(choice.pattern, patterns.names()) };
-    const applied = applyPattern(pattern, (choice.params ?? {}) as Parameters<typeof applyPattern>[1]);
+    const applied = applyPattern(pattern, (choice.params ?? {}) as Parameters<typeof applyPattern>[1], models);
     if (applied.tree === undefined || applied.errors.length > 0) {
         return {
             kind: 'pattern-params',
@@ -105,6 +105,54 @@ export function treeOf(choice: TreeChoice, patterns: PatternCatalog, base: strin
     }
     const slots = applied.slots.map((slot) => ({ name: slot.name, path: slot.path === '' ? base : `${base}.${slot.path}`, description: slot.description }));
     return { kind: 'tree', tree: applied.tree as unknown as JsonObject, slots };
+}
+
+/** The part name a reference names, without its version range */
+function nameOf(reference: unknown): string | undefined {
+    return parsePartReference(reference)?.target;
+}
+
+/** A model with its base's fields merged in, when its base is the owner's */
+async function fullModel(parts: Pick<UiPartRepository, 'findByName'>, name: string, depth = 0): Promise<ModelPart | undefined> {
+    const model = (await parts.findByName('models', name))?.body as ModelPart | undefined;
+    if (model === undefined || model.extends === undefined || depth > 4) return model;
+    const baseName = nameOf(model.extends);
+    const base = baseName === undefined ? undefined : await fullModel(parts, baseName, depth + 1);
+    return base === undefined ? model : extendedModel(base, model);
+}
+
+/**
+ * The models of an app's `uses.data` as a screen pattern reads them (`applyPattern`): `$.data.<binding>`, or a record
+ * below it, to its model's fields in order, each with its label and, for a code field, its reference's codes and labels.
+ * A binding whose dataset, model or reference the owner does not have reads as no model, and the pattern's defaults hold
+ */
+export async function patternModels(parts: Pick<UiPartRepository, 'findByName'>, data: JsonObject | undefined): Promise<PatternModels> {
+    const bound = new Map<string, PatternModel>();
+    for (const [binding, use] of Object.entries(data ?? {})) {
+        if (typeof use !== 'object' || use === null || Array.isArray(use)) continue;
+        const bind = use as JsonObject;
+        const datasetName = nameOf(bind.dataset);
+        const dataset = datasetName === undefined ? undefined : (await parts.findByName('data', datasetName))?.body as { model?: string } | undefined;
+        const modelName = nameOf(bind.model ?? dataset?.model);
+        const model = modelName === undefined ? undefined : await fullModel(parts, modelName);
+        if (model === undefined) continue;
+        const fields: PatternModel['fields'] = {};
+        for (const [field, declared] of Object.entries(model.fields)) {
+            const referenceName = declared.type === 'code' ? nameOf(declared.reference) : undefined;
+            const reference = referenceName === undefined ? undefined : (await parts.findByName('references', referenceName))?.body as ReferencePart | undefined;
+            fields[field] = {
+                type: declared.type,
+                ...(declared.label !== undefined && { label: declared.label }),
+                ...(declared.required === true && { required: true }),
+                ...(reference !== undefined && { codes: Object.fromEntries(Object.entries(reference.values).map(([code, value]) => [code, value.label])) })
+            };
+        }
+        bound.set(binding, { fields });
+    }
+    return (path) => {
+        const binding = /^\$\.data\.([^.]+)/.exec(path)?.[1];
+        return binding === undefined ? undefined : bound.get(binding);
+    };
 }
 
 /** The param a `SUI-PATTERN-PARAM` message names: its first quoted name */

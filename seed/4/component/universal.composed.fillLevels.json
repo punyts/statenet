@@ -1,0 +1,139 @@
+{
+  "@part": {
+    "id": "9ca81521-d7d0-51ed-bbc1-398ab976ba4b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "children": {
+      "frame": {
+        "component": "panel",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "map": {
+            "component": "drawing",
+            "_title": "Levels",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 640,
+              "height": 260
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "28rem"
+            },
+            "children": {
+              "bins": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "drawGroup",
+                  "<-x": "$row.x",
+                  "y": 20,
+                  "children": {
+                    "shell": {
+                      "component": "rect",
+                      "width": 100,
+                      "height": 180,
+                      "radius": 6,
+                      "fill": "{color.surface.sunken}",
+                      "stroke": "{color.border.strong}"
+                    },
+                    "fill": {
+                      "component": "rect",
+                      "x": 0,
+                      "<-y": "$row.top",
+                      "width": 100,
+                      "<-height": "$row.level",
+                      "radius": 6,
+                      "<-fill": "$row.tone",
+                      "<-_label": "$row.name"
+                    },
+                    "name": {
+                      "component": "drawText",
+                      "x": 50,
+                      "y": 204,
+                      "fontSize": 13,
+                      "fill": "{color.text.base}",
+                      "anchor": "middle",
+                      "weight": 600,
+                      "<-_text": "$row.name"
+                    },
+                    "percent": {
+                      "component": "drawText",
+                      "x": 50,
+                      "y": 222,
+                      "fontSize": 11,
+                      "fill": "{color.text.muted}",
+                      "anchor": "middle",
+                      "<-_text": "$row.percent"
+                    }
+                  }
+                },
+                "records": [
+                  {
+                    "id": "c1",
+                    "name": "Bin 1",
+                    "x": 30,
+                    "level": 150,
+                    "top": 30,
+                    "percent": "83%",
+                    "status": "ok",
+                    "tone": "{color.success.soft}"
+                  },
+                  {
+                    "id": "c2",
+                    "name": "Bin 2",
+                    "x": 160,
+                    "level": 40,
+                    "top": 140,
+                    "percent": "22%",
+                    "status": "refill",
+                    "tone": "{color.warning.soft}"
+                  },
+                  {
+                    "id": "c3",
+                    "name": "Bin 3",
+                    "x": 290,
+                    "level": 100,
+                    "top": 80,
+                    "percent": "56%",
+                    "status": "ok",
+                    "tone": "{color.success.soft}"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.frame.children.map.viewBox",
+      "description": "The size of the row of containers in drawing units"
+    },
+    {
+      "path": "children.frame.children.map.children.bins.records",
+      "description": "The containers: records { id, name, x, level, top, percent, status, note, tone }, level the filled height of 180 and top 180 less it, written by a rule; tone is a theme colour token written by a rule from status through the app's lookup table, not stored by hand"
+    }
+  ],
+  "summary": "Containers side by side (bins, wells, tins, tanks) with how full each is and the ones to refill",
+  "category": "graphics",
+  "purposes": [
+    "how full each bin, tank or well is",
+    "containers to refill below a line",
+    "stock levels of bulk containers",
+    "fill level per container at a glance"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2892fa4a3f3be15c9298184589c541231e22f4a4ed676e31a8d1c9db95f99151"
+  }
+}

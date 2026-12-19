@@ -1,0 +1,172 @@
+{
+  "@part": {
+    "id": "8ae4a161-7efc-589e-839d-1b7abc9b2f2e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "children": {
+      "frame": {
+        "component": "panel",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "map": {
+            "component": "drawing",
+            "_title": "Site",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 640,
+              "height": 360
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "28rem"
+            },
+            "children": {
+              "backdrop": {
+                "component": "drawGroup",
+                "children": {
+                  "boundary": {
+                    "component": "rect",
+                    "x": 20,
+                    "y": 20,
+                    "width": 600,
+                    "height": 320,
+                    "radius": 4,
+                    "fill": "none",
+                    "stroke": "{color.border.strong}",
+                    "dash": [
+                      8,
+                      6
+                    ]
+                  }
+                }
+              },
+              "zones": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "rect",
+                  "<-x": "$row.x",
+                  "<-y": "$row.y",
+                  "<-width": "$row.w",
+                  "<-height": "$row.h",
+                  "<-fill": "$row.tone",
+                  "opacity": 0.6,
+                  "<-_label": "$row.name"
+                },
+                "records": [
+                  {
+                    "id": "z1",
+                    "name": "Zone 1",
+                    "x": 40,
+                    "y": 40,
+                    "w": 260,
+                    "h": 140,
+                    "status": "clear",
+                    "tone": "{color.success.soft}"
+                  },
+                  {
+                    "id": "z2",
+                    "name": "Zone 2",
+                    "x": 320,
+                    "y": 40,
+                    "w": 280,
+                    "h": 280,
+                    "status": "watch",
+                    "tone": "{color.warning.soft}"
+                  }
+                ]
+              },
+              "marks": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "drawGroup",
+                  "<-x": "$row.x",
+                  "<-y": "$row.y",
+                  "children": {
+                    "dot": {
+                      "component": "circle",
+                      "cx": 0,
+                      "cy": 0,
+                      "r": 9,
+                      "interactive": true,
+                      "<-fill": "$row.tone",
+                      "stroke": "{color.border.strong}",
+                      "<-_label": "$row.name"
+                    },
+                    "name": {
+                      "component": "drawText",
+                      "x": 14,
+                      "y": 5,
+                      "fontSize": 12,
+                      "fill": "{color.text.base}",
+                      "<-_text": "$row.name"
+                    }
+                  }
+                },
+                "records": [
+                  {
+                    "id": "m1",
+                    "name": "S1",
+                    "x": 120,
+                    "y": 240,
+                    "kind": "station",
+                    "status": "ok",
+                    "value": "",
+                    "tone": "{color.success.base}"
+                  },
+                  {
+                    "id": "m2",
+                    "name": "S2",
+                    "x": 420,
+                    "y": 150,
+                    "kind": "station",
+                    "status": "alert",
+                    "value": "",
+                    "tone": "{color.danger.base}"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.frame.children.map.viewBox",
+      "description": "The size of the plan in drawing units"
+    },
+    {
+      "path": "children.frame.children.map.children.backdrop.children",
+      "description": "The fixed shapes of the area: its boundary, buildings, roads or water"
+    },
+    {
+      "path": "children.frame.children.map.children.zones.records",
+      "description": "The zones: records { id, name, x, y, w, h, status, note, tone }; tone is a theme colour token written by a rule from status through the app's lookup table, not stored by hand"
+    },
+    {
+      "path": "children.frame.children.map.children.marks.records",
+      "description": "The marks: records { id, name, x, y, kind, status, value, note, tone }; tone is a theme colour token written by a rule from status through the app's lookup table, not stored by hand"
+    }
+  ],
+  "summary": "An area on a plan with zones and placed marks (stations, finds, readings, sites), each with a tone by status",
+  "category": "graphics",
+  "purposes": [
+    "site plan with marked points and zones",
+    "where devices, finds or readings are on a site",
+    "map zones of an area by status",
+    "pin findings on a parcel or floor plan"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:71379d793961a383c6e2c857b402c631bfd23d0f0caded428a2051a2a2411d17"
+  }
+}

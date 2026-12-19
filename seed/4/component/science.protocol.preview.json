@@ -36,141 +36,6 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Protocols",
-        "children": {
-          "tools": {
-            "component": "toolbar",
-            "align": "end",
-            "overflow": "wrap",
-            "children": {
-              "search": {
-                "component": "searchBox",
-                "@id": "protocolListSearch",
-                "_label": "Search",
-                "_placeholder": "Search"
-              },
-              "add": {
-                "component": "button",
-                "icon": "plus",
-                "_title": "New protocol"
-              }
-            }
-          },
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.protocols",
-            "columns": {
-              "title": {
-                "_title": "Title",
-                "field": "title",
-                "sortable": true,
-                "minWidth": "8.75rem"
-              },
-              "status": {
-                "_title": "Status",
-                "field": "status",
-                "sortable": true,
-                "options": {
-                  "draft": {
-                    "_label": "Draft"
-                  },
-                  "review": {
-                    "_label": "In review"
-                  },
-                  "approved": {
-                    "_label": "Approved"
-                  },
-                  "retired": {
-                    "_label": "Retired"
-                  }
-                }
-              },
-              "version": {
-                "_title": "Version",
-                "field": "version",
-                "sortable": true,
-                "hideBelow": "sm",
-                "align": "end"
-              },
-              "author": {
-                "_title": "Author",
-                "field": "author",
-                "sortable": true,
-                "hideBelow": "sm"
-              },
-              "approvedBy": {
-                "_title": "Approved by",
-                "field": "approvedBy",
-                "sortable": true,
-                "hideBelow": "sm"
-              }
-            },
-            "<-filter": "#protocolListSearch.value",
-            "_empty": "Nothing here yet"
-          },
-          "packCredit": {
-            "component": "text",
-            "textRole": "caption",
-            "_text": "Credit: OBI (CC BY 4.0)"
-          }
-        }
-      }
-    },
-    "step-editor": {
-      "title": "Edit the steps of a protocol in place, with their durations",
-      "root": {
-        "component": "panel",
-        "_title": "Steps",
-        "children": {
-          "tools": {
-            "component": "toolbar",
-            "align": "end",
-            "overflow": "wrap",
-            "children": {
-              "add": {
-                "component": "button",
-                "icon": "plus",
-                "_title": "Add step"
-              }
-            }
-          },
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.protocolSteps",
-            "columns": {
-              "text": {
-                "_title": "Step",
-                "field": "text",
-                "sortable": true,
-                "minWidth": "13.75rem",
-                "edit": "text"
-              },
-              "minutes": {
-                "_title": "Minutes",
-                "field": "minutes",
-                "sortable": true,
-                "edit": "number",
-                "align": "end"
-              },
-              "inputs": {
-                "_title": "Inputs",
-                "field": "inputs",
-                "sortable": true,
-                "hideBelow": "sm",
-                "edit": "text"
-              }
-            },
-            "_empty": "Nothing here yet"
-          }
-        }
-      }
-    },
-    "run-checklist": {
-      "title": "Run a protocol step by step, ticking each off",
-      "root": {
-        "component": "panel",
         "_title": "eDNA filtration",
         "_description": "Version 3, approved",
         "children": {
@@ -215,106 +80,18 @@
                 "_title": "Step done"
               }
             }
-          }
-        }
-      }
-    },
-    "protocol-compare": {
-      "title": "Two versions of a protocol side by side",
-      "root": {
-        "component": "panel",
-        "_title": "Compare versions",
-        "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
-          "gap": "md"
-        },
-        "children": {
-          "left": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Version 3",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.protocols.filtration",
-                "items": {
-                  "purpose": {
-                    "_term": "Purpose",
-                    "field": "purpose"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "draft": {
-                        "_label": "Draft"
-                      },
-                      "review": {
-                        "_label": "In review"
-                      },
-                      "approved": {
-                        "_label": "Approved"
-                      },
-                      "retired": {
-                        "_label": "Retired"
-                      }
-                    }
-                  },
-                  "author": {
-                    "_term": "Author",
-                    "field": "author"
-                  }
-                }
-              }
-            }
           },
-          "right": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Version 4",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.protocols.filtrationDraft",
-                "items": {
-                  "purpose": {
-                    "_term": "Purpose",
-                    "field": "purpose"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "draft": {
-                        "_label": "Draft"
-                      },
-                      "review": {
-                        "_label": "In review"
-                      },
-                      "approved": {
-                        "_label": "Approved"
-                      },
-                      "retired": {
-                        "_label": "Retired"
-                      }
-                    }
-                  },
-                  "author": {
-                    "_term": "Author",
-                    "field": "author"
-                  }
-                }
-              }
-            }
+          "packCredit": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Credit: OBI (CC BY 4.0)"
           }
         }
       }
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:a98b0c8d7cf06a3e5494aa1a93e216e4fc068d26d1556b9c260d303ce8341a47"
+    "version": "2.0.0",
+    "hash": "sha256:8258bd930ff3151c477b9325a8338d0e4caa9d7d622f72883d2eb440fff4a6c3"
   }
 }

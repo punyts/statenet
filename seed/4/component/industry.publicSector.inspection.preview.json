@@ -33,59 +33,6 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Inspections",
-        "children": {
-          "calendar": {
-            "component": "calendar",
-            "view": "month",
-            "date": "2026-12-01",
-            "startField": "scheduledAt",
-            "titleField": "siteAddress",
-            "<-records": "$.data.inspections"
-          }
-        }
-      }
-    },
-    "inspection-map": {
-      "title": "Inspections as pins on a map beside the day’s list",
-      "root": {
-        "component": "panel",
-        "_title": "Route",
-        "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
-        },
-        "children": {
-          "map": {
-            "component": "map",
-            "_label": "Inspections",
-            "lat": 44.478,
-            "lng": -73.215,
-            "zoom": 14,
-            "<-markers": "$.data.inspections",
-            "placement": {
-              "span": 2
-            }
-          },
-          "list": {
-            "component": "list",
-            "divided": true,
-            "<-items": "$.data.inspections",
-            "row": {
-              "component": "text",
-              "<-_text": "$row.siteAddress",
-              "truncate": 1
-            }
-          }
-        }
-      }
-    },
-    "inspection-detail": {
-      "title": "One inspection: its site and result beside its violations",
-      "root": {
-        "component": "panel",
         "<-_title": "$.data.inspections.tavern.siteAddress",
         "layout": {
           "type": "grid",
@@ -227,101 +174,10 @@
           }
         }
       }
-    },
-    "violation-list": {
-      "title": "Every violation with its site, severity and correction date",
-      "root": {
-        "component": "panel",
-        "_title": "Violations",
-        "children": {
-          "tools": {
-            "component": "toolbar",
-            "align": "end",
-            "overflow": "wrap",
-            "children": {
-              "search": {
-                "component": "searchBox",
-                "@id": "violationsSearch",
-                "_label": "Search",
-                "_placeholder": "Search"
-              }
-            }
-          },
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.violations",
-            "columns": {
-              "description": {
-                "_title": "Violation",
-                "field": "description",
-                "sortable": true,
-                "minWidth": "8.75rem"
-              },
-              "severity": {
-                "_title": "Severity",
-                "field": "severity",
-                "sortable": true,
-                "options": {
-                  "minor": {
-                    "_label": "Minor"
-                  },
-                  "major": {
-                    "_label": "Major"
-                  },
-                  "critical": {
-                    "_label": "Critical"
-                  }
-                }
-              },
-              "siteAddress": {
-                "_title": "Site",
-                "field": "siteAddress",
-                "sortable": true,
-                "hideBelow": "sm"
-              },
-              "code": {
-                "_title": "Code",
-                "field": "code",
-                "sortable": true,
-                "hideBelow": "sm"
-              },
-              "correctBy": {
-                "_title": "Correct by",
-                "field": "correctBy",
-                "sortable": true,
-                "hideBelow": "sm"
-              },
-              "status": {
-                "_title": "Status",
-                "field": "status",
-                "sortable": true,
-                "hideBelow": "sm",
-                "options": {
-                  "open": {
-                    "_label": "Open"
-                  },
-                  "corrected": {
-                    "_label": "Corrected"
-                  },
-                  "cited": {
-                    "_label": "Cited"
-                  },
-                  "closed": {
-                    "_label": "Closed"
-                  }
-                }
-              }
-            },
-            "<-filter": "#violationsSearch.value",
-            "_empty": "Nothing here yet"
-          }
-        }
-      }
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:dd7044f2e48c77915d0339ef19efc646289e274c57f1fbdf0d1e07487ba1fa55"
+    "version": "2.0.0",
+    "hash": "sha256:8f989c5cbac62777703d9ce3cd4806aa9a7ed67dc15640fa8f4714bcc3a1e2bb"
   }
 }

@@ -129,71 +129,6 @@
         }
       }
     },
-    "sky-chart": {
-      "title": "Targets placed by right ascension and declination, with the counts",
-      "root": {
-        "component": "panel",
-        "_title": "Sky",
-        "children": {
-          "totals": {
-            "component": "panel",
-            "padding": "none",
-            "layout": {
-              "type": "grid",
-              "cols": 3,
-              "collapseBelow": "md",
-              "gap": "md"
-            },
-            "children": {
-              "targets": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Targets",
-                    "value": 6
-                  }
-                }
-              },
-              "lists": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Lists",
-                    "value": 2
-                  }
-                }
-              },
-              "bright": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Brighter than mag 6",
-                    "value": 4
-                  }
-                }
-              }
-            }
-          },
-          "chart": {
-            "component": "chart",
-            "type": "scatter",
-            "<-records": "$.data.targets",
-            "x": "ra",
-            "series": {
-              "dec": {
-                "field": "dec",
-                "_label": "Dec (deg)"
-              }
-            },
-            "_title": "Declination against right ascension (deg)",
-            "legend": "none"
-          }
-        }
-      }
-    },
     "target-detail": {
       "title": "One target: its coordinates and type beside its list",
       "root": {
@@ -316,7 +251,7 @@
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:9c9050367de022601165d44e02f67b34220d9fa00a87b48e8b0a6a684e3ace7a"
+    "version": "2.0.0",
+    "hash": "sha256:9f0251c17eda9815be699d7ed075cbe4f7a17074c5767ad24ff7d192a39e26fb"
   }
 }

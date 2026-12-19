@@ -1,0 +1,187 @@
+{
+  "@part": {
+    "id": "dd1e4971-b3cd-5cf2-851c-8d9bb85897c7",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "children": {
+      "frame": {
+        "component": "panel",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "map": {
+            "component": "drawing",
+            "_title": "Route",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 640,
+              "height": 300
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "28rem"
+            },
+            "children": {
+              "backdrop": {
+                "component": "drawGroup",
+                "children": {}
+              },
+              "line": {
+                "component": "polyline",
+                "points": [
+                  [
+                    60,
+                    240
+                  ],
+                  [
+                    200,
+                    80
+                  ],
+                  [
+                    380,
+                    200
+                  ],
+                  [
+                    580,
+                    70
+                  ]
+                ],
+                "fill": "none",
+                "stroke": "{color.primary.base}",
+                "strokeWidth": 4,
+                "cap": "round",
+                "join": "round"
+              },
+              "stops": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "drawGroup",
+                  "<-x": "$row.x",
+                  "<-y": "$row.y",
+                  "children": {
+                    "dot": {
+                      "component": "circle",
+                      "cx": 0,
+                      "cy": 0,
+                      "r": 14,
+                      "interactive": true,
+                      "<-fill": "$row.tone",
+                      "stroke": "{color.primary.base}",
+                      "strokeWidth": 2,
+                      "<-_label": "$row.name"
+                    },
+                    "order": {
+                      "component": "drawText",
+                      "x": 0,
+                      "y": 5,
+                      "fontSize": 13,
+                      "fill": "{color.text.base}",
+                      "anchor": "middle",
+                      "weight": 600,
+                      "<-_text": "$row.order"
+                    },
+                    "name": {
+                      "component": "drawText",
+                      "x": 20,
+                      "y": -10,
+                      "fontSize": 12,
+                      "fill": "{color.text.base}",
+                      "<-_text": "$row.name"
+                    },
+                    "time": {
+                      "component": "drawText",
+                      "x": 20,
+                      "y": 8,
+                      "fontSize": 11,
+                      "fill": "{color.text.muted}",
+                      "<-_text": "$row.time"
+                    }
+                  }
+                },
+                "records": [
+                  {
+                    "id": "s1",
+                    "order": "1",
+                    "name": "Start",
+                    "x": 60,
+                    "y": 240,
+                    "time": "9:00",
+                    "status": "done",
+                    "tone": "{color.surface.base}"
+                  },
+                  {
+                    "id": "s2",
+                    "order": "2",
+                    "name": "Stop",
+                    "x": 200,
+                    "y": 80,
+                    "time": "9:40",
+                    "status": "done",
+                    "tone": "{color.surface.base}"
+                  },
+                  {
+                    "id": "s3",
+                    "order": "3",
+                    "name": "Stop",
+                    "x": 380,
+                    "y": 200,
+                    "time": "10:15",
+                    "status": "next",
+                    "tone": "{color.warning.soft}"
+                  },
+                  {
+                    "id": "s4",
+                    "order": "4",
+                    "name": "End",
+                    "x": 580,
+                    "y": 70,
+                    "time": "11:00",
+                    "status": "planned",
+                    "tone": "{color.surface.base}"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.frame.children.map.viewBox",
+      "description": "The size of the plan in drawing units"
+    },
+    {
+      "path": "children.frame.children.map.children.backdrop.children",
+      "description": "The fixed shapes under the route: streets, shore, building rooms or the course"
+    },
+    {
+      "path": "children.frame.children.map.children.line.points",
+      "description": "The line through the stops, [x, y] pairs in order"
+    },
+    {
+      "path": "children.frame.children.map.children.stops.records",
+      "description": "The stops: records { id, order, name, x, y, time, status, note, tone }; tone is a theme colour token written by a rule from status through the app's lookup table, not stored by hand"
+    }
+  ],
+  "summary": "Stops or points in order along a drawn line (a route, course, tour or track), each with its time and status",
+  "category": "graphics",
+  "purposes": [
+    "route with numbered stops in order",
+    "tour or course drawn as a path with its points",
+    "the order of stops a driver or guide makes",
+    "track of a trip with sightings or checkpoints"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:92429face9e0e62381b8adbdd1a9d6f57d88bcac26cfd513a29aea9caddcd362"
+  }
+}

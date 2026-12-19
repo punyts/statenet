@@ -241,96 +241,10 @@
           }
         }
       }
-    },
-    "sessions": {
-      "title": "The devices signed in to an account, with sign out",
-      "root": {
-        "component": "panel",
-        "_title": "Signed-in devices",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.sessions",
-            "columns": {
-              "device": {
-                "_title": "Device",
-                "field": "device",
-                "sortable": true
-              },
-              "startedAt": {
-                "_title": "Signed in",
-                "field": "startedAt",
-                "sortable": true
-              },
-              "lastSeen": {
-                "_title": "Last seen",
-                "field": "lastSeen",
-                "sortable": true
-              },
-              "current": {
-                "_title": "This device",
-                "field": "current",
-                "sortable": true
-              }
-            },
-            "_empty": "Nothing here yet"
-          }
-        }
-      }
-    },
-    "providers": {
-      "title": "The ways an account signs in, with a way to add another",
-      "root": {
-        "component": "panel",
-        "_title": "Ways to sign in",
-        "children": {
-          "tools": {
-            "component": "toolbar",
-            "align": "end",
-            "overflow": "wrap",
-            "children": {
-              "add": {
-                "component": "button",
-                "icon": "plus",
-                "_title": "Add a way"
-              }
-            }
-          },
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.signInMethods",
-            "columns": {
-              "label": {
-                "_title": "Name",
-                "field": "label",
-                "sortable": true
-              },
-              "kind": {
-                "_title": "Kind",
-                "field": "kind",
-                "sortable": true
-              },
-              "addedOn": {
-                "_title": "Added",
-                "field": "addedOn",
-                "sortable": true
-              },
-              "lastUsed": {
-                "_title": "Last used",
-                "field": "lastUsed",
-                "sortable": true
-              }
-            },
-            "_empty": "Nothing here yet"
-          }
-        }
-      }
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:cb6ba5ce471b962f0012020a78b129755e2dde5a90020257ab4a517ff6d45f10"
+    "version": "2.0.0",
+    "hash": "sha256:09860ab2ad829707461aa527674ad4b665fde5d6ed9d8e8771168d0a5c3fc0ba"
   }
 }

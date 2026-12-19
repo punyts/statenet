@@ -1,0 +1,152 @@
+{
+  "@part": {
+    "id": "950b0a68-3c61-577c-900c-12268bd4a064",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "children": {
+      "frame": {
+        "component": "panel",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "map": {
+            "component": "drawing",
+            "_title": "Label",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 400,
+              "height": 300
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "28rem"
+            },
+            "children": {
+              "sheet": {
+                "component": "rect",
+                "x": 4,
+                "y": 4,
+                "width": 392,
+                "height": 292,
+                "radius": 6,
+                "fill": "{color.surface.base}",
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2
+              },
+              "heading": {
+                "component": "drawText",
+                "x": 200,
+                "y": 36,
+                "fontSize": 18,
+                "fill": "{color.text.base}",
+                "anchor": "middle",
+                "weight": 700,
+                "_text": "Heading"
+              },
+              "fields": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "drawGroup",
+                  "<-x": "$row.x",
+                  "<-y": "$row.y",
+                  "children": {
+                    "box": {
+                      "component": "rect",
+                      "<-width": "$row.w",
+                      "height": 44,
+                      "fill": "none",
+                      "stroke": "{color.border.strong}"
+                    },
+                    "label": {
+                      "component": "drawText",
+                      "x": 6,
+                      "y": 14,
+                      "fontSize": 10,
+                      "fill": "{color.text.muted}",
+                      "<-_text": "$row.label"
+                    },
+                    "value": {
+                      "component": "drawText",
+                      "x": 6,
+                      "y": 34,
+                      "fontSize": 14,
+                      "fill": "{color.text.base}",
+                      "<-_text": "$row.value"
+                    }
+                  }
+                },
+                "records": [
+                  {
+                    "id": "f1",
+                    "label": "Item",
+                    "value": "",
+                    "x": 20,
+                    "y": 60,
+                    "w": 360
+                  },
+                  {
+                    "id": "f2",
+                    "label": "Lot",
+                    "value": "",
+                    "x": 20,
+                    "y": 112,
+                    "w": 176
+                  },
+                  {
+                    "id": "f3",
+                    "label": "Date",
+                    "value": "",
+                    "x": 204,
+                    "y": 112,
+                    "w": 176
+                  },
+                  {
+                    "id": "f4",
+                    "label": "Notes",
+                    "value": "",
+                    "x": 20,
+                    "y": 164,
+                    "w": 360
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.frame.children.map.viewBox",
+      "description": "The size of the page in drawing units"
+    },
+    {
+      "path": "children.frame.children.map.children.heading._text",
+      "description": "The heading of the page"
+    },
+    {
+      "path": "children.frame.children.map.children.fields.records",
+      "description": "The fields: records { id, label, value, x, y, w }, one box each; link the values to the record printed"
+    }
+  ],
+  "summary": "A filled-in page as it is printed (a label, tag, ticket or certificate): a heading and its fields in boxes",
+  "category": "graphics",
+  "purposes": [
+    "printed label or tag with its required fields",
+    "ticket or certificate as a page",
+    "what a filled-in form looks like on paper",
+    "compliance label with its entries"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:86368f0f8f6000998ffe5e96cced7d5f15cda270bd17da72c4583f8f7518fda5"
+  }
+}

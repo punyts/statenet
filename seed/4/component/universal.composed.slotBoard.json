@@ -1,0 +1,191 @@
+{
+  "@part": {
+    "id": "9245ea51-df3a-5838-8e48-1463c31f5902",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "start",
+        "overflow": "wrap",
+        "children": {
+          "open": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "2 open"
+          },
+          "taken": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "2 taken"
+          }
+        }
+      },
+      "frame": {
+        "component": "panel",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "map": {
+            "component": "drawing",
+            "_title": "Slots",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 640,
+              "height": 300
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "28rem"
+            },
+            "children": {
+              "backdrop": {
+                "component": "drawGroup",
+                "children": {
+                  "outline": {
+                    "component": "rect",
+                    "x": 10,
+                    "y": 10,
+                    "width": 620,
+                    "height": 280,
+                    "radius": 12,
+                    "fill": "none",
+                    "stroke": "{color.border.base}"
+                  }
+                }
+              },
+              "slots": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "drawGroup",
+                  "<-x": "$row.x",
+                  "<-y": "$row.y",
+                  "children": {
+                    "box": {
+                      "component": "rect",
+                      "radius": 6,
+                      "interactive": true,
+                      "<-width": "$row.w",
+                      "<-height": "$row.h",
+                      "<-fill": "$row.tone",
+                      "stroke": "{color.border.strong}",
+                      "<-_label": "$row.name"
+                    },
+                    "name": {
+                      "component": "drawText",
+                      "x": 8,
+                      "y": 18,
+                      "fontSize": 13,
+                      "fill": "{color.text.base}",
+                      "weight": 600,
+                      "<-_text": "$row.name"
+                    },
+                    "occupant": {
+                      "component": "drawText",
+                      "x": 8,
+                      "y": 36,
+                      "fontSize": 11,
+                      "fill": "{color.text.muted}",
+                      "<-_text": "$row.occupant"
+                    }
+                  }
+                },
+                "records": [
+                  {
+                    "id": "a1",
+                    "name": "A1",
+                    "x": 40,
+                    "y": 40,
+                    "w": 120,
+                    "h": 90,
+                    "group": "A",
+                    "occupant": "Taken",
+                    "status": "taken",
+                    "tone": "{color.neutral.soft}"
+                  },
+                  {
+                    "id": "a2",
+                    "name": "A2",
+                    "x": 180,
+                    "y": 40,
+                    "w": 120,
+                    "h": 90,
+                    "group": "A",
+                    "occupant": "",
+                    "status": "open",
+                    "tone": "{color.success.soft}"
+                  },
+                  {
+                    "id": "b1",
+                    "name": "B1",
+                    "x": 40,
+                    "y": 170,
+                    "w": 120,
+                    "h": 90,
+                    "group": "B",
+                    "occupant": "Held",
+                    "status": "held",
+                    "tone": "{color.warning.soft}"
+                  },
+                  {
+                    "id": "b2",
+                    "name": "B2",
+                    "x": 180,
+                    "y": 170,
+                    "w": 120,
+                    "h": 90,
+                    "group": "B",
+                    "occupant": "Taken",
+                    "status": "taken",
+                    "tone": "{color.neutral.soft}"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.tools.children",
+      "description": "Counts and filters above the plan, written by a rule"
+    },
+    {
+      "path": "children.frame.children.map.viewBox",
+      "description": "The size of the plan in drawing units"
+    },
+    {
+      "path": "children.frame.children.map.children.backdrop.children",
+      "description": "The fixed shapes of the place (walls, a pool, a row of trees); replace them with its own outline"
+    },
+    {
+      "path": "children.frame.children.map.children.slots.records",
+      "description": "The slots: records { id, name, x, y, w, h, group, occupant, status, note, tone }; tone is a theme colour token written by a rule from status through the app's lookup table, not stored by hand"
+    }
+  ],
+  "summary": "Placed slots on a plan (spots, stalls, plots, bins, seats), each with its occupant and a tone by status",
+  "category": "graphics",
+  "purposes": [
+    "map of numbered slots with who or what is in each",
+    "see which stalls, plots or spaces are open or taken",
+    "assign a slot, space or seat on a plan",
+    "occupancy of a yard, floor or wall of units"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:99209acaf08aaeb265c15200eda261ca2ae9204a92378caf56d4a227cde8f23e"
+  }
+}

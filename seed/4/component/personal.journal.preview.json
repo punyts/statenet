@@ -30,62 +30,6 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Journal",
-        "children": {
-          "cards": {
-            "component": "recordGrid",
-            "<-records": "$.data.journalEntries",
-            "theme": {
-              "recordgrid": {
-                "itemmin": "calc({size.control.md} * 9)"
-              }
-            },
-            "row": {
-              "component": "card",
-              "<-_title": "$row.title",
-              "<-_subtitle": "$row.date",
-              "children": {
-                "text": {
-                  "component": "text",
-                  "<-_text": "$row.text"
-                },
-                "mood": {
-                  "component": "descriptionList",
-                  "<-record": "$row",
-                  "items": {
-                    "mood": {
-                      "_term": "Mood",
-                      "field": "mood",
-                      "options": {
-                        "great": {
-                          "_label": "Great"
-                        },
-                        "good": {
-                          "_label": "Good"
-                        },
-                        "okay": {
-                          "_label": "Okay"
-                        },
-                        "low": {
-                          "_label": "Low"
-                        },
-                        "bad": {
-                          "_label": "Bad"
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "mood-calendar": {
-      "title": "Entries on a month calendar with a chart of mood over the days",
-      "root": {
-        "component": "panel",
         "_title": "Mood",
         "layout": {
           "type": "grid",
@@ -237,7 +181,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:23d08f70670f0e9727efa7be8f04d15ed1d662f49857fa419ba133043095be37"
+    "version": "2.0.0",
+    "hash": "sha256:95113d01dc17bffe3a9daf7fe613a36ccae686d218d1d7aa4a509ea473ea3264"
   }
 }

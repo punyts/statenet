@@ -8,7 +8,7 @@ import type { UiPartRepository } from '../ports/UiPartRepository.js';
 import type { UseCaseReport } from '../ports/UseCaseReport.js';
 import { APP_TREE } from '../../domain/nodeOperations.js';
 import { hasScreen } from '../../domain/renameReferences.js';
-import { checkPartApp, treeOf } from '../partAppCheck.js';
+import { checkPartApp, patternModels, treeOf } from '../partAppCheck.js';
 import type { MissingPart, PatternSlot, TreeChoice, TreeOutcome } from '../partAppCheck.js';
 import type { PartPatterns } from '../partPatterns.js';
 import type { UiAppValidator } from '../ports/UiAppValidator.js';
@@ -63,7 +63,8 @@ export class CreateScreen {
         if (app === undefined) return { kind: 'not-found', nearest: nearestNames(input.app, (await this.parts.list('apps')).map((summary) => summary.name)) };
         if (app.revision !== input.expectedRevision) return { kind: 'conflict', currentRevision: app.revision };
         if (hasScreen(app.body, input.name)) return { kind: 'duplicate-name' };
-        const root = treeOf(input.root, await this.patterns.catalog(), `$.screens.${input.name}`);
+        const models = 'pattern' in input.root ? await patternModels(this.parts, (app.body as { uses?: { data?: JsonObject } }).uses?.data) : undefined;
+        const root = treeOf(input.root, await this.patterns.catalog(), `$.screens.${input.name}`, models);
         if (root.kind !== 'tree') return root;
         const screen = {
             ...(input.title !== undefined && { title: input.title }),

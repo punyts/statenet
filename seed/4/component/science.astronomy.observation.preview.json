@@ -33,23 +33,6 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Nights",
-        "children": {
-          "calendar": {
-            "component": "calendar",
-            "view": "month",
-            "date": "2026-12-01",
-            "startField": "date",
-            "titleField": "title",
-            "<-records": "$.data.nights"
-          }
-        }
-      }
-    },
-    "exposure-log": {
-      "title": "Every exposure grouped by band with time, airmass and seeing",
-      "root": {
-        "component": "panel",
         "_title": "Exposures",
         "children": {
           "tools": {
@@ -136,88 +119,6 @@
             "<-filter": "#exposuresSearch.value",
             "_empty": "Nothing here yet",
             "groupBy": "band"
-          }
-        }
-      }
-    },
-    "seeing-chart": {
-      "title": "Seeing and airmass of each exposure through the night, with totals",
-      "root": {
-        "component": "panel",
-        "_title": "Conditions",
-        "children": {
-          "totals": {
-            "component": "panel",
-            "padding": "none",
-            "layout": {
-              "type": "grid",
-              "cols": 3,
-              "collapseBelow": "md",
-              "gap": "md"
-            },
-            "children": {
-              "open": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Hours open",
-                    "value": 12.5
-                  }
-                }
-              },
-              "exposures": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Exposures",
-                    "value": 6
-                  }
-                }
-              },
-              "seeing": {
-                "component": "card",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Median seeing (\")",
-                    "value": 1.55
-                  }
-                }
-              }
-            }
-          },
-          "chart": {
-            "component": "chart",
-            "type": "line",
-            "<-records": "$.data.exposures",
-            "x": "startAt",
-            "series": {
-              "seeing": {
-                "field": "seeing",
-                "_label": "Seeing (arcsec)"
-              },
-              "airmass": {
-                "field": "airmass",
-                "_label": "Airmass"
-              }
-            },
-            "_title": "Seeing and airmass"
-          },
-          "time": {
-            "component": "chart",
-            "type": "bar",
-            "<-records": "$.data.exposures",
-            "x": "band",
-            "series": {
-              "exposureTime": {
-                "field": "exposureTime",
-                "_label": "Exposure (s)"
-              }
-            },
-            "_title": "Exposure time by band",
-            "legend": "none"
           }
         }
       }
@@ -371,7 +272,7 @@
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:90aa2f87f4f27c8fbafed5d1c93711e10cf008878d6e0f1d5f68e240369f7130"
+    "version": "2.0.0",
+    "hash": "sha256:c5b596f2f0f2e3442a94b00c1d88f4c0a240dfbfa4a11aa2f01bcb9cd472b9e0"
   }
 }

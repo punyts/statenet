@@ -23,7 +23,7 @@ const PATTERN_WRITE = defineInput({
     params: {
         type: 'object',
         description:
-            'The values a create may set, by name: { type, default?, required?, paths, description }, type string, number, boolean or path (a state path such as "$.data.products"), paths the tree paths the value is written to. Kept when left out; none on a create'
+            'The values a create may set, by name: { type, default?, required?, paths, description }, type string, number, boolean or path (a state path such as "$.data.products"), paths the tree paths the value is written to. A field, fields or codes param names fields of the model its path param (of) binds and is filled from that model when left out: pick (label, text, date, end, code, number, parent) chooses a field, rows the paths written as $row.<field>, count how many fields, each the entry written per field or code with {field}, {label}, {code} and "{options}". Kept when left out; none on a create'
     }
 });
 
