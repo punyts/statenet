@@ -7,7 +7,7 @@ import type { NodeRole } from './certificates.js';
 export const MESH_PROTOCOL = 5;
 
 /** The longest WebSocket message a link carries, and so the longest sealed frame */
-export const MAX_LINK_MESSAGE_BYTES = 16 * 1024 * 1024;
+export const MAX_LINK_MESSAGE_BYTES = 24 * 1024 * 1024;
 
 /**
  * What a parent tells a node below it about the statenet (docs/design/statenet-relays.md, "The directory"), so a relay

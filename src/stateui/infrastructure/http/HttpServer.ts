@@ -22,7 +22,7 @@ import type { UiBuilderUseCases } from '../../config/createUiBuilder.js';
 import type { LiveViews } from '../preview/LiveViews.js';
 import type { AuthoritySession } from '@punyts/state-sync/authority';
 import { appLanguages, matchLanguage } from '@punyts/stateui-app/core';
-import { createSyncWire, REVOKED_CODE, wireTypeOf } from '@punyts/state-sync';
+import { createSyncWire, DEFAULT_SYNC_LIMITS, REVOKED_CODE, wireTypeOf } from '@punyts/state-sync';
 import type { SyncWire } from '@punyts/state-sync';
 import { takeViewReport } from '../preview/viewReports.js';
 import { appPage, indexPage, PAGE_CSS } from './pages.js';
@@ -183,8 +183,8 @@ const MAX_EXPORT_BODY_BYTES = 64 * 1024;
 /** The most a copy's body (`{ from }`) holds */
 const MAX_COPY_BODY_BYTES = 8 * 1024;
 const KEEP_ALIVE_MS = 15_000;
-/** A sync message is at most 1,000,000 characters (`parseMessage`); a frame may hold that many bytes of UTF-8 twice over */
-const MAX_SYNC_FRAME_BYTES = 4 * 1024 * 1024;
+/** The largest sync frame: one sync message at its limit (`DEFAULT_SYNC_LIMITS.maxMessageSize`) */
+const MAX_SYNC_FRAME_BYTES = DEFAULT_SYNC_LIMITS.maxMessageSize;
 const SEGMENT = /^[A-Za-z0-9._-]+$/;
 
 /** An error a route answers with: its status, and `{ error: code, message }` as the body */

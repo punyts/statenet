@@ -26,7 +26,7 @@ function documentWithNodes(count: number): UiDocument {
 describe('limits', () => {
     it('should name the closed limits', () => {
         expect(MAX_OPERATIONS_PER_WRITE).toBe(50);
-        expect(MAX_DOCUMENT_BYTES).toBe(4 * 1024 * 1024);
+        expect(MAX_DOCUMENT_BYTES).toBe(16 * 1024 * 1024);
         expect(MAX_NODE_COUNT).toBe(20000);
     });
 

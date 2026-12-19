@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **Sync frames follow the sync message limit, and a link message may be 24 MiB.** The statenet service, the
+  client server and the StateUI sync socket take frames up to `DEFAULT_SYNC_LIMITS.maxMessageSize` (16 MiB, from 4 MiB);
+  `MAX_LINK_MESSAGE_BYTES` went from 16 MiB to 24 MiB so a link carries a message at that limit. Test:
+  `src/stateui/domain/limits.test.ts`.
 - **The inspector is a side panel, board tags are chips on the outline, and the host sends plain copies.** The editor's
   inspector opens from the rail as one of the side panels (`inspectorOpen` is gone) and unselects when another panel
   opens; a board shape's tag is a square accent chip on its outline; `host.ts` structured-clones what it sends and

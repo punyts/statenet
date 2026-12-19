@@ -2,7 +2,7 @@ import { isReported, report } from '@punyts/core';
 import { createServer } from 'node:http';
 import type { IncomingMessage } from 'node:http';
 import type { AddressInfo } from 'node:net';
-import { createSyncWire } from '@punyts/state-sync';
+import { createSyncWire, DEFAULT_SYNC_LIMITS } from '@punyts/state-sync';
 import type { SyncMessage, SyncRequest, SyncWire, WelcomeMessage } from '@punyts/state-sync';
 import type { Access, AuthorityConnection, AuthoritySession, RelaySubscription, Upstream } from '@punyts/state-sync/authority';
 import { WebSocketServer } from 'ws';
@@ -59,7 +59,7 @@ export interface ClientServer {
  */
 export async function startClientServer(options: ClientServerOptions): Promise<ClientServer> {
     const http = createServer();
-    const wss = new WebSocketServer({ server: http, maxPayload: 4 * 1024 * 1024 });
+    const wss = new WebSocketServer({ server: http, maxPayload: DEFAULT_SYNC_LIMITS.maxMessageSize });
     wss.on('connection', (socket, request) => {
         const access = options.accessOf?.(request);
         /** The browser's wire, for as long as its socket is open, and the tunnel's, for as long as the tunnel */

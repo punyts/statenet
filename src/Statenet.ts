@@ -3,7 +3,7 @@ import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import type { AddressInfo } from "node:net";
 import type { Duplex } from "node:stream";
 import { isReported, report } from "@punyts/core";
-import { createSyncWire, parseMessage, wireTypeOf } from "@punyts/state-sync";
+import { createSyncWire, DEFAULT_SYNC_LIMITS, parseMessage, wireTypeOf } from "@punyts/state-sync";
 import type { ErrorMessage } from "@punyts/state-sync";
 import { createAuthority } from "@punyts/state-sync/authority";
 import type { Authority, AuthoritySession, NamespaceStorage } from "@punyts/state-sync/authority";
@@ -19,7 +19,8 @@ export const DEFAULT_LOG_LENGTH = 1000;
 /** The most messages a connection may send while its namespace loads */
 const MAX_PENDING = 100;
 const KEEP_ALIVE_MS = 30_000;
-const MAX_FRAME_BYTES = 4 * 1024 * 1024;
+/** The largest frame: one sync message at its limit */
+const MAX_FRAME_BYTES = DEFAULT_SYNC_LIMITS.maxMessageSize;
 /** The category of the service's reports: namespaces, client ids and counts, never values */
 const CATEGORY = "statenet.service";
 
