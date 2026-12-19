@@ -163,7 +163,7 @@ const HIDDEN_AT_FIRST = [
  * script still names them by the flag it sets (`chatHidden`), and writes the pane's `hidden` by its `@id`
  */
 export const EDITOR_PANES: Readonly<Record<string, string>> = Object.fromEntries(
-    ['chat', 'inspector', 'share', 'prefs', 'mounts', 'hint', 'drawer', 'narrow', 'feedback', 'side', 'statenet', 'theme', 'logic', 'locale', 'wide', 'board', 'code'].map((name) => [`${name}Hidden`, `${name}Pane`])
+    ['chat', 'share', 'prefs', 'mounts', 'hint', 'drawer', 'narrow', 'feedback', 'side', 'statenet', 'theme', 'logic', 'locale', 'wide', 'board', 'code'].map((name) => [`${name}Hidden`, `${name}Pane`])
 );
 
 type Operation = Record<string, unknown>;
@@ -268,6 +268,8 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'layerTone', type: 'object', default: { layout: 'neutral', data: 'neutral', logic: 'neutral', boxes: 'neutral' } },
         { op: 'set', field: 'sidePanel', type: 'string', default: '' },
         { op: 'set', field: 'sidePanelAsk', type: 'string', default: '' },
+        // whether the inspector shows: its rail button and its close keep it, the Select tool opens it (INSPECTOR_LOGIC)
+        { op: 'set', field: 'inspectorOpen', type: 'boolean', default: false },
         ...['library'].flatMap((panel) => [
             { op: 'set', field: `${panel}Look`, type: 'string', default: 'ghost' },
             { op: 'set', field: `${panel}Tone`, type: 'string', default: 'neutral' }

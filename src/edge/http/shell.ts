@@ -279,15 +279,15 @@ function ed(fields) {
         editorState[name] = value;
         writes.push({ path, value });
     }
-    // What the inspector's sections read (the part read, its scope, an intent let go of) and the Themes panel's app and
-    // opening start the editor's logic, as the app's own writes do; the rest is only shown
+    // What the inspector's sections read (the part read, its scope, an intent let go of), the Themes panel's app and
+    // opening, and the inspector opened by the Select tool start the editor's logic, as the app's own writes do; the rest is only shown
     const reacts = (each) => LOGIC_AT.some((at) => each.path.startsWith(at));
     const sections = writes.filter(reacts);
     write(writes.filter((each) => !reacts(each)));
     if (sections.length > 0) write(sections, undefined, true);
 }
-/** The records whose writes the editor's logic reacts to: the inspector's sections and the Themes panel */
-const LOGIC_AT = ['$.data.inspect.', '$.data.themesPanel.'];
+/** The records whose writes the editor's logic reacts to: the inspector's sections, the Themes panel and whether the inspector shows */
+const LOGIC_AT = ['$.data.inspect.', '$.data.themesPanel.', '$.data.rail.inspectorOpen'];
 /**
  * Writes paths of the editor's data, with the path data of icons by name that the data names (the Blocks cards'); with
  * logic, as the app's own writes, which its logic reacts to
@@ -1618,7 +1618,7 @@ const magneticShell = {
     onEscape: (listener) => escapeListeners.push(listener),
     /** Lets go of the first thing Escape lets go of; true when there was one */
     escape: () => TOOL_KEYS.escape(),
-    showInspector: (open) => ed({ inspectorHidden: !open }),
+    showInspector: (open) => ed({ inspectorOpen: open }),
     /**
      * Shows the board's live app in a language (the Locale view's Show on the board): { locale }. Held by the live view,
      * not saved and not kept across a reload; while it is not the app's default a line in the chat bar says it, with

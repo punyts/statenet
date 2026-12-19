@@ -152,6 +152,7 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         ],
         '$.data.inspector.noSelection': [
             'crumb.hidden',
+            'nameInline.hidden',
             'actionsPart.hidden',
             'layoutPart.hidden',
             'namePart.hidden',
@@ -191,9 +192,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         ],
         '$.data.panes.codeHidden': [
             'codePane.hidden'
-        ],
-        '$.data.panes.inspectorHidden': [
-            'inspectorPane.hidden'
         ],
         '$.data.panes.shareHidden': [
             'sharePane.hidden'

@@ -1299,6 +1299,8 @@ document.addEventListener('keydown', (event) => {
     editor.onRaised(onRaised);
     editor.onChange((change) => {
         if (change.path.startsWith('$.data.inspect.')) void onSection(change);
+        // the inspector closed from its rail button lets the selection go, as its close does
+        else if (change.path === '$.data.rail.inspectorOpen' && change.value === false && selected) unselect();
         else if (change.path.startsWith(HISTORY_AT)) historyChanged(change);
     });
     editor.onHeard(onHeard);
