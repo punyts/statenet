@@ -13,67 +13,89 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Payslip: Ana Ruiz",
     "layout": {
-      "type": "grid",
-      "cols": 2,
-      "collapseBelow": "sm",
+      "type": "column",
       "gap": "md"
     },
     "children": {
-      "summary": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "November 2026",
-        "children": {
-          "net": {
-            "component": "stat",
-            "_label": "Net pay",
-            "format": "currency",
-            "currency": "USD",
-            "<-value": "$.data.payslips.psAna.net"
-          },
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.payslips.psAna",
-            "items": {
-              "gross": {
-                "_term": "Gross",
-                "field": "gross",
-                "format": "currency",
-                "currency": "USD"
-              },
-              "deductions": {
-                "_term": "Deductions",
-                "field": "deductions",
-                "format": "currency",
-                "currency": "USD"
-              }
-            }
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Payslip: Ana Ruiz"
       },
-      "lines": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Lines",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
         "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.payslips.psAna.lines",
-            "columns": {
-              "label": {
-                "_title": "Line",
-                "field": "label"
+          "summary": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "November 2026"
               },
-              "amount": {
-                "_title": "Amount",
-                "field": "amount",
-                "align": "end",
+              "net": {
+                "component": "stat",
+                "_label": "Net pay",
                 "format": "currency",
                 "currency": "USD",
-                "total": "sum"
+                "<-value": "$.data.payslips.psAna.net"
+              },
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.payslips.psAna",
+                "items": {
+                  "gross": {
+                    "_term": "Gross",
+                    "field": "gross",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "deductions": {
+                    "_term": "Deductions",
+                    "field": "deductions",
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
+              }
+            }
+          },
+          "lines": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Lines"
+              },
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.payslips.psAna.lines",
+                "columns": {
+                  "label": {
+                    "_title": "Line",
+                    "field": "label"
+                  },
+                  "amount": {
+                    "_title": "Amount",
+                    "field": "amount",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD",
+                    "total": "sum"
+                  }
+                }
               }
             }
           }
@@ -87,7 +109,7 @@
       "type": "string",
       "default": "Payslip: Ana Ruiz",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -95,13 +117,13 @@
       "type": "path",
       "default": "$.data.payslips.psAna",
       "paths": [
-        "children.summary.children.terms.<-record"
+        "children.body.children.summary.children.terms.<-record"
       ],
       "description": "The payslip"
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:8e18968af79b3cf584c8edf56509dd8ad2fc7ed8b53e4990c32655bb2df21c37"
+    "version": "2.0.0",
+    "hash": "sha256:f49b50263d65b41e62c6678e9b7bf6c360e1ea82bdc8c74f7242aa6382b75635"
   }
 }

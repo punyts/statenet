@@ -13,120 +13,146 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.orders.so1041.number",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "history": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.orders.so1041.number"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "History",
-        "children": {
-          "timeline": {
-            "component": "timeline",
-            "_label": "Order history",
-            "entries": {
-              "placed": {
-                "title": "Placed",
-                "time": "Nov 24, 15:02",
-                "text": "Six oak chairs.",
-                "icon": "check"
-              },
-              "paid": {
-                "title": "Paid",
-                "time": "Nov 24, 15:03",
-                "text": "By card.",
-                "icon": "check"
-              },
-              "packed": {
-                "title": "Packed",
-                "time": "Nov 25, 11:20",
-                "icon": "check"
-              },
-              "shipped": {
-                "title": "Shipped",
-                "time": "Nov 26, 08:45",
-                "text": "Tracking 1Z 999 AA1 0123 4567",
-                "tone": "accent"
-              }
-            }
-          }
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
         },
-        "placement": {
-          "span": 2
-        }
-      },
-      "totals": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Totals",
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.orders.so1041",
-            "items": {
-              "partyName": {
-                "_term": "Customer",
-                "field": "partyName"
-              },
-              "subtotal": {
-                "_term": "Subtotal",
-                "field": "subtotal",
-                "format": "number"
-              },
-              "adjustments": {
-                "_term": "Tax",
-                "field": "adjustments",
-                "format": "number"
-              },
-              "total": {
-                "_term": "Total",
-                "field": "total",
-                "format": "number"
-              }
-            }
-          }
-        }
-      },
-      "items": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Items",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.orderItems",
-            "where": {
-              "order": "so1041"
+          "history": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
-            "columns": {
-              "description": {
-                "_title": "Item",
-                "field": "description",
-                "minWidth": "8.75rem"
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "History"
               },
-              "quantity": {
-                "_title": "Qty",
-                "field": "quantity",
-                "align": "end"
+              "timeline": {
+                "component": "timeline",
+                "_label": "Order history",
+                "entries": {
+                  "placed": {
+                    "title": "Placed",
+                    "time": "Nov 24, 15:02",
+                    "text": "Six oak chairs.",
+                    "icon": "check"
+                  },
+                  "paid": {
+                    "title": "Paid",
+                    "time": "Nov 24, 15:03",
+                    "text": "By card.",
+                    "icon": "check"
+                  },
+                  "packed": {
+                    "title": "Packed",
+                    "time": "Nov 25, 11:20",
+                    "icon": "check"
+                  },
+                  "shipped": {
+                    "title": "Shipped",
+                    "time": "Nov 26, 08:45",
+                    "text": "Tracking 1Z 999 AA1 0123 4567",
+                    "tone": "accent"
+                  }
+                }
+              }
+            }
+          },
+          "totals": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Totals"
               },
-              "lineTotal": {
-                "_title": "Total",
-                "field": "lineTotal",
-                "align": "end",
-                "format": "number",
-                "total": "sum"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.orders.so1041",
+                "items": {
+                  "partyName": {
+                    "_term": "Customer",
+                    "field": "partyName"
+                  },
+                  "subtotal": {
+                    "_term": "Subtotal",
+                    "field": "subtotal",
+                    "format": "number"
+                  },
+                  "adjustments": {
+                    "_term": "Tax",
+                    "field": "adjustments",
+                    "format": "number"
+                  },
+                  "total": {
+                    "_term": "Total",
+                    "field": "total",
+                    "format": "number"
+                  }
+                }
+              }
+            }
+          },
+          "items": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 3
+            },
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Items"
+              },
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.orderItems",
+                "where": {
+                  "order": "so1041"
+                },
+                "columns": {
+                  "description": {
+                    "_title": "Item",
+                    "field": "description",
+                    "minWidth": "8.75rem"
+                  },
+                  "quantity": {
+                    "_title": "Qty",
+                    "field": "quantity",
+                    "align": "end"
+                  },
+                  "lineTotal": {
+                    "_title": "Total",
+                    "field": "lineTotal",
+                    "align": "end",
+                    "format": "number",
+                    "total": "sum"
+                  }
+                }
               }
             }
           }
-        },
-        "placement": {
-          "span": 3
         }
       }
     }
@@ -137,7 +163,7 @@
       "type": "path",
       "default": "$.data.orders.so1041",
       "paths": [
-        "children.totals.children.terms.<-record"
+        "children.body.children.totals.children.terms.<-record"
       ],
       "description": "The order"
     },
@@ -145,13 +171,13 @@
       "type": "path",
       "default": "$.data.orderItems",
       "paths": [
-        "children.items.children.table.<-items"
+        "children.body.children.items.children.table.<-items"
       ],
       "description": "The order lines"
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:d9cc5bd587441c108657ffa40106a01bd6d04a6d3d1973735cfde6e16d41d87c"
+    "version": "2.0.0",
+    "hash": "sha256:2c55b68b5ee6e3371e5992bb2e472ff05bcb836792734478360760d2b479e865"
   }
 }

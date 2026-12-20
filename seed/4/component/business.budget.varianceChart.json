@@ -13,60 +13,78 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Budget and actual",
     "layout": {
-      "type": "grid",
-      "cols": 2,
-      "collapseBelow": "sm",
+      "type": "column",
       "gap": "md"
     },
     "children": {
-      "chart": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Budget and actual"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
         "children": {
           "chart": {
-            "component": "chart",
-            "type": "bar",
-            "x": "category",
-            "format": "currency",
-            "currency": "USD",
-            "<-records": "$.data.budgetLines",
-            "series": {
-              "amount": {
-                "field": "amount",
-                "_label": "Budget"
-              },
-              "actual": {
-                "field": "actual",
-                "_label": "Actual"
-              }
-            },
-            "_title": "By category"
-          }
-        }
-      },
-      "table": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Variance",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.budgetLines",
-            "columns": {
-              "category": {
-                "_title": "Category",
-                "field": "category"
-              },
-              "variance": {
-                "_title": "Variance",
-                "field": "variance",
-                "align": "end",
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "bar",
+                "x": "category",
                 "format": "currency",
                 "currency": "USD",
-                "total": "sum"
+                "<-records": "$.data.budgetLines",
+                "series": {
+                  "amount": {
+                    "field": "amount",
+                    "_label": "Budget"
+                  },
+                  "actual": {
+                    "field": "actual",
+                    "_label": "Actual"
+                  }
+                },
+                "_title": "By category"
+              }
+            }
+          },
+          "table": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Variance"
+              },
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.budgetLines",
+                "columns": {
+                  "category": {
+                    "_title": "Category",
+                    "field": "category"
+                  },
+                  "variance": {
+                    "_title": "Variance",
+                    "field": "variance",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD",
+                    "total": "sum"
+                  }
+                }
               }
             }
           }
@@ -80,7 +98,7 @@
       "type": "string",
       "default": "Budget and actual",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -88,14 +106,14 @@
       "type": "path",
       "default": "$.data.budgetLines",
       "paths": [
-        "children.chart.children.chart.<-records",
-        "children.table.children.table.<-items"
+        "children.body.children.chart.children.chart.<-records",
+        "children.body.children.table.children.table.<-items"
       ],
       "description": "The budget lines"
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:508c5985f18c65cead3e8bbf101e486bb7ceb80cbe8d3d10b3b02c90b5e07a35"
+    "version": "2.0.0",
+    "hash": "sha256:89b37824701fee03581b3ccde7e69dd1cfed3d2cf38c4a4596f28d7b0bd78a1e"
   }
 }

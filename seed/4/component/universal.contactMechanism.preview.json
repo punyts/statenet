@@ -33,8 +33,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Address",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Address"
+          },
           "form": {
             "component": "form",
             "layout": {
@@ -116,42 +120,56 @@
       "title": "A party’s contact card beside every way to reach them",
       "root": {
         "component": "panel",
-        "_title": "Contact",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "card": {
-            "component": "universal.contactMechanism.contactCard",
-            "placement": {
-              "span": 1
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Contact"
           },
-          "all": {
-            "component": "table",
-            "stackBelow": "sm",
-            "placement": {
-              "span": 2
+          "body": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
             },
-            "<-items": "$.data.contactMechanisms",
-            "columns": {
-              "label": {
-                "_title": "Label",
-                "field": "label",
-                "sortable": true
+            "children": {
+              "card": {
+                "component": "universal.contactMechanism.contactCard",
+                "placement": {
+                  "span": 1
+                }
               },
-              "subtype": {
-                "_title": "Kind",
-                "field": "subtype",
-                "sortable": true
-              },
-              "formatted": {
-                "_title": "Detail",
-                "field": "formatted",
-                "sortable": true
+              "all": {
+                "component": "table",
+                "stackBelow": "sm",
+                "placement": {
+                  "span": 2
+                },
+                "<-items": "$.data.contactMechanisms",
+                "columns": {
+                  "label": {
+                    "_title": "Label",
+                    "field": "label",
+                    "sortable": true
+                  },
+                  "subtype": {
+                    "_title": "Kind",
+                    "field": "subtype",
+                    "sortable": true
+                  },
+                  "formatted": {
+                    "_title": "Detail",
+                    "field": "formatted",
+                    "sortable": true
+                  }
+                }
               }
             }
           }
@@ -162,35 +180,49 @@
       "title": "Addresses as pins on a map, with the picked one described",
       "root": {
         "component": "panel",
-        "_title": "On the map",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "map": {
-            "component": "map",
-            "placement": {
-              "span": 2
-            },
-            "_label": "Addresses",
-            "lat": 46,
-            "lng": -30,
-            "zoom": 2,
-            "<-markers": "$.data.contactMechanisms"
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "On the map"
           },
-          "list": {
-            "component": "list",
-            "placement": {
-              "span": 1
+          "body": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
             },
-            "divided": true,
-            "<-items": "$.data.contactMechanisms",
-            "row": {
-              "component": "text",
-              "<-_text": "$row.label"
+            "children": {
+              "map": {
+                "component": "map",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Addresses",
+                "lat": 46,
+                "lng": -30,
+                "zoom": 2,
+                "<-markers": "$.data.contactMechanisms"
+              },
+              "list": {
+                "component": "list",
+                "placement": {
+                  "span": 1
+                },
+                "divided": true,
+                "<-items": "$.data.contactMechanisms",
+                "row": {
+                  "component": "text",
+                  "<-_text": "$row.label"
+                }
+              }
             }
           }
         }
@@ -198,7 +230,7 @@
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:8a0a42507e05336ad0fd6c9bb7a1c44ba4d5d65f009253930d7c150cdcb6f35b"
+    "version": "2.0.0",
+    "hash": "sha256:affa27d396a37c04c8d59464b5d0ae403d5def0cac7784c6444ab832d95a3e23"
   }
 }

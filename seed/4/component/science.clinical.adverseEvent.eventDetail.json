@@ -13,151 +13,173 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.adverseEvents.ae2.term",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Event",
-        "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.adverseEvents.ae2",
-            "items": {
-              "studyId": {
-                "_term": "Study id",
-                "field": "studyId"
-              },
-              "severity": {
-                "_term": "Severity",
-                "field": "severity",
-                "options": {
-                  "mild": {
-                    "_label": "Mild"
-                  },
-                  "moderate": {
-                    "_label": "Moderate"
-                  },
-                  "severe": {
-                    "_label": "Severe"
-                  }
-                }
-              },
-              "seriousness": {
-                "_term": "Seriousness",
-                "field": "seriousness",
-                "options": {
-                  "nonSerious": {
-                    "_label": "Not serious"
-                  },
-                  "serious": {
-                    "_label": "Serious"
-                  },
-                  "lifeThreatening": {
-                    "_label": "Fatal or life-threatening"
-                  }
-                }
-              },
-              "relatedness": {
-                "_term": "Relatedness",
-                "field": "relatedness",
-                "options": {
-                  "notRelated": {
-                    "_label": "Not related"
-                  },
-                  "unlikely": {
-                    "_label": "Unlikely"
-                  },
-                  "possible": {
-                    "_label": "Possible"
-                  },
-                  "probable": {
-                    "_label": "Probable"
-                  },
-                  "related": {
-                    "_label": "Related"
-                  }
-                }
-              },
-              "onsetOn": {
-                "_term": "Onset",
-                "field": "onsetOn"
-              },
-              "resolvedOn": {
-                "_term": "Resolved",
-                "field": "resolvedOn"
-              },
-              "action": {
-                "_term": "Action taken",
-                "field": "action"
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "reported": {
-                    "_label": "Reported"
-                  },
-                  "underReview": {
-                    "_label": "Under review"
-                  },
-                  "followUp": {
-                    "_label": "Follow-up"
-                  },
-                  "resolved": {
-                    "_label": "Resolved"
-                  },
-                  "closed": {
-                    "_label": "Closed"
-                  }
-                }
-              }
-            }
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.adverseEvents.ae2.term"
       },
-      "reports": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Reports",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.aeReports",
-            "columns": {
-              "recipient": {
-                "_title": "Sent to",
-                "field": "recipient",
-                "minWidth": "7.5rem"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Event"
               },
-              "dueOn": {
-                "_title": "Due",
-                "field": "dueOn"
-              },
-              "submittedOn": {
-                "_title": "Submitted",
-                "field": "submittedOn"
-              },
-              "acknowledged": {
-                "_title": "Acknowledged",
-                "field": "acknowledged",
-                "hideBelow": "sm"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.adverseEvents.ae2",
+                "items": {
+                  "studyId": {
+                    "_term": "Study id",
+                    "field": "studyId"
+                  },
+                  "severity": {
+                    "_term": "Severity",
+                    "field": "severity",
+                    "options": {
+                      "mild": {
+                        "_label": "Mild"
+                      },
+                      "moderate": {
+                        "_label": "Moderate"
+                      },
+                      "severe": {
+                        "_label": "Severe"
+                      }
+                    }
+                  },
+                  "seriousness": {
+                    "_term": "Seriousness",
+                    "field": "seriousness",
+                    "options": {
+                      "nonSerious": {
+                        "_label": "Not serious"
+                      },
+                      "serious": {
+                        "_label": "Serious"
+                      },
+                      "lifeThreatening": {
+                        "_label": "Fatal or life-threatening"
+                      }
+                    }
+                  },
+                  "relatedness": {
+                    "_term": "Relatedness",
+                    "field": "relatedness",
+                    "options": {
+                      "notRelated": {
+                        "_label": "Not related"
+                      },
+                      "unlikely": {
+                        "_label": "Unlikely"
+                      },
+                      "possible": {
+                        "_label": "Possible"
+                      },
+                      "probable": {
+                        "_label": "Probable"
+                      },
+                      "related": {
+                        "_label": "Related"
+                      }
+                    }
+                  },
+                  "onsetOn": {
+                    "_term": "Onset",
+                    "field": "onsetOn"
+                  },
+                  "resolvedOn": {
+                    "_term": "Resolved",
+                    "field": "resolvedOn"
+                  },
+                  "action": {
+                    "_term": "Action taken",
+                    "field": "action"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "reported": {
+                        "_label": "Reported"
+                      },
+                      "underReview": {
+                        "_label": "Under review"
+                      },
+                      "followUp": {
+                        "_label": "Follow-up"
+                      },
+                      "resolved": {
+                        "_label": "Resolved"
+                      },
+                      "closed": {
+                        "_label": "Closed"
+                      }
+                    }
+                  }
+                }
               }
+            }
+          },
+          "reports": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
-            "where": {
-              "event": "ae2"
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Reports"
+              },
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.aeReports",
+                "columns": {
+                  "recipient": {
+                    "_title": "Sent to",
+                    "field": "recipient",
+                    "minWidth": "7.5rem"
+                  },
+                  "dueOn": {
+                    "_title": "Due",
+                    "field": "dueOn"
+                  },
+                  "submittedOn": {
+                    "_title": "Submitted",
+                    "field": "submittedOn"
+                  },
+                  "acknowledged": {
+                    "_title": "Acknowledged",
+                    "field": "acknowledged",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "event": "ae2"
+                }
+              }
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -168,7 +190,7 @@
       "type": "path",
       "default": "$.data.adverseEvents.ae2",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The event shown"
     },
@@ -176,13 +198,13 @@
       "type": "path",
       "default": "$.data.aeReports",
       "paths": [
-        "children.reports.children.table.<-items"
+        "children.body.children.reports.children.table.<-items"
       ],
       "description": "Its reports"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:31a7aac4f208dd4e63fb71e59376323677b1868dc273f90c1100b060f481651b"
+    "version": "2.0.0",
+    "hash": "sha256:a6a93c049e3ca30d0ba148c2da2788581622251bd3b1359632db8bee678c6a9f"
   }
 }

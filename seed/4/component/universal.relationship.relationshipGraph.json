@@ -13,46 +13,60 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Relationships",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "graph": {
-        "component": "treeDiagram",
-        "placement": {
-          "span": 2
-        },
-        "_label": "Relationship graph",
-        "<-nodes": "$.data.network",
-        "parentField": "parent",
-        "linksShown": "always",
-        "card": {
-          "component": "card",
-          "padding": "sm",
-          "<-_title": "$row.label"
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Relationships"
       },
-      "list": {
-        "component": "list",
-        "placement": {
-          "span": 1
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
         },
-        "divided": true,
-        "<-items": "$.data.relationships",
-        "row": {
-          "component": "text",
-          "<-_text": "$row.relationshipType"
+        "children": {
+          "graph": {
+            "component": "treeDiagram",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Relationship graph",
+            "<-nodes": "$.data.network",
+            "parentField": "parent",
+            "linksShown": "always",
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.label"
+            }
+          },
+          "list": {
+            "component": "list",
+            "placement": {
+              "span": 1
+            },
+            "divided": true,
+            "<-items": "$.data.relationships",
+            "row": {
+              "component": "text",
+              "<-_text": "$row.relationshipType"
+            }
+          }
         }
       }
     }
   },
   "slots": {
     "card": {
-      "path": "children.graph.card",
+      "path": "children.body.children.graph.card",
       "description": "The card of one record"
     }
   },
@@ -61,7 +75,7 @@
       "type": "string",
       "default": "Relationships",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -69,7 +83,7 @@
       "type": "path",
       "default": "$.data.network",
       "paths": [
-        "children.graph.<-nodes"
+        "children.body.children.graph.<-nodes"
       ],
       "description": "The records drawn as cards, each with its parent"
     },
@@ -77,13 +91,13 @@
       "type": "path",
       "default": "$.data.relationships",
       "paths": [
-        "children.list.<-items"
+        "children.body.children.list.<-items"
       ],
       "description": "The relationship records"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:8c2d2f7ba2301665148b378580b5cbc718c07898e5655f32d327e2384ea347f8"
+    "version": "2.0.0",
+    "hash": "sha256:34565a2f46e4fa98b7f1a7dfc44e9def93f22974d82ca58ff64fd767e408fa78"
   }
 }

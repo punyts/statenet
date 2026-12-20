@@ -6,25 +6,31 @@
   },
   "tree": {
     "component": "panel",
-    "actions": {
-      "component": "toolbar",
-      "children": {
-        "search": {
-          "component": "searchBox"
-        },
-        "add": {
-          "component": "button",
-          "_title": "Add",
-          "on": {
-            "press": {
-              "command": "open",
-              "target": "#crudTable.children.form"
+    "children": {
+      "header": {
+        "component": "toolbar",
+        "align": "end",
+        "children": {
+          "actions": {
+            "component": "toolbar",
+            "children": {
+              "search": {
+                "component": "searchBox"
+              },
+              "add": {
+                "component": "button",
+                "_title": "Add",
+                "on": {
+                  "press": {
+                    "command": "open",
+                    "target": "#crudTable.children.form"
+                  }
+                }
+              }
             }
           }
         }
-      }
-    },
-    "children": {
+      },
       "table": {
         "component": "table",
         "stackBelow": "sm",
@@ -141,7 +147,7 @@
     "add, edit and remove rows with a search"
   ],
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:6e74dcf59044d4b70affd5133309555597f85ebfdcbe5741dcfe4432727b46e1"
+    "version": "2.0.0",
+    "hash": "sha256:0b6eec610e2c5bf4e05c9a9b4715420ce67eeafd3a8340ec6631153c8c5befa9"
   }
 }

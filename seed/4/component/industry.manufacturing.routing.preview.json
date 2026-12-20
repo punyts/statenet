@@ -33,108 +33,130 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.routings.oakChairR.name",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.routings.oakChairR.name"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Routing",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.routings.oakChairR",
-                "items": {
-                  "code": {
-                    "_term": "Code",
-                    "field": "code"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Routing"
                   },
-                  "productName": {
-                    "_term": "Product",
-                    "field": "productName"
-                  },
-                  "revision": {
-                    "_term": "Revision",
-                    "field": "revision"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "draft": {
-                        "_label": "Draft"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.routings.oakChairR",
+                    "items": {
+                      "code": {
+                        "_term": "Code",
+                        "field": "code"
                       },
-                      "released": {
-                        "_label": "Released"
+                      "productName": {
+                        "_term": "Product",
+                        "field": "productName"
                       },
-                      "obsolete": {
-                        "_label": "Obsolete"
+                      "revision": {
+                        "_term": "Revision",
+                        "field": "revision"
+                      },
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "draft": {
+                            "_label": "Draft"
+                          },
+                          "released": {
+                            "_label": "Released"
+                          },
+                          "obsolete": {
+                            "_label": "Obsolete"
+                          }
+                        }
+                      },
+                      "effectiveFrom": {
+                        "_term": "Effective from",
+                        "field": "effectiveFrom"
+                      },
+                      "totalMinutes": {
+                        "_term": "Minutes per unit",
+                        "field": "totalMinutes"
                       }
                     }
-                  },
-                  "effectiveFrom": {
-                    "_term": "Effective from",
-                    "field": "effectiveFrom"
-                  },
-                  "totalMinutes": {
-                    "_term": "Minutes per unit",
-                    "field": "totalMinutes"
                   }
                 }
-              }
-            }
-          },
-          "steps": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Steps",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.operationSteps",
-                "columns": {
-                  "name": {
-                    "_title": "Operation",
-                    "field": "name",
-                    "minWidth": "7.5rem"
-                  },
-                  "sequence": {
-                    "_title": "Seq",
-                    "field": "sequence",
-                    "align": "end",
-                    "width": "70px"
-                  },
-                  "workCenterName": {
-                    "_title": "Work center",
-                    "field": "workCenterName",
-                    "hideBelow": "sm"
-                  },
-                  "setupMinutes": {
-                    "_title": "Setup",
-                    "field": "setupMinutes",
-                    "align": "end",
-                    "edit": "number"
-                  },
-                  "runMinutes": {
-                    "_title": "Run",
-                    "field": "runMinutes",
-                    "align": "end",
-                    "edit": "number"
-                  }
+              },
+              "steps": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
                 },
-                "where": {
-                  "routing": "oakChairR"
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Steps"
+                  },
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.operationSteps",
+                    "columns": {
+                      "name": {
+                        "_title": "Operation",
+                        "field": "name",
+                        "minWidth": "7.5rem"
+                      },
+                      "sequence": {
+                        "_title": "Seq",
+                        "field": "sequence",
+                        "align": "end",
+                        "width": "70px"
+                      },
+                      "workCenterName": {
+                        "_title": "Work center",
+                        "field": "workCenterName",
+                        "hideBelow": "sm"
+                      },
+                      "setupMinutes": {
+                        "_title": "Setup",
+                        "field": "setupMinutes",
+                        "align": "end",
+                        "edit": "number"
+                      },
+                      "runMinutes": {
+                        "_title": "Run",
+                        "field": "runMinutes",
+                        "align": "end",
+                        "edit": "number"
+                      }
+                    },
+                    "where": {
+                      "routing": "oakChairR"
+                    }
+                  }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -144,78 +166,100 @@
       "title": "A routing’s operations as a vertical stepper, with the current one",
       "root": {
         "component": "panel",
-        "_title": "Oak chair routing",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "steps": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Oak chair routing"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Operations",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
               "steps": {
-                "component": "stepper",
-                "orientation": "vertical",
-                "active": "op30",
-                "completed": [
-                  "op10",
-                  "op20"
-                ],
-                "steps": {
-                  "op10": {
-                    "_label": "10 Cut legs and rails"
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Operations"
                   },
-                  "op20": {
-                    "_label": "20 Assemble frame"
+                  "steps": {
+                    "component": "stepper",
+                    "orientation": "vertical",
+                    "active": "op30",
+                    "completed": [
+                      "op10",
+                      "op20"
+                    ],
+                    "steps": {
+                      "op10": {
+                        "_label": "10 Cut legs and rails"
+                      },
+                      "op20": {
+                        "_label": "20 Assemble frame"
+                      },
+                      "op30": {
+                        "_label": "30 Oil finish"
+                      },
+                      "op40": {
+                        "_label": "40 Check and pack"
+                      }
+                    }
+                  }
+                }
+              },
+              "current": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
+                },
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Current step"
                   },
-                  "op30": {
-                    "_label": "30 Oil finish"
-                  },
-                  "op40": {
-                    "_label": "40 Check and pack"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.operationSteps.op30",
+                    "items": {
+                      "name": {
+                        "_term": "Operation",
+                        "field": "name"
+                      },
+                      "workCenterName": {
+                        "_term": "Work center",
+                        "field": "workCenterName"
+                      },
+                      "setupMinutes": {
+                        "_term": "Setup minutes",
+                        "field": "setupMinutes"
+                      },
+                      "runMinutes": {
+                        "_term": "Run minutes",
+                        "field": "runMinutes"
+                      },
+                      "instructions": {
+                        "_term": "Instructions",
+                        "field": "instructions"
+                      }
+                    }
                   }
                 }
               }
-            }
-          },
-          "current": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Current step",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.operationSteps.op30",
-                "items": {
-                  "name": {
-                    "_term": "Operation",
-                    "field": "name"
-                  },
-                  "workCenterName": {
-                    "_term": "Work center",
-                    "field": "workCenterName"
-                  },
-                  "setupMinutes": {
-                    "_term": "Setup minutes",
-                    "field": "setupMinutes"
-                  },
-                  "runMinutes": {
-                    "_term": "Run minutes",
-                    "field": "runMinutes"
-                  },
-                  "instructions": {
-                    "_term": "Instructions",
-                    "field": "instructions"
-                  }
-                }
-              }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -223,7 +267,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:a1e47ae10264248ae50397c56f032e59fbeeb0f7e7a2ba569ebddbadefdb4d84"
+    "version": "3.0.0",
+    "hash": "sha256:1f8427948ec214a0c02fa87dd6b7a419030fd23e4dbd5e62f10e33b0c4882ae0"
   }
 }

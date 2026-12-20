@@ -13,8 +13,12 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Warehouse",
     "children": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Warehouse"
+      },
       "bins": {
         "component": "recordGrid",
         "<-records": "$.data.binStock",
@@ -37,7 +41,7 @@
       "type": "string",
       "default": "Warehouse",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -51,7 +55,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:0e4a5f0510d9493b8ae82929f0adc2cde73004b89d2830fc1fa72563b8b986a0"
+    "version": "3.0.0",
+    "hash": "sha256:f5cbc61b5522052db9f1d93e58f218bc6b1df148a279253a869cade4e63de873"
   }
 }

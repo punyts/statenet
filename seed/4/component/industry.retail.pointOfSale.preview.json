@@ -36,8 +36,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Sales",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Sales"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -117,92 +121,114 @@
       "title": "Close a till: count the cash and see the over or short",
       "root": {
         "component": "panel",
-        "_title": "Close till",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "session": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Close till"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Session",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.tillSessions.bk1204",
-                "items": {
-                  "cashierName": {
-                    "_term": "Cashier",
-                    "field": "cashierName"
+              "session": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Session"
                   },
-                  "openedAt": {
-                    "_term": "Opened",
-                    "field": "openedAt",
-                    "format": "dateTime"
-                  },
-                  "openingFloat": {
-                    "_term": "Float",
-                    "field": "openingFloat",
-                    "format": "currency",
-                    "currency": "USD"
-                  },
-                  "cashTaken": {
-                    "_term": "Cash taken",
-                    "field": "cashTaken",
-                    "format": "currency",
-                    "currency": "USD"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.tillSessions.bk1204",
+                    "items": {
+                      "cashierName": {
+                        "_term": "Cashier",
+                        "field": "cashierName"
+                      },
+                      "openedAt": {
+                        "_term": "Opened",
+                        "field": "openedAt",
+                        "format": "dateTime"
+                      },
+                      "openingFloat": {
+                        "_term": "Float",
+                        "field": "openingFloat",
+                        "format": "currency",
+                        "currency": "USD"
+                      },
+                      "cashTaken": {
+                        "_term": "Cash taken",
+                        "field": "cashTaken",
+                        "format": "currency",
+                        "currency": "USD"
+                      }
+                    }
                   }
                 }
-              }
-            }
-          },
-          "count": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Count",
-            "children": {
-              "form": {
-                "component": "form",
-                "children": {
-                  "counted": {
-                    "component": "numberField",
-                    "_label": "Counted cash",
-                    "<-value": "$.data.tillSessions.bk1204.countedCash"
-                  },
-                  "note": {
-                    "component": "textareaField",
-                    "_label": "Note",
-                    "rows": 3
-                  }
+              },
+              "count": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
                 },
-                "actions": {
-                  "component": "toolbar",
-                  "align": "end",
-                  "children": {
-                    "cancel": {
-                      "component": "button",
-                      "variant": "ghost",
-                      "_title": "Cancel"
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Count"
+                  },
+                  "form": {
+                    "component": "form",
+                    "children": {
+                      "counted": {
+                        "component": "numberField",
+                        "_label": "Counted cash",
+                        "<-value": "$.data.tillSessions.bk1204.countedCash"
+                      },
+                      "note": {
+                        "component": "textareaField",
+                        "_label": "Note",
+                        "rows": 3
+                      }
                     },
-                    "ok": {
-                      "component": "button",
-                      "_title": "Close till",
-                      "on": {
-                        "press": {
-                          "command": "submit",
-                          "target": "$parent"
+                    "actions": {
+                      "component": "toolbar",
+                      "align": "end",
+                      "children": {
+                        "cancel": {
+                          "component": "button",
+                          "variant": "ghost",
+                          "_title": "Cancel"
+                        },
+                        "ok": {
+                          "component": "button",
+                          "_title": "Close till",
+                          "on": {
+                            "press": {
+                              "command": "submit",
+                              "target": "$parent"
+                            }
+                          }
                         }
                       }
                     }
                   }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -212,8 +238,12 @@
       "title": "Takings of the day as totals and a chart by receipt",
       "root": {
         "component": "panel",
-        "_title": "Today",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Today"
+          },
           "totals": {
             "component": "panel",
             "padding": "none",
@@ -281,7 +311,7 @@
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:16398a6454eaae98e6f7b874445fefce7d8c38ccafce037439be02e09d022a02"
+    "version": "2.0.0",
+    "hash": "sha256:561d7aed26009dc380cd3116ce752ffcfc98f216a003d6b0055390e57561a9b7"
   }
 }

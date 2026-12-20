@@ -6,40 +6,50 @@
   },
   "tree": {
     "component": "panel",
-    "_title": "Activity",
     "layout": {
       "type": "column",
       "gap": "md"
     },
-    "actions": {
-      "component": "segmented",
-      "_label": "Show",
-      "size": "sm",
-      "overflow": "scroll",
-      "value": "all",
-      "options": {
-        "all": {
-          "_label": "All"
-        },
-        "note": {
-          "_label": "Notes",
-          "icon": "note"
-        },
-        "call": {
-          "_label": "Calls",
-          "icon": "phone"
-        },
-        "email": {
-          "_label": "Emails",
-          "icon": "mail"
-        },
-        "change": {
-          "_label": "Changes",
-          "icon": "pencil"
-        }
-      }
-    },
     "children": {
+      "header": {
+        "component": "toolbar",
+        "align": "between",
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Activity"
+          },
+          "actions": {
+            "component": "segmented",
+            "_label": "Show",
+            "size": "sm",
+            "overflow": "scroll",
+            "value": "all",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "note": {
+                "_label": "Notes",
+                "icon": "note"
+              },
+              "call": {
+                "_label": "Calls",
+                "icon": "phone"
+              },
+              "email": {
+                "_label": "Emails",
+                "icon": "mail"
+              },
+              "change": {
+                "_label": "Changes",
+                "icon": "pencil"
+              }
+            }
+          }
+        }
+      },
       "composer": {
         "component": "composer",
         "_label": "Note",
@@ -87,11 +97,11 @@
       "description": "The colour of each kind: a map from a kind to a category colour 1 to 8"
     },
     {
-      "path": "actions.options",
+      "path": "children.header.children.actions.options",
       "description": "The kinds to filter by, keyed by the kind value of the records, each with a _label and an icon; keep all first"
     },
     {
-      "path": "actions.value",
+      "path": "children.header.children.actions.value",
       "description": "The kind shown: link it with <-value to where the compute that filters the entries reads it"
     },
     {
@@ -107,7 +117,7 @@
       "description": "Leaves the composer out, for a history that is read only"
     },
     {
-      "path": "_title",
+      "path": "children.header.children.heading._text",
       "description": "The heading of the section"
     }
   ],
@@ -120,7 +130,7 @@
     "log calls, emails and notes against a record"
   ],
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:73238cf95dbed1b73fcfd1a19e73238acae02d57fa8d98609d80ba016248da26"
+    "version": "2.0.0",
+    "hash": "sha256:0c78c65a4a4a83e6c5a3528acaf7ae6f38c3751c8edc2219b7723a4f8b8f2938"
   }
 }

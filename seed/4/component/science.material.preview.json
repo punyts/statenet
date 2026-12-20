@@ -33,8 +33,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Stock",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Stock"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -104,72 +108,94 @@
       "title": "A material’s hazards and storage, with its safety data sheet",
       "root": {
         "component": "panel",
-        "_title": "Ethanol, absolute",
         "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
+          "type": "column",
           "gap": "md"
         },
         "children": {
-          "hazards": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Hazards",
-            "children": {
-              "alert": {
-                "component": "alert",
-                "tone": "warning",
-                "_text": "Highly flammable liquid and vapour."
-              },
-              "chips": {
-                "component": "toolbar",
-                "overflow": "wrap",
-                "children": {
-                  "flammable": {
-                    "component": "badge",
-                    "variant": "soft",
-                    "tone": "danger",
-                    "_text": "Flammable"
-                  },
-                  "irritant": {
-                    "component": "badge",
-                    "variant": "soft",
-                    "tone": "warning",
-                    "_text": "Irritant"
-                  }
-                }
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Ethanol, absolute"
           },
-          "facts": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Storage",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.materials.ethanol",
-                "items": {
-                  "casNumber": {
-                    "_term": "CAS number",
-                    "field": "casNumber"
+              "hazards": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Hazards"
                   },
-                  "storageGroup": {
-                    "_term": "Storage group",
-                    "field": "storageGroup"
+                  "alert": {
+                    "component": "alert",
+                    "tone": "warning",
+                    "_text": "Highly flammable liquid and vapour."
+                  },
+                  "chips": {
+                    "component": "toolbar",
+                    "overflow": "wrap",
+                    "children": {
+                      "flammable": {
+                        "component": "badge",
+                        "variant": "soft",
+                        "tone": "danger",
+                        "_text": "Flammable"
+                      },
+                      "irritant": {
+                        "component": "badge",
+                        "variant": "soft",
+                        "tone": "warning",
+                        "_text": "Irritant"
+                      }
+                    }
                   }
                 }
               },
-              "sheet": {
-                "component": "toolbar",
-                "align": "end",
+              "facts": {
+                "component": "panel",
+                "bordered": true,
                 "children": {
-                  "open": {
-                    "component": "button",
-                    "variant": "soft",
-                    "icon": "download",
-                    "_title": "Safety data sheet"
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Storage"
+                  },
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.materials.ethanol",
+                    "items": {
+                      "casNumber": {
+                        "_term": "CAS number",
+                        "field": "casNumber"
+                      },
+                      "storageGroup": {
+                        "_term": "Storage group",
+                        "field": "storageGroup"
+                      }
+                    }
+                  },
+                  "sheet": {
+                    "component": "toolbar",
+                    "align": "end",
+                    "children": {
+                      "open": {
+                        "component": "button",
+                        "variant": "soft",
+                        "icon": "download",
+                        "_title": "Safety data sheet"
+                      }
+                    }
                   }
                 }
               }
@@ -180,7 +206,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:566d433e98aa8cefd79ed2b7e7fc2ac375ef65f36214a1df574205ec69584868"
+    "version": "3.0.0",
+    "hash": "sha256:df5949bfbfd47caf79520f5099566ea58fa87e8d0009425eb659a99c028d1483"
   }
 }

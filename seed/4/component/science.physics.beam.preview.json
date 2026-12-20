@@ -33,82 +33,100 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Beam log",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "fill": {
-            "component": "timeline",
-            "_label": "Fill 10342",
-            "entries": {
-              "inject": {
-                "title": "Injection",
-                "time": "2026-11-29T04:40:00Z",
-                "text": "2460 bunches"
-              },
-              "stable": {
-                "title": "Stable beams",
-                "time": "2026-11-29T05:10:00Z",
-                "text": "Run 412305 starts",
-                "tone": "success"
-              },
-              "dump": {
-                "title": "Beam dump",
-                "time": "2026-11-29T21:35:00Z",
-                "text": "Programmed dump"
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Beam log"
           },
-          "entries": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Entries",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.beamLog",
-                "columns": {
-                  "at": {
-                    "_title": "At",
-                    "field": "at",
-                    "minWidth": "7.5rem"
+              "fill": {
+                "component": "timeline",
+                "_label": "Fill 10342",
+                "entries": {
+                  "inject": {
+                    "title": "Injection",
+                    "time": "2026-11-29T04:40:00Z",
+                    "text": "2460 bunches"
                   },
-                  "kind": {
-                    "_title": "Kind",
-                    "field": "kind",
-                    "options": {
-                      "injection": {
-                        "_label": "Injection"
+                  "stable": {
+                    "title": "Stable beams",
+                    "time": "2026-11-29T05:10:00Z",
+                    "text": "Run 412305 starts",
+                    "tone": "success"
+                  },
+                  "dump": {
+                    "title": "Beam dump",
+                    "time": "2026-11-29T21:35:00Z",
+                    "text": "Programmed dump"
+                  }
+                }
+              },
+              "entries": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
+                },
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Entries"
+                  },
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.beamLog",
+                    "columns": {
+                      "at": {
+                        "_title": "At",
+                        "field": "at",
+                        "minWidth": "7.5rem"
                       },
-                      "stableBeams": {
-                        "_label": "Stable beams"
+                      "kind": {
+                        "_title": "Kind",
+                        "field": "kind",
+                        "options": {
+                          "injection": {
+                            "_label": "Injection"
+                          },
+                          "stableBeams": {
+                            "_label": "Stable beams"
+                          },
+                          "dump": {
+                            "_label": "Beam dump"
+                          },
+                          "fault": {
+                            "_label": "Fault"
+                          },
+                          "note": {
+                            "_label": "Note"
+                          }
+                        }
                       },
-                      "dump": {
-                        "_label": "Beam dump"
-                      },
-                      "fault": {
-                        "_label": "Fault"
-                      },
-                      "note": {
-                        "_label": "Note"
+                      "text": {
+                        "_title": "Entry",
+                        "field": "text",
+                        "hideBelow": "sm"
                       }
                     }
-                  },
-                  "text": {
-                    "_title": "Entry",
-                    "field": "text",
-                    "hideBelow": "sm"
                   }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -116,7 +134,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:ac3a8208216332e69935ff9213a87da54b1ee5e218f3915a12219c0b1b4850a8"
+    "version": "3.0.0",
+    "hash": "sha256:a2d04599f7169f81af7c6eebd284a4f351ce1506749f75ceadbedc2dac6b0630"
   }
 }

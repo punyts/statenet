@@ -30,54 +30,76 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Citation",
         "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
+          "type": "column",
           "gap": "md"
         },
         "children": {
-          "fields": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Citation"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Fields",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
             "children": {
-              "form": {
-                "component": "form",
+              "fields": {
+                "component": "panel",
+                "bordered": true,
                 "children": {
-                  "authors": {
-                    "component": "textField",
-                    "_label": "Authors",
-                    "<-value": "$.data.citations.c1.authors"
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Fields"
                   },
-                  "title": {
-                    "component": "textField",
-                    "_label": "Title",
-                    "<-value": "$.data.citations.c1.title"
-                  },
-                  "year": {
-                    "component": "numberField",
-                    "_label": "Year",
-                    "<-value": "$.data.citations.c1.year"
-                  },
-                  "venue": {
-                    "component": "textField",
-                    "_label": "Journal or publisher",
-                    "<-value": "$.data.citations.c1.venue"
+                  "form": {
+                    "component": "form",
+                    "children": {
+                      "authors": {
+                        "component": "textField",
+                        "_label": "Authors",
+                        "<-value": "$.data.citations.c1.authors"
+                      },
+                      "title": {
+                        "component": "textField",
+                        "_label": "Title",
+                        "<-value": "$.data.citations.c1.title"
+                      },
+                      "year": {
+                        "component": "numberField",
+                        "_label": "Year",
+                        "<-value": "$.data.citations.c1.year"
+                      },
+                      "venue": {
+                        "component": "textField",
+                        "_label": "Journal or publisher",
+                        "<-value": "$.data.citations.c1.venue"
+                      }
+                    }
                   }
                 }
-              }
-            }
-          },
-          "printed": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "As printed",
-            "children": {
-              "text": {
-                "component": "text",
-                "<-_text": "$.data.citations.c1.formatted"
+              },
+              "printed": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "As printed"
+                  },
+                  "text": {
+                    "component": "text",
+                    "<-_text": "$.data.citations.c1.formatted"
+                  }
+                }
               }
             }
           }
@@ -88,8 +110,12 @@
       "title": "Add a reference by its DOI and check what was found",
       "root": {
         "component": "panel",
-        "_title": "Add by DOI",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Add by DOI"
+          },
           "form": {
             "component": "form",
             "children": {
@@ -115,8 +141,12 @@
           "found": {
             "component": "panel",
             "bordered": true,
-            "_title": "Found",
             "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Found"
+              },
               "terms": {
                 "component": "descriptionList",
                 "<-record": "$.data.citations.c3",
@@ -146,7 +176,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:864822204778dbb3d1e5804d7ea1b352f929dcbb8988308e6b42d9dc3b744d7d"
+    "version": "3.0.0",
+    "hash": "sha256:c6b114e9b371691f56ab79f99e318ff4a42c37cfee521f0bf19efd014855e2e3"
   }
 }

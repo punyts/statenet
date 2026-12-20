@@ -13,141 +13,163 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.conflictSearches.northwind.matterTitle",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "search": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.conflictSearches.northwind.matterTitle"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Search",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.conflictSearches.northwind",
-            "items": {
-              "requestedBy": {
-                "_term": "Requested by",
-                "field": "requestedBy"
+          "search": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Search"
               },
-              "requestedOn": {
-                "_term": "Requested",
-                "field": "requestedOn"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.conflictSearches.northwind",
+                "items": {
+                  "requestedBy": {
+                    "_term": "Requested by",
+                    "field": "requestedBy"
+                  },
+                  "requestedOn": {
+                    "_term": "Requested",
+                    "field": "requestedOn"
+                  },
+                  "hitCount": {
+                    "_term": "Hits",
+                    "field": "hitCount"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "requested": {
+                        "_label": "Requested"
+                      },
+                      "inReview": {
+                        "_label": "In review"
+                      },
+                      "cleared": {
+                        "_label": "Cleared"
+                      },
+                      "conflict": {
+                        "_label": "Conflict"
+                      },
+                      "waived": {
+                        "_label": "Waived"
+                      }
+                    }
+                  }
+                }
               },
-              "hitCount": {
-                "_term": "Hits",
-                "field": "hitCount"
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "requested": {
-                    "_label": "Requested"
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {
+                  "refuse": {
+                    "component": "button",
+                    "variant": "ghost",
+                    "icon": "x",
+                    "_title": "Conflict"
                   },
-                  "inReview": {
-                    "_label": "In review"
-                  },
-                  "cleared": {
-                    "_label": "Cleared"
-                  },
-                  "conflict": {
-                    "_label": "Conflict"
-                  },
-                  "waived": {
-                    "_label": "Waived"
+                  "clear": {
+                    "component": "button",
+                    "icon": "check",
+                    "_title": "Clear"
                   }
                 }
               }
             }
           },
-          "actions": {
-            "component": "toolbar",
-            "align": "end",
-            "children": {
-              "refuse": {
-                "component": "button",
-                "variant": "ghost",
-                "icon": "x",
-                "_title": "Conflict"
-              },
-              "clear": {
-                "component": "button",
-                "icon": "check",
-                "_title": "Clear"
-              }
-            }
-          }
-        }
-      },
-      "hits": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Hits",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.conflictHits",
-            "columns": {
-              "matchedName": {
-                "_title": "Name",
-                "field": "matchedName",
-                "minWidth": "7.5rem"
-              },
-              "matchKind": {
-                "_title": "Match",
-                "field": "matchKind",
-                "options": {
-                  "exact": {
-                    "_label": "Exact"
-                  },
-                  "similar": {
-                    "_label": "Similar name"
-                  },
-                  "related": {
-                    "_label": "Related party"
-                  }
-                },
-                "hideBelow": "sm"
-              },
-              "score": {
-                "_title": "Score",
-                "field": "score",
-                "align": "end"
-              },
-              "disposition": {
-                "_title": "Disposition",
-                "field": "disposition",
-                "edit": "select",
-                "options": {
-                  "unreviewed": {
-                    "_label": "Unreviewed"
-                  },
-                  "noConflict": {
-                    "_label": "No conflict"
-                  },
-                  "conflict": {
-                    "_label": "Conflict"
-                  },
-                  "waiver": {
-                    "_label": "Needs a waiver"
-                  }
-                },
-                "width": "160px"
-              }
+          "hits": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
-            "where": {
-              "search": "northwind"
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Hits"
+              },
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.conflictHits",
+                "columns": {
+                  "matchedName": {
+                    "_title": "Name",
+                    "field": "matchedName",
+                    "minWidth": "7.5rem"
+                  },
+                  "matchKind": {
+                    "_title": "Match",
+                    "field": "matchKind",
+                    "options": {
+                      "exact": {
+                        "_label": "Exact"
+                      },
+                      "similar": {
+                        "_label": "Similar name"
+                      },
+                      "related": {
+                        "_label": "Related party"
+                      }
+                    },
+                    "hideBelow": "sm"
+                  },
+                  "score": {
+                    "_title": "Score",
+                    "field": "score",
+                    "align": "end"
+                  },
+                  "disposition": {
+                    "_title": "Disposition",
+                    "field": "disposition",
+                    "edit": "select",
+                    "options": {
+                      "unreviewed": {
+                        "_label": "Unreviewed"
+                      },
+                      "noConflict": {
+                        "_label": "No conflict"
+                      },
+                      "conflict": {
+                        "_label": "Conflict"
+                      },
+                      "waiver": {
+                        "_label": "Needs a waiver"
+                      }
+                    },
+                    "width": "160px"
+                  }
+                },
+                "where": {
+                  "search": "northwind"
+                }
+              }
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -158,13 +180,13 @@
       "type": "path",
       "default": "$.data.conflictSearches.northwind",
       "paths": [
-        "children.search.children.terms.<-record"
+        "children.body.children.search.children.terms.<-record"
       ],
       "description": "The search reviewed"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:d0ab2d98a3fdf3616eedf8969ed9738b7f7fec735dead7f4382ca3f17ade19d5"
+    "version": "2.0.0",
+    "hash": "sha256:48e8335345a45df839a2b68182dbbe01a6e027a3ae1e115cfab62c7ae400017b"
   }
 }

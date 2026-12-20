@@ -13,180 +13,202 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.insuranceClaims.c501.claimNumber",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "loss": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.insuranceClaims.c501.claimNumber"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Loss",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "text": {
-            "component": "text",
-            "<-_text": "$.data.insuranceClaims.c501.description"
-          },
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.insuranceClaims.c501",
-            "items": {
-              "claimantName": {
-                "_term": "Claimant",
-                "field": "claimantName"
+          "loss": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Loss"
               },
-              "policyNumber": {
-                "_term": "Policy",
-                "field": "policyNumber"
+              "text": {
+                "component": "text",
+                "<-_text": "$.data.insuranceClaims.c501.description"
               },
-              "lossDate": {
-                "_term": "Loss date",
-                "field": "lossDate"
-              },
-              "cause": {
-                "_term": "Cause",
-                "field": "cause",
-                "options": {
-                  "collision": {
-                    "_label": "Collision"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.insuranceClaims.c501",
+                "items": {
+                  "claimantName": {
+                    "_term": "Claimant",
+                    "field": "claimantName"
                   },
-                  "theft": {
-                    "_label": "Theft"
+                  "policyNumber": {
+                    "_term": "Policy",
+                    "field": "policyNumber"
                   },
-                  "fire": {
-                    "_label": "Fire"
+                  "lossDate": {
+                    "_term": "Loss date",
+                    "field": "lossDate"
                   },
-                  "water": {
-                    "_label": "Water damage"
+                  "cause": {
+                    "_term": "Cause",
+                    "field": "cause",
+                    "options": {
+                      "collision": {
+                        "_label": "Collision"
+                      },
+                      "theft": {
+                        "_label": "Theft"
+                      },
+                      "fire": {
+                        "_label": "Fire"
+                      },
+                      "water": {
+                        "_label": "Water damage"
+                      },
+                      "storm": {
+                        "_label": "Storm"
+                      },
+                      "injury": {
+                        "_label": "Bodily injury"
+                      },
+                      "liability": {
+                        "_label": "Liability to others"
+                      }
+                    }
                   },
-                  "storm": {
-                    "_label": "Storm"
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "reported": {
+                        "_label": "Reported"
+                      },
+                      "open": {
+                        "_label": "Open"
+                      },
+                      "settled": {
+                        "_label": "Settled"
+                      },
+                      "closed": {
+                        "_label": "Closed"
+                      },
+                      "denied": {
+                        "_label": "Denied"
+                      }
+                    }
                   },
-                  "injury": {
-                    "_label": "Bodily injury"
+                  "reserved": {
+                    "_term": "Reserved",
+                    "field": "reserved",
+                    "format": "currency",
+                    "currency": "USD"
                   },
-                  "liability": {
-                    "_label": "Liability to others"
+                  "paid": {
+                    "_term": "Paid",
+                    "field": "paid",
+                    "format": "currency",
+                    "currency": "USD"
                   }
                 }
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "reported": {
-                    "_label": "Reported"
-                  },
-                  "open": {
-                    "_label": "Open"
-                  },
-                  "settled": {
-                    "_label": "Settled"
-                  },
-                  "closed": {
-                    "_label": "Closed"
-                  },
-                  "denied": {
-                    "_label": "Denied"
-                  }
-                }
-              },
-              "reserved": {
-                "_term": "Reserved",
-                "field": "reserved",
-                "format": "currency",
-                "currency": "USD"
-              },
-              "paid": {
-                "_term": "Paid",
-                "field": "paid",
-                "format": "currency",
-                "currency": "USD"
               }
             }
-          }
-        }
-      },
-      "money": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Reserves and payments",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.claimTransactions",
-            "columns": {
-              "date": {
-                "_title": "Date",
-                "field": "date",
-                "minWidth": "7.5rem"
+          },
+          "money": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
+            },
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Reserves and payments"
               },
-              "subtype": {
-                "_title": "Kind",
-                "field": "subtype",
-                "options": {
-                  "reserve": {
-                    "_label": "Reserve"
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.claimTransactions",
+                "columns": {
+                  "date": {
+                    "_title": "Date",
+                    "field": "date",
+                    "minWidth": "7.5rem"
                   },
-                  "payment": {
-                    "_label": "Payment"
-                  }
-                }
-              },
-              "category": {
-                "_title": "Category",
-                "field": "category",
-                "options": {
-                  "indemnity": {
-                    "_label": "Indemnity"
+                  "subtype": {
+                    "_title": "Kind",
+                    "field": "subtype",
+                    "options": {
+                      "reserve": {
+                        "_label": "Reserve"
+                      },
+                      "payment": {
+                        "_label": "Payment"
+                      }
+                    }
                   },
-                  "expense": {
-                    "_label": "Adjusting expense"
+                  "category": {
+                    "_title": "Category",
+                    "field": "category",
+                    "options": {
+                      "indemnity": {
+                        "_label": "Indemnity"
+                      },
+                      "expense": {
+                        "_label": "Adjusting expense"
+                      }
+                    },
+                    "hideBelow": "sm"
+                  },
+                  "amount": {
+                    "_title": "Amount",
+                    "field": "amount",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD"
                   }
                 },
-                "hideBelow": "sm"
+                "where": {
+                  "claim": "c501"
+                }
               },
-              "amount": {
-                "_title": "Amount",
-                "field": "amount",
-                "align": "end",
-                "format": "currency",
-                "currency": "USD"
-              }
-            },
-            "where": {
-              "claim": "c501"
-            }
-          },
-          "history": {
-            "component": "timeline",
-            "_label": "History",
-            "entries": {
-              "h1": {
-                "title": "Reported",
-                "time": "Nov 9, 2026",
-                "text": "First notice of loss by phone."
-              },
-              "h2": {
-                "title": "Adjuster assigned",
-                "time": "Nov 9, 2026",
-                "text": "Lena Rivera leads the claim."
-              },
-              "h3": {
-                "title": "Appraisal paid",
-                "time": "Nov 18, 2026",
-                "tone": "warning",
-                "text": "Repair estimate above the first reserve."
+              "history": {
+                "component": "timeline",
+                "_label": "History",
+                "entries": {
+                  "h1": {
+                    "title": "Reported",
+                    "time": "Nov 9, 2026",
+                    "text": "First notice of loss by phone."
+                  },
+                  "h2": {
+                    "title": "Adjuster assigned",
+                    "time": "Nov 9, 2026",
+                    "text": "Lena Rivera leads the claim."
+                  },
+                  "h3": {
+                    "title": "Appraisal paid",
+                    "time": "Nov 18, 2026",
+                    "tone": "warning",
+                    "text": "Repair estimate above the first reserve."
+                  }
+                }
               }
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -197,7 +219,7 @@
       "type": "path",
       "default": "$.data.insuranceClaims.c501",
       "paths": [
-        "children.loss.children.terms.<-record"
+        "children.body.children.loss.children.terms.<-record"
       ],
       "description": "The claim shown"
     },
@@ -205,13 +227,13 @@
       "type": "path",
       "default": "$.data.claimTransactions",
       "paths": [
-        "children.money.children.table.<-items"
+        "children.body.children.money.children.table.<-items"
       ],
       "description": "Its reserves and payments"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:cb528dddbaa7b482c8eaf03fe3c663348f7e662ab3b535f7ccdf08a43bcce357"
+    "version": "2.0.0",
+    "hash": "sha256:c8c47dfe30ed9c59fb77411106fa4a752421a01a71d40ce76fef559d3ef774b0"
   }
 }

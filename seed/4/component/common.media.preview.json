@@ -29,42 +29,60 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Keynote",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "player": {
-            "component": "mediaPlayer",
-            "placement": {
-              "span": 2
-            },
-            "kind": "video",
-            "_label": "Keynote"
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Keynote"
           },
-          "details": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Details",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.mediaItems.m3",
-                "items": {
-                  "title": {
-                    "_term": "Title",
-                    "field": "title"
+              "player": {
+                "component": "mediaPlayer",
+                "placement": {
+                  "span": 2
+                },
+                "kind": "video",
+                "_label": "Keynote"
+              },
+              "details": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Details"
                   },
-                  "album": {
-                    "_term": "Album",
-                    "field": "album"
-                  },
-                  "takenAt": {
-                    "_term": "Taken",
-                    "field": "takenAt"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.mediaItems.m3",
+                    "items": {
+                      "title": {
+                        "_term": "Title",
+                        "field": "title"
+                      },
+                      "album": {
+                        "_term": "Album",
+                        "field": "album"
+                      },
+                      "takenAt": {
+                        "_term": "Taken",
+                        "field": "takenAt"
+                      }
+                    }
                   }
                 }
               }
@@ -77,8 +95,12 @@
       "title": "Upload photos, video and audio into an album",
       "root": {
         "component": "panel",
-        "_title": "Upload",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Upload"
+          },
           "form": {
             "component": "form",
             "children": {
@@ -136,7 +158,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:9a8715839bb2f27fb32e67023f870728fe4cd6f7cab00d8a592210dacecc6ef6"
+    "version": "3.0.0",
+    "hash": "sha256:9ca00ec78273a94d21afc8c9f9b9c6deeba79f31887ece0ef27cf5239a9db2b8"
   }
 }

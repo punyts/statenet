@@ -39,171 +39,201 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.investigations.lune.title",
         "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
+          "type": "column",
           "gap": "md"
         },
         "children": {
-          "about": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.investigations.lune.title"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "About",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
             "children": {
-              "aims": {
-                "component": "text",
-                "<-_text": "$.data.investigations.lune.aims"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "About"
+                  },
+                  "aims": {
+                    "component": "text",
+                    "<-_text": "$.data.investigations.lune.aims"
+                  },
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.investigations.lune",
+                    "items": {
+                      "lead": {
+                        "_term": "Lead",
+                        "field": "lead"
+                      },
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "proposed": {
+                            "_label": "Proposed"
+                          },
+                          "approved": {
+                            "_label": "Approved"
+                          },
+                          "active": {
+                            "_label": "Active"
+                          },
+                          "analysis": {
+                            "_label": "Analysis"
+                          },
+                          "completed": {
+                            "_label": "Completed"
+                          },
+                          "published": {
+                            "_label": "Published"
+                          },
+                          "withdrawn": {
+                            "_label": "Withdrawn"
+                          }
+                        }
+                      },
+                      "fromDate": {
+                        "_term": "From",
+                        "field": "fromDate"
+                      },
+                      "thruDate": {
+                        "_term": "Thru",
+                        "field": "thruDate"
+                      },
+                      "budget": {
+                        "_term": "Budget",
+                        "field": "budget",
+                        "format": "number"
+                      }
+                    }
+                  }
+                }
               },
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.investigations.lune",
-                "items": {
-                  "lead": {
-                    "_term": "Lead",
-                    "field": "lead"
+              "studies": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Studies"
                   },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "proposed": {
-                        "_label": "Proposed"
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.studies",
+                    "where": {
+                      "investigation": "lune"
+                    },
+                    "columns": {
+                      "title": {
+                        "_title": "Study",
+                        "field": "title",
+                        "sortable": true,
+                        "minWidth": "8.75rem"
                       },
-                      "approved": {
-                        "_label": "Approved"
-                      },
-                      "active": {
-                        "_label": "Active"
-                      },
-                      "analysis": {
-                        "_label": "Analysis"
-                      },
-                      "completed": {
-                        "_label": "Completed"
-                      },
-                      "published": {
-                        "_label": "Published"
-                      },
-                      "withdrawn": {
-                        "_label": "Withdrawn"
-                      }
-                    }
-                  },
-                  "fromDate": {
-                    "_term": "From",
-                    "field": "fromDate"
-                  },
-                  "thruDate": {
-                    "_term": "Thru",
-                    "field": "thruDate"
-                  },
-                  "budget": {
-                    "_term": "Budget",
-                    "field": "budget",
-                    "format": "number"
-                  }
-                }
-              }
-            }
-          },
-          "studies": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Studies",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.studies",
-                "where": {
-                  "investigation": "lune"
-                },
-                "columns": {
-                  "title": {
-                    "_title": "Study",
-                    "field": "title",
-                    "sortable": true,
-                    "minWidth": "8.75rem"
-                  },
-                  "lead": {
-                    "_title": "Lead",
-                    "field": "lead",
-                    "sortable": true
-                  }
-                }
-              }
-            }
-          },
-          "team": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Team",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.investigators",
-                "where": {
-                  "investigation": "lune"
-                },
-                "columns": {
-                  "name": {
-                    "_title": "Name",
-                    "field": "name",
-                    "sortable": true,
-                    "minWidth": "7.5rem"
-                  },
-                  "role": {
-                    "_title": "Role",
-                    "field": "role",
-                    "sortable": true,
-                    "options": {
-                      "principal": {
-                        "_label": "Principal investigator"
-                      },
-                      "coInvestigator": {
-                        "_label": "Co-investigator"
-                      },
-                      "postdoc": {
-                        "_label": "Postdoctoral researcher"
-                      },
-                      "student": {
-                        "_label": "Student"
-                      },
-                      "technician": {
-                        "_label": "Technician"
+                      "lead": {
+                        "_title": "Lead",
+                        "field": "lead",
+                        "sortable": true
                       }
                     }
                   }
                 }
-              }
-            }
-          },
-          "ethics": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Ethics",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.ethicsApprovals",
-                "where": {
-                  "investigation": "lune"
-                },
-                "columns": {
-                  "reference": {
-                    "_title": "Reference",
-                    "field": "reference",
-                    "sortable": true,
-                    "minWidth": "7.5rem"
+              },
+              "team": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Team"
                   },
-                  "expires": {
-                    "_title": "Expires",
-                    "field": "expires",
-                    "sortable": true
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.investigators",
+                    "where": {
+                      "investigation": "lune"
+                    },
+                    "columns": {
+                      "name": {
+                        "_title": "Name",
+                        "field": "name",
+                        "sortable": true,
+                        "minWidth": "7.5rem"
+                      },
+                      "role": {
+                        "_title": "Role",
+                        "field": "role",
+                        "sortable": true,
+                        "options": {
+                          "principal": {
+                            "_label": "Principal investigator"
+                          },
+                          "coInvestigator": {
+                            "_label": "Co-investigator"
+                          },
+                          "postdoc": {
+                            "_label": "Postdoctoral researcher"
+                          },
+                          "student": {
+                            "_label": "Student"
+                          },
+                          "technician": {
+                            "_label": "Technician"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "ethics": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Ethics"
+                  },
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.ethicsApprovals",
+                    "where": {
+                      "investigation": "lune"
+                    },
+                    "columns": {
+                      "reference": {
+                        "_title": "Reference",
+                        "field": "reference",
+                        "sortable": true,
+                        "minWidth": "7.5rem"
+                      },
+                      "expires": {
+                        "_title": "Expires",
+                        "field": "expires",
+                        "sortable": true
+                      }
+                    }
                   }
                 }
               }
@@ -219,7 +249,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:396df79d3db9a5381647b2d3ee60953d142cad902d40c5e7db4de4ae20e1c3a6"
+    "version": "3.0.0",
+    "hash": "sha256:e8677e89c3870156911b7e79fd448ec6c3989ef97972eee3a0d265c2f2edd71e"
   }
 }

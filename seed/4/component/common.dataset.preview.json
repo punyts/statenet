@@ -30,8 +30,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Datasets",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Datasets"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -93,76 +97,98 @@
       "title": "The page of one dataset: what it holds, its license and a download",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.datasets.river.title",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "About",
-            "children": {
-              "text": {
-                "component": "text",
-                "<-_text": "$.data.datasets.river.description"
-              },
-              "keywords": {
-                "component": "chipList",
-                "_label": "Keywords",
-                "removable": false,
-                "items": {
-                  "water": {
-                    "text": "water"
-                  },
-                  "temperature": {
-                    "text": "temperature"
-                  }
-                }
-              }
-            },
-            "placement": {
-              "span": 2
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.datasets.river.title"
           },
-          "facts": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Facts",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.datasets.river",
-                "items": {
-                  "publisher": {
-                    "_term": "Publisher",
-                    "field": "publisher"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
+                },
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "About"
                   },
-                  "license": {
-                    "_term": "License",
-                    "field": "license"
+                  "text": {
+                    "component": "text",
+                    "<-_text": "$.data.datasets.river.description"
                   },
-                  "issued": {
-                    "_term": "Issued",
-                    "field": "issued"
-                  },
-                  "records": {
-                    "_term": "Records",
-                    "field": "records",
-                    "format": "number"
+                  "keywords": {
+                    "component": "chipList",
+                    "_label": "Keywords",
+                    "removable": false,
+                    "items": {
+                      "water": {
+                        "text": "water"
+                      },
+                      "temperature": {
+                        "text": "temperature"
+                      }
+                    }
                   }
                 }
               },
-              "get": {
-                "component": "toolbar",
+              "facts": {
+                "component": "panel",
+                "bordered": true,
                 "children": {
-                  "download": {
-                    "component": "button",
-                    "icon": "download",
-                    "_title": "Download"
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Facts"
+                  },
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.datasets.river",
+                    "items": {
+                      "publisher": {
+                        "_term": "Publisher",
+                        "field": "publisher"
+                      },
+                      "license": {
+                        "_term": "License",
+                        "field": "license"
+                      },
+                      "issued": {
+                        "_term": "Issued",
+                        "field": "issued"
+                      },
+                      "records": {
+                        "_term": "Records",
+                        "field": "records",
+                        "format": "number"
+                      }
+                    }
+                  },
+                  "get": {
+                    "component": "toolbar",
+                    "children": {
+                      "download": {
+                        "component": "button",
+                        "icon": "download",
+                        "_title": "Download"
+                      }
+                    }
                   }
                 }
               }
@@ -175,8 +201,12 @@
       "title": "Who may get a dataset and under which license",
       "root": {
         "component": "panel",
-        "_title": "Sharing",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Sharing"
+          },
           "form": {
             "component": "form",
             "children": {
@@ -251,7 +281,7 @@
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:8d1395e0ab3d7272e084a4c42c4d85d93f1b021946ee8c6b4cd2e79d894dd3e8"
+    "version": "2.0.0",
+    "hash": "sha256:4a1921929ad887532aee6e1cd29c73343941962024320d3b6f98499a29f721d0"
   }
 }

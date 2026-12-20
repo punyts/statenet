@@ -33,145 +33,167 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.licenses.bakery.holderName",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "License",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.licenses.bakery",
-                "items": {
-                  "number": {
-                    "_term": "Number",
-                    "field": "number"
-                  },
-                  "category": {
-                    "_term": "Category",
-                    "field": "category",
-                    "options": {
-                      "business": {
-                        "_label": "General business"
-                      },
-                      "food": {
-                        "_label": "Food service"
-                      },
-                      "liquor": {
-                        "_label": "Liquor"
-                      },
-                      "contractor": {
-                        "_label": "Contractor"
-                      },
-                      "professional": {
-                        "_label": "Professional"
-                      }
-                    }
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "applied": {
-                        "_label": "Applied"
-                      },
-                      "active": {
-                        "_label": "Active"
-                      },
-                      "suspended": {
-                        "_label": "Suspended"
-                      },
-                      "expired": {
-                        "_label": "Expired"
-                      },
-                      "revoked": {
-                        "_label": "Revoked"
-                      }
-                    }
-                  },
-                  "tradeName": {
-                    "_term": "Trade name",
-                    "field": "tradeName"
-                  },
-                  "address": {
-                    "_term": "Address",
-                    "field": "address"
-                  },
-                  "issuedOn": {
-                    "_term": "Issued",
-                    "field": "issuedOn"
-                  },
-                  "expiresOn": {
-                    "_term": "Expires",
-                    "field": "expiresOn"
-                  },
-                  "conditions": {
-                    "_term": "Conditions",
-                    "field": "conditions"
-                  }
-                }
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.licenses.bakery.holderName"
           },
-          "renewals": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Renewals",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.licenseRenewals",
-                "columns": {
-                  "dueOn": {
-                    "_title": "Due",
-                    "field": "dueOn",
-                    "minWidth": "7.5rem"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "License"
                   },
-                  "submittedOn": {
-                    "_title": "Submitted",
-                    "field": "submittedOn",
-                    "hideBelow": "sm"
-                  },
-                  "fee": {
-                    "_title": "Fee",
-                    "field": "fee",
-                    "align": "end",
-                    "format": "currency"
-                  },
-                  "status": {
-                    "_title": "Status",
-                    "field": "status",
-                    "options": {
-                      "due": {
-                        "_label": "Due"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.licenses.bakery",
+                    "items": {
+                      "number": {
+                        "_term": "Number",
+                        "field": "number"
                       },
-                      "submitted": {
-                        "_label": "Submitted"
+                      "category": {
+                        "_term": "Category",
+                        "field": "category",
+                        "options": {
+                          "business": {
+                            "_label": "General business"
+                          },
+                          "food": {
+                            "_label": "Food service"
+                          },
+                          "liquor": {
+                            "_label": "Liquor"
+                          },
+                          "contractor": {
+                            "_label": "Contractor"
+                          },
+                          "professional": {
+                            "_label": "Professional"
+                          }
+                        }
                       },
-                      "approved": {
-                        "_label": "Approved"
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "applied": {
+                            "_label": "Applied"
+                          },
+                          "active": {
+                            "_label": "Active"
+                          },
+                          "suspended": {
+                            "_label": "Suspended"
+                          },
+                          "expired": {
+                            "_label": "Expired"
+                          },
+                          "revoked": {
+                            "_label": "Revoked"
+                          }
+                        }
                       },
-                      "lapsed": {
-                        "_label": "Lapsed"
+                      "tradeName": {
+                        "_term": "Trade name",
+                        "field": "tradeName"
+                      },
+                      "address": {
+                        "_term": "Address",
+                        "field": "address"
+                      },
+                      "issuedOn": {
+                        "_term": "Issued",
+                        "field": "issuedOn"
+                      },
+                      "expiresOn": {
+                        "_term": "Expires",
+                        "field": "expiresOn"
+                      },
+                      "conditions": {
+                        "_term": "Conditions",
+                        "field": "conditions"
                       }
                     }
                   }
+                }
+              },
+              "renewals": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
                 },
-                "where": {
-                  "license": "bakery"
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Renewals"
+                  },
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.licenseRenewals",
+                    "columns": {
+                      "dueOn": {
+                        "_title": "Due",
+                        "field": "dueOn",
+                        "minWidth": "7.5rem"
+                      },
+                      "submittedOn": {
+                        "_title": "Submitted",
+                        "field": "submittedOn",
+                        "hideBelow": "sm"
+                      },
+                      "fee": {
+                        "_title": "Fee",
+                        "field": "fee",
+                        "align": "end",
+                        "format": "currency"
+                      },
+                      "status": {
+                        "_title": "Status",
+                        "field": "status",
+                        "options": {
+                          "due": {
+                            "_label": "Due"
+                          },
+                          "submitted": {
+                            "_label": "Submitted"
+                          },
+                          "approved": {
+                            "_label": "Approved"
+                          },
+                          "lapsed": {
+                            "_label": "Lapsed"
+                          }
+                        }
+                      }
+                    },
+                    "where": {
+                      "license": "bakery"
+                    }
+                  }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -179,7 +201,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:0fda3bff7c85e960f652597c20a275261161a67106dc256c5c2d067679e94da2"
+    "version": "3.0.0",
+    "hash": "sha256:03c9f40c5ba958367ce5becd7931d0b796c51492a17585bdc94fcaafd15e50b9"
   }
 }

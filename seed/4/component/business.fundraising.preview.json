@@ -39,8 +39,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Campaigns",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Campaigns"
+          },
           "cards": {
             "component": "recordGrid",
             "<-records": "$.data.campaigns",
@@ -77,93 +81,115 @@
       "title": "One donor: what they gave, their segment and their gifts",
       "root": {
         "component": "panel",
-        "_title": "Maria Rivera",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "facts": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Maria Rivera"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Donor",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.donors.rivera",
-                "items": {
-                  "segment": {
-                    "_term": "Segment",
-                    "field": "segment",
-                    "options": {
-                      "major": {
-                        "_label": "Major donor"
+              "facts": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Donor"
+                  },
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.donors.rivera",
+                    "items": {
+                      "segment": {
+                        "_term": "Segment",
+                        "field": "segment",
+                        "options": {
+                          "major": {
+                            "_label": "Major donor"
+                          },
+                          "regular": {
+                            "_label": "Regular giver"
+                          },
+                          "lapsed": {
+                            "_label": "Lapsed"
+                          },
+                          "first": {
+                            "_label": "First gift"
+                          }
+                        }
                       },
-                      "regular": {
-                        "_label": "Regular giver"
+                      "totalGiven": {
+                        "_term": "Given in total",
+                        "field": "totalGiven",
+                        "format": "currency",
+                        "currency": "USD"
                       },
-                      "lapsed": {
-                        "_label": "Lapsed"
+                      "lastGift": {
+                        "_term": "Last gift",
+                        "field": "lastGift"
                       },
-                      "first": {
-                        "_label": "First gift"
+                      "fromDate": {
+                        "_term": "Donor since",
+                        "field": "fromDate"
                       }
                     }
-                  },
-                  "totalGiven": {
-                    "_term": "Given in total",
-                    "field": "totalGiven",
-                    "format": "currency",
-                    "currency": "USD"
-                  },
-                  "lastGift": {
-                    "_term": "Last gift",
-                    "field": "lastGift"
-                  },
-                  "fromDate": {
-                    "_term": "Donor since",
-                    "field": "fromDate"
                   }
                 }
-              }
-            }
-          },
-          "gifts": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Gifts",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.donations",
-                "where": {
-                  "donor": "rivera"
+              },
+              "gifts": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
                 },
-                "columns": {
-                  "receivedOn": {
-                    "_title": "Received",
-                    "field": "receivedOn"
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Gifts"
                   },
-                  "amount": {
-                    "_title": "Amount",
-                    "field": "amount",
-                    "align": "end",
-                    "format": "currency",
-                    "currency": "USD"
-                  },
-                  "campaignName": {
-                    "_title": "Campaign",
-                    "field": "campaignName",
-                    "hideBelow": "sm"
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.donations",
+                    "where": {
+                      "donor": "rivera"
+                    },
+                    "columns": {
+                      "receivedOn": {
+                        "_title": "Received",
+                        "field": "receivedOn"
+                      },
+                      "amount": {
+                        "_title": "Amount",
+                        "field": "amount",
+                        "align": "end",
+                        "format": "currency",
+                        "currency": "USD"
+                      },
+                      "campaignName": {
+                        "_title": "Campaign",
+                        "field": "campaignName",
+                        "hideBelow": "sm"
+                      }
+                    }
                   }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -173,8 +199,12 @@
       "title": "Gifts still to be thanked, with a letter to send for each",
       "root": {
         "component": "panel",
-        "_title": "Thank-you letters",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Thank-you letters"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -231,8 +261,12 @@
       "title": "Every donation with its donor, amount and campaign",
       "root": {
         "component": "panel",
-        "_title": "Donations",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Donations"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -298,7 +332,7 @@
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:3b15fa8c3f1f62c5535f22b56600117a8347c549213b94772072ad32e9b3b3d8"
+    "version": "2.0.0",
+    "hash": "sha256:1e0c0f98aea4951d77d01f0dacf293865981bf2f50c0270849eb9fbe216b96cb"
   }
 }

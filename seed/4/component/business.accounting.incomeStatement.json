@@ -13,68 +13,86 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Income statement",
     "layout": {
-      "type": "grid",
-      "cols": 2,
-      "collapseBelow": "sm",
+      "type": "column",
       "gap": "md"
     },
     "children": {
-      "chart": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Income statement"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
         "children": {
           "chart": {
-            "component": "chart",
-            "type": "bar",
-            "x": "label",
-            "format": "currency",
-            "currency": "USD",
-            "<-records": "$.data.statementRows",
-            "series": {
-              "amount": {
-                "field": "amount",
-                "_label": "This period"
-              },
-              "prior": {
-                "field": "prior",
-                "_label": "Last period"
-              }
-            },
-            "_title": "This period and last"
-          }
-        }
-      },
-      "table": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Statement",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.statementRows",
-            "groupBy": "section",
-            "columns": {
-              "label": {
-                "_title": "Line",
-                "field": "label"
-              },
-              "amount": {
-                "_title": "This period",
-                "field": "amount",
-                "align": "end",
-                "format": "currency",
-                "currency": "USD"
-              },
-              "prior": {
-                "_title": "Last period",
-                "field": "prior",
-                "align": "end",
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "bar",
+                "x": "label",
                 "format": "currency",
                 "currency": "USD",
-                "hideBelow": "sm"
+                "<-records": "$.data.statementRows",
+                "series": {
+                  "amount": {
+                    "field": "amount",
+                    "_label": "This period"
+                  },
+                  "prior": {
+                    "field": "prior",
+                    "_label": "Last period"
+                  }
+                },
+                "_title": "This period and last"
+              }
+            }
+          },
+          "table": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Statement"
+              },
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.statementRows",
+                "groupBy": "section",
+                "columns": {
+                  "label": {
+                    "_title": "Line",
+                    "field": "label"
+                  },
+                  "amount": {
+                    "_title": "This period",
+                    "field": "amount",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "prior": {
+                    "_title": "Last period",
+                    "field": "prior",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD",
+                    "hideBelow": "sm"
+                  }
+                }
               }
             }
           }
@@ -88,7 +106,7 @@
       "type": "string",
       "default": "Income statement",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -96,14 +114,14 @@
       "type": "path",
       "default": "$.data.statementRows",
       "paths": [
-        "children.chart.children.chart.<-records",
-        "children.table.children.table.<-items"
+        "children.body.children.chart.children.chart.<-records",
+        "children.body.children.table.children.table.<-items"
       ],
       "description": "The rows of the statement"
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:6002993512f21d0f57a80f07f53d3c92f9894e0be0b2c569f7726eabcbede4c1"
+    "version": "2.0.0",
+    "hash": "sha256:1edf9894e583a7fa5c0f50bf6cd70220b6d711fb947e3a41aed9a872ee3b35d5"
   }
 }

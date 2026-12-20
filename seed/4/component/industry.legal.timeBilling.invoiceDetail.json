@@ -13,156 +13,178 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.legalInvoices.okaforNov.number",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "totals": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.legalInvoices.okaforNov.number"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Invoice",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.legalInvoices.okaforNov",
-            "items": {
-              "clientName": {
-                "_term": "Client",
-                "field": "clientName"
+          "totals": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Invoice"
               },
-              "periodFrom": {
-                "_term": "From",
-                "field": "periodFrom"
-              },
-              "periodThru": {
-                "_term": "Thru",
-                "field": "periodThru"
-              },
-              "fees": {
-                "_term": "Fees",
-                "field": "fees",
-                "format": "currency"
-              },
-              "expenses": {
-                "_term": "Expenses",
-                "field": "expenses",
-                "format": "currency"
-              },
-              "total": {
-                "_term": "Total",
-                "field": "total",
-                "format": "currency"
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "draft": {
-                    "_label": "Draft"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.legalInvoices.okaforNov",
+                "items": {
+                  "clientName": {
+                    "_term": "Client",
+                    "field": "clientName"
                   },
-                  "submitted": {
-                    "_label": "Submitted"
+                  "periodFrom": {
+                    "_term": "From",
+                    "field": "periodFrom"
                   },
-                  "approved": {
-                    "_label": "Approved"
+                  "periodThru": {
+                    "_term": "Thru",
+                    "field": "periodThru"
                   },
-                  "appealed": {
-                    "_label": "Appealed"
+                  "fees": {
+                    "_term": "Fees",
+                    "field": "fees",
+                    "format": "currency"
                   },
-                  "paid": {
-                    "_label": "Paid"
+                  "expenses": {
+                    "_term": "Expenses",
+                    "field": "expenses",
+                    "format": "currency"
+                  },
+                  "total": {
+                    "_term": "Total",
+                    "field": "total",
+                    "format": "currency"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "draft": {
+                        "_label": "Draft"
+                      },
+                      "submitted": {
+                        "_label": "Submitted"
+                      },
+                      "approved": {
+                        "_label": "Approved"
+                      },
+                      "appealed": {
+                        "_label": "Appealed"
+                      },
+                      "paid": {
+                        "_label": "Paid"
+                      }
+                    }
+                  },
+                  "format": {
+                    "_term": "Format",
+                    "field": "format"
                   }
                 }
               },
-              "format": {
-                "_term": "Format",
-                "field": "format"
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {
+                  "submit": {
+                    "component": "button",
+                    "icon": "upload",
+                    "_title": "Submit LEDES file"
+                  }
+                }
               }
             }
           },
-          "actions": {
-            "component": "toolbar",
-            "align": "end",
+          "time": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
+            },
             "children": {
-              "submit": {
-                "component": "button",
-                "icon": "upload",
-                "_title": "Submit LEDES file"
-              }
-            }
-          }
-        }
-      },
-      "time": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Time",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.legalTime",
-            "columns": {
-              "timekeeperName": {
-                "_title": "Timekeeper",
-                "field": "timekeeperName",
-                "minWidth": "7.5rem"
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Time"
               },
-              "date": {
-                "_title": "Date",
-                "field": "date"
-              },
-              "taskCode": {
-                "_title": "Task",
-                "field": "taskCode",
-                "options": {
-                  "l110": {
-                    "_label": "L110 Fact investigation"
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.legalTime",
+                "columns": {
+                  "timekeeperName": {
+                    "_title": "Timekeeper",
+                    "field": "timekeeperName",
+                    "minWidth": "7.5rem"
                   },
-                  "l120": {
-                    "_label": "L120 Analysis and strategy"
+                  "date": {
+                    "_title": "Date",
+                    "field": "date"
                   },
-                  "l210": {
-                    "_label": "L210 Pleadings"
+                  "taskCode": {
+                    "_title": "Task",
+                    "field": "taskCode",
+                    "options": {
+                      "l110": {
+                        "_label": "L110 Fact investigation"
+                      },
+                      "l120": {
+                        "_label": "L120 Analysis and strategy"
+                      },
+                      "l210": {
+                        "_label": "L210 Pleadings"
+                      },
+                      "l250": {
+                        "_label": "L250 Other written motions"
+                      },
+                      "l310": {
+                        "_label": "L310 Written discovery"
+                      },
+                      "l430": {
+                        "_label": "L430 Written motions and submissions"
+                      },
+                      "b110": {
+                        "_label": "B110 Case administration"
+                      }
+                    },
+                    "hideBelow": "sm"
                   },
-                  "l250": {
-                    "_label": "L250 Other written motions"
+                  "hours": {
+                    "_title": "Hours",
+                    "field": "hours",
+                    "align": "end"
                   },
-                  "l310": {
-                    "_label": "L310 Written discovery"
-                  },
-                  "l430": {
-                    "_label": "L430 Written motions and submissions"
-                  },
-                  "b110": {
-                    "_label": "B110 Case administration"
+                  "amount": {
+                    "_title": "Amount",
+                    "field": "amount",
+                    "format": "currency",
+                    "align": "end"
                   }
                 },
-                "hideBelow": "sm"
-              },
-              "hours": {
-                "_title": "Hours",
-                "field": "hours",
-                "align": "end"
-              },
-              "amount": {
-                "_title": "Amount",
-                "field": "amount",
-                "format": "currency",
-                "align": "end"
+                "where": {
+                  "invoice": "okaforNov"
+                }
               }
-            },
-            "where": {
-              "invoice": "okaforNov"
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -173,13 +195,13 @@
       "type": "path",
       "default": "$.data.legalInvoices.okaforNov",
       "paths": [
-        "children.totals.children.terms.<-record"
+        "children.body.children.totals.children.terms.<-record"
       ],
       "description": "The invoice shown"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:0f6beb67a0e5d6f6848650156885c71ba031834702e2c57c36cb0ae58ecacf7b"
+    "version": "2.0.0",
+    "hash": "sha256:c3ce6f0c9424bbd7a0ac600b3367593620548137d5a6a392c4e09d3c036eabec"
   }
 }

@@ -36,162 +36,180 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.financialAccounts.everyday.name",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Account",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.financialAccounts.everyday",
-                "items": {
-                  "kind": {
-                    "_term": "Kind",
-                    "field": "kind",
-                    "options": {
-                      "checking": {
-                        "_label": "Checking"
-                      },
-                      "savings": {
-                        "_label": "Savings"
-                      },
-                      "brokerage": {
-                        "_label": "Brokerage"
-                      },
-                      "retirement": {
-                        "_label": "Retirement"
-                      },
-                      "loan": {
-                        "_label": "Loan"
-                      },
-                      "creditCard": {
-                        "_label": "Credit card"
-                      }
-                    }
-                  },
-                  "maskedNumber": {
-                    "_term": "Number",
-                    "field": "maskedNumber"
-                  },
-                  "institution": {
-                    "_term": "Institution",
-                    "field": "institution"
-                  },
-                  "balance": {
-                    "_term": "Balance",
-                    "field": "balance",
-                    "format": "currency",
-                    "currency": "USD"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "pending": {
-                        "_label": "Pending"
-                      },
-                      "open": {
-                        "_label": "Open"
-                      },
-                      "frozen": {
-                        "_label": "Frozen"
-                      },
-                      "closed": {
-                        "_label": "Closed"
-                      }
-                    }
-                  },
-                  "openedOn": {
-                    "_term": "Opened",
-                    "field": "openedOn"
-                  }
-                }
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.financialAccounts.everyday.name"
           },
-          "tabs": {
-            "component": "tabs",
-            "placement": {
-              "span": 2
+          "body": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
             },
-            "active": "transactions",
             "children": {
-              "transactions": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.transactions",
-                "columns": {
-                  "bookedOn": {
-                    "_title": "Booked",
-                    "field": "bookedOn",
-                    "minWidth": "7.5rem"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Account"
                   },
-                  "description": {
-                    "_title": "Description",
-                    "field": "description"
-                  },
-                  "amount": {
-                    "_title": "Amount",
-                    "field": "amount",
-                    "align": "end",
-                    "format": "currency",
-                    "currency": "USD"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.financialAccounts.everyday",
+                    "items": {
+                      "kind": {
+                        "_term": "Kind",
+                        "field": "kind",
+                        "options": {
+                          "checking": {
+                            "_label": "Checking"
+                          },
+                          "savings": {
+                            "_label": "Savings"
+                          },
+                          "brokerage": {
+                            "_label": "Brokerage"
+                          },
+                          "retirement": {
+                            "_label": "Retirement"
+                          },
+                          "loan": {
+                            "_label": "Loan"
+                          },
+                          "creditCard": {
+                            "_label": "Credit card"
+                          }
+                        }
+                      },
+                      "maskedNumber": {
+                        "_term": "Number",
+                        "field": "maskedNumber"
+                      },
+                      "institution": {
+                        "_term": "Institution",
+                        "field": "institution"
+                      },
+                      "balance": {
+                        "_term": "Balance",
+                        "field": "balance",
+                        "format": "currency",
+                        "currency": "USD"
+                      },
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "pending": {
+                            "_label": "Pending"
+                          },
+                          "open": {
+                            "_label": "Open"
+                          },
+                          "frozen": {
+                            "_label": "Frozen"
+                          },
+                          "closed": {
+                            "_label": "Closed"
+                          }
+                        }
+                      },
+                      "openedOn": {
+                        "_term": "Opened",
+                        "field": "openedOn"
+                      }
+                    }
                   }
-                },
-                "where": {
-                  "account": "everyday"
-                },
-                "placement": {
-                  "_tab": "Transactions"
                 }
               },
-              "holders": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.accountHolders",
-                "columns": {
-                  "name": {
-                    "_title": "Name",
-                    "field": "name",
-                    "minWidth": "7.5rem"
-                  },
-                  "role": {
-                    "_title": "Role",
-                    "field": "role",
-                    "options": {
-                      "primary": {
-                        "_label": "Primary holder"
+              "tabs": {
+                "component": "tabs",
+                "placement": {
+                  "span": 2
+                },
+                "active": "transactions",
+                "children": {
+                  "transactions": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.transactions",
+                    "columns": {
+                      "bookedOn": {
+                        "_title": "Booked",
+                        "field": "bookedOn",
+                        "minWidth": "7.5rem"
                       },
-                      "joint": {
-                        "_label": "Joint holder"
+                      "description": {
+                        "_title": "Description",
+                        "field": "description"
                       },
-                      "authorizedUser": {
-                        "_label": "Authorized user"
-                      },
-                      "beneficiary": {
-                        "_label": "Beneficiary"
+                      "amount": {
+                        "_title": "Amount",
+                        "field": "amount",
+                        "align": "end",
+                        "format": "currency",
+                        "currency": "USD"
                       }
+                    },
+                    "where": {
+                      "account": "everyday"
+                    },
+                    "placement": {
+                      "_tab": "Transactions"
                     }
                   },
-                  "fromDate": {
-                    "_title": "Since",
-                    "field": "fromDate",
-                    "hideBelow": "sm"
+                  "holders": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.accountHolders",
+                    "columns": {
+                      "name": {
+                        "_title": "Name",
+                        "field": "name",
+                        "minWidth": "7.5rem"
+                      },
+                      "role": {
+                        "_title": "Role",
+                        "field": "role",
+                        "options": {
+                          "primary": {
+                            "_label": "Primary holder"
+                          },
+                          "joint": {
+                            "_label": "Joint holder"
+                          },
+                          "authorizedUser": {
+                            "_label": "Authorized user"
+                          },
+                          "beneficiary": {
+                            "_label": "Beneficiary"
+                          }
+                        }
+                      },
+                      "fromDate": {
+                        "_title": "Since",
+                        "field": "fromDate",
+                        "hideBelow": "sm"
+                      }
+                    },
+                    "where": {
+                      "to": "everyday"
+                    },
+                    "placement": {
+                      "_tab": "Holders"
+                    }
                   }
-                },
-                "where": {
-                  "to": "everyday"
-                },
-                "placement": {
-                  "_tab": "Holders"
                 }
               }
             }
@@ -201,7 +219,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:6328a6d0dbb3dc41b684c35d08f587a9f3205af3ca96dab9e24e10a13f170b3f"
+    "version": "3.0.0",
+    "hash": "sha256:d4585bc95ae0397617ca5e8607c7bfea88f737e6248ede583736462a62fa8b46"
   }
 }

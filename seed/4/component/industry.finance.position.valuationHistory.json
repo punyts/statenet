@@ -13,105 +13,127 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.positions.pWorld.instrumentName",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Position",
-        "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.positions.pWorld",
-            "items": {
-              "quantity": {
-                "_term": "Quantity",
-                "field": "quantity",
-                "format": "number"
-              },
-              "costBasis": {
-                "_term": "Cost basis",
-                "field": "costBasis",
-                "format": "currency",
-                "currency": "USD"
-              },
-              "marketValue": {
-                "_term": "Market value",
-                "field": "marketValue",
-                "format": "currency",
-                "currency": "USD"
-              },
-              "asOf": {
-                "_term": "As of",
-                "field": "asOf"
-              }
-            }
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.positions.pWorld.instrumentName"
       },
-      "history": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Valuations",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "chart": {
-            "component": "chart",
-            "type": "line",
-            "<-records": "$.data.valuations",
-            "x": "date",
-            "series": {
-              "value": {
-                "field": "value",
-                "_label": "Value"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Position"
+              },
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.positions.pWorld",
+                "items": {
+                  "quantity": {
+                    "_term": "Quantity",
+                    "field": "quantity",
+                    "format": "number"
+                  },
+                  "costBasis": {
+                    "_term": "Cost basis",
+                    "field": "costBasis",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "marketValue": {
+                    "_term": "Market value",
+                    "field": "marketValue",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "asOf": {
+                    "_term": "As of",
+                    "field": "asOf"
+                  }
+                }
               }
-            },
-            "legend": "none",
-            "format": "currency",
-            "currency": "USD"
+            }
           },
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.valuations",
-            "columns": {
-              "date": {
-                "_title": "Date",
-                "field": "date",
-                "minWidth": "7.5rem"
-              },
-              "price": {
-                "_title": "Price",
-                "field": "price",
-                "align": "end",
-                "format": "currency",
-                "currency": "USD"
-              },
-              "value": {
-                "_title": "Value",
-                "field": "value",
-                "align": "end",
-                "format": "currency",
-                "currency": "USD"
-              },
-              "source": {
-                "_title": "Source",
-                "field": "source",
-                "hideBelow": "sm"
-              }
+          "history": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
-            "where": {
-              "position": "pWorld"
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Valuations"
+              },
+              "chart": {
+                "component": "chart",
+                "type": "line",
+                "<-records": "$.data.valuations",
+                "x": "date",
+                "series": {
+                  "value": {
+                    "field": "value",
+                    "_label": "Value"
+                  }
+                },
+                "legend": "none",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.valuations",
+                "columns": {
+                  "date": {
+                    "_title": "Date",
+                    "field": "date",
+                    "minWidth": "7.5rem"
+                  },
+                  "price": {
+                    "_title": "Price",
+                    "field": "price",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "value": {
+                    "_title": "Value",
+                    "field": "value",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "source": {
+                    "_title": "Source",
+                    "field": "source",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "position": "pWorld"
+                }
+              }
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -122,7 +144,7 @@
       "type": "path",
       "default": "$.data.positions.pWorld",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The position"
     },
@@ -130,13 +152,13 @@
       "type": "path",
       "default": "$.data.valuations",
       "paths": [
-        "children.history.children.chart.<-records"
+        "children.body.children.history.children.chart.<-records"
       ],
       "description": "Its valuations"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:a8e900f5d25fc1ffaad46d3af61aadc7b121ac6639f96f7ad8763162eeb81535"
+    "version": "2.0.0",
+    "hash": "sha256:c4a1a4c37e1e0a3bf5aa458ecff5418aa15099af072f4ca8e0cffcc0a576c9f2"
   }
 }

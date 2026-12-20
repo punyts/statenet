@@ -36,8 +36,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Inventory",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Inventory"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -151,8 +155,12 @@
       "title": "Storage cabinets as cards with their hazard and how full they are",
       "root": {
         "component": "panel",
-        "_title": "Storage cabinets",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Storage cabinets"
+          },
           "totals": {
             "component": "panel",
             "padding": "none",
@@ -264,155 +272,177 @@
       "title": "One container: its chemical, amount, place and dates",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.chemicalContainers.c0412.name",
         "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
+          "type": "column",
           "gap": "md"
         },
         "children": {
-          "label": {
-            "component": "science.chemistry.chemicalInventory.containerLabel",
-            "placement": {
-              "span": 2
-            },
-            "<-_title": "$.data.chemicalContainers.c0412.name",
-            "<-_subtitle": "$.data.compounds.ethanol.formula",
-            "children": {
-              "hazard": {
-                "_text": "Flammable"
-              },
-              "terms": {
-                "<-record": "$.data.chemicalContainers.c0412"
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.chemicalContainers.c0412.name"
           },
-          "about": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Container",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.chemicalContainers.c0412",
-                "items": {
-                  "barcode": {
-                    "_term": "Barcode",
-                    "field": "barcode"
-                  },
-                  "kind": {
-                    "_term": "Kind",
-                    "field": "kind",
-                    "options": {
-                      "bottle": {
-                        "_label": "Bottle"
-                      },
-                      "vial": {
-                        "_label": "Vial"
-                      },
-                      "ampoule": {
-                        "_label": "Ampoule"
-                      },
-                      "cylinder": {
-                        "_label": "Gas cylinder"
-                      },
-                      "drum": {
-                        "_label": "Drum"
-                      }
-                    }
-                  },
-                  "lotNumber": {
-                    "_term": "Lot",
-                    "field": "lotNumber"
-                  },
-                  "supplier": {
-                    "_term": "Supplier",
-                    "field": "supplier"
-                  },
+              "label": {
+                "component": "science.chemistry.chemicalInventory.containerLabel",
+                "placement": {
+                  "span": 2
+                },
+                "<-_title": "$.data.chemicalContainers.c0412.name",
+                "<-_subtitle": "$.data.compounds.ethanol.formula",
+                "children": {
                   "hazard": {
-                    "_term": "Hazard class",
-                    "field": "hazard",
-                    "options": {
-                      "flammable": {
-                        "_label": "Flammable"
-                      },
-                      "oxidizer": {
-                        "_label": "Oxidizer"
-                      },
-                      "explosive": {
-                        "_label": "Explosive"
-                      },
-                      "compressedGas": {
-                        "_label": "Gas under pressure"
-                      },
-                      "corrosive": {
-                        "_label": "Corrosive"
-                      },
-                      "toxic": {
-                        "_label": "Acute toxicity"
-                      },
-                      "healthHazard": {
-                        "_label": "Health hazard"
-                      },
-                      "irritant": {
-                        "_label": "Irritant"
-                      },
-                      "environmental": {
-                        "_label": "Hazardous to the environment"
-                      }
-                    }
+                    "_text": "Flammable"
                   },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "sealed": {
-                        "_label": "Sealed"
+                  "terms": {
+                    "<-record": "$.data.chemicalContainers.c0412"
+                  }
+                }
+              },
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Container"
+                  },
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.chemicalContainers.c0412",
+                    "items": {
+                      "barcode": {
+                        "_term": "Barcode",
+                        "field": "barcode"
                       },
-                      "open": {
-                        "_label": "Open"
+                      "kind": {
+                        "_term": "Kind",
+                        "field": "kind",
+                        "options": {
+                          "bottle": {
+                            "_label": "Bottle"
+                          },
+                          "vial": {
+                            "_label": "Vial"
+                          },
+                          "ampoule": {
+                            "_label": "Ampoule"
+                          },
+                          "cylinder": {
+                            "_label": "Gas cylinder"
+                          },
+                          "drum": {
+                            "_label": "Drum"
+                          }
+                        }
                       },
-                      "empty": {
-                        "_label": "Empty"
+                      "lotNumber": {
+                        "_term": "Lot",
+                        "field": "lotNumber"
                       },
-                      "disposed": {
-                        "_label": "Disposed"
+                      "supplier": {
+                        "_term": "Supplier",
+                        "field": "supplier"
+                      },
+                      "hazard": {
+                        "_term": "Hazard class",
+                        "field": "hazard",
+                        "options": {
+                          "flammable": {
+                            "_label": "Flammable"
+                          },
+                          "oxidizer": {
+                            "_label": "Oxidizer"
+                          },
+                          "explosive": {
+                            "_label": "Explosive"
+                          },
+                          "compressedGas": {
+                            "_label": "Gas under pressure"
+                          },
+                          "corrosive": {
+                            "_label": "Corrosive"
+                          },
+                          "toxic": {
+                            "_label": "Acute toxicity"
+                          },
+                          "healthHazard": {
+                            "_label": "Health hazard"
+                          },
+                          "irritant": {
+                            "_label": "Irritant"
+                          },
+                          "environmental": {
+                            "_label": "Hazardous to the environment"
+                          }
+                        }
+                      },
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "sealed": {
+                            "_label": "Sealed"
+                          },
+                          "open": {
+                            "_label": "Open"
+                          },
+                          "empty": {
+                            "_label": "Empty"
+                          },
+                          "disposed": {
+                            "_label": "Disposed"
+                          }
+                        }
                       }
                     }
                   }
                 }
-              }
-            }
-          },
-          "place": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Place and dates",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.chemicalContainers.c0412",
-                "items": {
-                  "location": {
-                    "_term": "Location",
-                    "field": "location"
+              },
+              "place": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Place and dates"
                   },
-                  "keeper": {
-                    "_term": "Keeper",
-                    "field": "keeper"
-                  },
-                  "receivedOn": {
-                    "_term": "Received",
-                    "field": "receivedOn"
-                  },
-                  "openedOn": {
-                    "_term": "Opened",
-                    "field": "openedOn"
-                  },
-                  "expiresOn": {
-                    "_term": "Expires",
-                    "field": "expiresOn"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.chemicalContainers.c0412",
+                    "items": {
+                      "location": {
+                        "_term": "Location",
+                        "field": "location"
+                      },
+                      "keeper": {
+                        "_term": "Keeper",
+                        "field": "keeper"
+                      },
+                      "receivedOn": {
+                        "_term": "Received",
+                        "field": "receivedOn"
+                      },
+                      "openedOn": {
+                        "_term": "Opened",
+                        "field": "openedOn"
+                      },
+                      "expiresOn": {
+                        "_term": "Expires",
+                        "field": "expiresOn"
+                      }
+                    }
                   }
                 }
               }
@@ -423,7 +453,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:5b6d4d134889cbd659dc679047c48d75201b4892b4b71850df31eb5c28566369"
+    "version": "3.0.0",
+    "hash": "sha256:08f577d16f1df922df6690c4075819dacf3a41f2dcd8b6b2a43c314155bdc2e9"
   }
 }

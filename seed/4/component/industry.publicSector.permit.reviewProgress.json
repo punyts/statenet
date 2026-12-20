@@ -13,93 +13,115 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Plan review",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "steps": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Plan review"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Steps",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
           "steps": {
-            "component": "stepper",
-            "orientation": "vertical",
-            "active": "structural",
-            "completed": [
-              "intake",
-              "zoning"
-            ],
-            "steps": {
-              "intake": {
-                "_label": "Intake"
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Steps"
               },
-              "zoning": {
-                "_label": "Zoning"
-              },
-              "structural": {
-                "_label": "Structural"
-              },
-              "fire": {
-                "_label": "Fire"
-              },
-              "issue": {
-                "_label": "Issue"
-              }
-            }
-          }
-        }
-      },
-      "comments": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Reviews",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.reviewSteps",
-            "columns": {
-              "discipline": {
-                "_title": "Discipline",
-                "field": "discipline",
-                "minWidth": "7.5rem"
-              },
-              "outcome": {
-                "_title": "Outcome",
-                "field": "outcome",
-                "options": {
-                  "pending": {
-                    "_label": "Pending"
+              "steps": {
+                "component": "stepper",
+                "orientation": "vertical",
+                "active": "structural",
+                "completed": [
+                  "intake",
+                  "zoning"
+                ],
+                "steps": {
+                  "intake": {
+                    "_label": "Intake"
                   },
-                  "approved": {
-                    "_label": "Approved"
+                  "zoning": {
+                    "_label": "Zoning"
                   },
-                  "changesRequested": {
-                    "_label": "Changes requested"
+                  "structural": {
+                    "_label": "Structural"
                   },
-                  "rejected": {
-                    "_label": "Rejected"
+                  "fire": {
+                    "_label": "Fire"
+                  },
+                  "issue": {
+                    "_label": "Issue"
                   }
                 }
-              },
-              "comments": {
-                "_title": "Comments",
-                "field": "comments",
-                "hideBelow": "sm"
               }
+            }
+          },
+          "comments": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
-            "where": {
-              "application": "bp2611"
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Reviews"
+              },
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.reviewSteps",
+                "columns": {
+                  "discipline": {
+                    "_title": "Discipline",
+                    "field": "discipline",
+                    "minWidth": "7.5rem"
+                  },
+                  "outcome": {
+                    "_title": "Outcome",
+                    "field": "outcome",
+                    "options": {
+                      "pending": {
+                        "_label": "Pending"
+                      },
+                      "approved": {
+                        "_label": "Approved"
+                      },
+                      "changesRequested": {
+                        "_label": "Changes requested"
+                      },
+                      "rejected": {
+                        "_label": "Rejected"
+                      }
+                    }
+                  },
+                  "comments": {
+                    "_title": "Comments",
+                    "field": "comments",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "application": "bp2611"
+                }
+              }
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -110,7 +132,7 @@
       "type": "string",
       "default": "Plan review",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -118,13 +140,13 @@
       "type": "path",
       "default": "$.data.reviewSteps",
       "paths": [
-        "children.comments.children.table.<-items"
+        "children.body.children.comments.children.table.<-items"
       ],
       "description": "The review steps"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:49c32af8eefe361bb126fe459838002241b23356d7b2cee7025923ebc5ae2fc2"
+    "version": "2.0.0",
+    "hash": "sha256:f77cc157562a737f5249f75b117b2ed10235cbc8f3f2b047ab0770fa23fb884d"
   }
 }

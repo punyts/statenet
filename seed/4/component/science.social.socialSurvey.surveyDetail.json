@@ -13,132 +13,150 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.socialSurveys.commLife.title",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.socialSurveys.commLife.title"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Survey",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.socialSurveys.commLife",
-            "items": {
-              "population": {
-                "_term": "Population",
-                "field": "population"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Survey"
               },
-              "sampleFrame": {
-                "_term": "Sample frame",
-                "field": "sampleFrame"
-              },
-              "mode": {
-                "_term": "Mode",
-                "field": "mode",
-                "options": {
-                  "online": {
-                    "_label": "Online"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.socialSurveys.commLife",
+                "items": {
+                  "population": {
+                    "_term": "Population",
+                    "field": "population"
                   },
-                  "telephone": {
-                    "_label": "Telephone"
+                  "sampleFrame": {
+                    "_term": "Sample frame",
+                    "field": "sampleFrame"
                   },
-                  "faceToFace": {
-                    "_label": "Face to face"
+                  "mode": {
+                    "_term": "Mode",
+                    "field": "mode",
+                    "options": {
+                      "online": {
+                        "_label": "Online"
+                      },
+                      "telephone": {
+                        "_label": "Telephone"
+                      },
+                      "faceToFace": {
+                        "_label": "Face to face"
+                      },
+                      "postal": {
+                        "_label": "Postal"
+                      },
+                      "mixed": {
+                        "_label": "Mixed mode"
+                      }
+                    }
                   },
-                  "postal": {
-                    "_label": "Postal"
+                  "plannedWaves": {
+                    "_term": "Planned waves",
+                    "field": "plannedWaves"
                   },
-                  "mixed": {
-                    "_label": "Mixed mode"
+                  "lead": {
+                    "_term": "Lead",
+                    "field": "lead"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "design": {
+                        "_label": "Design"
+                      },
+                      "fielding": {
+                        "_label": "In the field"
+                      },
+                      "closed": {
+                        "_label": "Closed"
+                      },
+                      "archived": {
+                        "_label": "Archived"
+                      }
+                    }
+                  },
+                  "startDate": {
+                    "_term": "Start",
+                    "field": "startDate"
+                  },
+                  "completes": {
+                    "_term": "Completes, all waves",
+                    "field": "completes",
+                    "format": "number"
                   }
                 }
-              },
-              "plannedWaves": {
-                "_term": "Planned waves",
-                "field": "plannedWaves"
-              },
-              "lead": {
-                "_term": "Lead",
-                "field": "lead"
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "design": {
-                    "_label": "Design"
-                  },
-                  "fielding": {
-                    "_label": "In the field"
-                  },
-                  "closed": {
-                    "_label": "Closed"
-                  },
-                  "archived": {
-                    "_label": "Archived"
-                  }
-                }
-              },
-              "startDate": {
-                "_term": "Start",
-                "field": "startDate"
-              },
-              "completes": {
-                "_term": "Completes, all waves",
-                "field": "completes",
-                "format": "number"
               }
             }
-          }
-        }
-      },
-      "tabs": {
-        "component": "tabs",
-        "placement": {
-          "span": 2
-        },
-        "active": "waves",
-        "children": {
-          "waves": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.surveyWaves",
-            "columns": {
-              "label": {
-                "_title": "Wave",
-                "field": "label",
-                "minWidth": "7.5rem"
-              },
-              "fieldStart": {
-                "_title": "Opens",
-                "field": "fieldStart"
-              },
-              "fieldEnd": {
-                "_title": "Closes",
-                "field": "fieldEnd"
-              },
-              "completes": {
-                "_title": "Completes",
-                "field": "completes",
-                "align": "end"
-              },
-              "responseRate": {
-                "_title": "Rate %",
-                "field": "responseRate",
-                "align": "end"
-              }
-            },
-            "where": {
-              "survey": "commLife"
-            },
+          },
+          "tabs": {
+            "component": "tabs",
             "placement": {
-              "_tab": "Waves"
+              "span": 2
+            },
+            "active": "waves",
+            "children": {
+              "waves": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.surveyWaves",
+                "columns": {
+                  "label": {
+                    "_title": "Wave",
+                    "field": "label",
+                    "minWidth": "7.5rem"
+                  },
+                  "fieldStart": {
+                    "_title": "Opens",
+                    "field": "fieldStart"
+                  },
+                  "fieldEnd": {
+                    "_title": "Closes",
+                    "field": "fieldEnd"
+                  },
+                  "completes": {
+                    "_title": "Completes",
+                    "field": "completes",
+                    "align": "end"
+                  },
+                  "responseRate": {
+                    "_title": "Rate %",
+                    "field": "responseRate",
+                    "align": "end"
+                  }
+                },
+                "where": {
+                  "survey": "commLife"
+                },
+                "placement": {
+                  "_tab": "Waves"
+                }
+              }
             }
           }
         }
@@ -147,7 +165,7 @@
   },
   "slots": {
     "tabs": {
-      "path": "children.tabs.children",
+      "path": "children.body.children.tabs.children",
       "description": "More tabs: questionnaires, codebooks"
     }
   },
@@ -156,7 +174,7 @@
       "type": "path",
       "default": "$.data.socialSurveys.commLife",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The survey shown"
     },
@@ -164,13 +182,13 @@
       "type": "path",
       "default": "$.data.surveyWaves",
       "paths": [
-        "children.tabs.children.waves.<-items"
+        "children.body.children.tabs.children.waves.<-items"
       ],
       "description": "Its waves"
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:541d3254fcfdf521fce6d1d41b6aa60530a4d521e01caf2f8555743b40bd742f"
+    "version": "2.0.0",
+    "hash": "sha256:e6c81b0f804373c854c5b96a97cc0b94f6a14d59951266915aac555cb20d6193"
   }
 }

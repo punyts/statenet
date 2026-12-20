@@ -13,47 +13,65 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.trips.lisbon.name",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "agenda": {
-        "component": "calendar",
-        "placement": {
-          "span": 2
-        },
-        "view": "agenda",
-        "date": "2027-04-10",
-        "startField": "start",
-        "endField": "end",
-        "titleField": "title",
-        "<-records": "$.data.itinerary"
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.trips.lisbon.name"
       },
-      "summary": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Trip",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.trips.lisbon",
-            "items": {
-              "fromDate": {
-                "_term": "From",
-                "field": "fromDate"
+          "agenda": {
+            "component": "calendar",
+            "placement": {
+              "span": 2
+            },
+            "view": "agenda",
+            "date": "2027-04-10",
+            "startField": "start",
+            "endField": "end",
+            "titleField": "title",
+            "<-records": "$.data.itinerary"
+          },
+          "summary": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Trip"
               },
-              "thruDate": {
-                "_term": "Until",
-                "field": "thruDate"
-              },
-              "cost": {
-                "_term": "Cost",
-                "field": "cost",
-                "format": "number"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.trips.lisbon",
+                "items": {
+                  "fromDate": {
+                    "_term": "From",
+                    "field": "fromDate"
+                  },
+                  "thruDate": {
+                    "_term": "Until",
+                    "field": "thruDate"
+                  },
+                  "cost": {
+                    "_term": "Cost",
+                    "field": "cost",
+                    "format": "number"
+                  }
+                }
               }
             }
           }
@@ -67,13 +85,13 @@
       "type": "path",
       "default": "$.data.itinerary",
       "paths": [
-        "children.agenda.<-records"
+        "children.body.children.agenda.<-records"
       ],
       "description": "The itinerary items"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:49e5de35b99d3de03652dbc26999688d57e999b7e23b32cca5712b27d8f5e4e6"
+    "version": "2.0.0",
+    "hash": "sha256:32e838d08fbadb239df941e3385788cccbdc65a77387057ff6f01ebe462831fd"
   }
 }

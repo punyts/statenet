@@ -36,171 +36,189 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.patients.maria.familyName",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Patient",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.patients.maria",
-                "items": {
-                  "givenName": {
-                    "_term": "Given name",
-                    "field": "givenName"
-                  },
-                  "familyName": {
-                    "_term": "Family name",
-                    "field": "familyName"
-                  },
-                  "gender": {
-                    "_term": "Gender",
-                    "field": "gender",
-                    "options": {
-                      "female": {
-                        "_label": "Female"
-                      },
-                      "male": {
-                        "_label": "Male"
-                      },
-                      "other": {
-                        "_label": "Other"
-                      },
-                      "unknown": {
-                        "_label": "Unknown"
-                      }
-                    }
-                  },
-                  "registeredOn": {
-                    "_term": "Registered",
-                    "field": "registeredOn",
-                    "format": "date"
-                  },
-                  "active": {
-                    "_term": "Active",
-                    "field": "active"
-                  }
-                }
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.patients.maria.familyName"
           },
-          "tabs": {
-            "component": "tabs",
-            "placement": {
-              "span": 2
+          "body": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
             },
-            "active": "encounters",
             "children": {
-              "encounters": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.encounters",
-                "columns": {
-                  "start": {
-                    "_title": "Start",
-                    "field": "start",
-                    "minWidth": "7.5rem"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Patient"
                   },
-                  "encounterClass": {
-                    "_title": "Setting",
-                    "field": "encounterClass",
-                    "options": {
-                      "ambulatory": {
-                        "_label": "Outpatient"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.patients.maria",
+                    "items": {
+                      "givenName": {
+                        "_term": "Given name",
+                        "field": "givenName"
                       },
-                      "virtual": {
-                        "_label": "Virtual"
+                      "familyName": {
+                        "_term": "Family name",
+                        "field": "familyName"
                       },
-                      "home": {
-                        "_label": "Home visit"
-                      }
-                    }
-                  },
-                  "status": {
-                    "_title": "Status",
-                    "field": "status",
-                    "options": {
-                      "planned": {
-                        "_label": "Planned"
+                      "gender": {
+                        "_term": "Gender",
+                        "field": "gender",
+                        "options": {
+                          "female": {
+                            "_label": "Female"
+                          },
+                          "male": {
+                            "_label": "Male"
+                          },
+                          "other": {
+                            "_label": "Other"
+                          },
+                          "unknown": {
+                            "_label": "Unknown"
+                          }
+                        }
                       },
-                      "arrived": {
-                        "_label": "Arrived"
+                      "registeredOn": {
+                        "_term": "Registered",
+                        "field": "registeredOn",
+                        "format": "date"
                       },
-                      "inProgress": {
-                        "_label": "In progress"
-                      },
-                      "finished": {
-                        "_label": "Finished"
-                      },
-                      "cancelled": {
-                        "_label": "Cancelled"
+                      "active": {
+                        "_term": "Active",
+                        "field": "active"
                       }
                     }
                   }
-                },
-                "where": {
-                  "patient": "maria"
-                },
-                "placement": {
-                  "_tab": "Encounters"
                 }
               },
-              "related": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.relatedPersons",
-                "columns": {
-                  "name": {
-                    "_title": "Name",
-                    "field": "name",
-                    "minWidth": "7.5rem"
-                  },
-                  "relationship": {
-                    "_title": "Relationship",
-                    "field": "relationship",
-                    "options": {
-                      "parent": {
-                        "_label": "Parent"
+              "tabs": {
+                "component": "tabs",
+                "placement": {
+                  "span": 2
+                },
+                "active": "encounters",
+                "children": {
+                  "encounters": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.encounters",
+                    "columns": {
+                      "start": {
+                        "_title": "Start",
+                        "field": "start",
+                        "minWidth": "7.5rem"
                       },
-                      "spouse": {
-                        "_label": "Spouse or partner"
+                      "encounterClass": {
+                        "_title": "Setting",
+                        "field": "encounterClass",
+                        "options": {
+                          "ambulatory": {
+                            "_label": "Outpatient"
+                          },
+                          "virtual": {
+                            "_label": "Virtual"
+                          },
+                          "home": {
+                            "_label": "Home visit"
+                          }
+                        }
                       },
-                      "child": {
-                        "_label": "Child"
-                      },
-                      "sibling": {
-                        "_label": "Sibling"
-                      },
-                      "guardian": {
-                        "_label": "Legal guardian"
-                      },
-                      "friend": {
-                        "_label": "Friend"
-                      },
-                      "other": {
-                        "_label": "Other"
+                      "status": {
+                        "_title": "Status",
+                        "field": "status",
+                        "options": {
+                          "planned": {
+                            "_label": "Planned"
+                          },
+                          "arrived": {
+                            "_label": "Arrived"
+                          },
+                          "inProgress": {
+                            "_label": "In progress"
+                          },
+                          "finished": {
+                            "_label": "Finished"
+                          },
+                          "cancelled": {
+                            "_label": "Cancelled"
+                          }
+                        }
                       }
+                    },
+                    "where": {
+                      "patient": "maria"
+                    },
+                    "placement": {
+                      "_tab": "Encounters"
                     }
                   },
-                  "emergencyContact": {
-                    "_title": "Emergency contact",
-                    "field": "emergencyContact",
-                    "hideBelow": "sm"
+                  "related": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.relatedPersons",
+                    "columns": {
+                      "name": {
+                        "_title": "Name",
+                        "field": "name",
+                        "minWidth": "7.5rem"
+                      },
+                      "relationship": {
+                        "_title": "Relationship",
+                        "field": "relationship",
+                        "options": {
+                          "parent": {
+                            "_label": "Parent"
+                          },
+                          "spouse": {
+                            "_label": "Spouse or partner"
+                          },
+                          "child": {
+                            "_label": "Child"
+                          },
+                          "sibling": {
+                            "_label": "Sibling"
+                          },
+                          "guardian": {
+                            "_label": "Legal guardian"
+                          },
+                          "friend": {
+                            "_label": "Friend"
+                          },
+                          "other": {
+                            "_label": "Other"
+                          }
+                        }
+                      },
+                      "emergencyContact": {
+                        "_title": "Emergency contact",
+                        "field": "emergencyContact",
+                        "hideBelow": "sm"
+                      }
+                    },
+                    "where": {
+                      "patient": "maria"
+                    },
+                    "placement": {
+                      "_tab": "Related people"
+                    }
                   }
-                },
-                "where": {
-                  "patient": "maria"
-                },
-                "placement": {
-                  "_tab": "Related people"
                 }
               }
             }
@@ -212,8 +230,12 @@
       "title": "A patient’s history as a timeline of visits and results",
       "root": {
         "component": "panel",
-        "_title": "History",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "History"
+          },
           "timeline": {
             "component": "timeline",
             "_label": "History",
@@ -241,7 +263,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:dd84fe11bbe491513d731c8c56077a61c1c9c57db1eb86873ca7adec585df70a"
+    "version": "3.0.0",
+    "hash": "sha256:c7e589e68541d76e4125d7bc09581dba41a374e4ef946cc294fa323c9ba5ffee"
   }
 }

@@ -13,133 +13,155 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.products.woolRug.name",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.products.woolRug.name"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "About",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "text": {
-            "component": "text",
-            "<-_text": "$.data.products.woolRug.description"
-          },
-          "facts": {
-            "component": "descriptionList",
-            "<-record": "$.data.products.woolRug",
-            "items": {
-              "sku": {
-                "_term": "SKU",
-                "field": "sku"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
+            },
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "About"
               },
-              "category": {
-                "_term": "Category",
-                "field": "category",
-                "options": {
-                  "home": {
-                    "_label": "Home"
-                  },
-                  "furniture": {
-                    "_label": "Furniture"
-                  },
-                  "lighting": {
-                    "_label": "Lighting"
-                  },
-                  "textiles": {
-                    "_label": "Textiles"
-                  },
-                  "services": {
-                    "_label": "Services"
-                  },
-                  "giftCards": {
-                    "_label": "Gift cards"
-                  }
-                }
+              "text": {
+                "component": "text",
+                "<-_text": "$.data.products.woolRug.description"
               },
-              "unit": {
-                "_term": "Unit",
-                "field": "unit",
-                "options": {
-                  "each": {
-                    "_label": "Each"
+              "facts": {
+                "component": "descriptionList",
+                "<-record": "$.data.products.woolRug",
+                "items": {
+                  "sku": {
+                    "_term": "SKU",
+                    "field": "sku"
                   },
-                  "pair": {
-                    "_label": "Pair"
+                  "category": {
+                    "_term": "Category",
+                    "field": "category",
+                    "options": {
+                      "home": {
+                        "_label": "Home"
+                      },
+                      "furniture": {
+                        "_label": "Furniture"
+                      },
+                      "lighting": {
+                        "_label": "Lighting"
+                      },
+                      "textiles": {
+                        "_label": "Textiles"
+                      },
+                      "services": {
+                        "_label": "Services"
+                      },
+                      "giftCards": {
+                        "_label": "Gift cards"
+                      }
+                    }
                   },
-                  "set": {
-                    "_label": "Set"
-                  },
-                  "box": {
-                    "_label": "Box"
-                  },
-                  "hour": {
-                    "_label": "Hour"
-                  },
-                  "metre": {
-                    "_label": "Metre"
+                  "unit": {
+                    "_term": "Unit",
+                    "field": "unit",
+                    "options": {
+                      "each": {
+                        "_label": "Each"
+                      },
+                      "pair": {
+                        "_label": "Pair"
+                      },
+                      "set": {
+                        "_label": "Set"
+                      },
+                      "box": {
+                        "_label": "Box"
+                      },
+                      "hour": {
+                        "_label": "Hour"
+                      },
+                      "metre": {
+                        "_label": "Metre"
+                      }
+                    }
                   }
                 }
               }
             }
-          }
-        },
-        "placement": {
-          "span": 2
-        }
-      },
-      "buy": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Buy",
-        "children": {
-          "price": {
-            "component": "stat",
-            "_label": "Price",
-            "format": "currency",
-            "currency": "USD",
-            "<-value": "$.data.products.woolRug.price"
           },
-          "form": {
-            "component": "form",
+          "buy": {
+            "component": "panel",
+            "bordered": true,
             "children": {
-              "size": {
-                "component": "selectField",
-                "_label": "Size",
-                "value": "v2",
-                "options": {
-                  "v1": {
-                    "_label": "120 × 170"
-                  },
-                  "v2": {
-                    "_label": "160 × 230"
-                  },
-                  "v4": {
-                    "_label": "200 × 300"
-                  }
-                }
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Buy"
               },
-              "quantity": {
-                "component": "numberField",
-                "_label": "Quantity",
-                "value": 1,
-                "min": 1,
-                "max": 20
-              }
-            },
-            "actions": {
-              "component": "toolbar",
-              "align": "end",
-              "children": {
-                "add": {
-                  "component": "button",
-                  "icon": "plus",
-                  "_title": "Add to bag"
+              "price": {
+                "component": "stat",
+                "_label": "Price",
+                "format": "currency",
+                "currency": "USD",
+                "<-value": "$.data.products.woolRug.price"
+              },
+              "form": {
+                "component": "form",
+                "children": {
+                  "size": {
+                    "component": "selectField",
+                    "_label": "Size",
+                    "value": "v2",
+                    "options": {
+                      "v1": {
+                        "_label": "120 × 170"
+                      },
+                      "v2": {
+                        "_label": "160 × 230"
+                      },
+                      "v4": {
+                        "_label": "200 × 300"
+                      }
+                    }
+                  },
+                  "quantity": {
+                    "component": "numberField",
+                    "_label": "Quantity",
+                    "value": 1,
+                    "min": 1,
+                    "max": 20
+                  }
+                },
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "add": {
+                      "component": "button",
+                      "icon": "plus",
+                      "_title": "Add to bag"
+                    }
+                  }
                 }
               }
             }
@@ -150,7 +172,7 @@
   },
   "slots": {
     "about": {
-      "path": "children.about.children",
+      "path": "children.body.children.about.children",
       "description": "More about the product"
     }
   },
@@ -159,13 +181,13 @@
       "type": "path",
       "default": "$.data.products.woolRug",
       "paths": [
-        "children.about.children.facts.<-record"
+        "children.body.children.about.children.facts.<-record"
       ],
       "description": "The product shown"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:e3a9cd932ceb29e717e5ab3ea6f589914ae752e90365175d3c64b04dea83d4a6"
+    "version": "2.0.0",
+    "hash": "sha256:143d481d79e2e956bb9d6465241bf172b6e531a1c4f6499ca17b8164534f5d47"
   }
 }

@@ -13,92 +13,114 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Billing",
     "layout": {
-      "type": "grid",
-      "cols": 2,
-      "collapseBelow": "sm",
+      "type": "column",
       "gap": "md"
     },
     "children": {
-      "plan": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Billing"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Subscription",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.subscriptions.globexTeam",
-            "items": {
-              "customerName": {
-                "_term": "Customer",
-                "field": "customerName"
+          "plan": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Subscription"
               },
-              "planName": {
-                "_term": "Plan",
-                "field": "planName"
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "trialing": {
-                    "_label": "Trial"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.subscriptions.globexTeam",
+                "items": {
+                  "customerName": {
+                    "_term": "Customer",
+                    "field": "customerName"
                   },
-                  "active": {
-                    "_label": "Active"
+                  "planName": {
+                    "_term": "Plan",
+                    "field": "planName"
                   },
-                  "pastDue": {
-                    "_label": "Past due"
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "trialing": {
+                        "_label": "Trial"
+                      },
+                      "active": {
+                        "_label": "Active"
+                      },
+                      "pastDue": {
+                        "_label": "Past due"
+                      },
+                      "canceled": {
+                        "_label": "Canceled"
+                      }
+                    }
                   },
-                  "canceled": {
-                    "_label": "Canceled"
+                  "periodStart": {
+                    "_term": "Period starts",
+                    "field": "periodStart"
+                  },
+                  "periodEnd": {
+                    "_term": "Period ends",
+                    "field": "periodEnd"
                   }
                 }
-              },
-              "periodStart": {
-                "_term": "Period starts",
-                "field": "periodStart"
-              },
-              "periodEnd": {
-                "_term": "Period ends",
-                "field": "periodEnd"
               }
             }
-          }
-        }
-      },
-      "use": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Use this period",
-        "children": {
-          "used": {
-            "component": "meter",
-            "_label": "API calls",
-            "<-value": "$.data.subscriptions.globexTeam.used",
-            "max": 60000,
-            "high": 50000,
-            "format": "number"
           },
-          "numbers": {
-            "component": "descriptionList",
-            "<-record": "$.data.subscriptions.globexTeam",
-            "items": {
-              "allowance": {
-                "_term": "Included",
-                "field": "allowance",
-                "format": "number"
+          "use": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Use this period"
               },
               "used": {
-                "_term": "Used",
-                "field": "used",
+                "component": "meter",
+                "_label": "API calls",
+                "<-value": "$.data.subscriptions.globexTeam.used",
+                "max": 60000,
+                "high": 50000,
                 "format": "number"
               },
-              "overage": {
-                "_term": "Overage",
-                "field": "overage",
-                "format": "number"
+              "numbers": {
+                "component": "descriptionList",
+                "<-record": "$.data.subscriptions.globexTeam",
+                "items": {
+                  "allowance": {
+                    "_term": "Included",
+                    "field": "allowance",
+                    "format": "number"
+                  },
+                  "used": {
+                    "_term": "Used",
+                    "field": "used",
+                    "format": "number"
+                  },
+                  "overage": {
+                    "_term": "Overage",
+                    "field": "overage",
+                    "format": "number"
+                  }
+                }
               }
             }
           }
@@ -112,7 +134,7 @@
       "type": "string",
       "default": "Billing",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -120,14 +142,14 @@
       "type": "path",
       "default": "$.data.subscriptions.globexTeam",
       "paths": [
-        "children.plan.children.terms.<-record",
-        "children.use.children.numbers.<-record"
+        "children.body.children.plan.children.terms.<-record",
+        "children.body.children.use.children.numbers.<-record"
       ],
       "description": "The subscription shown"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:f35c949d09f283fd85f340a964c148067f75a8aa72439987f82d7d968fd1e0b0"
+    "version": "2.0.0",
+    "hash": "sha256:c3cccd4cc32e3dbb71df48bdf6b1016c0671d9c5d3a764980fcdb444d1a92c8b"
   }
 }

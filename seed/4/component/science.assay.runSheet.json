@@ -13,95 +13,117 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Nitrate, November",
     "layout": {
-      "type": "grid",
-      "cols": 2,
-      "collapseBelow": "sm",
+      "type": "column",
       "gap": "md"
     },
     "children": {
-      "run": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Nitrate, November"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Run",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.assays.nitrate",
-            "items": {
-              "protocolName": {
-                "_term": "Protocol",
-                "field": "protocolName"
+          "run": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Run"
               },
-              "instrumentName": {
-                "_term": "Instrument",
-                "field": "instrumentName"
-              },
-              "operator": {
-                "_term": "Operator",
-                "field": "operator"
-              },
-              "plate": {
-                "_term": "Plate",
-                "field": "plate"
-              },
-              "startedAt": {
-                "_term": "Started",
-                "field": "startedAt"
-              },
-              "endedAt": {
-                "_term": "Ended",
-                "field": "endedAt"
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "planned": {
-                    "_label": "Planned"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.assays.nitrate",
+                "items": {
+                  "protocolName": {
+                    "_term": "Protocol",
+                    "field": "protocolName"
                   },
-                  "running": {
-                    "_label": "Running"
+                  "instrumentName": {
+                    "_term": "Instrument",
+                    "field": "instrumentName"
                   },
-                  "completed": {
-                    "_label": "Completed"
+                  "operator": {
+                    "_term": "Operator",
+                    "field": "operator"
                   },
-                  "failed": {
-                    "_label": "Failed"
+                  "plate": {
+                    "_term": "Plate",
+                    "field": "plate"
+                  },
+                  "startedAt": {
+                    "_term": "Started",
+                    "field": "startedAt"
+                  },
+                  "endedAt": {
+                    "_term": "Ended",
+                    "field": "endedAt"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "planned": {
+                        "_label": "Planned"
+                      },
+                      "running": {
+                        "_label": "Running"
+                      },
+                      "completed": {
+                        "_label": "Completed"
+                      },
+                      "failed": {
+                        "_label": "Failed"
+                      }
+                    }
                   }
                 }
               }
             }
-          }
-        }
-      },
-      "deviations": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Deviations",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.deviations",
-            "where": {
-              "assay": "nitrate"
-            },
-            "columns": {
-              "step": {
-                "_title": "Step",
-                "field": "step",
-                "sortable": true,
-                "minWidth": "5rem"
+          },
+          "deviations": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Deviations"
               },
-              "note": {
-                "_title": "Note",
-                "field": "note",
-                "sortable": true
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.deviations",
+                "where": {
+                  "assay": "nitrate"
+                },
+                "columns": {
+                  "step": {
+                    "_title": "Step",
+                    "field": "step",
+                    "sortable": true,
+                    "minWidth": "5rem"
+                  },
+                  "note": {
+                    "_title": "Note",
+                    "field": "note",
+                    "sortable": true
+                  }
+                },
+                "_empty": "No deviations"
               }
-            },
-            "_empty": "No deviations"
+            }
           }
         }
       }
@@ -113,7 +135,7 @@
       "type": "string",
       "default": "Nitrate, November",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -121,13 +143,13 @@
       "type": "path",
       "default": "$.data.assays.nitrate",
       "paths": [
-        "children.run.children.terms.<-record"
+        "children.body.children.run.children.terms.<-record"
       ],
       "description": "The assay run"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:860c259e1bf91b8ccdb8b5518a55d0801a1fc48cb5a1390719a89c19ce506906"
+    "version": "2.0.0",
+    "hash": "sha256:5e4a881dc4c0ed581fcfe88034d10cba647ed4266d3d565dd928e2aa4a2a1f40"
   }
 }

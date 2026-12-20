@@ -13,65 +13,87 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Packing",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "list": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Packing"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Pack",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
           "list": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.packingItems",
-            "columns": {
-              "checked": {
-                "_title": "Done",
-                "field": "checked",
-                "edit": "check",
-                "width": "64px"
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
+            },
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Pack"
               },
-              "name": {
-                "_title": "Item",
-                "field": "name",
-                "minWidth": "8.75rem"
+              "list": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.packingItems",
+                "columns": {
+                  "checked": {
+                    "_title": "Done",
+                    "field": "checked",
+                    "edit": "check",
+                    "width": "64px"
+                  },
+                  "name": {
+                    "_title": "Item",
+                    "field": "name",
+                    "minWidth": "8.75rem"
+                  }
+                },
+                "where": {
+                  "trip": "lisbon"
+                }
               }
-            },
-            "where": {
-              "trip": "lisbon"
             }
-          }
-        },
-        "placement": {
-          "span": 2
-        }
-      },
-      "docs": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Documents",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.travelDocuments",
-            "where": {
-              "trip": "lisbon"
-            },
-            "columns": {
-              "holder": {
-                "_title": "Holder",
-                "field": "holder"
+          },
+          "docs": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Documents"
               },
-              "expires": {
-                "_title": "Expires",
-                "field": "expires"
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.travelDocuments",
+                "where": {
+                  "trip": "lisbon"
+                },
+                "columns": {
+                  "holder": {
+                    "_title": "Holder",
+                    "field": "holder"
+                  },
+                  "expires": {
+                    "_title": "Expires",
+                    "field": "expires"
+                  }
+                }
               }
             }
           }
@@ -85,7 +107,7 @@
       "type": "string",
       "default": "Packing",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -93,13 +115,13 @@
       "type": "path",
       "default": "$.data.packingItems",
       "paths": [
-        "children.list.children.list.<-items"
+        "children.body.children.list.children.list.<-items"
       ],
       "description": "The items to pack"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:1d4d24ad56c6b667fe2642a897ba8f49a9e0a5ec729b38bd62af2c36191115b7"
+    "version": "2.0.0",
+    "hash": "sha256:bd0511b0e3fcd8a1509764014a20741fdf90192e09419f43645d13a0f10e6d9c"
   }
 }

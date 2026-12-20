@@ -13,78 +13,100 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Oak chair routing",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "steps": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Oak chair routing"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Operations",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
           "steps": {
-            "component": "stepper",
-            "orientation": "vertical",
-            "active": "op30",
-            "completed": [
-              "op10",
-              "op20"
-            ],
-            "steps": {
-              "op10": {
-                "_label": "10 Cut legs and rails"
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Operations"
               },
-              "op20": {
-                "_label": "20 Assemble frame"
+              "steps": {
+                "component": "stepper",
+                "orientation": "vertical",
+                "active": "op30",
+                "completed": [
+                  "op10",
+                  "op20"
+                ],
+                "steps": {
+                  "op10": {
+                    "_label": "10 Cut legs and rails"
+                  },
+                  "op20": {
+                    "_label": "20 Assemble frame"
+                  },
+                  "op30": {
+                    "_label": "30 Oil finish"
+                  },
+                  "op40": {
+                    "_label": "40 Check and pack"
+                  }
+                }
+              }
+            }
+          },
+          "current": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
+            },
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Current step"
               },
-              "op30": {
-                "_label": "30 Oil finish"
-              },
-              "op40": {
-                "_label": "40 Check and pack"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.operationSteps.op30",
+                "items": {
+                  "name": {
+                    "_term": "Operation",
+                    "field": "name"
+                  },
+                  "workCenterName": {
+                    "_term": "Work center",
+                    "field": "workCenterName"
+                  },
+                  "setupMinutes": {
+                    "_term": "Setup minutes",
+                    "field": "setupMinutes"
+                  },
+                  "runMinutes": {
+                    "_term": "Run minutes",
+                    "field": "runMinutes"
+                  },
+                  "instructions": {
+                    "_term": "Instructions",
+                    "field": "instructions"
+                  }
+                }
               }
             }
           }
-        }
-      },
-      "current": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Current step",
-        "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.operationSteps.op30",
-            "items": {
-              "name": {
-                "_term": "Operation",
-                "field": "name"
-              },
-              "workCenterName": {
-                "_term": "Work center",
-                "field": "workCenterName"
-              },
-              "setupMinutes": {
-                "_term": "Setup minutes",
-                "field": "setupMinutes"
-              },
-              "runMinutes": {
-                "_term": "Run minutes",
-                "field": "runMinutes"
-              },
-              "instructions": {
-                "_term": "Instructions",
-                "field": "instructions"
-              }
-            }
-          }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -95,7 +117,7 @@
       "type": "string",
       "default": "Oak chair routing",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -103,13 +125,13 @@
       "type": "path",
       "default": "$.data.operationSteps.op30",
       "paths": [
-        "children.current.children.terms.<-record"
+        "children.body.children.current.children.terms.<-record"
       ],
       "description": "The current step"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:f5b2ddbb79a2dba36811c8de6d06ab99261d2cfb93986f9b535dea8aae773d78"
+    "version": "2.0.0",
+    "hash": "sha256:ab9207a8afbbd628fc8f6681be59450da70bb0217e88c53a5018cb139b7b1966"
   }
 }

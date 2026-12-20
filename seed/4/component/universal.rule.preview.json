@@ -33,8 +33,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Approval limits",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Approval limits"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -95,49 +99,71 @@
       "title": "Try a rule: enter the inputs and see the outcome it gives",
       "root": {
         "component": "panel",
-        "_title": "Rule tester",
         "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "inputs": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Rule tester"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Inputs",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "form": {
-                "component": "form",
+              "inputs": {
+                "component": "panel",
+                "bordered": true,
                 "children": {
-                  "amount": {
-                    "component": "numberField",
-                    "_label": "Amount",
-                    "format": "currency",
-                    "currency": "USD",
-                    "<-value": "$.data.requests.q1.amount"
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Inputs"
+                  },
+                  "form": {
+                    "component": "form",
+                    "children": {
+                      "amount": {
+                        "component": "numberField",
+                        "_label": "Amount",
+                        "format": "currency",
+                        "currency": "USD",
+                        "<-value": "$.data.requests.q1.amount"
+                      }
+                    }
                   }
                 }
-              }
-            }
-          },
-          "outcome": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Outcome",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.requests.q1",
-                "items": {
-                  "level": {
-                    "_term": "Approver",
-                    "field": "level"
+              },
+              "outcome": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Outcome"
                   },
-                  "overLimit": {
-                    "_term": "Over the alert threshold",
-                    "field": "overLimit"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.requests.q1",
+                    "items": {
+                      "level": {
+                        "_term": "Approver",
+                        "field": "level"
+                      },
+                      "overLimit": {
+                        "_term": "Over the alert threshold",
+                        "field": "overLimit"
+                      }
+                    }
                   }
                 }
               }
@@ -150,8 +176,12 @@
       "title": "Requests waiting for a decision, each a row with approve and reject",
       "root": {
         "component": "panel",
-        "_title": "Approvals",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Approvals"
+          },
           "list": {
             "component": "recordGrid",
             "<-records": "$.data.requests",
@@ -212,7 +242,7 @@
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:46ccce8e942b5a7987fbd26319f473c34c73d2fa9d9d61865765c77f1f055be7"
+    "version": "2.0.0",
+    "hash": "sha256:3e9416290129fde1f06e7f89fd2b9e4c3ffa894257af5ed7d4e7fae01cf8c159"
   }
 }

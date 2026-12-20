@@ -36,95 +36,117 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Nitrate, November",
         "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
+          "type": "column",
           "gap": "md"
         },
         "children": {
-          "run": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Nitrate, November"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Run",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.assays.nitrate",
-                "items": {
-                  "protocolName": {
-                    "_term": "Protocol",
-                    "field": "protocolName"
+              "run": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Run"
                   },
-                  "instrumentName": {
-                    "_term": "Instrument",
-                    "field": "instrumentName"
-                  },
-                  "operator": {
-                    "_term": "Operator",
-                    "field": "operator"
-                  },
-                  "plate": {
-                    "_term": "Plate",
-                    "field": "plate"
-                  },
-                  "startedAt": {
-                    "_term": "Started",
-                    "field": "startedAt"
-                  },
-                  "endedAt": {
-                    "_term": "Ended",
-                    "field": "endedAt"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "planned": {
-                        "_label": "Planned"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.assays.nitrate",
+                    "items": {
+                      "protocolName": {
+                        "_term": "Protocol",
+                        "field": "protocolName"
                       },
-                      "running": {
-                        "_label": "Running"
+                      "instrumentName": {
+                        "_term": "Instrument",
+                        "field": "instrumentName"
                       },
-                      "completed": {
-                        "_label": "Completed"
+                      "operator": {
+                        "_term": "Operator",
+                        "field": "operator"
                       },
-                      "failed": {
-                        "_label": "Failed"
+                      "plate": {
+                        "_term": "Plate",
+                        "field": "plate"
+                      },
+                      "startedAt": {
+                        "_term": "Started",
+                        "field": "startedAt"
+                      },
+                      "endedAt": {
+                        "_term": "Ended",
+                        "field": "endedAt"
+                      },
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "planned": {
+                            "_label": "Planned"
+                          },
+                          "running": {
+                            "_label": "Running"
+                          },
+                          "completed": {
+                            "_label": "Completed"
+                          },
+                          "failed": {
+                            "_label": "Failed"
+                          }
+                        }
                       }
                     }
                   }
                 }
-              }
-            }
-          },
-          "deviations": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Deviations",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.deviations",
-                "where": {
-                  "assay": "nitrate"
-                },
-                "columns": {
-                  "step": {
-                    "_title": "Step",
-                    "field": "step",
-                    "sortable": true,
-                    "minWidth": "5rem"
+              },
+              "deviations": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Deviations"
                   },
-                  "note": {
-                    "_title": "Note",
-                    "field": "note",
-                    "sortable": true
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.deviations",
+                    "where": {
+                      "assay": "nitrate"
+                    },
+                    "columns": {
+                      "step": {
+                        "_title": "Step",
+                        "field": "step",
+                        "sortable": true,
+                        "minWidth": "5rem"
+                      },
+                      "note": {
+                        "_title": "Note",
+                        "field": "note",
+                        "sortable": true
+                      }
+                    },
+                    "_empty": "No deviations"
                   }
-                },
-                "_empty": "No deviations"
+                }
               }
             }
           },
@@ -140,8 +162,12 @@
       "title": "A plate as a grid of wells, each with what it holds and its result",
       "root": {
         "component": "panel",
-        "_title": "Plate P-1114",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Plate P-1114"
+          },
           "grid": {
             "component": "recordGrid",
             "<-records": "$.data.wells",
@@ -166,7 +192,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:fec47131d925cbd6a5d27d182ae25940597812478fb938d0aa938578f531307f"
+    "version": "3.0.0",
+    "hash": "sha256:01f19c560c649f49952c2b278773a5d9a22859cedc62a080d770032d5a1e1f09"
   }
 }

@@ -13,167 +13,185 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.clinicalTrials.heartwise.title",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Trial",
-        "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.clinicalTrials.heartwise",
-            "items": {
-              "registryId": {
-                "_term": "Registry id",
-                "field": "registryId"
-              },
-              "shortTitle": {
-                "_term": "Short title",
-                "field": "shortTitle"
-              },
-              "phase": {
-                "_term": "Phase",
-                "field": "phase",
-                "options": {
-                  "phase1": {
-                    "_label": "Phase 1"
-                  },
-                  "phase2": {
-                    "_label": "Phase 2"
-                  },
-                  "phase3": {
-                    "_label": "Phase 3"
-                  },
-                  "phase4": {
-                    "_label": "Phase 4"
-                  },
-                  "notApplicable": {
-                    "_label": "Not applicable"
-                  }
-                }
-              },
-              "sponsorName": {
-                "_term": "Sponsor",
-                "field": "sponsorName"
-              },
-              "condition": {
-                "_term": "Condition",
-                "field": "condition"
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "planned": {
-                    "_label": "Planned"
-                  },
-                  "recruiting": {
-                    "_label": "Recruiting"
-                  },
-                  "activeNotRecruiting": {
-                    "_label": "Active, not recruiting"
-                  },
-                  "completed": {
-                    "_label": "Completed"
-                  },
-                  "suspended": {
-                    "_label": "Suspended"
-                  },
-                  "terminated": {
-                    "_label": "Terminated"
-                  },
-                  "withdrawn": {
-                    "_label": "Withdrawn"
-                  }
-                }
-              },
-              "startDate": {
-                "_term": "Start",
-                "field": "startDate"
-              },
-              "endDate": {
-                "_term": "End",
-                "field": "endDate"
-              },
-              "targetEnrolment": {
-                "_term": "Target enrolment",
-                "field": "targetEnrolment"
-              }
-            }
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.clinicalTrials.heartwise.title"
       },
-      "tabs": {
-        "component": "tabs",
-        "placement": {
-          "span": 2
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
         },
-        "active": "arms",
         "children": {
-          "arms": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.trialArms",
-            "columns": {
-              "label": {
-                "_title": "Arm",
-                "field": "label",
-                "minWidth": "7.5rem"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Trial"
               },
-              "type": {
-                "_title": "Type",
-                "field": "type"
-              },
-              "plannedSize": {
-                "_title": "Planned",
-                "field": "plannedSize",
-                "align": "end"
-              },
-              "description": {
-                "_title": "Description",
-                "field": "description",
-                "hideBelow": "sm"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.clinicalTrials.heartwise",
+                "items": {
+                  "registryId": {
+                    "_term": "Registry id",
+                    "field": "registryId"
+                  },
+                  "shortTitle": {
+                    "_term": "Short title",
+                    "field": "shortTitle"
+                  },
+                  "phase": {
+                    "_term": "Phase",
+                    "field": "phase",
+                    "options": {
+                      "phase1": {
+                        "_label": "Phase 1"
+                      },
+                      "phase2": {
+                        "_label": "Phase 2"
+                      },
+                      "phase3": {
+                        "_label": "Phase 3"
+                      },
+                      "phase4": {
+                        "_label": "Phase 4"
+                      },
+                      "notApplicable": {
+                        "_label": "Not applicable"
+                      }
+                    }
+                  },
+                  "sponsorName": {
+                    "_term": "Sponsor",
+                    "field": "sponsorName"
+                  },
+                  "condition": {
+                    "_term": "Condition",
+                    "field": "condition"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "planned": {
+                        "_label": "Planned"
+                      },
+                      "recruiting": {
+                        "_label": "Recruiting"
+                      },
+                      "activeNotRecruiting": {
+                        "_label": "Active, not recruiting"
+                      },
+                      "completed": {
+                        "_label": "Completed"
+                      },
+                      "suspended": {
+                        "_label": "Suspended"
+                      },
+                      "terminated": {
+                        "_label": "Terminated"
+                      },
+                      "withdrawn": {
+                        "_label": "Withdrawn"
+                      }
+                    }
+                  },
+                  "startDate": {
+                    "_term": "Start",
+                    "field": "startDate"
+                  },
+                  "endDate": {
+                    "_term": "End",
+                    "field": "endDate"
+                  },
+                  "targetEnrolment": {
+                    "_term": "Target enrolment",
+                    "field": "targetEnrolment"
+                  }
+                }
               }
-            },
-            "where": {
-              "trial": "heartwise"
-            },
-            "placement": {
-              "_tab": "Arms"
             }
           },
-          "sites": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.trialSites",
-            "columns": {
-              "name": {
-                "_title": "Site",
-                "field": "name",
-                "minWidth": "7.5rem"
-              },
-              "principalInvestigator": {
-                "_title": "Investigator",
-                "field": "principalInvestigator"
-              },
-              "enrolled": {
-                "_title": "Enrolled",
-                "field": "enrolled",
-                "align": "end"
-              }
-            },
-            "where": {
-              "trial": "heartwise"
-            },
+          "tabs": {
+            "component": "tabs",
             "placement": {
-              "_tab": "Sites"
+              "span": 2
+            },
+            "active": "arms",
+            "children": {
+              "arms": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.trialArms",
+                "columns": {
+                  "label": {
+                    "_title": "Arm",
+                    "field": "label",
+                    "minWidth": "7.5rem"
+                  },
+                  "type": {
+                    "_title": "Type",
+                    "field": "type"
+                  },
+                  "plannedSize": {
+                    "_title": "Planned",
+                    "field": "plannedSize",
+                    "align": "end"
+                  },
+                  "description": {
+                    "_title": "Description",
+                    "field": "description",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "trial": "heartwise"
+                },
+                "placement": {
+                  "_tab": "Arms"
+                }
+              },
+              "sites": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.trialSites",
+                "columns": {
+                  "name": {
+                    "_title": "Site",
+                    "field": "name",
+                    "minWidth": "7.5rem"
+                  },
+                  "principalInvestigator": {
+                    "_title": "Investigator",
+                    "field": "principalInvestigator"
+                  },
+                  "enrolled": {
+                    "_title": "Enrolled",
+                    "field": "enrolled",
+                    "align": "end"
+                  }
+                },
+                "where": {
+                  "trial": "heartwise"
+                },
+                "placement": {
+                  "_tab": "Sites"
+                }
+              }
             }
           }
         }
@@ -182,7 +200,7 @@
   },
   "slots": {
     "tabs": {
-      "path": "children.tabs.children",
+      "path": "children.body.children.tabs.children",
       "description": "More tabs: participants, adverse events"
     }
   },
@@ -191,7 +209,7 @@
       "type": "path",
       "default": "$.data.clinicalTrials.heartwise",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The trial shown"
     },
@@ -199,13 +217,13 @@
       "type": "path",
       "default": "$.data.trialArms",
       "paths": [
-        "children.tabs.children.arms.<-items"
+        "children.body.children.tabs.children.arms.<-items"
       ],
       "description": "The arms of the trial"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:8ee60c4352bed354ea0852b6e633c426a817ee85a72727b4bd828b7defefeca5"
+    "version": "2.0.0",
+    "hash": "sha256:b0d660b7c4de2e1a628d5fb063917258089c57a46f2155eab7b0764c29f16163"
   }
 }

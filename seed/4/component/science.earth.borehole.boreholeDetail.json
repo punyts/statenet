@@ -13,163 +13,181 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.boreholes.qrn1.name",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.boreholes.qrn1.name"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Borehole",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.boreholes.qrn1",
-            "items": {
-              "lat": {
-                "_term": "Latitude",
-                "field": "lat"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Borehole"
               },
-              "lng": {
-                "_term": "Longitude",
-                "field": "lng"
-              },
-              "groundLevel": {
-                "_term": "Ground level (m)",
-                "field": "groundLevel"
-              },
-              "totalDepth": {
-                "_term": "Total depth (m)",
-                "field": "totalDepth"
-              },
-              "loggedThickness": {
-                "_term": "Logged (m)",
-                "field": "loggedThickness"
-              },
-              "method": {
-                "_term": "Method",
-                "field": "method",
-                "options": {
-                  "rotary": {
-                    "_label": "Rotary"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.boreholes.qrn1",
+                "items": {
+                  "lat": {
+                    "_term": "Latitude",
+                    "field": "lat"
                   },
-                  "cableTool": {
-                    "_label": "Cable tool"
+                  "lng": {
+                    "_term": "Longitude",
+                    "field": "lng"
                   },
-                  "auger": {
-                    "_label": "Auger"
+                  "groundLevel": {
+                    "_term": "Ground level (m)",
+                    "field": "groundLevel"
                   },
-                  "sonic": {
-                    "_label": "Sonic"
+                  "totalDepth": {
+                    "_term": "Total depth (m)",
+                    "field": "totalDepth"
                   },
-                  "diamondCore": {
-                    "_label": "Diamond core"
-                  }
-                }
-              },
-              "drilledBy": {
-                "_term": "Drilled by",
-                "field": "drilledBy"
-              },
-              "startedOn": {
-                "_term": "Started",
-                "field": "startedOn"
-              },
-              "completedOn": {
-                "_term": "Completed",
-                "field": "completedOn"
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "planned": {
-                    "_label": "Planned"
+                  "loggedThickness": {
+                    "_term": "Logged (m)",
+                    "field": "loggedThickness"
                   },
-                  "drilling": {
-                    "_label": "Drilling"
+                  "method": {
+                    "_term": "Method",
+                    "field": "method",
+                    "options": {
+                      "rotary": {
+                        "_label": "Rotary"
+                      },
+                      "cableTool": {
+                        "_label": "Cable tool"
+                      },
+                      "auger": {
+                        "_label": "Auger"
+                      },
+                      "sonic": {
+                        "_label": "Sonic"
+                      },
+                      "diamondCore": {
+                        "_label": "Diamond core"
+                      }
+                    }
                   },
-                  "completed": {
-                    "_label": "Completed"
+                  "drilledBy": {
+                    "_term": "Drilled by",
+                    "field": "drilledBy"
                   },
-                  "abandoned": {
-                    "_label": "Abandoned"
+                  "startedOn": {
+                    "_term": "Started",
+                    "field": "startedOn"
+                  },
+                  "completedOn": {
+                    "_term": "Completed",
+                    "field": "completedOn"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "planned": {
+                        "_label": "Planned"
+                      },
+                      "drilling": {
+                        "_label": "Drilling"
+                      },
+                      "completed": {
+                        "_label": "Completed"
+                      },
+                      "abandoned": {
+                        "_label": "Abandoned"
+                      }
+                    }
                   }
                 }
               }
             }
-          }
-        }
-      },
-      "tabs": {
-        "component": "tabs",
-        "placement": {
-          "span": 2
-        },
-        "active": "log",
-        "children": {
-          "log": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.logIntervals",
-            "columns": {
-              "fromDepth": {
-                "_title": "From (m)",
-                "field": "fromDepth",
-                "minWidth": "7.5rem",
-                "align": "end"
-              },
-              "toDepth": {
-                "_title": "To (m)",
-                "field": "toDepth",
-                "align": "end"
-              },
-              "lithology": {
-                "_title": "Lithology",
-                "field": "lithology",
-                "options": {
-                  "topsoil": {
-                    "_label": "Topsoil"
+          },
+          "tabs": {
+            "component": "tabs",
+            "placement": {
+              "span": 2
+            },
+            "active": "log",
+            "children": {
+              "log": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.logIntervals",
+                "columns": {
+                  "fromDepth": {
+                    "_title": "From (m)",
+                    "field": "fromDepth",
+                    "minWidth": "7.5rem",
+                    "align": "end"
                   },
-                  "clay": {
-                    "_label": "Clay"
+                  "toDepth": {
+                    "_title": "To (m)",
+                    "field": "toDepth",
+                    "align": "end"
                   },
-                  "silt": {
-                    "_label": "Silt"
-                  },
-                  "sand": {
-                    "_label": "Sand"
-                  },
-                  "gravel": {
-                    "_label": "Gravel"
-                  },
-                  "till": {
-                    "_label": "Glacial till"
-                  },
-                  "mudstone": {
-                    "_label": "Mudstone"
-                  },
-                  "sandstone": {
-                    "_label": "Sandstone"
-                  },
-                  "limestone": {
-                    "_label": "Limestone"
-                  },
-                  "granite": {
-                    "_label": "Granite"
+                  "lithology": {
+                    "_title": "Lithology",
+                    "field": "lithology",
+                    "options": {
+                      "topsoil": {
+                        "_label": "Topsoil"
+                      },
+                      "clay": {
+                        "_label": "Clay"
+                      },
+                      "silt": {
+                        "_label": "Silt"
+                      },
+                      "sand": {
+                        "_label": "Sand"
+                      },
+                      "gravel": {
+                        "_label": "Gravel"
+                      },
+                      "till": {
+                        "_label": "Glacial till"
+                      },
+                      "mudstone": {
+                        "_label": "Mudstone"
+                      },
+                      "sandstone": {
+                        "_label": "Sandstone"
+                      },
+                      "limestone": {
+                        "_label": "Limestone"
+                      },
+                      "granite": {
+                        "_label": "Granite"
+                      }
+                    }
                   }
+                },
+                "where": {
+                  "borehole": "qrn1"
+                },
+                "placement": {
+                  "_tab": "Log"
                 }
               }
-            },
-            "where": {
-              "borehole": "qrn1"
-            },
-            "placement": {
-              "_tab": "Log"
             }
           }
         }
@@ -178,7 +196,7 @@
   },
   "slots": {
     "tabs": {
-      "path": "children.tabs.children",
+      "path": "children.body.children.tabs.children",
       "description": "More tabs: cores, water levels"
     }
   },
@@ -187,13 +205,13 @@
       "type": "path",
       "default": "$.data.boreholes.qrn1",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The borehole shown"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:dbdf4efddcf3987df5162c46f729eb29a333ebdd718c7ee0f7fd784b9b5da2ae"
+    "version": "2.0.0",
+    "hash": "sha256:3f62288ba8ac116d1313c3667723aadbbdf605c30f1184320abc485d6b1bcc8a"
   }
 }

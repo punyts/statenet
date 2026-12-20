@@ -13,103 +13,125 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.workOrders.wo3.vendorName",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "order": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.workOrders.wo3.vendorName"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Work order",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.workOrders.wo3",
-            "items": {
-              "vendorName": {
-                "_term": "Vendor",
-                "field": "vendorName"
+          "order": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Work order"
               },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "open": {
-                    "_label": "Open"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.workOrders.wo3",
+                "items": {
+                  "vendorName": {
+                    "_term": "Vendor",
+                    "field": "vendorName"
                   },
-                  "assigned": {
-                    "_label": "Assigned"
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "open": {
+                        "_label": "Open"
+                      },
+                      "assigned": {
+                        "_label": "Assigned"
+                      },
+                      "inProgress": {
+                        "_label": "In progress"
+                      },
+                      "completed": {
+                        "_label": "Completed"
+                      },
+                      "cancelled": {
+                        "_label": "Cancelled"
+                      }
+                    }
                   },
-                  "inProgress": {
-                    "_label": "In progress"
+                  "scheduledOn": {
+                    "_term": "Scheduled",
+                    "field": "scheduledOn"
                   },
-                  "completed": {
-                    "_label": "Completed"
+                  "estimate": {
+                    "_term": "Estimate",
+                    "field": "estimate",
+                    "format": "currency"
                   },
-                  "cancelled": {
-                    "_label": "Cancelled"
+                  "cost": {
+                    "_term": "Cost",
+                    "field": "cost",
+                    "format": "currency"
                   }
                 }
-              },
-              "scheduledOn": {
-                "_term": "Scheduled",
-                "field": "scheduledOn"
-              },
-              "estimate": {
-                "_term": "Estimate",
-                "field": "estimate",
-                "format": "currency"
-              },
-              "cost": {
-                "_term": "Cost",
-                "field": "cost",
-                "format": "currency"
               }
             }
-          }
-        }
-      },
-      "visits": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Visits",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.vendorVisits",
-            "columns": {
-              "technician": {
-                "_title": "Technician",
-                "field": "technician",
-                "minWidth": "7.5rem"
-              },
-              "arrivedAt": {
-                "_title": "Arrived",
-                "field": "arrivedAt"
-              },
-              "leftAt": {
-                "_title": "Left",
-                "field": "leftAt",
-                "hideBelow": "sm"
-              },
-              "note": {
-                "_title": "Note",
-                "field": "note",
-                "hideBelow": "sm"
-              }
+          },
+          "visits": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
-            "where": {
-              "workOrder": "wo3"
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Visits"
+              },
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.vendorVisits",
+                "columns": {
+                  "technician": {
+                    "_title": "Technician",
+                    "field": "technician",
+                    "minWidth": "7.5rem"
+                  },
+                  "arrivedAt": {
+                    "_title": "Arrived",
+                    "field": "arrivedAt"
+                  },
+                  "leftAt": {
+                    "_title": "Left",
+                    "field": "leftAt",
+                    "hideBelow": "sm"
+                  },
+                  "note": {
+                    "_title": "Note",
+                    "field": "note",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "workOrder": "wo3"
+                }
+              }
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -120,13 +142,13 @@
       "type": "path",
       "default": "$.data.workOrders.wo3",
       "paths": [
-        "children.order.children.terms.<-record"
+        "children.body.children.order.children.terms.<-record"
       ],
       "description": "The work order shown"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:485f2724e1abd4a06a9509b819601e301a16a1a5f1d82e62b0f94110076f35bb"
+    "version": "2.0.0",
+    "hash": "sha256:4ac538c34561eab4d6cf92024d9f0d10c2f23f269a451c2c613b5c613d11016e"
   }
 }

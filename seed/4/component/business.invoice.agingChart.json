@@ -13,60 +13,78 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Aging",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "chart": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Aging"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
           "chart": {
-            "component": "chart",
-            "type": "bar",
-            "x": "bucket",
-            "legend": "none",
-            "format": "currency",
-            "currency": "USD",
-            "<-records": "$.data.aging",
-            "series": {
-              "amount": {
-                "field": "amount",
-                "_label": "Owed"
-              }
-            },
-            "_title": "Owed by age"
-          }
-        },
-        "placement": {
-          "span": 2
-        }
-      },
-      "table": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "By age",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.aging",
-            "columns": {
-              "bucket": {
-                "_title": "Age",
-                "field": "bucket"
-              },
-              "amount": {
-                "_title": "Owed",
-                "field": "amount",
-                "align": "end",
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "bar",
+                "x": "bucket",
+                "legend": "none",
                 "format": "currency",
                 "currency": "USD",
-                "total": "sum"
+                "<-records": "$.data.aging",
+                "series": {
+                  "amount": {
+                    "field": "amount",
+                    "_label": "Owed"
+                  }
+                },
+                "_title": "Owed by age"
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          },
+          "table": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "By age"
+              },
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.aging",
+                "columns": {
+                  "bucket": {
+                    "_title": "Age",
+                    "field": "bucket"
+                  },
+                  "amount": {
+                    "_title": "Owed",
+                    "field": "amount",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD",
+                    "total": "sum"
+                  }
+                }
               }
             }
           }
@@ -80,7 +98,7 @@
       "type": "string",
       "default": "Aging",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -88,14 +106,14 @@
       "type": "path",
       "default": "$.data.aging",
       "paths": [
-        "children.chart.children.chart.<-records",
-        "children.table.children.table.<-items"
+        "children.body.children.chart.children.chart.<-records",
+        "children.body.children.table.children.table.<-items"
       ],
       "description": "What is owed per aging bucket"
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:6a2a30de2a393c31586279c45ea986305a95e365cb2a0fafdcdc84f0e487b182"
+    "version": "2.0.0",
+    "hash": "sha256:cef48ab43bcccdb6f15354f89cba9f1d64b11e15993a3f6a2c07b1d2d0f16c87"
   }
 }

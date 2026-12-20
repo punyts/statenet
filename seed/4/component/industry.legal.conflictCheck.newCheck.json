@@ -13,107 +13,121 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "New conflict check",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "steps": {
-        "component": "stepper",
-        "orientation": "vertical",
-        "active": "parties",
-        "completed": [
-          "matter"
-        ],
-        "steps": {
-          "matter": {
-            "_label": "Matter"
-          },
-          "parties": {
-            "_label": "Parties"
-          },
-          "search": {
-            "_label": "Search"
-          },
-          "decide": {
-            "_label": "Decide"
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "New conflict check"
       },
-      "form": {
-        "component": "form",
-        "placement": {
-          "span": 2
-        },
+      "body": {
+        "component": "panel",
+        "padding": "none",
         "layout": {
           "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
-          "gap": "md"
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
         },
         "children": {
-          "client": {
-            "component": "textField",
-            "_label": "Prospective client",
-            "required": true
+          "steps": {
+            "component": "stepper",
+            "orientation": "vertical",
+            "active": "parties",
+            "completed": [
+              "matter"
+            ],
+            "steps": {
+              "matter": {
+                "_label": "Matter"
+              },
+              "parties": {
+                "_label": "Parties"
+              },
+              "search": {
+                "_label": "Search"
+              },
+              "decide": {
+                "_label": "Decide"
+              }
+            }
           },
-          "adverse": {
-            "component": "textField",
-            "_label": "Adverse parties"
-          },
-          "related": {
-            "component": "textareaField",
+          "form": {
+            "component": "form",
             "placement": {
               "span": 2
             },
-            "_label": "Related people and companies",
-            "rows": 3,
-            "_placeholder": "One name per line"
-          },
-          "practice": {
-            "component": "selectField",
-            "_label": "Practice area",
-            "options": {
-              "litigation": {
-                "_label": "Litigation"
-              },
-              "corporate": {
-                "_label": "Corporate"
-              },
-              "employment": {
-                "_label": "Employment"
-              },
-              "realEstate": {
-                "_label": "Real estate"
-              },
-              "intellectualProperty": {
-                "_label": "Intellectual property"
-              },
-              "family": {
-                "_label": "Family"
-              }
-            }
-          }
-        },
-        "actions": {
-          "component": "toolbar",
-          "align": "end",
-          "children": {
-            "cancel": {
-              "component": "button",
-              "variant": "ghost",
-              "_title": "Cancel"
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
             },
-            "ok": {
-              "component": "button",
-              "_title": "Run search",
-              "on": {
-                "press": {
-                  "command": "submit",
-                  "target": "$parent"
+            "children": {
+              "client": {
+                "component": "textField",
+                "_label": "Prospective client",
+                "required": true
+              },
+              "adverse": {
+                "component": "textField",
+                "_label": "Adverse parties"
+              },
+              "related": {
+                "component": "textareaField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Related people and companies",
+                "rows": 3,
+                "_placeholder": "One name per line"
+              },
+              "practice": {
+                "component": "selectField",
+                "_label": "Practice area",
+                "options": {
+                  "litigation": {
+                    "_label": "Litigation"
+                  },
+                  "corporate": {
+                    "_label": "Corporate"
+                  },
+                  "employment": {
+                    "_label": "Employment"
+                  },
+                  "realEstate": {
+                    "_label": "Real estate"
+                  },
+                  "intellectualProperty": {
+                    "_label": "Intellectual property"
+                  },
+                  "family": {
+                    "_label": "Family"
+                  }
+                }
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Run search",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
                 }
               }
             }
@@ -128,13 +142,13 @@
       "type": "string",
       "default": "New conflict check",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:af89e0632aa2016aad45511f4b2bac0897410a6296a0ff9bb31bfbaa07e4201a"
+    "version": "2.0.0",
+    "hash": "sha256:031fbc6c557e8e3971359e53fda852a5cc2ed99d25faa2d8f543d726051270a8"
   }
 }

@@ -13,92 +13,114 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Close till",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "session": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Close till"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Session",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.tillSessions.bk1204",
-            "items": {
-              "cashierName": {
-                "_term": "Cashier",
-                "field": "cashierName"
+          "session": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Session"
               },
-              "openedAt": {
-                "_term": "Opened",
-                "field": "openedAt",
-                "format": "dateTime"
-              },
-              "openingFloat": {
-                "_term": "Float",
-                "field": "openingFloat",
-                "format": "currency",
-                "currency": "USD"
-              },
-              "cashTaken": {
-                "_term": "Cash taken",
-                "field": "cashTaken",
-                "format": "currency",
-                "currency": "USD"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.tillSessions.bk1204",
+                "items": {
+                  "cashierName": {
+                    "_term": "Cashier",
+                    "field": "cashierName"
+                  },
+                  "openedAt": {
+                    "_term": "Opened",
+                    "field": "openedAt",
+                    "format": "dateTime"
+                  },
+                  "openingFloat": {
+                    "_term": "Float",
+                    "field": "openingFloat",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "cashTaken": {
+                    "_term": "Cash taken",
+                    "field": "cashTaken",
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
               }
             }
-          }
-        }
-      },
-      "count": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Count",
-        "children": {
-          "form": {
-            "component": "form",
-            "children": {
-              "counted": {
-                "component": "numberField",
-                "_label": "Counted cash",
-                "<-value": "$.data.tillSessions.bk1204.countedCash"
-              },
-              "note": {
-                "component": "textareaField",
-                "_label": "Note",
-                "rows": 3
-              }
+          },
+          "count": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
-            "actions": {
-              "component": "toolbar",
-              "align": "end",
-              "children": {
-                "cancel": {
-                  "component": "button",
-                  "variant": "ghost",
-                  "_title": "Cancel"
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Count"
+              },
+              "form": {
+                "component": "form",
+                "children": {
+                  "counted": {
+                    "component": "numberField",
+                    "_label": "Counted cash",
+                    "<-value": "$.data.tillSessions.bk1204.countedCash"
+                  },
+                  "note": {
+                    "component": "textareaField",
+                    "_label": "Note",
+                    "rows": 3
+                  }
                 },
-                "ok": {
-                  "component": "button",
-                  "_title": "Close till",
-                  "on": {
-                    "press": {
-                      "command": "submit",
-                      "target": "$parent"
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "cancel": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Cancel"
+                    },
+                    "ok": {
+                      "component": "button",
+                      "_title": "Close till",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
                     }
                   }
                 }
               }
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -109,7 +131,7 @@
       "type": "string",
       "default": "Close till",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -117,13 +139,13 @@
       "type": "path",
       "default": "$.data.tillSessions.bk1204",
       "paths": [
-        "children.session.children.terms.<-record"
+        "children.body.children.session.children.terms.<-record"
       ],
       "description": "The till session closed"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:f76232d683fda9b2c2316a9e841bda8bef4643b6939d6c0691aa5e9763e3907c"
+    "version": "2.0.0",
+    "hash": "sha256:18775e91289eee1fb3fa7cf0633049aebf25b3535253b85fdfe4da33c8d87a81"
   }
 }

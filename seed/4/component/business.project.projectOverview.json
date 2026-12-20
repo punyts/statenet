@@ -13,159 +13,189 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.projects.web.name",
     "layout": {
-      "type": "grid",
-      "cols": 2,
-      "collapseBelow": "sm",
+      "type": "column",
       "gap": "md"
     },
     "children": {
-      "facts": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.projects.web.name"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Facts",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
         "children": {
-          "progress": {
-            "component": "progress",
-            "_label": "Progress",
-            "showValue": true,
-            "<-value": "$.data.projects.web.progress"
+          "facts": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Facts"
+              },
+              "progress": {
+                "component": "progress",
+                "_label": "Progress",
+                "showValue": true,
+                "<-value": "$.data.projects.web.progress"
+              },
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.projects.web",
+                "items": {
+                  "sponsorName": {
+                    "_term": "Sponsor",
+                    "field": "sponsorName"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "proposed": {
+                        "_label": "Proposed"
+                      },
+                      "approved": {
+                        "_label": "Approved"
+                      },
+                      "active": {
+                        "_label": "Active"
+                      },
+                      "onHold": {
+                        "_label": "On hold"
+                      },
+                      "closed": {
+                        "_label": "Closed"
+                      }
+                    }
+                  },
+                  "health": {
+                    "_term": "Health",
+                    "field": "health",
+                    "options": {
+                      "onTrack": {
+                        "_label": "On track"
+                      },
+                      "atRisk": {
+                        "_label": "At risk"
+                      },
+                      "offTrack": {
+                        "_label": "Off track"
+                      }
+                    }
+                  },
+                  "budgetAmount": {
+                    "_term": "Budget",
+                    "field": "budgetAmount",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "spent": {
+                    "_term": "Spent",
+                    "field": "spent",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "thruDate": {
+                    "_term": "Ends",
+                    "field": "thruDate"
+                  }
+                }
+              }
+            }
           },
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.projects.web",
-            "items": {
-              "sponsorName": {
-                "_term": "Sponsor",
-                "field": "sponsorName"
+          "milestones": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Milestones"
               },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "proposed": {
-                    "_label": "Proposed"
-                  },
-                  "approved": {
-                    "_label": "Approved"
-                  },
-                  "active": {
-                    "_label": "Active"
-                  },
-                  "onHold": {
-                    "_label": "On hold"
-                  },
-                  "closed": {
-                    "_label": "Closed"
-                  }
-                }
-              },
-              "health": {
-                "_term": "Health",
-                "field": "health",
-                "options": {
-                  "onTrack": {
-                    "_label": "On track"
-                  },
-                  "atRisk": {
-                    "_label": "At risk"
-                  },
-                  "offTrack": {
-                    "_label": "Off track"
-                  }
-                }
-              },
-              "budgetAmount": {
-                "_term": "Budget",
-                "field": "budgetAmount",
-                "format": "currency",
-                "currency": "USD"
-              },
-              "spent": {
-                "_term": "Spent",
-                "field": "spent",
-                "format": "currency",
-                "currency": "USD"
-              },
-              "thruDate": {
-                "_term": "Ends",
-                "field": "thruDate"
+              "timeline": {
+                "component": "timeline",
+                "<-entries": "$.data.milestones"
               }
             }
-          }
-        }
-      },
-      "milestones": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Milestones",
-        "children": {
-          "timeline": {
-            "component": "timeline",
-            "<-entries": "$.data.milestones"
-          }
-        }
-      },
-      "team": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Team",
-        "children": {
-          "list": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.projectMembers",
-            "where": {
-              "project": "web"
-            },
-            "columns": {
-              "name": {
-                "_title": "Name",
-                "field": "name"
+          },
+          "team": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Team"
               },
-              "role": {
-                "_title": "Role",
-                "field": "role"
+              "list": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.projectMembers",
+                "where": {
+                  "project": "web"
+                },
+                "columns": {
+                  "name": {
+                    "_title": "Name",
+                    "field": "name"
+                  },
+                  "role": {
+                    "_title": "Role",
+                    "field": "role"
+                  }
+                }
               }
             }
-          }
-        }
-      },
-      "critical": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Critical path",
-        "children": {
-          "list": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.workEfforts",
-            "where": {
-              "critical": true
-            },
-            "columns": {
-              "name": {
-                "_title": "Work",
-                "field": "name",
-                "minWidth": "8.75rem"
+          },
+          "critical": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Critical path"
               },
-              "duration": {
-                "_title": "Days",
-                "field": "duration",
-                "align": "end",
-                "format": "number",
-                "total": "sum"
-              },
-              "assigneeName": {
-                "_title": "Assignee",
-                "field": "assigneeName",
-                "hideBelow": "sm"
-              },
-              "plannedEnd": {
-                "_title": "Ends",
-                "field": "plannedEnd",
-                "hideBelow": "sm"
+              "list": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.workEfforts",
+                "where": {
+                  "critical": true
+                },
+                "columns": {
+                  "name": {
+                    "_title": "Work",
+                    "field": "name",
+                    "minWidth": "8.75rem"
+                  },
+                  "duration": {
+                    "_title": "Days",
+                    "field": "duration",
+                    "align": "end",
+                    "format": "number",
+                    "total": "sum"
+                  },
+                  "assigneeName": {
+                    "_title": "Assignee",
+                    "field": "assigneeName",
+                    "hideBelow": "sm"
+                  },
+                  "plannedEnd": {
+                    "_title": "Ends",
+                    "field": "plannedEnd",
+                    "hideBelow": "sm"
+                  }
+                }
               }
             }
           }
@@ -179,7 +209,7 @@
       "type": "path",
       "default": "$.data.projects.web",
       "paths": [
-        "children.facts.children.terms.<-record"
+        "children.body.children.facts.children.terms.<-record"
       ],
       "description": "The project shown"
     },
@@ -187,7 +217,7 @@
       "type": "path",
       "default": "$.data.milestones",
       "paths": [
-        "children.milestones.children.timeline.<-entries"
+        "children.body.children.milestones.children.timeline.<-entries"
       ],
       "description": "Its milestones"
     },
@@ -195,13 +225,13 @@
       "type": "path",
       "default": "$.data.workEfforts",
       "paths": [
-        "children.critical.children.list.<-items"
+        "children.body.children.critical.children.list.<-items"
       ],
       "description": "The work of the project; the critical path lists the work marked critical"
     }
   },
   "@version": {
-    "version": "2.2.0",
-    "hash": "sha256:b683d8560596e25db7d198cbf77ee1c5bbe9404043b13ea76df8f994130d3728"
+    "version": "3.0.0",
+    "hash": "sha256:0cac0ef2bed873bc5d9de755826766a25fc2c6c67264e0ce967bd845d80e6657"
   }
 }

@@ -13,144 +13,166 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.nights.n1201.title",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Night",
-        "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.nights.n1201",
-            "items": {
-              "date": {
-                "_term": "Night of",
-                "field": "date"
-              },
-              "telescopeName": {
-                "_term": "Telescope",
-                "field": "telescopeName"
-              },
-              "observer": {
-                "_term": "Observer",
-                "field": "observer"
-              },
-              "weather": {
-                "_term": "Weather",
-                "field": "weather"
-              },
-              "moonIllumination": {
-                "_term": "Moon %",
-                "field": "moonIllumination"
-              },
-              "hoursOpen": {
-                "_term": "Hours open",
-                "field": "hoursOpen"
-              },
-              "exposureTime": {
-                "_term": "Exposure time (s)",
-                "field": "exposureTime",
-                "format": "number"
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "scheduled": {
-                    "_label": "Scheduled"
-                  },
-                  "observing": {
-                    "_label": "Observing"
-                  },
-                  "completed": {
-                    "_label": "Completed"
-                  },
-                  "weatheredOut": {
-                    "_label": "Weathered out"
-                  }
-                }
-              }
-            }
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.nights.n1201.title"
       },
-      "frames": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Exposures",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.exposures",
-            "columns": {
-              "targetName": {
-                "_title": "Target",
-                "field": "targetName",
-                "minWidth": "7.5rem"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Night"
               },
-              "band": {
-                "_title": "Band",
-                "field": "band",
-                "options": {
-                  "sdssR": {
-                    "_label": "r"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.nights.n1201",
+                "items": {
+                  "date": {
+                    "_term": "Night of",
+                    "field": "date"
                   },
-                  "sdssI": {
-                    "_label": "i"
+                  "telescopeName": {
+                    "_term": "Telescope",
+                    "field": "telescopeName"
                   },
-                  "halpha": {
-                    "_label": "H-alpha"
-                  }
-                }
-              },
-              "exposureTime": {
-                "_title": "Exp (s)",
-                "field": "exposureTime",
-                "align": "end"
-              },
-              "seeing": {
-                "_title": "Seeing",
-                "field": "seeing",
-                "align": "end"
-              },
-              "quality": {
-                "_title": "Quality",
-                "field": "quality",
-                "hideBelow": "sm",
-                "options": {
-                  "unchecked": {
-                    "_label": "Unchecked"
+                  "observer": {
+                    "_term": "Observer",
+                    "field": "observer"
                   },
-                  "good": {
-                    "_label": "Good"
+                  "weather": {
+                    "_term": "Weather",
+                    "field": "weather"
                   },
-                  "fair": {
-                    "_label": "Fair"
+                  "moonIllumination": {
+                    "_term": "Moon %",
+                    "field": "moonIllumination"
                   },
-                  "poor": {
-                    "_label": "Poor"
+                  "hoursOpen": {
+                    "_term": "Hours open",
+                    "field": "hoursOpen"
                   },
-                  "rejected": {
-                    "_label": "Rejected"
+                  "exposureTime": {
+                    "_term": "Exposure time (s)",
+                    "field": "exposureTime",
+                    "format": "number"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "scheduled": {
+                        "_label": "Scheduled"
+                      },
+                      "observing": {
+                        "_label": "Observing"
+                      },
+                      "completed": {
+                        "_label": "Completed"
+                      },
+                      "weatheredOut": {
+                        "_label": "Weathered out"
+                      }
+                    }
                   }
                 }
               }
+            }
+          },
+          "frames": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
-            "where": {
-              "night": "n1201"
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Exposures"
+              },
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.exposures",
+                "columns": {
+                  "targetName": {
+                    "_title": "Target",
+                    "field": "targetName",
+                    "minWidth": "7.5rem"
+                  },
+                  "band": {
+                    "_title": "Band",
+                    "field": "band",
+                    "options": {
+                      "sdssR": {
+                        "_label": "r"
+                      },
+                      "sdssI": {
+                        "_label": "i"
+                      },
+                      "halpha": {
+                        "_label": "H-alpha"
+                      }
+                    }
+                  },
+                  "exposureTime": {
+                    "_title": "Exp (s)",
+                    "field": "exposureTime",
+                    "align": "end"
+                  },
+                  "seeing": {
+                    "_title": "Seeing",
+                    "field": "seeing",
+                    "align": "end"
+                  },
+                  "quality": {
+                    "_title": "Quality",
+                    "field": "quality",
+                    "hideBelow": "sm",
+                    "options": {
+                      "unchecked": {
+                        "_label": "Unchecked"
+                      },
+                      "good": {
+                        "_label": "Good"
+                      },
+                      "fair": {
+                        "_label": "Fair"
+                      },
+                      "poor": {
+                        "_label": "Poor"
+                      },
+                      "rejected": {
+                        "_label": "Rejected"
+                      }
+                    }
+                  }
+                },
+                "where": {
+                  "night": "n1201"
+                }
+              }
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -161,13 +183,13 @@
       "type": "path",
       "default": "$.data.nights.n1201",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The night shown"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:409033aa75699c6cbbbca08c3ed5b6bb5a38410f0168f220e6ead9963ced4249"
+    "version": "2.0.0",
+    "hash": "sha256:1f3dc1e5bfd84ec05b32531933f9c27ad9ceaf9e50a1de60833efbbedfd1e116"
   }
 }

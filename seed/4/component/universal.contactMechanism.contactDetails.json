@@ -13,42 +13,56 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Contact",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "card": {
-        "component": "universal.contactMechanism.contactCard",
-        "placement": {
-          "span": 1
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Contact"
       },
-      "all": {
-        "component": "table",
-        "stackBelow": "sm",
-        "placement": {
-          "span": 2
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
         },
-        "<-items": "$.data.contactMechanisms",
-        "columns": {
-          "label": {
-            "_title": "Label",
-            "field": "label",
-            "sortable": true
+        "children": {
+          "card": {
+            "component": "universal.contactMechanism.contactCard",
+            "placement": {
+              "span": 1
+            }
           },
-          "subtype": {
-            "_title": "Kind",
-            "field": "subtype",
-            "sortable": true
-          },
-          "formatted": {
-            "_title": "Detail",
-            "field": "formatted",
-            "sortable": true
+          "all": {
+            "component": "table",
+            "stackBelow": "sm",
+            "placement": {
+              "span": 2
+            },
+            "<-items": "$.data.contactMechanisms",
+            "columns": {
+              "label": {
+                "_title": "Label",
+                "field": "label",
+                "sortable": true
+              },
+              "subtype": {
+                "_title": "Kind",
+                "field": "subtype",
+                "sortable": true
+              },
+              "formatted": {
+                "_title": "Detail",
+                "field": "formatted",
+                "sortable": true
+              }
+            }
           }
         }
       }
@@ -60,7 +74,7 @@
       "type": "string",
       "default": "Contact",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -68,13 +82,13 @@
       "type": "path",
       "default": "$.data.contactMechanisms",
       "paths": [
-        "children.all.<-items"
+        "children.body.children.all.<-items"
       ],
       "description": "The contact details"
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:f56858459811d0b2ce18a5e44444b876f0e5493a56ff622e9217a8747de7a558"
+    "version": "2.0.0",
+    "hash": "sha256:b037522d0f2906fe9690297270775d676067f3211ed2020b66439048052064ee"
   }
 }

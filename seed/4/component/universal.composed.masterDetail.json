@@ -29,27 +29,37 @@
         "placement": {
           "span": 2
         },
-        "_title": "Details",
-        "actions": {
-          "component": "button",
-          "variant": "outline",
-          "_title": "Edit",
-          "on": {
-            "press": [
-              {
-                "command": "set",
-                "target": "#masterDetail.children.detail.children.view.hidden",
-                "value": true
-              },
-              {
-                "command": "set",
-                "target": "#masterDetail.children.detail.children.form.hidden",
-                "value": false
-              }
-            ]
-          }
-        },
         "children": {
+          "header": {
+            "component": "toolbar",
+            "align": "between",
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Details"
+              },
+              "actions": {
+                "component": "button",
+                "variant": "outline",
+                "_title": "Edit",
+                "on": {
+                  "press": [
+                    {
+                      "command": "set",
+                      "target": "#masterDetail.children.detail.children.view.hidden",
+                      "value": true
+                    },
+                    {
+                      "command": "set",
+                      "target": "#masterDetail.children.detail.children.form.hidden",
+                      "value": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
           "view": {
             "component": "descriptionList",
             "<-record": "#masterDetail.children.list.current",
@@ -135,7 +145,7 @@
     "show a list and the selected item side by side"
   ],
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:de8550188fd5a760759e95bde4c995f1474b2df536b73177e2821f92dc01564c"
+    "version": "2.0.0",
+    "hash": "sha256:b939b88c80ea241b38408f8c9278c4d18991a5c843045221b0834fd4ffeddde9"
   }
 }

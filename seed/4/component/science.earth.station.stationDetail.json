@@ -13,287 +13,305 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.stations.caton.name",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.stations.caton.name"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Station",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.stations.caton",
-            "items": {
-              "code": {
-                "_term": "Code",
-                "field": "code"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Station"
               },
-              "kind": {
-                "_term": "Kind",
-                "field": "kind",
-                "options": {
-                  "weather": {
-                    "_label": "Weather station"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.stations.caton",
+                "items": {
+                  "code": {
+                    "_term": "Code",
+                    "field": "code"
                   },
-                  "riverGauge": {
-                    "_label": "River gauge"
+                  "kind": {
+                    "_term": "Kind",
+                    "field": "kind",
+                    "options": {
+                      "weather": {
+                        "_label": "Weather station"
+                      },
+                      "riverGauge": {
+                        "_label": "River gauge"
+                      },
+                      "groundwater": {
+                        "_label": "Groundwater well"
+                      },
+                      "waterQuality": {
+                        "_label": "Water quality sonde"
+                      },
+                      "seismic": {
+                        "_label": "Seismometer"
+                      }
+                    }
                   },
-                  "groundwater": {
-                    "_label": "Groundwater well"
+                  "elevation": {
+                    "_term": "Elevation (m)",
+                    "field": "elevation"
                   },
-                  "waterQuality": {
-                    "_label": "Water quality sonde"
+                  "lat": {
+                    "_term": "Latitude",
+                    "field": "lat"
                   },
-                  "seismic": {
-                    "_label": "Seismometer"
-                  }
-                }
-              },
-              "elevation": {
-                "_term": "Elevation (m)",
-                "field": "elevation"
-              },
-              "lat": {
-                "_term": "Latitude",
-                "field": "lat"
-              },
-              "lng": {
-                "_term": "Longitude",
-                "field": "lng"
-              },
-              "operatorName": {
-                "_term": "Operator",
-                "field": "operatorName"
-              },
-              "installedOn": {
-                "_term": "Installed",
-                "field": "installedOn"
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "planned": {
-                    "_label": "Planned"
+                  "lng": {
+                    "_term": "Longitude",
+                    "field": "lng"
                   },
-                  "active": {
-                    "_label": "Active"
+                  "operatorName": {
+                    "_term": "Operator",
+                    "field": "operatorName"
                   },
-                  "suspended": {
-                    "_label": "Suspended"
+                  "installedOn": {
+                    "_term": "Installed",
+                    "field": "installedOn"
                   },
-                  "decommissioned": {
-                    "_label": "Decommissioned"
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "planned": {
+                        "_label": "Planned"
+                      },
+                      "active": {
+                        "_label": "Active"
+                      },
+                      "suspended": {
+                        "_label": "Suspended"
+                      },
+                      "decommissioned": {
+                        "_label": "Decommissioned"
+                      }
+                    }
                   }
                 }
               }
             }
-          }
-        }
-      },
-      "tabs": {
-        "component": "tabs",
-        "placement": {
-          "span": 2
-        },
-        "active": "readings",
-        "children": {
-          "readings": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.stationReadings",
-            "columns": {
-              "observedAt": {
-                "_title": "Observed at",
-                "field": "observedAt",
-                "minWidth": "7.5rem"
-              },
-              "property": {
-                "_title": "Property",
-                "field": "property",
-                "options": {
-                  "temperature": {
-                    "_label": "Temperature"
+          },
+          "tabs": {
+            "component": "tabs",
+            "placement": {
+              "span": 2
+            },
+            "active": "readings",
+            "children": {
+              "readings": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.stationReadings",
+                "columns": {
+                  "observedAt": {
+                    "_title": "Observed at",
+                    "field": "observedAt",
+                    "minWidth": "7.5rem"
                   },
-                  "waterTemperature": {
-                    "_label": "Water temperature"
+                  "property": {
+                    "_title": "Property",
+                    "field": "property",
+                    "options": {
+                      "temperature": {
+                        "_label": "Temperature"
+                      },
+                      "waterTemperature": {
+                        "_label": "Water temperature"
+                      },
+                      "airTemperature": {
+                        "_label": "Air temperature"
+                      },
+                      "bodyTemperature": {
+                        "_label": "Body temperature"
+                      },
+                      "concentration": {
+                        "_label": "Concentration"
+                      },
+                      "dissolvedOxygen": {
+                        "_label": "Dissolved oxygen"
+                      },
+                      "nitrate": {
+                        "_label": "Nitrate"
+                      },
+                      "bloodGlucose": {
+                        "_label": "Blood glucose"
+                      },
+                      "dimensionless": {
+                        "_label": "Dimensionless"
+                      },
+                      "ph": {
+                        "_label": "pH"
+                      },
+                      "length": {
+                        "_label": "Length"
+                      },
+                      "depth": {
+                        "_label": "Depth"
+                      },
+                      "bodyHeight": {
+                        "_label": "Body height"
+                      },
+                      "mass": {
+                        "_label": "Mass"
+                      },
+                      "bodyMass": {
+                        "_label": "Body mass"
+                      },
+                      "pressure": {
+                        "_label": "Pressure"
+                      },
+                      "bloodPressure": {
+                        "_label": "Blood pressure"
+                      },
+                      "rate": {
+                        "_label": "Rate"
+                      },
+                      "heartRate": {
+                        "_label": "Heart rate"
+                      },
+                      "respiratoryRate": {
+                        "_label": "Respiratory rate"
+                      },
+                      "count": {
+                        "_label": "Count"
+                      },
+                      "abundance": {
+                        "_label": "Abundance"
+                      },
+                      "category": {
+                        "_label": "Category"
+                      },
+                      "colour": {
+                        "_label": "Colour"
+                      }
+                    }
                   },
-                  "airTemperature": {
-                    "_label": "Air temperature"
+                  "value": {
+                    "_title": "Value",
+                    "field": "value",
+                    "align": "end"
                   },
-                  "bodyTemperature": {
-                    "_label": "Body temperature"
+                  "unit": {
+                    "_title": "Unit",
+                    "field": "unit",
+                    "options": {
+                      "celsius": {
+                        "_label": "°C"
+                      },
+                      "kelvin": {
+                        "_label": "K"
+                      },
+                      "fahrenheit": {
+                        "_label": "°F"
+                      },
+                      "milligramPerLitre": {
+                        "_label": "mg/L"
+                      },
+                      "microgramPerLitre": {
+                        "_label": "µg/L"
+                      },
+                      "millimolePerLitre": {
+                        "_label": "mmol/L"
+                      },
+                      "nanomolePerLitre": {
+                        "_label": "nmol/L"
+                      },
+                      "milligramPerDecilitre": {
+                        "_label": "mg/dL"
+                      },
+                      "ph": {
+                        "_label": "pH"
+                      },
+                      "percent": {
+                        "_label": "%"
+                      },
+                      "unitless": {
+                        "_label": "1"
+                      },
+                      "metre": {
+                        "_label": "m"
+                      },
+                      "centimetre": {
+                        "_label": "cm"
+                      },
+                      "millimetre": {
+                        "_label": "mm"
+                      },
+                      "kilogram": {
+                        "_label": "kg"
+                      },
+                      "gram": {
+                        "_label": "g"
+                      },
+                      "milligram": {
+                        "_label": "mg"
+                      },
+                      "pound": {
+                        "_label": "lb"
+                      },
+                      "millimetreOfMercury": {
+                        "_label": "mmHg"
+                      },
+                      "kilopascal": {
+                        "_label": "kPa"
+                      },
+                      "beatsPerMinute": {
+                        "_label": "bpm"
+                      },
+                      "perMinute": {
+                        "_label": "/min"
+                      }
+                    }
                   },
-                  "concentration": {
-                    "_label": "Concentration"
-                  },
-                  "dissolvedOxygen": {
-                    "_label": "Dissolved oxygen"
-                  },
-                  "nitrate": {
-                    "_label": "Nitrate"
-                  },
-                  "bloodGlucose": {
-                    "_label": "Blood glucose"
-                  },
-                  "dimensionless": {
-                    "_label": "Dimensionless"
-                  },
-                  "ph": {
-                    "_label": "pH"
-                  },
-                  "length": {
-                    "_label": "Length"
-                  },
-                  "depth": {
-                    "_label": "Depth"
-                  },
-                  "bodyHeight": {
-                    "_label": "Body height"
-                  },
-                  "mass": {
-                    "_label": "Mass"
-                  },
-                  "bodyMass": {
-                    "_label": "Body mass"
-                  },
-                  "pressure": {
-                    "_label": "Pressure"
-                  },
-                  "bloodPressure": {
-                    "_label": "Blood pressure"
-                  },
-                  "rate": {
-                    "_label": "Rate"
-                  },
-                  "heartRate": {
-                    "_label": "Heart rate"
-                  },
-                  "respiratoryRate": {
-                    "_label": "Respiratory rate"
-                  },
-                  "count": {
-                    "_label": "Count"
-                  },
-                  "abundance": {
-                    "_label": "Abundance"
-                  },
-                  "category": {
-                    "_label": "Category"
-                  },
-                  "colour": {
-                    "_label": "Colour"
-                  }
-                }
-              },
-              "value": {
-                "_title": "Value",
-                "field": "value",
-                "align": "end"
-              },
-              "unit": {
-                "_title": "Unit",
-                "field": "unit",
-                "options": {
-                  "celsius": {
-                    "_label": "°C"
-                  },
-                  "kelvin": {
-                    "_label": "K"
-                  },
-                  "fahrenheit": {
-                    "_label": "°F"
-                  },
-                  "milligramPerLitre": {
-                    "_label": "mg/L"
-                  },
-                  "microgramPerLitre": {
-                    "_label": "µg/L"
-                  },
-                  "millimolePerLitre": {
-                    "_label": "mmol/L"
-                  },
-                  "nanomolePerLitre": {
-                    "_label": "nmol/L"
-                  },
-                  "milligramPerDecilitre": {
-                    "_label": "mg/dL"
-                  },
-                  "ph": {
-                    "_label": "pH"
-                  },
-                  "percent": {
-                    "_label": "%"
-                  },
-                  "unitless": {
-                    "_label": "1"
-                  },
-                  "metre": {
-                    "_label": "m"
-                  },
-                  "centimetre": {
-                    "_label": "cm"
-                  },
-                  "millimetre": {
-                    "_label": "mm"
-                  },
-                  "kilogram": {
-                    "_label": "kg"
-                  },
-                  "gram": {
-                    "_label": "g"
-                  },
-                  "milligram": {
-                    "_label": "mg"
-                  },
-                  "pound": {
-                    "_label": "lb"
-                  },
-                  "millimetreOfMercury": {
-                    "_label": "mmHg"
-                  },
-                  "kilopascal": {
-                    "_label": "kPa"
-                  },
-                  "beatsPerMinute": {
-                    "_label": "bpm"
-                  },
-                  "perMinute": {
-                    "_label": "/min"
-                  }
-                }
-              },
-              "quality": {
-                "_title": "Quality",
-                "field": "quality",
-                "options": {
-                  "unchecked": {
-                    "_label": "Unchecked"
-                  },
-                  "good": {
-                    "_label": "Good"
-                  },
-                  "suspect": {
-                    "_label": "Suspect"
-                  },
-                  "bad": {
-                    "_label": "Bad"
+                  "quality": {
+                    "_title": "Quality",
+                    "field": "quality",
+                    "options": {
+                      "unchecked": {
+                        "_label": "Unchecked"
+                      },
+                      "good": {
+                        "_label": "Good"
+                      },
+                      "suspect": {
+                        "_label": "Suspect"
+                      },
+                      "bad": {
+                        "_label": "Bad"
+                      }
+                    },
+                    "hideBelow": "sm"
                   }
                 },
-                "hideBelow": "sm"
+                "where": {
+                  "station": "caton"
+                },
+                "placement": {
+                  "_tab": "Readings"
+                }
               }
-            },
-            "where": {
-              "station": "caton"
-            },
-            "placement": {
-              "_tab": "Readings"
             }
           }
         }
@@ -302,7 +320,7 @@
   },
   "slots": {
     "tabs": {
-      "path": "children.tabs.children",
+      "path": "children.body.children.tabs.children",
       "description": "More tabs: instruments, maintenance"
     }
   },
@@ -311,13 +329,13 @@
       "type": "path",
       "default": "$.data.stations.caton",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The station shown"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:43d14517adde6263310c3f5e3ef2264f1e8c415342858672baa393a923701fd4"
+    "version": "2.0.0",
+    "hash": "sha256:2df32be4164231da80c667003c16f6c42c76e2b0f4f0058ae9be2a79967a0339"
   }
 }

@@ -33,152 +33,174 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.stays.hx4410.guestName",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "stay": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.stays.hx4410.guestName"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Stay",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.stays.hx4410",
-                "items": {
-                  "confirmation": {
-                    "_term": "Confirmation",
-                    "field": "confirmation"
+              "stay": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Stay"
                   },
-                  "roomNumber": {
-                    "_term": "Room",
-                    "field": "roomNumber"
-                  },
-                  "arrival": {
-                    "_term": "Arrival",
-                    "field": "arrival",
-                    "format": "date"
-                  },
-                  "departure": {
-                    "_term": "Departure",
-                    "field": "departure",
-                    "format": "date"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "expected": {
-                        "_label": "Expected"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.stays.hx4410",
+                    "items": {
+                      "confirmation": {
+                        "_term": "Confirmation",
+                        "field": "confirmation"
                       },
-                      "inHouse": {
-                        "_label": "In house"
+                      "roomNumber": {
+                        "_term": "Room",
+                        "field": "roomNumber"
                       },
-                      "checkedOut": {
-                        "_label": "Checked out"
+                      "arrival": {
+                        "_term": "Arrival",
+                        "field": "arrival",
+                        "format": "date"
                       },
-                      "noShow": {
-                        "_label": "No show"
+                      "departure": {
+                        "_term": "Departure",
+                        "field": "departure",
+                        "format": "date"
                       },
-                      "cancelled": {
-                        "_label": "Cancelled"
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "expected": {
+                            "_label": "Expected"
+                          },
+                          "inHouse": {
+                            "_label": "In house"
+                          },
+                          "checkedOut": {
+                            "_label": "Checked out"
+                          },
+                          "noShow": {
+                            "_label": "No show"
+                          },
+                          "cancelled": {
+                            "_label": "Cancelled"
+                          }
+                        }
+                      },
+                      "balance": {
+                        "_term": "Balance",
+                        "field": "balance",
+                        "format": "currency",
+                        "currency": "USD"
                       }
                     }
                   },
-                  "balance": {
-                    "_term": "Balance",
-                    "field": "balance",
-                    "format": "currency",
-                    "currency": "USD"
+                  "actions": {
+                    "component": "toolbar",
+                    "align": "end",
+                    "children": {
+                      "post": {
+                        "component": "button",
+                        "variant": "soft",
+                        "icon": "plus",
+                        "_title": "Post charge"
+                      },
+                      "settle": {
+                        "component": "button",
+                        "icon": "check",
+                        "_title": "Settle"
+                      }
+                    }
                   }
                 }
               },
-              "actions": {
-                "component": "toolbar",
-                "align": "end",
+              "charges": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
+                },
                 "children": {
-                  "post": {
-                    "component": "button",
-                    "variant": "soft",
-                    "icon": "plus",
-                    "_title": "Post charge"
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Folio"
                   },
-                  "settle": {
-                    "component": "button",
-                    "icon": "check",
-                    "_title": "Settle"
-                  }
-                }
-              }
-            }
-          },
-          "charges": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Folio",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.folioCharges",
-                "columns": {
-                  "description": {
-                    "_title": "Charge",
-                    "field": "description",
-                    "minWidth": "7.5rem"
-                  },
-                  "postedOn": {
-                    "_title": "Posted",
-                    "field": "postedOn",
-                    "hideBelow": "sm"
-                  },
-                  "kind": {
-                    "_title": "Kind",
-                    "field": "kind",
-                    "options": {
-                      "room": {
-                        "_label": "Room"
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.folioCharges",
+                    "columns": {
+                      "description": {
+                        "_title": "Charge",
+                        "field": "description",
+                        "minWidth": "7.5rem"
                       },
-                      "food": {
-                        "_label": "Food and drink"
+                      "postedOn": {
+                        "_title": "Posted",
+                        "field": "postedOn",
+                        "hideBelow": "sm"
                       },
-                      "minibar": {
-                        "_label": "Minibar"
+                      "kind": {
+                        "_title": "Kind",
+                        "field": "kind",
+                        "options": {
+                          "room": {
+                            "_label": "Room"
+                          },
+                          "food": {
+                            "_label": "Food and drink"
+                          },
+                          "minibar": {
+                            "_label": "Minibar"
+                          },
+                          "spa": {
+                            "_label": "Spa"
+                          },
+                          "parking": {
+                            "_label": "Parking"
+                          },
+                          "tax": {
+                            "_label": "Tax"
+                          },
+                          "other": {
+                            "_label": "Other"
+                          }
+                        },
+                        "hideBelow": "sm"
                       },
-                      "spa": {
-                        "_label": "Spa"
-                      },
-                      "parking": {
-                        "_label": "Parking"
-                      },
-                      "tax": {
-                        "_label": "Tax"
-                      },
-                      "other": {
-                        "_label": "Other"
+                      "total": {
+                        "_title": "Total",
+                        "field": "total",
+                        "format": "currency",
+                        "currency": "USD",
+                        "align": "end"
                       }
                     },
-                    "hideBelow": "sm"
-                  },
-                  "total": {
-                    "_title": "Total",
-                    "field": "total",
-                    "format": "currency",
-                    "currency": "USD",
-                    "align": "end"
+                    "where": {
+                      "stay": "hx4410"
+                    }
                   }
-                },
-                "where": {
-                  "stay": "hx4410"
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -188,91 +210,105 @@
       "title": "Check a guest in: confirm details, assign a room, take a card",
       "root": {
         "component": "panel",
-        "_title": "Check in",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "steps": {
-            "component": "stepper",
-            "orientation": "vertical",
-            "active": "room",
-            "completed": [
-              "guest"
-            ],
-            "steps": {
-              "guest": {
-                "_label": "Guest"
-              },
-              "room": {
-                "_label": "Room"
-              },
-              "payment": {
-                "_label": "Payment"
-              },
-              "keys": {
-                "_label": "Keys"
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Check in"
           },
-          "form": {
-            "component": "form",
-            "placement": {
-              "span": 2
-            },
+          "body": {
+            "component": "panel",
+            "padding": "none",
             "layout": {
               "type": "grid",
-              "cols": 2,
-              "collapseBelow": "sm",
-              "gap": "md"
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
             },
             "children": {
-              "guest": {
-                "component": "textField",
-                "placement": {
-                  "span": 2
-                },
-                "_label": "Guest",
-                "<-value": "$.data.stays.hx4421"
-              },
-              "room": {
-                "component": "selectField",
-                "_label": "Room",
-                "value": "r401",
-                "options": {
-                  "r401": {
-                    "_label": "401, Harbor suite"
+              "steps": {
+                "component": "stepper",
+                "orientation": "vertical",
+                "active": "room",
+                "completed": [
+                  "guest"
+                ],
+                "steps": {
+                  "guest": {
+                    "_label": "Guest"
                   },
-                  "r303": {
-                    "_label": "303, King room"
+                  "room": {
+                    "_label": "Room"
+                  },
+                  "payment": {
+                    "_label": "Payment"
+                  },
+                  "keys": {
+                    "_label": "Keys"
                   }
                 }
               },
-              "guests": {
-                "component": "numberField",
-                "_label": "Guests",
-                "<-value": "$.data.stays.hx4421.guests"
-              }
-            },
-            "actions": {
-              "component": "toolbar",
-              "align": "end",
-              "children": {
-                "cancel": {
-                  "component": "button",
-                  "variant": "ghost",
-                  "_title": "Cancel"
+              "form": {
+                "component": "form",
+                "placement": {
+                  "span": 2
                 },
-                "ok": {
-                  "component": "button",
-                  "_title": "Continue",
-                  "on": {
-                    "press": {
-                      "command": "submit",
-                      "target": "$parent"
+                "layout": {
+                  "type": "grid",
+                  "cols": 2,
+                  "collapseBelow": "sm",
+                  "gap": "md"
+                },
+                "children": {
+                  "guest": {
+                    "component": "textField",
+                    "placement": {
+                      "span": 2
+                    },
+                    "_label": "Guest",
+                    "<-value": "$.data.stays.hx4421"
+                  },
+                  "room": {
+                    "component": "selectField",
+                    "_label": "Room",
+                    "value": "r401",
+                    "options": {
+                      "r401": {
+                        "_label": "401, Harbor suite"
+                      },
+                      "r303": {
+                        "_label": "303, King room"
+                      }
+                    }
+                  },
+                  "guests": {
+                    "component": "numberField",
+                    "_label": "Guests",
+                    "<-value": "$.data.stays.hx4421.guests"
+                  }
+                },
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "cancel": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Cancel"
+                    },
+                    "ok": {
+                      "component": "button",
+                      "_title": "Continue",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
                     }
                   }
                 }
@@ -284,7 +320,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:89cb75d17256e2d4aa32ce341a51dbca92009f6ba14c596a33f3c98ff9595eaa"
+    "version": "3.0.0",
+    "hash": "sha256:50446d196dc7ec70a9dc671045c36db04964bdcf8f314109a0ad865952beef1c"
   }
 }

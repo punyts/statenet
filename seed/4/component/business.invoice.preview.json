@@ -36,8 +36,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Invoices",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Invoices"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -133,8 +137,12 @@
       "title": "An invoice as it is printed: who it is for, its lines and what is due",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.invoices.inv1042.number",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.invoices.inv1042.number"
+          },
           "head": {
             "component": "panel",
             "padding": "none",
@@ -148,8 +156,12 @@
               "to": {
                 "component": "panel",
                 "bordered": true,
-                "_title": "Bill to",
                 "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Bill to"
+                  },
                   "terms": {
                     "component": "descriptionList",
                     "<-record": "$.data.invoices.inv1042",
@@ -173,8 +185,12 @@
               "due": {
                 "component": "panel",
                 "bordered": true,
-                "_title": "Amount due",
                 "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Amount due"
+                  },
                   "total": {
                     "component": "stat",
                     "_label": "Balance",
@@ -207,8 +223,12 @@
           "lines": {
             "component": "panel",
             "bordered": true,
-            "_title": "Lines",
             "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Lines"
+              },
               "table": {
                 "component": "table",
                 "stackBelow": "sm",
@@ -273,60 +293,78 @@
       "title": "What customers owe by how long it is overdue, as bars and a table",
       "root": {
         "component": "panel",
-        "_title": "Aging",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "chart": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Aging"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
               "chart": {
-                "component": "chart",
-                "type": "bar",
-                "x": "bucket",
-                "legend": "none",
-                "format": "currency",
-                "currency": "USD",
-                "<-records": "$.data.aging",
-                "series": {
-                  "amount": {
-                    "field": "amount",
-                    "_label": "Owed"
-                  }
-                },
-                "_title": "Owed by age"
-              }
-            },
-            "placement": {
-              "span": 2
-            }
-          },
-          "table": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "By age",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.aging",
-                "columns": {
-                  "bucket": {
-                    "_title": "Age",
-                    "field": "bucket"
-                  },
-                  "amount": {
-                    "_title": "Owed",
-                    "field": "amount",
-                    "align": "end",
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "chart": {
+                    "component": "chart",
+                    "type": "bar",
+                    "x": "bucket",
+                    "legend": "none",
                     "format": "currency",
                     "currency": "USD",
-                    "total": "sum"
+                    "<-records": "$.data.aging",
+                    "series": {
+                      "amount": {
+                        "field": "amount",
+                        "_label": "Owed"
+                      }
+                    },
+                    "_title": "Owed by age"
+                  }
+                },
+                "placement": {
+                  "span": 2
+                }
+              },
+              "table": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "By age"
+                  },
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.aging",
+                    "columns": {
+                      "bucket": {
+                        "_title": "Age",
+                        "field": "bucket"
+                      },
+                      "amount": {
+                        "_title": "Owed",
+                        "field": "amount",
+                        "align": "end",
+                        "format": "currency",
+                        "currency": "USD",
+                        "total": "sum"
+                      }
+                    }
                   }
                 }
               }
@@ -339,8 +377,12 @@
       "title": "A statement for one customer: what is open and the balance due",
       "root": {
         "component": "panel",
-        "_title": "Statement: Globex",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Statement: Globex"
+          },
           "stats": {
             "component": "panel",
             "padding": "none",
@@ -406,7 +448,7 @@
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:ef7ab42e8441760af91a03025342b9567a37c567a8786bd3b1c58e393d79cb34"
+    "version": "2.0.0",
+    "hash": "sha256:b9cd666752025d0474dc090591f7898614f318fd93c5a43469b92da4cd36a16a"
   }
 }

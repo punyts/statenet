@@ -33,89 +33,111 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Your cart",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "lines": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Items",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.cartLines",
-                "columns": {
-                  "description": {
-                    "_title": "Item",
-                    "field": "description",
-                    "minWidth": "7.5rem"
-                  },
-                  "quantity": {
-                    "_title": "Quantity",
-                    "field": "quantity",
-                    "edit": "number",
-                    "align": "end"
-                  },
-                  "unitPrice": {
-                    "_title": "Price",
-                    "field": "unitPrice",
-                    "format": "currency",
-                    "currency": "USD",
-                    "align": "end",
-                    "hideBelow": "sm"
-                  },
-                  "lineTotal": {
-                    "_title": "Total",
-                    "field": "lineTotal",
-                    "format": "currency",
-                    "currency": "USD",
-                    "align": "end"
-                  }
-                },
-                "where": {
-                  "cart": "c2201"
-                }
-              }
-            },
-            "placement": {
-              "span": 2
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Your cart"
           },
-          "summary": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Summary",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.carts.c2201",
-                "items": {
-                  "itemCount": {
-                    "_term": "Items",
-                    "field": "itemCount"
+              "lines": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
+                },
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Items"
                   },
-                  "subtotal": {
-                    "_term": "Subtotal",
-                    "field": "subtotal",
-                    "format": "currency",
-                    "currency": "USD"
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.cartLines",
+                    "columns": {
+                      "description": {
+                        "_title": "Item",
+                        "field": "description",
+                        "minWidth": "7.5rem"
+                      },
+                      "quantity": {
+                        "_title": "Quantity",
+                        "field": "quantity",
+                        "edit": "number",
+                        "align": "end"
+                      },
+                      "unitPrice": {
+                        "_title": "Price",
+                        "field": "unitPrice",
+                        "format": "currency",
+                        "currency": "USD",
+                        "align": "end",
+                        "hideBelow": "sm"
+                      },
+                      "lineTotal": {
+                        "_title": "Total",
+                        "field": "lineTotal",
+                        "format": "currency",
+                        "currency": "USD",
+                        "align": "end"
+                      }
+                    },
+                    "where": {
+                      "cart": "c2201"
+                    }
                   }
                 }
               },
-              "actions": {
-                "component": "toolbar",
-                "align": "end",
+              "summary": {
+                "component": "panel",
+                "bordered": true,
                 "children": {
-                  "checkout": {
-                    "component": "button",
-                    "icon": "check",
-                    "_title": "Check out"
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Summary"
+                  },
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.carts.c2201",
+                    "items": {
+                      "itemCount": {
+                        "_term": "Items",
+                        "field": "itemCount"
+                      },
+                      "subtotal": {
+                        "_term": "Subtotal",
+                        "field": "subtotal",
+                        "format": "currency",
+                        "currency": "USD"
+                      }
+                    }
+                  },
+                  "actions": {
+                    "component": "toolbar",
+                    "align": "end",
+                    "children": {
+                      "checkout": {
+                        "component": "button",
+                        "icon": "check",
+                        "_title": "Check out"
+                      }
+                    }
                   }
                 }
               }
@@ -126,7 +148,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:9348903cf9510e76768a2325b27d206999ca35b6f7548a5df2fe8e043cfc6414"
+    "version": "3.0.0",
+    "hash": "sha256:600c3eef42b094c58670395369d218fc348bf887f18cf25d1c6f55ba4dc5cc85"
   }
 }

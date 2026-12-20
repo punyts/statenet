@@ -13,8 +13,12 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Merge parties",
     "children": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Merge parties"
+      },
       "steps": {
         "component": "stepper",
         "active": "compare",
@@ -46,8 +50,12 @@
           "left": {
             "component": "panel",
             "bordered": true,
-            "_title": "Keep",
             "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Keep"
+              },
               "terms": {
                 "component": "descriptionList",
                 "<-record": "$.data.parties.ana",
@@ -71,8 +79,12 @@
           "right": {
             "component": "panel",
             "bordered": true,
-            "_title": "Merge into it",
             "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Merge into it"
+              },
               "terms": {
                 "component": "descriptionList",
                 "<-record": "$.data.parties.ben",
@@ -119,7 +131,7 @@
       "type": "string",
       "default": "Merge parties",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -141,7 +153,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:12e3b5da14a0175d93883d0b37ed0c3e619e395b54ff9533d4916084eb141c1d"
+    "version": "2.0.0",
+    "hash": "sha256:e57385cb9bb23977f2a56eed41c2d232f5942189e603f4265a5cef9c4a035266"
   }
 }

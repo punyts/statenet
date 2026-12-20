@@ -13,8 +13,12 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.recipes.soup.title",
     "children": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.recipes.soup.title"
+      },
       "meta": {
         "component": "toolbar",
         "overflow": "wrap",
@@ -44,8 +48,12 @@
           "ingredients": {
             "component": "panel",
             "bordered": true,
-            "_title": "Ingredients",
             "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Ingredients"
+              },
               "table": {
                 "component": "table",
                 "stackBelow": "sm",
@@ -72,8 +80,12 @@
           "steps": {
             "component": "panel",
             "bordered": true,
-            "_title": "Method",
             "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Method"
+              },
               "steps": {
                 "component": "timeline",
                 "density": "compact",
@@ -97,7 +109,7 @@
     }
   },
   "@version": {
-    "version": "3.1.0",
-    "hash": "sha256:5ba80ba3a392a17f0a7345102939efc2f2d45fcf8f7640f5f5185560c58b2a82"
+    "version": "4.0.0",
+    "hash": "sha256:7cdd57d86853d7436b0e560eaf3a1b7a8cb0d9c43054a5f5a8fc4fd400912e22"
   }
 }

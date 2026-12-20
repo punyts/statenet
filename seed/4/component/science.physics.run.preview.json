@@ -39,150 +39,172 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Run 412305",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Run",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.runs.run412305",
-                "items": {
-                  "number": {
-                    "_term": "Run number",
-                    "field": "number"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "configuring": {
-                        "_label": "Configuring"
-                      },
-                      "running": {
-                        "_label": "Running"
-                      },
-                      "ended": {
-                        "_label": "Ended"
-                      },
-                      "aborted": {
-                        "_label": "Aborted"
-                      }
-                    }
-                  },
-                  "runType": {
-                    "_term": "Type",
-                    "field": "runType",
-                    "options": {
-                      "physics": {
-                        "_label": "Physics"
-                      },
-                      "cosmics": {
-                        "_label": "Cosmics"
-                      },
-                      "calibration": {
-                        "_label": "Calibration"
-                      },
-                      "test": {
-                        "_label": "Test"
-                      }
-                    }
-                  },
-                  "start": {
-                    "_term": "Start",
-                    "field": "start"
-                  },
-                  "end": {
-                    "_term": "End",
-                    "field": "end"
-                  },
-                  "triggerConfig": {
-                    "_term": "Trigger",
-                    "field": "triggerConfig"
-                  },
-                  "eventsRecorded": {
-                    "_term": "Events",
-                    "field": "eventsRecorded",
-                    "format": "number"
-                  },
-                  "shifter": {
-                    "_term": "Shift leader",
-                    "field": "shifter"
-                  }
-                }
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Run 412305"
           },
-          "beam": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Beam conditions",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.beamConditions.bc412305",
-                "items": {
-                  "particle": {
-                    "_term": "Particle",
-                    "field": "particle"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Run"
                   },
-                  "energyGeV": {
-                    "_term": "Energy (GeV)",
-                    "field": "energyGeV",
-                    "format": "number"
-                  },
-                  "bunches": {
-                    "_term": "Bunches",
-                    "field": "bunches",
-                    "format": "number"
-                  },
-                  "peakLuminosity": {
-                    "_term": "Peak luminosity (10³⁴ cm⁻²s⁻¹)",
-                    "field": "peakLuminosity",
-                    "format": "number"
-                  },
-                  "integratedLuminosity": {
-                    "_term": "Delivered (pb⁻¹)",
-                    "field": "integratedLuminosity",
-                    "format": "number"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.runs.run412305",
+                    "items": {
+                      "number": {
+                        "_term": "Run number",
+                        "field": "number"
+                      },
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "configuring": {
+                            "_label": "Configuring"
+                          },
+                          "running": {
+                            "_label": "Running"
+                          },
+                          "ended": {
+                            "_label": "Ended"
+                          },
+                          "aborted": {
+                            "_label": "Aborted"
+                          }
+                        }
+                      },
+                      "runType": {
+                        "_term": "Type",
+                        "field": "runType",
+                        "options": {
+                          "physics": {
+                            "_label": "Physics"
+                          },
+                          "cosmics": {
+                            "_label": "Cosmics"
+                          },
+                          "calibration": {
+                            "_label": "Calibration"
+                          },
+                          "test": {
+                            "_label": "Test"
+                          }
+                        }
+                      },
+                      "start": {
+                        "_term": "Start",
+                        "field": "start"
+                      },
+                      "end": {
+                        "_term": "End",
+                        "field": "end"
+                      },
+                      "triggerConfig": {
+                        "_term": "Trigger",
+                        "field": "triggerConfig"
+                      },
+                      "eventsRecorded": {
+                        "_term": "Events",
+                        "field": "eventsRecorded",
+                        "format": "number"
+                      },
+                      "shifter": {
+                        "_term": "Shift leader",
+                        "field": "shifter"
+                      }
+                    }
                   }
                 }
               },
-              "flags": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.dqFlags",
-                "columns": {
-                  "subsystemName": {
-                    "_title": "Subsystem",
-                    "field": "subsystemName",
-                    "minWidth": "7.5rem"
-                  },
-                  "flag": {
-                    "_title": "Flag",
-                    "field": "flag"
-                  },
-                  "comment": {
-                    "_title": "Comment",
-                    "field": "comment",
-                    "hideBelow": "sm"
-                  }
+              "beam": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
                 },
-                "where": {
-                  "run": "run412305"
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Beam conditions"
+                  },
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.beamConditions.bc412305",
+                    "items": {
+                      "particle": {
+                        "_term": "Particle",
+                        "field": "particle"
+                      },
+                      "energyGeV": {
+                        "_term": "Energy (GeV)",
+                        "field": "energyGeV",
+                        "format": "number"
+                      },
+                      "bunches": {
+                        "_term": "Bunches",
+                        "field": "bunches",
+                        "format": "number"
+                      },
+                      "peakLuminosity": {
+                        "_term": "Peak luminosity (10³⁴ cm⁻²s⁻¹)",
+                        "field": "peakLuminosity",
+                        "format": "number"
+                      },
+                      "integratedLuminosity": {
+                        "_term": "Delivered (pb⁻¹)",
+                        "field": "integratedLuminosity",
+                        "format": "number"
+                      }
+                    }
+                  },
+                  "flags": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.dqFlags",
+                    "columns": {
+                      "subsystemName": {
+                        "_title": "Subsystem",
+                        "field": "subsystemName",
+                        "minWidth": "7.5rem"
+                      },
+                      "flag": {
+                        "_title": "Flag",
+                        "field": "flag"
+                      },
+                      "comment": {
+                        "_title": "Comment",
+                        "field": "comment",
+                        "hideBelow": "sm"
+                      }
+                    },
+                    "where": {
+                      "run": "run412305"
+                    }
+                  }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -190,7 +212,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:ab171f3fa4476c016f19ad1d6ba82a52cab3cc686b48b3b041492a6499b85f47"
+    "version": "3.0.0",
+    "hash": "sha256:2d4a3f1479d421136bb1a16ea2393954d4cdc4c1e3fa7807b8390b40c5fc6664"
   }
 }

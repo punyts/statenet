@@ -60,8 +60,12 @@
         "split": 50,
         "start": {
           "component": "panel",
-          "_title": "Bank lines",
           "children": {
+            "heading": {
+              "component": "text",
+              "textRole": "heading",
+              "_text": "Bank lines"
+            },
             "table": {
               "component": "table",
               "selectable": "multi",
@@ -105,8 +109,12 @@
         },
         "end": {
           "component": "panel",
-          "_title": "Ledger entries",
           "children": {
+            "heading": {
+              "component": "text",
+              "textRole": "heading",
+              "_text": "Ledger entries"
+            },
             "table": {
               "component": "table",
               "selectable": "multi",
@@ -151,8 +159,12 @@
       },
       "matched": {
         "component": "panel",
-        "_title": "Matched",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Matched"
+          },
           "list": {
             "component": "list",
             "divided": true,
@@ -234,11 +246,11 @@
       "description": "The matched pairs: link it with <-items to an array in $.data of records { id, left, right, amount }, left and right the texts of the matched items"
     },
     {
-      "path": "children.sides.start._title",
+      "path": "children.sides.start.children.heading._text",
       "description": "The title of the first side"
     },
     {
-      "path": "children.sides.end._title",
+      "path": "children.sides.end.children.heading._text",
       "description": "The title of the second side"
     }
   ],
@@ -250,7 +262,7 @@
     "see the difference of the selected amounts"
   ],
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:e71a3110ef14094904cdfa11fa07a458f261128860af2d4bdae3dbf28af207e4"
+    "version": "2.0.0",
+    "hash": "sha256:dc95f508e827d1f6968ce0f88e34118a0441adefc33b4ab90c69a8cfa1c674db"
   }
 }

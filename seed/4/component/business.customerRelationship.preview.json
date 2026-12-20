@@ -42,8 +42,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Pipeline",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Pipeline"
+          },
           "board": {
             "component": "board",
             "<-records": "$.data.opportunities",
@@ -81,139 +85,157 @@
       "title": "One customer: their details beside their deals and leads in tabs",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.customers.acme.name",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "details": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Account",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.customers.acme",
-                "items": {
-                  "tier": {
-                    "_term": "Tier",
-                    "field": "tier",
-                    "options": {
-                      "standard": {
-                        "_label": "Standard"
-                      },
-                      "silver": {
-                        "_label": "Silver"
-                      },
-                      "gold": {
-                        "_label": "Gold"
-                      }
-                    }
-                  },
-                  "creditLimit": {
-                    "_term": "Credit limit",
-                    "field": "creditLimit",
-                    "format": "number"
-                  },
-                  "accountManager": {
-                    "_term": "Account manager",
-                    "field": "accountManager"
-                  },
-                  "fromDate": {
-                    "_term": "Customer since",
-                    "field": "fromDate"
-                  }
-                }
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.customers.acme.name"
           },
-          "tabs": {
-            "component": "tabs",
-            "placement": {
-              "span": 2
+          "body": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
             },
-            "active": "deals",
             "children": {
-              "deals": {
-                "component": "table",
-                "stackBelow": "sm",
-                "placement": {
-                  "_tab": "Deals"
-                },
-                "<-items": "$.data.opportunities",
-                "where": {
-                  "customer": "acme"
-                },
-                "columns": {
-                  "name": {
-                    "_title": "Deal",
-                    "field": "name",
-                    "minWidth": "7.5rem"
+              "details": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Account"
                   },
-                  "amount": {
-                    "_title": "Amount",
-                    "field": "amount",
-                    "align": "end",
-                    "format": "number"
-                  },
-                  "stage": {
-                    "_title": "Stage",
-                    "field": "stage",
-                    "hideBelow": "sm",
-                    "options": {
-                      "prospecting": {
-                        "_label": "Prospecting"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.customers.acme",
+                    "items": {
+                      "tier": {
+                        "_term": "Tier",
+                        "field": "tier",
+                        "options": {
+                          "standard": {
+                            "_label": "Standard"
+                          },
+                          "silver": {
+                            "_label": "Silver"
+                          },
+                          "gold": {
+                            "_label": "Gold"
+                          }
+                        }
                       },
-                      "proposal": {
-                        "_label": "Proposal"
+                      "creditLimit": {
+                        "_term": "Credit limit",
+                        "field": "creditLimit",
+                        "format": "number"
                       },
-                      "negotiation": {
-                        "_label": "Negotiation"
+                      "accountManager": {
+                        "_term": "Account manager",
+                        "field": "accountManager"
                       },
-                      "won": {
-                        "_label": "Won"
-                      },
-                      "lost": {
-                        "_label": "Lost"
+                      "fromDate": {
+                        "_term": "Customer since",
+                        "field": "fromDate"
                       }
                     }
                   }
                 }
               },
-              "leads": {
-                "component": "table",
-                "stackBelow": "sm",
+              "tabs": {
+                "component": "tabs",
                 "placement": {
-                  "_tab": "Leads"
+                  "span": 2
                 },
-                "<-items": "$.data.leads",
-                "columns": {
-                  "name": {
-                    "_title": "Lead",
-                    "field": "name",
-                    "minWidth": "7.5rem"
+                "active": "deals",
+                "children": {
+                  "deals": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "placement": {
+                      "_tab": "Deals"
+                    },
+                    "<-items": "$.data.opportunities",
+                    "where": {
+                      "customer": "acme"
+                    },
+                    "columns": {
+                      "name": {
+                        "_title": "Deal",
+                        "field": "name",
+                        "minWidth": "7.5rem"
+                      },
+                      "amount": {
+                        "_title": "Amount",
+                        "field": "amount",
+                        "align": "end",
+                        "format": "number"
+                      },
+                      "stage": {
+                        "_title": "Stage",
+                        "field": "stage",
+                        "hideBelow": "sm",
+                        "options": {
+                          "prospecting": {
+                            "_label": "Prospecting"
+                          },
+                          "proposal": {
+                            "_label": "Proposal"
+                          },
+                          "negotiation": {
+                            "_label": "Negotiation"
+                          },
+                          "won": {
+                            "_label": "Won"
+                          },
+                          "lost": {
+                            "_label": "Lost"
+                          }
+                        }
+                      }
+                    }
                   },
-                  "status": {
-                    "_title": "Status",
-                    "field": "status",
-                    "options": {
-                      "new": {
-                        "_label": "New"
+                  "leads": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "placement": {
+                      "_tab": "Leads"
+                    },
+                    "<-items": "$.data.leads",
+                    "columns": {
+                      "name": {
+                        "_title": "Lead",
+                        "field": "name",
+                        "minWidth": "7.5rem"
                       },
-                      "contacted": {
-                        "_label": "Contacted"
-                      },
-                      "qualified": {
-                        "_label": "Qualified"
-                      },
-                      "converted": {
-                        "_label": "Converted"
-                      },
-                      "disqualified": {
-                        "_label": "Disqualified"
+                      "status": {
+                        "_title": "Status",
+                        "field": "status",
+                        "options": {
+                          "new": {
+                            "_label": "New"
+                          },
+                          "contacted": {
+                            "_label": "Contacted"
+                          },
+                          "qualified": {
+                            "_label": "Qualified"
+                          },
+                          "converted": {
+                            "_label": "Converted"
+                          },
+                          "disqualified": {
+                            "_label": "Disqualified"
+                          }
+                        }
                       }
                     }
                   }
@@ -226,7 +248,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:9aa3e63f5941f03c0f3edf930104a04986c321a51d978d3051f19f9a2af82fa8"
+    "version": "3.0.0",
+    "hash": "sha256:aecbc0ca6afea60185a8cde225e9ae612c1e7eda452503f577b68326328b870f"
   }
 }

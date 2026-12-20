@@ -39,100 +39,122 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "eDNA tracks trout through a warm summer",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "submissions": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "eDNA tracks trout through a warm summer"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Submissions",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.submissions",
-                "where": {
-                  "manuscript": "edna"
+              "submissions": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
                 },
-                "columns": {
-                  "venue": {
-                    "_title": "Venue",
-                    "field": "venue",
-                    "sortable": true,
-                    "minWidth": "8.75rem"
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Submissions"
                   },
-                  "submittedAt": {
-                    "_title": "Submitted",
-                    "field": "submittedAt",
-                    "sortable": true
-                  },
-                  "decision": {
-                    "_title": "Decision",
-                    "field": "decision",
-                    "sortable": true,
-                    "hideBelow": "sm",
-                    "options": {
-                      "accept": {
-                        "_label": "Accept"
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.submissions",
+                    "where": {
+                      "manuscript": "edna"
+                    },
+                    "columns": {
+                      "venue": {
+                        "_title": "Venue",
+                        "field": "venue",
+                        "sortable": true,
+                        "minWidth": "8.75rem"
                       },
-                      "minorRevision": {
-                        "_label": "Minor revision"
+                      "submittedAt": {
+                        "_title": "Submitted",
+                        "field": "submittedAt",
+                        "sortable": true
                       },
-                      "majorRevision": {
-                        "_label": "Major revision"
-                      },
-                      "reject": {
-                        "_label": "Reject"
+                      "decision": {
+                        "_title": "Decision",
+                        "field": "decision",
+                        "sortable": true,
+                        "hideBelow": "sm",
+                        "options": {
+                          "accept": {
+                            "_label": "Accept"
+                          },
+                          "minorRevision": {
+                            "_label": "Minor revision"
+                          },
+                          "majorRevision": {
+                            "_label": "Major revision"
+                          },
+                          "reject": {
+                            "_label": "Reject"
+                          }
+                        }
                       }
                     }
                   }
                 }
-              }
-            },
-            "placement": {
-              "span": 2
-            }
-          },
-          "reviews": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Reviews",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.peerReviews",
-                "where": {
-                  "submission": "sb2"
-                },
-                "columns": {
-                  "reviewer": {
-                    "_title": "Reviewer",
-                    "field": "reviewer",
-                    "sortable": true,
-                    "minWidth": "6.25rem"
+              },
+              "reviews": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Reviews"
                   },
-                  "recommendation": {
-                    "_title": "Recommends",
-                    "field": "recommendation",
-                    "sortable": true,
-                    "options": {
-                      "accept": {
-                        "_label": "Accept"
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.peerReviews",
+                    "where": {
+                      "submission": "sb2"
+                    },
+                    "columns": {
+                      "reviewer": {
+                        "_title": "Reviewer",
+                        "field": "reviewer",
+                        "sortable": true,
+                        "minWidth": "6.25rem"
                       },
-                      "minorRevision": {
-                        "_label": "Minor revision"
-                      },
-                      "majorRevision": {
-                        "_label": "Major revision"
-                      },
-                      "reject": {
-                        "_label": "Reject"
+                      "recommendation": {
+                        "_title": "Recommends",
+                        "field": "recommendation",
+                        "sortable": true,
+                        "options": {
+                          "accept": {
+                            "_label": "Accept"
+                          },
+                          "minorRevision": {
+                            "_label": "Minor revision"
+                          },
+                          "majorRevision": {
+                            "_label": "Major revision"
+                          },
+                          "reject": {
+                            "_label": "Reject"
+                          }
+                        }
                       }
                     }
                   }
@@ -150,7 +172,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:7f142eeb350ba6ef72a4a041638fa499ca2937a71a27dc26cc7f454c8f62dab9"
+    "version": "3.0.0",
+    "hash": "sha256:6081f67000528c5c2d7ecdd21c69cea45fdbfc9cea0aba8399fd7fb5d0356e6b"
   }
 }

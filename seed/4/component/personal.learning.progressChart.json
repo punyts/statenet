@@ -13,50 +13,68 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Study time",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "chart": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Study time"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
           "chart": {
-            "component": "chart",
-            "type": "bar",
-            "<-records": "$.data.studySessions",
-            "x": "date",
-            "series": {
-              "minutes": {
-                "field": "minutes",
-                "_label": "Minutes"
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "bar",
+                "<-records": "$.data.studySessions",
+                "x": "date",
+                "series": {
+                  "minutes": {
+                    "field": "minutes",
+                    "_label": "Minutes"
+                  }
+                },
+                "_title": "Minutes"
               }
             },
-            "_title": "Minutes"
-          }
-        },
-        "placement": {
-          "span": 2
-        }
-      },
-      "total": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "This week",
-        "children": {
-          "minutes": {
-            "component": "stat",
-            "_label": "Minutes",
-            "value": 190
+            "placement": {
+              "span": 2
+            }
           },
-          "sessions": {
-            "component": "stat",
-            "_label": "Sessions",
-            "value": 5
+          "total": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "This week"
+              },
+              "minutes": {
+                "component": "stat",
+                "_label": "Minutes",
+                "value": 190
+              },
+              "sessions": {
+                "component": "stat",
+                "_label": "Sessions",
+                "value": 5
+              }
+            }
           }
         }
       }
@@ -68,7 +86,7 @@
       "type": "string",
       "default": "Study time",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -76,13 +94,13 @@
       "type": "path",
       "default": "$.data.studySessions",
       "paths": [
-        "children.chart.children.chart.<-records"
+        "children.body.children.chart.children.chart.<-records"
       ],
       "description": "The sessions"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:bd1b623ca910db3ffbe75f5262592a395b2fc7d00c0ca60af1e63639c66f82f5"
+    "version": "2.0.0",
+    "hash": "sha256:ca0677ffc16d2ae404c7f594be49af33178ad616a7ef8cf93316e63ef8fa6e25"
   }
 }

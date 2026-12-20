@@ -13,80 +13,98 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Invitation",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "card": {
-        "component": "card",
-        "placement": {
-          "span": 2
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Invitation"
+      },
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
         },
-        "<-_title": "$.data.events.e3.title",
-        "_subtitle": "You are invited",
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.events.e3",
-            "items": {
-              "start": {
-                "_term": "Starts",
-                "field": "start"
+          "card": {
+            "component": "card",
+            "placement": {
+              "span": 2
+            },
+            "<-_title": "$.data.events.e3.title",
+            "_subtitle": "You are invited",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.events.e3",
+                "items": {
+                  "start": {
+                    "_term": "Starts",
+                    "field": "start"
+                  },
+                  "end": {
+                    "_term": "Ends",
+                    "field": "end"
+                  },
+                  "room": {
+                    "_term": "Where",
+                    "field": "room"
+                  }
+                }
               },
-              "end": {
-                "_term": "Ends",
-                "field": "end"
-              },
-              "room": {
-                "_term": "Where",
-                "field": "room"
+              "answer": {
+                "component": "segmented",
+                "_label": "Your answer",
+                "<-value": "$.data.participations.p2.rsvp",
+                "options": {
+                  "going": {
+                    "_label": "Going"
+                  },
+                  "maybe": {
+                    "_label": "Maybe"
+                  },
+                  "declined": {
+                    "_label": "No"
+                  }
+                }
               }
             }
           },
-          "answer": {
-            "component": "segmented",
-            "_label": "Your answer",
-            "<-value": "$.data.participations.p2.rsvp",
-            "options": {
-              "going": {
-                "_label": "Going"
+          "guests": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Guests"
               },
-              "maybe": {
-                "_label": "Maybe"
-              },
-              "declined": {
-                "_label": "No"
-              }
-            }
-          }
-        }
-      },
-      "guests": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Guests",
-        "children": {
-          "list": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.participations",
-            "where": {
-              "from": "e3"
-            },
-            "columns": {
-              "name": {
-                "_title": "Name",
-                "field": "name",
-                "sortable": true
-              },
-              "rsvp": {
-                "_title": "Answer",
-                "field": "rsvp",
-                "sortable": true
+              "list": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.participations",
+                "where": {
+                  "from": "e3"
+                },
+                "columns": {
+                  "name": {
+                    "_title": "Name",
+                    "field": "name",
+                    "sortable": true
+                  },
+                  "rsvp": {
+                    "_title": "Answer",
+                    "field": "rsvp",
+                    "sortable": true
+                  }
+                }
               }
             }
           }
@@ -100,7 +118,7 @@
       "type": "string",
       "default": "Invitation",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -108,13 +126,13 @@
       "type": "path",
       "default": "$.data.participations",
       "paths": [
-        "children.guests.children.list.<-items"
+        "children.body.children.guests.children.list.<-items"
       ],
       "description": "The participations of the event"
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:b485c7bcd176a647767a19c5280b9c2f633cf5da86bcb73ac662cd25b04c0932"
+    "version": "2.0.0",
+    "hash": "sha256:4bb7a16c9c2d6b74a5b35deb007835fe3d8c2206add16fbdeb2691e9e4a7c870"
   }
 }

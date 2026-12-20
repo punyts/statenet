@@ -30,8 +30,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Directory",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Directory"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -82,50 +86,68 @@
       "title": "A person’s card beside the details of their record",
       "root": {
         "component": "panel",
-        "_title": "Person",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "card": {
-            "component": "common.party.personCard",
-            "placement": {
-              "span": 1
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Person"
           },
-          "details": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Details",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.parties.ana",
-                "items": {
-                  "displayName": {
-                    "_term": "Name",
-                    "field": "displayName"
+              "card": {
+                "component": "common.party.personCard",
+                "placement": {
+                  "span": 1
+                }
+              },
+              "details": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
+                },
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Details"
                   },
-                  "jobTitle": {
-                    "_term": "Job title",
-                    "field": "jobTitle"
-                  },
-                  "parent": {
-                    "_term": "Part of",
-                    "field": "parent"
-                  },
-                  "note": {
-                    "_term": "Note",
-                    "field": "note"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.parties.ana",
+                    "items": {
+                      "displayName": {
+                        "_term": "Name",
+                        "field": "displayName"
+                      },
+                      "jobTitle": {
+                        "_term": "Job title",
+                        "field": "jobTitle"
+                      },
+                      "parent": {
+                        "_term": "Part of",
+                        "field": "parent"
+                      },
+                      "note": {
+                        "_term": "Note",
+                        "field": "note"
+                      }
+                    }
                   }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -135,8 +157,12 @@
       "title": "The organizations and people of a party as a chart from the top down",
       "root": {
         "component": "panel",
-        "_title": "Organization",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Organization"
+          },
           "chart": {
             "component": "treeDiagram",
             "_label": "Organization chart",
@@ -157,8 +183,12 @@
       "title": "Merge two records of the same party: pick both, compare them, keep one",
       "root": {
         "component": "panel",
-        "_title": "Merge parties",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Merge parties"
+          },
           "steps": {
             "component": "stepper",
             "active": "compare",
@@ -190,8 +220,12 @@
               "left": {
                 "component": "panel",
                 "bordered": true,
-                "_title": "Keep",
                 "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Keep"
+                  },
                   "terms": {
                     "component": "descriptionList",
                     "<-record": "$.data.parties.ana",
@@ -215,8 +249,12 @@
               "right": {
                 "component": "panel",
                 "bordered": true,
-                "_title": "Merge into it",
                 "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Merge into it"
+                  },
                   "terms": {
                     "component": "descriptionList",
                     "<-record": "$.data.parties.ben",
@@ -260,7 +298,7 @@
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:d774306b6a6344c52e072e027e4e20aea914b02f14a079ecf65e8fb81b6a32c2"
+    "version": "2.0.0",
+    "hash": "sha256:f67c8b64e349153aa4ece2cb4a2a9affe543199f83fa906ab4291ce6bb3dcffc"
   }
 }

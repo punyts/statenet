@@ -13,118 +13,140 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.bidPackages.bp09.name",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.bidPackages.bp09.name"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Package",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.bidPackages.bp09",
-            "items": {
-              "number": {
-                "_term": "Number",
-                "field": "number"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Package"
               },
-              "siteName": {
-                "_term": "Site",
-                "field": "siteName"
-              },
-              "bidder": {
-                "_term": "Bidder",
-                "field": "bidder"
-              },
-              "dueOn": {
-                "_term": "Due",
-                "field": "dueOn"
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "draft": {
-                    "_label": "Draft"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.bidPackages.bp09",
+                "items": {
+                  "number": {
+                    "_term": "Number",
+                    "field": "number"
                   },
-                  "invited": {
-                    "_label": "Invited"
+                  "siteName": {
+                    "_term": "Site",
+                    "field": "siteName"
                   },
-                  "submitted": {
-                    "_label": "Submitted"
+                  "bidder": {
+                    "_term": "Bidder",
+                    "field": "bidder"
                   },
-                  "awarded": {
-                    "_label": "Awarded"
+                  "dueOn": {
+                    "_term": "Due",
+                    "field": "dueOn"
                   },
-                  "declined": {
-                    "_label": "Declined"
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "draft": {
+                        "_label": "Draft"
+                      },
+                      "invited": {
+                        "_label": "Invited"
+                      },
+                      "submitted": {
+                        "_label": "Submitted"
+                      },
+                      "awarded": {
+                        "_label": "Awarded"
+                      },
+                      "declined": {
+                        "_label": "Declined"
+                      }
+                    }
+                  },
+                  "total": {
+                    "_term": "Total",
+                    "field": "total",
+                    "format": "currency"
                   }
                 }
-              },
-              "total": {
-                "_term": "Total",
-                "field": "total",
-                "format": "currency"
               }
             }
-          }
-        }
-      },
-      "lines": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Lines",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.bidLines",
-            "columns": {
-              "description": {
-                "_title": "Description",
-                "field": "description",
-                "minWidth": "7.5rem"
-              },
-              "quantity": {
-                "_title": "Qty",
-                "field": "quantity",
-                "align": "end",
-                "edit": "number"
-              },
-              "unit": {
-                "_title": "Unit",
-                "field": "unit",
-                "hideBelow": "sm"
-              },
-              "unitPrice": {
-                "_title": "Unit price",
-                "field": "unitPrice",
-                "align": "end",
-                "edit": "number",
-                "format": "currency"
-              },
-              "lineTotal": {
-                "_title": "Total",
-                "field": "lineTotal",
-                "align": "end",
-                "format": "currency",
-                "total": "sum"
-              }
+          },
+          "lines": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
-            "groupBy": "division",
-            "where": {
-              "package": "bp09"
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Lines"
+              },
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.bidLines",
+                "columns": {
+                  "description": {
+                    "_title": "Description",
+                    "field": "description",
+                    "minWidth": "7.5rem"
+                  },
+                  "quantity": {
+                    "_title": "Qty",
+                    "field": "quantity",
+                    "align": "end",
+                    "edit": "number"
+                  },
+                  "unit": {
+                    "_title": "Unit",
+                    "field": "unit",
+                    "hideBelow": "sm"
+                  },
+                  "unitPrice": {
+                    "_title": "Unit price",
+                    "field": "unitPrice",
+                    "align": "end",
+                    "edit": "number",
+                    "format": "currency"
+                  },
+                  "lineTotal": {
+                    "_title": "Total",
+                    "field": "lineTotal",
+                    "align": "end",
+                    "format": "currency",
+                    "total": "sum"
+                  }
+                },
+                "groupBy": "division",
+                "where": {
+                  "package": "bp09"
+                }
+              }
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -135,13 +157,13 @@
       "type": "path",
       "default": "$.data.bidPackages.bp09",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The bid package shown"
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:c9eb180664172572e96383c62cdcb862b023ba07c15a8e85d643638aff7b7c06"
+    "version": "2.0.0",
+    "hash": "sha256:c1321eb64629043ea6809ad9d0bd16cdc79fb0a14c2441ded40979108bbb73b7"
   }
 }

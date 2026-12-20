@@ -13,116 +13,138 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Attendance",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "day": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Attendance"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Class",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "form": {
-            "component": "form",
+          "day": {
+            "component": "panel",
+            "bordered": true,
             "children": {
-              "section": {
-                "component": "selectField",
-                "_label": "Section",
-                "value": "algebraA",
-                "options": {
-                  "algebraA": {
-                    "_label": "MA-101-A Algebra I"
-                  },
-                  "biologyB": {
-                    "_label": "SC-110-B Biology"
-                  }
-                }
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Class"
               },
-              "date": {
-                "component": "dateField",
-                "_label": "Date",
-                "value": "2026-12-03"
-              }
-            },
-            "actions": {
-              "component": "toolbar",
-              "align": "end",
-              "children": {
-                "cancel": {
-                  "component": "button",
-                  "variant": "ghost",
-                  "_title": "Cancel"
+              "form": {
+                "component": "form",
+                "children": {
+                  "section": {
+                    "component": "selectField",
+                    "_label": "Section",
+                    "value": "algebraA",
+                    "options": {
+                      "algebraA": {
+                        "_label": "MA-101-A Algebra I"
+                      },
+                      "biologyB": {
+                        "_label": "SC-110-B Biology"
+                      }
+                    }
+                  },
+                  "date": {
+                    "component": "dateField",
+                    "_label": "Date",
+                    "value": "2026-12-03"
+                  }
                 },
-                "ok": {
-                  "component": "button",
-                  "_title": "Save register",
-                  "on": {
-                    "press": {
-                      "command": "submit",
-                      "target": "$parent"
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "cancel": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Cancel"
+                    },
+                    "ok": {
+                      "component": "button",
+                      "_title": "Save register",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
                     }
                   }
                 }
               }
             }
-          }
-        }
-      },
-      "register": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Register",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.attendance",
-            "columns": {
-              "studentName": {
-                "_title": "Student",
-                "field": "studentName",
-                "minWidth": "7.5rem"
+          },
+          "register": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
+            },
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Register"
               },
-              "code": {
-                "_title": "Attendance",
-                "field": "code",
-                "edit": "select",
-                "options": {
-                  "present": {
-                    "_label": "Present"
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.attendance",
+                "columns": {
+                  "studentName": {
+                    "_title": "Student",
+                    "field": "studentName",
+                    "minWidth": "7.5rem"
                   },
-                  "absent": {
-                    "_label": "Absent"
+                  "code": {
+                    "_title": "Attendance",
+                    "field": "code",
+                    "edit": "select",
+                    "options": {
+                      "present": {
+                        "_label": "Present"
+                      },
+                      "absent": {
+                        "_label": "Absent"
+                      },
+                      "tardy": {
+                        "_label": "Late"
+                      },
+                      "excused": {
+                        "_label": "Excused"
+                      }
+                    },
+                    "width": "140px"
                   },
-                  "tardy": {
-                    "_label": "Late"
+                  "minutesLate": {
+                    "_title": "Minutes late",
+                    "field": "minutesLate",
+                    "edit": "number",
+                    "align": "end"
                   },
-                  "excused": {
-                    "_label": "Excused"
+                  "date": {
+                    "_title": "Date",
+                    "field": "date",
+                    "hideBelow": "sm"
                   }
-                },
-                "width": "140px"
-              },
-              "minutesLate": {
-                "_title": "Minutes late",
-                "field": "minutesLate",
-                "edit": "number",
-                "align": "end"
-              },
-              "date": {
-                "_title": "Date",
-                "field": "date",
-                "hideBelow": "sm"
+                }
               }
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -133,7 +155,7 @@
       "type": "string",
       "default": "Attendance",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -141,13 +163,13 @@
       "type": "path",
       "default": "$.data.attendance",
       "paths": [
-        "children.register.children.table.<-items"
+        "children.body.children.register.children.table.<-items"
       ],
       "description": "The attendance marks"
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:b9c00c862b5340c710c8801ef9b4827f0366addf6dc3b6a5efe75c6ec1bd1407"
+    "version": "2.0.0",
+    "hash": "sha256:3a5e825443dd12a9e5f7ae3aed26cadf643045808f53fa5fdb21a985c9a51b06"
   }
 }

@@ -39,75 +39,93 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Progress",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "chart": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Progress"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
               "chart": {
-                "component": "chart",
-                "type": "bar",
-                "<-records": "$.data.workouts",
-                "x": "start",
-                "series": {
-                  "distanceKm": {
-                    "field": "distanceKm",
-                    "_label": "km"
-                  },
-                  "minutes": {
-                    "field": "minutes",
-                    "_label": "Minutes"
-                  }
-                },
-                "_title": "Workouts"
-              }
-            },
-            "placement": {
-              "span": 2
-            }
-          },
-          "goals": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Goals",
-            "children": {
-              "cards": {
-                "component": "recordGrid",
-                "<-records": "$.data.fitnessGoals",
-                "theme": {
-                  "recordgrid": {
-                    "itemmin": "calc({size.control.md} * 9)"
-                  }
-                },
-                "row": {
-                  "component": "card",
-                  "<-_title": "$row.name",
-                  "<-_subtitle": "$row.by",
-                  "children": {
-                    "progress": {
-                      "component": "progress",
-                      "_label": "Progress",
-                      "<-value": "$row.progress",
-                      "max": 100
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "chart": {
+                    "component": "chart",
+                    "type": "bar",
+                    "<-records": "$.data.workouts",
+                    "x": "start",
+                    "series": {
+                      "distanceKm": {
+                        "field": "distanceKm",
+                        "_label": "km"
+                      },
+                      "minutes": {
+                        "field": "minutes",
+                        "_label": "Minutes"
+                      }
                     },
-                    "terms": {
-                      "component": "descriptionList",
-                      "<-record": "$row",
-                      "items": {
-                        "current": {
-                          "_term": "Now",
-                          "field": "current"
+                    "_title": "Workouts"
+                  }
+                },
+                "placement": {
+                  "span": 2
+                }
+              },
+              "goals": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Goals"
+                  },
+                  "cards": {
+                    "component": "recordGrid",
+                    "<-records": "$.data.fitnessGoals",
+                    "theme": {
+                      "recordgrid": {
+                        "itemmin": "calc({size.control.md} * 9)"
+                      }
+                    },
+                    "row": {
+                      "component": "card",
+                      "<-_title": "$row.name",
+                      "<-_subtitle": "$row.by",
+                      "children": {
+                        "progress": {
+                          "component": "progress",
+                          "_label": "Progress",
+                          "<-value": "$row.progress",
+                          "max": 100
                         },
-                        "target": {
-                          "_term": "Target",
-                          "field": "target"
+                        "terms": {
+                          "component": "descriptionList",
+                          "<-record": "$row",
+                          "items": {
+                            "current": {
+                              "_term": "Now",
+                              "field": "current"
+                            },
+                            "target": {
+                              "_term": "Target",
+                              "field": "target"
+                            }
+                          }
                         }
                       }
                     }
@@ -121,7 +139,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:999792b491f4de1b2ef750e7e4f848d84ea92205046f711bc83fe00993c406b8"
+    "version": "3.0.0",
+    "hash": "sha256:f49c2a5faf3bc4f4c3f74b54ad7933bb93f115a91ab88710d0143a8d401f3951"
   }
 }

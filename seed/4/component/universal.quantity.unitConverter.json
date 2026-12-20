@@ -13,53 +13,75 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Unit converter",
     "layout": {
-      "type": "grid",
-      "cols": 2,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "input": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "From",
-        "children": {
-          "q": {
-            "component": "universal.quantity.quantityField"
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Unit converter"
       },
-      "output": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "To",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "unit": {
-            "component": "selectField",
-            "_label": "Unit",
-            "value": "centimetre",
-            "options": {
-              "metre": {
-                "_label": "metre"
+          "input": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "From"
               },
-              "centimetre": {
-                "_label": "centimetre"
-              },
-              "inch": {
-                "_label": "inch"
-              },
-              "foot": {
-                "_label": "foot"
+              "q": {
+                "component": "universal.quantity.quantityField"
               }
             }
           },
-          "result": {
-            "component": "stat",
-            "_label": "Result",
-            "value": 250,
-            "_unit": "cm"
+          "output": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "To"
+              },
+              "unit": {
+                "component": "selectField",
+                "_label": "Unit",
+                "value": "centimetre",
+                "options": {
+                  "metre": {
+                    "_label": "metre"
+                  },
+                  "centimetre": {
+                    "_label": "centimetre"
+                  },
+                  "inch": {
+                    "_label": "inch"
+                  },
+                  "foot": {
+                    "_label": "foot"
+                  }
+                }
+              },
+              "result": {
+                "component": "stat",
+                "_label": "Result",
+                "value": 250,
+                "_unit": "cm"
+              }
+            }
           }
         }
       }
@@ -71,13 +93,13 @@
       "type": "string",
       "default": "Unit converter",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:3beee39a6fbb2859c6da7a602b589d038a26e7b1a3f135ab8c006eb924bf753c"
+    "version": "2.0.0",
+    "hash": "sha256:fd4ec94950bbcb7f959e3394e36ba6f8b2dea09d2985d9725d21b0040d3c1e0c"
   }
 }

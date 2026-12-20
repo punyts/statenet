@@ -31,7 +31,7 @@ The example: a to-do list app named "todo", built in seven calls.
 3. ui_model_write { model: "todo-draft", operations: [{ op: "set", field: "text", type: "string", default: "" }, { op: "set", field: "add", type: "boolean", default: false }] }
 4. ui_app_configure { name: "todo", expectedRevision: 1, title: "To-do list", uses: { themes: ["todo"], data: { tasks: { dataset: "tasks" }, draft: { model: "todo-draft", scope: "person" } } } }
 5. ui_nodes_write { app: "todo", screen: "home", expectedRevision: 2, operations: [
-  { op: "set", path: "root", value: { component: "panel", _title: "To-do list", layout: { type: "column", gap: "md" }, children: {} } },
+  { op: "set", path: "root", value: { component: "panel", layout: { type: "column", gap: "md" }, children: { heading: { component: "text", textRole: "heading", _text: "To-do list" } } } },
   { op: "set", path: "root.children.add", value: { component: "toolbar", children: {
     text: { component: "input", _label: "New task", _placeholder: "What needs doing?", "<-value": "$.data.draft.text" },
     button: { component: "button", _title: "Add", icon: "plus", on: { press: { command: "set", target: "$.data.draft.add", value: true } } } } } },

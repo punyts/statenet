@@ -36,201 +36,219 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.policies.auto1182.policyNumber",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Policy",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.policies.auto1182",
-                "items": {
-                  "insuredName": {
-                    "_term": "Insured",
-                    "field": "insuredName"
-                  },
-                  "line": {
-                    "_term": "Line",
-                    "field": "line",
-                    "options": {
-                      "personalAuto": {
-                        "_label": "Personal auto"
-                      },
-                      "homeowners": {
-                        "_label": "Homeowners"
-                      },
-                      "commercialProperty": {
-                        "_label": "Commercial property"
-                      },
-                      "generalLiability": {
-                        "_label": "General liability"
-                      },
-                      "workersComp": {
-                        "_label": "Workers’ compensation"
-                      },
-                      "termLife": {
-                        "_label": "Term life"
-                      }
-                    }
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "draft": {
-                        "_label": "Quote"
-                      },
-                      "signed": {
-                        "_label": "Bound"
-                      },
-                      "active": {
-                        "_label": "In force"
-                      },
-                      "expired": {
-                        "_label": "Expired"
-                      },
-                      "terminated": {
-                        "_label": "Cancelled"
-                      }
-                    }
-                  },
-                  "fromDate": {
-                    "_term": "From",
-                    "field": "fromDate"
-                  },
-                  "thruDate": {
-                    "_term": "To",
-                    "field": "thruDate"
-                  },
-                  "premium": {
-                    "_term": "Yearly premium",
-                    "field": "premium",
-                    "format": "currency",
-                    "currency": "USD"
-                  },
-                  "producer": {
-                    "_term": "Agent",
-                    "field": "producer"
-                  }
-                }
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.policies.auto1182.policyNumber"
           },
-          "tabs": {
-            "component": "tabs",
-            "placement": {
-              "span": 2
+          "body": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
             },
-            "active": "coverages",
             "children": {
-              "coverages": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.coverages",
-                "columns": {
-                  "kind": {
-                    "_title": "Coverage",
-                    "field": "kind",
-                    "minWidth": "7.5rem",
-                    "options": {
-                      "liability": {
-                        "_label": "Liability"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Policy"
+                  },
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.policies.auto1182",
+                    "items": {
+                      "insuredName": {
+                        "_term": "Insured",
+                        "field": "insuredName"
                       },
-                      "collision": {
-                        "_label": "Collision"
+                      "line": {
+                        "_term": "Line",
+                        "field": "line",
+                        "options": {
+                          "personalAuto": {
+                            "_label": "Personal auto"
+                          },
+                          "homeowners": {
+                            "_label": "Homeowners"
+                          },
+                          "commercialProperty": {
+                            "_label": "Commercial property"
+                          },
+                          "generalLiability": {
+                            "_label": "General liability"
+                          },
+                          "workersComp": {
+                            "_label": "Workers’ compensation"
+                          },
+                          "termLife": {
+                            "_label": "Term life"
+                          }
+                        }
                       },
-                      "comprehensive": {
-                        "_label": "Comprehensive"
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "draft": {
+                            "_label": "Quote"
+                          },
+                          "signed": {
+                            "_label": "Bound"
+                          },
+                          "active": {
+                            "_label": "In force"
+                          },
+                          "expired": {
+                            "_label": "Expired"
+                          },
+                          "terminated": {
+                            "_label": "Cancelled"
+                          }
+                        }
                       },
-                      "dwelling": {
-                        "_label": "Dwelling"
+                      "fromDate": {
+                        "_term": "From",
+                        "field": "fromDate"
                       },
-                      "personalProperty": {
-                        "_label": "Personal property"
+                      "thruDate": {
+                        "_term": "To",
+                        "field": "thruDate"
                       },
-                      "medical": {
-                        "_label": "Medical payments"
+                      "premium": {
+                        "_term": "Yearly premium",
+                        "field": "premium",
+                        "format": "currency",
+                        "currency": "USD"
                       },
-                      "deathBenefit": {
-                        "_label": "Death benefit"
+                      "producer": {
+                        "_term": "Agent",
+                        "field": "producer"
                       }
                     }
-                  },
-                  "limit": {
-                    "_title": "Limit",
-                    "field": "limit",
-                    "align": "end",
-                    "format": "currency",
-                    "currency": "USD"
-                  },
-                  "deductible": {
-                    "_title": "Deductible",
-                    "field": "deductible",
-                    "align": "end",
-                    "format": "currency",
-                    "currency": "USD",
-                    "hideBelow": "sm"
                   }
-                },
-                "where": {
-                  "policy": "auto1182"
-                },
-                "placement": {
-                  "_tab": "Coverages"
                 }
               },
-              "installments": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.premiumInstallments",
-                "columns": {
-                  "dueOn": {
-                    "_title": "Due",
-                    "field": "dueOn",
-                    "minWidth": "7.5rem"
-                  },
-                  "amount": {
-                    "_title": "Amount",
-                    "field": "amount",
-                    "align": "end",
-                    "format": "currency",
-                    "currency": "USD"
-                  },
-                  "status": {
-                    "_title": "Status",
-                    "field": "status",
-                    "options": {
-                      "scheduled": {
-                        "_label": "Scheduled"
+              "tabs": {
+                "component": "tabs",
+                "placement": {
+                  "span": 2
+                },
+                "active": "coverages",
+                "children": {
+                  "coverages": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.coverages",
+                    "columns": {
+                      "kind": {
+                        "_title": "Coverage",
+                        "field": "kind",
+                        "minWidth": "7.5rem",
+                        "options": {
+                          "liability": {
+                            "_label": "Liability"
+                          },
+                          "collision": {
+                            "_label": "Collision"
+                          },
+                          "comprehensive": {
+                            "_label": "Comprehensive"
+                          },
+                          "dwelling": {
+                            "_label": "Dwelling"
+                          },
+                          "personalProperty": {
+                            "_label": "Personal property"
+                          },
+                          "medical": {
+                            "_label": "Medical payments"
+                          },
+                          "deathBenefit": {
+                            "_label": "Death benefit"
+                          }
+                        }
                       },
-                      "billed": {
-                        "_label": "Billed"
+                      "limit": {
+                        "_title": "Limit",
+                        "field": "limit",
+                        "align": "end",
+                        "format": "currency",
+                        "currency": "USD"
                       },
-                      "paid": {
-                        "_label": "Paid"
-                      },
-                      "overdue": {
-                        "_label": "Overdue"
-                      },
-                      "waived": {
-                        "_label": "Waived"
+                      "deductible": {
+                        "_title": "Deductible",
+                        "field": "deductible",
+                        "align": "end",
+                        "format": "currency",
+                        "currency": "USD",
+                        "hideBelow": "sm"
                       }
+                    },
+                    "where": {
+                      "policy": "auto1182"
+                    },
+                    "placement": {
+                      "_tab": "Coverages"
+                    }
+                  },
+                  "installments": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.premiumInstallments",
+                    "columns": {
+                      "dueOn": {
+                        "_title": "Due",
+                        "field": "dueOn",
+                        "minWidth": "7.5rem"
+                      },
+                      "amount": {
+                        "_title": "Amount",
+                        "field": "amount",
+                        "align": "end",
+                        "format": "currency",
+                        "currency": "USD"
+                      },
+                      "status": {
+                        "_title": "Status",
+                        "field": "status",
+                        "options": {
+                          "scheduled": {
+                            "_label": "Scheduled"
+                          },
+                          "billed": {
+                            "_label": "Billed"
+                          },
+                          "paid": {
+                            "_label": "Paid"
+                          },
+                          "overdue": {
+                            "_label": "Overdue"
+                          },
+                          "waived": {
+                            "_label": "Waived"
+                          }
+                        }
+                      }
+                    },
+                    "where": {
+                      "policy": "auto1182"
+                    },
+                    "placement": {
+                      "_tab": "Installments"
                     }
                   }
-                },
-                "where": {
-                  "policy": "auto1182"
-                },
-                "placement": {
-                  "_tab": "Installments"
                 }
               }
             }
@@ -240,7 +258,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:9ec362edf8d2757d3259580b30e652916bf2f30dd423cc0703f0704799154752"
+    "version": "3.0.0",
+    "hash": "sha256:a25dab8c8daebcb27be77a1de96e9cd3ae951080624a07e161053ff573709c45"
   }
 }

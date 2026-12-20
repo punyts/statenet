@@ -14,67 +14,81 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Overview",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "first": {
-        "component": "card",
-        "_title": "Revenue",
-        "children": {
-          "stat": {
-            "component": "stat",
-            "_label": "This month",
-            "format": "number",
-            "value": 0
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Overview"
       },
-      "second": {
-        "component": "card",
-        "_title": "Orders",
-        "children": {
-          "stat": {
-            "component": "stat",
-            "_label": "This month",
-            "format": "number",
-            "value": 0
-          }
-        }
-      },
-      "third": {
-        "component": "card",
-        "_title": "Customers",
-        "children": {
-          "stat": {
-            "component": "stat",
-            "_label": "Active",
-            "format": "number",
-            "value": 0
-          }
-        }
-      },
-      "trend": {
-        "component": "card",
-        "placement": {
-          "span": 3
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md"
         },
         "children": {
-          "chart": {
-            "component": "chart",
-            "type": "line",
-            "_title": "Amount by month",
-            "x": "month",
-            "series": {
-              "amount": {
-                "field": "amount",
-                "_label": "Amount"
+          "first": {
+            "component": "card",
+            "_title": "Revenue",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "This month",
+                "format": "number",
+                "value": 0
               }
+            }
+          },
+          "second": {
+            "component": "card",
+            "_title": "Orders",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "This month",
+                "format": "number",
+                "value": 0
+              }
+            }
+          },
+          "third": {
+            "component": "card",
+            "_title": "Customers",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Active",
+                "format": "number",
+                "value": 0
+              }
+            }
+          },
+          "trend": {
+            "component": "card",
+            "placement": {
+              "span": 3
             },
-            "<-records": "$.data.sales"
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "line",
+                "_title": "Amount by month",
+                "x": "month",
+                "series": {
+                  "amount": {
+                    "field": "amount",
+                    "_label": "Amount"
+                  }
+                },
+                "<-records": "$.data.sales"
+              }
+            }
           }
         }
       }
@@ -82,11 +96,11 @@
   },
   "slots": {
     "figures": {
-      "path": "children",
+      "path": "children.body.children",
       "description": "The cards of the grid: link each stat value with <-value, or add a card for another figure"
     },
     "chart": {
-      "path": "children.trend.children",
+      "path": "children.body.children.trend.children",
       "description": "The views of the chart card: change the chart's type, x and series, or add a table of the same records"
     }
   },
@@ -95,7 +109,7 @@
       "type": "string",
       "default": "Overview",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading of the dashboard"
     },
@@ -103,7 +117,7 @@
       "type": "path",
       "default": "$.data.sales",
       "paths": [
-        "children.trend.children.chart.<-records"
+        "children.body.children.trend.children.chart.<-records"
       ],
       "description": "The dataset the chart draws: records with the x field and the value field"
     },
@@ -111,7 +125,7 @@
       "type": "string",
       "default": "month",
       "paths": [
-        "children.trend.children.chart.x"
+        "children.body.children.trend.children.chart.x"
       ],
       "description": "The field of each record along the x axis, such as month"
     },
@@ -119,13 +133,13 @@
       "type": "string",
       "default": "amount",
       "paths": [
-        "children.trend.children.chart.series.amount.field"
+        "children.body.children.trend.children.chart.series.amount.field"
       ],
       "description": "The number field of each record the chart draws"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:2b4caf3a5d087a661355c681340b1c3c517bec8ebab5a05c56d279ac51bcefd3"
+    "version": "2.0.0",
+    "hash": "sha256:922f239ea9725c8e5193e9dd10abca45503c2ebde8661b5a1d85f1df6fe9e132"
   }
 }

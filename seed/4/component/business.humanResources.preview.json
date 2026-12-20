@@ -42,8 +42,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Reporting lines",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Reporting lines"
+          },
           "chart": {
             "component": "treeDiagram",
             "_label": "Reporting lines",
@@ -68,102 +72,124 @@
       "title": "Bring a new person on board: the steps, where they are and what is set up",
       "root": {
         "component": "panel",
-        "_title": "Onboarding: Dana Park",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "steps": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Onboarding: Dana Park"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Steps",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
               "steps": {
-                "component": "stepper",
-                "orientation": "vertical",
-                "<-active": "$.data.onboardings.danaOnboarding.step",
-                "completed": [
-                  "offer",
-                  "paperwork"
-                ],
-                "steps": {
-                  "offer": {
-                    "_label": "Offer signed"
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Steps"
                   },
-                  "paperwork": {
-                    "_label": "Paperwork"
-                  },
-                  "equipment": {
-                    "_label": "Equipment"
-                  },
-                  "training": {
-                    "_label": "Training"
-                  },
-                  "done": {
-                    "_label": "Done"
+                  "steps": {
+                    "component": "stepper",
+                    "orientation": "vertical",
+                    "<-active": "$.data.onboardings.danaOnboarding.step",
+                    "completed": [
+                      "offer",
+                      "paperwork"
+                    ],
+                    "steps": {
+                      "offer": {
+                        "_label": "Offer signed"
+                      },
+                      "paperwork": {
+                        "_label": "Paperwork"
+                      },
+                      "equipment": {
+                        "_label": "Equipment"
+                      },
+                      "training": {
+                        "_label": "Training"
+                      },
+                      "done": {
+                        "_label": "Done"
+                      }
+                    }
                   }
                 }
-              }
-            }
-          },
-          "details": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Equipment",
-            "children": {
-              "form": {
-                "component": "form",
-                "layout": {
-                  "type": "grid",
-                  "cols": 2,
-                  "collapseBelow": "sm",
-                  "gap": "md"
+              },
+              "details": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
                 },
                 "children": {
-                  "start": {
-                    "component": "dateField",
-                    "_label": "Starts",
-                    "<-value": "$.data.onboardings.danaOnboarding.startDate"
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Equipment"
                   },
-                  "buddy": {
-                    "component": "textField",
-                    "_label": "Buddy",
-                    "<-value": "$.data.onboardings.danaOnboarding.buddy"
-                  },
-                  "laptop": {
-                    "component": "textField",
-                    "_label": "Laptop asset tag",
-                    "<-value": "$.data.onboardings.danaOnboarding.laptop"
-                  }
-                },
-                "actions": {
-                  "component": "toolbar",
-                  "align": "end",
-                  "children": {
-                    "cancel": {
-                      "component": "button",
-                      "variant": "ghost",
-                      "_title": "Cancel"
+                  "form": {
+                    "component": "form",
+                    "layout": {
+                      "type": "grid",
+                      "cols": 2,
+                      "collapseBelow": "sm",
+                      "gap": "md"
                     },
-                    "ok": {
-                      "component": "button",
-                      "_title": "Next step",
-                      "on": {
-                        "press": {
-                          "command": "submit",
-                          "target": "$parent"
+                    "children": {
+                      "start": {
+                        "component": "dateField",
+                        "_label": "Starts",
+                        "<-value": "$.data.onboardings.danaOnboarding.startDate"
+                      },
+                      "buddy": {
+                        "component": "textField",
+                        "_label": "Buddy",
+                        "<-value": "$.data.onboardings.danaOnboarding.buddy"
+                      },
+                      "laptop": {
+                        "component": "textField",
+                        "_label": "Laptop asset tag",
+                        "<-value": "$.data.onboardings.danaOnboarding.laptop"
+                      }
+                    },
+                    "actions": {
+                      "component": "toolbar",
+                      "align": "end",
+                      "children": {
+                        "cancel": {
+                          "component": "button",
+                          "variant": "ghost",
+                          "_title": "Cancel"
+                        },
+                        "ok": {
+                          "component": "button",
+                          "_title": "Next step",
+                          "on": {
+                            "press": {
+                              "command": "submit",
+                              "target": "$parent"
+                            }
+                          }
                         }
                       }
                     }
                   }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -173,8 +199,12 @@
       "title": "Write a performance review: rating, strengths and goals",
       "root": {
         "component": "panel",
-        "_title": "Review: Ben Okafor",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Review: Ben Okafor"
+          },
           "form": {
             "component": "form",
             "children": {
@@ -223,7 +253,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:593b11ad7b167d0d1a734809dd007192b7daeb02a96a13697e201ff0f2a38262"
+    "version": "3.0.0",
+    "hash": "sha256:2e6b015d7220e4521d333b9ef12450bc84dfa744cb750b75e12809f208139aa2"
   }
 }

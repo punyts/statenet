@@ -13,8 +13,12 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Add by DOI",
     "children": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Add by DOI"
+      },
       "form": {
         "component": "form",
         "children": {
@@ -40,8 +44,12 @@
       "found": {
         "component": "panel",
         "bordered": true,
-        "_title": "Found",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Found"
+          },
           "terms": {
             "component": "descriptionList",
             "<-record": "$.data.citations.c3",
@@ -74,7 +82,7 @@
       "type": "string",
       "default": "Add by DOI",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -88,7 +96,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:4a1e1145d791352a3117f74c1c258ff3c7593fbca0da3c0eaef4d781db666aef"
+    "version": "2.0.0",
+    "hash": "sha256:874b92637e8e24fbda8e4f424819df4416afd960c9bbbe0821235d892105deb1"
   }
 }

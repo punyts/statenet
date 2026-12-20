@@ -33,8 +33,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Core sections",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Core sections"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -150,136 +154,158 @@
       "title": "One core: its depths and recovery beside its sections",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.cores.qrnC1.name",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Core",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.cores.qrnC1",
-                "items": {
-                  "boreholeName": {
-                    "_term": "Borehole",
-                    "field": "boreholeName"
-                  },
-                  "topDepth": {
-                    "_term": "Top (m)",
-                    "field": "topDepth"
-                  },
-                  "bottomDepth": {
-                    "_term": "Bottom (m)",
-                    "field": "bottomDepth"
-                  },
-                  "diameterMm": {
-                    "_term": "Diameter (mm)",
-                    "field": "diameterMm"
-                  },
-                  "recovery": {
-                    "_term": "Recovery %",
-                    "field": "recovery"
-                  },
-                  "sectionedM": {
-                    "_term": "Sectioned (m)",
-                    "field": "sectionedM"
-                  },
-                  "drilledOn": {
-                    "_term": "Drilled",
-                    "field": "drilledOn"
-                  },
-                  "repository": {
-                    "_term": "Repository",
-                    "field": "repository"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "drilled": {
-                        "_label": "Drilled"
-                      },
-                      "logged": {
-                        "_label": "Logged"
-                      },
-                      "sampled": {
-                        "_label": "Sampled"
-                      },
-                      "archived": {
-                        "_label": "Archived"
-                      },
-                      "discarded": {
-                        "_label": "Discarded"
-                      }
-                    }
-                  }
-                }
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.cores.qrnC1.name"
           },
-          "sections": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Sections",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.coreSections",
-                "columns": {
-                  "label": {
-                    "_title": "Section",
-                    "field": "label",
-                    "minWidth": "7.5rem"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Core"
                   },
-                  "topDepth": {
-                    "_title": "Top (m)",
-                    "field": "topDepth",
-                    "align": "end"
-                  },
-                  "bottomDepth": {
-                    "_title": "Bottom (m)",
-                    "field": "bottomDepth",
-                    "align": "end"
-                  },
-                  "box": {
-                    "_title": "Box",
-                    "field": "box",
-                    "hideBelow": "sm"
-                  },
-                  "status": {
-                    "_title": "Status",
-                    "field": "status",
-                    "options": {
-                      "whole": {
-                        "_label": "Whole"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.cores.qrnC1",
+                    "items": {
+                      "boreholeName": {
+                        "_term": "Borehole",
+                        "field": "boreholeName"
                       },
-                      "split": {
-                        "_label": "Split"
+                      "topDepth": {
+                        "_term": "Top (m)",
+                        "field": "topDepth"
                       },
-                      "sampled": {
-                        "_label": "Sampled"
+                      "bottomDepth": {
+                        "_term": "Bottom (m)",
+                        "field": "bottomDepth"
                       },
-                      "consumed": {
-                        "_label": "Consumed"
+                      "diameterMm": {
+                        "_term": "Diameter (mm)",
+                        "field": "diameterMm"
+                      },
+                      "recovery": {
+                        "_term": "Recovery %",
+                        "field": "recovery"
+                      },
+                      "sectionedM": {
+                        "_term": "Sectioned (m)",
+                        "field": "sectionedM"
+                      },
+                      "drilledOn": {
+                        "_term": "Drilled",
+                        "field": "drilledOn"
+                      },
+                      "repository": {
+                        "_term": "Repository",
+                        "field": "repository"
+                      },
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "drilled": {
+                            "_label": "Drilled"
+                          },
+                          "logged": {
+                            "_label": "Logged"
+                          },
+                          "sampled": {
+                            "_label": "Sampled"
+                          },
+                          "archived": {
+                            "_label": "Archived"
+                          },
+                          "discarded": {
+                            "_label": "Discarded"
+                          }
+                        }
                       }
                     }
                   }
+                }
+              },
+              "sections": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
                 },
-                "where": {
-                  "core": "qrnC1"
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Sections"
+                  },
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.coreSections",
+                    "columns": {
+                      "label": {
+                        "_title": "Section",
+                        "field": "label",
+                        "minWidth": "7.5rem"
+                      },
+                      "topDepth": {
+                        "_title": "Top (m)",
+                        "field": "topDepth",
+                        "align": "end"
+                      },
+                      "bottomDepth": {
+                        "_title": "Bottom (m)",
+                        "field": "bottomDepth",
+                        "align": "end"
+                      },
+                      "box": {
+                        "_title": "Box",
+                        "field": "box",
+                        "hideBelow": "sm"
+                      },
+                      "status": {
+                        "_title": "Status",
+                        "field": "status",
+                        "options": {
+                          "whole": {
+                            "_label": "Whole"
+                          },
+                          "split": {
+                            "_label": "Split"
+                          },
+                          "sampled": {
+                            "_label": "Sampled"
+                          },
+                          "consumed": {
+                            "_label": "Consumed"
+                          }
+                        }
+                      }
+                    },
+                    "where": {
+                      "core": "qrnC1"
+                    }
+                  }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -289,8 +315,12 @@
       "title": "Core sections as cards with their box, shelf, storage and status",
       "root": {
         "component": "panel",
-        "_title": "Core store",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Core store"
+          },
           "cards": {
             "component": "recordGrid",
             "<-records": "$.data.coreSections",
@@ -315,7 +345,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:b097c9d98e1acf277152b379ff49dabf35c9f9014827f171b9443a47beb40226"
+    "version": "3.0.0",
+    "hash": "sha256:5745bb2704341201043980bb1b15887fae5062e8073afc9ebb67ce9315520ad5"
   }
 }

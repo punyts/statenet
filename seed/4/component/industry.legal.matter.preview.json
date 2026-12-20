@@ -36,169 +36,187 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.matters.okaforDismissal.title",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Matter",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.matters.okaforDismissal",
-                "items": {
-                  "number": {
-                    "_term": "Number",
-                    "field": "number"
-                  },
-                  "clientName": {
-                    "_term": "Client",
-                    "field": "clientName"
-                  },
-                  "practiceArea": {
-                    "_term": "Practice area",
-                    "field": "practiceArea",
-                    "options": {
-                      "litigation": {
-                        "_label": "Litigation"
-                      },
-                      "corporate": {
-                        "_label": "Corporate"
-                      },
-                      "employment": {
-                        "_label": "Employment"
-                      },
-                      "realEstate": {
-                        "_label": "Real estate"
-                      },
-                      "intellectualProperty": {
-                        "_label": "Intellectual property"
-                      },
-                      "family": {
-                        "_label": "Family"
-                      }
-                    }
-                  },
-                  "responsible": {
-                    "_term": "Responsible",
-                    "field": "responsible"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "intake": {
-                        "_label": "Intake"
-                      },
-                      "open": {
-                        "_label": "Open"
-                      },
-                      "onHold": {
-                        "_label": "On hold"
-                      },
-                      "closed": {
-                        "_label": "Closed"
-                      }
-                    }
-                  },
-                  "openedOn": {
-                    "_term": "Opened",
-                    "field": "openedOn"
-                  },
-                  "budget": {
-                    "_term": "Budget",
-                    "field": "budget",
-                    "format": "currency"
-                  }
-                }
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.matters.okaforDismissal.title"
           },
-          "tabs": {
-            "component": "tabs",
-            "placement": {
-              "span": 2
+          "body": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
             },
-            "active": "parties",
             "children": {
-              "parties": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.matterParties",
-                "columns": {
-                  "name": {
-                    "_title": "Name",
-                    "field": "name",
-                    "minWidth": "7.5rem"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Matter"
                   },
-                  "role": {
-                    "_title": "Role",
-                    "field": "role",
-                    "options": {
-                      "client": {
-                        "_label": "Client"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.matters.okaforDismissal",
+                    "items": {
+                      "number": {
+                        "_term": "Number",
+                        "field": "number"
                       },
-                      "opposingParty": {
-                        "_label": "Opposing party"
+                      "clientName": {
+                        "_term": "Client",
+                        "field": "clientName"
                       },
-                      "opposingCounsel": {
-                        "_label": "Opposing counsel"
+                      "practiceArea": {
+                        "_term": "Practice area",
+                        "field": "practiceArea",
+                        "options": {
+                          "litigation": {
+                            "_label": "Litigation"
+                          },
+                          "corporate": {
+                            "_label": "Corporate"
+                          },
+                          "employment": {
+                            "_label": "Employment"
+                          },
+                          "realEstate": {
+                            "_label": "Real estate"
+                          },
+                          "intellectualProperty": {
+                            "_label": "Intellectual property"
+                          },
+                          "family": {
+                            "_label": "Family"
+                          }
+                        }
                       },
-                      "witness": {
-                        "_label": "Witness"
+                      "responsible": {
+                        "_term": "Responsible",
+                        "field": "responsible"
                       },
-                      "expert": {
-                        "_label": "Expert"
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "intake": {
+                            "_label": "Intake"
+                          },
+                          "open": {
+                            "_label": "Open"
+                          },
+                          "onHold": {
+                            "_label": "On hold"
+                          },
+                          "closed": {
+                            "_label": "Closed"
+                          }
+                        }
                       },
-                      "court": {
-                        "_label": "Court"
+                      "openedOn": {
+                        "_term": "Opened",
+                        "field": "openedOn"
+                      },
+                      "budget": {
+                        "_term": "Budget",
+                        "field": "budget",
+                        "format": "currency"
                       }
                     }
-                  },
-                  "representedBy": {
-                    "_title": "Represented by",
-                    "field": "representedBy",
-                    "hideBelow": "sm"
                   }
-                },
-                "where": {
-                  "from": "okaforDismissal"
-                },
-                "placement": {
-                  "_tab": "Parties"
                 }
               },
-              "deadlines": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.courtDeadlines",
-                "columns": {
-                  "title": {
-                    "_title": "Deadline",
-                    "field": "title",
-                    "minWidth": "7.5rem"
-                  },
-                  "dueOn": {
-                    "_title": "Due",
-                    "field": "dueOn"
-                  },
-                  "responsible": {
-                    "_title": "Responsible",
-                    "field": "responsible",
-                    "hideBelow": "sm"
-                  }
-                },
-                "where": {
-                  "matter": "okaforDismissal"
-                },
+              "tabs": {
+                "component": "tabs",
                 "placement": {
-                  "_tab": "Deadlines"
+                  "span": 2
+                },
+                "active": "parties",
+                "children": {
+                  "parties": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.matterParties",
+                    "columns": {
+                      "name": {
+                        "_title": "Name",
+                        "field": "name",
+                        "minWidth": "7.5rem"
+                      },
+                      "role": {
+                        "_title": "Role",
+                        "field": "role",
+                        "options": {
+                          "client": {
+                            "_label": "Client"
+                          },
+                          "opposingParty": {
+                            "_label": "Opposing party"
+                          },
+                          "opposingCounsel": {
+                            "_label": "Opposing counsel"
+                          },
+                          "witness": {
+                            "_label": "Witness"
+                          },
+                          "expert": {
+                            "_label": "Expert"
+                          },
+                          "court": {
+                            "_label": "Court"
+                          }
+                        }
+                      },
+                      "representedBy": {
+                        "_title": "Represented by",
+                        "field": "representedBy",
+                        "hideBelow": "sm"
+                      }
+                    },
+                    "where": {
+                      "from": "okaforDismissal"
+                    },
+                    "placement": {
+                      "_tab": "Parties"
+                    }
+                  },
+                  "deadlines": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.courtDeadlines",
+                    "columns": {
+                      "title": {
+                        "_title": "Deadline",
+                        "field": "title",
+                        "minWidth": "7.5rem"
+                      },
+                      "dueOn": {
+                        "_title": "Due",
+                        "field": "dueOn"
+                      },
+                      "responsible": {
+                        "_title": "Responsible",
+                        "field": "responsible",
+                        "hideBelow": "sm"
+                      }
+                    },
+                    "where": {
+                      "matter": "okaforDismissal"
+                    },
+                    "placement": {
+                      "_tab": "Deadlines"
+                    }
+                  }
                 }
               }
             }
@@ -208,7 +226,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:1ec7b34326065b61465116c4c1cac6d0ff2a2e65bf79a33ada32ef3d4271c0eb"
+    "version": "3.0.0",
+    "hash": "sha256:196fcbcf08750af9259731ea1a31ce51a30488d962c57718c6b906608bd106eb"
   }
 }

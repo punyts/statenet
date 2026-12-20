@@ -33,8 +33,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Sequences",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Sequences"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -129,143 +133,161 @@
       "title": "One sequence: its record beside its annotations and residues",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.sequences.pGfpSeq.name",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Record",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.sequences.pGfpSeq",
-                "items": {
-                  "definition": {
-                    "_term": "Definition",
-                    "field": "definition"
-                  },
-                  "alphabet": {
-                    "_term": "Alphabet",
-                    "field": "alphabet",
-                    "options": {
-                      "dna": {
-                        "_label": "DNA"
-                      },
-                      "rna": {
-                        "_label": "RNA"
-                      },
-                      "protein": {
-                        "_label": "Protein"
-                      }
-                    }
-                  },
-                  "length": {
-                    "_term": "Length",
-                    "field": "length",
-                    "format": "number"
-                  },
-                  "organismName": {
-                    "_term": "Organism",
-                    "field": "organismName"
-                  },
-                  "gcContent": {
-                    "_term": "GC %",
-                    "field": "gcContent"
-                  },
-                  "accession": {
-                    "_term": "Accession",
-                    "field": "accession"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "draft": {
-                        "_label": "Draft"
-                      },
-                      "submitted": {
-                        "_label": "Submitted"
-                      },
-                      "released": {
-                        "_label": "Released"
-                      }
-                    }
-                  }
-                }
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.sequences.pGfpSeq.name"
           },
-          "tabs": {
-            "component": "tabs",
-            "placement": {
-              "span": 2
+          "body": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
             },
-            "active": "annotations",
             "children": {
-              "annotations": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.annotations",
-                "columns": {
-                  "name": {
-                    "_title": "Name",
-                    "field": "name",
-                    "minWidth": "7.5rem"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Record"
                   },
-                  "type": {
-                    "_title": "Type",
-                    "field": "type",
-                    "options": {
-                      "gene": {
-                        "_label": "Gene"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.sequences.pGfpSeq",
+                    "items": {
+                      "definition": {
+                        "_term": "Definition",
+                        "field": "definition"
                       },
-                      "cds": {
-                        "_label": "CDS"
+                      "alphabet": {
+                        "_term": "Alphabet",
+                        "field": "alphabet",
+                        "options": {
+                          "dna": {
+                            "_label": "DNA"
+                          },
+                          "rna": {
+                            "_label": "RNA"
+                          },
+                          "protein": {
+                            "_label": "Protein"
+                          }
+                        }
                       },
-                      "promoter": {
-                        "_label": "Promoter"
+                      "length": {
+                        "_term": "Length",
+                        "field": "length",
+                        "format": "number"
                       },
-                      "domain": {
-                        "_label": "Domain"
+                      "organismName": {
+                        "_term": "Organism",
+                        "field": "organismName"
+                      },
+                      "gcContent": {
+                        "_term": "GC %",
+                        "field": "gcContent"
+                      },
+                      "accession": {
+                        "_term": "Accession",
+                        "field": "accession"
+                      },
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "draft": {
+                            "_label": "Draft"
+                          },
+                          "submitted": {
+                            "_label": "Submitted"
+                          },
+                          "released": {
+                            "_label": "Released"
+                          }
+                        }
                       }
                     }
-                  },
-                  "start": {
-                    "_title": "Start",
-                    "field": "start",
-                    "align": "end"
-                  },
-                  "end": {
-                    "_title": "End",
-                    "field": "end",
-                    "align": "end"
-                  },
-                  "product": {
-                    "_title": "Product",
-                    "field": "product",
-                    "hideBelow": "sm"
                   }
-                },
-                "where": {
-                  "sequence": "pGfpSeq"
-                },
-                "placement": {
-                  "_tab": "Annotations"
                 }
               },
-              "residues": {
-                "component": "codeBlock",
+              "tabs": {
+                "component": "tabs",
                 "placement": {
-                  "_tab": "Residues"
+                  "span": 2
                 },
-                "language": "Protein",
-                "<-code": "$.data.sequences.gfpProt.residues"
+                "active": "annotations",
+                "children": {
+                  "annotations": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.annotations",
+                    "columns": {
+                      "name": {
+                        "_title": "Name",
+                        "field": "name",
+                        "minWidth": "7.5rem"
+                      },
+                      "type": {
+                        "_title": "Type",
+                        "field": "type",
+                        "options": {
+                          "gene": {
+                            "_label": "Gene"
+                          },
+                          "cds": {
+                            "_label": "CDS"
+                          },
+                          "promoter": {
+                            "_label": "Promoter"
+                          },
+                          "domain": {
+                            "_label": "Domain"
+                          }
+                        }
+                      },
+                      "start": {
+                        "_title": "Start",
+                        "field": "start",
+                        "align": "end"
+                      },
+                      "end": {
+                        "_title": "End",
+                        "field": "end",
+                        "align": "end"
+                      },
+                      "product": {
+                        "_title": "Product",
+                        "field": "product",
+                        "hideBelow": "sm"
+                      }
+                    },
+                    "where": {
+                      "sequence": "pGfpSeq"
+                    },
+                    "placement": {
+                      "_tab": "Annotations"
+                    }
+                  },
+                  "residues": {
+                    "component": "codeBlock",
+                    "placement": {
+                      "_tab": "Residues"
+                    },
+                    "language": "Protein",
+                    "<-code": "$.data.sequences.gfpProt.residues"
+                  }
+                }
               }
             }
           }
@@ -274,7 +296,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:857c2546d878be0d01a473e38aaf70a7eba338244e94766c6c92511aab96d7e5"
+    "version": "3.0.0",
+    "hash": "sha256:737d11c82975279ad13773eeab10c2ad853059271ab3780cf47344c9f6b35273"
   }
 }

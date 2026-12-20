@@ -39,8 +39,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.recipes.soup.title",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.recipes.soup.title"
+          },
           "meta": {
             "component": "toolbar",
             "overflow": "wrap",
@@ -70,8 +74,12 @@
               "ingredients": {
                 "component": "panel",
                 "bordered": true,
-                "_title": "Ingredients",
                 "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Ingredients"
+                  },
                   "table": {
                     "component": "table",
                     "stackBelow": "sm",
@@ -98,8 +106,12 @@
               "steps": {
                 "component": "panel",
                 "bordered": true,
-                "_title": "Method",
                 "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Method"
+                  },
                   "steps": {
                     "component": "timeline",
                     "density": "compact",
@@ -116,8 +128,12 @@
       "title": "Cook one step at a time, large and clear",
       "root": {
         "component": "panel",
-        "_title": "Tomato soup",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Tomato soup"
+          },
           "steps": {
             "component": "stepper",
             "active": "simmer",
@@ -168,7 +184,7 @@
     }
   },
   "@version": {
-    "version": "3.0.0",
-    "hash": "sha256:879c578bd8d0c1ce3d3e72c92da640aaabb16d7ef2aa2b0a347787f1b58e5b56"
+    "version": "4.0.0",
+    "hash": "sha256:1405d34426aba6ea61d124c6eacee7ad07f1e34f669f8581f13c718f4853ac12"
   }
 }

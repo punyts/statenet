@@ -36,103 +36,125 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.workOrders.wo3.vendorName",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "order": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.workOrders.wo3.vendorName"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Work order",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.workOrders.wo3",
-                "items": {
-                  "vendorName": {
-                    "_term": "Vendor",
-                    "field": "vendorName"
+              "order": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Work order"
                   },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "open": {
-                        "_label": "Open"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.workOrders.wo3",
+                    "items": {
+                      "vendorName": {
+                        "_term": "Vendor",
+                        "field": "vendorName"
                       },
-                      "assigned": {
-                        "_label": "Assigned"
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "open": {
+                            "_label": "Open"
+                          },
+                          "assigned": {
+                            "_label": "Assigned"
+                          },
+                          "inProgress": {
+                            "_label": "In progress"
+                          },
+                          "completed": {
+                            "_label": "Completed"
+                          },
+                          "cancelled": {
+                            "_label": "Cancelled"
+                          }
+                        }
                       },
-                      "inProgress": {
-                        "_label": "In progress"
+                      "scheduledOn": {
+                        "_term": "Scheduled",
+                        "field": "scheduledOn"
                       },
-                      "completed": {
-                        "_label": "Completed"
+                      "estimate": {
+                        "_term": "Estimate",
+                        "field": "estimate",
+                        "format": "currency"
                       },
-                      "cancelled": {
-                        "_label": "Cancelled"
+                      "cost": {
+                        "_term": "Cost",
+                        "field": "cost",
+                        "format": "currency"
                       }
                     }
-                  },
-                  "scheduledOn": {
-                    "_term": "Scheduled",
-                    "field": "scheduledOn"
-                  },
-                  "estimate": {
-                    "_term": "Estimate",
-                    "field": "estimate",
-                    "format": "currency"
-                  },
-                  "cost": {
-                    "_term": "Cost",
-                    "field": "cost",
-                    "format": "currency"
                   }
                 }
-              }
-            }
-          },
-          "visits": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Visits",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.vendorVisits",
-                "columns": {
-                  "technician": {
-                    "_title": "Technician",
-                    "field": "technician",
-                    "minWidth": "7.5rem"
-                  },
-                  "arrivedAt": {
-                    "_title": "Arrived",
-                    "field": "arrivedAt"
-                  },
-                  "leftAt": {
-                    "_title": "Left",
-                    "field": "leftAt",
-                    "hideBelow": "sm"
-                  },
-                  "note": {
-                    "_title": "Note",
-                    "field": "note",
-                    "hideBelow": "sm"
-                  }
+              },
+              "visits": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
                 },
-                "where": {
-                  "workOrder": "wo3"
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Visits"
+                  },
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.vendorVisits",
+                    "columns": {
+                      "technician": {
+                        "_title": "Technician",
+                        "field": "technician",
+                        "minWidth": "7.5rem"
+                      },
+                      "arrivedAt": {
+                        "_title": "Arrived",
+                        "field": "arrivedAt"
+                      },
+                      "leftAt": {
+                        "_title": "Left",
+                        "field": "leftAt",
+                        "hideBelow": "sm"
+                      },
+                      "note": {
+                        "_title": "Note",
+                        "field": "note",
+                        "hideBelow": "sm"
+                      }
+                    },
+                    "where": {
+                      "workOrder": "wo3"
+                    }
+                  }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -140,7 +162,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:781e85fa83c2eee96d4717e1cfb3e8b117a854dcf5f918e3a7f1cc4a18fbb2ec"
+    "version": "3.0.0",
+    "hash": "sha256:68c02b343e7546487a9cd8ff012443474a49a4626a5b50371e7b4af8d2aa8a44"
   }
 }

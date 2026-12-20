@@ -36,149 +36,171 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.animals.a412.tag",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Animal",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.animals.a412",
-                "items": {
-                  "name": {
-                    "_term": "Name",
-                    "field": "name"
-                  },
-                  "species": {
-                    "_term": "Species",
-                    "field": "species",
-                    "options": {
-                      "cattle": {
-                        "_label": "Cattle"
-                      },
-                      "sheep": {
-                        "_label": "Sheep"
-                      },
-                      "goat": {
-                        "_label": "Goat"
-                      },
-                      "pig": {
-                        "_label": "Pig"
-                      },
-                      "poultry": {
-                        "_label": "Poultry"
-                      }
-                    }
-                  },
-                  "breed": {
-                    "_term": "Breed",
-                    "field": "breed"
-                  },
-                  "sex": {
-                    "_term": "Sex",
-                    "field": "sex",
-                    "options": {
-                      "female": {
-                        "_label": "Female"
-                      },
-                      "male": {
-                        "_label": "Male"
-                      },
-                      "castrated": {
-                        "_label": "Castrated male"
-                      }
-                    }
-                  },
-                  "birthDate": {
-                    "_term": "Born",
-                    "field": "birthDate"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "active": {
-                        "_label": "Active"
-                      },
-                      "sold": {
-                        "_label": "Sold"
-                      },
-                      "deceased": {
-                        "_label": "Deceased"
-                      }
-                    }
-                  },
-                  "healthCost": {
-                    "_term": "Health cost",
-                    "field": "healthCost",
-                    "format": "currency"
-                  }
-                }
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.animals.a412.tag"
           },
-          "health": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Health",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "timeline": {
-                "component": "timeline",
-                "_label": "Health history",
-                "entries": {
-                  "he2": {
-                    "title": "Treated for foot rot",
-                    "time": "Nov 21",
-                    "text": "Oxytetracycline; withdrawal until Dec 19.",
-                    "tone": "warning"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Animal"
                   },
-                  "he3": {
-                    "title": "Checkup",
-                    "time": "Dec 1",
-                    "text": "Body condition 5; pregnant."
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.animals.a412",
+                    "items": {
+                      "name": {
+                        "_term": "Name",
+                        "field": "name"
+                      },
+                      "species": {
+                        "_term": "Species",
+                        "field": "species",
+                        "options": {
+                          "cattle": {
+                            "_label": "Cattle"
+                          },
+                          "sheep": {
+                            "_label": "Sheep"
+                          },
+                          "goat": {
+                            "_label": "Goat"
+                          },
+                          "pig": {
+                            "_label": "Pig"
+                          },
+                          "poultry": {
+                            "_label": "Poultry"
+                          }
+                        }
+                      },
+                      "breed": {
+                        "_term": "Breed",
+                        "field": "breed"
+                      },
+                      "sex": {
+                        "_term": "Sex",
+                        "field": "sex",
+                        "options": {
+                          "female": {
+                            "_label": "Female"
+                          },
+                          "male": {
+                            "_label": "Male"
+                          },
+                          "castrated": {
+                            "_label": "Castrated male"
+                          }
+                        }
+                      },
+                      "birthDate": {
+                        "_term": "Born",
+                        "field": "birthDate"
+                      },
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "active": {
+                            "_label": "Active"
+                          },
+                          "sold": {
+                            "_label": "Sold"
+                          },
+                          "deceased": {
+                            "_label": "Deceased"
+                          }
+                        }
+                      },
+                      "healthCost": {
+                        "_term": "Health cost",
+                        "field": "healthCost",
+                        "format": "currency"
+                      }
+                    }
                   }
                 }
               },
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.healthEvents",
-                "columns": {
-                  "date": {
-                    "_title": "Date",
-                    "field": "date",
-                    "minWidth": "7.5rem"
-                  },
-                  "subtype": {
-                    "_title": "Kind",
-                    "field": "subtype"
-                  },
-                  "by": {
-                    "_title": "By",
-                    "field": "by",
-                    "hideBelow": "sm"
-                  },
-                  "note": {
-                    "_title": "Note",
-                    "field": "note",
-                    "hideBelow": "sm"
-                  }
+              "health": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
                 },
-                "where": {
-                  "animal": "a412"
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Health"
+                  },
+                  "timeline": {
+                    "component": "timeline",
+                    "_label": "Health history",
+                    "entries": {
+                      "he2": {
+                        "title": "Treated for foot rot",
+                        "time": "Nov 21",
+                        "text": "Oxytetracycline; withdrawal until Dec 19.",
+                        "tone": "warning"
+                      },
+                      "he3": {
+                        "title": "Checkup",
+                        "time": "Dec 1",
+                        "text": "Body condition 5; pregnant."
+                      }
+                    }
+                  },
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.healthEvents",
+                    "columns": {
+                      "date": {
+                        "_title": "Date",
+                        "field": "date",
+                        "minWidth": "7.5rem"
+                      },
+                      "subtype": {
+                        "_title": "Kind",
+                        "field": "subtype"
+                      },
+                      "by": {
+                        "_title": "By",
+                        "field": "by",
+                        "hideBelow": "sm"
+                      },
+                      "note": {
+                        "_title": "Note",
+                        "field": "note",
+                        "hideBelow": "sm"
+                      }
+                    },
+                    "where": {
+                      "animal": "a412"
+                    }
+                  }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -186,7 +208,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:dbc1c1d5bb0fdcdf3acbc727eb8475f11edd5bf8cf60a04a00e0e5f3b8e3da68"
+    "version": "3.0.0",
+    "hash": "sha256:f4ae2f959b05d241bcc767df0a536031415e002dd83e83f31f0f976a8e373377"
   }
 }

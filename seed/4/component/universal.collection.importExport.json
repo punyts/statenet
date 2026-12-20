@@ -13,62 +13,84 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Import and export",
     "layout": {
-      "type": "grid",
-      "cols": 2,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "import": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Import",
-        "children": {
-          "file": {
-            "component": "fileField",
-            "_label": "CSV or JSON file",
-            "accept": [
-              ".csv",
-              ".json",
-              "text/csv",
-              "application/json"
-            ],
-            "maxFiles": 1
-          },
-          "note": {
-            "component": "text",
-            "muted": true,
-            "_text": "The first row of a CSV file names the fields. Records that do not fit the model are listed before anything is written."
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Import and export"
       },
-      "export": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Export",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "format": {
-            "component": "segmented",
-            "_label": "Format",
-            "value": "csv",
-            "options": {
-              "csv": {
-                "_label": "CSV"
+          "import": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Import"
               },
-              "json": {
-                "_label": "JSON"
+              "file": {
+                "component": "fileField",
+                "_label": "CSV or JSON file",
+                "accept": [
+                  ".csv",
+                  ".json",
+                  "text/csv",
+                  "application/json"
+                ],
+                "maxFiles": 1
+              },
+              "note": {
+                "component": "text",
+                "muted": true,
+                "_text": "The first row of a CSV file names the fields. Records that do not fit the model are listed before anything is written."
               }
             }
           },
-          "go": {
-            "component": "toolbar",
+          "export": {
+            "component": "panel",
+            "bordered": true,
             "children": {
-              "download": {
-                "component": "button",
-                "icon": "download",
-                "_title": "Export records"
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Export"
+              },
+              "format": {
+                "component": "segmented",
+                "_label": "Format",
+                "value": "csv",
+                "options": {
+                  "csv": {
+                    "_label": "CSV"
+                  },
+                  "json": {
+                    "_label": "JSON"
+                  }
+                }
+              },
+              "go": {
+                "component": "toolbar",
+                "children": {
+                  "download": {
+                    "component": "button",
+                    "icon": "download",
+                    "_title": "Export records"
+                  }
+                }
               }
             }
           }
@@ -82,13 +104,13 @@
       "type": "string",
       "default": "Import and export",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:c33c12962d012f59696bd28b994559f7cf23fa84a4939ad5b86185537aaa92fb"
+    "version": "2.0.0",
+    "hash": "sha256:b353221e95cc1d0cc47c27820cde068105f522cd45e99d7733f91e8900a28aa1"
   }
 }

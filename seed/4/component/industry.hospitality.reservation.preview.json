@@ -30,134 +30,156 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.reservations.rv501.guestName",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.reservations.rv501.guestName"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Reservation",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.reservations.rv501",
-                "items": {
-                  "number": {
-                    "_term": "Number",
-                    "field": "number"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Reservation"
                   },
-                  "kind": {
-                    "_term": "Kind",
-                    "field": "kind",
-                    "options": {
-                      "room": {
-                        "_label": "Room"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.reservations.rv501",
+                    "items": {
+                      "number": {
+                        "_term": "Number",
+                        "field": "number"
                       },
-                      "table": {
-                        "_label": "Table"
+                      "kind": {
+                        "_term": "Kind",
+                        "field": "kind",
+                        "options": {
+                          "room": {
+                            "_label": "Room"
+                          },
+                          "table": {
+                            "_label": "Table"
+                          }
+                        }
+                      },
+                      "fromDate": {
+                        "_term": "From",
+                        "field": "fromDate",
+                        "format": "date"
+                      },
+                      "thruDate": {
+                        "_term": "Until",
+                        "field": "thruDate",
+                        "format": "date"
+                      },
+                      "party": {
+                        "_term": "Party",
+                        "field": "party"
+                      },
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "requested": {
+                            "_label": "Requested"
+                          },
+                          "confirmed": {
+                            "_label": "Confirmed"
+                          },
+                          "seated": {
+                            "_label": "Arrived"
+                          },
+                          "completed": {
+                            "_label": "Completed"
+                          },
+                          "cancelled": {
+                            "_label": "Cancelled"
+                          },
+                          "noShow": {
+                            "_label": "No show"
+                          }
+                        }
+                      },
+                      "deposit": {
+                        "_term": "Deposit",
+                        "field": "deposit",
+                        "format": "currency",
+                        "currency": "USD"
                       }
                     }
                   },
-                  "fromDate": {
-                    "_term": "From",
-                    "field": "fromDate",
-                    "format": "date"
-                  },
-                  "thruDate": {
-                    "_term": "Until",
-                    "field": "thruDate",
-                    "format": "date"
-                  },
-                  "party": {
-                    "_term": "Party",
-                    "field": "party"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "requested": {
-                        "_label": "Requested"
+                  "actions": {
+                    "component": "toolbar",
+                    "align": "end",
+                    "children": {
+                      "cancel": {
+                        "component": "button",
+                        "variant": "ghost",
+                        "icon": "x",
+                        "_title": "Cancel"
                       },
-                      "confirmed": {
-                        "_label": "Confirmed"
-                      },
-                      "seated": {
-                        "_label": "Arrived"
-                      },
-                      "completed": {
-                        "_label": "Completed"
-                      },
-                      "cancelled": {
-                        "_label": "Cancelled"
-                      },
-                      "noShow": {
-                        "_label": "No show"
+                      "confirm": {
+                        "component": "button",
+                        "icon": "check",
+                        "_title": "Confirm"
                       }
                     }
-                  },
-                  "deposit": {
-                    "_term": "Deposit",
-                    "field": "deposit",
-                    "format": "currency",
-                    "currency": "USD"
                   }
                 }
               },
-              "actions": {
-                "component": "toolbar",
-                "align": "end",
+              "history": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
+                },
                 "children": {
-                  "cancel": {
-                    "component": "button",
-                    "variant": "ghost",
-                    "icon": "x",
-                    "_title": "Cancel"
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "History"
                   },
-                  "confirm": {
-                    "component": "button",
-                    "icon": "check",
-                    "_title": "Confirm"
+                  "timeline": {
+                    "component": "timeline",
+                    "_label": "History",
+                    "entries": {
+                      "h1": {
+                        "title": "Booked on the website",
+                        "time": "Nov 18, 21:04",
+                        "text": "Harbor suite, 3 nights."
+                      },
+                      "h2": {
+                        "title": "Deposit taken",
+                        "time": "Nov 20, 09:12",
+                        "text": "A deposit of $150."
+                      },
+                      "h3": {
+                        "title": "Confirmed",
+                        "time": "Nov 20, 09:13",
+                        "tone": "success",
+                        "text": "Confirmation sent."
+                      }
+                    }
                   }
                 }
               }
-            }
-          },
-          "history": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "History",
-            "children": {
-              "timeline": {
-                "component": "timeline",
-                "_label": "History",
-                "entries": {
-                  "h1": {
-                    "title": "Booked on the website",
-                    "time": "Nov 18, 21:04",
-                    "text": "Harbor suite, 3 nights."
-                  },
-                  "h2": {
-                    "title": "Deposit taken",
-                    "time": "Nov 20, 09:12",
-                    "text": "A deposit of $150."
-                  },
-                  "h3": {
-                    "title": "Confirmed",
-                    "time": "Nov 20, 09:13",
-                    "tone": "success",
-                    "text": "Confirmation sent."
-                  }
-                }
-              }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -165,7 +187,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:34f6b59e0ca88ab1bd53784ab4363cb7ec34bb3dc5e004cd6a79cece40c170ab"
+    "version": "3.0.0",
+    "hash": "sha256:3800e764e1f3f248bb94bedbb270797e0faed1f6a09edfde6585bf8187ae8ec7"
   }
 }

@@ -13,66 +13,88 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.records.rc2.title",
     "layout": {
-      "type": "grid",
-      "cols": 2,
-      "collapseBelow": "sm",
+      "type": "column",
       "gap": "md"
     },
     "children": {
-      "details": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.records.rc2.title"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Details",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.records.rc2",
-            "items": {
-              "holder": {
-                "_term": "Holder",
-                "field": "holder"
+          "details": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Details"
               },
-              "issuer": {
-                "_term": "Issued by",
-                "field": "issuer"
-              },
-              "issuedOn": {
-                "_term": "Issued on",
-                "field": "issuedOn"
-              },
-              "expires": {
-                "_term": "Expires",
-                "field": "expires"
-              },
-              "kept": {
-                "_term": "Kept at",
-                "field": "kept"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.records.rc2",
+                "items": {
+                  "holder": {
+                    "_term": "Holder",
+                    "field": "holder"
+                  },
+                  "issuer": {
+                    "_term": "Issued by",
+                    "field": "issuer"
+                  },
+                  "issuedOn": {
+                    "_term": "Issued on",
+                    "field": "issuedOn"
+                  },
+                  "expires": {
+                    "_term": "Expires",
+                    "field": "expires"
+                  },
+                  "kept": {
+                    "_term": "Kept at",
+                    "field": "kept"
+                  }
+                }
               }
             }
-          }
-        }
-      },
-      "note": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Renewal",
-        "children": {
-          "alert": {
-            "component": "alert",
-            "tone": "warning",
-            "_text": "This licence expires within three months."
           },
-          "actions": {
-            "component": "toolbar",
-            "align": "end",
+          "note": {
+            "component": "panel",
+            "bordered": true,
             "children": {
-              "remind": {
-                "component": "button",
-                "variant": "soft",
-                "icon": "bell",
-                "_title": "Remind me"
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Renewal"
+              },
+              "alert": {
+                "component": "alert",
+                "tone": "warning",
+                "_text": "This licence expires within three months."
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {
+                  "remind": {
+                    "component": "button",
+                    "variant": "soft",
+                    "icon": "bell",
+                    "_title": "Remind me"
+                  }
+                }
               }
             }
           }
@@ -86,13 +108,13 @@
       "type": "path",
       "default": "$.data.records.rc2",
       "paths": [
-        "children.details.children.terms.<-record"
+        "children.body.children.details.children.terms.<-record"
       ],
       "description": "The record described"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:1a91a98e6fcdc9f94b9828e0c0b2dfb0fbe97d98d2c35ad2b708bcee0a98555c"
+    "version": "2.0.0",
+    "hash": "sha256:0468a716ee07477361fa9cf45f558a2975966b26ac012babf2d87f4e42b4b258"
   }
 }

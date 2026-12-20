@@ -13,57 +13,75 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Filter",
     "layout": {
-      "type": "grid",
-      "cols": 4,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "facets": {
-        "component": "panel",
-        "bordered": true,
-        "placement": {
-          "span": 1
-        },
-        "_title": "Category",
-        "children": {
-          "codes": {
-            "component": "list",
-            "selectable": "multi",
-            "<-items": "$.data.codes",
-            "row": {
-              "component": "chip",
-              "<-_text": "$row.label",
-              "<-count": "$row.count",
-              "variant": "ghost"
-            }
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Filter"
       },
-      "results": {
-        "component": "table",
-        "stackBelow": "sm",
-        "placement": {
-          "span": 3
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "collapseBelow": "md",
+          "gap": "lg"
         },
-        "<-items": "$.data.classifications",
-        "columns": {
-          "subject": {
-            "_title": "Record",
-            "field": "subject",
-            "sortable": true
+        "children": {
+          "facets": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 1
+            },
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Category"
+              },
+              "codes": {
+                "component": "list",
+                "selectable": "multi",
+                "<-items": "$.data.codes",
+                "row": {
+                  "component": "chip",
+                  "<-_text": "$row.label",
+                  "<-count": "$row.count",
+                  "variant": "ghost"
+                }
+              }
+            }
           },
-          "code": {
-            "_title": "Code",
-            "field": "code",
-            "sortable": true
-          },
-          "fromDate": {
-            "_title": "From",
-            "field": "fromDate",
-            "sortable": true
+          "results": {
+            "component": "table",
+            "stackBelow": "sm",
+            "placement": {
+              "span": 3
+            },
+            "<-items": "$.data.classifications",
+            "columns": {
+              "subject": {
+                "_title": "Record",
+                "field": "subject",
+                "sortable": true
+              },
+              "code": {
+                "_title": "Code",
+                "field": "code",
+                "sortable": true
+              },
+              "fromDate": {
+                "_title": "From",
+                "field": "fromDate",
+                "sortable": true
+              }
+            }
           }
         }
       }
@@ -75,7 +93,7 @@
       "type": "string",
       "default": "Filter",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -83,7 +101,7 @@
       "type": "path",
       "default": "$.data.codes",
       "paths": [
-        "children.facets.children.codes.<-items"
+        "children.body.children.facets.children.codes.<-items"
       ],
       "description": "The codes with counts"
     },
@@ -91,13 +109,13 @@
       "type": "path",
       "default": "$.data.classifications",
       "paths": [
-        "children.results.<-items"
+        "children.body.children.results.<-items"
       ],
       "description": "The records filtered"
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:75fd1f3f663cc19b1959d88a077bb1eee7cf308d5c247f70c5e92605e558d77d"
+    "version": "2.0.0",
+    "hash": "sha256:1e9acf72827247b5ec35e66d7b43c4882034f68c3331d399f539655425098663"
   }
 }

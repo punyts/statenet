@@ -13,99 +13,126 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Quercus robur",
-    "_description": "English oak",
     "layout": {
-      "type": "grid",
-      "cols": 2,
-      "collapseBelow": "sm",
+      "type": "column",
       "gap": "md"
     },
     "children": {
-      "facts": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Quercus robur"
+      },
+      "description": {
+        "component": "text",
+        "textRole": "caption",
+        "muted": true,
+        "_text": "English oak"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Name",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.taxonNames.quercusRobur",
-            "items": {
-              "authorship": {
-                "_term": "Authorship",
-                "field": "authorship"
+          "facts": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Name"
               },
-              "rank": {
-                "_term": "Rank",
-                "field": "rank",
-                "options": {
-                  "kingdom": {
-                    "_label": "Kingdom"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.taxonNames.quercusRobur",
+                "items": {
+                  "authorship": {
+                    "_term": "Authorship",
+                    "field": "authorship"
                   },
-                  "phylum": {
-                    "_label": "Phylum"
+                  "rank": {
+                    "_term": "Rank",
+                    "field": "rank",
+                    "options": {
+                      "kingdom": {
+                        "_label": "Kingdom"
+                      },
+                      "phylum": {
+                        "_label": "Phylum"
+                      },
+                      "class": {
+                        "_label": "Class"
+                      },
+                      "order": {
+                        "_label": "Order"
+                      },
+                      "family": {
+                        "_label": "Family"
+                      },
+                      "genus": {
+                        "_label": "Genus"
+                      },
+                      "species": {
+                        "_label": "Species"
+                      },
+                      "subspecies": {
+                        "_label": "Subspecies"
+                      }
+                    }
                   },
-                  "class": {
-                    "_label": "Class"
-                  },
-                  "order": {
-                    "_label": "Order"
-                  },
-                  "family": {
-                    "_label": "Family"
-                  },
-                  "genus": {
-                    "_label": "Genus"
-                  },
-                  "species": {
-                    "_label": "Species"
-                  },
-                  "subspecies": {
-                    "_label": "Subspecies"
-                  }
-                }
-              },
-              "nameStatus": {
-                "_term": "Status",
-                "field": "nameStatus",
-                "options": {
-                  "accepted": {
-                    "_label": "Accepted"
-                  },
-                  "synonym": {
-                    "_label": "Synonym"
-                  },
-                  "doubtful": {
-                    "_label": "Doubtful"
+                  "nameStatus": {
+                    "_term": "Status",
+                    "field": "nameStatus",
+                    "options": {
+                      "accepted": {
+                        "_label": "Accepted"
+                      },
+                      "synonym": {
+                        "_label": "Synonym"
+                      },
+                      "doubtful": {
+                        "_label": "Doubtful"
+                      }
+                    }
                   }
                 }
               }
             }
-          }
-        }
-      },
-      "names": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Common names",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.vernacularNames",
-            "where": {
-              "taxon": "quercusRobur"
-            },
-            "columns": {
-              "language": {
-                "_title": "Language",
-                "field": "language",
-                "sortable": true
+          },
+          "names": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Common names"
               },
-              "name": {
-                "_title": "Name",
-                "field": "name",
-                "sortable": true
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.vernacularNames",
+                "where": {
+                  "taxon": "quercusRobur"
+                },
+                "columns": {
+                  "language": {
+                    "_title": "Language",
+                    "field": "language",
+                    "sortable": true
+                  },
+                  "name": {
+                    "_title": "Name",
+                    "field": "name",
+                    "sortable": true
+                  }
+                }
               }
             }
           }
@@ -119,7 +146,7 @@
       "type": "string",
       "default": "Quercus robur",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -127,13 +154,13 @@
       "type": "path",
       "default": "$.data.taxonNames.quercusRobur",
       "paths": [
-        "children.facts.children.terms.<-record"
+        "children.body.children.facts.children.terms.<-record"
       ],
       "description": "The species"
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:0125d1fa8f729d8a4609ac8f88603b8e2111dee7e157549adbf7b7ea11530e49"
+    "version": "2.0.0",
+    "hash": "sha256:7d79c6f36c97456c1e5a5d436d4e791545c721d2636d45223a0bfde64651c419"
   }
 }

@@ -13,8 +13,23 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Products",
     "children": {
+      "header": {
+        "component": "toolbar",
+        "align": "between",
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Products"
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {}
+          }
+        }
+      },
       "grid": {
         "component": "recordGrid",
         "<-records": "$.data.products",
@@ -52,7 +67,7 @@
   },
   "slots": {
     "actions": {
-      "path": "actions",
+      "path": "children.header.children.actions.children",
       "description": "Controls beside the title, such as a search box or a sort"
     },
     "card": {
@@ -65,7 +80,7 @@
       "type": "string",
       "default": "Products",
       "paths": [
-        "_title"
+        "children.header.children.heading._text"
       ],
       "description": "The heading over the grid"
     },
@@ -79,7 +94,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:1e0ee8842758901318d94c7c8774da8c717177b41abcf5e46546a1d564f7828e"
+    "version": "2.0.0",
+    "hash": "sha256:b8f94759284c7a63ada57753bcf966b490fc7fbb23064380527f472c1af401e1"
   }
 }

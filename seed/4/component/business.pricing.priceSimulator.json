@@ -13,72 +13,94 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Price simulator",
     "layout": {
-      "type": "grid",
-      "cols": 2,
-      "collapseBelow": "sm",
+      "type": "column",
       "gap": "md"
     },
     "children": {
-      "inputs": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Price simulator"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Inputs",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
         "children": {
-          "form": {
-            "component": "form",
+          "inputs": {
+            "component": "panel",
+            "bordered": true,
             "children": {
-              "customerClass": {
-                "component": "selectField",
-                "_label": "Customer class",
-                "<-value": "$.data.priceQuotes.q1.customerClass",
-                "options": {
-                  "retail": {
-                    "_label": "Retail"
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Inputs"
+              },
+              "form": {
+                "component": "form",
+                "children": {
+                  "customerClass": {
+                    "component": "selectField",
+                    "_label": "Customer class",
+                    "<-value": "$.data.priceQuotes.q1.customerClass",
+                    "options": {
+                      "retail": {
+                        "_label": "Retail"
+                      },
+                      "trade": {
+                        "_label": "Trade"
+                      },
+                      "wholesale": {
+                        "_label": "Wholesale"
+                      }
+                    }
                   },
-                  "trade": {
-                    "_label": "Trade"
+                  "unitPrice": {
+                    "component": "numberField",
+                    "_label": "Unit price",
+                    "format": "currency",
+                    "currency": "USD",
+                    "<-value": "$.data.priceQuotes.q1.unitPrice"
                   },
-                  "wholesale": {
-                    "_label": "Wholesale"
+                  "quantity": {
+                    "component": "numberField",
+                    "_label": "Quantity",
+                    "min": 1,
+                    "<-value": "$.data.priceQuotes.q1.quantity"
                   }
                 }
-              },
-              "unitPrice": {
-                "component": "numberField",
-                "_label": "Unit price",
-                "format": "currency",
-                "currency": "USD",
-                "<-value": "$.data.priceQuotes.q1.unitPrice"
-              },
-              "quantity": {
-                "component": "numberField",
-                "_label": "Quantity",
-                "min": 1,
-                "<-value": "$.data.priceQuotes.q1.quantity"
               }
             }
-          }
-        }
-      },
-      "outcome": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Price",
-        "children": {
-          "discount": {
-            "component": "stat",
-            "_label": "Discount",
-            "_unit": "%",
-            "<-value": "$.data.priceQuotes.q1.discountPercent"
           },
-          "total": {
-            "component": "stat",
-            "_label": "Total",
-            "format": "currency",
-            "currency": "USD",
-            "<-value": "$.data.priceQuotes.q1.total"
+          "outcome": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Price"
+              },
+              "discount": {
+                "component": "stat",
+                "_label": "Discount",
+                "_unit": "%",
+                "<-value": "$.data.priceQuotes.q1.discountPercent"
+              },
+              "total": {
+                "component": "stat",
+                "_label": "Total",
+                "format": "currency",
+                "currency": "USD",
+                "<-value": "$.data.priceQuotes.q1.total"
+              }
+            }
           }
         }
       }
@@ -90,13 +112,13 @@
       "type": "string",
       "default": "Price simulator",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:a9573cfa16393e5c9942fc64332676f02e2a4126f489c3e81a23bb8c348ca821"
+    "version": "2.0.0",
+    "hash": "sha256:9a78dcb988530a313f4ad3022bd8b541b390173f979cd3241c4dda8053a7c510"
   }
 }

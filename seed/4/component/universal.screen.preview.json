@@ -176,12 +176,17 @@
                 "component": "panel",
                 "bordered": true,
                 "overflow": "scroll",
-                "_title": "Properties",
                 "placement": {
                   "basis": "18rem",
                   "shrink": 0
                 },
-                "children": {}
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Properties"
+                  }
+                }
               }
             }
           }
@@ -239,13 +244,17 @@
           "context": {
             "component": "panel",
             "bordered": true,
-            "collapsible": true,
-            "_title": "Details",
             "placement": {
               "basis": "20rem",
               "shrink": 0
             },
-            "children": {}
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Details"
+              }
+            }
           }
         }
       }
@@ -294,46 +303,71 @@
                 "component": "panel",
                 "bordered": true,
                 "padding": "sm",
-                "_title": "Overview",
                 "placement": {
                   "span": 2,
                   "rowSpan": 2
                 },
-                "children": {}
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Overview"
+                  }
+                }
               },
               "alerts": {
                 "component": "panel",
                 "bordered": true,
                 "padding": "sm",
-                "_title": "Alerts",
                 "placement": {
                   "span": 2
                 },
-                "children": {}
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Alerts"
+                  }
+                }
               },
               "activity": {
                 "component": "panel",
                 "bordered": true,
                 "padding": "sm",
-                "_title": "Activity",
-                "children": {}
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Activity"
+                  }
+                }
               },
               "queue": {
                 "component": "panel",
                 "bordered": true,
                 "padding": "sm",
-                "_title": "Queue",
-                "children": {}
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Queue"
+                  }
+                }
               },
               "log": {
                 "component": "panel",
                 "bordered": true,
                 "padding": "sm",
-                "_title": "Log",
                 "placement": {
                   "span": 4
                 },
-                "children": {}
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Log"
+                  }
+                }
               }
             }
           }
@@ -500,7 +534,6 @@
               "first": {
                 "component": "panel",
                 "bordered": true,
-                "_title": "To do",
                 "placement": {
                   "basis": "18rem",
                   "shrink": 0
@@ -509,12 +542,17 @@
                   "type": "column",
                   "gap": "sm"
                 },
-                "children": {}
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "To do"
+                  }
+                }
               },
               "second": {
                 "component": "panel",
                 "bordered": true,
-                "_title": "Doing",
                 "placement": {
                   "basis": "18rem",
                   "shrink": 0
@@ -523,12 +561,17 @@
                   "type": "column",
                   "gap": "sm"
                 },
-                "children": {}
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Doing"
+                  }
+                }
               },
               "third": {
                 "component": "panel",
                 "bordered": true,
-                "_title": "Done",
                 "placement": {
                   "basis": "18rem",
                   "shrink": 0
@@ -537,7 +580,13 @@
                   "type": "column",
                   "gap": "sm"
                 },
-                "children": {}
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Done"
+                  }
+                }
               }
             }
           }
@@ -692,8 +741,12 @@
             "children": {
               "about": {
                 "component": "panel",
-                "_title": "About",
                 "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "About"
+                  },
                   "text": {
                     "component": "text",
                     "element": "p",
@@ -703,8 +756,12 @@
               },
               "links": {
                 "component": "panel",
-                "_title": "Links",
                 "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Links"
+                  },
                   "home": {
                     "component": "link",
                     "_text": "Home",
@@ -714,8 +771,12 @@
               },
               "contact": {
                 "component": "panel",
-                "_title": "Contact",
                 "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Contact"
+                  },
                   "email": {
                     "component": "text",
                     "element": "p",
@@ -732,106 +793,130 @@
       "title": "A list of records beside the details of the picked one, with an edit form; stack",
       "root": {
         "component": "panel",
-        "_title": "Records",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "list": {
-            "component": "list",
-            "placement": {
-              "span": 1
-            },
-            "selectable": "single",
-            "divided": true,
-            "<-items": "$.data.items",
-            "row": {
-              "component": "text",
-              "<-_text": "$row.title"
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Records"
           },
-          "detail": {
+          "body": {
             "component": "panel",
-            "placement": {
-              "span": 2
-            },
-            "_title": "Details",
-            "actions": {
-              "component": "button",
-              "variant": "outline",
-              "_title": "Edit",
-              "on": {
-                "press": [
-                  {
-                    "command": "set",
-                    "target": "#view.hidden",
-                    "value": true
-                  },
-                  {
-                    "command": "set",
-                    "target": "#editor.hidden",
-                    "value": false
-                  }
-                ]
-              }
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
             },
             "children": {
-              "view": {
-                "component": "descriptionList",
-                "<-record": "#list.current",
-                "items": {
-                  "title": {
-                    "_term": "Title",
-                    "field": "title"
-                  },
-                  "description": {
-                    "_term": "Description",
-                    "field": "description"
-                  }
+              "list": {
+                "component": "list",
+                "placement": {
+                  "span": 1
+                },
+                "selectable": "single",
+                "divided": true,
+                "<-items": "$.data.items",
+                "row": {
+                  "component": "text",
+                  "<-_text": "$row.title"
                 }
               },
-              "editor": {
-                "component": "form",
-                "hidden": true,
+              "detail": {
+                "component": "panel",
+                "placement": {
+                  "span": 2
+                },
                 "children": {
-                  "title": {
-                    "component": "textField",
-                    "_label": "Title",
-                    "required": true,
-                    "<-value": "#list.current.title"
+                  "header": {
+                    "component": "toolbar",
+                    "align": "between",
+                    "children": {
+                      "heading": {
+                        "component": "text",
+                        "textRole": "heading",
+                        "_text": "Details"
+                      },
+                      "actions": {
+                        "component": "button",
+                        "variant": "outline",
+                        "_title": "Edit",
+                        "on": {
+                          "press": [
+                            {
+                              "command": "set",
+                              "target": "#view.hidden",
+                              "value": true
+                            },
+                            {
+                              "command": "set",
+                              "target": "#editor.hidden",
+                              "value": false
+                            }
+                          ]
+                        }
+                      }
+                    }
                   },
-                  "description": {
-                    "component": "textField",
-                    "_label": "Description",
-                    "<-value": "#list.current.description"
-                  }
-                },
-                "actions": {
-                  "component": "button",
-                  "_title": "Done",
-                  "on": {
-                    "press": {
-                      "command": "submit",
-                      "target": "$parent"
+                  "view": {
+                    "component": "descriptionList",
+                    "<-record": "#list.current",
+                    "items": {
+                      "title": {
+                        "_term": "Title",
+                        "field": "title"
+                      },
+                      "description": {
+                        "_term": "Description",
+                        "field": "description"
+                      }
                     }
-                  }
-                },
-                "on": {
-                  "submitted": [
-                    {
-                      "command": "set",
-                      "target": "#editor.hidden",
-                      "value": true
+                  },
+                  "editor": {
+                    "component": "form",
+                    "hidden": true,
+                    "children": {
+                      "title": {
+                        "component": "textField",
+                        "_label": "Title",
+                        "required": true,
+                        "<-value": "#list.current.title"
+                      },
+                      "description": {
+                        "component": "textField",
+                        "_label": "Description",
+                        "<-value": "#list.current.description"
+                      }
                     },
-                    {
-                      "command": "set",
-                      "target": "#view.hidden",
-                      "value": false
+                    "actions": {
+                      "component": "button",
+                      "_title": "Done",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
+                    },
+                    "on": {
+                      "submitted": [
+                        {
+                          "command": "set",
+                          "target": "#editor.hidden",
+                          "value": true
+                        },
+                        {
+                          "command": "set",
+                          "target": "#view.hidden",
+                          "value": false
+                        }
+                      ]
                     }
-                  ]
+                  }
                 }
               }
             }
@@ -843,8 +928,23 @@
       "title": "A grid of product cards with the picture, title, price and description of each p",
       "root": {
         "component": "panel",
-        "_title": "Products",
         "children": {
+          "header": {
+            "component": "toolbar",
+            "align": "between",
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Products"
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {}
+              }
+            }
+          },
           "grid": {
             "component": "recordGrid",
             "<-records": "$.data.products",
@@ -885,8 +985,12 @@
       "title": "A board of any dataset with a column per code of a status or stage field, each r",
       "root": {
         "component": "panel",
-        "_title": "Board",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Board"
+          },
           "board": {
             "component": "board",
             "<-records": "$.data.records",
@@ -915,8 +1019,12 @@
       "title": "A calendar of any dataset with dates, each record placed from its start to its e",
       "root": {
         "component": "panel",
-        "_title": "Calendar",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Calendar"
+          },
           "calendar": {
             "component": "calendar",
             "view": "week",
@@ -932,8 +1040,12 @@
       "title": "A grid of cards, one per record of any dataset, each with a title, a subtitle an",
       "root": {
         "component": "panel",
-        "_title": "Records",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Records"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -994,58 +1106,72 @@
       "title": "A chart of any dataset beside a table of the same records",
       "root": {
         "component": "panel",
-        "_title": "Chart",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "chart": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Chart"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "placement": {
-              "span": 2
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
             },
             "children": {
               "chart": {
-                "component": "chart",
-                "type": "line",
-                "<-records": "$.data.records",
-                "x": "updated",
-                "series": {
-                  "amount": {
-                    "field": "amount",
-                    "_label": "Amount"
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
+                },
+                "children": {
+                  "chart": {
+                    "component": "chart",
+                    "type": "line",
+                    "<-records": "$.data.records",
+                    "x": "updated",
+                    "series": {
+                      "amount": {
+                        "field": "amount",
+                        "_label": "Amount"
+                      }
+                    }
                   }
                 }
-              }
-            }
-          },
-          "table": {
-            "component": "panel",
-            "bordered": true,
-            "children": {
+              },
               "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.records",
-                "columns": {
-                  "title": {
-                    "_title": "Title",
-                    "field": "title",
-                    "sortable": true
-                  },
-                  "description": {
-                    "_title": "Description",
-                    "field": "description",
-                    "sortable": true
-                  },
-                  "status": {
-                    "_title": "Status",
-                    "field": "status",
-                    "sortable": true
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.records",
+                    "columns": {
+                      "title": {
+                        "_title": "Title",
+                        "field": "title",
+                        "sortable": true
+                      },
+                      "description": {
+                        "_title": "Description",
+                        "field": "description",
+                        "sortable": true
+                      },
+                      "status": {
+                        "_title": "Status",
+                        "field": "status",
+                        "sortable": true
+                      }
+                    }
                   }
                 }
               }
@@ -1058,54 +1184,73 @@
       "title": "One record of any dataset described field by field, with room for related record",
       "root": {
         "component": "panel",
-        "_title": "Record",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "record": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Record"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "placement": {
-              "span": 2
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
             },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.records.r1",
-                "items": {
-                  "title": {
-                    "_term": "Title",
-                    "field": "title"
-                  },
-                  "description": {
-                    "_term": "Description",
-                    "field": "description"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status"
-                  },
-                  "amount": {
-                    "_term": "Amount",
-                    "field": "amount"
-                  },
-                  "updated": {
-                    "_term": "Updated",
-                    "field": "updated"
+              "record": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
+                },
+                "children": {
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.records.r1",
+                    "items": {
+                      "title": {
+                        "_term": "Title",
+                        "field": "title"
+                      },
+                      "description": {
+                        "_term": "Description",
+                        "field": "description"
+                      },
+                      "status": {
+                        "_term": "Status",
+                        "field": "status"
+                      },
+                      "amount": {
+                        "_term": "Amount",
+                        "field": "amount"
+                      },
+                      "updated": {
+                        "_term": "Updated",
+                        "field": "updated"
+                      }
+                    }
+                  }
+                }
+              },
+              "related": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Related"
                   }
                 }
               }
             }
-          },
-          "related": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Related",
-            "children": {}
           }
         }
       }
@@ -1114,32 +1259,46 @@
       "title": "A map of any dataset whose records have lat and lng, with a list of the records ",
       "root": {
         "component": "panel",
-        "_title": "Map",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "map": {
-            "component": "map",
-            "placement": {
-              "span": 2
-            },
-            "_label": "Map",
-            "lat": 40,
-            "lng": -95,
-            "zoom": 4,
-            "<-markers": "$.data.records"
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Map"
           },
-          "list": {
-            "component": "list",
-            "divided": true,
-            "<-items": "$.data.records",
-            "row": {
-              "component": "text",
-              "<-_text": "$row.title"
+          "body": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
+            "children": {
+              "map": {
+                "component": "map",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Map",
+                "lat": 40,
+                "lng": -95,
+                "zoom": 4,
+                "<-markers": "$.data.records"
+              },
+              "list": {
+                "component": "list",
+                "divided": true,
+                "<-items": "$.data.records",
+                "row": {
+                  "component": "text",
+                  "<-_text": "$row.title"
+                }
+              }
             }
           }
         }
@@ -1149,8 +1308,12 @@
       "title": "A searchable table of any dataset, its columns taken from the fields of the data",
       "root": {
         "component": "panel",
-        "_title": "Records",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Records"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -1210,8 +1373,12 @@
       "title": "Headline figures in cards above a chart and a table of any dataset",
       "root": {
         "component": "panel",
-        "_title": "Totals",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Totals"
+          },
           "figures": {
             "component": "panel",
             "padding": "none",
@@ -1285,56 +1452,70 @@
       "title": "A tree of any dataset whose records name their parent, with the selected record ",
       "root": {
         "component": "panel",
-        "_title": "Tree",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "tree": {
-            "component": "tree",
-            "<-records": "$.data.records",
-            "parentField": "parent",
-            "labelField": "title",
-            "selectable": "single",
-            "row": {
-              "component": "text",
-              "truncate": 1,
-              "<-_text": "$row.title"
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Tree"
           },
-          "detail": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "placement": {
-              "span": 2
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
             },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.records.r1",
-                "items": {
-                  "title": {
-                    "_term": "Title",
-                    "field": "title"
-                  },
-                  "description": {
-                    "_term": "Description",
-                    "field": "description"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status"
-                  },
-                  "amount": {
-                    "_term": "Amount",
-                    "field": "amount"
-                  },
-                  "updated": {
-                    "_term": "Updated",
-                    "field": "updated"
+              "tree": {
+                "component": "tree",
+                "<-records": "$.data.records",
+                "parentField": "parent",
+                "labelField": "title",
+                "selectable": "single",
+                "row": {
+                  "component": "text",
+                  "truncate": 1,
+                  "<-_text": "$row.title"
+                }
+              },
+              "detail": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
+                },
+                "children": {
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.records.r1",
+                    "items": {
+                      "title": {
+                        "_term": "Title",
+                        "field": "title"
+                      },
+                      "description": {
+                        "_term": "Description",
+                        "field": "description"
+                      },
+                      "status": {
+                        "_term": "Status",
+                        "field": "status"
+                      },
+                      "amount": {
+                        "_term": "Amount",
+                        "field": "amount"
+                      },
+                      "updated": {
+                        "_term": "Updated",
+                        "field": "updated"
+                      }
+                    }
                   }
                 }
               }
@@ -1347,186 +1528,212 @@
       "title": "A settings screen: a side menu of sections, each a form with a save button",
       "root": {
         "component": "panel",
-        "_title": "Settings",
         "layout": {
-          "type": "row",
-          "collapseBelow": "md",
-          "gap": "lg",
-          "align": "start"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "menu": {
-            "component": "nav",
-            "children": {
-              "general": {
-                "component": "menuItem",
-                "_label": "General",
-                "on": {
-                  "press": [
-                    {
-                      "command": "set",
-                      "target": "#generalSection.hidden",
-                      "value": false
-                    },
-                    {
-                      "command": "set",
-                      "target": "#notificationsSection.hidden",
-                      "value": true
-                    },
-                    {
-                      "command": "set",
-                      "target": "#appearanceSection.hidden",
-                      "value": true
-                    }
-                  ]
-                }
-              },
-              "notifications": {
-                "component": "menuItem",
-                "_label": "Notifications",
-                "on": {
-                  "press": [
-                    {
-                      "command": "set",
-                      "target": "#generalSection.hidden",
-                      "value": true
-                    },
-                    {
-                      "command": "set",
-                      "target": "#notificationsSection.hidden",
-                      "value": false
-                    },
-                    {
-                      "command": "set",
-                      "target": "#appearanceSection.hidden",
-                      "value": true
-                    }
-                  ]
-                }
-              },
-              "appearance": {
-                "component": "menuItem",
-                "_label": "Appearance",
-                "on": {
-                  "press": [
-                    {
-                      "command": "set",
-                      "target": "#generalSection.hidden",
-                      "value": true
-                    },
-                    {
-                      "command": "set",
-                      "target": "#notificationsSection.hidden",
-                      "value": true
-                    },
-                    {
-                      "command": "set",
-                      "target": "#appearanceSection.hidden",
-                      "value": false
-                    }
-                  ]
-                }
-              }
-            },
-            "collapseBelow": "md"
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Settings"
           },
-          "sections": {
+          "body": {
             "component": "panel",
             "padding": "none",
-            "placement": {
-              "grow": 1
+            "layout": {
+              "type": "row",
+              "collapseBelow": "md",
+              "gap": "lg",
+              "align": "start"
             },
             "children": {
-              "generalSection": {
-                "component": "panel",
-                "_title": "General",
+              "menu": {
+                "component": "nav",
                 "children": {
-                  "form": {
-                    "component": "form",
-                    "children": {
-                      "name": {
-                        "component": "textField",
-                        "_label": "Display name",
-                        "required": true
-                      },
-                      "email": {
-                        "component": "textField",
-                        "_label": "Email address"
-                      }
-                    },
-                    "actions": {
-                      "component": "button",
-                      "_title": "Save",
-                      "on": {
-                        "press": {
-                          "command": "submit",
-                          "target": "$parent"
+                  "general": {
+                    "component": "menuItem",
+                    "_label": "General",
+                    "on": {
+                      "press": [
+                        {
+                          "command": "set",
+                          "target": "#generalSection.hidden",
+                          "value": false
+                        },
+                        {
+                          "command": "set",
+                          "target": "#notificationsSection.hidden",
+                          "value": true
+                        },
+                        {
+                          "command": "set",
+                          "target": "#appearanceSection.hidden",
+                          "value": true
                         }
-                      }
+                      ]
+                    }
+                  },
+                  "notifications": {
+                    "component": "menuItem",
+                    "_label": "Notifications",
+                    "on": {
+                      "press": [
+                        {
+                          "command": "set",
+                          "target": "#generalSection.hidden",
+                          "value": true
+                        },
+                        {
+                          "command": "set",
+                          "target": "#notificationsSection.hidden",
+                          "value": false
+                        },
+                        {
+                          "command": "set",
+                          "target": "#appearanceSection.hidden",
+                          "value": true
+                        }
+                      ]
+                    }
+                  },
+                  "appearance": {
+                    "component": "menuItem",
+                    "_label": "Appearance",
+                    "on": {
+                      "press": [
+                        {
+                          "command": "set",
+                          "target": "#generalSection.hidden",
+                          "value": true
+                        },
+                        {
+                          "command": "set",
+                          "target": "#notificationsSection.hidden",
+                          "value": true
+                        },
+                        {
+                          "command": "set",
+                          "target": "#appearanceSection.hidden",
+                          "value": false
+                        }
+                      ]
                     }
                   }
-                }
+                },
+                "collapseBelow": "md"
               },
-              "notificationsSection": {
+              "sections": {
                 "component": "panel",
-                "_title": "Notifications",
-                "hidden": true,
+                "padding": "none",
+                "placement": {
+                  "grow": 1
+                },
                 "children": {
-                  "form": {
-                    "component": "form",
+                  "generalSection": {
+                    "component": "panel",
                     "children": {
-                      "email": {
-                        "component": "switchField",
-                        "_label": "Email me about activity"
+                      "heading": {
+                        "component": "text",
+                        "textRole": "heading",
+                        "_text": "General"
                       },
-                      "digest": {
-                        "component": "textField",
-                        "_label": "Digest time",
-                        "required": true
-                      }
-                    },
-                    "actions": {
-                      "component": "button",
-                      "_title": "Save",
-                      "on": {
-                        "press": {
-                          "command": "submit",
-                          "target": "$parent"
-                        }
-                      }
-                    }
-                  }
-                }
-              },
-              "appearanceSection": {
-                "component": "panel",
-                "_title": "Appearance",
-                "hidden": true,
-                "children": {
-                  "form": {
-                    "component": "form",
-                    "children": {
-                      "theme": {
-                        "component": "selectField",
-                        "_label": "Theme",
-                        "value": "light",
-                        "options": {
-                          "light": {
-                            "_label": "Light"
+                      "form": {
+                        "component": "form",
+                        "children": {
+                          "name": {
+                            "component": "textField",
+                            "_label": "Display name",
+                            "required": true
                           },
-                          "dark": {
-                            "_label": "Dark"
+                          "email": {
+                            "component": "textField",
+                            "_label": "Email address"
+                          }
+                        },
+                        "actions": {
+                          "component": "button",
+                          "_title": "Save",
+                          "on": {
+                            "press": {
+                              "command": "submit",
+                              "target": "$parent"
+                            }
                           }
                         }
                       }
-                    },
-                    "actions": {
-                      "component": "button",
-                      "_title": "Save",
-                      "on": {
-                        "press": {
-                          "command": "submit",
-                          "target": "$parent"
+                    }
+                  },
+                  "notificationsSection": {
+                    "component": "panel",
+                    "hidden": true,
+                    "children": {
+                      "heading": {
+                        "component": "text",
+                        "textRole": "heading",
+                        "_text": "Notifications"
+                      },
+                      "form": {
+                        "component": "form",
+                        "children": {
+                          "email": {
+                            "component": "switchField",
+                            "_label": "Email me about activity"
+                          },
+                          "digest": {
+                            "component": "textField",
+                            "_label": "Digest time",
+                            "required": true
+                          }
+                        },
+                        "actions": {
+                          "component": "button",
+                          "_title": "Save",
+                          "on": {
+                            "press": {
+                              "command": "submit",
+                              "target": "$parent"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "appearanceSection": {
+                    "component": "panel",
+                    "hidden": true,
+                    "children": {
+                      "heading": {
+                        "component": "text",
+                        "textRole": "heading",
+                        "_text": "Appearance"
+                      },
+                      "form": {
+                        "component": "form",
+                        "children": {
+                          "theme": {
+                            "component": "selectField",
+                            "_label": "Theme",
+                            "value": "light",
+                            "options": {
+                              "light": {
+                                "_label": "Light"
+                              },
+                              "dark": {
+                                "_label": "Dark"
+                              }
+                            }
+                          }
+                        },
+                        "actions": {
+                          "component": "button",
+                          "_title": "Save",
+                          "on": {
+                            "press": {
+                              "command": "submit",
+                              "target": "$parent"
+                            }
+                          }
                         }
                       }
                     }
@@ -1871,7 +2078,7 @@
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:daac6d6809fb757acce5bbacd227bd079ff97d3ed5ff36599e81d94ea891af52"
+    "version": "2.0.0",
+    "hash": "sha256:90831c4be49c49e1c1ec9117b987733089718070c84307989ff461be5a0d57a3"
   }
 }

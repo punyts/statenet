@@ -13,118 +13,140 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.cases.c118.title",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Case",
-        "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.cases.c118",
-            "items": {
-              "number": {
-                "_term": "Number",
-                "field": "number"
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "open": {
-                    "_label": "Open"
-                  },
-                  "inProgress": {
-                    "_label": "In progress"
-                  },
-                  "waiting": {
-                    "_label": "Waiting on resident"
-                  },
-                  "resolved": {
-                    "_label": "Resolved"
-                  },
-                  "closed": {
-                    "_label": "Closed"
-                  }
-                }
-              },
-              "priority": {
-                "_term": "Priority",
-                "field": "priority",
-                "options": {
-                  "low": {
-                    "_label": "Low"
-                  },
-                  "normal": {
-                    "_label": "Normal"
-                  },
-                  "high": {
-                    "_label": "High"
-                  },
-                  "urgent": {
-                    "_label": "Urgent"
-                  }
-                }
-              },
-              "residentName": {
-                "_term": "Resident",
-                "field": "residentName"
-              },
-              "assigneeName": {
-                "_term": "Assigned to",
-                "field": "assigneeName"
-              },
-              "openedOn": {
-                "_term": "Opened",
-                "field": "openedOn"
-              }
-            }
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.cases.c118.title"
       },
-      "activities": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Activities",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.caseActivities",
-            "columns": {
-              "kind": {
-                "_title": "Kind",
-                "field": "kind",
-                "minWidth": "7.5rem"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Case"
               },
-              "at": {
-                "_title": "At",
-                "field": "at"
-              },
-              "by": {
-                "_title": "By",
-                "field": "by",
-                "hideBelow": "sm"
-              },
-              "note": {
-                "_title": "Note",
-                "field": "note"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.cases.c118",
+                "items": {
+                  "number": {
+                    "_term": "Number",
+                    "field": "number"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "open": {
+                        "_label": "Open"
+                      },
+                      "inProgress": {
+                        "_label": "In progress"
+                      },
+                      "waiting": {
+                        "_label": "Waiting on resident"
+                      },
+                      "resolved": {
+                        "_label": "Resolved"
+                      },
+                      "closed": {
+                        "_label": "Closed"
+                      }
+                    }
+                  },
+                  "priority": {
+                    "_term": "Priority",
+                    "field": "priority",
+                    "options": {
+                      "low": {
+                        "_label": "Low"
+                      },
+                      "normal": {
+                        "_label": "Normal"
+                      },
+                      "high": {
+                        "_label": "High"
+                      },
+                      "urgent": {
+                        "_label": "Urgent"
+                      }
+                    }
+                  },
+                  "residentName": {
+                    "_term": "Resident",
+                    "field": "residentName"
+                  },
+                  "assigneeName": {
+                    "_term": "Assigned to",
+                    "field": "assigneeName"
+                  },
+                  "openedOn": {
+                    "_term": "Opened",
+                    "field": "openedOn"
+                  }
+                }
               }
+            }
+          },
+          "activities": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
-            "where": {
-              "case": "c118"
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Activities"
+              },
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.caseActivities",
+                "columns": {
+                  "kind": {
+                    "_title": "Kind",
+                    "field": "kind",
+                    "minWidth": "7.5rem"
+                  },
+                  "at": {
+                    "_title": "At",
+                    "field": "at"
+                  },
+                  "by": {
+                    "_title": "By",
+                    "field": "by",
+                    "hideBelow": "sm"
+                  },
+                  "note": {
+                    "_title": "Note",
+                    "field": "note"
+                  }
+                },
+                "where": {
+                  "case": "c118"
+                }
+              }
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -135,13 +157,13 @@
       "type": "path",
       "default": "$.data.cases.c118",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The case shown"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:eff094d50c871c9913d2af7dc41fd007d0455d3d8537e4a070fa7cb13e91fc94"
+    "version": "2.0.0",
+    "hash": "sha256:41a23e9226a2ee918f684576ac8c25c96e30ff955002c99b509f34a884f3be6d"
   }
 }

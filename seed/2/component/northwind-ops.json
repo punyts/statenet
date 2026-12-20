@@ -106,12 +106,12 @@
           },
           "content": {
             "component": "panel",
-            "_title": "Dashboard",
             "layout": {
               "type": "column",
               "gap": "md"
             },
             "children": {
+                "heading": { "component": "text", "textRole": "heading", "_text": "Dashboard" },
               "welcome": {
                 "component": "alert",
                 "tone": "info",
@@ -459,7 +459,6 @@
           },
           "content": {
             "component": "panel",
-            "_title": "Orders",
             "placement": {
               "region": "center"
             },
@@ -468,6 +467,7 @@
               "gap": "md"
             },
             "children": {
+                "heading": { "component": "text", "textRole": "heading", "_text": "Orders" },
               "tools": {
                 "component": "toolbar",
                 "align": "between",
@@ -999,7 +999,6 @@
           },
           "content": {
             "component": "panel",
-            "_title": "New order",
             "placement": {
               "region": "center"
             },
@@ -1008,6 +1007,7 @@
               "gap": "md"
             },
             "children": {
+                "heading": { "component": "text", "textRole": "heading", "_text": "New order" },
               "intro": {
                 "component": "text",
                 "textRole": "caption",
@@ -1144,7 +1144,6 @@
           },
           "content": {
             "component": "panel",
-            "_title": "Fulfilment",
             "placement": {
               "region": "center"
             },
@@ -1153,6 +1152,7 @@
               "gap": "md"
             },
             "children": {
+                "heading": { "component": "text", "textRole": "heading", "_text": "Fulfilment" },
               "intro": {
                 "component": "text",
                 "textRole": "caption",
@@ -1254,143 +1254,150 @@
           },
           "content": {
             "component": "panel",
-            "_title": "Customers",
             "placement": {
               "region": "center"
             },
-            "layout": {
-              "type": "grid",
-              "cols": 2,
-              "gap": "md",
-              "collapseBelow": "md"
-            },
+            "layout": { "type": "column", "gap": "md" },
             "children": {
-              "list": {
-                "component": "card",
-                "_title": "Everyone who ordered",
-                "children": {
-                  "table": {
-                    "component": "table",
-                    "striped": true,
-                    "<-items": "$.data.customers",
-                    "_empty": "No customers",
-                    "columns": {
-                      "name": {
-                        "_title": "Name",
-                        "field": "name",
-                        "sortable": true
-                      },
-                      "city": {
-                        "_title": "City",
-                        "field": "city",
-                        "sortable": true
-                      },
-                      "tier": {
-                        "_title": "Tier",
-                        "field": "tier",
-                        "sortable": true,
-                        "cell": {
-                          "component": "badge",
-                          "<-_text": "$row.tier",
-                          "<-tone": "$row.tierTone"
-                        }
-                      }
-                    },
-                    "selectable": "single"
-                  }
-                }
-              },
-              "detail": {
-                "component": "card",
-                "_title": "Customer",
-                "layout": {
-                  "type": "column",
-                  "gap": "md"
-                },
-                "children": {
-                  "who": {
+                "heading": { "component": "text", "textRole": "heading", "_text": "Customers" },
+                "body": {
                     "component": "panel",
+                    "padding": "none",
                     "layout": {
-                      "type": "row",
-                      "gap": "sm",
-                      "align": "center"
+                      "type": "grid",
+                      "cols": 2,
+                      "gap": "md",
+                      "collapseBelow": "md"
                     },
                     "children": {
-                      "avatar": {
-                        "@id": "customerAvatar",
-                        "component": "avatar",
-                        "_name": "Customer"
-                      },
-                      "name": {
-                        "@id": "customerName",
-                        "component": "text",
-                        "textRole": "heading",
-                        "_text": "Pick a customer in the list"
-                      }
-                    }
-                  },
-                  "facts": {
-                    "@id": "customerFacts",
-                    "component": "descriptionList",
-                    "record": {
-                      "email": "",
-                      "city": "",
-                      "tier": "",
-                      "since": ""
-                    },
-                    "items": {
-                      "email": {
-                        "_term": "Email",
-                        "field": "email"
-                      },
-                      "city": {
-                        "_term": "City",
-                        "field": "city"
-                      },
-                      "tier": {
-                        "_term": "Tier",
-                        "field": "tier"
-                      },
-                      "since": {
-                        "_term": "Customer since",
-                        "field": "since"
-                      }
-                    }
-                  },
-                  "orders": {
-                    "@id": "customerOrders",
-                    "component": "table",
-                    "items": [],
-                    "_empty": "No orders yet",
-                    "columns": {
-                      "label": {
-                        "_title": "Order",
-                        "field": "label"
-                      },
-                      "productName": {
-                        "_title": "Product",
-                        "field": "productName"
-                      },
-                      "status": {
-                        "_title": "Status",
-                        "field": "status",
-                        "cell": {
-                          "component": "badge",
-                          "<-_text": "$row.status",
-                          "<-tone": "$row.statusTone"
+                      "list": {
+                        "component": "card",
+                        "_title": "Everyone who ordered",
+                        "children": {
+                          "table": {
+                            "component": "table",
+                            "striped": true,
+                            "<-items": "$.data.customers",
+                            "_empty": "No customers",
+                            "columns": {
+                              "name": {
+                                "_title": "Name",
+                                "field": "name",
+                                "sortable": true
+                              },
+                              "city": {
+                                "_title": "City",
+                                "field": "city",
+                                "sortable": true
+                              },
+                              "tier": {
+                                "_title": "Tier",
+                                "field": "tier",
+                                "sortable": true,
+                                "cell": {
+                                  "component": "badge",
+                                  "<-_text": "$row.tier",
+                                  "<-tone": "$row.tierTone"
+                                }
+                              }
+                            },
+                            "selectable": "single"
+                          }
                         }
                       },
-                      "total": {
-                        "_title": "Total",
-                        "field": "total",
-                        "format": "currency",
-                        "currency": "EUR",
-                        "align": "end"
+                      "detail": {
+                        "component": "card",
+                        "_title": "Customer",
+                        "layout": {
+                          "type": "column",
+                          "gap": "md"
+                        },
+                        "children": {
+                          "who": {
+                            "component": "panel",
+                            "layout": {
+                              "type": "row",
+                              "gap": "sm",
+                              "align": "center"
+                            },
+                            "children": {
+                              "avatar": {
+                                "@id": "customerAvatar",
+                                "component": "avatar",
+                                "_name": "Customer"
+                              },
+                              "name": {
+                                "@id": "customerName",
+                                "component": "text",
+                                "textRole": "heading",
+                                "_text": "Pick a customer in the list"
+                              }
+                            }
+                          },
+                          "facts": {
+                            "@id": "customerFacts",
+                            "component": "descriptionList",
+                            "record": {
+                              "email": "",
+                              "city": "",
+                              "tier": "",
+                              "since": ""
+                            },
+                            "items": {
+                              "email": {
+                                "_term": "Email",
+                                "field": "email"
+                              },
+                              "city": {
+                                "_term": "City",
+                                "field": "city"
+                              },
+                              "tier": {
+                                "_term": "Tier",
+                                "field": "tier"
+                              },
+                              "since": {
+                                "_term": "Customer since",
+                                "field": "since"
+                              }
+                            }
+                          },
+                          "orders": {
+                            "@id": "customerOrders",
+                            "component": "table",
+                            "items": [],
+                            "_empty": "No orders yet",
+                            "columns": {
+                              "label": {
+                                "_title": "Order",
+                                "field": "label"
+                              },
+                              "productName": {
+                                "_title": "Product",
+                                "field": "productName"
+                              },
+                              "status": {
+                                "_title": "Status",
+                                "field": "status",
+                                "cell": {
+                                  "component": "badge",
+                                  "<-_text": "$row.status",
+                                  "<-tone": "$row.statusTone"
+                                }
+                              },
+                              "total": {
+                                "_title": "Total",
+                                "field": "total",
+                                "format": "currency",
+                                "currency": "EUR",
+                                "align": "end"
+                              }
+                            }
+                          }
+                        }
                       }
                     }
-                  }
                 }
-              }
             }
           }
         }
@@ -1421,7 +1428,6 @@
           },
           "content": {
             "component": "panel",
-            "_title": "Products",
             "placement": {
               "region": "center"
             },
@@ -1430,6 +1436,7 @@
               "gap": "md"
             },
             "children": {
+                "heading": { "component": "text", "textRole": "heading", "_text": "Products" },
               "intro": {
                 "component": "text",
                 "textRole": "caption",
@@ -1592,7 +1599,6 @@
           },
           "content": {
             "component": "panel",
-            "_title": "Help",
             "placement": {
               "region": "center"
             },
@@ -1601,6 +1607,7 @@
               "gap": "md"
             },
             "children": {
+                "heading": { "component": "text", "textRole": "heading", "_text": "Help" },
               "intro": {
                 "component": "alert",
                 "tone": "info",

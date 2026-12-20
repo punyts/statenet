@@ -13,177 +13,195 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.stores.soho.name",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "About",
-        "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.stores.soho",
-            "items": {
-              "code": {
-                "_term": "Code",
-                "field": "code"
-              },
-              "format": {
-                "_term": "Format",
-                "field": "format",
-                "options": {
-                  "flagship": {
-                    "_label": "Flagship"
-                  },
-                  "standard": {
-                    "_label": "Standard"
-                  },
-                  "outlet": {
-                    "_label": "Outlet"
-                  },
-                  "popUp": {
-                    "_label": "Pop-up"
-                  },
-                  "online": {
-                    "_label": "Online only"
-                  }
-                }
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "planned": {
-                    "_label": "Planned"
-                  },
-                  "open": {
-                    "_label": "Open"
-                  },
-                  "closedTemporarily": {
-                    "_label": "Closed for now"
-                  },
-                  "closed": {
-                    "_label": "Closed"
-                  }
-                }
-              },
-              "managerName": {
-                "_term": "Manager",
-                "field": "managerName"
-              },
-              "address": {
-                "_term": "Address",
-                "field": "address"
-              },
-              "openedOn": {
-                "_term": "Opened",
-                "field": "openedOn",
-                "format": "date"
-              }
-            }
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.stores.soho.name"
       },
-      "tabs": {
-        "component": "tabs",
-        "placement": {
-          "span": 2
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
         },
-        "active": "hours",
         "children": {
-          "hours": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.openingHours",
-            "columns": {
-              "day": {
-                "_title": "Day",
-                "field": "day",
-                "minWidth": "7.5rem",
-                "options": {
-                  "monday": {
-                    "_label": "Monday"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "About"
+              },
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.stores.soho",
+                "items": {
+                  "code": {
+                    "_term": "Code",
+                    "field": "code"
                   },
-                  "tuesday": {
-                    "_label": "Tuesday"
+                  "format": {
+                    "_term": "Format",
+                    "field": "format",
+                    "options": {
+                      "flagship": {
+                        "_label": "Flagship"
+                      },
+                      "standard": {
+                        "_label": "Standard"
+                      },
+                      "outlet": {
+                        "_label": "Outlet"
+                      },
+                      "popUp": {
+                        "_label": "Pop-up"
+                      },
+                      "online": {
+                        "_label": "Online only"
+                      }
+                    }
                   },
-                  "wednesday": {
-                    "_label": "Wednesday"
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "planned": {
+                        "_label": "Planned"
+                      },
+                      "open": {
+                        "_label": "Open"
+                      },
+                      "closedTemporarily": {
+                        "_label": "Closed for now"
+                      },
+                      "closed": {
+                        "_label": "Closed"
+                      }
+                    }
                   },
-                  "thursday": {
-                    "_label": "Thursday"
+                  "managerName": {
+                    "_term": "Manager",
+                    "field": "managerName"
                   },
-                  "friday": {
-                    "_label": "Friday"
+                  "address": {
+                    "_term": "Address",
+                    "field": "address"
                   },
-                  "saturday": {
-                    "_label": "Saturday"
-                  },
-                  "sunday": {
-                    "_label": "Sunday"
+                  "openedOn": {
+                    "_term": "Opened",
+                    "field": "openedOn",
+                    "format": "date"
                   }
                 }
-              },
-              "opens": {
-                "_title": "Opens",
-                "field": "opens"
-              },
-              "closes": {
-                "_title": "Closes",
-                "field": "closes"
               }
-            },
-            "where": {
-              "store": "soho"
-            },
-            "placement": {
-              "_tab": "Hours"
             }
           },
-          "channels": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.storeChannels",
-            "columns": {
-              "channel": {
-                "_title": "Channel",
-                "field": "channel",
-                "minWidth": "7.5rem",
-                "options": {
-                  "inStore": {
-                    "_label": "In store"
+          "tabs": {
+            "component": "tabs",
+            "placement": {
+              "span": 2
+            },
+            "active": "hours",
+            "children": {
+              "hours": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.openingHours",
+                "columns": {
+                  "day": {
+                    "_title": "Day",
+                    "field": "day",
+                    "minWidth": "7.5rem",
+                    "options": {
+                      "monday": {
+                        "_label": "Monday"
+                      },
+                      "tuesday": {
+                        "_label": "Tuesday"
+                      },
+                      "wednesday": {
+                        "_label": "Wednesday"
+                      },
+                      "thursday": {
+                        "_label": "Thursday"
+                      },
+                      "friday": {
+                        "_label": "Friday"
+                      },
+                      "saturday": {
+                        "_label": "Saturday"
+                      },
+                      "sunday": {
+                        "_label": "Sunday"
+                      }
+                    }
                   },
-                  "web": {
-                    "_label": "Web shop"
+                  "opens": {
+                    "_title": "Opens",
+                    "field": "opens"
                   },
-                  "app": {
-                    "_label": "Mobile app"
-                  },
-                  "marketplace": {
-                    "_label": "Marketplace"
-                  },
-                  "phone": {
-                    "_label": "Phone"
+                  "closes": {
+                    "_title": "Closes",
+                    "field": "closes"
                   }
+                },
+                "where": {
+                  "store": "soho"
+                },
+                "placement": {
+                  "_tab": "Hours"
                 }
               },
-              "handle": {
-                "_title": "Address",
-                "field": "handle",
-                "hideBelow": "sm"
+              "channels": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.storeChannels",
+                "columns": {
+                  "channel": {
+                    "_title": "Channel",
+                    "field": "channel",
+                    "minWidth": "7.5rem",
+                    "options": {
+                      "inStore": {
+                        "_label": "In store"
+                      },
+                      "web": {
+                        "_label": "Web shop"
+                      },
+                      "app": {
+                        "_label": "Mobile app"
+                      },
+                      "marketplace": {
+                        "_label": "Marketplace"
+                      },
+                      "phone": {
+                        "_label": "Phone"
+                      }
+                    }
+                  },
+                  "handle": {
+                    "_title": "Address",
+                    "field": "handle",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "store": "soho"
+                },
+                "placement": {
+                  "_tab": "Channels"
+                }
               }
-            },
-            "where": {
-              "store": "soho"
-            },
-            "placement": {
-              "_tab": "Channels"
             }
           }
         }
@@ -192,7 +210,7 @@
   },
   "slots": {
     "tabs": {
-      "path": "children.tabs.children",
+      "path": "children.body.children.tabs.children",
       "description": "More tabs: staff, stock"
     }
   },
@@ -201,13 +219,13 @@
       "type": "path",
       "default": "$.data.stores.soho",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The store shown"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:e0965f77b649d8a1044fe7767618ac2875f37ac0e34ed9fb1c293580e7c5e20b"
+    "version": "2.0.0",
+    "hash": "sha256:81c4aa9d63aac327e194cae4585e21063cc7c248b9853f114008f7046abe4962"
   }
 }

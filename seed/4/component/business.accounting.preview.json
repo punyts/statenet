@@ -48,8 +48,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Journal entry",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Journal entry"
+          },
           "form": {
             "component": "form",
             "layout": {
@@ -152,68 +156,86 @@
       "title": "An income statement: revenue, expenses and the result, this period against the l",
       "root": {
         "component": "panel",
-        "_title": "Income statement",
         "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
+          "type": "column",
           "gap": "md"
         },
         "children": {
-          "chart": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Income statement"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
             "children": {
               "chart": {
-                "component": "chart",
-                "type": "bar",
-                "x": "label",
-                "format": "currency",
-                "currency": "USD",
-                "<-records": "$.data.statementRows",
-                "series": {
-                  "amount": {
-                    "field": "amount",
-                    "_label": "This period"
-                  },
-                  "prior": {
-                    "field": "prior",
-                    "_label": "Last period"
-                  }
-                },
-                "_title": "This period and last"
-              }
-            }
-          },
-          "table": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Statement",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.statementRows",
-                "groupBy": "section",
-                "columns": {
-                  "label": {
-                    "_title": "Line",
-                    "field": "label"
-                  },
-                  "amount": {
-                    "_title": "This period",
-                    "field": "amount",
-                    "align": "end",
-                    "format": "currency",
-                    "currency": "USD"
-                  },
-                  "prior": {
-                    "_title": "Last period",
-                    "field": "prior",
-                    "align": "end",
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "chart": {
+                    "component": "chart",
+                    "type": "bar",
+                    "x": "label",
                     "format": "currency",
                     "currency": "USD",
-                    "hideBelow": "sm"
+                    "<-records": "$.data.statementRows",
+                    "series": {
+                      "amount": {
+                        "field": "amount",
+                        "_label": "This period"
+                      },
+                      "prior": {
+                        "field": "prior",
+                        "_label": "Last period"
+                      }
+                    },
+                    "_title": "This period and last"
+                  }
+                }
+              },
+              "table": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Statement"
+                  },
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.statementRows",
+                    "groupBy": "section",
+                    "columns": {
+                      "label": {
+                        "_title": "Line",
+                        "field": "label"
+                      },
+                      "amount": {
+                        "_title": "This period",
+                        "field": "amount",
+                        "align": "end",
+                        "format": "currency",
+                        "currency": "USD"
+                      },
+                      "prior": {
+                        "_title": "Last period",
+                        "field": "prior",
+                        "align": "end",
+                        "format": "currency",
+                        "currency": "USD",
+                        "hideBelow": "sm"
+                      }
+                    }
                   }
                 }
               }
@@ -224,7 +246,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:ca95ccecab158643fa19dbcc18afb4afaa7c54c629eafbba64e431c64ea69533"
+    "version": "3.0.0",
+    "hash": "sha256:489a8628ab6083d8ec055e825cc67c7e1c027f7422f2f0542a90e16c8df474db"
   }
 }

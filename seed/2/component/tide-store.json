@@ -136,11 +136,15 @@
               "categories": {
                 "component": "panel",
                 "padding": "none",
-                "_title": "Shop by room",
                 "layout": {
                   "type": "column"
                 },
                 "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Shop by room"
+                  },
                   "grid": {
                     "component": "recordGrid",
                     "placement": {
@@ -185,12 +189,21 @@
               "featured": {
                 "component": "panel",
                 "padding": "none",
-                "_title": "Made this season",
-                "_description": "A few pieces the studios are proud of right now",
                 "layout": {
                   "type": "column"
                 },
                 "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Made this season"
+                  },
+                  "description": {
+                    "component": "text",
+                    "textRole": "caption",
+                    "muted": true,
+                    "_text": "A few pieces the studios are proud of right now"
+                  },
                   "grid": {
                     "component": "recordGrid",
                     "placement": {
@@ -286,43 +299,57 @@
               "top": {
                 "component": "panel",
                 "padding": "none",
-                "_title": "The collection",
                 "layout": {
-                  "type": "row",
-                  "align": "center",
-                  "wrap": true
+                  "type": "column",
+                  "gap": "md"
                 },
                 "children": {
-                  "category": {
-                    "component": "segmented",
-                    "_label": "Room",
-                    "placement": {
-                      "grow": 1
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "The collection"
+                  },
+                  "body": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "row",
+                      "align": "center",
+                      "wrap": true
                     },
-                    "<-value": "$.data.session.category",
-                    "options": {
-                      "all": {
-                        "_label": "Everything"
+                    "children": {
+                      "category": {
+                        "component": "segmented",
+                        "_label": "Room",
+                        "placement": {
+                          "grow": 1
+                        },
+                        "<-value": "$.data.session.category",
+                        "options": {
+                          "all": {
+                            "_label": "Everything"
+                          },
+                          "lighting": {
+                            "_label": "Lighting"
+                          },
+                          "ceramics": {
+                            "_label": "Ceramics"
+                          },
+                          "textiles": {
+                            "_label": "Textiles"
+                          },
+                          "kitchen": {
+                            "_label": "Kitchen"
+                          }
+                        }
                       },
-                      "lighting": {
-                        "_label": "Lighting"
-                      },
-                      "ceramics": {
-                        "_label": "Ceramics"
-                      },
-                      "textiles": {
-                        "_label": "Textiles"
-                      },
-                      "kitchen": {
-                        "_label": "Kitchen"
+                      "search": {
+                        "component": "searchBox",
+                        "_label": "Search the collection",
+                        "_placeholder": "Search",
+                        "<-value": "$.data.session.search"
                       }
                     }
-                  },
-                  "search": {
-                    "component": "searchBox",
-                    "_label": "Search the collection",
-                    "_placeholder": "Search",
-                    "<-value": "$.data.session.search"
                   }
                 }
               },
@@ -584,136 +611,154 @@
               "lines": {
                 "component": "panel",
                 "padding": "none",
-                "_title": "Your bag",
                 "layout": {
-                  "type": "grid",
-                  "cols": 3,
-                  "gap": "lg",
-                  "collapseBelow": "md"
+                  "type": "column",
+                  "gap": "md"
                 },
                 "children": {
-                  "table": {
-                    "component": "table",
-                    "placement": {
-                      "span": 2,
-                      "height": "420px"
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Your bag"
+                  },
+                  "body": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "grid",
+                      "cols": 3,
+                      "gap": "lg",
+                      "collapseBelow": "md"
                     },
-                    "_empty": "Your bag is empty. The collection is one click away.",
-                    "<-items": "$.data.bag",
-                    "columns": {
-                      "item": {
-                        "_title": "Piece",
-                        "field": "title",
-                        "width": "2fr"
-                      },
-                      "price": {
-                        "_title": "Price",
-                        "field": "price",
-                        "format": "currency",
-                        "currency": "USD",
-                        "align": "end"
-                      },
-                      "qty": {
-                        "_title": "Quantity",
-                        "width": "170px",
-                        "cell": {
-                          "component": "numberField",
-                          "_label": "Quantity",
-                          "titlePosition": "hidden",
-                          "size": "sm",
-                          "stepper": true,
-                          "min": 1,
-                          "max": 20,
-                          "step": 1,
-                          "<-value": "$row.qty"
-                        }
-                      },
-                      "lineTotal": {
-                        "_title": "Total",
-                        "field": "lineTotal",
-                        "format": "currency",
-                        "currency": "USD",
-                        "align": "end"
-                      },
-                      "remove": {
-                        "_title": "Remove",
-                        "width": "90px",
-                        "align": "end",
-                        "cell": {
-                          "component": "button",
-                          "variant": "ghost",
-                          "tone": "danger",
-                          "size": "sm",
-                          "icon": "trash",
-                          "iconPosition": "only",
-                          "_title": "Remove from the bag",
-                          "on": {
-                            "press": {
-                              "command": "delete",
-                              "target": "$row"
+                    "children": {
+                      "table": {
+                        "component": "table",
+                        "placement": {
+                          "span": 2,
+                          "height": "420px"
+                        },
+                        "_empty": "Your bag is empty. The collection is one click away.",
+                        "<-items": "$.data.bag",
+                        "columns": {
+                          "item": {
+                            "_title": "Piece",
+                            "field": "title",
+                            "width": "2fr"
+                          },
+                          "price": {
+                            "_title": "Price",
+                            "field": "price",
+                            "format": "currency",
+                            "currency": "USD",
+                            "align": "end"
+                          },
+                          "qty": {
+                            "_title": "Quantity",
+                            "width": "170px",
+                            "cell": {
+                              "component": "numberField",
+                              "_label": "Quantity",
+                              "titlePosition": "hidden",
+                              "size": "sm",
+                              "stepper": true,
+                              "min": 1,
+                              "max": 20,
+                              "step": 1,
+                              "<-value": "$row.qty"
+                            }
+                          },
+                          "lineTotal": {
+                            "_title": "Total",
+                            "field": "lineTotal",
+                            "format": "currency",
+                            "currency": "USD",
+                            "align": "end"
+                          },
+                          "remove": {
+                            "_title": "Remove",
+                            "width": "90px",
+                            "align": "end",
+                            "cell": {
+                              "component": "button",
+                              "variant": "ghost",
+                              "tone": "danger",
+                              "size": "sm",
+                              "icon": "trash",
+                              "iconPosition": "only",
+                              "_title": "Remove from the bag",
+                              "on": {
+                                "press": {
+                                  "command": "delete",
+                                  "target": "$row"
+                                }
+                              }
                             }
                           }
                         }
-                      }
-                    }
-                  },
-                  "summary": {
-                    "component": "panel",
-                    "bordered": true,
-                    "_title": "Summary",
-                    "children": {
-                      "totals": {
-                        "component": "descriptionList",
-                        "<-record": "$.data.totals",
-                        "items": {
-                          "subtotal": {
-                            "_term": "Subtotal",
-                            "field": "subtotal",
-                            "format": "currency",
-                            "currency": "USD"
+                      },
+                      "summary": {
+                        "component": "panel",
+                        "bordered": true,
+                        "children": {
+                          "heading": {
+                            "component": "text",
+                            "textRole": "heading",
+                            "_text": "Summary"
                           },
-                          "shipping": {
-                            "_term": "Delivery",
-                            "field": "shipping",
-                            "format": "currency",
-                            "currency": "USD"
+                          "totals": {
+                            "component": "descriptionList",
+                            "<-record": "$.data.totals",
+                            "items": {
+                              "subtotal": {
+                                "_term": "Subtotal",
+                                "field": "subtotal",
+                                "format": "currency",
+                                "currency": "USD"
+                              },
+                              "shipping": {
+                                "_term": "Delivery",
+                                "field": "shipping",
+                                "format": "currency",
+                                "currency": "USD"
+                              },
+                              "tax": {
+                                "_term": "Tax",
+                                "field": "tax",
+                                "format": "currency",
+                                "currency": "USD"
+                              },
+                              "total": {
+                                "_term": "Total",
+                                "field": "total",
+                                "format": "currency",
+                                "currency": "USD"
+                              }
+                            }
                           },
-                          "tax": {
-                            "_term": "Tax",
-                            "field": "tax",
-                            "format": "currency",
-                            "currency": "USD"
+                          "note": {
+                            "component": "text",
+                            "textRole": "caption",
+                            "_text": "Delivery is free over $75."
                           },
-                          "total": {
-                            "_term": "Total",
-                            "field": "total",
-                            "format": "currency",
-                            "currency": "USD"
+                          "checkout": {
+                            "component": "button",
+                            "size": "lg",
+                            "width": "fill",
+                            "_title": "Check out",
+                            "<-disabled": "$.data.totals.empty",
+                            "on": {
+                              "press": {
+                                "command": "navigate",
+                                "target": "checkout"
+                              }
+                            }
+                          },
+                          "more": {
+                            "component": "link",
+                            "_text": "Keep shopping",
+                            "screen": "shop"
                           }
                         }
-                      },
-                      "note": {
-                        "component": "text",
-                        "textRole": "caption",
-                        "_text": "Delivery is free over $75."
-                      },
-                      "checkout": {
-                        "component": "button",
-                        "size": "lg",
-                        "width": "fill",
-                        "_title": "Check out",
-                        "<-disabled": "$.data.totals.empty",
-                        "on": {
-                          "press": {
-                            "command": "navigate",
-                            "target": "checkout"
-                          }
-                        }
-                      },
-                      "more": {
-                        "component": "link",
-                        "_text": "Keep shopping",
-                        "screen": "shop"
                       }
                     }
                   }
@@ -789,8 +834,12 @@
                     "placement": {
                       "span": 2
                     },
-                    "_title": "Where should it go?",
                     "children": {
+                      "heading": {
+                        "component": "text",
+                        "textRole": "heading",
+                        "_text": "Where should it go?"
+                      },
                       "name": {
                         "component": "textField",
                         "_label": "Full name",
@@ -867,8 +916,12 @@
                   "summary": {
                     "component": "panel",
                     "bordered": true,
-                    "_title": "Your order",
                     "children": {
+                      "heading": {
+                        "component": "text",
+                        "textRole": "heading",
+                        "_text": "Your order"
+                      },
                       "totals": {
                         "component": "descriptionList",
                         "<-record": "$.data.totals",
@@ -1083,9 +1136,18 @@
                   "box": {
                     "component": "panel",
                     "bordered": true,
-                    "_title": "Your details",
-                    "_description": "Used to fill in the checkout and to find your orders",
                     "children": {
+                      "heading": {
+                        "component": "text",
+                        "textRole": "heading",
+                        "_text": "Your details"
+                      },
+                      "description": {
+                        "component": "text",
+                        "textRole": "caption",
+                        "muted": true,
+                        "_text": "Used to fill in the checkout and to find your orders"
+                      },
                       "name": {
                         "component": "textField",
                         "_label": "Full name",
@@ -1176,12 +1238,21 @@
               "orders": {
                 "component": "panel",
                 "bordered": true,
-                "_title": "Your orders",
-                "_description": "Orders placed with the email address above",
                 "layout": {
                   "type": "column"
                 },
                 "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Your orders"
+                  },
+                  "description": {
+                    "component": "text",
+                    "textRole": "caption",
+                    "muted": true,
+                    "_text": "Orders placed with the email address above"
+                  },
                   "table": {
                     "component": "table",
                     "placement": {

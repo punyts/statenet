@@ -13,80 +13,98 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Fiscal calendar",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "settings": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Fiscal calendar"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "placement": {
-          "span": 1
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
         },
-        "_title": "Year",
         "children": {
-          "form": {
-            "component": "form",
+          "settings": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 1
+            },
             "children": {
-              "start": {
-                "component": "dateField",
-                "_label": "Year starts",
-                "value": "2026-01-01"
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Year"
               },
-              "pattern": {
-                "component": "selectField",
-                "_label": "Split into",
-                "value": "calendarMonths",
-                "options": {
-                  "calendarMonths": {
-                    "_label": "Calendar months"
+              "form": {
+                "component": "form",
+                "children": {
+                  "start": {
+                    "component": "dateField",
+                    "_label": "Year starts",
+                    "value": "2026-01-01"
                   },
-                  "fourFourFive": {
-                    "_label": "4-4-5 weeks"
+                  "pattern": {
+                    "component": "selectField",
+                    "_label": "Split into",
+                    "value": "calendarMonths",
+                    "options": {
+                      "calendarMonths": {
+                        "_label": "Calendar months"
+                      },
+                      "fourFourFive": {
+                        "_label": "4-4-5 weeks"
+                      },
+                      "fourFiveFour": {
+                        "_label": "4-5-4 weeks"
+                      }
+                    }
                   },
-                  "fourFiveFour": {
-                    "_label": "4-5-4 weeks"
+                  "picker": {
+                    "component": "universal.timePeriod.periodPicker"
                   }
                 }
-              },
-              "picker": {
-                "component": "universal.timePeriod.periodPicker"
               }
             }
-          }
-        }
-      },
-      "periods": {
-        "component": "table",
-        "stackBelow": "sm",
-        "placement": {
-          "span": 2
-        },
-        "<-items": "$.data.periods",
-        "columns": {
-          "name": {
-            "_title": "Period",
-            "field": "name",
-            "sortable": true
           },
-          "periodType": {
-            "_title": "Type",
-            "field": "periodType",
-            "sortable": true
-          },
-          "fromDate": {
-            "_title": "From",
-            "field": "fromDate",
-            "sortable": true
-          },
-          "thruDate": {
-            "_title": "Thru",
-            "field": "thruDate",
-            "sortable": true
+          "periods": {
+            "component": "table",
+            "stackBelow": "sm",
+            "placement": {
+              "span": 2
+            },
+            "<-items": "$.data.periods",
+            "columns": {
+              "name": {
+                "_title": "Period",
+                "field": "name",
+                "sortable": true
+              },
+              "periodType": {
+                "_title": "Type",
+                "field": "periodType",
+                "sortable": true
+              },
+              "fromDate": {
+                "_title": "From",
+                "field": "fromDate",
+                "sortable": true
+              },
+              "thruDate": {
+                "_title": "Thru",
+                "field": "thruDate",
+                "sortable": true
+              }
+            }
           }
         }
       }
@@ -98,7 +116,7 @@
       "type": "string",
       "default": "Fiscal calendar",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -106,13 +124,13 @@
       "type": "path",
       "default": "$.data.periods",
       "paths": [
-        "children.periods.<-items"
+        "children.body.children.periods.<-items"
       ],
       "description": "The periods"
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:b6ea0b5d2f3a6777790add253b22880be26fd98a8edde4303cc1efdd5f149229"
+    "version": "2.0.0",
+    "hash": "sha256:ef9f441441219592094bb9762913dd851da30b70157759031665537c4ef3ea98"
   }
 }

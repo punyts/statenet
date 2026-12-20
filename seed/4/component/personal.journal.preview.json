@@ -30,38 +30,52 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Mood",
         "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
+          "type": "column",
           "gap": "md"
         },
         "children": {
-          "calendar": {
-            "component": "calendar",
-            "view": "month",
-            "date": "2026-11-01",
-            "startField": "date",
-            "titleField": "title",
-            "<-records": "$.data.journalEntries"
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Mood"
           },
-          "chart": {
+          "body": {
             "component": "panel",
-            "bordered": true,
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
             "children": {
+              "calendar": {
+                "component": "calendar",
+                "view": "month",
+                "date": "2026-11-01",
+                "startField": "date",
+                "titleField": "title",
+                "<-records": "$.data.journalEntries"
+              },
               "chart": {
-                "component": "chart",
-                "type": "line",
-                "<-records": "$.data.journalEntries",
-                "x": "date",
-                "series": {
-                  "moodScore": {
-                    "field": "moodScore",
-                    "_label": "Mood"
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "chart": {
+                    "component": "chart",
+                    "type": "line",
+                    "<-records": "$.data.journalEntries",
+                    "x": "date",
+                    "series": {
+                      "moodScore": {
+                        "field": "moodScore",
+                        "_label": "Mood"
+                      }
+                    },
+                    "_title": "Mood score"
                   }
-                },
-                "_title": "Mood score"
+                }
               }
             }
           }
@@ -72,8 +86,12 @@
       "title": "Write a journal entry: title, date, mood and the text",
       "root": {
         "component": "panel",
-        "_title": "New entry",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "New entry"
+          },
           "form": {
             "component": "form",
             "layout": {
@@ -158,8 +176,12 @@
       "title": "What was written on this day in earlier years",
       "root": {
         "component": "panel",
-        "_title": "On this day",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "On this day"
+          },
           "note": {
             "component": "text",
             "muted": true,
@@ -181,7 +203,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:95113d01dc17bffe3a9daf7fe613a36ccae686d218d1d7aa4a509ea473ea3264"
+    "version": "3.0.0",
+    "hash": "sha256:66dbc8d9df41b87f06e0eab51c99290ab37fc2390b6940ac499a8eca810e50fb"
   }
 }

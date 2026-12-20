@@ -13,8 +13,12 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Thank you",
     "children": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Thank you"
+      },
       "done": {
         "component": "alert",
         "tone": "success",
@@ -23,8 +27,12 @@
       "order": {
         "component": "panel",
         "bordered": true,
-        "_title": "Order",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Order"
+          },
           "terms": {
             "component": "descriptionList",
             "<-record": "$.data.orders.so1043",
@@ -108,7 +116,7 @@
       "type": "string",
       "default": "Thank you",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -122,7 +130,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:1e1240ed3c7f05e32bc95d391bc8adc405dfc65634ebbfc7b83392bed8490296"
+    "version": "2.0.0",
+    "hash": "sha256:1b00faa0f497f9a1e8253f155388222cff018f0f2abb2932af5803af07120621"
   }
 }

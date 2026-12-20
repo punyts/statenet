@@ -19,12 +19,10 @@ export function deepFreeze<T extends JsonValue>(value: T): T {
 export const SAMPLE_FORM_AND_LIST_APP: UiDocument = deepFreeze({
     app: {
         component: 'panel',
-        _title: 'Customers',
-        children: {
+        children: { heading: { component: 'text', textRole: 'heading', _text: 'Customers' },
             main: {
                 component: 'panel',
-                _title: 'Customer list',
-                children: {
+                children: { heading: { component: 'text', textRole: 'heading', _text: 'Customer list' },
                     form: {
                         component: 'form',
                         children: {

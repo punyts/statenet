@@ -36,8 +36,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Bookings",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Bookings"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -128,101 +132,230 @@
       "title": "A booking’s itinerary as a timeline beside its passengers",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.bookings.qx7k2m.locator",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.bookings.qx7k2m.locator"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Booking",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.bookings.qx7k2m",
-                "items": {
-                  "contactName": {
-                    "_term": "Contact",
-                    "field": "contactName"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Booking"
                   },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "held": {
-                        "_label": "Held"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.bookings.qx7k2m",
+                    "items": {
+                      "contactName": {
+                        "_term": "Contact",
+                        "field": "contactName"
                       },
-                      "ticketed": {
-                        "_label": "Ticketed"
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "held": {
+                            "_label": "Held"
+                          },
+                          "ticketed": {
+                            "_label": "Ticketed"
+                          },
+                          "checkedIn": {
+                            "_label": "Checked in"
+                          },
+                          "flown": {
+                            "_label": "Travelled"
+                          },
+                          "cancelled": {
+                            "_label": "Cancelled"
+                          }
+                        }
                       },
-                      "checkedIn": {
-                        "_label": "Checked in"
+                      "bookedOn": {
+                        "_term": "Booked",
+                        "field": "bookedOn",
+                        "format": "date"
                       },
-                      "flown": {
-                        "_label": "Travelled"
-                      },
-                      "cancelled": {
-                        "_label": "Cancelled"
+                      "total": {
+                        "_term": "Total",
+                        "field": "total",
+                        "format": "currency",
+                        "currency": "CAD"
                       }
                     }
                   },
-                  "bookedOn": {
-                    "_term": "Booked",
-                    "field": "bookedOn",
-                    "format": "date"
-                  },
-                  "total": {
-                    "_term": "Total",
-                    "field": "total",
-                    "format": "currency",
-                    "currency": "CAD"
+                  "itinerary": {
+                    "component": "timeline",
+                    "_label": "Itinerary",
+                    "entries": {
+                      "sg1": {
+                        "title": "NA 402, Montréal to Toronto",
+                        "time": "Dec 4, 07:00",
+                        "text": "Standard, seats 12A and 12B."
+                      },
+                      "sg2": {
+                        "title": "NA 611, Toronto to Vancouver",
+                        "time": "Dec 4, 16:30",
+                        "text": "Standard, gate D31."
+                      }
+                    }
                   }
                 }
               },
-              "itinerary": {
-                "component": "timeline",
-                "_label": "Itinerary",
-                "entries": {
-                  "sg1": {
-                    "title": "NA 402, Montréal to Toronto",
-                    "time": "Dec 4, 07:00",
-                    "text": "Standard, seats 12A and 12B."
+              "people": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
+                },
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Passengers"
                   },
-                  "sg2": {
-                    "title": "NA 611, Toronto to Vancouver",
-                    "time": "Dec 4, 16:30",
-                    "text": "Standard, gate D31."
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.passengers",
+                    "columns": {
+                      "givenName": {
+                        "_title": "Given name",
+                        "field": "givenName",
+                        "minWidth": "7.5rem"
+                      },
+                      "familyName": {
+                        "_title": "Family name",
+                        "field": "familyName"
+                      },
+                      "type": {
+                        "_title": "Type",
+                        "field": "type",
+                        "options": {
+                          "adult": {
+                            "_label": "Adult"
+                          },
+                          "child": {
+                            "_label": "Child"
+                          },
+                          "infant": {
+                            "_label": "Infant"
+                          }
+                        }
+                      },
+                      "seat": {
+                        "_title": "Seat",
+                        "field": "seat",
+                        "align": "end"
+                      }
+                    },
+                    "where": {
+                      "booking": "qx7k2m"
+                    }
                   }
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "book-trip": {
+      "title": "Book a trip in steps: search, fare, passengers and payment",
+      "root": {
+        "component": "panel",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Book a trip"
           },
-          "people": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Passengers",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.passengers",
-                "columns": {
+              "steps": {
+                "component": "stepper",
+                "orientation": "vertical",
+                "active": "passengers",
+                "completed": [
+                  "search",
+                  "fare"
+                ],
+                "steps": {
+                  "search": {
+                    "_label": "Search"
+                  },
+                  "fare": {
+                    "_label": "Fare"
+                  },
+                  "passengers": {
+                    "_label": "Passengers"
+                  },
+                  "pay": {
+                    "_label": "Payment"
+                  }
+                }
+              },
+              "form": {
+                "component": "form",
+                "placement": {
+                  "span": 2
+                },
+                "layout": {
+                  "type": "grid",
+                  "cols": 2,
+                  "collapseBelow": "sm",
+                  "gap": "md"
+                },
+                "children": {
                   "givenName": {
-                    "_title": "Given name",
-                    "field": "givenName",
-                    "minWidth": "7.5rem"
+                    "component": "textField",
+                    "_label": "Given name",
+                    "required": true
                   },
                   "familyName": {
-                    "_title": "Family name",
-                    "field": "familyName"
+                    "component": "textField",
+                    "_label": "Family name",
+                    "required": true
+                  },
+                  "birthDate": {
+                    "component": "dateField",
+                    "_label": "Birth date"
                   },
                   "type": {
-                    "_title": "Type",
-                    "field": "type",
+                    "component": "selectField",
+                    "_label": "Type",
+                    "value": "adult",
                     "options": {
                       "adult": {
                         "_label": "Adult"
@@ -235,125 +368,32 @@
                       }
                     }
                   },
-                  "seat": {
-                    "_title": "Seat",
-                    "field": "seat",
-                    "align": "end"
+                  "document": {
+                    "component": "textField",
+                    "placement": {
+                      "span": 2
+                    },
+                    "_label": "Passport or ID number"
                   }
                 },
-                "where": {
-                  "booking": "qx7k2m"
-                }
-              }
-            },
-            "placement": {
-              "span": 2
-            }
-          }
-        }
-      }
-    },
-    "book-trip": {
-      "title": "Book a trip in steps: search, fare, passengers and payment",
-      "root": {
-        "component": "panel",
-        "_title": "Book a trip",
-        "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
-        },
-        "children": {
-          "steps": {
-            "component": "stepper",
-            "orientation": "vertical",
-            "active": "passengers",
-            "completed": [
-              "search",
-              "fare"
-            ],
-            "steps": {
-              "search": {
-                "_label": "Search"
-              },
-              "fare": {
-                "_label": "Fare"
-              },
-              "passengers": {
-                "_label": "Passengers"
-              },
-              "pay": {
-                "_label": "Payment"
-              }
-            }
-          },
-          "form": {
-            "component": "form",
-            "placement": {
-              "span": 2
-            },
-            "layout": {
-              "type": "grid",
-              "cols": 2,
-              "collapseBelow": "sm",
-              "gap": "md"
-            },
-            "children": {
-              "givenName": {
-                "component": "textField",
-                "_label": "Given name",
-                "required": true
-              },
-              "familyName": {
-                "component": "textField",
-                "_label": "Family name",
-                "required": true
-              },
-              "birthDate": {
-                "component": "dateField",
-                "_label": "Birth date"
-              },
-              "type": {
-                "component": "selectField",
-                "_label": "Type",
-                "value": "adult",
-                "options": {
-                  "adult": {
-                    "_label": "Adult"
-                  },
-                  "child": {
-                    "_label": "Child"
-                  },
-                  "infant": {
-                    "_label": "Infant"
-                  }
-                }
-              },
-              "document": {
-                "component": "textField",
-                "placement": {
-                  "span": 2
-                },
-                "_label": "Passport or ID number"
-              }
-            },
-            "actions": {
-              "component": "toolbar",
-              "align": "end",
-              "children": {
-                "cancel": {
-                  "component": "button",
-                  "variant": "ghost",
-                  "_title": "Cancel"
-                },
-                "ok": {
-                  "component": "button",
-                  "_title": "Continue",
-                  "on": {
-                    "press": {
-                      "command": "submit",
-                      "target": "$parent"
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "cancel": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Cancel"
+                    },
+                    "ok": {
+                      "component": "button",
+                      "_title": "Continue",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
                     }
                   }
                 }
@@ -365,7 +405,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:42ccb3637e004b30f62988ba8244cf7231756b1ffca988f0e153cd4e151d82dc"
+    "version": "3.0.0",
+    "hash": "sha256:7a867bd0a263568cc1db836a6145a39208ddb033c3f79e471c639516d3661d32"
   }
 }

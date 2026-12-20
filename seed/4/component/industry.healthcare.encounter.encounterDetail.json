@@ -13,165 +13,187 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.encounters.e3.patientName",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Encounter",
-        "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.encounters.e3",
-            "items": {
-              "start": {
-                "_term": "Start",
-                "field": "start"
-              },
-              "end": {
-                "_term": "End",
-                "field": "end"
-              },
-              "encounterClass": {
-                "_term": "Setting",
-                "field": "encounterClass",
-                "options": {
-                  "ambulatory": {
-                    "_label": "Outpatient"
-                  },
-                  "emergency": {
-                    "_label": "Emergency"
-                  },
-                  "inpatient": {
-                    "_label": "Inpatient"
-                  },
-                  "virtual": {
-                    "_label": "Virtual"
-                  },
-                  "home": {
-                    "_label": "Home visit"
-                  }
-                }
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "planned": {
-                    "_label": "Planned"
-                  },
-                  "arrived": {
-                    "_label": "Arrived"
-                  },
-                  "inProgress": {
-                    "_label": "In progress"
-                  },
-                  "finished": {
-                    "_label": "Finished"
-                  },
-                  "cancelled": {
-                    "_label": "Cancelled"
-                  }
-                }
-              }
-            }
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.encounters.e3.patientName"
       },
-      "vitals": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Vital signs",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "form": {
-            "component": "form",
-            "layout": {
-              "type": "grid",
-              "cols": 3,
-              "collapseBelow": "md",
-              "gap": "lg"
-            },
+          "about": {
+            "component": "panel",
+            "bordered": true,
             "children": {
-              "heartRate": {
-                "component": "numberField",
-                "_label": "Pulse (beats/min)"
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Encounter"
               },
-              "systolic": {
-                "component": "numberField",
-                "_label": "Systolic (mmHg)"
-              },
-              "diastolic": {
-                "component": "numberField",
-                "_label": "Diastolic (mmHg)"
-              },
-              "temperature": {
-                "component": "numberField",
-                "_label": "Temperature (°C)"
-              },
-              "oxygenSaturation": {
-                "component": "numberField",
-                "_label": "Oxygen saturation (%)"
-              },
-              "weight": {
-                "component": "numberField",
-                "_label": "Weight (kg)"
-              }
-            },
-            "actions": {
-              "component": "toolbar",
-              "align": "end",
-              "children": {
-                "cancel": {
-                  "component": "button",
-                  "variant": "ghost",
-                  "_title": "Cancel"
-                },
-                "ok": {
-                  "component": "button",
-                  "_title": "Record",
-                  "on": {
-                    "press": {
-                      "command": "submit",
-                      "target": "$parent"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.encounters.e3",
+                "items": {
+                  "start": {
+                    "_term": "Start",
+                    "field": "start"
+                  },
+                  "end": {
+                    "_term": "End",
+                    "field": "end"
+                  },
+                  "encounterClass": {
+                    "_term": "Setting",
+                    "field": "encounterClass",
+                    "options": {
+                      "ambulatory": {
+                        "_label": "Outpatient"
+                      },
+                      "emergency": {
+                        "_label": "Emergency"
+                      },
+                      "inpatient": {
+                        "_label": "Inpatient"
+                      },
+                      "virtual": {
+                        "_label": "Virtual"
+                      },
+                      "home": {
+                        "_label": "Home visit"
+                      }
+                    }
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "planned": {
+                        "_label": "Planned"
+                      },
+                      "arrived": {
+                        "_label": "Arrived"
+                      },
+                      "inProgress": {
+                        "_label": "In progress"
+                      },
+                      "finished": {
+                        "_label": "Finished"
+                      },
+                      "cancelled": {
+                        "_label": "Cancelled"
+                      }
                     }
                   }
                 }
               }
             }
           },
-          "taken": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.vitalSigns",
-            "columns": {
-              "takenAt": {
-                "_title": "Taken",
-                "field": "takenAt",
-                "minWidth": "7.5rem"
-              },
-              "takenBy": {
-                "_title": "By",
-                "field": "takenBy"
-              },
-              "selfReported": {
-                "_title": "Self-reported",
-                "field": "selfReported",
-                "hideBelow": "sm"
-              }
+          "vitals": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
-            "where": {
-              "encounter": "e3"
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Vital signs"
+              },
+              "form": {
+                "component": "form",
+                "layout": {
+                  "type": "grid",
+                  "cols": 3,
+                  "collapseBelow": "md",
+                  "gap": "lg"
+                },
+                "children": {
+                  "heartRate": {
+                    "component": "numberField",
+                    "_label": "Pulse (beats/min)"
+                  },
+                  "systolic": {
+                    "component": "numberField",
+                    "_label": "Systolic (mmHg)"
+                  },
+                  "diastolic": {
+                    "component": "numberField",
+                    "_label": "Diastolic (mmHg)"
+                  },
+                  "temperature": {
+                    "component": "numberField",
+                    "_label": "Temperature (°C)"
+                  },
+                  "oxygenSaturation": {
+                    "component": "numberField",
+                    "_label": "Oxygen saturation (%)"
+                  },
+                  "weight": {
+                    "component": "numberField",
+                    "_label": "Weight (kg)"
+                  }
+                },
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "cancel": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Cancel"
+                    },
+                    "ok": {
+                      "component": "button",
+                      "_title": "Record",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "taken": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.vitalSigns",
+                "columns": {
+                  "takenAt": {
+                    "_title": "Taken",
+                    "field": "takenAt",
+                    "minWidth": "7.5rem"
+                  },
+                  "takenBy": {
+                    "_title": "By",
+                    "field": "takenBy"
+                  },
+                  "selfReported": {
+                    "_title": "Self-reported",
+                    "field": "selfReported",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "encounter": "e3"
+                }
+              }
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -182,7 +204,7 @@
       "type": "path",
       "default": "$.data.encounters.e3",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The encounter shown"
     },
@@ -190,13 +212,13 @@
       "type": "path",
       "default": "$.data.vitalSigns",
       "paths": [
-        "children.vitals.children.taken.<-items"
+        "children.body.children.vitals.children.taken.<-items"
       ],
       "description": "The vital sign entries"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:7f519db13820cf11bad6503951ad1d8795f3a647ea9e330494e89e6f0901cb0f"
+    "version": "2.0.0",
+    "hash": "sha256:7fe89f5eb3acf5d8fda0403dfee33e48db98e0859bbfb90e6dddfc98ab3b1c71"
   }
 }

@@ -13,101 +13,123 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Chart",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "settings": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Chart"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Settings",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "form": {
-            "component": "form",
+          "settings": {
+            "component": "panel",
+            "bordered": true,
             "children": {
-              "type": {
-                "component": "selectField",
-                "_label": "Type",
-                "value": "bar",
-                "options": {
-                  "bar": {
-                    "_label": "Bar"
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Settings"
+              },
+              "form": {
+                "component": "form",
+                "children": {
+                  "type": {
+                    "component": "selectField",
+                    "_label": "Type",
+                    "value": "bar",
+                    "options": {
+                      "bar": {
+                        "_label": "Bar"
+                      },
+                      "line": {
+                        "_label": "Line"
+                      },
+                      "scatter": {
+                        "_label": "Scatter"
+                      }
+                    }
                   },
-                  "line": {
-                    "_label": "Line"
+                  "x": {
+                    "component": "selectField",
+                    "_label": "Across",
+                    "value": "group",
+                    "options": {
+                      "group": {
+                        "_label": "Group"
+                      },
+                      "statistic": {
+                        "_label": "Statistic"
+                      }
+                    }
                   },
-                  "scatter": {
-                    "_label": "Scatter"
+                  "y": {
+                    "component": "selectField",
+                    "_label": "Value",
+                    "value": "value",
+                    "options": {
+                      "value": {
+                        "_label": "Value"
+                      },
+                      "lower": {
+                        "_label": "Lower"
+                      },
+                      "upper": {
+                        "_label": "Upper"
+                      }
+                    }
                   }
                 }
+              }
+            }
+          },
+          "chart": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
+            },
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Growth by group"
               },
-              "x": {
-                "component": "selectField",
-                "_label": "Across",
-                "value": "group",
-                "options": {
-                  "group": {
-                    "_label": "Group"
-                  },
-                  "statistic": {
-                    "_label": "Statistic"
-                  }
-                }
-              },
-              "y": {
-                "component": "selectField",
-                "_label": "Value",
-                "value": "value",
-                "options": {
-                  "value": {
-                    "_label": "Value"
-                  },
+              "chart": {
+                "component": "chart",
+                "type": "bar",
+                "x": "group",
+                "legend": "bottom",
+                "fractionDigits": 1,
+                "<-records": "$.data.results",
+                "series": {
                   "lower": {
+                    "field": "lower",
                     "_label": "Lower"
                   },
+                  "value": {
+                    "field": "value",
+                    "_label": "Value"
+                  },
                   "upper": {
+                    "field": "upper",
                     "_label": "Upper"
                   }
                 }
               }
             }
           }
-        }
-      },
-      "chart": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Growth by group",
-        "children": {
-          "chart": {
-            "component": "chart",
-            "type": "bar",
-            "x": "group",
-            "legend": "bottom",
-            "fractionDigits": 1,
-            "<-records": "$.data.results",
-            "series": {
-              "lower": {
-                "field": "lower",
-                "_label": "Lower"
-              },
-              "value": {
-                "field": "value",
-                "_label": "Value"
-              },
-              "upper": {
-                "field": "upper",
-                "_label": "Upper"
-              }
-            }
-          }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -118,7 +140,7 @@
       "type": "string",
       "default": "Chart",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -126,13 +148,13 @@
       "type": "path",
       "default": "$.data.results",
       "paths": [
-        "children.chart.children.chart.<-records"
+        "children.body.children.chart.children.chart.<-records"
       ],
       "description": "The records drawn"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:e71857f6be4510a5de2fe14ca539d4461860e4fb434b49ec9774334e070389cf"
+    "version": "2.0.0",
+    "hash": "sha256:059830bfed446808c06e5ac134b435e33dfb02e6e789af48f84b61b81b6a7f1c"
   }
 }

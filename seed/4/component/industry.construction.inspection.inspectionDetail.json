@@ -13,152 +13,174 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.siteInspections.si1.siteName",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.siteInspections.si1.siteName"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Inspection",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.siteInspections.si1",
-            "items": {
-              "kind": {
-                "_term": "Kind",
-                "field": "kind",
-                "options": {
-                  "footing": {
-                    "_label": "Footing"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Inspection"
+              },
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.siteInspections.si1",
+                "items": {
+                  "kind": {
+                    "_term": "Kind",
+                    "field": "kind",
+                    "options": {
+                      "footing": {
+                        "_label": "Footing"
+                      },
+                      "framing": {
+                        "_label": "Framing"
+                      },
+                      "electrical": {
+                        "_label": "Electrical rough-in"
+                      },
+                      "plumbing": {
+                        "_label": "Plumbing rough-in"
+                      },
+                      "insulation": {
+                        "_label": "Insulation"
+                      },
+                      "fireStopping": {
+                        "_label": "Fire stopping"
+                      },
+                      "final": {
+                        "_label": "Final"
+                      },
+                      "safety": {
+                        "_label": "Safety"
+                      }
+                    }
                   },
-                  "framing": {
-                    "_label": "Framing"
+                  "area": {
+                    "_term": "Area",
+                    "field": "area"
                   },
-                  "electrical": {
-                    "_label": "Electrical rough-in"
+                  "scheduledOn": {
+                    "_term": "Date",
+                    "field": "scheduledOn"
                   },
-                  "plumbing": {
-                    "_label": "Plumbing rough-in"
+                  "inspector": {
+                    "_term": "Inspector",
+                    "field": "inspector"
                   },
-                  "insulation": {
-                    "_label": "Insulation"
+                  "authority": {
+                    "_term": "Authority",
+                    "field": "authority"
                   },
-                  "fireStopping": {
-                    "_label": "Fire stopping"
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "scheduled": {
+                        "_label": "Scheduled"
+                      },
+                      "passed": {
+                        "_label": "Passed"
+                      },
+                      "partial": {
+                        "_label": "Passed with items"
+                      },
+                      "failed": {
+                        "_label": "Failed"
+                      }
+                    }
                   },
-                  "final": {
-                    "_label": "Final"
-                  },
-                  "safety": {
-                    "_label": "Safety"
+                  "notes": {
+                    "_term": "Notes",
+                    "field": "notes"
                   }
                 }
-              },
-              "area": {
-                "_term": "Area",
-                "field": "area"
-              },
-              "scheduledOn": {
-                "_term": "Date",
-                "field": "scheduledOn"
-              },
-              "inspector": {
-                "_term": "Inspector",
-                "field": "inspector"
-              },
-              "authority": {
-                "_term": "Authority",
-                "field": "authority"
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "scheduled": {
-                    "_label": "Scheduled"
-                  },
-                  "passed": {
-                    "_label": "Passed"
-                  },
-                  "partial": {
-                    "_label": "Passed with items"
-                  },
-                  "failed": {
-                    "_label": "Failed"
-                  }
-                }
-              },
-              "notes": {
-                "_term": "Notes",
-                "field": "notes"
               }
             }
-          }
-        }
-      },
-      "items": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Punch items",
-        "children": {
-          "cards": {
-            "component": "recordGrid",
-            "<-records": "$.data.punchItems",
-            "theme": {
-              "recordgrid": {
-                "itemmin": "calc({size.control.md} * 9)"
-              }
+          },
+          "items": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
-            "row": {
-              "component": "card",
-              "<-_title": "$row.number",
-              "<-_subtitle": "$row.location",
-              "children": {
-                "text": {
-                  "component": "text",
-                  "<-_text": "$row.description",
-                  "truncate": 2
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Punch items"
+              },
+              "cards": {
+                "component": "recordGrid",
+                "<-records": "$.data.punchItems",
+                "theme": {
+                  "recordgrid": {
+                    "itemmin": "calc({size.control.md} * 9)"
+                  }
                 },
-                "terms": {
-                  "component": "descriptionList",
-                  "<-record": "$row",
-                  "items": {
-                    "status": {
-                      "_term": "Status",
-                      "field": "status",
-                      "options": {
-                        "open": {
-                          "_label": "Open"
+                "row": {
+                  "component": "card",
+                  "<-_title": "$row.number",
+                  "<-_subtitle": "$row.location",
+                  "children": {
+                    "text": {
+                      "component": "text",
+                      "<-_text": "$row.description",
+                      "truncate": 2
+                    },
+                    "terms": {
+                      "component": "descriptionList",
+                      "<-record": "$row",
+                      "items": {
+                        "status": {
+                          "_term": "Status",
+                          "field": "status",
+                          "options": {
+                            "open": {
+                              "_label": "Open"
+                            },
+                            "ready": {
+                              "_label": "Ready for review"
+                            },
+                            "verified": {
+                              "_label": "Verified"
+                            }
+                          }
                         },
-                        "ready": {
-                          "_label": "Ready for review"
-                        },
-                        "verified": {
-                          "_label": "Verified"
+                        "dueOn": {
+                          "_term": "Due",
+                          "field": "dueOn"
                         }
                       }
-                    },
-                    "dueOn": {
-                      "_term": "Due",
-                      "field": "dueOn"
                     }
                   }
+                },
+                "where": {
+                  "inspection": "si1"
                 }
               }
-            },
-            "where": {
-              "inspection": "si1"
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -169,13 +191,13 @@
       "type": "path",
       "default": "$.data.siteInspections.si1",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The inspection shown"
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:256d83050da6941724ded8cabf11b70c2ddf1b124f24a95c5b63abf31972ba14"
+    "version": "2.0.0",
+    "hash": "sha256:5d4b08ebeccf48f36bdcececcb8928e3fba1a939ac11a32da959e804eb7a22fe"
   }
 }

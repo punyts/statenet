@@ -39,8 +39,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Courses",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Courses"
+          },
           "cards": {
             "component": "recordGrid",
             "<-records": "$.data.courses",
@@ -85,50 +89,68 @@
       "title": "Minutes studied per session as a chart",
       "root": {
         "component": "panel",
-        "_title": "Study time",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "chart": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Study time"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
               "chart": {
-                "component": "chart",
-                "type": "bar",
-                "<-records": "$.data.studySessions",
-                "x": "date",
-                "series": {
-                  "minutes": {
-                    "field": "minutes",
-                    "_label": "Minutes"
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "chart": {
+                    "component": "chart",
+                    "type": "bar",
+                    "<-records": "$.data.studySessions",
+                    "x": "date",
+                    "series": {
+                      "minutes": {
+                        "field": "minutes",
+                        "_label": "Minutes"
+                      }
+                    },
+                    "_title": "Minutes"
                   }
                 },
-                "_title": "Minutes"
-              }
-            },
-            "placement": {
-              "span": 2
-            }
-          },
-          "total": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "This week",
-            "children": {
-              "minutes": {
-                "component": "stat",
-                "_label": "Minutes",
-                "value": 190
+                "placement": {
+                  "span": 2
+                }
               },
-              "sessions": {
-                "component": "stat",
-                "_label": "Sessions",
-                "value": 5
+              "total": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "This week"
+                  },
+                  "minutes": {
+                    "component": "stat",
+                    "_label": "Minutes",
+                    "value": 190
+                  },
+                  "sessions": {
+                    "component": "stat",
+                    "_label": "Sessions",
+                    "value": 5
+                  }
+                }
               }
             }
           }
@@ -137,7 +159,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:c1d48347b55156391ccad26673a88e290f232b9ce493e9533d7ae73aa31f22cb"
+    "version": "3.0.0",
+    "hash": "sha256:a2c1a78a5db8c605526fdf011e783abf6fbfe250d071a1e2b75b35ea9db95e6a"
   }
 }

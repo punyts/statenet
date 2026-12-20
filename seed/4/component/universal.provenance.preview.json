@@ -29,8 +29,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Lineage",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Lineage"
+          },
           "graph": {
             "component": "treeDiagram",
             "_label": "Lineage",
@@ -50,55 +54,77 @@
       "title": "Where a record came from: its sources and the activities that made it",
       "root": {
         "component": "panel",
-        "_title": "Where this came from",
         "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "sources": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Where this came from"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Derived from",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.derivations",
-                "columns": {
-                  "from": {
-                    "_title": "Record",
-                    "field": "from",
-                    "sortable": true
+              "sources": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Derived from"
                   },
-                  "to": {
-                    "_title": "Source",
-                    "field": "to",
-                    "sortable": true
-                  },
-                  "kind": {
-                    "_title": "How",
-                    "field": "kind",
-                    "sortable": true
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.derivations",
+                    "columns": {
+                      "from": {
+                        "_title": "Record",
+                        "field": "from",
+                        "sortable": true
+                      },
+                      "to": {
+                        "_title": "Source",
+                        "field": "to",
+                        "sortable": true
+                      },
+                      "kind": {
+                        "_title": "How",
+                        "field": "kind",
+                        "sortable": true
+                      }
+                    }
                   }
                 }
-              }
-            }
-          },
-          "steps": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Made by",
-            "children": {
-              "list": {
-                "component": "list",
-                "divided": true,
-                "<-items": "$.data.activities",
-                "row": {
-                  "component": "text",
-                  "<-_text": "$row.name"
+              },
+              "steps": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Made by"
+                  },
+                  "list": {
+                    "component": "list",
+                    "divided": true,
+                    "<-items": "$.data.activities",
+                    "row": {
+                      "component": "text",
+                      "<-_text": "$row.name"
+                    }
+                  }
                 }
               }
             }
@@ -110,8 +136,12 @@
       "title": "The activities on a record in time order",
       "root": {
         "component": "panel",
-        "_title": "History",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "History"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -159,7 +189,7 @@
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:4a0d674bd4b58729d3850b454fef6b1137dca41d78810121c7ef7689e92f6a85"
+    "version": "2.0.0",
+    "hash": "sha256:b70cf53fe42f7f64c61cdea34a226a54ab368b1514788376fb4065880fa10338"
   }
 }

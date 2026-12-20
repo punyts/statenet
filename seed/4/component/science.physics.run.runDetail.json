@@ -13,157 +13,179 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Run 412305",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Run",
-        "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.runs.run412305",
-            "items": {
-              "number": {
-                "_term": "Run number",
-                "field": "number"
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "configuring": {
-                    "_label": "Configuring"
-                  },
-                  "running": {
-                    "_label": "Running"
-                  },
-                  "ended": {
-                    "_label": "Ended"
-                  },
-                  "aborted": {
-                    "_label": "Aborted"
-                  }
-                }
-              },
-              "runType": {
-                "_term": "Type",
-                "field": "runType",
-                "options": {
-                  "physics": {
-                    "_label": "Physics"
-                  },
-                  "cosmics": {
-                    "_label": "Cosmics"
-                  },
-                  "calibration": {
-                    "_label": "Calibration"
-                  },
-                  "test": {
-                    "_label": "Test"
-                  }
-                }
-              },
-              "start": {
-                "_term": "Start",
-                "field": "start"
-              },
-              "end": {
-                "_term": "End",
-                "field": "end"
-              },
-              "triggerConfig": {
-                "_term": "Trigger",
-                "field": "triggerConfig"
-              },
-              "eventsRecorded": {
-                "_term": "Events",
-                "field": "eventsRecorded",
-                "format": "number"
-              },
-              "shifter": {
-                "_term": "Shift leader",
-                "field": "shifter"
-              }
-            }
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Run 412305"
       },
-      "beam": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Beam conditions",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.beamConditions.bc412305",
-            "items": {
-              "particle": {
-                "_term": "Particle",
-                "field": "particle"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Run"
               },
-              "energyGeV": {
-                "_term": "Energy (GeV)",
-                "field": "energyGeV",
-                "format": "number"
-              },
-              "bunches": {
-                "_term": "Bunches",
-                "field": "bunches",
-                "format": "number"
-              },
-              "peakLuminosity": {
-                "_term": "Peak luminosity (10³⁴ cm⁻²s⁻¹)",
-                "field": "peakLuminosity",
-                "format": "number"
-              },
-              "integratedLuminosity": {
-                "_term": "Delivered (pb⁻¹)",
-                "field": "integratedLuminosity",
-                "format": "number"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.runs.run412305",
+                "items": {
+                  "number": {
+                    "_term": "Run number",
+                    "field": "number"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "configuring": {
+                        "_label": "Configuring"
+                      },
+                      "running": {
+                        "_label": "Running"
+                      },
+                      "ended": {
+                        "_label": "Ended"
+                      },
+                      "aborted": {
+                        "_label": "Aborted"
+                      }
+                    }
+                  },
+                  "runType": {
+                    "_term": "Type",
+                    "field": "runType",
+                    "options": {
+                      "physics": {
+                        "_label": "Physics"
+                      },
+                      "cosmics": {
+                        "_label": "Cosmics"
+                      },
+                      "calibration": {
+                        "_label": "Calibration"
+                      },
+                      "test": {
+                        "_label": "Test"
+                      }
+                    }
+                  },
+                  "start": {
+                    "_term": "Start",
+                    "field": "start"
+                  },
+                  "end": {
+                    "_term": "End",
+                    "field": "end"
+                  },
+                  "triggerConfig": {
+                    "_term": "Trigger",
+                    "field": "triggerConfig"
+                  },
+                  "eventsRecorded": {
+                    "_term": "Events",
+                    "field": "eventsRecorded",
+                    "format": "number"
+                  },
+                  "shifter": {
+                    "_term": "Shift leader",
+                    "field": "shifter"
+                  }
+                }
               }
             }
           },
-          "flags": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.dqFlags",
-            "columns": {
-              "subsystemName": {
-                "_title": "Subsystem",
-                "field": "subsystemName",
-                "minWidth": "7.5rem"
-              },
-              "flag": {
-                "_title": "Flag",
-                "field": "flag"
-              },
-              "comment": {
-                "_title": "Comment",
-                "field": "comment",
-                "hideBelow": "sm"
-              }
+          "beam": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
-            "where": {
-              "run": "run412305"
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Beam conditions"
+              },
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.beamConditions.bc412305",
+                "items": {
+                  "particle": {
+                    "_term": "Particle",
+                    "field": "particle"
+                  },
+                  "energyGeV": {
+                    "_term": "Energy (GeV)",
+                    "field": "energyGeV",
+                    "format": "number"
+                  },
+                  "bunches": {
+                    "_term": "Bunches",
+                    "field": "bunches",
+                    "format": "number"
+                  },
+                  "peakLuminosity": {
+                    "_term": "Peak luminosity (10³⁴ cm⁻²s⁻¹)",
+                    "field": "peakLuminosity",
+                    "format": "number"
+                  },
+                  "integratedLuminosity": {
+                    "_term": "Delivered (pb⁻¹)",
+                    "field": "integratedLuminosity",
+                    "format": "number"
+                  }
+                }
+              },
+              "flags": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.dqFlags",
+                "columns": {
+                  "subsystemName": {
+                    "_title": "Subsystem",
+                    "field": "subsystemName",
+                    "minWidth": "7.5rem"
+                  },
+                  "flag": {
+                    "_title": "Flag",
+                    "field": "flag"
+                  },
+                  "comment": {
+                    "_title": "Comment",
+                    "field": "comment",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "run": "run412305"
+                }
+              }
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
   },
   "slots": {
     "beam": {
-      "path": "children.beam.children",
+      "path": "children.body.children.beam.children",
       "description": "More about the run: the beam log"
     }
   },
@@ -172,7 +194,7 @@
       "type": "string",
       "default": "Run 412305",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -180,7 +202,7 @@
       "type": "path",
       "default": "$.data.runs.run412305",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The run shown"
     },
@@ -188,13 +210,13 @@
       "type": "path",
       "default": "$.data.beamConditions.bc412305",
       "paths": [
-        "children.beam.children.terms.<-record"
+        "children.body.children.beam.children.terms.<-record"
       ],
       "description": "The beam condition of the run"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:0f19f44fb9c9ec5769cb54ef8210f5e8ea29117bfabfe4f0eb5ec101ad3877f3"
+    "version": "2.0.0",
+    "hash": "sha256:5c023c63a9cc1702283179c5c9a46633e9c575ba1cabf2428cfd9d80d141a5ed"
   }
 }

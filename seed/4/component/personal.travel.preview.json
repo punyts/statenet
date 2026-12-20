@@ -42,47 +42,65 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.trips.lisbon.name",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "agenda": {
-            "component": "calendar",
-            "placement": {
-              "span": 2
-            },
-            "view": "agenda",
-            "date": "2027-04-10",
-            "startField": "start",
-            "endField": "end",
-            "titleField": "title",
-            "<-records": "$.data.itinerary"
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.trips.lisbon.name"
           },
-          "summary": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Trip",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.trips.lisbon",
-                "items": {
-                  "fromDate": {
-                    "_term": "From",
-                    "field": "fromDate"
+              "agenda": {
+                "component": "calendar",
+                "placement": {
+                  "span": 2
+                },
+                "view": "agenda",
+                "date": "2027-04-10",
+                "startField": "start",
+                "endField": "end",
+                "titleField": "title",
+                "<-records": "$.data.itinerary"
+              },
+              "summary": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Trip"
                   },
-                  "thruDate": {
-                    "_term": "Until",
-                    "field": "thruDate"
-                  },
-                  "cost": {
-                    "_term": "Cost",
-                    "field": "cost",
-                    "format": "number"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.trips.lisbon",
+                    "items": {
+                      "fromDate": {
+                        "_term": "From",
+                        "field": "fromDate"
+                      },
+                      "thruDate": {
+                        "_term": "Until",
+                        "field": "thruDate"
+                      },
+                      "cost": {
+                        "_term": "Cost",
+                        "field": "cost",
+                        "format": "number"
+                      }
+                    }
                   }
                 }
               }
@@ -95,46 +113,64 @@
       "title": "The places of a trip as pins on a map, with the list beside it",
       "root": {
         "component": "panel",
-        "_title": "Map",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "map": {
-            "component": "map",
-            "placement": {
-              "span": 2
-            },
-            "_label": "Trip",
-            "lat": 38.75,
-            "lng": -9.2,
-            "zoom": 10,
-            "<-markers": "$.data.itinerary"
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Map"
           },
-          "list": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Places",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.itinerary",
-                "where": {
-                  "trip": "lisbon"
+              "map": {
+                "component": "map",
+                "placement": {
+                  "span": 2
                 },
-                "columns": {
-                  "title": {
-                    "_title": "Place",
-                    "field": "title",
-                    "minWidth": "8.75rem"
+                "_label": "Trip",
+                "lat": 38.75,
+                "lng": -9.2,
+                "zoom": 10,
+                "<-markers": "$.data.itinerary"
+              },
+              "list": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Places"
                   },
-                  "where": {
-                    "_title": "Where",
-                    "field": "where"
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.itinerary",
+                    "where": {
+                      "trip": "lisbon"
+                    },
+                    "columns": {
+                      "title": {
+                        "_title": "Place",
+                        "field": "title",
+                        "minWidth": "8.75rem"
+                      },
+                      "where": {
+                        "_title": "Where",
+                        "field": "where"
+                      }
+                    }
                   }
                 }
               }
@@ -147,65 +183,87 @@
       "title": "What to pack for a trip, ticked off as it goes in",
       "root": {
         "component": "panel",
-        "_title": "Packing",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "list": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Packing"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Pack",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
               "list": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.packingItems",
-                "columns": {
-                  "checked": {
-                    "_title": "Done",
-                    "field": "checked",
-                    "edit": "check",
-                    "width": "64px"
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
+                },
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Pack"
                   },
-                  "name": {
-                    "_title": "Item",
-                    "field": "name",
-                    "minWidth": "8.75rem"
+                  "list": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.packingItems",
+                    "columns": {
+                      "checked": {
+                        "_title": "Done",
+                        "field": "checked",
+                        "edit": "check",
+                        "width": "64px"
+                      },
+                      "name": {
+                        "_title": "Item",
+                        "field": "name",
+                        "minWidth": "8.75rem"
+                      }
+                    },
+                    "where": {
+                      "trip": "lisbon"
+                    }
                   }
-                },
-                "where": {
-                  "trip": "lisbon"
                 }
-              }
-            },
-            "placement": {
-              "span": 2
-            }
-          },
-          "docs": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Documents",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.travelDocuments",
-                "where": {
-                  "trip": "lisbon"
-                },
-                "columns": {
-                  "holder": {
-                    "_title": "Holder",
-                    "field": "holder"
+              },
+              "docs": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Documents"
                   },
-                  "expires": {
-                    "_title": "Expires",
-                    "field": "expires"
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.travelDocuments",
+                    "where": {
+                      "trip": "lisbon"
+                    },
+                    "columns": {
+                      "holder": {
+                        "_title": "Holder",
+                        "field": "holder"
+                      },
+                      "expires": {
+                        "_title": "Expires",
+                        "field": "expires"
+                      }
+                    }
                   }
                 }
               }
@@ -216,7 +274,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:2670bd44885c141405fcce83be6bcb4b37b1e49954e2cb73dcc8e3b9cf1c19c8"
+    "version": "3.0.0",
+    "hash": "sha256:d9cea802b9c8f4d198e2cae43ab5c10dbd91370e602f483eb4dc357ea901fbd8"
   }
 }

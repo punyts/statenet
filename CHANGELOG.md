@@ -1,6 +1,20 @@
 # Changelog
 
 ## Unreleased
+- **The guide lists every logic function.** Operator functions are described while the paths of the rest still fit the
+  topic, then "Also:" names the rest by path. Test: `src/stateui/infrastructure/mcp` tests.
+- **The agent's instructions, the testing fixtures and the hand seeds title a panel with a heading child.** The
+  to-do example, `sampleFormAndListApp`, `lumen-desktop` and `northwind-ops` no longer use the panel's header; the
+  generated seeds are rebuilt. Test: `src/edge/http/actionSweep.test.ts` reads commands from a `disclosure`.
+- **The inspector writes the selected part's links to state for the Data tab.** Breaking. `showPartData` writes
+  `$.data.partData` from the state read when the tab opens, again on a selection and on a change of `$.data`; the paths
+  tree, the path detail, the Changes feed and their `path` and `ask` hearings are gone. Test: `src/edge` tests.
+- **Fix: selecting a part whose written-on values the live app does not hold yet no longer throws.** The live node's
+  `read` copied each value before leaving out the undefined ones, and copying undefined threw, so the inspector did not
+  open. Test: `src/stateui/browser` tests.
+- **The inspector no longer hears Add to chat, Move or Delete presses.** Breaking. The editor's Properties tab dropped those
+  buttons: `addToChat`, `moveSelected` and `remove` are gone from the hearing, `cannotRemove` is replaced by `hasSelection`
+  (which hides the select hint), and the Delete key still deletes. Test: `src/edge` tests.
 - **A screen's row gives the x-ray an `overlayZoom` of 0.667.** The x-ray is laid out at two thirds of the app's pixels and
   drawn back up, half as large again, at any zoom. Test: `src/edge/http` tests.
 - **A screen's row has no `overlayZoom`.** The x-ray scales with the board's zoom, so nothing sets the overlay's zoom.

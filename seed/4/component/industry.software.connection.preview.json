@@ -33,136 +33,158 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.connections.crm.name",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "settings": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.connections.crm.name"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Settings",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "form": {
-                "component": "form",
+              "settings": {
+                "component": "panel",
+                "bordered": true,
                 "children": {
-                  "baseUrl": {
-                    "component": "textField",
-                    "_label": "Base URL",
-                    "<-value": "$.data.connections.crm"
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Settings"
                   },
-                  "auth": {
-                    "component": "selectField",
-                    "_label": "Auth",
-                    "options": {
-                      "none": {
-                        "_label": "None"
+                  "form": {
+                    "component": "form",
+                    "children": {
+                      "baseUrl": {
+                        "component": "textField",
+                        "_label": "Base URL",
+                        "<-value": "$.data.connections.crm"
                       },
-                      "apiKey": {
-                        "_label": "API key"
+                      "auth": {
+                        "component": "selectField",
+                        "_label": "Auth",
+                        "options": {
+                          "none": {
+                            "_label": "None"
+                          },
+                          "apiKey": {
+                            "_label": "API key"
+                          },
+                          "bearer": {
+                            "_label": "Bearer token"
+                          },
+                          "basic": {
+                            "_label": "Basic"
+                          },
+                          "oauth2": {
+                            "_label": "OAuth 2.0"
+                          }
+                        },
+                        "<-value": "$.data.connections.crm.auth"
                       },
-                      "bearer": {
-                        "_label": "Bearer token"
-                      },
-                      "basic": {
-                        "_label": "Basic"
-                      },
-                      "oauth2": {
-                        "_label": "OAuth 2.0"
+                      "secret": {
+                        "component": "textField",
+                        "_label": "Secret",
+                        "inputType": "password",
+                        "_placeholder": "Kept on the server"
                       }
                     },
-                    "<-value": "$.data.connections.crm.auth"
-                  },
-                  "secret": {
-                    "component": "textField",
-                    "_label": "Secret",
-                    "inputType": "password",
-                    "_placeholder": "Kept on the server"
-                  }
-                },
-                "actions": {
-                  "component": "toolbar",
-                  "align": "end",
-                  "children": {
-                    "cancel": {
-                      "component": "button",
-                      "variant": "ghost",
-                      "_title": "Cancel"
-                    },
-                    "ok": {
-                      "component": "button",
-                      "_title": "Save",
-                      "on": {
-                        "press": {
-                          "command": "submit",
-                          "target": "$parent"
+                    "actions": {
+                      "component": "toolbar",
+                      "align": "end",
+                      "children": {
+                        "cancel": {
+                          "component": "button",
+                          "variant": "ghost",
+                          "_title": "Cancel"
+                        },
+                        "ok": {
+                          "component": "button",
+                          "_title": "Save",
+                          "on": {
+                            "press": {
+                              "command": "submit",
+                              "target": "$parent"
+                            }
+                          }
                         }
                       }
                     }
                   }
                 }
-              }
-            }
-          },
-          "endpoints": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Endpoints",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.connections.crm.endpoints",
-                "columns": {
-                  "method": {
-                    "_title": "Method",
-                    "field": "method",
-                    "minWidth": "7.5rem",
-                    "edit": "select",
-                    "options": {
-                      "get": {
-                        "_label": "GET"
-                      },
-                      "post": {
-                        "_label": "POST"
-                      },
-                      "put": {
-                        "_label": "PUT"
-                      },
-                      "patch": {
-                        "_label": "PATCH"
-                      },
-                      "delete": {
-                        "_label": "DELETE"
-                      }
-                    },
-                    "width": "110px"
-                  },
-                  "path": {
-                    "_title": "Path",
-                    "field": "path",
-                    "edit": "text"
-                  }
-                }
               },
-              "actions": {
-                "component": "toolbar",
-                "align": "end",
+              "endpoints": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
+                },
                 "children": {
-                  "add": {
-                    "component": "button",
-                    "variant": "soft",
-                    "icon": "plus",
-                    "_title": "Add endpoint"
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Endpoints"
+                  },
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.connections.crm.endpoints",
+                    "columns": {
+                      "method": {
+                        "_title": "Method",
+                        "field": "method",
+                        "minWidth": "7.5rem",
+                        "edit": "select",
+                        "options": {
+                          "get": {
+                            "_label": "GET"
+                          },
+                          "post": {
+                            "_label": "POST"
+                          },
+                          "put": {
+                            "_label": "PUT"
+                          },
+                          "patch": {
+                            "_label": "PATCH"
+                          },
+                          "delete": {
+                            "_label": "DELETE"
+                          }
+                        },
+                        "width": "110px"
+                      },
+                      "path": {
+                        "_title": "Path",
+                        "field": "path",
+                        "edit": "text"
+                      }
+                    }
+                  },
+                  "actions": {
+                    "component": "toolbar",
+                    "align": "end",
+                    "children": {
+                      "add": {
+                        "component": "button",
+                        "variant": "soft",
+                        "icon": "plus",
+                        "_title": "Add endpoint"
+                      }
+                    }
                   }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -172,89 +194,111 @@
       "title": "Call an endpoint and see the status and time it answered in",
       "root": {
         "component": "panel",
-        "_title": "Test call",
         "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
+          "type": "column",
           "gap": "md"
         },
         "children": {
-          "call": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Test call"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Call",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
             "children": {
-              "form": {
-                "component": "form",
+              "call": {
+                "component": "panel",
+                "bordered": true,
                 "children": {
-                  "endpoint": {
-                    "component": "selectField",
-                    "_label": "Endpoint",
-                    "value": "contacts",
-                    "options": {
-                      "contacts": {
-                        "_label": "GET /contacts"
-                      },
-                      "addContact": {
-                        "_label": "POST /contacts"
-                      }
-                    }
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Call"
                   },
-                  "body": {
-                    "component": "textareaField",
-                    "_label": "Body",
-                    "rows": 4,
-                    "_placeholder": "{ }"
-                  }
-                },
-                "actions": {
-                  "component": "toolbar",
-                  "align": "end",
-                  "children": {
-                    "send": {
-                      "component": "button",
-                      "icon": "player-play",
-                      "_title": "Send"
+                  "form": {
+                    "component": "form",
+                    "children": {
+                      "endpoint": {
+                        "component": "selectField",
+                        "_label": "Endpoint",
+                        "value": "contacts",
+                        "options": {
+                          "contacts": {
+                            "_label": "GET /contacts"
+                          },
+                          "addContact": {
+                            "_label": "POST /contacts"
+                          }
+                        }
+                      },
+                      "body": {
+                        "component": "textareaField",
+                        "_label": "Body",
+                        "rows": 4,
+                        "_placeholder": "{ }"
+                      }
+                    },
+                    "actions": {
+                      "component": "toolbar",
+                      "align": "end",
+                      "children": {
+                        "send": {
+                          "component": "button",
+                          "icon": "player-play",
+                          "_title": "Send"
+                        }
+                      }
                     }
                   }
                 }
-              }
-            }
-          },
-          "calls": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Last calls",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.testCalls",
-                "columns": {
-                  "endpoint": {
-                    "_title": "Endpoint",
-                    "field": "endpoint",
-                    "minWidth": "7.5rem"
+              },
+              "calls": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Last calls"
                   },
-                  "statusCode": {
-                    "_title": "Status",
-                    "field": "statusCode",
-                    "align": "end"
-                  },
-                  "ms": {
-                    "_title": "Time (ms)",
-                    "field": "ms",
-                    "align": "end"
-                  },
-                  "at": {
-                    "_title": "At",
-                    "field": "at",
-                    "hideBelow": "sm"
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.testCalls",
+                    "columns": {
+                      "endpoint": {
+                        "_title": "Endpoint",
+                        "field": "endpoint",
+                        "minWidth": "7.5rem"
+                      },
+                      "statusCode": {
+                        "_title": "Status",
+                        "field": "statusCode",
+                        "align": "end"
+                      },
+                      "ms": {
+                        "_title": "Time (ms)",
+                        "field": "ms",
+                        "align": "end"
+                      },
+                      "at": {
+                        "_title": "At",
+                        "field": "at",
+                        "hideBelow": "sm"
+                      }
+                    },
+                    "where": {
+                      "connection": "crm"
+                    }
                   }
-                },
-                "where": {
-                  "connection": "crm"
                 }
               }
             }
@@ -264,7 +308,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:849b2d0eafe085c6c4fd305be2ddac2252ddd5f453de815da4276d079cd45de9"
+    "version": "3.0.0",
+    "hash": "sha256:3b55d4d3f7273ee16e70d4f1a232232d7ef5d694f44d135041ae8c998812296b"
   }
 }

@@ -13,91 +13,105 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Check in",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "steps": {
-        "component": "stepper",
-        "orientation": "vertical",
-        "active": "room",
-        "completed": [
-          "guest"
-        ],
-        "steps": {
-          "guest": {
-            "_label": "Guest"
-          },
-          "room": {
-            "_label": "Room"
-          },
-          "payment": {
-            "_label": "Payment"
-          },
-          "keys": {
-            "_label": "Keys"
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Check in"
       },
-      "form": {
-        "component": "form",
-        "placement": {
-          "span": 2
-        },
+      "body": {
+        "component": "panel",
+        "padding": "none",
         "layout": {
           "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
-          "gap": "md"
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
         },
         "children": {
-          "guest": {
-            "component": "textField",
-            "placement": {
-              "span": 2
-            },
-            "_label": "Guest",
-            "<-value": "$.data.stays.hx4421.guestName"
-          },
-          "room": {
-            "component": "selectField",
-            "_label": "Room",
-            "value": "r401",
-            "options": {
-              "r401": {
-                "_label": "401, Harbor suite"
+          "steps": {
+            "component": "stepper",
+            "orientation": "vertical",
+            "active": "room",
+            "completed": [
+              "guest"
+            ],
+            "steps": {
+              "guest": {
+                "_label": "Guest"
               },
-              "r303": {
-                "_label": "303, King room"
+              "room": {
+                "_label": "Room"
+              },
+              "payment": {
+                "_label": "Payment"
+              },
+              "keys": {
+                "_label": "Keys"
               }
             }
           },
-          "guests": {
-            "component": "numberField",
-            "_label": "Guests",
-            "<-value": "$.data.stays.hx4421.guests"
-          }
-        },
-        "actions": {
-          "component": "toolbar",
-          "align": "end",
-          "children": {
-            "cancel": {
-              "component": "button",
-              "variant": "ghost",
-              "_title": "Cancel"
+          "form": {
+            "component": "form",
+            "placement": {
+              "span": 2
             },
-            "ok": {
-              "component": "button",
-              "_title": "Continue",
-              "on": {
-                "press": {
-                  "command": "submit",
-                  "target": "$parent"
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "guest": {
+                "component": "textField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Guest",
+                "<-value": "$.data.stays.hx4421.guestName"
+              },
+              "room": {
+                "component": "selectField",
+                "_label": "Room",
+                "value": "r401",
+                "options": {
+                  "r401": {
+                    "_label": "401, Harbor suite"
+                  },
+                  "r303": {
+                    "_label": "303, King room"
+                  }
+                }
+              },
+              "guests": {
+                "component": "numberField",
+                "_label": "Guests",
+                "<-value": "$.data.stays.hx4421.guests"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Continue",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
                 }
               }
             }
@@ -108,7 +122,7 @@
   },
   "slots": {
     "fields": {
-      "path": "children.form.children",
+      "path": "children.body.children.form.children",
       "description": "The fields of the current step"
     }
   },
@@ -117,7 +131,7 @@
       "type": "string",
       "default": "Check in",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -125,13 +139,13 @@
       "type": "path",
       "default": "$.data.stays.hx4421",
       "paths": [
-        "children.form.children.guest.<-value"
+        "children.body.children.form.children.guest.<-value"
       ],
       "description": "The arriving stay"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:2f795d8d3828814128a5a74f32c19c4f27237a6c43f50d90e43b17d4ce7b467f"
+    "version": "2.0.0",
+    "hash": "sha256:072653307bbe243eea2bc289024eedd3eb3dce3fafdcbf27f7c985cf58a553f2"
   }
 }

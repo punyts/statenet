@@ -13,76 +13,98 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.datasets.river.title",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "About",
-        "children": {
-          "text": {
-            "component": "text",
-            "<-_text": "$.data.datasets.river.description"
-          },
-          "keywords": {
-            "component": "chipList",
-            "_label": "Keywords",
-            "removable": false,
-            "items": {
-              "water": {
-                "text": "water"
-              },
-              "temperature": {
-                "text": "temperature"
-              }
-            }
-          }
-        },
-        "placement": {
-          "span": 2
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.datasets.river.title"
       },
-      "facts": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Facts",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.datasets.river",
-            "items": {
-              "publisher": {
-                "_term": "Publisher",
-                "field": "publisher"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
+            },
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "About"
               },
-              "license": {
-                "_term": "License",
-                "field": "license"
+              "text": {
+                "component": "text",
+                "<-_text": "$.data.datasets.river.description"
               },
-              "issued": {
-                "_term": "Issued",
-                "field": "issued"
-              },
-              "records": {
-                "_term": "Records",
-                "field": "records",
-                "format": "number"
+              "keywords": {
+                "component": "chipList",
+                "_label": "Keywords",
+                "removable": false,
+                "items": {
+                  "water": {
+                    "text": "water"
+                  },
+                  "temperature": {
+                    "text": "temperature"
+                  }
+                }
               }
             }
           },
-          "get": {
-            "component": "toolbar",
+          "facts": {
+            "component": "panel",
+            "bordered": true,
             "children": {
-              "download": {
-                "component": "button",
-                "icon": "download",
-                "_title": "Download"
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Facts"
+              },
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.datasets.river",
+                "items": {
+                  "publisher": {
+                    "_term": "Publisher",
+                    "field": "publisher"
+                  },
+                  "license": {
+                    "_term": "License",
+                    "field": "license"
+                  },
+                  "issued": {
+                    "_term": "Issued",
+                    "field": "issued"
+                  },
+                  "records": {
+                    "_term": "Records",
+                    "field": "records",
+                    "format": "number"
+                  }
+                }
+              },
+              "get": {
+                "component": "toolbar",
+                "children": {
+                  "download": {
+                    "component": "button",
+                    "icon": "download",
+                    "_title": "Download"
+                  }
+                }
               }
             }
           }
@@ -96,13 +118,13 @@
       "type": "path",
       "default": "$.data.datasets.river",
       "paths": [
-        "children.facts.children.terms.<-record"
+        "children.body.children.facts.children.terms.<-record"
       ],
       "description": "The dataset described"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:c059202aeb6019476048748ac787fd8a0643c941cdd8c1b42ed274005f7dc04a"
+    "version": "2.0.0",
+    "hash": "sha256:c351501502f2b5f5b005c9163a79abbeb133b3b63ba17db1d766d45ad876ae38"
   }
 }

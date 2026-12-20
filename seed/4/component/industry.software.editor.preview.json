@@ -42,8 +42,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Screens",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Screens"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -113,8 +117,12 @@
       "title": "An owner’s parts as a tree diagram: the owner, its kinds, their parts",
       "root": {
         "component": "panel",
-        "_title": "Statenet",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Statenet"
+          },
           "chart": {
             "component": "treeDiagram",
             "_label": "Owner tree",
@@ -135,78 +143,100 @@
       "title": "An app’s state as a tree beside the selected entry’s form",
       "root": {
         "component": "panel",
-        "_title": "Inspector",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "tree": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Inspector"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "State",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
               "tree": {
-                "component": "tree",
-                "<-records": "$.data.stateEntries",
-                "parentField": "parent",
-                "labelField": "path",
-                "selectable": "single",
-                "expanded": [
-                  "data",
-                  "orders",
-                  "o1"
-                ]
-              }
-            }
-          },
-          "entry": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Entry",
-            "children": {
-              "form": {
-                "component": "form",
+                "component": "panel",
+                "bordered": true,
                 "children": {
-                  "path": {
-                    "component": "textField",
-                    "_label": "Path",
-                    "readonly": true,
-                    "<-value": "$.data.stateEntries.o1status.path"
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "State"
                   },
-                  "value": {
-                    "component": "textField",
-                    "_label": "Value",
-                    "<-value": "$.data.stateEntries.o1status.value"
+                  "tree": {
+                    "component": "tree",
+                    "<-records": "$.data.stateEntries",
+                    "parentField": "parent",
+                    "labelField": "path",
+                    "selectable": "single",
+                    "expanded": [
+                      "data",
+                      "orders",
+                      "o1"
+                    ]
                   }
+                }
+              },
+              "entry": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
                 },
-                "actions": {
-                  "component": "toolbar",
-                  "align": "end",
-                  "children": {
-                    "cancel": {
-                      "component": "button",
-                      "variant": "ghost",
-                      "_title": "Cancel"
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Entry"
+                  },
+                  "form": {
+                    "component": "form",
+                    "children": {
+                      "path": {
+                        "component": "textField",
+                        "_label": "Path",
+                        "readonly": true,
+                        "<-value": "$.data.stateEntries.o1status.path"
+                      },
+                      "value": {
+                        "component": "textField",
+                        "_label": "Value",
+                        "<-value": "$.data.stateEntries.o1status.value"
+                      }
                     },
-                    "ok": {
-                      "component": "button",
-                      "_title": "Set",
-                      "on": {
-                        "press": {
-                          "command": "submit",
-                          "target": "$parent"
+                    "actions": {
+                      "component": "toolbar",
+                      "align": "end",
+                      "children": {
+                        "cancel": {
+                          "component": "button",
+                          "variant": "ghost",
+                          "_title": "Cancel"
+                        },
+                        "ok": {
+                          "component": "button",
+                          "_title": "Set",
+                          "on": {
+                            "press": {
+                              "command": "submit",
+                              "target": "$parent"
+                            }
+                          }
                         }
                       }
                     }
                   }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -216,114 +246,136 @@
       "title": "A rule as a form: the path it watches, its condition and its commands",
       "root": {
         "component": "panel",
-        "_title": "Rule",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "form": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Rule"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "When",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
               "form": {
-                "component": "form",
-                "layout": {
-                  "type": "grid",
-                  "cols": 2,
-                  "collapseBelow": "sm",
-                  "gap": "md"
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
                 },
                 "children": {
-                  "path": {
-                    "component": "textField",
-                    "placement": {
-                      "span": 2
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "When"
+                  },
+                  "form": {
+                    "component": "form",
+                    "layout": {
+                      "type": "grid",
+                      "cols": 2,
+                      "collapseBelow": "sm",
+                      "gap": "md"
                     },
-                    "_label": "Watch path",
-                    "value": "$.data.orders.{id}.status"
-                  },
-                  "is": {
-                    "component": "textField",
-                    "_label": "Is",
-                    "value": "paid"
-                  },
-                  "if": {
-                    "component": "textField",
-                    "_label": "And if",
-                    "value": "!$.data.orders.{id}.paidOn"
-                  },
-                  "command": {
-                    "component": "selectField",
-                    "_label": "Then",
-                    "value": "set",
-                    "options": {
-                      "set": {
-                        "_label": "Set a value"
+                    "children": {
+                      "path": {
+                        "component": "textField",
+                        "placement": {
+                          "span": 2
+                        },
+                        "_label": "Watch path",
+                        "value": "$.data.orders.{id}.status"
                       },
-                      "reject": {
-                        "_label": "Refuse the change"
+                      "is": {
+                        "component": "textField",
+                        "_label": "Is",
+                        "value": "paid"
                       },
-                      "navigate": {
-                        "_label": "Go to a screen"
+                      "if": {
+                        "component": "textField",
+                        "_label": "And if",
+                        "value": "!$.data.orders.{id}.paidOn"
+                      },
+                      "command": {
+                        "component": "selectField",
+                        "_label": "Then",
+                        "value": "set",
+                        "options": {
+                          "set": {
+                            "_label": "Set a value"
+                          },
+                          "reject": {
+                            "_label": "Refuse the change"
+                          },
+                          "navigate": {
+                            "_label": "Go to a screen"
+                          }
+                        }
+                      },
+                      "target": {
+                        "component": "textField",
+                        "_label": "Target",
+                        "value": "$.data.orders.{id}.paidOn"
                       }
-                    }
-                  },
-                  "target": {
-                    "component": "textField",
-                    "_label": "Target",
-                    "value": "$.data.orders.{id}.paidOn"
-                  }
-                },
-                "actions": {
-                  "component": "toolbar",
-                  "align": "end",
-                  "children": {
-                    "cancel": {
-                      "component": "button",
-                      "variant": "ghost",
-                      "_title": "Cancel"
                     },
-                    "ok": {
-                      "component": "button",
-                      "_title": "Save rule",
-                      "on": {
-                        "press": {
-                          "command": "submit",
-                          "target": "$parent"
+                    "actions": {
+                      "component": "toolbar",
+                      "align": "end",
+                      "children": {
+                        "cancel": {
+                          "component": "button",
+                          "variant": "ghost",
+                          "_title": "Cancel"
+                        },
+                        "ok": {
+                          "component": "button",
+                          "_title": "Save rule",
+                          "on": {
+                            "press": {
+                              "command": "submit",
+                              "target": "$parent"
+                            }
+                          }
                         }
                       }
                     }
                   }
                 }
-              }
-            },
-            "placement": {
-              "span": 2
-            }
-          },
-          "trace": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Last runs",
-            "children": {
-              "timeline": {
-                "component": "timeline",
-                "_label": "Runs",
-                "entries": {
-                  "r1": {
-                    "title": "orders.o1.status → paid",
-                    "time": "Dec 3, 10:02",
-                    "text": "Set paidOn to 2026-12-03."
+              },
+              "trace": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Last runs"
                   },
-                  "r2": {
-                    "title": "orders.o2.status → paid",
-                    "time": "Dec 3, 10:40",
-                    "tone": "warning",
-                    "text": "Skipped: paidOn was set."
+                  "timeline": {
+                    "component": "timeline",
+                    "_label": "Runs",
+                    "entries": {
+                      "r1": {
+                        "title": "orders.o1.status → paid",
+                        "time": "Dec 3, 10:02",
+                        "text": "Set paidOn to 2026-12-03."
+                      },
+                      "r2": {
+                        "title": "orders.o2.status → paid",
+                        "time": "Dec 3, 10:40",
+                        "tone": "warning",
+                        "text": "Skipped: paidOn was set."
+                      }
+                    }
                   }
                 }
               }
@@ -336,8 +388,12 @@
       "title": "An owner’s parts grouped by kind with their versions",
       "root": {
         "component": "panel",
-        "_title": "Parts",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Parts"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -415,7 +471,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:e6943afcec293573396533b4d160a13125392745ed11a903da35043788887506"
+    "version": "3.0.0",
+    "hash": "sha256:4941e9fbfe245cbc234a8e44e76f26b8cc9b8570765ddb2926e1ac2597eb0687"
   }
 }

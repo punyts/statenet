@@ -52,7 +52,7 @@ function documentWith(component: string): Json {
         screens: {
             home: {
                 root: {
-                    component: 'panel',
+                    component: 'disclosure',
                     children: {
                         list: { component: 'list', '@id': 'list', '<-items': '$.data.books', selectable: 'single' },
                         title: { component: 'textField', '@id': 'title', _label: 'Title' },
@@ -237,8 +237,8 @@ describe('The When pressed sentences over the component library', () => {
         expect(linked.some((finding) => finding.includes('SUI-ON-LINKED'))).toBe(true);
         // On another event it is offered
         expect(valid.where.map((place) => place.path)).toContain('#done.checked');
-        // The panel around it has toggle, which on reads as the system's toggle: never offered, and refused
-        expect(change.tell.find((entry) => entry.kind === 'parent')?.commands).toEqual(['expand', 'collapse']);
+        // The disclosure around it has toggle, which on reads as the system's toggle: never offered, and refused
+        expect(change.tell.find((entry) => entry.kind === 'parent')?.commands).toEqual(['open', 'close']);
         expect(systemNamed.length).toBeGreaterThan(0);
         // The connection and a list that selects no row are not places to set
         expect(change.where.some((place) => place.path.startsWith('$.runtime'))).toBe(false);

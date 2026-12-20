@@ -13,89 +13,111 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Your cart",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "lines": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Items",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.cartLines",
-            "columns": {
-              "description": {
-                "_title": "Item",
-                "field": "description",
-                "minWidth": "7.5rem"
-              },
-              "quantity": {
-                "_title": "Quantity",
-                "field": "quantity",
-                "edit": "number",
-                "align": "end"
-              },
-              "unitPrice": {
-                "_title": "Price",
-                "field": "unitPrice",
-                "format": "currency",
-                "currency": "USD",
-                "align": "end",
-                "hideBelow": "sm"
-              },
-              "lineTotal": {
-                "_title": "Total",
-                "field": "lineTotal",
-                "format": "currency",
-                "currency": "USD",
-                "align": "end"
-              }
-            },
-            "where": {
-              "cart": "c2201"
-            }
-          }
-        },
-        "placement": {
-          "span": 2
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Your cart"
       },
-      "summary": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Summary",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.carts.c2201",
-            "items": {
-              "itemCount": {
-                "_term": "Items",
-                "field": "itemCount"
+          "lines": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
+            },
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Items"
               },
-              "subtotal": {
-                "_term": "Subtotal",
-                "field": "subtotal",
-                "format": "currency",
-                "currency": "USD"
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.cartLines",
+                "columns": {
+                  "description": {
+                    "_title": "Item",
+                    "field": "description",
+                    "minWidth": "7.5rem"
+                  },
+                  "quantity": {
+                    "_title": "Quantity",
+                    "field": "quantity",
+                    "edit": "number",
+                    "align": "end"
+                  },
+                  "unitPrice": {
+                    "_title": "Price",
+                    "field": "unitPrice",
+                    "format": "currency",
+                    "currency": "USD",
+                    "align": "end",
+                    "hideBelow": "sm"
+                  },
+                  "lineTotal": {
+                    "_title": "Total",
+                    "field": "lineTotal",
+                    "format": "currency",
+                    "currency": "USD",
+                    "align": "end"
+                  }
+                },
+                "where": {
+                  "cart": "c2201"
+                }
               }
             }
           },
-          "actions": {
-            "component": "toolbar",
-            "align": "end",
+          "summary": {
+            "component": "panel",
+            "bordered": true,
             "children": {
-              "checkout": {
-                "component": "button",
-                "icon": "check",
-                "_title": "Check out"
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Summary"
+              },
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.carts.c2201",
+                "items": {
+                  "itemCount": {
+                    "_term": "Items",
+                    "field": "itemCount"
+                  },
+                  "subtotal": {
+                    "_term": "Subtotal",
+                    "field": "subtotal",
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {
+                  "checkout": {
+                    "component": "button",
+                    "icon": "check",
+                    "_title": "Check out"
+                  }
+                }
               }
             }
           }
@@ -109,7 +131,7 @@
       "type": "string",
       "default": "Your cart",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -117,7 +139,7 @@
       "type": "path",
       "default": "$.data.carts.c2201",
       "paths": [
-        "children.summary.children.terms.<-record"
+        "children.body.children.summary.children.terms.<-record"
       ],
       "description": "The cart"
     },
@@ -125,13 +147,13 @@
       "type": "path",
       "default": "$.data.cartLines",
       "paths": [
-        "children.lines.children.table.<-items"
+        "children.body.children.lines.children.table.<-items"
       ],
       "description": "The cart’s lines"
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:b2b99d8d962d79049047630f067564769a0f5f74d7366a3cac5d0a67cdaa4849"
+    "version": "2.0.0",
+    "hash": "sha256:35ac2ee2f839f18710543b5dc02f6069739be1e49858ab69831ca2ccb7a1ae4f"
   }
 }

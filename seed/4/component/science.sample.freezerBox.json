@@ -13,9 +13,18 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Box 7",
-    "_description": "Freezer 2, shelf 3, −80 °C",
     "children": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Box 7"
+      },
+      "description": {
+        "component": "text",
+        "textRole": "caption",
+        "muted": true,
+        "_text": "Freezer 2, shelf 3, −80 °C"
+      },
       "grid": {
         "component": "recordGrid",
         "<-records": "$.data.boxPositions",
@@ -43,7 +52,7 @@
       "type": "string",
       "default": "Box 7",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -57,7 +66,7 @@
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:7210cccb4584cee8f17840c368e2ee43d838ce48284d0ae3e998b28e684f2076"
+    "version": "2.0.0",
+    "hash": "sha256:a3abceaa150f664adf707770577f4b51003ef4bf4b08564e1d73fb7bac8b8043"
   }
 }

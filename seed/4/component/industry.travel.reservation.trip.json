@@ -13,126 +13,148 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.bookings.qx7k2m.locator",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.bookings.qx7k2m.locator"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Booking",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.bookings.qx7k2m",
-            "items": {
-              "contactName": {
-                "_term": "Contact",
-                "field": "contactName"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Booking"
               },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "held": {
-                    "_label": "Held"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.bookings.qx7k2m",
+                "items": {
+                  "contactName": {
+                    "_term": "Contact",
+                    "field": "contactName"
                   },
-                  "ticketed": {
-                    "_label": "Ticketed"
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "held": {
+                        "_label": "Held"
+                      },
+                      "ticketed": {
+                        "_label": "Ticketed"
+                      },
+                      "checkedIn": {
+                        "_label": "Checked in"
+                      },
+                      "flown": {
+                        "_label": "Travelled"
+                      },
+                      "cancelled": {
+                        "_label": "Cancelled"
+                      }
+                    }
                   },
-                  "checkedIn": {
-                    "_label": "Checked in"
+                  "bookedOn": {
+                    "_term": "Booked",
+                    "field": "bookedOn",
+                    "format": "date"
                   },
-                  "flown": {
-                    "_label": "Travelled"
-                  },
-                  "cancelled": {
-                    "_label": "Cancelled"
+                  "total": {
+                    "_term": "Total",
+                    "field": "total",
+                    "format": "currency",
+                    "currency": "CAD"
                   }
                 }
               },
-              "bookedOn": {
-                "_term": "Booked",
-                "field": "bookedOn",
-                "format": "date"
-              },
-              "total": {
-                "_term": "Total",
-                "field": "total",
-                "format": "currency",
-                "currency": "CAD"
+              "itinerary": {
+                "component": "timeline",
+                "_label": "Itinerary",
+                "entries": {
+                  "sg1": {
+                    "title": "NA 402, Montréal to Toronto",
+                    "time": "Dec 4, 07:00",
+                    "text": "Standard, seats 12A and 12B."
+                  },
+                  "sg2": {
+                    "title": "NA 611, Toronto to Vancouver",
+                    "time": "Dec 4, 16:30",
+                    "text": "Standard, gate D31."
+                  }
+                }
               }
             }
           },
-          "itinerary": {
-            "component": "timeline",
-            "_label": "Itinerary",
-            "entries": {
-              "sg1": {
-                "title": "NA 402, Montréal to Toronto",
-                "time": "Dec 4, 07:00",
-                "text": "Standard, seats 12A and 12B."
-              },
-              "sg2": {
-                "title": "NA 611, Toronto to Vancouver",
-                "time": "Dec 4, 16:30",
-                "text": "Standard, gate D31."
-              }
-            }
-          }
-        }
-      },
-      "people": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Passengers",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.passengers",
-            "columns": {
-              "givenName": {
-                "_title": "Given name",
-                "field": "givenName",
-                "minWidth": "7.5rem"
-              },
-              "familyName": {
-                "_title": "Family name",
-                "field": "familyName"
-              },
-              "type": {
-                "_title": "Type",
-                "field": "type",
-                "options": {
-                  "adult": {
-                    "_label": "Adult"
-                  },
-                  "child": {
-                    "_label": "Child"
-                  },
-                  "infant": {
-                    "_label": "Infant"
-                  }
-                }
-              },
-              "seat": {
-                "_title": "Seat",
-                "field": "seat",
-                "align": "end"
-              }
+          "people": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
-            "where": {
-              "booking": "qx7k2m"
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Passengers"
+              },
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.passengers",
+                "columns": {
+                  "givenName": {
+                    "_title": "Given name",
+                    "field": "givenName",
+                    "minWidth": "7.5rem"
+                  },
+                  "familyName": {
+                    "_title": "Family name",
+                    "field": "familyName"
+                  },
+                  "type": {
+                    "_title": "Type",
+                    "field": "type",
+                    "options": {
+                      "adult": {
+                        "_label": "Adult"
+                      },
+                      "child": {
+                        "_label": "Child"
+                      },
+                      "infant": {
+                        "_label": "Infant"
+                      }
+                    }
+                  },
+                  "seat": {
+                    "_title": "Seat",
+                    "field": "seat",
+                    "align": "end"
+                  }
+                },
+                "where": {
+                  "booking": "qx7k2m"
+                }
+              }
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -143,7 +165,7 @@
       "type": "path",
       "default": "$.data.bookings.qx7k2m",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The booking"
     },
@@ -151,13 +173,13 @@
       "type": "path",
       "default": "$.data.passengers",
       "paths": [
-        "children.people.children.table.<-items"
+        "children.body.children.people.children.table.<-items"
       ],
       "description": "The passengers"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:1728aefde054e41e56f7c37aa31ad16b7da2330be10b35f8444952f40c160b95"
+    "version": "2.0.0",
+    "hash": "sha256:bc8e71fec850bf87cc6c1954448fc7b71b5dc744b81e60913e8b97fb53ddd6f1"
   }
 }

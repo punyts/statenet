@@ -264,16 +264,23 @@ export function builtInFunctionsLine(): string {
     return `Built into every logic expression, called by name with no path: ${LOGIC_FUNCTION_NAMES.join(', ')}.`;
 }
 
-/** The built-in functions, then the operator's, as many as fit under the cap, then how many more there are */
+/**
+ * The built-in functions, then the operator's, each with its description as many as fit under the cap, then the paths of
+ * the rest, or how many more there are when their paths do not fit either
+ */
 function functionsText({ functions = [] }: GuideContext): string {
     const intro = `${FUNCTIONS_INTRO}\n\n${builtInFunctionsLine()}`;
     if (functions.length === 0) return `${intro}\n\nThis server runs no functions.`;
     const lines: string[] = [];
     let length = intro.length + 2;
+    const also = (from: number): string => `Also: ${functions.slice(from).map((more) => more.path).join(', ')}`;
     for (const [index, entry] of functions.entries()) {
         const line = functionLine(entry);
-        if (length + line.length + 40 > MAX_TOPIC_CHARS) {
-            lines.push(`and ${functions.length - index} more`);
+        // a described line goes in only while the paths of the ones after it still fit behind it
+        const after = index + 1 < functions.length ? also(index + 1).length + 1 : 0;
+        if (length + line.length + 1 + after > MAX_TOPIC_CHARS) {
+            const rest = also(index);
+            lines.push(length + rest.length <= MAX_TOPIC_CHARS ? rest : `and ${functions.length - index} more`);
             break;
         }
         lines.push(line);

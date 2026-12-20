@@ -13,114 +13,136 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Rule",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "form": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Rule"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "When",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
           "form": {
-            "component": "form",
-            "layout": {
-              "type": "grid",
-              "cols": 2,
-              "collapseBelow": "sm",
-              "gap": "md"
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
             "children": {
-              "path": {
-                "component": "textField",
-                "placement": {
-                  "span": 2
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "When"
+              },
+              "form": {
+                "component": "form",
+                "layout": {
+                  "type": "grid",
+                  "cols": 2,
+                  "collapseBelow": "sm",
+                  "gap": "md"
                 },
-                "_label": "Watch path",
-                "value": "$.data.orders.{id}.status"
-              },
-              "is": {
-                "component": "textField",
-                "_label": "Is",
-                "value": "paid"
-              },
-              "if": {
-                "component": "textField",
-                "_label": "And if",
-                "value": "!$.data.orders.{id}.paidOn"
-              },
-              "command": {
-                "component": "selectField",
-                "_label": "Then",
-                "value": "set",
-                "options": {
-                  "set": {
-                    "_label": "Set a value"
+                "children": {
+                  "path": {
+                    "component": "textField",
+                    "placement": {
+                      "span": 2
+                    },
+                    "_label": "Watch path",
+                    "value": "$.data.orders.{id}.status"
                   },
-                  "reject": {
-                    "_label": "Refuse the change"
+                  "is": {
+                    "component": "textField",
+                    "_label": "Is",
+                    "value": "paid"
                   },
-                  "navigate": {
-                    "_label": "Go to a screen"
+                  "if": {
+                    "component": "textField",
+                    "_label": "And if",
+                    "value": "!$.data.orders.{id}.paidOn"
+                  },
+                  "command": {
+                    "component": "selectField",
+                    "_label": "Then",
+                    "value": "set",
+                    "options": {
+                      "set": {
+                        "_label": "Set a value"
+                      },
+                      "reject": {
+                        "_label": "Refuse the change"
+                      },
+                      "navigate": {
+                        "_label": "Go to a screen"
+                      }
+                    }
+                  },
+                  "target": {
+                    "component": "textField",
+                    "_label": "Target",
+                    "value": "$.data.orders.{id}.paidOn"
                   }
-                }
-              },
-              "target": {
-                "component": "textField",
-                "_label": "Target",
-                "value": "$.data.orders.{id}.paidOn"
-              }
-            },
-            "actions": {
-              "component": "toolbar",
-              "align": "end",
-              "children": {
-                "cancel": {
-                  "component": "button",
-                  "variant": "ghost",
-                  "_title": "Cancel"
                 },
-                "ok": {
-                  "component": "button",
-                  "_title": "Save rule",
-                  "on": {
-                    "press": {
-                      "command": "submit",
-                      "target": "$parent"
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "cancel": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Cancel"
+                    },
+                    "ok": {
+                      "component": "button",
+                      "_title": "Save rule",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
                     }
                   }
                 }
               }
             }
-          }
-        },
-        "placement": {
-          "span": 2
-        }
-      },
-      "trace": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Last runs",
-        "children": {
-          "timeline": {
-            "component": "timeline",
-            "_label": "Runs",
-            "entries": {
-              "r1": {
-                "title": "orders.o1.status → paid",
-                "time": "Dec 3, 10:02",
-                "text": "Set paidOn to 2026-12-03."
+          },
+          "trace": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Last runs"
               },
-              "r2": {
-                "title": "orders.o2.status → paid",
-                "time": "Dec 3, 10:40",
-                "tone": "warning",
-                "text": "Skipped: paidOn was set."
+              "timeline": {
+                "component": "timeline",
+                "_label": "Runs",
+                "entries": {
+                  "r1": {
+                    "title": "orders.o1.status → paid",
+                    "time": "Dec 3, 10:02",
+                    "text": "Set paidOn to 2026-12-03."
+                  },
+                  "r2": {
+                    "title": "orders.o2.status → paid",
+                    "time": "Dec 3, 10:40",
+                    "tone": "warning",
+                    "text": "Skipped: paidOn was set."
+                  }
+                }
               }
             }
           }
@@ -134,13 +156,13 @@
       "type": "string",
       "default": "Rule",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:532720b9b7f485890f9de65f62c9f33338b83868fc89839795c8cd5822dbe002"
+    "version": "2.0.0",
+    "hash": "sha256:ddbcb7b6b9ce36477beb1d7b3ae70e84432fe5ac7ffcebd8e91cc0a96a70bedf"
   }
 }

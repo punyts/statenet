@@ -39,63 +39,85 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Rooms",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "tree": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Rooms"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Home",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
               "tree": {
-                "component": "tree",
-                "<-records": "$.data.rooms",
-                "parentField": "parent",
-                "labelField": "name",
-                "selectable": "single",
-                "expanded": [
-                  "home"
-                ],
-                "row": {
-                  "component": "text",
-                  "truncate": 1,
-                  "<-_text": "$row.name"
-                }
-              }
-            }
-          },
-          "things": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Living room",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.homeAssets",
-                "where": {
-                  "room": "living"
-                },
-                "columns": {
-                  "name": {
-                    "_title": "Thing",
-                    "field": "name",
-                    "minWidth": "8.75rem"
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Home"
                   },
-                  "tag": {
-                    "_title": "Tag",
-                    "field": "tag"
+                  "tree": {
+                    "component": "tree",
+                    "<-records": "$.data.rooms",
+                    "parentField": "parent",
+                    "labelField": "name",
+                    "selectable": "single",
+                    "expanded": [
+                      "home"
+                    ],
+                    "row": {
+                      "component": "text",
+                      "truncate": 1,
+                      "<-_text": "$row.name"
+                    }
+                  }
+                }
+              },
+              "things": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
+                },
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Living room"
+                  },
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.homeAssets",
+                    "where": {
+                      "room": "living"
+                    },
+                    "columns": {
+                      "name": {
+                        "_title": "Thing",
+                        "field": "name",
+                        "minWidth": "8.75rem"
+                      },
+                      "tag": {
+                        "_title": "Tag",
+                        "field": "tag"
+                      }
+                    }
                   }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -103,7 +125,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:025b526d827791602cbc2cfb68463ffdbbb92bff4efa838a84746c2aebb6c5bf"
+    "version": "3.0.0",
+    "hash": "sha256:2fd57a7b43bb3442653ea3555384ebeca350601c00b3fd1e51ccac436f678f6b"
   }
 }

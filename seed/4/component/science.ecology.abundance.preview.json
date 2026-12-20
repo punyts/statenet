@@ -33,8 +33,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Species",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Species"
+          },
           "cards": {
             "component": "recordGrid",
             "<-records": "$.data.abundanceIndices",
@@ -66,113 +70,135 @@
       "title": "One species count: what, where and how it was counted",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.speciesCounts.sc1.scientificName",
         "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
+          "type": "column",
           "gap": "md"
         },
         "children": {
-          "what": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.speciesCounts.sc1.scientificName"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Count",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.speciesCounts.sc1",
-                "items": {
-                  "count": {
-                    "_term": "Count",
-                    "field": "count"
+              "what": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Count"
                   },
-                  "lifeStage": {
-                    "_term": "Life stage",
-                    "field": "lifeStage",
-                    "options": {
-                      "egg": {
-                        "_label": "Egg"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.speciesCounts.sc1",
+                    "items": {
+                      "count": {
+                        "_term": "Count",
+                        "field": "count"
                       },
-                      "larva": {
-                        "_label": "Larva"
+                      "lifeStage": {
+                        "_term": "Life stage",
+                        "field": "lifeStage",
+                        "options": {
+                          "egg": {
+                            "_label": "Egg"
+                          },
+                          "larva": {
+                            "_label": "Larva"
+                          },
+                          "juvenile": {
+                            "_label": "Juvenile"
+                          },
+                          "adult": {
+                            "_label": "Adult"
+                          },
+                          "unknown": {
+                            "_label": "Unknown"
+                          }
+                        }
                       },
-                      "juvenile": {
-                        "_label": "Juvenile"
+                      "method": {
+                        "_term": "Method",
+                        "field": "method",
+                        "options": {
+                          "direct": {
+                            "_label": "Direct count"
+                          },
+                          "estimate": {
+                            "_label": "Estimate"
+                          },
+                          "removal": {
+                            "_label": "Removal pass"
+                          },
+                          "index": {
+                            "_label": "Index count"
+                          }
+                        }
                       },
-                      "adult": {
-                        "_label": "Adult"
-                      },
-                      "unknown": {
-                        "_label": "Unknown"
-                      }
-                    }
-                  },
-                  "method": {
-                    "_term": "Method",
-                    "field": "method",
-                    "options": {
-                      "direct": {
-                        "_label": "Direct count"
-                      },
-                      "estimate": {
-                        "_label": "Estimate"
-                      },
-                      "removal": {
-                        "_label": "Removal pass"
-                      },
-                      "index": {
-                        "_label": "Index count"
-                      }
-                    }
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "provisional": {
-                        "_label": "Provisional"
-                      },
-                      "verified": {
-                        "_label": "Verified"
-                      },
-                      "rejected": {
-                        "_label": "Rejected"
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "provisional": {
+                            "_label": "Provisional"
+                          },
+                          "verified": {
+                            "_label": "Verified"
+                          },
+                          "rejected": {
+                            "_label": "Rejected"
+                          }
+                        }
                       }
                     }
                   }
                 }
-              }
-            }
-          },
-          "where": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Where and when",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.speciesCounts.sc1",
-                "items": {
-                  "date": {
-                    "_term": "Date",
-                    "field": "date"
+              },
+              "where": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Where and when"
                   },
-                  "locality": {
-                    "_term": "Locality",
-                    "field": "locality"
-                  },
-                  "lat": {
-                    "_term": "Latitude",
-                    "field": "lat"
-                  },
-                  "lng": {
-                    "_term": "Longitude",
-                    "field": "lng"
-                  },
-                  "recorder": {
-                    "_term": "Recorder",
-                    "field": "recorder"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.speciesCounts.sc1",
+                    "items": {
+                      "date": {
+                        "_term": "Date",
+                        "field": "date"
+                      },
+                      "locality": {
+                        "_term": "Locality",
+                        "field": "locality"
+                      },
+                      "lat": {
+                        "_term": "Latitude",
+                        "field": "lat"
+                      },
+                      "lng": {
+                        "_term": "Longitude",
+                        "field": "lng"
+                      },
+                      "recorder": {
+                        "_term": "Recorder",
+                        "field": "recorder"
+                      }
+                    }
                   }
                 }
               }
@@ -183,7 +209,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:2b9f4d2a983f2532894fbdc71ba68a5708ad5ceae5a6c79b33b5c6369aa2f6ba"
+    "version": "3.0.0",
+    "hash": "sha256:c8cab9033631d1f61f4cf7f6f2b15051346cf3969e74d540853b783eab949491"
   }
 }

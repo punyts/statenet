@@ -13,104 +13,118 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Design an experiment",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "steps": {
-        "component": "stepper",
-        "orientation": "vertical",
-        "active": "replicates",
-        "completed": [
-          "kind",
-          "factors"
-        ],
-        "steps": {
-          "kind": {
-            "_label": "Kind",
-            "_description": "Factorial, blocked or other"
-          },
-          "factors": {
-            "_label": "Factors",
-            "_description": "What is varied and its levels"
-          },
-          "replicates": {
-            "_label": "Replicates",
-            "_description": "Units per treatment and the seed"
-          },
-          "allocate": {
-            "_label": "Allocate",
-            "_description": "Treatments drawn to units"
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Design an experiment"
       },
-      "form": {
-        "component": "form",
-        "placement": {
-          "span": 2
-        },
+      "body": {
+        "component": "panel",
+        "padding": "none",
         "layout": {
           "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
-          "gap": "md"
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
         },
         "children": {
-          "title": {
-            "component": "textField",
-            "placement": {
-              "span": 2
-            },
-            "_label": "Title",
-            "<-value": "$.data.designs.warming.title"
-          },
-          "kind": {
-            "component": "selectField",
-            "_label": "Kind",
-            "<-value": "$.data.designs.warming.kind",
-            "options": {
-              "randomized": {
-                "_label": "Randomized"
+          "steps": {
+            "component": "stepper",
+            "orientation": "vertical",
+            "active": "replicates",
+            "completed": [
+              "kind",
+              "factors"
+            ],
+            "steps": {
+              "kind": {
+                "_label": "Kind",
+                "_description": "Factorial, blocked or other"
               },
-              "factorial": {
-                "_label": "Factorial"
+              "factors": {
+                "_label": "Factors",
+                "_description": "What is varied and its levels"
               },
-              "crossover": {
-                "_label": "Crossover"
+              "replicates": {
+                "_label": "Replicates",
+                "_description": "Units per treatment and the seed"
               },
-              "blocked": {
-                "_label": "Blocked"
+              "allocate": {
+                "_label": "Allocate",
+                "_description": "Treatments drawn to units"
               }
             }
           },
-          "replicates": {
-            "component": "numberField",
-            "_label": "Replicates",
-            "min": 1,
-            "<-value": "$.data.designs.warming.replicates"
-          },
-          "seed": {
-            "component": "numberField",
-            "_label": "Seed",
-            "<-value": "$.data.designs.warming.seed"
-          }
-        },
-        "actions": {
-          "component": "toolbar",
-          "align": "end",
-          "children": {
-            "back": {
-              "component": "button",
-              "variant": "ghost",
-              "_title": "Back"
+          "form": {
+            "component": "form",
+            "placement": {
+              "span": 2
             },
-            "next": {
-              "component": "button",
-              "_title": "Next"
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "title": {
+                "component": "textField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Title",
+                "<-value": "$.data.designs.warming.title"
+              },
+              "kind": {
+                "component": "selectField",
+                "_label": "Kind",
+                "<-value": "$.data.designs.warming.kind",
+                "options": {
+                  "randomized": {
+                    "_label": "Randomized"
+                  },
+                  "factorial": {
+                    "_label": "Factorial"
+                  },
+                  "crossover": {
+                    "_label": "Crossover"
+                  },
+                  "blocked": {
+                    "_label": "Blocked"
+                  }
+                }
+              },
+              "replicates": {
+                "component": "numberField",
+                "_label": "Replicates",
+                "min": 1,
+                "<-value": "$.data.designs.warming.replicates"
+              },
+              "seed": {
+                "component": "numberField",
+                "_label": "Seed",
+                "<-value": "$.data.designs.warming.seed"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "back": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Back"
+                },
+                "next": {
+                  "component": "button",
+                  "_title": "Next"
+                }
+              }
             }
           }
         }
@@ -123,13 +137,13 @@
       "type": "string",
       "default": "Design an experiment",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:d07ab56e3be140a78722e7390ee27d8ae54b2db1ac1425b1f631f0a4136f040b"
+    "version": "2.0.0",
+    "hash": "sha256:2330f6f3adfb8c200a0e49501923e442c4b9a7e2afc63c8f2c99ff5262b1c66c"
   }
 }

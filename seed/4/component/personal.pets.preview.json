@@ -33,8 +33,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Pets",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Pets"
+          },
           "cards": {
             "component": "recordGrid",
             "<-records": "$.data.pets",
@@ -115,44 +119,62 @@
       "title": "Vaccinations, vet visits and care on a month calendar",
       "root": {
         "component": "panel",
-        "_title": "Pet care",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "calendar": {
-            "component": "calendar",
-            "placement": {
-              "span": 2
-            },
-            "view": "month",
-            "date": "2026-12-01",
-            "startField": "date",
-            "titleField": "title",
-            "<-records": "$.data.petCare"
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Pet care"
           },
-          "next": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Coming up",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.petCare",
-                "sortBy": "date",
-                "columns": {
-                  "title": {
-                    "_title": "What",
-                    "field": "title",
-                    "minWidth": "7.5rem"
+              "calendar": {
+                "component": "calendar",
+                "placement": {
+                  "span": 2
+                },
+                "view": "month",
+                "date": "2026-12-01",
+                "startField": "date",
+                "titleField": "title",
+                "<-records": "$.data.petCare"
+              },
+              "next": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Coming up"
                   },
-                  "date": {
-                    "_title": "On",
-                    "field": "date"
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.petCare",
+                    "sortBy": "date",
+                    "columns": {
+                      "title": {
+                        "_title": "What",
+                        "field": "title",
+                        "minWidth": "7.5rem"
+                      },
+                      "date": {
+                        "_title": "On",
+                        "field": "date"
+                      }
+                    }
                   }
                 }
               }
@@ -163,7 +185,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:76ed8ddfb06be1229ff8cf1162b6acd6dc92a69b7a721b4b3d9f45f6ca39e822"
+    "version": "3.0.0",
+    "hash": "sha256:f733fafb533a9ae2e8717e08d6071108649de15470e0e601c3d547739582b57e"
   }
 }

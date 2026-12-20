@@ -13,69 +13,91 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Specimen label",
     "layout": {
-      "type": "grid",
-      "cols": 2,
-      "collapseBelow": "sm",
+      "type": "column",
       "gap": "md"
     },
     "children": {
-      "label": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Specimen label"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Label",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.specimens.sp1",
-            "items": {
-              "scientificName": {
-                "_term": "Name",
-                "field": "scientificName"
+          "label": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Label"
               },
-              "locality": {
-                "_term": "Locality",
-                "field": "locality"
-              },
-              "eventDate": {
-                "_term": "Date",
-                "field": "eventDate"
-              },
-              "recordedBy": {
-                "_term": "Collector",
-                "field": "recordedBy"
-              },
-              "catalogNumber": {
-                "_term": "Catalogue number",
-                "field": "catalogNumber"
-              },
-              "institutionName": {
-                "_term": "Institution",
-                "field": "institutionName"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.specimens.sp1",
+                "items": {
+                  "scientificName": {
+                    "_term": "Name",
+                    "field": "scientificName"
+                  },
+                  "locality": {
+                    "_term": "Locality",
+                    "field": "locality"
+                  },
+                  "eventDate": {
+                    "_term": "Date",
+                    "field": "eventDate"
+                  },
+                  "recordedBy": {
+                    "_term": "Collector",
+                    "field": "recordedBy"
+                  },
+                  "catalogNumber": {
+                    "_term": "Catalogue number",
+                    "field": "catalogNumber"
+                  },
+                  "institutionName": {
+                    "_term": "Institution",
+                    "field": "institutionName"
+                  }
+                }
               }
             }
-          }
-        }
-      },
-      "code": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Code",
-        "children": {
-          "qr": {
-            "component": "qrCode",
-            "value": "FL-H-00412",
-            "_label": "FL-H-00412"
           },
-          "print": {
-            "component": "toolbar",
-            "align": "end",
+          "code": {
+            "component": "panel",
+            "bordered": true,
             "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Code"
+              },
+              "qr": {
+                "component": "qrCode",
+                "value": "FL-H-00412",
+                "_label": "FL-H-00412"
+              },
               "print": {
-                "component": "button",
-                "icon": "printer",
-                "_title": "Print"
+                "component": "toolbar",
+                "align": "end",
+                "children": {
+                  "print": {
+                    "component": "button",
+                    "icon": "printer",
+                    "_title": "Print"
+                  }
+                }
               }
             }
           }
@@ -89,7 +111,7 @@
       "type": "string",
       "default": "Specimen label",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -97,13 +119,13 @@
       "type": "path",
       "default": "$.data.specimens.sp1",
       "paths": [
-        "children.label.children.terms.<-record"
+        "children.body.children.label.children.terms.<-record"
       ],
       "description": "The specimen"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:50cc100588a0d422bf5f791871cfb748857921b0c87755f757376df5c3ea72e6"
+    "version": "2.0.0",
+    "hash": "sha256:3b5cb122fa1948d31fbf76f820ef61883d68d0388e60b1e6b2e874a4560cbc7f"
   }
 }

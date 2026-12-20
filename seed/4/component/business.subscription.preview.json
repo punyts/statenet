@@ -36,8 +36,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Plans",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Plans"
+          },
           "plans": {
             "component": "recordGrid",
             "<-records": "$.data.plans",
@@ -67,92 +71,114 @@
       "title": "A customer’s subscription: plan, period, use against the allowance and overage",
       "root": {
         "component": "panel",
-        "_title": "Billing",
         "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
+          "type": "column",
           "gap": "md"
         },
         "children": {
-          "plan": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Billing"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Subscription",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.subscriptions.globexTeam",
-                "items": {
-                  "customerName": {
-                    "_term": "Customer",
-                    "field": "customerName"
+              "plan": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Subscription"
                   },
-                  "planName": {
-                    "_term": "Plan",
-                    "field": "planName"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "trialing": {
-                        "_label": "Trial"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.subscriptions.globexTeam",
+                    "items": {
+                      "customerName": {
+                        "_term": "Customer",
+                        "field": "customerName"
                       },
-                      "active": {
-                        "_label": "Active"
+                      "planName": {
+                        "_term": "Plan",
+                        "field": "planName"
                       },
-                      "pastDue": {
-                        "_label": "Past due"
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "trialing": {
+                            "_label": "Trial"
+                          },
+                          "active": {
+                            "_label": "Active"
+                          },
+                          "pastDue": {
+                            "_label": "Past due"
+                          },
+                          "canceled": {
+                            "_label": "Canceled"
+                          }
+                        }
                       },
-                      "canceled": {
-                        "_label": "Canceled"
+                      "periodStart": {
+                        "_term": "Period starts",
+                        "field": "periodStart"
+                      },
+                      "periodEnd": {
+                        "_term": "Period ends",
+                        "field": "periodEnd"
                       }
                     }
-                  },
-                  "periodStart": {
-                    "_term": "Period starts",
-                    "field": "periodStart"
-                  },
-                  "periodEnd": {
-                    "_term": "Period ends",
-                    "field": "periodEnd"
                   }
                 }
-              }
-            }
-          },
-          "use": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Use this period",
-            "children": {
-              "used": {
-                "component": "meter",
-                "_label": "API calls",
-                "<-value": "$.data.subscriptions.globexTeam.used",
-                "max": 60000,
-                "high": 50000,
-                "format": "number"
               },
-              "numbers": {
-                "component": "descriptionList",
-                "<-record": "$.data.subscriptions.globexTeam",
-                "items": {
-                  "allowance": {
-                    "_term": "Included",
-                    "field": "allowance",
-                    "format": "number"
+              "use": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Use this period"
                   },
                   "used": {
-                    "_term": "Used",
-                    "field": "used",
+                    "component": "meter",
+                    "_label": "API calls",
+                    "<-value": "$.data.subscriptions.globexTeam.used",
+                    "max": 60000,
+                    "high": 50000,
                     "format": "number"
                   },
-                  "overage": {
-                    "_term": "Overage",
-                    "field": "overage",
-                    "format": "number"
+                  "numbers": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.subscriptions.globexTeam",
+                    "items": {
+                      "allowance": {
+                        "_term": "Included",
+                        "field": "allowance",
+                        "format": "number"
+                      },
+                      "used": {
+                        "_term": "Used",
+                        "field": "used",
+                        "format": "number"
+                      },
+                      "overage": {
+                        "_term": "Overage",
+                        "field": "overage",
+                        "format": "number"
+                      }
+                    }
                   }
                 }
               }
@@ -165,8 +191,12 @@
       "title": "Use of a subscription over the period, as a line",
       "root": {
         "component": "panel",
-        "_title": "Usage",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Usage"
+          },
           "chart": {
             "component": "chart",
             "type": "area",
@@ -186,7 +216,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:c45f9a7a28aa7d4901a7478b450fb7227f95b2c048a221f6c2c86d636cf68ee9"
+    "version": "3.0.0",
+    "hash": "sha256:5c842dc95f8c3640e3b7c625fe0ab0838fded1d60d4350a068cdbc54c29e7284"
   }
 }

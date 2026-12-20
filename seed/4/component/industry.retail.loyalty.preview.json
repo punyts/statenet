@@ -39,118 +39,140 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.loyaltyMembers.anaRuiz.name",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "card": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Card",
-            "children": {
-              "points": {
-                "component": "stat",
-                "_label": "Points",
-                "value": 2140,
-                "format": "number"
-              },
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.loyaltyMembers.anaRuiz",
-                "items": {
-                  "tierName": {
-                    "_term": "Tier",
-                    "field": "tierName"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "pending": {
-                        "_label": "Pending"
-                      },
-                      "active": {
-                        "_label": "Active"
-                      },
-                      "suspended": {
-                        "_label": "Suspended"
-                      },
-                      "closed": {
-                        "_label": "Closed"
-                      }
-                    }
-                  },
-                  "joinedOn": {
-                    "_term": "Member since",
-                    "field": "joinedOn",
-                    "format": "date"
-                  }
-                }
-              },
-              "next": {
-                "component": "meter",
-                "_label": "To Ebony",
-                "value": 2140,
-                "max": 5000,
-                "format": "number"
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.loyaltyMembers.anaRuiz.name"
           },
-          "history": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Points",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.pointsEntries",
-                "columns": {
-                  "on": {
-                    "_title": "On",
-                    "field": "on",
-                    "minWidth": "7.5rem"
-                  },
-                  "kind": {
-                    "_title": "Kind",
-                    "field": "kind",
-                    "options": {
-                      "earn": {
-                        "_label": "Earned"
-                      },
-                      "redeem": {
-                        "_label": "Redeemed"
-                      },
-                      "adjust": {
-                        "_label": "Adjusted"
-                      },
-                      "expire": {
-                        "_label": "Expired"
-                      }
-                    }
+              "card": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Card"
                   },
                   "points": {
-                    "_title": "Points",
-                    "field": "points",
-                    "align": "end"
+                    "component": "stat",
+                    "_label": "Points",
+                    "value": 2140,
+                    "format": "number"
                   },
-                  "note": {
-                    "_title": "Note",
-                    "field": "note",
-                    "hideBelow": "sm"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.loyaltyMembers.anaRuiz",
+                    "items": {
+                      "tierName": {
+                        "_term": "Tier",
+                        "field": "tierName"
+                      },
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "pending": {
+                            "_label": "Pending"
+                          },
+                          "active": {
+                            "_label": "Active"
+                          },
+                          "suspended": {
+                            "_label": "Suspended"
+                          },
+                          "closed": {
+                            "_label": "Closed"
+                          }
+                        }
+                      },
+                      "joinedOn": {
+                        "_term": "Member since",
+                        "field": "joinedOn",
+                        "format": "date"
+                      }
+                    }
+                  },
+                  "next": {
+                    "component": "meter",
+                    "_label": "To Ebony",
+                    "value": 2140,
+                    "max": 5000,
+                    "format": "number"
                   }
+                }
+              },
+              "history": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
                 },
-                "where": {
-                  "member": "anaRuiz"
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Points"
+                  },
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.pointsEntries",
+                    "columns": {
+                      "on": {
+                        "_title": "On",
+                        "field": "on",
+                        "minWidth": "7.5rem"
+                      },
+                      "kind": {
+                        "_title": "Kind",
+                        "field": "kind",
+                        "options": {
+                          "earn": {
+                            "_label": "Earned"
+                          },
+                          "redeem": {
+                            "_label": "Redeemed"
+                          },
+                          "adjust": {
+                            "_label": "Adjusted"
+                          },
+                          "expire": {
+                            "_label": "Expired"
+                          }
+                        }
+                      },
+                      "points": {
+                        "_title": "Points",
+                        "field": "points",
+                        "align": "end"
+                      },
+                      "note": {
+                        "_title": "Note",
+                        "field": "note",
+                        "hideBelow": "sm"
+                      }
+                    },
+                    "where": {
+                      "member": "anaRuiz"
+                    }
+                  }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -158,7 +180,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:2cef0d71d89b46c7e9f1f7021aee3dc270dc596993aa3e0f28963b1f55144531"
+    "version": "3.0.0",
+    "hash": "sha256:b7e0c576fe007a76d30a3b03ee47f05960c754d86006b0709c411407f401765a"
   }
 }

@@ -13,90 +13,112 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Your bag",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "lines": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Items",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.orderItems",
-            "where": {
-              "order": "so1044"
-            },
-            "columns": {
-              "description": {
-                "_title": "Item",
-                "field": "description",
-                "minWidth": "8.75rem"
-              },
-              "quantity": {
-                "_title": "Qty",
-                "field": "quantity",
-                "align": "end",
-                "edit": "number"
-              },
-              "lineTotal": {
-                "_title": "Total",
-                "field": "lineTotal",
-                "align": "end",
-                "format": "number"
-              }
-            }
-          }
-        },
-        "placement": {
-          "span": 2
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Your bag"
       },
-      "summary": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Summary",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.orders.so1044",
-            "items": {
-              "itemCount": {
-                "_term": "Items",
-                "field": "itemCount"
+          "lines": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
+            },
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Items"
               },
-              "subtotal": {
-                "_term": "Subtotal",
-                "field": "subtotal",
-                "format": "number"
-              },
-              "adjustments": {
-                "_term": "Adjustments",
-                "field": "adjustments",
-                "format": "number"
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.orderItems",
+                "where": {
+                  "order": "so1044"
+                },
+                "columns": {
+                  "description": {
+                    "_title": "Item",
+                    "field": "description",
+                    "minWidth": "8.75rem"
+                  },
+                  "quantity": {
+                    "_title": "Qty",
+                    "field": "quantity",
+                    "align": "end",
+                    "edit": "number"
+                  },
+                  "lineTotal": {
+                    "_title": "Total",
+                    "field": "lineTotal",
+                    "align": "end",
+                    "format": "number"
+                  }
+                }
               }
             }
           },
-          "total": {
-            "component": "stat",
-            "_label": "Total",
-            "format": "currency",
-            "currency": "USD",
-            "<-value": "$.data.orders.so1044.total"
-          },
-          "go": {
-            "component": "toolbar",
-            "align": "end",
+          "summary": {
+            "component": "panel",
+            "bordered": true,
             "children": {
-              "checkout": {
-                "component": "button",
-                "_title": "Check out"
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Summary"
+              },
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.orders.so1044",
+                "items": {
+                  "itemCount": {
+                    "_term": "Items",
+                    "field": "itemCount"
+                  },
+                  "subtotal": {
+                    "_term": "Subtotal",
+                    "field": "subtotal",
+                    "format": "number"
+                  },
+                  "adjustments": {
+                    "_term": "Adjustments",
+                    "field": "adjustments",
+                    "format": "number"
+                  }
+                }
+              },
+              "total": {
+                "component": "stat",
+                "_label": "Total",
+                "format": "currency",
+                "currency": "USD",
+                "<-value": "$.data.orders.so1044.total"
+              },
+              "go": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {
+                  "checkout": {
+                    "component": "button",
+                    "_title": "Check out"
+                  }
+                }
               }
             }
           }
@@ -110,7 +132,7 @@
       "type": "string",
       "default": "Your bag",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -118,13 +140,13 @@
       "type": "path",
       "default": "$.data.orders.so1044",
       "paths": [
-        "children.summary.children.terms.<-record"
+        "children.body.children.summary.children.terms.<-record"
       ],
       "description": "The draft order"
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:7463a84e9050fda84e1c30ef2048afc99b413e9ab2256a2c49ec4576bdfa835a"
+    "version": "2.0.0",
+    "hash": "sha256:105c7a77b10927c9afd2402ca2acc8f6ebd82f804e4175d1cfab7ff4285fa852"
   }
 }

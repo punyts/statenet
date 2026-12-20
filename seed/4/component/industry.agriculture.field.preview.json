@@ -33,8 +33,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Fields",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Fields"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -155,158 +159,176 @@
       "title": "One field: its area and soil beside its soil tests",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.farmFields.northForty.name",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.farmFields.northForty.name"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Field",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.farmFields.northForty",
-                "items": {
-                  "farm": {
-                    "_term": "Farm",
-                    "field": "farm"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Field"
                   },
-                  "area": {
-                    "_term": "Area",
-                    "field": "area"
-                  },
-                  "areaUnit": {
-                    "_term": "Unit",
-                    "field": "areaUnit",
-                    "options": {
-                      "hectare": {
-                        "_label": "ha"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.farmFields.northForty",
+                    "items": {
+                      "farm": {
+                        "_term": "Farm",
+                        "field": "farm"
                       },
-                      "acre": {
-                        "_label": "ac"
-                      }
-                    }
-                  },
-                  "soilTexture": {
-                    "_term": "Soil",
-                    "field": "soilTexture",
-                    "options": {
-                      "sand": {
-                        "_label": "Sand"
+                      "area": {
+                        "_term": "Area",
+                        "field": "area"
                       },
-                      "sandyLoam": {
-                        "_label": "Sandy loam"
+                      "areaUnit": {
+                        "_term": "Unit",
+                        "field": "areaUnit",
+                        "options": {
+                          "hectare": {
+                            "_label": "ha"
+                          },
+                          "acre": {
+                            "_label": "ac"
+                          }
+                        }
                       },
-                      "loam": {
-                        "_label": "Loam"
+                      "soilTexture": {
+                        "_term": "Soil",
+                        "field": "soilTexture",
+                        "options": {
+                          "sand": {
+                            "_label": "Sand"
+                          },
+                          "sandyLoam": {
+                            "_label": "Sandy loam"
+                          },
+                          "loam": {
+                            "_label": "Loam"
+                          },
+                          "siltLoam": {
+                            "_label": "Silt loam"
+                          },
+                          "clayLoam": {
+                            "_label": "Clay loam"
+                          },
+                          "clay": {
+                            "_label": "Clay"
+                          }
+                        }
                       },
-                      "siltLoam": {
-                        "_label": "Silt loam"
+                      "ph": {
+                        "_term": "pH",
+                        "field": "ph"
                       },
-                      "clayLoam": {
-                        "_label": "Clay loam"
+                      "organicMatter": {
+                        "_term": "Organic matter %",
+                        "field": "organicMatter"
                       },
-                      "clay": {
-                        "_label": "Clay"
-                      }
-                    }
-                  },
-                  "ph": {
-                    "_term": "pH",
-                    "field": "ph"
-                  },
-                  "organicMatter": {
-                    "_term": "Organic matter %",
-                    "field": "organicMatter"
-                  },
-                  "irrigation": {
-                    "_term": "Irrigation",
-                    "field": "irrigation",
-                    "options": {
-                      "none": {
-                        "_label": "Rain-fed"
+                      "irrigation": {
+                        "_term": "Irrigation",
+                        "field": "irrigation",
+                        "options": {
+                          "none": {
+                            "_label": "Rain-fed"
+                          },
+                          "pivot": {
+                            "_label": "Center pivot"
+                          },
+                          "drip": {
+                            "_label": "Drip"
+                          },
+                          "flood": {
+                            "_label": "Flood"
+                          }
+                        }
                       },
-                      "pivot": {
-                        "_label": "Center pivot"
-                      },
-                      "drip": {
-                        "_label": "Drip"
-                      },
-                      "flood": {
-                        "_label": "Flood"
-                      }
-                    }
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "cropped": {
-                        "_label": "Cropped"
-                      },
-                      "fallow": {
-                        "_label": "Fallow"
-                      },
-                      "pasture": {
-                        "_label": "Pasture"
-                      },
-                      "retired": {
-                        "_label": "Retired"
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "cropped": {
+                            "_label": "Cropped"
+                          },
+                          "fallow": {
+                            "_label": "Fallow"
+                          },
+                          "pasture": {
+                            "_label": "Pasture"
+                          },
+                          "retired": {
+                            "_label": "Retired"
+                          }
+                        }
                       }
                     }
                   }
                 }
-              }
-            }
-          },
-          "tabs": {
-            "component": "tabs",
-            "placement": {
-              "span": 2
-            },
-            "active": "soil",
-            "children": {
-              "soil": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.soilSamples",
-                "columns": {
-                  "sampledOn": {
-                    "_title": "Sampled",
-                    "field": "sampledOn",
-                    "minWidth": "7.5rem"
-                  },
-                  "ph": {
-                    "_title": "pH",
-                    "field": "ph",
-                    "align": "end"
-                  },
-                  "nitrogen": {
-                    "_title": "N",
-                    "field": "nitrogen",
-                    "align": "end"
-                  },
-                  "phosphorus": {
-                    "_title": "P",
-                    "field": "phosphorus",
-                    "align": "end"
-                  },
-                  "potassium": {
-                    "_title": "K",
-                    "field": "potassium",
-                    "align": "end"
-                  }
-                },
-                "where": {
-                  "field": "northForty"
-                },
+              },
+              "tabs": {
+                "component": "tabs",
                 "placement": {
-                  "_tab": "Soil tests"
+                  "span": 2
+                },
+                "active": "soil",
+                "children": {
+                  "soil": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.soilSamples",
+                    "columns": {
+                      "sampledOn": {
+                        "_title": "Sampled",
+                        "field": "sampledOn",
+                        "minWidth": "7.5rem"
+                      },
+                      "ph": {
+                        "_title": "pH",
+                        "field": "ph",
+                        "align": "end"
+                      },
+                      "nitrogen": {
+                        "_title": "N",
+                        "field": "nitrogen",
+                        "align": "end"
+                      },
+                      "phosphorus": {
+                        "_title": "P",
+                        "field": "phosphorus",
+                        "align": "end"
+                      },
+                      "potassium": {
+                        "_title": "K",
+                        "field": "potassium",
+                        "align": "end"
+                      }
+                    },
+                    "where": {
+                      "field": "northForty"
+                    },
+                    "placement": {
+                      "_tab": "Soil tests"
+                    }
+                  }
                 }
               }
             }
@@ -316,7 +338,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:b9f2f8a5b9da1f3a9106aa9690be0454675f9b6ba192a2522059d50fb03ac794"
+    "version": "3.0.0",
+    "hash": "sha256:a9154de4e13c9509b47d106edce2179b9d512893097d7ff037925352befa7c77"
   }
 }

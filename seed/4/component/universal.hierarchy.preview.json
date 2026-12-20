@@ -33,48 +33,66 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Tree",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "tree": {
-            "component": "tree",
-            "placement": {
-              "span": 1
-            },
-            "<-records": "$.data.nodes",
-            "parentField": "parent",
-            "labelField": "label",
-            "selectable": "single",
-            "expanded": [
-              "acme",
-              "sales",
-              "ops"
-            ]
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Tree"
           },
-          "detail": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "placement": {
-              "span": 2
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
             },
-            "_title": "Node",
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.nodes.sales",
-                "items": {
-                  "label": {
-                    "_term": "Label",
-                    "field": "label"
+              "tree": {
+                "component": "tree",
+                "placement": {
+                  "span": 1
+                },
+                "<-records": "$.data.nodes",
+                "parentField": "parent",
+                "labelField": "label",
+                "selectable": "single",
+                "expanded": [
+                  "acme",
+                  "sales",
+                  "ops"
+                ]
+              },
+              "detail": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
+                },
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Node"
                   },
-                  "kind": {
-                    "_term": "Kind",
-                    "field": "kind"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.nodes.sales",
+                    "items": {
+                      "label": {
+                        "_term": "Label",
+                        "field": "label"
+                      },
+                      "kind": {
+                        "_term": "Kind",
+                        "field": "kind"
+                      }
+                    }
                   }
                 }
               }
@@ -87,8 +105,12 @@
       "title": "An organization chart: cards from the top unit down, joined by lines",
       "root": {
         "component": "panel",
-        "_title": "Organization chart",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Organization chart"
+          },
           "chart": {
             "component": "treeDiagram",
             "_label": "Organization chart",
@@ -109,8 +131,12 @@
       "title": "A tree drawn both ways from its root, for wide hierarchies",
       "root": {
         "component": "panel",
-        "_title": "Radial tree",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Radial tree"
+          },
           "chart": {
             "component": "treeDiagram",
             "_label": "Radial tree",
@@ -130,8 +156,12 @@
       "title": "Where a record sits in its tree, as a breadcrumb above its content",
       "root": {
         "component": "panel",
-        "_title": "Sales East",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Sales East"
+          },
           "crumbs": {
             "component": "breadcrumb",
             "current": "east",
@@ -159,8 +189,12 @@
       "title": "Move a record under another parent, picked from the tree",
       "root": {
         "component": "panel",
-        "_title": "Move",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Move"
+          },
           "form": {
             "component": "form",
             "children": {
@@ -201,7 +235,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:4826368d7a51d76d0cf7501a1393ce809c5ecfb5b808e1185a125031cdf246c5"
+    "version": "2.0.0",
+    "hash": "sha256:1f354e448e6ebf3ea261786d1e581cf1e2be8d9d84680ea432bda8ad85376d69"
   }
 }

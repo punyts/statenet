@@ -30,8 +30,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Records",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Records"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -90,44 +94,62 @@
       "title": "Papers on a month calendar by the day they expire",
       "root": {
         "component": "panel",
-        "_title": "Expiry dates",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "calendar": {
-            "component": "calendar",
-            "placement": {
-              "span": 2
-            },
-            "view": "month",
-            "date": "2027-01-01",
-            "startField": "expires",
-            "titleField": "title",
-            "<-records": "$.data.records"
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Expiry dates"
           },
-          "soon": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Expires",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.records",
-                "sortBy": "expires",
-                "columns": {
-                  "title": {
-                    "_title": "Record",
-                    "field": "title",
-                    "minWidth": "7.5rem"
+              "calendar": {
+                "component": "calendar",
+                "placement": {
+                  "span": 2
+                },
+                "view": "month",
+                "date": "2027-01-01",
+                "startField": "expires",
+                "titleField": "title",
+                "<-records": "$.data.records"
+              },
+              "soon": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Expires"
                   },
-                  "expires": {
-                    "_title": "Expires",
-                    "field": "expires"
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.records",
+                    "sortBy": "expires",
+                    "columns": {
+                      "title": {
+                        "_title": "Record",
+                        "field": "title",
+                        "minWidth": "7.5rem"
+                      },
+                      "expires": {
+                        "_title": "Expires",
+                        "field": "expires"
+                      }
+                    }
                   }
                 }
               }
@@ -140,66 +162,88 @@
       "title": "One record’s details: who issued it, when, and where it is kept",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.records.rc2.title",
         "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
+          "type": "column",
           "gap": "md"
         },
         "children": {
-          "details": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.records.rc2.title"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Details",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.records.rc2",
-                "items": {
-                  "holder": {
-                    "_term": "Holder",
-                    "field": "holder"
+              "details": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Details"
                   },
-                  "issuer": {
-                    "_term": "Issued by",
-                    "field": "issuer"
-                  },
-                  "issuedOn": {
-                    "_term": "Issued on",
-                    "field": "issuedOn"
-                  },
-                  "expires": {
-                    "_term": "Expires",
-                    "field": "expires"
-                  },
-                  "kept": {
-                    "_term": "Kept at",
-                    "field": "kept"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.records.rc2",
+                    "items": {
+                      "holder": {
+                        "_term": "Holder",
+                        "field": "holder"
+                      },
+                      "issuer": {
+                        "_term": "Issued by",
+                        "field": "issuer"
+                      },
+                      "issuedOn": {
+                        "_term": "Issued on",
+                        "field": "issuedOn"
+                      },
+                      "expires": {
+                        "_term": "Expires",
+                        "field": "expires"
+                      },
+                      "kept": {
+                        "_term": "Kept at",
+                        "field": "kept"
+                      }
+                    }
                   }
                 }
-              }
-            }
-          },
-          "note": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Renewal",
-            "children": {
-              "alert": {
-                "component": "alert",
-                "tone": "warning",
-                "_text": "This licence expires within three months."
               },
-              "actions": {
-                "component": "toolbar",
-                "align": "end",
+              "note": {
+                "component": "panel",
+                "bordered": true,
                 "children": {
-                  "remind": {
-                    "component": "button",
-                    "variant": "soft",
-                    "icon": "bell",
-                    "_title": "Remind me"
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Renewal"
+                  },
+                  "alert": {
+                    "component": "alert",
+                    "tone": "warning",
+                    "_text": "This licence expires within three months."
+                  },
+                  "actions": {
+                    "component": "toolbar",
+                    "align": "end",
+                    "children": {
+                      "remind": {
+                        "component": "button",
+                        "variant": "soft",
+                        "icon": "bell",
+                        "_title": "Remind me"
+                      }
+                    }
                   }
                 }
               }
@@ -210,7 +254,7 @@
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:26677aa7789e7a85b96e0d9f2dd439a556338be3d0e3b80a300a24eeb983f29f"
+    "version": "2.0.0",
+    "hash": "sha256:4c36b7037b8ac1a4d938ffd6833503f801da7277244c108f249db360589c749f"
   }
 }

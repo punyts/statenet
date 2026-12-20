@@ -33,39 +33,53 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Relationships",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "graph": {
-            "component": "treeDiagram",
-            "placement": {
-              "span": 2
-            },
-            "_label": "Relationship graph",
-            "<-nodes": "$.data.network",
-            "parentField": "parent",
-            "linksShown": "always",
-            "card": {
-              "component": "card",
-              "padding": "sm",
-              "<-_title": "$row.label"
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Relationships"
           },
-          "list": {
-            "component": "list",
-            "placement": {
-              "span": 1
+          "body": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
             },
-            "divided": true,
-            "<-items": "$.data.relationships",
-            "row": {
-              "component": "text",
-              "<-_text": "$row.relationshipType"
+            "children": {
+              "graph": {
+                "component": "treeDiagram",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Relationship graph",
+                "<-nodes": "$.data.network",
+                "parentField": "parent",
+                "linksShown": "always",
+                "card": {
+                  "component": "card",
+                  "padding": "sm",
+                  "<-_title": "$row.label"
+                }
+              },
+              "list": {
+                "component": "list",
+                "placement": {
+                  "span": 1
+                },
+                "divided": true,
+                "<-items": "$.data.relationships",
+                "row": {
+                  "component": "text",
+                  "<-_text": "$row.relationshipType"
+                }
+              }
             }
           }
         }
@@ -75,8 +89,12 @@
       "title": "Relationships grouped by the record they start from, each with its dates",
       "root": {
         "component": "panel",
-        "_title": "Relationships by record",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Relationships by record"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -130,7 +148,7 @@
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:121ba7d1dc2f98e7d5689a65e52f86d53ae4999033f3b9a9e89b294b26982239"
+    "version": "2.0.0",
+    "hash": "sha256:d1da632549d967615fcfa5b85a1d5ab3caec2a4f84344009497419cb62819e7e"
   }
 }

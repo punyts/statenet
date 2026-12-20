@@ -33,134 +33,156 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.reactions.rx101.title",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Conditions",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.reactions.rx101",
-                "items": {
-                  "scheme": {
-                    "_term": "Scheme",
-                    "field": "scheme"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "planned": {
-                        "_label": "Planned"
-                      },
-                      "running": {
-                        "_label": "Running"
-                      },
-                      "workup": {
-                        "_label": "Work-up"
-                      },
-                      "completed": {
-                        "_label": "Completed"
-                      },
-                      "failed": {
-                        "_label": "Failed"
-                      }
-                    }
-                  },
-                  "chemistName": {
-                    "_term": "Chemist",
-                    "field": "chemistName"
-                  },
-                  "notebookPage": {
-                    "_term": "Page",
-                    "field": "notebookPage"
-                  },
-                  "conditions": {
-                    "_term": "Conditions",
-                    "field": "conditions"
-                  },
-                  "atmosphere": {
-                    "_term": "Atmosphere",
-                    "field": "atmosphere"
-                  },
-                  "durationHours": {
-                    "_term": "Duration (h)",
-                    "field": "durationHours",
-                    "format": "number"
-                  },
-                  "yieldPercent": {
-                    "_term": "Yield",
-                    "field": "yieldPercent",
-                    "format": "percent"
-                  }
-                }
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.reactions.rx101.title"
           },
-          "components": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Components",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.reactionComponents",
-                "columns": {
-                  "name": {
-                    "_title": "Substance",
-                    "field": "name",
-                    "minWidth": "7.5rem"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Conditions"
                   },
-                  "role": {
-                    "_title": "Role",
-                    "field": "role",
-                    "options": {
-                      "reactant": {
-                        "_label": "Reactant"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.reactions.rx101",
+                    "items": {
+                      "scheme": {
+                        "_term": "Scheme",
+                        "field": "scheme"
                       },
-                      "reagent": {
-                        "_label": "Reagent"
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "planned": {
+                            "_label": "Planned"
+                          },
+                          "running": {
+                            "_label": "Running"
+                          },
+                          "workup": {
+                            "_label": "Work-up"
+                          },
+                          "completed": {
+                            "_label": "Completed"
+                          },
+                          "failed": {
+                            "_label": "Failed"
+                          }
+                        }
                       },
-                      "catalyst": {
-                        "_label": "Catalyst"
+                      "chemistName": {
+                        "_term": "Chemist",
+                        "field": "chemistName"
                       },
-                      "solvent": {
-                        "_label": "Solvent"
+                      "notebookPage": {
+                        "_term": "Page",
+                        "field": "notebookPage"
                       },
-                      "product": {
-                        "_label": "Product"
+                      "conditions": {
+                        "_term": "Conditions",
+                        "field": "conditions"
+                      },
+                      "atmosphere": {
+                        "_term": "Atmosphere",
+                        "field": "atmosphere"
+                      },
+                      "durationHours": {
+                        "_term": "Duration (h)",
+                        "field": "durationHours",
+                        "format": "number"
+                      },
+                      "yieldPercent": {
+                        "_term": "Yield",
+                        "field": "yieldPercent",
+                        "format": "percent"
                       }
                     }
-                  },
-                  "millimoles": {
-                    "_title": "mmol",
-                    "field": "millimoles",
-                    "align": "end"
-                  },
-                  "equivalents": {
-                    "_title": "Equiv.",
-                    "field": "equivalents",
-                    "align": "end",
-                    "hideBelow": "sm"
                   }
+                }
+              },
+              "components": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
                 },
-                "groupBy": "role",
-                "where": {
-                  "reaction": "rx101"
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Components"
+                  },
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.reactionComponents",
+                    "columns": {
+                      "name": {
+                        "_title": "Substance",
+                        "field": "name",
+                        "minWidth": "7.5rem"
+                      },
+                      "role": {
+                        "_title": "Role",
+                        "field": "role",
+                        "options": {
+                          "reactant": {
+                            "_label": "Reactant"
+                          },
+                          "reagent": {
+                            "_label": "Reagent"
+                          },
+                          "catalyst": {
+                            "_label": "Catalyst"
+                          },
+                          "solvent": {
+                            "_label": "Solvent"
+                          },
+                          "product": {
+                            "_label": "Product"
+                          }
+                        }
+                      },
+                      "millimoles": {
+                        "_title": "mmol",
+                        "field": "millimoles",
+                        "align": "end"
+                      },
+                      "equivalents": {
+                        "_title": "Equiv.",
+                        "field": "equivalents",
+                        "align": "end",
+                        "hideBelow": "sm"
+                      }
+                    },
+                    "groupBy": "role",
+                    "where": {
+                      "reaction": "rx101"
+                    }
+                  }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -168,7 +190,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:a71db8516d18ba48cf6e8546f30fb412b10dfa787e3bbebf6cc59259e6579546"
+    "version": "3.0.0",
+    "hash": "sha256:d2da41cdf4cba2c801bbda665c8431a379b38de4708d8280c43c7d12438a71a1"
   }
 }

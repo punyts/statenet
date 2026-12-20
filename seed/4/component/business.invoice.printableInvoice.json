@@ -13,8 +13,12 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.invoices.inv1042.number",
     "children": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.invoices.inv1042.number"
+      },
       "head": {
         "component": "panel",
         "padding": "none",
@@ -28,8 +32,12 @@
           "to": {
             "component": "panel",
             "bordered": true,
-            "_title": "Bill to",
             "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Bill to"
+              },
               "terms": {
                 "component": "descriptionList",
                 "<-record": "$.data.invoices.inv1042",
@@ -53,8 +61,12 @@
           "due": {
             "component": "panel",
             "bordered": true,
-            "_title": "Amount due",
             "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Amount due"
+              },
               "total": {
                 "component": "stat",
                 "_label": "Balance",
@@ -87,8 +99,12 @@
       "lines": {
         "component": "panel",
         "bordered": true,
-        "_title": "Lines",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Lines"
+          },
           "table": {
             "component": "table",
             "stackBelow": "sm",
@@ -169,7 +185,7 @@
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:b7499389d3b6187ac9b47bca93b99b6e144edf2186e4bda3968597d0dda7055c"
+    "version": "2.0.0",
+    "hash": "sha256:16eaed476d39738801765405dd4a63eea1613df9e781be5d47f3bea80829fed9"
   }
 }

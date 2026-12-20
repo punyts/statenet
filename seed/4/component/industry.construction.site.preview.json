@@ -33,128 +33,146 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.jobSites.harbor.name",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.jobSites.harbor.name"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Site",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.jobSites.harbor",
-                "items": {
-                  "number": {
-                    "_term": "Job",
-                    "field": "number"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Site"
                   },
-                  "address": {
-                    "_term": "Address",
-                    "field": "address"
-                  },
-                  "ownerName": {
-                    "_term": "Owner",
-                    "field": "ownerName"
-                  },
-                  "superintendent": {
-                    "_term": "Superintendent",
-                    "field": "superintendent"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "planned": {
-                        "_label": "Planned"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.jobSites.harbor",
+                    "items": {
+                      "number": {
+                        "_term": "Job",
+                        "field": "number"
                       },
-                      "active": {
-                        "_label": "Active"
+                      "address": {
+                        "_term": "Address",
+                        "field": "address"
                       },
-                      "onHold": {
-                        "_label": "On hold"
+                      "ownerName": {
+                        "_term": "Owner",
+                        "field": "ownerName"
                       },
-                      "closed": {
-                        "_label": "Closed"
+                      "superintendent": {
+                        "_term": "Superintendent",
+                        "field": "superintendent"
+                      },
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "planned": {
+                            "_label": "Planned"
+                          },
+                          "active": {
+                            "_label": "Active"
+                          },
+                          "onHold": {
+                            "_label": "On hold"
+                          },
+                          "closed": {
+                            "_label": "Closed"
+                          }
+                        }
+                      },
+                      "startDate": {
+                        "_term": "Starts",
+                        "field": "startDate"
+                      },
+                      "endDate": {
+                        "_term": "Ends",
+                        "field": "endDate"
+                      },
+                      "contractValue": {
+                        "_term": "Contract",
+                        "field": "contractValue",
+                        "format": "currency"
                       }
                     }
-                  },
-                  "startDate": {
-                    "_term": "Starts",
-                    "field": "startDate"
-                  },
-                  "endDate": {
-                    "_term": "Ends",
-                    "field": "endDate"
-                  },
-                  "contractValue": {
-                    "_term": "Contract",
-                    "field": "contractValue",
-                    "format": "currency"
                   }
                 }
-              }
-            }
-          },
-          "tabs": {
-            "component": "tabs",
-            "placement": {
-              "span": 2
-            },
-            "active": "logs",
-            "children": {
-              "logs": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.dailyLogs",
-                "columns": {
-                  "date": {
-                    "_title": "Date",
-                    "field": "date",
-                    "minWidth": "7.5rem"
-                  },
-                  "weather": {
-                    "_title": "Weather",
-                    "field": "weather",
-                    "options": {
-                      "clear": {
-                        "_label": "Clear"
-                      },
-                      "cloudy": {
-                        "_label": "Cloudy"
-                      },
-                      "rain": {
-                        "_label": "Rain"
-                      },
-                      "snow": {
-                        "_label": "Snow"
-                      },
-                      "wind": {
-                        "_label": "High wind"
-                      }
-                    }
-                  },
-                  "crewCount": {
-                    "_title": "Crew",
-                    "field": "crewCount",
-                    "align": "end"
-                  },
-                  "workDone": {
-                    "_title": "Work done",
-                    "field": "workDone",
-                    "hideBelow": "sm"
-                  }
-                },
-                "where": {
-                  "site": "harbor"
-                },
+              },
+              "tabs": {
+                "component": "tabs",
                 "placement": {
-                  "_tab": "Daily logs"
+                  "span": 2
+                },
+                "active": "logs",
+                "children": {
+                  "logs": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.dailyLogs",
+                    "columns": {
+                      "date": {
+                        "_title": "Date",
+                        "field": "date",
+                        "minWidth": "7.5rem"
+                      },
+                      "weather": {
+                        "_title": "Weather",
+                        "field": "weather",
+                        "options": {
+                          "clear": {
+                            "_label": "Clear"
+                          },
+                          "cloudy": {
+                            "_label": "Cloudy"
+                          },
+                          "rain": {
+                            "_label": "Rain"
+                          },
+                          "snow": {
+                            "_label": "Snow"
+                          },
+                          "wind": {
+                            "_label": "High wind"
+                          }
+                        }
+                      },
+                      "crewCount": {
+                        "_title": "Crew",
+                        "field": "crewCount",
+                        "align": "end"
+                      },
+                      "workDone": {
+                        "_title": "Work done",
+                        "field": "workDone",
+                        "hideBelow": "sm"
+                      }
+                    },
+                    "where": {
+                      "site": "harbor"
+                    },
+                    "placement": {
+                      "_tab": "Daily logs"
+                    }
+                  }
                 }
               }
             }
@@ -166,103 +184,125 @@
       "title": "Write the day’s log: weather, crew, hours, work done and delays",
       "root": {
         "component": "panel",
-        "_title": "Daily log",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "form": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Daily log"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Today",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
               "form": {
-                "component": "form",
-                "layout": {
-                  "type": "grid",
-                  "cols": 2,
-                  "collapseBelow": "sm",
-                  "gap": "md"
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
                 },
                 "children": {
-                  "date": {
-                    "component": "dateField",
-                    "_label": "Date",
-                    "<-value": "$.data.dailyLogs.dl3"
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Today"
                   },
-                  "weather": {
-                    "component": "selectField",
-                    "_label": "Weather",
-                    "options": {
-                      "clear": {
-                        "_label": "Clear"
+                  "form": {
+                    "component": "form",
+                    "layout": {
+                      "type": "grid",
+                      "cols": 2,
+                      "collapseBelow": "sm",
+                      "gap": "md"
+                    },
+                    "children": {
+                      "date": {
+                        "component": "dateField",
+                        "_label": "Date",
+                        "<-value": "$.data.dailyLogs.dl3"
                       },
-                      "cloudy": {
-                        "_label": "Cloudy"
+                      "weather": {
+                        "component": "selectField",
+                        "_label": "Weather",
+                        "options": {
+                          "clear": {
+                            "_label": "Clear"
+                          },
+                          "cloudy": {
+                            "_label": "Cloudy"
+                          },
+                          "rain": {
+                            "_label": "Rain"
+                          },
+                          "snow": {
+                            "_label": "Snow"
+                          },
+                          "wind": {
+                            "_label": "High wind"
+                          }
+                        },
+                        "<-value": "$.data.dailyLogs.dl3.weather"
                       },
-                      "rain": {
-                        "_label": "Rain"
+                      "crew": {
+                        "component": "numberField",
+                        "_label": "Crew",
+                        "<-value": "$.data.dailyLogs.dl3.crewCount"
                       },
-                      "snow": {
-                        "_label": "Snow"
+                      "hours": {
+                        "component": "numberField",
+                        "_label": "Hours worked",
+                        "<-value": "$.data.dailyLogs.dl3.hoursWorked"
                       },
-                      "wind": {
-                        "_label": "High wind"
+                      "work": {
+                        "component": "textareaField",
+                        "placement": {
+                          "span": 2
+                        },
+                        "_label": "Work done",
+                        "rows": 3,
+                        "<-value": "$.data.dailyLogs.dl3.workDone"
+                      },
+                      "delays": {
+                        "component": "textareaField",
+                        "placement": {
+                          "span": 2
+                        },
+                        "_label": "Delays",
+                        "rows": 2,
+                        "<-value": "$.data.dailyLogs.dl3.delays"
                       }
-                    },
-                    "<-value": "$.data.dailyLogs.dl3.weather"
-                  },
-                  "crew": {
-                    "component": "numberField",
-                    "_label": "Crew",
-                    "<-value": "$.data.dailyLogs.dl3.crewCount"
-                  },
-                  "hours": {
-                    "component": "numberField",
-                    "_label": "Hours worked",
-                    "<-value": "$.data.dailyLogs.dl3.hoursWorked"
-                  },
-                  "work": {
-                    "component": "textareaField",
-                    "placement": {
-                      "span": 2
-                    },
-                    "_label": "Work done",
-                    "rows": 3,
-                    "<-value": "$.data.dailyLogs.dl3.workDone"
-                  },
-                  "delays": {
-                    "component": "textareaField",
-                    "placement": {
-                      "span": 2
-                    },
-                    "_label": "Delays",
-                    "rows": 2,
-                    "<-value": "$.data.dailyLogs.dl3.delays"
+                    }
                   }
                 }
-              }
-            },
-            "placement": {
-              "span": 2
-            }
-          },
-          "recent": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Recent days",
-            "children": {
-              "list": {
-                "component": "list",
-                "divided": true,
-                "<-items": "$.data.dailyLogs",
-                "row": {
-                  "component": "text",
-                  "<-_text": "$row.date",
-                  "truncate": 1
+              },
+              "recent": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Recent days"
+                  },
+                  "list": {
+                    "component": "list",
+                    "divided": true,
+                    "<-items": "$.data.dailyLogs",
+                    "row": {
+                      "component": "text",
+                      "<-_text": "$row.date",
+                      "truncate": 1
+                    }
+                  }
                 }
               }
             }
@@ -272,7 +312,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:39ccee46b1516c12e684de4a092842ff47ef19feef6920b67c8392e356c1bb76"
+    "version": "3.0.0",
+    "hash": "sha256:5e744e8ebee82f964fd56812df19c6ddb2c7ef4f8709bc49ac5d7d9d9d5154b3"
   }
 }

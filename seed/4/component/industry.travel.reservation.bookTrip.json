@@ -13,103 +13,117 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Book a trip",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "steps": {
-        "component": "stepper",
-        "orientation": "vertical",
-        "active": "passengers",
-        "completed": [
-          "search",
-          "fare"
-        ],
-        "steps": {
-          "search": {
-            "_label": "Search"
-          },
-          "fare": {
-            "_label": "Fare"
-          },
-          "passengers": {
-            "_label": "Passengers"
-          },
-          "pay": {
-            "_label": "Payment"
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Book a trip"
       },
-      "form": {
-        "component": "form",
-        "placement": {
-          "span": 2
-        },
+      "body": {
+        "component": "panel",
+        "padding": "none",
         "layout": {
           "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
-          "gap": "md"
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
         },
         "children": {
-          "givenName": {
-            "component": "textField",
-            "_label": "Given name",
-            "required": true
-          },
-          "familyName": {
-            "component": "textField",
-            "_label": "Family name",
-            "required": true
-          },
-          "birthDate": {
-            "component": "dateField",
-            "_label": "Birth date"
-          },
-          "type": {
-            "component": "selectField",
-            "_label": "Type",
-            "value": "adult",
-            "options": {
-              "adult": {
-                "_label": "Adult"
+          "steps": {
+            "component": "stepper",
+            "orientation": "vertical",
+            "active": "passengers",
+            "completed": [
+              "search",
+              "fare"
+            ],
+            "steps": {
+              "search": {
+                "_label": "Search"
               },
-              "child": {
-                "_label": "Child"
+              "fare": {
+                "_label": "Fare"
               },
-              "infant": {
-                "_label": "Infant"
+              "passengers": {
+                "_label": "Passengers"
+              },
+              "pay": {
+                "_label": "Payment"
               }
             }
           },
-          "document": {
-            "component": "textField",
+          "form": {
+            "component": "form",
             "placement": {
               "span": 2
             },
-            "_label": "Passport or ID number"
-          }
-        },
-        "actions": {
-          "component": "toolbar",
-          "align": "end",
-          "children": {
-            "cancel": {
-              "component": "button",
-              "variant": "ghost",
-              "_title": "Cancel"
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
             },
-            "ok": {
-              "component": "button",
-              "_title": "Continue",
-              "on": {
-                "press": {
-                  "command": "submit",
-                  "target": "$parent"
+            "children": {
+              "givenName": {
+                "component": "textField",
+                "_label": "Given name",
+                "required": true
+              },
+              "familyName": {
+                "component": "textField",
+                "_label": "Family name",
+                "required": true
+              },
+              "birthDate": {
+                "component": "dateField",
+                "_label": "Birth date"
+              },
+              "type": {
+                "component": "selectField",
+                "_label": "Type",
+                "value": "adult",
+                "options": {
+                  "adult": {
+                    "_label": "Adult"
+                  },
+                  "child": {
+                    "_label": "Child"
+                  },
+                  "infant": {
+                    "_label": "Infant"
+                  }
+                }
+              },
+              "document": {
+                "component": "textField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Passport or ID number"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Continue",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
                 }
               }
             }
@@ -120,7 +134,7 @@
   },
   "slots": {
     "fields": {
-      "path": "children.form.children",
+      "path": "children.body.children.form.children",
       "description": "The fields of the current step"
     }
   },
@@ -129,13 +143,13 @@
       "type": "string",
       "default": "Book a trip",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:8e7f5736c459bdc69a8110b7350fd394f0e5f3676767eca3a4c8c9d19f6783b2"
+    "version": "2.0.0",
+    "hash": "sha256:194a89a904405e9143a00c61a79f8f4a68dd6d586dc209a47924657d5f1cd10b"
   }
 }

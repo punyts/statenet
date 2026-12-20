@@ -13,8 +13,12 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Checkout",
     "children": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Checkout"
+      },
       "steps": {
         "component": "stepper",
         "active": "bag",
@@ -40,6 +44,35 @@
               "_tab": "Bag"
             },
             "children": {
+              "header": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {
+                  "actions": {
+                    "component": "button",
+                    "_title": "Check out",
+                    "on": {
+                      "press": [
+                        {
+                          "command": "complete",
+                          "target": "#steps",
+                          "value": "bag"
+                        },
+                        {
+                          "command": "set",
+                          "target": "#steps.active",
+                          "value": "details"
+                        },
+                        {
+                          "command": "select",
+                          "target": "#pages",
+                          "value": "details"
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
               "lines": {
                 "component": "recordList",
                 "<-records": "$.data.bag",
@@ -50,8 +83,12 @@
               },
               "suggestions": {
                 "component": "panel",
-                "_title": "You may also like",
                 "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "You may also like"
+                  },
                   "products": {
                     "component": "recordList",
                     "<-records": "$.data.products",
@@ -61,29 +98,6 @@
                     }
                   }
                 }
-              }
-            },
-            "actions": {
-              "component": "button",
-              "_title": "Check out",
-              "on": {
-                "press": [
-                  {
-                    "command": "complete",
-                    "target": "#steps",
-                    "value": "bag"
-                  },
-                  {
-                    "command": "set",
-                    "target": "#steps.active",
-                    "value": "details"
-                  },
-                  {
-                    "command": "select",
-                    "target": "#pages",
-                    "value": "details"
-                  }
-                ]
               }
             }
           },
@@ -244,7 +258,7 @@
       "type": "string",
       "default": "Checkout",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading of the checkout"
     },
@@ -266,7 +280,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:57b7a79cca584c85fc309af3f3d9da4fdf90900aaa6daaad5e3c2c22b5b2b295"
+    "version": "2.0.0",
+    "hash": "sha256:a65362a652dcba7a2a609fb883bf9719830dbe1534781b00032241cb368b43d8"
   }
 }

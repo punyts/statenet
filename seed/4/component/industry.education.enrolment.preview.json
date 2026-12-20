@@ -33,8 +33,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Enrolments",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Enrolments"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -113,116 +117,138 @@
       "title": "A class’s register for a day: each student marked in place",
       "root": {
         "component": "panel",
-        "_title": "Attendance",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "day": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Attendance"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Class",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "form": {
-                "component": "form",
+              "day": {
+                "component": "panel",
+                "bordered": true,
                 "children": {
-                  "section": {
-                    "component": "selectField",
-                    "_label": "Section",
-                    "value": "algebraA",
-                    "options": {
-                      "algebraA": {
-                        "_label": "MA-101-A Algebra I"
-                      },
-                      "biologyB": {
-                        "_label": "SC-110-B Biology"
-                      }
-                    }
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Class"
                   },
-                  "date": {
-                    "component": "dateField",
-                    "_label": "Date",
-                    "value": "2026-12-03"
-                  }
-                },
-                "actions": {
-                  "component": "toolbar",
-                  "align": "end",
-                  "children": {
-                    "cancel": {
-                      "component": "button",
-                      "variant": "ghost",
-                      "_title": "Cancel"
+                  "form": {
+                    "component": "form",
+                    "children": {
+                      "section": {
+                        "component": "selectField",
+                        "_label": "Section",
+                        "value": "algebraA",
+                        "options": {
+                          "algebraA": {
+                            "_label": "MA-101-A Algebra I"
+                          },
+                          "biologyB": {
+                            "_label": "SC-110-B Biology"
+                          }
+                        }
+                      },
+                      "date": {
+                        "component": "dateField",
+                        "_label": "Date",
+                        "value": "2026-12-03"
+                      }
                     },
-                    "ok": {
-                      "component": "button",
-                      "_title": "Save register",
-                      "on": {
-                        "press": {
-                          "command": "submit",
-                          "target": "$parent"
+                    "actions": {
+                      "component": "toolbar",
+                      "align": "end",
+                      "children": {
+                        "cancel": {
+                          "component": "button",
+                          "variant": "ghost",
+                          "_title": "Cancel"
+                        },
+                        "ok": {
+                          "component": "button",
+                          "_title": "Save register",
+                          "on": {
+                            "press": {
+                              "command": "submit",
+                              "target": "$parent"
+                            }
+                          }
                         }
                       }
                     }
                   }
                 }
-              }
-            }
-          },
-          "register": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Register",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.attendance",
-                "columns": {
-                  "studentName": {
-                    "_title": "Student",
-                    "field": "studentName",
-                    "minWidth": "7.5rem"
+              },
+              "register": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
+                },
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Register"
                   },
-                  "code": {
-                    "_title": "Attendance",
-                    "field": "code",
-                    "edit": "select",
-                    "options": {
-                      "present": {
-                        "_label": "Present"
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.attendance",
+                    "columns": {
+                      "studentName": {
+                        "_title": "Student",
+                        "field": "studentName",
+                        "minWidth": "7.5rem"
                       },
-                      "absent": {
-                        "_label": "Absent"
+                      "code": {
+                        "_title": "Attendance",
+                        "field": "code",
+                        "edit": "select",
+                        "options": {
+                          "present": {
+                            "_label": "Present"
+                          },
+                          "absent": {
+                            "_label": "Absent"
+                          },
+                          "tardy": {
+                            "_label": "Late"
+                          },
+                          "excused": {
+                            "_label": "Excused"
+                          }
+                        },
+                        "width": "140px"
                       },
-                      "tardy": {
-                        "_label": "Late"
+                      "minutesLate": {
+                        "_title": "Minutes late",
+                        "field": "minutesLate",
+                        "edit": "number",
+                        "align": "end"
                       },
-                      "excused": {
-                        "_label": "Excused"
+                      "date": {
+                        "_title": "Date",
+                        "field": "date",
+                        "hideBelow": "sm"
                       }
-                    },
-                    "width": "140px"
-                  },
-                  "minutesLate": {
-                    "_title": "Minutes late",
-                    "field": "minutesLate",
-                    "edit": "number",
-                    "align": "end"
-                  },
-                  "date": {
-                    "_title": "Date",
-                    "field": "date",
-                    "hideBelow": "sm"
+                    }
                   }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -230,7 +256,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:8435fd23209ac7f745fbeecade70d746b0bd1335afde580dace54904ad56aac0"
+    "version": "3.0.0",
+    "hash": "sha256:21ff98dd8be4254f2d9fdac5e09854627c05ae8d73c6e525db4fe3d2ea5f2fc5"
   }
 }

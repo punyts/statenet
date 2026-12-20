@@ -13,93 +13,115 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.shipments.sh1.number",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "steps": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Tracking",
-        "children": {
-          "timeline": {
-            "component": "timeline",
-            "_label": "Tracking",
-            "entries": {
-              "picked": {
-                "title": "Picked",
-                "time": "Nov 25, 10:10",
-                "icon": "check"
-              },
-              "shipped": {
-                "title": "Shipped",
-                "time": "Nov 26, 08:45",
-                "text": "Left the Newark warehouse.",
-                "icon": "check"
-              },
-              "hub": {
-                "title": "At the hub",
-                "time": "Nov 27, 22:13",
-                "text": "Secaucus, NJ"
-              },
-              "out": {
-                "title": "Out for delivery",
-                "time": "Expected Dec 1",
-                "tone": "accent"
-              }
-            }
-          }
-        },
-        "placement": {
-          "span": 2
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.shipments.sh1.number"
       },
-      "details": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Shipment",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.shipments.sh1",
-            "items": {
-              "carrier": {
-                "_term": "Carrier",
-                "field": "carrier"
+          "steps": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
+            },
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Tracking"
               },
-              "tracking": {
-                "_term": "Tracking",
-                "field": "tracking"
-              },
-              "method": {
-                "_term": "Method",
-                "field": "method",
-                "options": {
-                  "ground": {
-                    "_label": "Ground"
+              "timeline": {
+                "component": "timeline",
+                "_label": "Tracking",
+                "entries": {
+                  "picked": {
+                    "title": "Picked",
+                    "time": "Nov 25, 10:10",
+                    "icon": "check"
                   },
-                  "express": {
-                    "_label": "Express"
+                  "shipped": {
+                    "title": "Shipped",
+                    "time": "Nov 26, 08:45",
+                    "text": "Left the Newark warehouse.",
+                    "icon": "check"
                   },
-                  "freight": {
-                    "_label": "Freight"
+                  "hub": {
+                    "title": "At the hub",
+                    "time": "Nov 27, 22:13",
+                    "text": "Secaucus, NJ"
                   },
-                  "pickup": {
-                    "_label": "Pickup"
+                  "out": {
+                    "title": "Out for delivery",
+                    "time": "Expected Dec 1",
+                    "tone": "accent"
                   }
                 }
+              }
+            }
+          },
+          "details": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Shipment"
               },
-              "eta": {
-                "_term": "Expected",
-                "field": "eta"
-              },
-              "destination": {
-                "_term": "Ship to",
-                "field": "destination"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.shipments.sh1",
+                "items": {
+                  "carrier": {
+                    "_term": "Carrier",
+                    "field": "carrier"
+                  },
+                  "tracking": {
+                    "_term": "Tracking",
+                    "field": "tracking"
+                  },
+                  "method": {
+                    "_term": "Method",
+                    "field": "method",
+                    "options": {
+                      "ground": {
+                        "_label": "Ground"
+                      },
+                      "express": {
+                        "_label": "Express"
+                      },
+                      "freight": {
+                        "_label": "Freight"
+                      },
+                      "pickup": {
+                        "_label": "Pickup"
+                      }
+                    }
+                  },
+                  "eta": {
+                    "_term": "Expected",
+                    "field": "eta"
+                  },
+                  "destination": {
+                    "_term": "Ship to",
+                    "field": "destination"
+                  }
+                }
               }
             }
           }
@@ -113,13 +135,13 @@
       "type": "path",
       "default": "$.data.shipments.sh1",
       "paths": [
-        "children.details.children.terms.<-record"
+        "children.body.children.details.children.terms.<-record"
       ],
       "description": "The shipment tracked"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:5e01cfc1e8471ca3c72380d8af3378014cb7b0009b95a143bfa96b1ae607dea4"
+    "version": "2.0.0",
+    "hash": "sha256:a99a837e5dc61b95df1c06e832f5d3797880a6d79da6494203f767f1e4c917ff"
   }
 }

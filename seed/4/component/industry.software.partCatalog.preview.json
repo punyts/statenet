@@ -39,8 +39,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Your apps",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Your apps"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -101,8 +105,12 @@
       "title": "Public parts as cards with their kind, installs and rating",
       "root": {
         "component": "panel",
-        "_title": "Gallery",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Gallery"
+          },
           "kinds": {
             "component": "segmented",
             "_label": "Kind",
@@ -194,139 +202,157 @@
       "title": "One part: its summary and address beside its versions and ratings",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.listings.tideStore.title",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.listings.tideStore.title"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "About",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "text": {
-                "component": "text",
-                "<-_text": "$.data.listings.tideStore.summary"
-              },
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.listings.tideStore",
-                "items": {
-                  "address": {
-                    "_term": "Address",
-                    "field": "address"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "About"
                   },
-                  "version": {
-                    "_term": "Version",
-                    "field": "version"
+                  "text": {
+                    "component": "text",
+                    "<-_text": "$.data.listings.tideStore.summary"
                   },
-                  "ownerName": {
-                    "_term": "Owner",
-                    "field": "ownerName"
-                  },
-                  "visibility": {
-                    "_term": "Visibility",
-                    "field": "visibility",
-                    "options": {
-                      "private": {
-                        "_label": "Private"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.listings.tideStore",
+                    "items": {
+                      "address": {
+                        "_term": "Address",
+                        "field": "address"
                       },
-                      "org": {
-                        "_label": "Organization"
+                      "version": {
+                        "_term": "Version",
+                        "field": "version"
                       },
-                      "public": {
-                        "_label": "Public"
+                      "ownerName": {
+                        "_term": "Owner",
+                        "field": "ownerName"
+                      },
+                      "visibility": {
+                        "_term": "Visibility",
+                        "field": "visibility",
+                        "options": {
+                          "private": {
+                            "_label": "Private"
+                          },
+                          "org": {
+                            "_label": "Organization"
+                          },
+                          "public": {
+                            "_label": "Public"
+                          }
+                        }
+                      },
+                      "installs": {
+                        "_term": "Installs",
+                        "field": "installs",
+                        "format": "number"
                       }
                     }
                   },
-                  "installs": {
-                    "_term": "Installs",
-                    "field": "installs",
-                    "format": "number"
+                  "actions": {
+                    "component": "toolbar",
+                    "align": "end",
+                    "children": {
+                      "copy": {
+                        "component": "button",
+                        "variant": "soft",
+                        "_title": "Copy"
+                      },
+                      "link": {
+                        "component": "button",
+                        "icon": "plus",
+                        "_title": "Install"
+                      }
+                    }
                   }
                 }
               },
-              "actions": {
-                "component": "toolbar",
-                "align": "end",
+              "tabs": {
+                "component": "tabs",
+                "placement": {
+                  "span": 2
+                },
+                "active": "versions",
                 "children": {
-                  "copy": {
-                    "component": "button",
-                    "variant": "soft",
-                    "_title": "Copy"
+                  "versions": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.listingVersions",
+                    "columns": {
+                      "version": {
+                        "_title": "Version",
+                        "field": "version",
+                        "minWidth": "7.5rem"
+                      },
+                      "releasedOn": {
+                        "_title": "Released",
+                        "field": "releasedOn"
+                      },
+                      "notes": {
+                        "_title": "Notes",
+                        "field": "notes",
+                        "hideBelow": "sm"
+                      }
+                    },
+                    "where": {
+                      "listing": "tideStore"
+                    },
+                    "placement": {
+                      "_tab": "Versions"
+                    }
                   },
-                  "link": {
-                    "component": "button",
-                    "icon": "plus",
-                    "_title": "Install"
+                  "ratings": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.ratings",
+                    "columns": {
+                      "by": {
+                        "_title": "By",
+                        "field": "by",
+                        "minWidth": "7.5rem"
+                      },
+                      "stars": {
+                        "_title": "Stars",
+                        "field": "stars",
+                        "align": "end"
+                      },
+                      "comment": {
+                        "_title": "Comment",
+                        "field": "comment",
+                        "hideBelow": "sm"
+                      }
+                    },
+                    "where": {
+                      "listing": "tideStore"
+                    },
+                    "placement": {
+                      "_tab": "Ratings"
+                    }
                   }
-                }
-              }
-            }
-          },
-          "tabs": {
-            "component": "tabs",
-            "placement": {
-              "span": 2
-            },
-            "active": "versions",
-            "children": {
-              "versions": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.listingVersions",
-                "columns": {
-                  "version": {
-                    "_title": "Version",
-                    "field": "version",
-                    "minWidth": "7.5rem"
-                  },
-                  "releasedOn": {
-                    "_title": "Released",
-                    "field": "releasedOn"
-                  },
-                  "notes": {
-                    "_title": "Notes",
-                    "field": "notes",
-                    "hideBelow": "sm"
-                  }
-                },
-                "where": {
-                  "listing": "tideStore"
-                },
-                "placement": {
-                  "_tab": "Versions"
-                }
-              },
-              "ratings": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.ratings",
-                "columns": {
-                  "by": {
-                    "_title": "By",
-                    "field": "by",
-                    "minWidth": "7.5rem"
-                  },
-                  "stars": {
-                    "_title": "Stars",
-                    "field": "stars",
-                    "align": "end"
-                  },
-                  "comment": {
-                    "_title": "Comment",
-                    "field": "comment",
-                    "hideBelow": "sm"
-                  }
-                },
-                "where": {
-                  "listing": "tideStore"
-                },
-                "placement": {
-                  "_tab": "Ratings"
                 }
               }
             }
@@ -336,7 +362,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:250d74a75906c7d8b104c1844caf30eb3cb3a825cf39b007ba12166407ed80cd"
+    "version": "3.0.0",
+    "hash": "sha256:c4186557ce100ccc128614a9bed4565cc9ef91d17012c55f837354c0040f72cb"
   }
 }

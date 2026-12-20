@@ -33,8 +33,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Benzyl alcohol, 1H NMR",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Benzyl alcohol, 1H NMR"
+          },
           "totals": {
             "component": "panel",
             "padding": "none",
@@ -131,119 +135,141 @@
       "title": "A spectrum: how it was acquired beside its peak list",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.spectra.hnmr.title",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Acquisition",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.spectra.hnmr",
-                "items": {
-                  "technique": {
-                    "_term": "Technique",
-                    "field": "technique",
-                    "options": {
-                      "nmrProton": {
-                        "_label": "1H NMR"
-                      },
-                      "nmrCarbon": {
-                        "_label": "13C NMR"
-                      },
-                      "ir": {
-                        "_label": "IR"
-                      },
-                      "massSpec": {
-                        "_label": "Mass spectrometry"
-                      },
-                      "uvVis": {
-                        "_label": "UV-Vis"
-                      },
-                      "raman": {
-                        "_label": "Raman"
-                      }
-                    }
-                  },
-                  "solvent": {
-                    "_term": "Solvent",
-                    "field": "solvent"
-                  },
-                  "frequencyMHz": {
-                    "_term": "Frequency (MHz)",
-                    "field": "frequencyMHz",
-                    "format": "number"
-                  },
-                  "operator": {
-                    "_term": "Operator",
-                    "field": "operator"
-                  },
-                  "acquiredAt": {
-                    "_term": "Acquired",
-                    "field": "acquiredAt"
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "acquired": {
-                        "_label": "Acquired"
-                      },
-                      "processed": {
-                        "_label": "Processed"
-                      },
-                      "assigned": {
-                        "_label": "Assigned"
-                      },
-                      "archived": {
-                        "_label": "Archived"
-                      }
-                    }
-                  }
-                }
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.spectra.hnmr.title"
           },
-          "peaks": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Peaks",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.peaks",
-                "columns": {
-                  "position": {
-                    "_title": "Position",
-                    "field": "position",
-                    "minWidth": "7.5rem",
-                    "align": "end"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Acquisition"
                   },
-                  "intensity": {
-                    "_title": "Intensity",
-                    "field": "intensity",
-                    "align": "end"
-                  },
-                  "assignment": {
-                    "_title": "Assignment",
-                    "field": "assignment"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.spectra.hnmr",
+                    "items": {
+                      "technique": {
+                        "_term": "Technique",
+                        "field": "technique",
+                        "options": {
+                          "nmrProton": {
+                            "_label": "1H NMR"
+                          },
+                          "nmrCarbon": {
+                            "_label": "13C NMR"
+                          },
+                          "ir": {
+                            "_label": "IR"
+                          },
+                          "massSpec": {
+                            "_label": "Mass spectrometry"
+                          },
+                          "uvVis": {
+                            "_label": "UV-Vis"
+                          },
+                          "raman": {
+                            "_label": "Raman"
+                          }
+                        }
+                      },
+                      "solvent": {
+                        "_term": "Solvent",
+                        "field": "solvent"
+                      },
+                      "frequencyMHz": {
+                        "_term": "Frequency (MHz)",
+                        "field": "frequencyMHz",
+                        "format": "number"
+                      },
+                      "operator": {
+                        "_term": "Operator",
+                        "field": "operator"
+                      },
+                      "acquiredAt": {
+                        "_term": "Acquired",
+                        "field": "acquiredAt"
+                      },
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "acquired": {
+                            "_label": "Acquired"
+                          },
+                          "processed": {
+                            "_label": "Processed"
+                          },
+                          "assigned": {
+                            "_label": "Assigned"
+                          },
+                          "archived": {
+                            "_label": "Archived"
+                          }
+                        }
+                      }
+                    }
                   }
+                }
+              },
+              "peaks": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
                 },
-                "where": {
-                  "spectrum": "hnmr"
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Peaks"
+                  },
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.peaks",
+                    "columns": {
+                      "position": {
+                        "_title": "Position",
+                        "field": "position",
+                        "minWidth": "7.5rem",
+                        "align": "end"
+                      },
+                      "intensity": {
+                        "_title": "Intensity",
+                        "field": "intensity",
+                        "align": "end"
+                      },
+                      "assignment": {
+                        "_title": "Assignment",
+                        "field": "assignment"
+                      }
+                    },
+                    "where": {
+                      "spectrum": "hnmr"
+                    }
+                  }
                 }
               }
-            },
-            "placement": {
-              "span": 2
             }
           }
         }
@@ -251,7 +277,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:508aaf2649dd24f8d8d2a8e89e8c867f114c919515caeb24d746ddcc202b22c7"
+    "version": "3.0.0",
+    "hash": "sha256:9d45ca2ad768994f843e47c4fd29af132aa41b71745b8ccb6aa9c0252af53f13"
   }
 }

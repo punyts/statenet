@@ -13,96 +13,110 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Checkout",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "steps": {
-        "component": "stepper",
-        "orientation": "vertical",
-        "active": "address",
-        "steps": {
-          "address": {
-            "_label": "Address"
-          },
-          "delivery": {
-            "_label": "Delivery"
-          },
-          "payment": {
-            "_label": "Payment"
-          },
-          "review": {
-            "_label": "Review"
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Checkout"
       },
-      "form": {
-        "component": "form",
-        "placement": {
-          "span": 2
-        },
+      "body": {
+        "component": "panel",
+        "padding": "none",
         "layout": {
           "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
-          "gap": "md"
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
         },
         "children": {
-          "name": {
-            "component": "textField",
+          "steps": {
+            "component": "stepper",
+            "orientation": "vertical",
+            "active": "address",
+            "steps": {
+              "address": {
+                "_label": "Address"
+              },
+              "delivery": {
+                "_label": "Delivery"
+              },
+              "payment": {
+                "_label": "Payment"
+              },
+              "review": {
+                "_label": "Review"
+              }
+            }
+          },
+          "form": {
+            "component": "form",
             "placement": {
               "span": 2
             },
-            "_label": "Full name",
-            "required": true
-          },
-          "street": {
-            "component": "textField",
-            "placement": {
-              "span": 2
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
             },
-            "_label": "Street and number",
-            "required": true
-          },
-          "postalCode": {
-            "component": "textField",
-            "_label": "Postal code",
-            "required": true
-          },
-          "city": {
-            "component": "textField",
-            "_label": "City",
-            "required": true
-          },
-          "email": {
-            "component": "textField",
-            "placement": {
-              "span": 2
+            "children": {
+              "name": {
+                "component": "textField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Full name",
+                "required": true
+              },
+              "street": {
+                "component": "textField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Street and number",
+                "required": true
+              },
+              "postalCode": {
+                "component": "textField",
+                "_label": "Postal code",
+                "required": true
+              },
+              "city": {
+                "component": "textField",
+                "_label": "City",
+                "required": true
+              },
+              "email": {
+                "component": "textField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Email",
+                "inputType": "email"
+              }
             },
-            "_label": "Email",
-            "inputType": "email"
-          }
-        },
-        "actions": {
-          "component": "toolbar",
-          "align": "end",
-          "children": {
-            "cancel": {
-              "component": "button",
-              "variant": "ghost",
-              "_title": "Cancel"
-            },
-            "ok": {
-              "component": "button",
-              "_title": "Continue",
-              "on": {
-                "press": {
-                  "command": "submit",
-                  "target": "$parent"
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Continue",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
                 }
               }
             }
@@ -113,7 +127,7 @@
   },
   "slots": {
     "fields": {
-      "path": "children.form.children",
+      "path": "children.body.children.form.children",
       "description": "The fields of the current step"
     }
   },
@@ -122,13 +136,13 @@
       "type": "string",
       "default": "Checkout",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:7ee72b0299f545ebaf1f7cba11be4ed848d446d358d114a2063dbcff873fbb45"
+    "version": "2.0.0",
+    "hash": "sha256:f726beff03f27039c1ec13071fe142fbefd41deeb7e0a254c436f2a26da3c253"
   }
 }

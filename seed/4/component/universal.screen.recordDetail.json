@@ -14,44 +14,63 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Record",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "record": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Record"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "placement": {
-          "span": 2
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
         },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.records.r1",
-            "items": {
-              "name": {
-                "_term": "Name",
-                "field": "name"
+          "record": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
+            },
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.records.r1",
+                "items": {
+                  "name": {
+                    "_term": "Name",
+                    "field": "name"
+                  }
+                }
+              }
+            }
+          },
+          "related": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Related"
               }
             }
           }
         }
-      },
-      "related": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Related",
-        "children": {}
       }
     }
   },
   "slots": {
     "related": {
-      "path": "children.related.children",
+      "path": "children.body.children.related.children",
       "description": "Related records beside the record, such as a table of its lines or visits"
     }
   },
@@ -60,7 +79,7 @@
       "type": "string",
       "default": "Record",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading of the screen"
     },
@@ -68,7 +87,7 @@
       "type": "path",
       "default": "$.data.records.r1",
       "paths": [
-        "children.record.children.terms.<-record"
+        "children.body.children.record.children.terms.<-record"
       ],
       "description": "The record shown, a record of a dataset bound in uses.data"
     },
@@ -85,13 +104,13 @@
         "options": "{options}"
       },
       "paths": [
-        "children.record.children.terms.items"
+        "children.body.children.record.children.terms.items"
       ],
       "description": "The fields described, in order"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:aa0d5cbf388693777686b72f328d625c270cb4681d1f9c0e5509514901d353d7"
+    "version": "2.0.0",
+    "hash": "sha256:f130eb1d5b56720c9b4d668a9d23c76e43cd963754a86ac8e24e250cceee1d35"
   }
 }

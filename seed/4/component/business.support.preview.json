@@ -39,137 +39,159 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.supportCases.c1.subject",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "thread": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.supportCases.c1.subject"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Conversation",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "timeline": {
-                "component": "timeline",
-                "_label": "Conversation",
-                "entries": {
-                  "u1": {
-                    "title": "Acme Corporation",
-                    "time": "Nov 27, 10:12",
-                    "text": "Two of the six chairs have a cracked leg."
-                  },
-                  "u2": {
-                    "title": "Chen Li (internal)",
-                    "time": "Nov 27, 11:30",
-                    "tone": "warning",
-                    "text": "Asked the carrier for the delivery photos."
-                  },
-                  "u3": {
-                    "title": "Chen Li",
-                    "time": "Nov 28, 09:05",
-                    "tone": "accent",
-                    "text": "Two new chairs ship tomorrow. Sorry for the trouble."
-                  }
-                }
-              },
-              "reply": {
-                "component": "form",
-                "children": {
-                  "text": {
-                    "component": "textareaField",
-                    "_label": "Reply",
-                    "rows": 3
-                  }
+              "thread": {
+                "component": "panel",
+                "bordered": true,
+                "placement": {
+                  "span": 2
                 },
-                "actions": {
-                  "component": "toolbar",
-                  "align": "end",
-                  "children": {
-                    "cancel": {
-                      "component": "button",
-                      "variant": "ghost",
-                      "_title": "Cancel"
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Conversation"
+                  },
+                  "timeline": {
+                    "component": "timeline",
+                    "_label": "Conversation",
+                    "entries": {
+                      "u1": {
+                        "title": "Acme Corporation",
+                        "time": "Nov 27, 10:12",
+                        "text": "Two of the six chairs have a cracked leg."
+                      },
+                      "u2": {
+                        "title": "Chen Li (internal)",
+                        "time": "Nov 27, 11:30",
+                        "tone": "warning",
+                        "text": "Asked the carrier for the delivery photos."
+                      },
+                      "u3": {
+                        "title": "Chen Li",
+                        "time": "Nov 28, 09:05",
+                        "tone": "accent",
+                        "text": "Two new chairs ship tomorrow. Sorry for the trouble."
+                      }
+                    }
+                  },
+                  "reply": {
+                    "component": "form",
+                    "children": {
+                      "text": {
+                        "component": "textareaField",
+                        "_label": "Reply",
+                        "rows": 3
+                      }
                     },
-                    "ok": {
-                      "component": "button",
-                      "_title": "Send reply",
-                      "on": {
-                        "press": {
-                          "command": "submit",
-                          "target": "$parent"
+                    "actions": {
+                      "component": "toolbar",
+                      "align": "end",
+                      "children": {
+                        "cancel": {
+                          "component": "button",
+                          "variant": "ghost",
+                          "_title": "Cancel"
+                        },
+                        "ok": {
+                          "component": "button",
+                          "_title": "Send reply",
+                          "on": {
+                            "press": {
+                              "command": "submit",
+                              "target": "$parent"
+                            }
+                          }
                         }
                       }
                     }
                   }
                 }
-              }
-            },
-            "placement": {
-              "span": 2
-            }
-          },
-          "details": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Case",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.supportCases.c1",
-                "items": {
-                  "number": {
-                    "_term": "Number",
-                    "field": "number"
+              },
+              "details": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Case"
                   },
-                  "customerName": {
-                    "_term": "Customer",
-                    "field": "customerName"
-                  },
-                  "priority": {
-                    "_term": "Priority",
-                    "field": "priority",
-                    "options": {
-                      "low": {
-                        "_label": "Low"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.supportCases.c1",
+                    "items": {
+                      "number": {
+                        "_term": "Number",
+                        "field": "number"
                       },
-                      "normal": {
-                        "_label": "Normal"
+                      "customerName": {
+                        "_term": "Customer",
+                        "field": "customerName"
                       },
-                      "high": {
-                        "_label": "High"
+                      "priority": {
+                        "_term": "Priority",
+                        "field": "priority",
+                        "options": {
+                          "low": {
+                            "_label": "Low"
+                          },
+                          "normal": {
+                            "_label": "Normal"
+                          },
+                          "high": {
+                            "_label": "High"
+                          },
+                          "urgent": {
+                            "_label": "Urgent"
+                          }
+                        }
                       },
-                      "urgent": {
-                        "_label": "Urgent"
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "new": {
+                            "_label": "New"
+                          },
+                          "open": {
+                            "_label": "Open"
+                          },
+                          "pending": {
+                            "_label": "Waiting on customer"
+                          },
+                          "resolved": {
+                            "_label": "Resolved"
+                          },
+                          "closed": {
+                            "_label": "Closed"
+                          }
+                        }
+                      },
+                      "assignee": {
+                        "_term": "Assignee",
+                        "field": "assignee"
                       }
                     }
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "new": {
-                        "_label": "New"
-                      },
-                      "open": {
-                        "_label": "Open"
-                      },
-                      "pending": {
-                        "_label": "Waiting on customer"
-                      },
-                      "resolved": {
-                        "_label": "Resolved"
-                      },
-                      "closed": {
-                        "_label": "Closed"
-                      }
-                    }
-                  },
-                  "assignee": {
-                    "_term": "Assignee",
-                    "field": "assignee"
                   }
                 }
               }
@@ -182,8 +204,12 @@
       "title": "Tell us what happened: the kind of feedback, the text and a screenshot",
       "root": {
         "component": "panel",
-        "_title": "Send feedback",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Send feedback"
+          },
           "form": {
             "component": "form",
             "children": {
@@ -245,7 +271,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:631543a1cebc6d904695ffb95f8690b5f944713a470507a2de3a9e52aaa2522b"
+    "version": "3.0.0",
+    "hash": "sha256:4018e6fd5bae25b54e7ffbf947f4f1b5a9303297347e8106017bb9a8867de8ba"
   }
 }

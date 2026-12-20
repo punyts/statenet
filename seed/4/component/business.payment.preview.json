@@ -33,106 +33,128 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Apply payment",
         "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
+          "type": "column",
           "gap": "md"
         },
         "children": {
-          "payment": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Apply payment"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Payment",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
             "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.payments.pm2",
-                "items": {
-                  "number": {
-                    "_term": "Number",
-                    "field": "number"
+              "payment": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Payment"
                   },
-                  "from": {
-                    "_term": "From",
-                    "field": "from"
-                  },
-                  "amount": {
-                    "_term": "Amount",
-                    "field": "amount",
-                    "format": "number"
-                  },
-                  "method": {
-                    "_term": "Method",
-                    "field": "method",
-                    "options": {
-                      "card": {
-                        "_label": "Card"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.payments.pm2",
+                    "items": {
+                      "number": {
+                        "_term": "Number",
+                        "field": "number"
                       },
-                      "bankTransfer": {
-                        "_label": "Bank transfer"
+                      "from": {
+                        "_term": "From",
+                        "field": "from"
                       },
-                      "cash": {
-                        "_label": "Cash"
+                      "amount": {
+                        "_term": "Amount",
+                        "field": "amount",
+                        "format": "number"
                       },
-                      "check": {
-                        "_label": "Check"
-                      },
-                      "wallet": {
-                        "_label": "Wallet"
+                      "method": {
+                        "_term": "Method",
+                        "field": "method",
+                        "options": {
+                          "card": {
+                            "_label": "Card"
+                          },
+                          "bankTransfer": {
+                            "_label": "Bank transfer"
+                          },
+                          "cash": {
+                            "_label": "Cash"
+                          },
+                          "check": {
+                            "_label": "Check"
+                          },
+                          "wallet": {
+                            "_label": "Wallet"
+                          }
+                        }
                       }
                     }
                   }
                 }
-              }
-            }
-          },
-          "apply": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Apply to",
-            "children": {
-              "form": {
-                "component": "form",
+              },
+              "apply": {
+                "component": "panel",
+                "bordered": true,
                 "children": {
-                  "invoice": {
-                    "component": "selectField",
-                    "_label": "Invoice",
-                    "value": "inv2042",
-                    "options": {
-                      "inv2042": {
-                        "_label": "INV-2042 · 549.72"
-                      },
-                      "inv2038": {
-                        "_label": "INV-2038 · 120.00"
-                      }
-                    }
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Apply to"
                   },
-                  "amount": {
-                    "component": "numberField",
-                    "_label": "Amount",
-                    "format": "currency",
-                    "currency": "USD",
-                    "value": 549.72
-                  }
-                },
-                "actions": {
-                  "component": "toolbar",
-                  "align": "end",
-                  "children": {
-                    "cancel": {
-                      "component": "button",
-                      "variant": "ghost",
-                      "_title": "Cancel"
+                  "form": {
+                    "component": "form",
+                    "children": {
+                      "invoice": {
+                        "component": "selectField",
+                        "_label": "Invoice",
+                        "value": "inv2042",
+                        "options": {
+                          "inv2042": {
+                            "_label": "INV-2042 · 549.72"
+                          },
+                          "inv2038": {
+                            "_label": "INV-2038 · 120.00"
+                          }
+                        }
+                      },
+                      "amount": {
+                        "component": "numberField",
+                        "_label": "Amount",
+                        "format": "currency",
+                        "currency": "USD",
+                        "value": 549.72
+                      }
                     },
-                    "ok": {
-                      "component": "button",
-                      "_title": "Apply",
-                      "on": {
-                        "press": {
-                          "command": "submit",
-                          "target": "$parent"
+                    "actions": {
+                      "component": "toolbar",
+                      "align": "end",
+                      "children": {
+                        "cancel": {
+                          "component": "button",
+                          "variant": "ghost",
+                          "_title": "Cancel"
+                        },
+                        "ok": {
+                          "component": "button",
+                          "_title": "Apply",
+                          "on": {
+                            "press": {
+                              "command": "submit",
+                              "target": "$parent"
+                            }
+                          }
                         }
                       }
                     }
@@ -146,7 +168,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:3263572b2e3ba72635be890f08f1440a311d7442e9361c14d3d7409e0d52cbc3"
+    "version": "3.0.0",
+    "hash": "sha256:7d508237ca92aa2fa298c3597aa51de643e55b5b0a1ad36d8c833b9d4b02a514"
   }
 }

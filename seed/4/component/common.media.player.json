@@ -13,42 +13,60 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Keynote",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "player": {
-        "component": "mediaPlayer",
-        "placement": {
-          "span": 2
-        },
-        "kind": "video",
-        "_label": "Keynote"
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Keynote"
       },
-      "details": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Details",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.mediaItems.m3",
-            "items": {
-              "title": {
-                "_term": "Title",
-                "field": "title"
+          "player": {
+            "component": "mediaPlayer",
+            "placement": {
+              "span": 2
+            },
+            "kind": "video",
+            "_label": "Keynote"
+          },
+          "details": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Details"
               },
-              "album": {
-                "_term": "Album",
-                "field": "album"
-              },
-              "takenAt": {
-                "_term": "Taken",
-                "field": "takenAt"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.mediaItems.m3",
+                "items": {
+                  "title": {
+                    "_term": "Title",
+                    "field": "title"
+                  },
+                  "album": {
+                    "_term": "Album",
+                    "field": "album"
+                  },
+                  "takenAt": {
+                    "_term": "Taken",
+                    "field": "takenAt"
+                  }
+                }
               }
             }
           }
@@ -62,7 +80,7 @@
       "type": "string",
       "default": "Keynote",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -70,13 +88,13 @@
       "type": "path",
       "default": "$.data.mediaItems.m3",
       "paths": [
-        "children.details.children.terms.<-record"
+        "children.body.children.details.children.terms.<-record"
       ],
       "description": "The item played"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:86f956c6300bc2859d357a367dc36e064460197e4f3ce813b4dc0dc10af05735"
+    "version": "2.0.0",
+    "hash": "sha256:62df2ab624483e8089daf9b849cab5b657a865d7026c99006b6467f1ce8c870b"
   }
 }

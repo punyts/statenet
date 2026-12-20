@@ -33,53 +33,75 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Unit converter",
         "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "input": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "From",
-            "children": {
-              "q": {
-                "component": "universal.quantity.quantityField"
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Unit converter"
           },
-          "output": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "To",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "unit": {
-                "component": "selectField",
-                "_label": "Unit",
-                "value": "centimetre",
-                "options": {
-                  "metre": {
-                    "_label": "metre"
+              "input": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "From"
                   },
-                  "centimetre": {
-                    "_label": "centimetre"
-                  },
-                  "inch": {
-                    "_label": "inch"
-                  },
-                  "foot": {
-                    "_label": "foot"
+                  "q": {
+                    "component": "universal.quantity.quantityField"
                   }
                 }
               },
-              "result": {
-                "component": "stat",
-                "_label": "Result",
-                "value": 250,
-                "_unit": "cm"
+              "output": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "To"
+                  },
+                  "unit": {
+                    "component": "selectField",
+                    "_label": "Unit",
+                    "value": "centimetre",
+                    "options": {
+                      "metre": {
+                        "_label": "metre"
+                      },
+                      "centimetre": {
+                        "_label": "centimetre"
+                      },
+                      "inch": {
+                        "_label": "inch"
+                      },
+                      "foot": {
+                        "_label": "foot"
+                      }
+                    }
+                  },
+                  "result": {
+                    "component": "stat",
+                    "_label": "Result",
+                    "value": 250,
+                    "_unit": "cm"
+                  }
+                }
               }
             }
           },
@@ -95,8 +117,12 @@
       "title": "Exchange rates by currency pair and date",
       "root": {
         "component": "panel",
-        "_title": "Exchange rates",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Exchange rates"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -159,8 +185,12 @@
       "title": "Enter amounts of money with their currency, and see the total",
       "root": {
         "component": "panel",
-        "_title": "Amounts",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Amounts"
+          },
           "form": {
             "component": "form",
             "children": {
@@ -181,7 +211,7 @@
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:eaf837b9baa8d38f07ac70984966baa8f603b47bb3cbc9a247bea95f00060892"
+    "version": "2.0.0",
+    "hash": "sha256:1b7b03ba836cfbb12bd72e878190a8102b469543968b7bdbfb78d6ba232cc8e3"
   }
 }

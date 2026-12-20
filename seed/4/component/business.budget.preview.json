@@ -33,8 +33,12 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Operations 2027",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Operations 2027"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -120,60 +124,78 @@
       "title": "Budget against actual per category, as bars and a table",
       "root": {
         "component": "panel",
-        "_title": "Budget and actual",
         "layout": {
-          "type": "grid",
-          "cols": 2,
-          "collapseBelow": "sm",
+          "type": "column",
           "gap": "md"
         },
         "children": {
-          "chart": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Budget and actual"
+          },
+          "body": {
             "component": "panel",
-            "bordered": true,
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
             "children": {
               "chart": {
-                "component": "chart",
-                "type": "bar",
-                "x": "category",
-                "format": "currency",
-                "currency": "USD",
-                "<-records": "$.data.budgetLines",
-                "series": {
-                  "amount": {
-                    "field": "amount",
-                    "_label": "Budget"
-                  },
-                  "actual": {
-                    "field": "actual",
-                    "_label": "Actual"
-                  }
-                },
-                "_title": "By category"
-              }
-            }
-          },
-          "table": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Variance",
-            "children": {
-              "table": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.budgetLines",
-                "columns": {
-                  "category": {
-                    "_title": "Category",
-                    "field": "category"
-                  },
-                  "variance": {
-                    "_title": "Variance",
-                    "field": "variance",
-                    "align": "end",
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "chart": {
+                    "component": "chart",
+                    "type": "bar",
+                    "x": "category",
                     "format": "currency",
                     "currency": "USD",
-                    "total": "sum"
+                    "<-records": "$.data.budgetLines",
+                    "series": {
+                      "amount": {
+                        "field": "amount",
+                        "_label": "Budget"
+                      },
+                      "actual": {
+                        "field": "actual",
+                        "_label": "Actual"
+                      }
+                    },
+                    "_title": "By category"
+                  }
+                }
+              },
+              "table": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Variance"
+                  },
+                  "table": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.budgetLines",
+                    "columns": {
+                      "category": {
+                        "_title": "Category",
+                        "field": "category"
+                      },
+                      "variance": {
+                        "_title": "Variance",
+                        "field": "variance",
+                        "align": "end",
+                        "format": "currency",
+                        "currency": "USD",
+                        "total": "sum"
+                      }
+                    }
                   }
                 }
               }
@@ -186,8 +208,12 @@
       "title": "Every budget with its period, owner, status and total",
       "root": {
         "component": "panel",
-        "_title": "Budgets",
         "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Budgets"
+          },
           "tools": {
             "component": "toolbar",
             "align": "end",
@@ -269,7 +295,7 @@
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:1166e2cddb53cb06342d3a362fe0a77951ad9faca48fb5ccdb55af235925b410"
+    "version": "2.0.0",
+    "hash": "sha256:99bb6bb0cf50e5befaf062eefb390b3b1917af2a3183f1ce570ce498ab8c215f"
   }
 }

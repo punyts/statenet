@@ -36,46 +36,64 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "_title": "Agenda",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "agenda": {
-            "component": "calendar",
-            "placement": {
-              "span": 2
-            },
-            "view": "agenda",
-            "date": "2026-12-01",
-            "startField": "start",
-            "endField": "end",
-            "titleField": "title",
-            "<-records": "$.data.appointments"
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Agenda"
           },
-          "reminders": {
+          "body": {
             "component": "panel",
-            "bordered": true,
-            "_title": "Reminders",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
             "children": {
-              "list": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.reminders",
-                "columns": {
-                  "done": {
-                    "_title": "Done",
-                    "field": "done",
-                    "edit": "check",
-                    "width": "64px"
+              "agenda": {
+                "component": "calendar",
+                "placement": {
+                  "span": 2
+                },
+                "view": "agenda",
+                "date": "2026-12-01",
+                "startField": "start",
+                "endField": "end",
+                "titleField": "title",
+                "<-records": "$.data.appointments"
+              },
+              "reminders": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Reminders"
                   },
-                  "about": {
-                    "_title": "Reminder",
-                    "field": "about",
-                    "minWidth": "8.75rem"
+                  "list": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.reminders",
+                    "columns": {
+                      "done": {
+                        "_title": "Done",
+                        "field": "done",
+                        "edit": "check",
+                        "width": "64px"
+                      },
+                      "about": {
+                        "_title": "Reminder",
+                        "field": "about",
+                        "minWidth": "8.75rem"
+                      }
+                    }
                   }
                 }
               }
@@ -86,7 +104,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:1780e28411d8903a49ed737d71a63433cc3452013f61a79df4438c71d7c79c2d"
+    "version": "3.0.0",
+    "hash": "sha256:a4aa418a62d7e17a91438c5296439f5b4d879937b46fe057371d7273b267ed6b"
   }
 }

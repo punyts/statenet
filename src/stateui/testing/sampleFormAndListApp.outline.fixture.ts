@@ -3,8 +3,10 @@
  * snapshot, in the base language
  */
 export const SAMPLE_FORM_AND_LIST_OUTLINE: string = [
-    'panel "Customers"',
-    '  panel main "Customer list"',
+    'panel',
+    '  text heading "Customers"',
+    '  panel main',
+    '    text heading "Customer list"',
     '    form',
     '      textField name "Name"',
     '      selectField status "Status"',

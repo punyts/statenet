@@ -13,46 +13,64 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Map",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "map": {
-        "component": "map",
-        "placement": {
-          "span": 2
-        },
-        "_label": "Trip",
-        "lat": 38.75,
-        "lng": -9.2,
-        "zoom": 10,
-        "<-markers": "$.data.itinerary"
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Map"
       },
-      "list": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Places",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.itinerary",
-            "where": {
-              "trip": "lisbon"
+          "map": {
+            "component": "map",
+            "placement": {
+              "span": 2
             },
-            "columns": {
-              "title": {
-                "_title": "Place",
-                "field": "title",
-                "minWidth": "8.75rem"
+            "_label": "Trip",
+            "lat": 38.75,
+            "lng": -9.2,
+            "zoom": 10,
+            "<-markers": "$.data.itinerary"
+          },
+          "list": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Places"
               },
-              "where": {
-                "_title": "Where",
-                "field": "where"
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.itinerary",
+                "where": {
+                  "trip": "lisbon"
+                },
+                "columns": {
+                  "title": {
+                    "_title": "Place",
+                    "field": "title",
+                    "minWidth": "8.75rem"
+                  },
+                  "where": {
+                    "_title": "Where",
+                    "field": "where"
+                  }
+                }
               }
             }
           }
@@ -66,7 +84,7 @@
       "type": "string",
       "default": "Map",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -74,14 +92,14 @@
       "type": "path",
       "default": "$.data.itinerary",
       "paths": [
-        "children.map.<-markers",
-        "children.list.children.table.<-items"
+        "children.body.children.map.<-markers",
+        "children.body.children.list.children.table.<-items"
       ],
       "description": "The places"
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:ca198cc751237aa5e0fd0cb7b32504fe587d371547f12d01aa3c02ad5766bdbc"
+    "version": "2.0.0",
+    "hash": "sha256:83f4e8f2da19a592191fc9d8b3ac0fe3dd2361d587929854035d866de0f7812a"
   }
 }

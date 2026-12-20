@@ -13,147 +13,165 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.productionRuns.mo3102.number",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.productionRuns.mo3102.number"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Run",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "progress": {
-            "component": "meter",
-            "_label": "Produced",
-            "<-value": "$.data.productionRuns.mo3102.producedQuantity",
-            "<-max": "$.data.productionRuns.mo3102.plannedQuantity",
-            "format": "number"
-          },
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.productionRuns.mo3102",
-            "items": {
-              "productName": {
-                "_term": "Product",
-                "field": "productName"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Run"
               },
-              "workCenterName": {
-                "_term": "Work center",
-                "field": "workCenterName"
+              "progress": {
+                "component": "meter",
+                "_label": "Produced",
+                "<-value": "$.data.productionRuns.mo3102.producedQuantity",
+                "<-max": "$.data.productionRuns.mo3102.plannedQuantity",
+                "format": "number"
               },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "planned": {
-                    "_label": "Planned"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.productionRuns.mo3102",
+                "items": {
+                  "productName": {
+                    "_term": "Product",
+                    "field": "productName"
                   },
-                  "released": {
-                    "_label": "Released"
+                  "workCenterName": {
+                    "_term": "Work center",
+                    "field": "workCenterName"
                   },
-                  "running": {
-                    "_label": "Running"
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "planned": {
+                        "_label": "Planned"
+                      },
+                      "released": {
+                        "_label": "Released"
+                      },
+                      "running": {
+                        "_label": "Running"
+                      },
+                      "completed": {
+                        "_label": "Completed"
+                      },
+                      "closed": {
+                        "_label": "Closed"
+                      },
+                      "cancelled": {
+                        "_label": "Cancelled"
+                      }
+                    }
                   },
-                  "completed": {
-                    "_label": "Completed"
+                  "plannedStart": {
+                    "_term": "Starts",
+                    "field": "plannedStart"
                   },
-                  "closed": {
-                    "_label": "Closed"
+                  "plannedEnd": {
+                    "_term": "Ends",
+                    "field": "plannedEnd"
                   },
-                  "cancelled": {
-                    "_label": "Cancelled"
+                  "scrapQuantity": {
+                    "_term": "Scrap",
+                    "field": "scrapQuantity"
                   }
                 }
-              },
-              "plannedStart": {
-                "_term": "Starts",
-                "field": "plannedStart"
-              },
-              "plannedEnd": {
-                "_term": "Ends",
-                "field": "plannedEnd"
-              },
-              "scrapQuantity": {
-                "_term": "Scrap",
-                "field": "scrapQuantity"
               }
-            }
-          }
-        }
-      },
-      "tabs": {
-        "component": "tabs",
-        "placement": {
-          "span": 2
-        },
-        "active": "material",
-        "children": {
-          "material": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.materialConsumption",
-            "columns": {
-              "itemName": {
-                "_title": "Item",
-                "field": "itemName",
-                "minWidth": "7.5rem"
-              },
-              "lot": {
-                "_title": "Lot",
-                "field": "lot"
-              },
-              "quantity": {
-                "_title": "Qty",
-                "field": "quantity",
-                "align": "end"
-              },
-              "at": {
-                "_title": "At",
-                "field": "at",
-                "hideBelow": "sm"
-              }
-            },
-            "where": {
-              "run": "mo3102"
-            },
-            "placement": {
-              "_tab": "Material"
             }
           },
-          "output": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.productionOutput",
-            "columns": {
-              "itemName": {
-                "_title": "Item",
-                "field": "itemName",
-                "minWidth": "7.5rem"
-              },
-              "lot": {
-                "_title": "Lot",
-                "field": "lot"
-              },
-              "quantity": {
-                "_title": "Qty",
-                "field": "quantity",
-                "align": "end"
-              },
-              "at": {
-                "_title": "At",
-                "field": "at",
-                "hideBelow": "sm"
-              }
-            },
-            "where": {
-              "run": "mo3102"
-            },
+          "tabs": {
+            "component": "tabs",
             "placement": {
-              "_tab": "Output"
+              "span": 2
+            },
+            "active": "material",
+            "children": {
+              "material": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.materialConsumption",
+                "columns": {
+                  "itemName": {
+                    "_title": "Item",
+                    "field": "itemName",
+                    "minWidth": "7.5rem"
+                  },
+                  "lot": {
+                    "_title": "Lot",
+                    "field": "lot"
+                  },
+                  "quantity": {
+                    "_title": "Qty",
+                    "field": "quantity",
+                    "align": "end"
+                  },
+                  "at": {
+                    "_title": "At",
+                    "field": "at",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "run": "mo3102"
+                },
+                "placement": {
+                  "_tab": "Material"
+                }
+              },
+              "output": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.productionOutput",
+                "columns": {
+                  "itemName": {
+                    "_title": "Item",
+                    "field": "itemName",
+                    "minWidth": "7.5rem"
+                  },
+                  "lot": {
+                    "_title": "Lot",
+                    "field": "lot"
+                  },
+                  "quantity": {
+                    "_title": "Qty",
+                    "field": "quantity",
+                    "align": "end"
+                  },
+                  "at": {
+                    "_title": "At",
+                    "field": "at",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "run": "mo3102"
+                },
+                "placement": {
+                  "_tab": "Output"
+                }
+              }
             }
           }
         }
@@ -162,7 +180,7 @@
   },
   "slots": {
     "tabs": {
-      "path": "children.tabs.children",
+      "path": "children.body.children.tabs.children",
       "description": "More tabs: inspections, labor"
     }
   },
@@ -171,13 +189,13 @@
       "type": "path",
       "default": "$.data.productionRuns.mo3102",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The run shown"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:b5660d4cc53b3957c046be9f452af8d74f0162d12c3056ba6e80211a95d06e4d"
+    "version": "2.0.0",
+    "hash": "sha256:4346eb47c1cacc78d7de1dbf4dc777bbe7c3ad51588b7e4afc6c35ef28687129"
   }
 }

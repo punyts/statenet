@@ -13,78 +13,100 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Inspector",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "tree": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Inspector"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "State",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
           "tree": {
-            "component": "tree",
-            "<-records": "$.data.stateEntries",
-            "parentField": "parent",
-            "labelField": "path",
-            "selectable": "single",
-            "expanded": [
-              "data",
-              "orders",
-              "o1"
-            ]
-          }
-        }
-      },
-      "entry": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Entry",
-        "children": {
-          "form": {
-            "component": "form",
+            "component": "panel",
+            "bordered": true,
             "children": {
-              "path": {
-                "component": "textField",
-                "_label": "Path",
-                "readonly": true,
-                "<-value": "$.data.stateEntries.o1status.path"
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "State"
               },
-              "value": {
-                "component": "textField",
-                "_label": "Value",
-                "<-value": "$.data.stateEntries.o1status.value"
+              "tree": {
+                "component": "tree",
+                "<-records": "$.data.stateEntries",
+                "parentField": "parent",
+                "labelField": "path",
+                "selectable": "single",
+                "expanded": [
+                  "data",
+                  "orders",
+                  "o1"
+                ]
               }
+            }
+          },
+          "entry": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
-            "actions": {
-              "component": "toolbar",
-              "align": "end",
-              "children": {
-                "cancel": {
-                  "component": "button",
-                  "variant": "ghost",
-                  "_title": "Cancel"
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Entry"
+              },
+              "form": {
+                "component": "form",
+                "children": {
+                  "path": {
+                    "component": "textField",
+                    "_label": "Path",
+                    "readonly": true,
+                    "<-value": "$.data.stateEntries.o1status.path"
+                  },
+                  "value": {
+                    "component": "textField",
+                    "_label": "Value",
+                    "<-value": "$.data.stateEntries.o1status.value"
+                  }
                 },
-                "ok": {
-                  "component": "button",
-                  "_title": "Set",
-                  "on": {
-                    "press": {
-                      "command": "submit",
-                      "target": "$parent"
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "cancel": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Cancel"
+                    },
+                    "ok": {
+                      "component": "button",
+                      "_title": "Set",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
                     }
                   }
                 }
               }
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -95,7 +117,7 @@
       "type": "string",
       "default": "Inspector",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -103,13 +125,13 @@
       "type": "path",
       "default": "$.data.stateEntries",
       "paths": [
-        "children.tree.children.tree.<-records"
+        "children.body.children.tree.children.tree.<-records"
       ],
       "description": "The state entries"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:75fdf5d5660a5ba601f595475e32f5fa986e5395cd8e7d19a1ac9c9bb91b01dc"
+    "version": "2.0.0",
+    "hash": "sha256:4e7bae93f4c817959e4880a4cf3ecb985931e6b664ebd5d708bd0371a74b31f9"
   }
 }

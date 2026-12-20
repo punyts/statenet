@@ -13,141 +13,159 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.plots.bankQ1.code",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.plots.bankQ1.code"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Plot",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.plots.bankQ1",
-            "items": {
-              "areaM2": {
-                "_term": "Area (m²)",
-                "field": "areaM2"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Plot"
               },
-              "shape": {
-                "_term": "Shape",
-                "field": "shape",
-                "options": {
-                  "square": {
-                    "_label": "Square"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.plots.bankQ1",
+                "items": {
+                  "areaM2": {
+                    "_term": "Area (m²)",
+                    "field": "areaM2"
                   },
-                  "rectangle": {
-                    "_label": "Rectangle"
+                  "shape": {
+                    "_term": "Shape",
+                    "field": "shape",
+                    "options": {
+                      "square": {
+                        "_label": "Square"
+                      },
+                      "rectangle": {
+                        "_label": "Rectangle"
+                      },
+                      "circle": {
+                        "_label": "Circle"
+                      }
+                    }
                   },
-                  "circle": {
-                    "_label": "Circle"
-                  }
-                }
-              },
-              "habitat": {
-                "_term": "Habitat",
-                "field": "habitat",
-                "options": {
-                  "river": {
-                    "_label": "River channel"
+                  "habitat": {
+                    "_term": "Habitat",
+                    "field": "habitat",
+                    "options": {
+                      "river": {
+                        "_label": "River channel"
+                      },
+                      "riparian": {
+                        "_label": "Riparian strip"
+                      },
+                      "woodland": {
+                        "_label": "Broadleaf woodland"
+                      },
+                      "grassland": {
+                        "_label": "Grassland"
+                      },
+                      "heath": {
+                        "_label": "Heath"
+                      },
+                      "wetland": {
+                        "_label": "Wetland"
+                      }
+                    }
                   },
-                  "riparian": {
-                    "_label": "Riparian strip"
+                  "markedBy": {
+                    "_term": "Marked by",
+                    "field": "markedBy"
                   },
-                  "woodland": {
-                    "_label": "Broadleaf woodland"
+                  "lat": {
+                    "_term": "Latitude",
+                    "field": "lat"
                   },
-                  "grassland": {
-                    "_label": "Grassland"
+                  "lng": {
+                    "_term": "Longitude",
+                    "field": "lng"
                   },
-                  "heath": {
-                    "_label": "Heath"
-                  },
-                  "wetland": {
-                    "_label": "Wetland"
-                  }
-                }
-              },
-              "markedBy": {
-                "_term": "Marked by",
-                "field": "markedBy"
-              },
-              "lat": {
-                "_term": "Latitude",
-                "field": "lat"
-              },
-              "lng": {
-                "_term": "Longitude",
-                "field": "lng"
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "active": {
-                    "_label": "Active"
-                  },
-                  "resting": {
-                    "_label": "Resting"
-                  },
-                  "lost": {
-                    "_label": "Lost"
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "active": {
+                        "_label": "Active"
+                      },
+                      "resting": {
+                        "_label": "Resting"
+                      },
+                      "lost": {
+                        "_label": "Lost"
+                      }
+                    }
                   }
                 }
               }
             }
-          }
-        }
-      },
-      "tabs": {
-        "component": "tabs",
-        "placement": {
-          "span": 2
-        },
-        "active": "visits",
-        "children": {
-          "visits": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.plotVisits",
-            "columns": {
-              "date": {
-                "_title": "Date",
-                "field": "date",
-                "minWidth": "7.5rem"
-              },
-              "vegetationCover": {
-                "_title": "Vegetation %",
-                "field": "vegetationCover",
-                "align": "end"
-              },
-              "bareGround": {
-                "_title": "Bare %",
-                "field": "bareGround",
-                "align": "end"
-              },
-              "canopyCover": {
-                "_title": "Canopy %",
-                "field": "canopyCover",
-                "align": "end",
-                "hideBelow": "sm"
-              },
-              "recorder": {
-                "_title": "Recorder",
-                "field": "recorder",
-                "hideBelow": "sm"
-              }
-            },
-            "where": {
-              "plot": "bankQ1"
-            },
+          },
+          "tabs": {
+            "component": "tabs",
             "placement": {
-              "_tab": "Visits"
+              "span": 2
+            },
+            "active": "visits",
+            "children": {
+              "visits": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.plotVisits",
+                "columns": {
+                  "date": {
+                    "_title": "Date",
+                    "field": "date",
+                    "minWidth": "7.5rem"
+                  },
+                  "vegetationCover": {
+                    "_title": "Vegetation %",
+                    "field": "vegetationCover",
+                    "align": "end"
+                  },
+                  "bareGround": {
+                    "_title": "Bare %",
+                    "field": "bareGround",
+                    "align": "end"
+                  },
+                  "canopyCover": {
+                    "_title": "Canopy %",
+                    "field": "canopyCover",
+                    "align": "end",
+                    "hideBelow": "sm"
+                  },
+                  "recorder": {
+                    "_title": "Recorder",
+                    "field": "recorder",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "plot": "bankQ1"
+                },
+                "placement": {
+                  "_tab": "Visits"
+                }
+              }
             }
           }
         }
@@ -156,7 +174,7 @@
   },
   "slots": {
     "tabs": {
-      "path": "children.tabs.children",
+      "path": "children.body.children.tabs.children",
       "description": "More tabs: species counts, photos"
     }
   },
@@ -165,13 +183,13 @@
       "type": "path",
       "default": "$.data.plots.bankQ1",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The plot shown"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:b913564968eb1d361738c9e28d27090e97c70d39086a2f055302f7b54caaa13b"
+    "version": "2.0.0",
+    "hash": "sha256:272f1f5054ac7566458009f4ab23e1fff096f5a3f2d56169104e08ea3adf5a14"
   }
 }

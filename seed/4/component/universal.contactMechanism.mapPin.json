@@ -13,35 +13,49 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "On the map",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "map": {
-        "component": "map",
-        "placement": {
-          "span": 2
-        },
-        "_label": "Addresses",
-        "lat": 46,
-        "lng": -30,
-        "zoom": 2,
-        "<-markers": "$.data.contactMechanisms"
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "On the map"
       },
-      "list": {
-        "component": "list",
-        "placement": {
-          "span": 1
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
         },
-        "divided": true,
-        "<-items": "$.data.contactMechanisms",
-        "row": {
-          "component": "text",
-          "<-_text": "$row.label"
+        "children": {
+          "map": {
+            "component": "map",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Addresses",
+            "lat": 46,
+            "lng": -30,
+            "zoom": 2,
+            "<-markers": "$.data.contactMechanisms"
+          },
+          "list": {
+            "component": "list",
+            "placement": {
+              "span": 1
+            },
+            "divided": true,
+            "<-items": "$.data.contactMechanisms",
+            "row": {
+              "component": "text",
+              "<-_text": "$row.label"
+            }
+          }
         }
       }
     }
@@ -52,7 +66,7 @@
       "type": "string",
       "default": "On the map",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -60,14 +74,14 @@
       "type": "path",
       "default": "$.data.contactMechanisms",
       "paths": [
-        "children.map.<-markers",
-        "children.list.<-items"
+        "children.body.children.map.<-markers",
+        "children.body.children.list.<-items"
       ],
       "description": "The addresses with lat and lng"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:9bbcc7b64cc7471b23c7ed3918cf50c6ec79b50122ab6bedf79c3d269e497e53"
+    "version": "2.0.0",
+    "hash": "sha256:194cda590acc82bce18a70ffac92ddd84b07861bf40f3e6b2247c879a0cde6c5"
   }
 }

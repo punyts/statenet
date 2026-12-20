@@ -13,93 +13,115 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Maria Rivera",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "facts": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Maria Rivera"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Donor",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.donors.rivera",
-            "items": {
-              "segment": {
-                "_term": "Segment",
-                "field": "segment",
-                "options": {
-                  "major": {
-                    "_label": "Major donor"
+          "facts": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Donor"
+              },
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.donors.rivera",
+                "items": {
+                  "segment": {
+                    "_term": "Segment",
+                    "field": "segment",
+                    "options": {
+                      "major": {
+                        "_label": "Major donor"
+                      },
+                      "regular": {
+                        "_label": "Regular giver"
+                      },
+                      "lapsed": {
+                        "_label": "Lapsed"
+                      },
+                      "first": {
+                        "_label": "First gift"
+                      }
+                    }
                   },
-                  "regular": {
-                    "_label": "Regular giver"
+                  "totalGiven": {
+                    "_term": "Given in total",
+                    "field": "totalGiven",
+                    "format": "currency",
+                    "currency": "USD"
                   },
-                  "lapsed": {
-                    "_label": "Lapsed"
+                  "lastGift": {
+                    "_term": "Last gift",
+                    "field": "lastGift"
                   },
-                  "first": {
-                    "_label": "First gift"
+                  "fromDate": {
+                    "_term": "Donor since",
+                    "field": "fromDate"
                   }
                 }
-              },
-              "totalGiven": {
-                "_term": "Given in total",
-                "field": "totalGiven",
-                "format": "currency",
-                "currency": "USD"
-              },
-              "lastGift": {
-                "_term": "Last gift",
-                "field": "lastGift"
-              },
-              "fromDate": {
-                "_term": "Donor since",
-                "field": "fromDate"
               }
             }
-          }
-        }
-      },
-      "gifts": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Gifts",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.donations",
-            "where": {
-              "donor": "rivera"
+          },
+          "gifts": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
-            "columns": {
-              "receivedOn": {
-                "_title": "Received",
-                "field": "receivedOn"
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Gifts"
               },
-              "amount": {
-                "_title": "Amount",
-                "field": "amount",
-                "align": "end",
-                "format": "currency",
-                "currency": "USD"
-              },
-              "campaignName": {
-                "_title": "Campaign",
-                "field": "campaignName",
-                "hideBelow": "sm"
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.donations",
+                "where": {
+                  "donor": "rivera"
+                },
+                "columns": {
+                  "receivedOn": {
+                    "_title": "Received",
+                    "field": "receivedOn"
+                  },
+                  "amount": {
+                    "_title": "Amount",
+                    "field": "amount",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "campaignName": {
+                    "_title": "Campaign",
+                    "field": "campaignName",
+                    "hideBelow": "sm"
+                  }
+                }
               }
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -110,7 +132,7 @@
       "type": "string",
       "default": "Maria Rivera",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -118,13 +140,13 @@
       "type": "path",
       "default": "$.data.donors.rivera",
       "paths": [
-        "children.facts.children.terms.<-record"
+        "children.body.children.facts.children.terms.<-record"
       ],
       "description": "The donor"
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:633614d4cb444c5247f23ac8eca8e734d613631e6daed70f8c1072161c5c5bd4"
+    "version": "2.0.0",
+    "hash": "sha256:e75b945f8444f8566575c6184b2d2f6743b23c7b385d581bcec76630497bf03e"
   }
 }

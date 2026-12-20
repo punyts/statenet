@@ -13,114 +13,136 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.cellLines.hek293.name",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Cell line",
-        "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.cellLines.hek293",
-            "items": {
-              "cellosaurusId": {
-                "_term": "Cellosaurus",
-                "field": "cellosaurusId"
-              },
-              "speciesName": {
-                "_term": "Species",
-                "field": "speciesName"
-              },
-              "tissue": {
-                "_term": "Tissue",
-                "field": "tissue"
-              },
-              "cultureType": {
-                "_term": "Culture",
-                "field": "cultureType",
-                "options": {
-                  "adherent": {
-                    "_label": "Adherent"
-                  },
-                  "suspension": {
-                    "_label": "Suspension"
-                  },
-                  "mixed": {
-                    "_label": "Mixed"
-                  }
-                }
-              },
-              "medium": {
-                "_term": "Medium",
-                "field": "medium"
-              },
-              "authentication": {
-                "_term": "Authentication",
-                "field": "authentication",
-                "options": {
-                  "pending": {
-                    "_label": "Pending"
-                  },
-                  "strProfiled": {
-                    "_label": "STR profiled"
-                  },
-                  "verified": {
-                    "_label": "Verified"
-                  },
-                  "failed": {
-                    "_label": "Failed"
-                  }
-                }
-              },
-              "authenticatedOn": {
-                "_term": "Authenticated",
-                "field": "authenticatedOn"
-              },
-              "mycoplasmaTestedOn": {
-                "_term": "Mycoplasma tested",
-                "field": "mycoplasmaTestedOn"
-              }
-            }
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.cellLines.hek293.name"
       },
-      "history": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "History",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "timeline": {
-            "component": "timeline",
-            "_label": "Passages",
-            "entries": {
-              "p14": {
-                "title": "Passage 14",
-                "time": "Nov 16",
-                "text": "Split 1:10 into a new flask; 95 % viable."
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Cell line"
               },
-              "p16": {
-                "title": "Passage 16",
-                "time": "Nov 23",
-                "text": "Viability 78 %; split 1:6.",
-                "tone": "warning"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.cellLines.hek293",
+                "items": {
+                  "cellosaurusId": {
+                    "_term": "Cellosaurus",
+                    "field": "cellosaurusId"
+                  },
+                  "speciesName": {
+                    "_term": "Species",
+                    "field": "speciesName"
+                  },
+                  "tissue": {
+                    "_term": "Tissue",
+                    "field": "tissue"
+                  },
+                  "cultureType": {
+                    "_term": "Culture",
+                    "field": "cultureType",
+                    "options": {
+                      "adherent": {
+                        "_label": "Adherent"
+                      },
+                      "suspension": {
+                        "_label": "Suspension"
+                      },
+                      "mixed": {
+                        "_label": "Mixed"
+                      }
+                    }
+                  },
+                  "medium": {
+                    "_term": "Medium",
+                    "field": "medium"
+                  },
+                  "authentication": {
+                    "_term": "Authentication",
+                    "field": "authentication",
+                    "options": {
+                      "pending": {
+                        "_label": "Pending"
+                      },
+                      "strProfiled": {
+                        "_label": "STR profiled"
+                      },
+                      "verified": {
+                        "_label": "Verified"
+                      },
+                      "failed": {
+                        "_label": "Failed"
+                      }
+                    }
+                  },
+                  "authenticatedOn": {
+                    "_term": "Authenticated",
+                    "field": "authenticatedOn"
+                  },
+                  "mycoplasmaTestedOn": {
+                    "_term": "Mycoplasma tested",
+                    "field": "mycoplasmaTestedOn"
+                  }
+                }
+              }
+            }
+          },
+          "history": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
+            },
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "History"
               },
-              "p17": {
-                "title": "Passage 17",
-                "time": "Nov 26",
-                "text": "Recovered to 94 % viable."
+              "timeline": {
+                "component": "timeline",
+                "_label": "Passages",
+                "entries": {
+                  "p14": {
+                    "title": "Passage 14",
+                    "time": "Nov 16",
+                    "text": "Split 1:10 into a new flask; 95 % viable."
+                  },
+                  "p16": {
+                    "title": "Passage 16",
+                    "time": "Nov 23",
+                    "text": "Viability 78 %; split 1:6.",
+                    "tone": "warning"
+                  },
+                  "p17": {
+                    "title": "Passage 17",
+                    "time": "Nov 26",
+                    "text": "Recovered to 94 % viable."
+                  }
+                }
               }
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -131,13 +153,13 @@
       "type": "path",
       "default": "$.data.cellLines.hek293",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The cell line shown"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:f79a19f2961f7a6f7b587fe311112ae3cebf5860da01855f3a90702af79b6639"
+    "version": "2.0.0",
+    "hash": "sha256:fbac3995b2b88e11e52cdc4ec8a63cee224824a597244a155bb9e3625242f49c"
   }
 }

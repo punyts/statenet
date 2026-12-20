@@ -13,174 +13,196 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.plasmids.pGfp.name",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Plasmid",
-        "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.plasmids.pGfp",
-            "items": {
-              "backbone": {
-                "_term": "Backbone",
-                "field": "backbone"
-              },
-              "insert": {
-                "_term": "Insert",
-                "field": "insert"
-              },
-              "resistance": {
-                "_term": "Resistance",
-                "field": "resistance",
-                "options": {
-                  "ampicillin": {
-                    "_label": "Ampicillin"
-                  },
-                  "kanamycin": {
-                    "_label": "Kanamycin"
-                  },
-                  "chloramphenicol": {
-                    "_label": "Chloramphenicol"
-                  },
-                  "spectinomycin": {
-                    "_label": "Spectinomycin"
-                  },
-                  "tetracycline": {
-                    "_label": "Tetracycline"
-                  }
-                }
-              },
-              "sizeBp": {
-                "_term": "Size (bp)",
-                "field": "sizeBp",
-                "format": "number"
-              },
-              "origin": {
-                "_term": "Origin",
-                "field": "origin"
-              },
-              "hostName": {
-                "_term": "Host",
-                "field": "hostName"
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "designed": {
-                    "_label": "Designed"
-                  },
-                  "cloned": {
-                    "_label": "Cloned"
-                  },
-                  "verified": {
-                    "_label": "Sequence verified"
-                  },
-                  "archived": {
-                    "_label": "Archived"
-                  }
-                }
-              }
-            }
-          }
-        }
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.plasmids.pGfp.name"
       },
-      "features": {
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Features",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.plasmidFeatures",
-            "columns": {
-              "name": {
-                "_title": "Feature",
-                "field": "name",
-                "minWidth": "7.5rem"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Plasmid"
               },
-              "type": {
-                "_title": "Type",
-                "field": "type",
-                "options": {
-                  "promoter": {
-                    "_label": "Promoter"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.plasmids.pGfp",
+                "items": {
+                  "backbone": {
+                    "_term": "Backbone",
+                    "field": "backbone"
                   },
-                  "rbs": {
-                    "_label": "RBS"
+                  "insert": {
+                    "_term": "Insert",
+                    "field": "insert"
                   },
-                  "cds": {
-                    "_label": "CDS"
+                  "resistance": {
+                    "_term": "Resistance",
+                    "field": "resistance",
+                    "options": {
+                      "ampicillin": {
+                        "_label": "Ampicillin"
+                      },
+                      "kanamycin": {
+                        "_label": "Kanamycin"
+                      },
+                      "chloramphenicol": {
+                        "_label": "Chloramphenicol"
+                      },
+                      "spectinomycin": {
+                        "_label": "Spectinomycin"
+                      },
+                      "tetracycline": {
+                        "_label": "Tetracycline"
+                      }
+                    }
                   },
-                  "terminator": {
-                    "_label": "Terminator"
+                  "sizeBp": {
+                    "_term": "Size (bp)",
+                    "field": "sizeBp",
+                    "format": "number"
                   },
                   "origin": {
-                    "_label": "Origin"
+                    "_term": "Origin",
+                    "field": "origin"
                   },
-                  "marker": {
-                    "_label": "Marker"
+                  "hostName": {
+                    "_term": "Host",
+                    "field": "hostName"
                   },
-                  "tag": {
-                    "_label": "Tag"
-                  }
-                }
-              },
-              "start": {
-                "_title": "Start",
-                "field": "start",
-                "align": "end"
-              },
-              "end": {
-                "_title": "End",
-                "field": "end",
-                "align": "end"
-              },
-              "strand": {
-                "_title": "Strand",
-                "field": "strand",
-                "hideBelow": "sm",
-                "options": {
-                  "forward": {
-                    "_label": "Forward"
-                  },
-                  "reverse": {
-                    "_label": "Reverse"
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "designed": {
+                        "_label": "Designed"
+                      },
+                      "cloned": {
+                        "_label": "Cloned"
+                      },
+                      "verified": {
+                        "_label": "Sequence verified"
+                      },
+                      "archived": {
+                        "_label": "Archived"
+                      }
+                    }
                   }
                 }
               }
-            },
-            "where": {
-              "plasmid": "pGfp"
             }
           },
-          "chart": {
-            "component": "chart",
-            "type": "bar",
-            "<-records": "$.data.plasmidFeatures",
-            "x": "name",
-            "series": {
-              "length": {
-                "field": "length",
-                "_label": "Length (bp)"
-              }
+          "features": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
             },
-            "_title": "Feature lengths",
-            "legend": "none"
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Features"
+              },
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.plasmidFeatures",
+                "columns": {
+                  "name": {
+                    "_title": "Feature",
+                    "field": "name",
+                    "minWidth": "7.5rem"
+                  },
+                  "type": {
+                    "_title": "Type",
+                    "field": "type",
+                    "options": {
+                      "promoter": {
+                        "_label": "Promoter"
+                      },
+                      "rbs": {
+                        "_label": "RBS"
+                      },
+                      "cds": {
+                        "_label": "CDS"
+                      },
+                      "terminator": {
+                        "_label": "Terminator"
+                      },
+                      "origin": {
+                        "_label": "Origin"
+                      },
+                      "marker": {
+                        "_label": "Marker"
+                      },
+                      "tag": {
+                        "_label": "Tag"
+                      }
+                    }
+                  },
+                  "start": {
+                    "_title": "Start",
+                    "field": "start",
+                    "align": "end"
+                  },
+                  "end": {
+                    "_title": "End",
+                    "field": "end",
+                    "align": "end"
+                  },
+                  "strand": {
+                    "_title": "Strand",
+                    "field": "strand",
+                    "hideBelow": "sm",
+                    "options": {
+                      "forward": {
+                        "_label": "Forward"
+                      },
+                      "reverse": {
+                        "_label": "Reverse"
+                      }
+                    }
+                  }
+                },
+                "where": {
+                  "plasmid": "pGfp"
+                }
+              },
+              "chart": {
+                "component": "chart",
+                "type": "bar",
+                "<-records": "$.data.plasmidFeatures",
+                "x": "name",
+                "series": {
+                  "length": {
+                    "field": "length",
+                    "_label": "Length (bp)"
+                  }
+                },
+                "_title": "Feature lengths",
+                "legend": "none"
+              }
+            }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -191,7 +213,7 @@
       "type": "path",
       "default": "$.data.plasmids.pGfp",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The plasmid"
     },
@@ -199,14 +221,14 @@
       "type": "path",
       "default": "$.data.plasmidFeatures",
       "paths": [
-        "children.features.children.table.<-items",
-        "children.features.children.chart.<-records"
+        "children.body.children.features.children.table.<-items",
+        "children.body.children.features.children.chart.<-records"
       ],
       "description": "The features of the plasmid"
     }
   },
   "@version": {
-    "version": "1.3.0",
-    "hash": "sha256:30c2f06cf1de26893243370c845441db5c4fdc46b056bac26f816d4b09a23ebb"
+    "version": "2.0.0",
+    "hash": "sha256:ceabebf1cc587854b157216bbf8eff8070c6385b249a5e6a4ab764a5eb44a844"
   }
 }

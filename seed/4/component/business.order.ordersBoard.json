@@ -13,8 +13,12 @@
   ],
   "tree": {
     "component": "panel",
-    "_title": "Orders",
     "children": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "_text": "Orders"
+      },
       "board": {
         "component": "board",
         "<-records": "$.data.orders",
@@ -60,7 +64,7 @@
       "type": "string",
       "default": "Orders",
       "paths": [
-        "_title"
+        "children.heading._text"
       ],
       "description": "The heading"
     },
@@ -74,7 +78,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:ca7ef27e3d19b28f19e32caa77f8431ce5dec38142f5f41304028a2c82576c2d"
+    "version": "3.0.0",
+    "hash": "sha256:094dc324e9f73bc2d9fb78e03f807857f3006d5dede7f2574acbcac464ca7eaa"
   }
 }

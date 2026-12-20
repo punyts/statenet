@@ -36,194 +36,212 @@
       "title": "Home",
       "root": {
         "component": "panel",
-        "<-_title": "$.data.engagements.globexPortal.title",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md",
-          "gap": "lg"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "about": {
-            "component": "panel",
-            "bordered": true,
-            "_title": "Engagement",
-            "children": {
-              "terms": {
-                "component": "descriptionList",
-                "<-record": "$.data.engagements.globexPortal",
-                "items": {
-                  "counterparty": {
-                    "_term": "Client",
-                    "field": "counterparty"
-                  },
-                  "partnerName": {
-                    "_term": "Partner",
-                    "field": "partnerName"
-                  },
-                  "managerName": {
-                    "_term": "Manager",
-                    "field": "managerName"
-                  },
-                  "billingModel": {
-                    "_term": "Billing",
-                    "field": "billingModel",
-                    "options": {
-                      "timeAndMaterials": {
-                        "_label": "Time and materials"
-                      },
-                      "fixedFee": {
-                        "_label": "Fixed fee"
-                      },
-                      "retainer": {
-                        "_label": "Retainer"
-                      },
-                      "milestone": {
-                        "_label": "Milestones"
-                      }
-                    }
-                  },
-                  "status": {
-                    "_term": "Status",
-                    "field": "status",
-                    "options": {
-                      "draft": {
-                        "_label": "Draft"
-                      },
-                      "negotiation": {
-                        "_label": "In negotiation"
-                      },
-                      "signed": {
-                        "_label": "Signed"
-                      },
-                      "active": {
-                        "_label": "Active"
-                      },
-                      "expired": {
-                        "_label": "Expired"
-                      },
-                      "terminated": {
-                        "_label": "Terminated"
-                      }
-                    }
-                  },
-                  "fromDate": {
-                    "_term": "Starts",
-                    "field": "fromDate"
-                  },
-                  "thruDate": {
-                    "_term": "Ends",
-                    "field": "thruDate"
-                  },
-                  "amount": {
-                    "_term": "Value",
-                    "field": "amount",
-                    "format": "currency"
-                  }
-                }
-              }
-            }
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "<-_text": "$.data.engagements.globexPortal.title"
           },
-          "tabs": {
-            "component": "tabs",
-            "placement": {
-              "span": 2
+          "body": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
             },
-            "active": "sows",
             "children": {
-              "sows": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.statementsOfWork",
-                "columns": {
-                  "title": {
-                    "_title": "Statement of work",
-                    "field": "title",
-                    "minWidth": "7.5rem"
+              "about": {
+                "component": "panel",
+                "bordered": true,
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Engagement"
                   },
-                  "number": {
-                    "_title": "Number",
-                    "field": "number"
-                  },
-                  "status": {
-                    "_title": "Status",
-                    "field": "status",
-                    "options": {
-                      "draft": {
-                        "_label": "Draft"
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.engagements.globexPortal",
+                    "items": {
+                      "counterparty": {
+                        "_term": "Client",
+                        "field": "counterparty"
                       },
-                      "inReview": {
-                        "_label": "In review"
+                      "partnerName": {
+                        "_term": "Partner",
+                        "field": "partnerName"
                       },
-                      "signed": {
-                        "_label": "Signed"
+                      "managerName": {
+                        "_term": "Manager",
+                        "field": "managerName"
                       },
-                      "closed": {
-                        "_label": "Closed"
+                      "billingModel": {
+                        "_term": "Billing",
+                        "field": "billingModel",
+                        "options": {
+                          "timeAndMaterials": {
+                            "_label": "Time and materials"
+                          },
+                          "fixedFee": {
+                            "_label": "Fixed fee"
+                          },
+                          "retainer": {
+                            "_label": "Retainer"
+                          },
+                          "milestone": {
+                            "_label": "Milestones"
+                          }
+                        }
+                      },
+                      "status": {
+                        "_term": "Status",
+                        "field": "status",
+                        "options": {
+                          "draft": {
+                            "_label": "Draft"
+                          },
+                          "negotiation": {
+                            "_label": "In negotiation"
+                          },
+                          "signed": {
+                            "_label": "Signed"
+                          },
+                          "active": {
+                            "_label": "Active"
+                          },
+                          "expired": {
+                            "_label": "Expired"
+                          },
+                          "terminated": {
+                            "_label": "Terminated"
+                          }
+                        }
+                      },
+                      "fromDate": {
+                        "_term": "Starts",
+                        "field": "fromDate"
+                      },
+                      "thruDate": {
+                        "_term": "Ends",
+                        "field": "thruDate"
+                      },
+                      "amount": {
+                        "_term": "Value",
+                        "field": "amount",
+                        "format": "currency"
                       }
                     }
-                  },
-                  "value": {
-                    "_title": "Value",
-                    "field": "value",
-                    "format": "currency",
-                    "align": "end",
-                    "hideBelow": "sm"
                   }
-                },
-                "where": {
-                  "engagement": "globexPortal"
-                },
-                "placement": {
-                  "_tab": "Statements of work"
                 }
               },
-              "deliverables": {
-                "component": "table",
-                "stackBelow": "sm",
-                "<-items": "$.data.deliverables",
-                "columns": {
-                  "title": {
-                    "_title": "Deliverable",
-                    "field": "title",
-                    "minWidth": "7.5rem"
-                  },
-                  "dueOn": {
-                    "_title": "Due",
-                    "field": "dueOn"
-                  },
-                  "status": {
-                    "_title": "Status",
-                    "field": "status",
-                    "options": {
-                      "planned": {
-                        "_label": "Planned"
+              "tabs": {
+                "component": "tabs",
+                "placement": {
+                  "span": 2
+                },
+                "active": "sows",
+                "children": {
+                  "sows": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.statementsOfWork",
+                    "columns": {
+                      "title": {
+                        "_title": "Statement of work",
+                        "field": "title",
+                        "minWidth": "7.5rem"
                       },
-                      "inProgress": {
-                        "_label": "In progress"
+                      "number": {
+                        "_title": "Number",
+                        "field": "number"
                       },
-                      "inReview": {
-                        "_label": "Client review"
+                      "status": {
+                        "_title": "Status",
+                        "field": "status",
+                        "options": {
+                          "draft": {
+                            "_label": "Draft"
+                          },
+                          "inReview": {
+                            "_label": "In review"
+                          },
+                          "signed": {
+                            "_label": "Signed"
+                          },
+                          "closed": {
+                            "_label": "Closed"
+                          }
+                        }
                       },
-                      "accepted": {
-                        "_label": "Accepted"
-                      },
-                      "rejected": {
-                        "_label": "Rejected"
+                      "value": {
+                        "_title": "Value",
+                        "field": "value",
+                        "format": "currency",
+                        "align": "end",
+                        "hideBelow": "sm"
                       }
+                    },
+                    "where": {
+                      "engagement": "globexPortal"
+                    },
+                    "placement": {
+                      "_tab": "Statements of work"
                     }
                   },
-                  "ownerName": {
-                    "_title": "Owner",
-                    "field": "ownerName",
-                    "hideBelow": "sm"
+                  "deliverables": {
+                    "component": "table",
+                    "stackBelow": "sm",
+                    "<-items": "$.data.deliverables",
+                    "columns": {
+                      "title": {
+                        "_title": "Deliverable",
+                        "field": "title",
+                        "minWidth": "7.5rem"
+                      },
+                      "dueOn": {
+                        "_title": "Due",
+                        "field": "dueOn"
+                      },
+                      "status": {
+                        "_title": "Status",
+                        "field": "status",
+                        "options": {
+                          "planned": {
+                            "_label": "Planned"
+                          },
+                          "inProgress": {
+                            "_label": "In progress"
+                          },
+                          "inReview": {
+                            "_label": "Client review"
+                          },
+                          "accepted": {
+                            "_label": "Accepted"
+                          },
+                          "rejected": {
+                            "_label": "Rejected"
+                          }
+                        }
+                      },
+                      "ownerName": {
+                        "_title": "Owner",
+                        "field": "ownerName",
+                        "hideBelow": "sm"
+                      }
+                    },
+                    "where": {
+                      "sow": "portalBuild"
+                    },
+                    "placement": {
+                      "_tab": "Deliverables"
+                    }
                   }
-                },
-                "where": {
-                  "sow": "portalBuild"
-                },
-                "placement": {
-                  "_tab": "Deliverables"
                 }
               }
             }
@@ -233,7 +251,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:698fa1aca4c0cfe383eed6caeb7511786e28d0e5898f028053fd17eae07ebb7c"
+    "version": "3.0.0",
+    "hash": "sha256:30d923417a2eb7682a8467d66f9d4c67335ceaad09aed337f6b20aed5324204b"
   }
 }

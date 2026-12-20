@@ -13,148 +13,170 @@
   ],
   "tree": {
     "component": "panel",
-    "<-_title": "$.data.transects.lowerReach.name",
     "layout": {
-      "type": "grid",
-      "cols": 3,
-      "collapseBelow": "md",
-      "gap": "lg"
+      "type": "column",
+      "gap": "md"
     },
     "children": {
-      "about": {
+      "heading": {
+        "component": "text",
+        "textRole": "heading",
+        "<-_text": "$.data.transects.lowerReach.name"
+      },
+      "body": {
         "component": "panel",
-        "bordered": true,
-        "_title": "Transect",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
         "children": {
-          "terms": {
-            "component": "descriptionList",
-            "<-record": "$.data.transects.lowerReach",
-            "items": {
-              "code": {
-                "_term": "Code",
-                "field": "code"
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Transect"
               },
-              "startLat": {
-                "_term": "Start latitude",
-                "field": "startLat"
-              },
-              "startLng": {
-                "_term": "Start longitude",
-                "field": "startLng"
-              },
-              "endLat": {
-                "_term": "End latitude",
-                "field": "endLat"
-              },
-              "endLng": {
-                "_term": "End longitude",
-                "field": "endLng"
-              },
-              "lengthM": {
-                "_term": "Length (m)",
-                "field": "lengthM"
-              },
-              "habitat": {
-                "_term": "Habitat",
-                "field": "habitat",
-                "options": {
-                  "river": {
-                    "_label": "River channel"
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.transects.lowerReach",
+                "items": {
+                  "code": {
+                    "_term": "Code",
+                    "field": "code"
                   },
-                  "riparian": {
-                    "_label": "Riparian strip"
+                  "startLat": {
+                    "_term": "Start latitude",
+                    "field": "startLat"
                   },
-                  "woodland": {
-                    "_label": "Broadleaf woodland"
+                  "startLng": {
+                    "_term": "Start longitude",
+                    "field": "startLng"
                   },
-                  "grassland": {
-                    "_label": "Grassland"
+                  "endLat": {
+                    "_term": "End latitude",
+                    "field": "endLat"
                   },
-                  "heath": {
-                    "_label": "Heath"
+                  "endLng": {
+                    "_term": "End longitude",
+                    "field": "endLng"
                   },
-                  "wetland": {
-                    "_label": "Wetland"
-                  }
-                }
-              },
-              "status": {
-                "_term": "Status",
-                "field": "status",
-                "options": {
-                  "active": {
-                    "_label": "Active"
+                  "lengthM": {
+                    "_term": "Length (m)",
+                    "field": "lengthM"
                   },
-                  "suspended": {
-                    "_label": "Suspended"
+                  "habitat": {
+                    "_term": "Habitat",
+                    "field": "habitat",
+                    "options": {
+                      "river": {
+                        "_label": "River channel"
+                      },
+                      "riparian": {
+                        "_label": "Riparian strip"
+                      },
+                      "woodland": {
+                        "_label": "Broadleaf woodland"
+                      },
+                      "grassland": {
+                        "_label": "Grassland"
+                      },
+                      "heath": {
+                        "_label": "Heath"
+                      },
+                      "wetland": {
+                        "_label": "Wetland"
+                      }
+                    }
                   },
-                  "retired": {
-                    "_label": "Retired"
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "active": {
+                        "_label": "Active"
+                      },
+                      "suspended": {
+                        "_label": "Suspended"
+                      },
+                      "retired": {
+                        "_label": "Retired"
+                      }
+                    }
                   }
                 }
               }
             }
-          }
-        }
-      },
-      "segments": {
-        "component": "panel",
-        "bordered": true,
-        "_title": "Segments",
-        "children": {
-          "table": {
-            "component": "table",
-            "stackBelow": "sm",
-            "<-items": "$.data.transectSegments",
-            "columns": {
-              "label": {
-                "_title": "Segment",
-                "field": "label",
-                "minWidth": "7.5rem"
+          },
+          "segments": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 2
+            },
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Segments"
               },
-              "fromM": {
-                "_title": "From (m)",
-                "field": "fromM",
-                "align": "end"
-              },
-              "toM": {
-                "_title": "To (m)",
-                "field": "toM",
-                "align": "end"
-              },
-              "habitat": {
-                "_title": "Habitat",
-                "field": "habitat",
-                "options": {
-                  "river": {
-                    "_label": "River channel"
+              "table": {
+                "component": "table",
+                "stackBelow": "sm",
+                "<-items": "$.data.transectSegments",
+                "columns": {
+                  "label": {
+                    "_title": "Segment",
+                    "field": "label",
+                    "minWidth": "7.5rem"
                   },
-                  "riparian": {
-                    "_label": "Riparian strip"
+                  "fromM": {
+                    "_title": "From (m)",
+                    "field": "fromM",
+                    "align": "end"
                   },
-                  "woodland": {
-                    "_label": "Broadleaf woodland"
+                  "toM": {
+                    "_title": "To (m)",
+                    "field": "toM",
+                    "align": "end"
                   },
-                  "grassland": {
-                    "_label": "Grassland"
-                  },
-                  "heath": {
-                    "_label": "Heath"
-                  },
-                  "wetland": {
-                    "_label": "Wetland"
+                  "habitat": {
+                    "_title": "Habitat",
+                    "field": "habitat",
+                    "options": {
+                      "river": {
+                        "_label": "River channel"
+                      },
+                      "riparian": {
+                        "_label": "Riparian strip"
+                      },
+                      "woodland": {
+                        "_label": "Broadleaf woodland"
+                      },
+                      "grassland": {
+                        "_label": "Grassland"
+                      },
+                      "heath": {
+                        "_label": "Heath"
+                      },
+                      "wetland": {
+                        "_label": "Wetland"
+                      }
+                    },
+                    "hideBelow": "sm"
                   }
                 },
-                "hideBelow": "sm"
+                "where": {
+                  "transect": "lowerReach"
+                }
               }
-            },
-            "where": {
-              "transect": "lowerReach"
             }
           }
-        },
-        "placement": {
-          "span": 2
         }
       }
     }
@@ -165,13 +187,13 @@
       "type": "path",
       "default": "$.data.transects.lowerReach",
       "paths": [
-        "children.about.children.terms.<-record"
+        "children.body.children.about.children.terms.<-record"
       ],
       "description": "The transect shown"
     }
   },
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:451155d60c7efb53a4b72647761bd0b162f8c94cea7b63188e0711060e7ba352"
+    "version": "2.0.0",
+    "hash": "sha256:d24deb6656443eea8b4127275064cd9a1df415fa6ffb4d1abe63a3873fd1587f"
   }
 }
