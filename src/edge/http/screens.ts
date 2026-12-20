@@ -257,7 +257,7 @@ function mostInView() {
 function tiles() {
     const [width, height] = shell.canvas.size();
     if (screens.length === 0) {
-        return [{ id: '-add', app: appId, title: T['screens.addFirst'], note: '', live: false, active: false, width, height, measure: [], noBoxes: true, noInspect: true, marks: [], xray: '', focus: '', noXray: true, drop: {}, dropAt: '', viewBox: { x: 0, y: 0, width, height }, column: lane(0), row: 0, add: true, noAdd: false, noHead: true, noCode: true, mode: 'preview', noMore: true, noClose: true, moreLabel: '', closeLabel: '' }];
+        return [{ id: '-add', app: appId, title: T['screens.addFirst'], note: '', live: false, active: false, width, height, measure: [], noBoxes: true, noInspect: true, marks: [], xray: '', focus: '', noXray: true, overlayZoom: 1, drop: {}, dropAt: '', viewBox: { x: 0, y: 0, width, height }, column: lane(0), row: 0, add: true, noAdd: false, noHead: true, noCode: true, mode: 'preview', noMore: true, noClose: true, moreLabel: '', closeLabel: '' }];
     }
     return screens.map((screen, index) => {
         const live = isLive(screen.name);
@@ -286,6 +286,10 @@ function tiles() {
             xray,
             focus: xray === '' ? '' : xrayFocus,
             noXray: xray === '',
+            // The x-ray is laid out at two thirds of the app's pixels and drawn back up (overlayZoom below 1 draws the overlay
+            // larger), so it is half as large again and still scales with the board's zoom as the screen does; written
+            // here, since this runs in the page as its own source
+            overlayZoom: xray === '' ? 1 : 0.667,
             // While a part is placed, the live app tiles its containers with drop zones; the one under the pointer shows
             drop: inspecting && dropping ? { ...dropping, unit: Number((1 / (view.zoom || 1)).toFixed(4)) } : {},
             dropAt: inspecting && dropping ? dropAt : '',

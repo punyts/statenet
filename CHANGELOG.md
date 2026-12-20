@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **A screen's row gives the x-ray an `overlayZoom` of 0.667.** The x-ray is laid out at two thirds of the app's pixels and
+  drawn back up, half as large again, at any zoom. Test: `src/edge/http` tests.
 - **A screen's row has no `overlayZoom`.** The x-ray scales with the board's zoom, so nothing sets the overlay's zoom.
   Breaking. Test: `src/edge/http` tests.
 - **The Link chooser's tests follow SUI-LINK-SETTING.** A part's setting is no longer offered to a link; an event's set still offers it. Tests: `src/edge/http/linkChoices.test.ts`, `pressActions.test.ts`, `linkSweep.test.ts`.
