@@ -27,8 +27,8 @@ const SCOPE = {
         { binding: 'draft', name: 'book', path: '$.data.draft', kind: 'model', owned: true, fields: [{ name: 'pages', type: 'integer', required: false }] }
     ],
     parts: [
-        { name: 'list', named: false, suggested: 'list', path: `${HOME}.list`, label: '', inRow: false, selectable: 'none', records: [{ name: 'current', binding: 'books' }], properties: [{ name: 'current', type: 'object' }, { name: 'divided', type: 'boolean' }] },
-        { name: 'title', named: true, suggested: 'title', path: `${HOME}.title`, label: 'Title', inRow: false, records: [], properties: [{ name: 'value', type: 'string' }, { name: 'icon', type: 'icon' }] },
+        { name: 'list', named: false, suggested: 'list', path: `${HOME}.list`, label: '', inRow: false, selectable: 'none', records: [{ name: 'current', binding: 'books' }], properties: [{ name: 'current', type: 'object', written: true }, { name: 'divided', type: 'boolean' }, { name: 'expanded', type: 'boolean', written: true }] },
+        { name: 'title', named: true, suggested: 'title', path: `${HOME}.title`, label: 'Title', inRow: false, records: [], properties: [{ name: 'value', type: 'string', written: true }, { name: 'icon', type: 'icon' }] },
         { name: 'many', named: true, suggested: 'many', path: `${HOME}.many`, label: '', inRow: false, selectable: 'multi', records: [{ name: 'current', binding: 'books' }], properties: [] },
         { name: 'text', named: false, suggested: 'rowText', path: `${HOME}.list.row`, label: 'Row', inRow: true, records: [], properties: [{ name: 'tone', type: 'string' }] },
         { name: 'banner', named: true, suggested: 'banner', path: '$.app.children.banner', label: 'Reading list', inRow: false, records: [], properties: [{ name: 'tone', type: 'string' }] },
@@ -86,11 +86,8 @@ describe("The inspector's Link chooser", () => {
             targets: [{ path: '#list.current.title', field: 'title', name: { path: `${HOME}.list.@id`, value: 'list' } }],
             single: `${HOME}.list.selectable`
         });
-        // Not a part of the row template, nor one of the app node without a name
-        expect(groups[1]?.targets).toEqual([
-            { path: '#title.value', part: 'Title', property: 'value' },
-            { path: '#banner.tone', part: 'Reading list', property: 'tone' }
-        ]);
+        // Not a part of the row template, nor one of the app node without a name, nor a part's setting (SUI-LINK-SETTING)
+        expect(groups[1]?.targets).toEqual([{ path: '#title.value', part: 'Title', property: 'value' }]);
         expect(groups[2]?.targets.map((target) => target.word)).toEqual(['syncStatus', 'syncMode']);
     });
 
@@ -106,15 +103,15 @@ describe("The inspector's Link chooser", () => {
         expect(items[0]).toMatchObject({ title: 'books-shelf', targets: [{ path: '$.data.books', word: 'allRecords' }] });
     });
 
-    it("should offer a property SUI-LINK-OWN watches the parts of the screen only, and an icon only another part's icon", () => {
+    it("should offer a property SUI-LINK-OWN watches the parts of the screen only, and nothing that is another part's setting", () => {
         // Act
         const hidden = linkGroups(SCOPE, FIELD, 'hidden', { type: 'boolean' });
         const icon = linkGroups(SCOPE, FIELD, 'icon', { type: 'icon' });
 
         // Assert
         expect(hidden.map((group) => group.key)).toEqual(['parts']);
-        expect(hidden[0]?.targets).toEqual([{ path: '#list.divided', part: 'list', property: 'divided', name: { path: `${HOME}.list.@id`, value: 'list' } }]);
-        expect(icon).toEqual([{ key: 'parts', kind: 'parts', targets: [{ path: '#title.icon', part: 'Title', property: 'icon' }] }]);
+        expect(hidden[0]?.targets).toEqual([{ path: '#list.expanded', part: 'list', property: 'expanded', name: { path: `${HOME}.list.@id`, value: 'list' } }]);
+        expect(icon).toEqual([]);
     });
 
     it("should offer This row first inside a row template, with the fields of the owner's dataset", () => {
@@ -168,11 +165,11 @@ describe("The inspector's Link chooser", () => {
         const group = linkGroups(SCOPE, FIELD, 'value', { type: 'string' }).find((each) => each.key === 'parts') as LinkGroup;
 
         // Act
-        const writes = linkWrites(FIELD, 'value', { component: 'textField', '<-value': '#banner.tone' }, group, group.targets[0]!);
+        const writes = linkWrites(FIELD, 'value', { component: 'textField', '<-value': '$.data.draft.title' }, group, group.targets[0]!);
 
         // Assert
         expect(writes.operations).toEqual([{ op: 'set', path: `${FIELD}.<-value`, value: '#title.value' }]);
-        expect(writes.back).toEqual([{ op: 'set', path: `${FIELD}.<-value`, value: '#banner.tone' }]);
+        expect(writes.back).toEqual([{ op: 'set', path: `${FIELD}.<-value`, value: '$.data.draft.title' }]);
     });
 
     it('should unlink to the literal kept, else to the default of a required property, else to nothing', () => {
@@ -243,10 +240,10 @@ describe("The inspector's Link chooser", () => {
             name: 'b',
             links: { label: '#e.value' },
             parts: [
-                { name: 'a', named: true, suggested: 'a', path: `${HOME}.a`, label: 'A', inRow: false, records: [], properties: [{ name: 'value', type: 'string' }], links: { value: '#b.value' } },
-                { name: 'c', named: true, suggested: 'c', path: `${HOME}.c`, label: 'C', inRow: false, records: [], properties: [{ name: 'value', type: 'string' }], links: { value: '#a.value' } },
-                { name: 'd', named: true, suggested: 'd', path: `${HOME}.d`, label: 'D', inRow: false, records: [], properties: [{ name: 'value', type: 'string' }], links: { value: '#b.label' } },
-                { name: 'e', named: true, suggested: 'e', path: `${HOME}.e`, label: 'E', inRow: false, records: [], properties: [{ name: 'value', type: 'string' }], links: { value: '$.data.draft.title' } }
+                { name: 'a', named: true, suggested: 'a', path: `${HOME}.a`, label: 'A', inRow: false, records: [], properties: [{ name: 'value', type: 'string', written: true }], links: { value: '#b.value' } },
+                { name: 'c', named: true, suggested: 'c', path: `${HOME}.c`, label: 'C', inRow: false, records: [], properties: [{ name: 'value', type: 'string', written: true }], links: { value: '#a.value' } },
+                { name: 'd', named: true, suggested: 'd', path: `${HOME}.d`, label: 'D', inRow: false, records: [], properties: [{ name: 'value', type: 'string', written: true }], links: { value: '#b.label' } },
+                { name: 'e', named: true, suggested: 'e', path: `${HOME}.e`, label: 'E', inRow: false, records: [], properties: [{ name: 'value', type: 'string', written: true }], links: { value: '$.data.draft.title' } }
             ]
         };
 

@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **The Link chooser's tests follow SUI-LINK-SETTING.** A part's setting is no longer offered to a link; an event's set still offers it. Tests: `src/edge/http/linkChoices.test.ts`, `pressActions.test.ts`, `linkSweep.test.ts`.
 - **Fix: an attached site page no longer keeps a scrollbar's width free.** The panel a site page fills in an
   `embeddedApp` drops `scrollbar-gutter: stable`, so a page that fits, such as the editor's board, reaches the frame's
   right edge instead of stopping about 15px short; a page that overflows still scrolls. Test: none (layout only).
