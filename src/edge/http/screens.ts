@@ -257,7 +257,7 @@ function mostInView() {
 function tiles() {
     const [width, height] = shell.canvas.size();
     if (screens.length === 0) {
-        return [{ id: '-add', app: appId, title: T['screens.addFirst'], note: '', live: false, active: false, width, height, measure: [], noBoxes: true, noInspect: true, marks: [], xray: '', focus: '', noXray: true, overlayZoom: 1, drop: {}, dropAt: '', viewBox: { x: 0, y: 0, width, height }, column: lane(0), row: 0, add: true, noAdd: false, noHead: true, noCode: true, mode: 'preview', noMore: true, noClose: true, moreLabel: '', closeLabel: '' }];
+        return [{ id: '-add', app: appId, title: T['screens.addFirst'], note: '', live: false, active: false, width, height, measure: [], noBoxes: true, noInspect: true, marks: [], xray: '', focus: '', noXray: true, drop: {}, dropAt: '', viewBox: { x: 0, y: 0, width, height }, column: lane(0), row: 0, add: true, noAdd: false, noHead: true, noCode: true, mode: 'preview', noMore: true, noClose: true, moreLabel: '', closeLabel: '' }];
     }
     return screens.map((screen, index) => {
         const live = isLive(screen.name);
@@ -286,8 +286,6 @@ function tiles() {
             xray,
             focus: xray === '' ? '' : xrayFocus,
             noXray: xray === '',
-            // The x-ray is laid out at the board's zoom, so its text keeps its size on screen
-            overlayZoom: xray === '' ? 1 : Number(view.zoom.toFixed(3)),
             // While a part is placed, the live app tiles its containers with drop zones; the one under the pointer shows
             drop: inspecting && dropping ? { ...dropping, unit: Number((1 / (view.zoom || 1)).toFixed(4)) } : {},
             dropAt: inspecting && dropping ? dropAt : '',
