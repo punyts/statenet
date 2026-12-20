@@ -116,6 +116,8 @@ export function partReferences<K extends PartKind>(kind: K, body: UiPartBodies[K
     }
     else if (kind === 'components' || kind === 'patterns') {
         for (const name of componentNames((body as UiPartBodies['components' | 'patterns']).tree)) refs.add('components', name);
+        // a component scoped to an app (docs/design/components-view.md) names it, so renaming the app renames the scope
+        if (kind === 'components' && isRecord(body)) refs.add('apps', body['app']);
     } else if (kind === 'bundles') {
         const parts = isRecord(body) ? body['parts'] : undefined;
         for (const [named, names] of Object.entries(isRecord(parts) ? parts : {})) {

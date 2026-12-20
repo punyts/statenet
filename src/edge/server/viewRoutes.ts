@@ -72,6 +72,8 @@ export interface ViewRouteContext {
     readonly kept: Pick<EditorViews, 'of' | 'keep'>;
     /** The shapes of the library's components by name: which linked properties a component writes */
     readonly shapes: Shapes;
+    /** The universal org's components (docs/design/components-view.md): each one's name, category and summary */
+    readonly universalComponents: () => Promise<readonly JsonRecord[]>;
     /** The component library as the Locale view reads it: the components, the languages they ship and their overlays */
     readonly locale: LocaleLibrary;
     /** The path data of icons by name, those of the runtime's core set left out */
@@ -559,6 +561,10 @@ export function viewRoutes(context: ViewRouteContext) {
         const appUses = apps.flatMap((part) => (part === undefined ? [] : [{ name: part.name, uses: componentsOf(part.body) }]));
         const componentUses = owned.map((part) => ({ name: part.name, uses: componentsOf((part.body as unknown as JsonRecord)['tree']) }));
         return {
+            // the app the view is open on, and whose the workspace is: a person's components are personal, an org's the org's
+            app: place.app.name,
+            owner: place.workspaceId === place.user.id ? 'person' : 'org',
+            universal: [...(await context.universalComponents())],
             components: owned.map((part) => {
                 const body = part.body as unknown as JsonRecord;
                 return {
@@ -569,6 +575,7 @@ export function viewRoutes(context: ViewRouteContext) {
                     ...(typeof body['summary'] === 'string' && { summary: body['summary'] }),
                     ...(typeof body['category'] === 'string' && { category: body['category'] }),
                     ...(Array.isArray(body['purposes']) && { purposes: body['purposes'] }),
+                    ...(typeof body['app'] === 'string' && { app: body['app'] }),
                     usedBy: appUses.filter((app) => app.uses.has(part.name)).map((app) => app.name),
                     usedIn: componentUses.filter((other) => other.name !== part.name && other.uses.has(part.name)).map((other) => other.name)
                 };
@@ -589,15 +596,24 @@ export function viewRoutes(context: ViewRouteContext) {
                 if (!NAME.test(name)) throw new Refused(400, 'A component name is lower case letters, digits and dashes, starting with a letter.');
                 if (Object.hasOwn(context.shapes, name)) throw new Refused(400, `"${name}" is a library component: give another name.`, [], { reason: 'componentReserved', name });
                 if ((await place.services.parts.findByName('components', name)) !== undefined) throw new Refused(400, `You already have a component named "${name}": give another name.`, [], { reason: 'componentTaken', name });
-                const written = await call(place.services, 'ui_composed_write', { name, tree: NEW_COMPONENT, exposes: [{ path: 'children.text._text', description: 'text' }] });
-                return { component: name, revision: written['revision'] };
+                // made in the layer's category, and for this app alone unless the person made it the workspace's
+                const category = typeof body['category'] === 'string' && body['category'] !== '' ? { category: body['category'] } : {};
+                const scope = body['scope'] === 'owner' ? {} : { app: place.app.name };
+                try {
+                    const written = await call(place.services, 'ui_composed_write', { name, tree: NEW_COMPONENT, exposes: [{ path: 'children.text._text', description: 'text' }], ...category, ...scope });
+                    return { component: name, revision: written['revision'] };
+                } catch (error) {
+                    const first = error instanceof Refused && Array.isArray(error.errors) && isRecord(error.errors[0]) ? error.errors[0]['message'] : undefined;
+                    if (error instanceof Refused && typeof first === 'string') throw new Refused(error.status, `The component was refused: ${first}`, error.errors);
+                    throw error;
+                }
             }
             case 'details':
             case 'tree': {
                 if (typeof revision !== 'number') throw new Refused(400, REVISION_SAY);
                 const fields: JsonRecord = body['action'] === 'tree'
                     ? { tree: isRecord(body['tree']) ? body['tree'] : {} }
-                    : { summary: typeof body['summary'] === 'string' ? body['summary'] : '', category: typeof body['category'] === 'string' ? body['category'] : '', purposes: Array.isArray(body['purposes']) ? body['purposes'] : [] };
+                    : { summary: typeof body['summary'] === 'string' ? body['summary'] : '', category: typeof body['category'] === 'string' ? body['category'] : '', purposes: Array.isArray(body['purposes']) ? body['purposes'] : [], ...(body['scope'] === 'app' ? { app: place.app.name } : body['scope'] === 'owner' ? { app: '' } : {}) };
                 try {
                     const written = await call(place.services, 'ui_composed_write', { name, expectedRevision: revision, ...fields });
                     return { component: name, revision: written['revision'] };

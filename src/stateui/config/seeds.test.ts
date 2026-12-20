@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { createStatenetParts } from './statenetParts.js';
 import { installStarters, SHAPE_SHOWCASE_PREFIX, shapeStarters } from './seeds.js';
-import { SHAPES_OWNER_ID } from './workspaceServices.js';
+import { UNIVERSAL_OWNER_ID } from './workspaceServices.js';
 import { SHOWCASE_APP } from './seeds.js';
 import type { UiPartBodies } from '../domain/UiPart.js';
 
@@ -19,7 +19,7 @@ function parts(): ReturnType<typeof createStatenetParts> {
 }
 
 describe('the shapes showcase starters', () => {
-    it('should hold the shapes showcase board, its scheme themes and a link to the shapes org for every shape they draw', async () => {
+    it('should hold the shapes showcase board, its scheme themes and a link to the universal org for every shape they draw', async () => {
         // Arrange
         const names = (value: unknown, found: Set<string>): Set<string> => {
             if (Array.isArray(value)) value.forEach((item) => names(item, found));
@@ -39,7 +39,7 @@ describe('the shapes showcase starters', () => {
         expect(apps.length + themes.length + links.size).toBe(seed.length);
         const drawn = [...names(apps.map((app) => app.state), new Set())].filter((name) => name.startsWith('universal.'));
         expect(drawn.length).toBeGreaterThan(300);
-        for (const name of drawn) expect(links.get(name)?.['@link'], name).toMatchObject({ owner: SHAPES_OWNER_ID, name, range: expect.stringMatching(/^\^\d+\.\d+\.\d+$/) });
+        for (const name of drawn) expect(links.get(name)?.['@link'], name).toMatchObject({ owner: UNIVERSAL_OWNER_ID, name, range: expect.stringMatching(/^\^\d+\.\d+\.\d+$/) });
         for (const state of links.values()) expect(Object.keys(state).sort()).toEqual(['@link', '@part']);
     });
 

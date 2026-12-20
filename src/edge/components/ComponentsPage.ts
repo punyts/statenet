@@ -9,5 +9,5 @@ export const COMPONENTS_APP = 'magnetic-components';
 /** What the page script hears of the Components view: nothing; the page reads and writes through its own logic */
 export const COMPONENTS_HEARING: Hearing = {};
 
-/** The Components view's contract with `views.ts` */
-export const COMPONENTS: PageContract = contractOf(COMPONENTS_APP, 'Components', hearingIds(COMPONENTS_HEARING));
+/** The Components view's contract with `views.ts`: its canvas, keyed `canvas`, is what the editor's zoom drives */
+export const COMPONENTS: PageContract = contractOf(COMPONENTS_APP, 'Components', hearingIds(COMPONENTS_HEARING), ['canvas']);

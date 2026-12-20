@@ -13,8 +13,11 @@ export const LIBRARY_ADDRESS_OWNER = 'library';
 /** The theme org's owner in a dotted address (`themes.theme.universal.platform.material`) */
 export const THEMES_ADDRESS_OWNER = 'themes';
 
-/** The shapes org's owner in a dotted address (`shapes.component.universal.bpmn.userTask`, docs/design/shapes-org.md) */
-export const SHAPES_ADDRESS_OWNER = 'shapes';
+/**
+ * The universal org's owner in a dotted address (`universal.component.universal.bpmn.userTask`,
+ * `universal.component.universal.biped.person`; docs/design/shapes-org.md, scene-org.md)
+ */
+export const UNIVERSAL_ADDRESS_OWNER = 'universal';
 
 /** The icons org's owner in a dotted address (`icons.icon.arrow-up`, docs/design/packs.md) */
 export const ICONS_ADDRESS_OWNER = 'icons';
@@ -22,12 +25,9 @@ export const ICONS_ADDRESS_OWNER = 'icons';
 /** The images org's owner in a dotted address (`images.bundle.textures`, docs/design/packs.md, "Images") */
 export const IMAGES_ADDRESS_OWNER = 'images';
 
-/** The scene org's owner in a dotted address (`scene.component.universal.biped.person`, docs/design/scene-org.md) */
-export const SCENE_ADDRESS_OWNER = 'scene';
-
 /**
  * An owner whose releases every other owner reads (docs/design/statenet-library.md, "Library reading across owners"):
- * the library (4), the theme org (5), the shapes org (6), the icons org (7), the images org (8) and the scene org (9)
+ * the library (4), the theme org (5), the universal org (6), the icons org (7) and the images org (8)
  */
 export interface PublicOwner {
     /** The owner's id */

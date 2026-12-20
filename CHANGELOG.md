@@ -1,6 +1,19 @@
 # Changelog
 
 ## Unreleased
+- **A component can belong to one app.** `ui_composed_write` takes `app` (`""` gives it back to the owner); naming an app
+  the owner lacks, or one while other apps use the component, is refused. Assembling or writing any other app leaves
+  the component out, so using it reads as an unknown component; renaming the app renames the scope. Test:
+  stateui-mcp's `test/composedTools.test.ts`.
+- **The universal org.** Breaking. Owner 6 is the universal org: the shapes org's seed (stateui-2d's) and the scene
+  org's (`seed/9` moved to `seed/6`), with `UNIVERSAL_WORKSPACE_ID` and `SEED_OWNERS.universal` replacing the shapes and
+  scene names. Only that owner installs from a package and the folder here together. Tests: `src/seed.test.ts`,
+  `src/stateui/config/seeds.test.ts`.
+- **The Components view as a board.** Its read gives the view's app, whether the owner is a person or an org, the
+  universal org's components (read once per start) and each component's app; the library's entries carry their tier.
+  Create takes a category and a scope (the view's app unless `owner`), details a scope, and a refusal says "The
+  component was refused: …". The editor's zoom drives the view's canvas and shows its zoom. Test: statenet-server's
+  `src/server/viewRoutes.test.ts`.
 - **The editor's Components view.** `GET /edit/{app}/views/components` answers the owner's components with their
   trees, exposed paths, search fields and the apps and components that use each; `POST` creates one (a column panel
   holding a text), writes its details or tree, or deletes it, at its revision. A taken or library name and a component

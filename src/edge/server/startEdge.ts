@@ -11,7 +11,7 @@ import type { StateUiServices } from '../../stateui/index.js';
 import type { EdgeBackend, EdgeSearch } from './backend.js';
 import type { AccountStore, BudgetStore, ConnectionStore, EdgeStores, GrantStore, OrgDomainStore, OrgPolicyStore, OrgSamlStore, OrgSsoStore, OrgStore, OwnerKeyStore, SessionStore } from '../stores/index.js';
 import type { AppLogicLimits, InstanceNamespaceStore, PartKind, ServicesStorage } from '../../stateui/index.js';
-import { createAggregate, createLocalNode, installedSeedDirOf, SEED_OWNERS } from '../../index.js';
+import { createAggregate, createLocalNode, installedSeedDirsOf, SEED_OWNERS } from '../../index.js';
 import type { LocalNode, WriteTokenPolicy } from '../../index.js';
 import type { Authority, EpochStorage } from '@punyts/state-sync/authority';
 import { isReported, report } from '@punyts/core';
@@ -70,7 +70,7 @@ import { orgTextsOf } from '../http/orgText.js';
 import { bindingsOf, childPlacements, copiedTree, isUnsafeOperation, makeComponent, makeable, scopePartsFor, layoutTypeOf, logicOf, nameClashes, nodeAt, ownSettings, parentPath, appScopeOf, scopeOf, screensOf, slotsOf, titleOf, treeOf } from '@punyts/stateui-app/document';
 import type { ScopeParts } from '@punyts/stateui-app/document';
 import type { Shapes } from '@punyts/stateui-app/document';
-import { COMPONENT_CATEGORIES, DEMO_WORKSPACE_ID, ICONS_WORKSPACE_ID, IMAGES_WORKSPACE_ID, isMadeAppId, LIBRARY_WORKSPACE_ID, SCENE_WORKSPACE_ID, SHAPES_WORKSPACE_ID, THEMES_WORKSPACE_ID, MAX_NODE_OPERATIONS, PAGES_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, SYSTEM_USER_ID } from '../inspector/constants.js';
+import { COMPONENT_CATEGORIES, DEMO_WORKSPACE_ID, ICONS_WORKSPACE_ID, IMAGES_WORKSPACE_ID, isMadeAppId, LIBRARY_WORKSPACE_ID, UNIVERSAL_WORKSPACE_ID, THEMES_WORKSPACE_ID, MAX_NODE_OPERATIONS, PAGES_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, SYSTEM_USER_ID } from '../inspector/constants.js';
 import { appLanguages, isLanguageCode, LAYOUTS, matchLanguage } from '@punyts/stateui-app/core';
 import { EDITOR, EDITOR_APP, EDITOR_MODELS, EditorApps } from '../editor/EditorApp.js';
 import { isBlankApp, STARTER_APP_LAYOUT, starterScreen } from '../editor/StarterScreen.js';
@@ -197,17 +197,16 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /** The workspaces no person owns, which never get the starters */
-const FIXED_WORKSPACES: ReadonlySet<string> = new Set([SYSTEM_USER_ID, PAGES_WORKSPACE_ID, DEMO_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, LIBRARY_WORKSPACE_ID, THEMES_WORKSPACE_ID, SHAPES_WORKSPACE_ID, ICONS_WORKSPACE_ID, IMAGES_WORKSPACE_ID, SCENE_WORKSPACE_ID]);
+const FIXED_WORKSPACES: ReadonlySet<string> = new Set([SYSTEM_USER_ID, PAGES_WORKSPACE_ID, DEMO_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, LIBRARY_WORKSPACE_ID, THEMES_WORKSPACE_ID, UNIVERSAL_WORKSPACE_ID, ICONS_WORKSPACE_ID, IMAGES_WORKSPACE_ID]);
 /** The seed owners' workspaces and the seed each holds; the library's and the orgs' parts keep their releases (`@version`) */
 const SEED_WORKSPACES: ReadonlyArray<readonly [string, string]> = [
     [DEMO_WORKSPACE_ID, SEED_OWNERS.demo],
     [SHOWCASE_WORKSPACE_ID, SEED_OWNERS.showcase],
     [LIBRARY_WORKSPACE_ID, SEED_OWNERS.library],
     [THEMES_WORKSPACE_ID, SEED_OWNERS.themes],
-    [SHAPES_WORKSPACE_ID, SEED_OWNERS.shapes],
+    [UNIVERSAL_WORKSPACE_ID, SEED_OWNERS.universal],
     [ICONS_WORKSPACE_ID, SEED_OWNERS.icons],
-    [IMAGES_WORKSPACE_ID, SEED_OWNERS.images],
-    [SCENE_WORKSPACE_ID, SEED_OWNERS.scene]
+    [IMAGES_WORKSPACE_ID, SEED_OWNERS.images]
 ];
 /**
  * The app a request is about: `/apps/<id>…`, or a stream record of an instance of it by its statenet path,
@@ -838,7 +837,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                 });
                 made = services;
                 // A person's own workspace starts with copies of the starter seeds (the showcase and the demo apps), not of the
-                // shapes showcase, which is the shapes org's (`shapeShowcase`); an org's starts empty
+                // shapes showcase, which is the universal org's (`shapeShowcase`); an org's starts empty
                 if ((options.starter ?? 'showcase') === 'showcase' && !FIXED_WORKSPACES.has(workspaceId) && !isOrg) {
                     opening.set(workspaceId, services);
                     try {
@@ -911,16 +910,16 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     // start what changed in a seed replaced (the owner is the seed's own, never a person's)
     {
         // the system seed's owner (owner 1, the product's pages) at every start, whatever the starter
-        const seedWorkspaces: ReadonlyArray<readonly [string, string, string]> = [
-            [SYSTEM_USER_ID, SEED_OWNERS.system, options.systemSeed],
-            ...((options.starter ?? 'showcase') === 'showcase' ? SEED_WORKSPACES.map(([workspaceId, owner]) => [workspaceId, owner, installedSeedDirOf(owner)] as const) : [])
+        const seedWorkspaces: ReadonlyArray<readonly [string, string, readonly string[]]> = [
+            [SYSTEM_USER_ID, SEED_OWNERS.system, [options.systemSeed]],
+            ...((options.starter ?? 'showcase') === 'showcase' ? SEED_WORKSPACES.map(([workspaceId, owner]) => [workspaceId, owner, installedSeedDirsOf(owner)] as const) : [])
         ];
         await exclusive('seed-owners', async () => {
-            for (const [workspaceId, owner, dir] of seedWorkspaces) {
+            for (const [workspaceId, owner, dirs] of seedWorkspaces) {
                 const { services, release } = await fixedWorkspace(workspaceId)();
                 try {
                     // the showcase's owner gets its streams too; a seed that is not valid is reported and the owner opens without it
-                    if (await installStarters({ parts: services.parts, report: options.report, seedDirs: [dir], seedOwner: true })) options.report.info('Installed or updated a seed owner', { owner });
+                    if (await installStarters({ parts: services.parts, report: options.report, seedDirs: dirs, seedOwner: true })) options.report.info('Installed or updated a seed owner', { owner });
                 } finally {
                     release();
                 }
@@ -963,7 +962,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const homes = new PersonPages(HOME_PAGE, 'home', toolsOf, stamps, () => seedPages, exclusive);
     /** The component library as the Add tab lists it */
     const library = catalogFile.components.filter((component) => component.name !== 'app')
-        .map((component) => ({ name: component.name, category: component.category, summary: component.summary, purposes: component.purposes ?? [], layout: component.layout === true, icon: component.icon ?? 'box' }));
+        .map((component) => ({ name: component.name, category: component.category, summary: component.summary, purposes: component.purposes ?? [], layout: component.layout === true, icon: component.icon ?? 'box', tier: component.tier }));
     /** The icons of the library's cards in the editor's Blocks modal (the layout presets' too) the runtime's core set lacks */
     const coreIcons = new Set(backend.components.coreIconNames);
     const libraryIcons = [...new Set([...library.map((component) => component.icon), ...LAYOUT_ICONS])].filter((name) => !coreIcons.has(name));
@@ -971,6 +970,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const iconCatalog = new StateUiComponentCatalog(catalogFile, backend.components.icons);
     const iconPaths = (names: readonly string[]): Readonly<Record<string, string>> => iconCatalog.iconPaths(names.filter((name) => !coreIcons.has(name)));
     /** The shapes of the library's components by name: their properties, events and commands */
+    let universalComponents: Promise<ReadonlyArray<Record<string, unknown>>> | undefined;
     const shapes: Shapes = Object.fromEntries(catalogFile.components.map((component) => [component.name, component.shape ?? {}]));
     let system: string | undefined;
     const stripe = options.payments === undefined ? undefined : new Stripe(options.payments.stripe);
@@ -1074,11 +1074,11 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const orgSockets = new Map<string, Set<(reason: string, revoked?: boolean) => void>>();
 
     /**
-     * One of the shapes org's showcase apps (docs/design/library-seeds.md): every signed-in person uses the shapes org's
+     * One of the universal org's showcase apps (docs/design/library-seeds.md): every signed-in person uses the universal org's
      * own, brought up to its seed at each start, never a copy in their workspace
      */
     async function shapeShowcase(appId: string): Promise<{ readonly services: StateUiServices; readonly app: AppPart } | undefined> {
-        const services = await workspaces.get(SHAPES_WORKSPACE_ID);
+        const services = await workspaces.get(UNIVERSAL_WORKSPACE_ID);
         const app = await services.instanceViews.find(appId);
         return app === undefined ? undefined : { services, app };
     }
@@ -1086,7 +1086,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     /** An app a person reaches: a shapes showcase (they use it), one of their own (they manage it), or one of an org's they may at least view */
     async function reach(userId: string, appId: string): Promise<{ readonly services: StateUiServices; readonly app: AppPart; readonly workspaceId: string; readonly orgId?: string; readonly permission: AppPermission } | undefined> {
         const showcase = await shapeShowcase(appId);
-        if (showcase !== undefined) return { ...showcase, workspaceId: SHAPES_WORKSPACE_ID, permission: 'use' };
+        if (showcase !== undefined) return { ...showcase, workspaceId: UNIVERSAL_WORKSPACE_ID, permission: 'use' };
         const own = await workspaces.get(userId);
         const app = await own.instanceViews.find(appId);
         if (app !== undefined) return { services: own, app, workspaceId: userId, permission: 'manage' };
@@ -1279,6 +1279,16 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         sharedCount: async (workspaceId, appId) => (await grants.forApp(workspaceId, appId)).filter((grant) => grant.revokedAt === undefined).length,
         kept: new EditorViews(stores.editorViews),
         shapes,
+        // read once: the universal org changes only with its seed, at a start
+        universalComponents: () => (universalComponents ??= (async () => {
+            const services = await workspaces.get(UNIVERSAL_WORKSPACE_ID);
+            const parts = await Promise.all((await services.parts.list('components')).map((summary) => services.parts.findByName('components', summary.name)));
+            return parts.flatMap((part) => {
+                if (part === undefined) return [];
+                const body = part.body as unknown as Record<string, unknown>;
+                return [{ name: part.name, category: typeof body['category'] === 'string' ? body['category'] : '', summary: typeof body['summary'] === 'string' ? body['summary'] : '' }];
+            });
+        })()),
         locale: localeTexts,
         iconPaths,
         report: (message, fields) => options.report.info(message, fields)
@@ -1509,7 +1519,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             // An app of one of their orgs, or a shapes showcase: their own instance (the person is their id), as far as
             // their permission goes; the org's test run in the editor of someone who may edit it
             const place = await reach(who.user.id, appId);
-            if (place !== undefined && (place.orgId !== undefined || place.workspaceId === SHAPES_WORKSPACE_ID)) {
+            if (place !== undefined && (place.orgId !== undefined || place.workspaceId === UNIVERSAL_WORKSPACE_ID)) {
                 const orgAnswer: HttpTenant = {
                     useCases: place.services.useCases,
                     hub: place.services.hub,
@@ -1718,8 +1728,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const changed = (at: Date): string => fill(t['home.changed'], { date: at.toLocaleDateString(look.language === 'en' ? 'en-GB' : look.language, { day: 'numeric', month: 'short', year: 'numeric' }) });
         // Their own: the apps of their own workspace, and those of their orgs they edit or manage (an org that keeps apps
         // in the org has their new ones there), newest first
-        // the shapes showcases are the shapes org's, which every person uses (a copy a workspace still holds opens them too)
-        const showcases = await (await workspaces.get(SHAPES_WORKSPACE_ID)).instanceViews.list();
+        // the shapes showcases are the universal org's, which every person uses (a copy a workspace still holds opens them too)
+        const showcases = await (await workspaces.get(UNIVERSAL_WORKSPACE_ID)).instanceViews.list();
         const own: Array<{ readonly id: string; readonly name: string; readonly updatedAt: Date; readonly org?: string }> = [...all].filter((app) => app.name !== EDITOR_APP && app.name !== HOME_PAGE && !showcases.some((showcase) => showcase.id === app.id));
         for (const membership of await orgs.of(user.id)) {
             const visible = await access.visibleApps(user.id, membership.workspaceId);

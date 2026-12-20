@@ -19,7 +19,7 @@ const CATEGORY = "statenet.seed";
  * The seed owners (docs/design/statenet-seed.md, "Seeds"): numbers 1 to 99 of the reserved range below
  * `RESERVED_OWNERS`, which no person or org is given. An edge keeps its own owners from 100 up (Magnetic's pages are 100)
  */
-export const SEED_OWNERS = Object.freeze({ system: "1", demo: "2", showcase: "3", library: "4", themes: "5", shapes: "6", icons: "7", images: "8", scene: "9" });
+export const SEED_OWNERS = Object.freeze({ system: "1", demo: "2", showcase: "3", library: "4", themes: "5", universal: "6", icons: "7", images: "8" });
 
 /** Owners below this number are the statenet's own: seed owners and those an edge keeps for itself */
 export const RESERVED_OWNERS = 1_000_000_000;
@@ -125,6 +125,17 @@ export const builtSeedDirOf = (owner: string): string => join(SEED_DIR, "built",
  * committed seed (`seedDirOf`), which for the images org is a small sample
  */
 export const installedSeedDirOf = (owner: string): string => (existsSync(builtSeedDirOf(owner)) ? builtSeedDirOf(owner) : seedDirOf(owner));
+
+/**
+ * The folders a seed owner is installed from, read as one seed: `installedSeedDirOf`, and `seed/<owner>` here too
+ * when a package ships the owner's seed and this package holds more of it (the universal org: stateui-2d's shapes and
+ * the 3D figures here)
+ */
+export const installedSeedDirsOf = (owner: string): string[] => {
+    const own = join(SEED_DIR, owner);
+    const first = installedSeedDirOf(owner);
+    return seedPackageRootOf(owner) !== undefined && existsSync(own) ? [first, own] : [first];
+};
 
 const isObject = (value: unknown): value is JsonObject => typeof value === "object" && value !== null && !Array.isArray(value);
 

@@ -1,7 +1,7 @@
 import { report } from '@punyts/core';
-import { installedSeedDirOf, readSeed, SEED_OWNERS, seedDirOf } from '../../index.js';
+import { installedSeedDirsOf, readSeed, SEED_OWNERS, seedDirOf } from '../../index.js';
 import type { Seed, SeedInstall, SeedNamespace } from '../../index.js';
-import { ICONS_OWNER_ID, IMAGES_OWNER_ID, LIBRARY_OWNER_ID, SCENE_OWNER_ID, SHAPES_OWNER_ID, THEMES_OWNER_ID } from './workspaceServices.js';
+import { ICONS_OWNER_ID, IMAGES_OWNER_ID, LIBRARY_OWNER_ID, THEMES_OWNER_ID, UNIVERSAL_OWNER_ID } from './workspaceServices.js';
 import { SeedPartError } from '../domain/starterId.js';
 import type { SeedInstallOptions } from '../domain/starterId.js';
 import type { UiPartRepository } from '../application/ports/UiPartRepository.js';
@@ -16,16 +16,16 @@ export const SHOWCASE_APP = 'component-showcase';
  */
 export const STARTER_SEEDS: readonly string[] = Object.freeze([SEED_OWNERS.showcase, SEED_OWNERS.demo]);
 
-/** The names of the shapes org's showcase apps start with this (stateui-mcp `scripts/shapes/showcase.mjs`) */
+/** The names of the universal org's showcase apps start with this (stateui-mcp `scripts/shapes/showcase.mjs`) */
 export const SHAPE_SHOWCASE_PREFIX = 'shape-showcase-';
 
 /**
- * The shapes showcase as starters (docs/design/library-seeds.md): the shapes org's showcase apps and the themes they
- * switch between (a diagram scheme each, docs/design/shape-colour-slots.md), and a link to the shapes org's release of
+ * The shapes showcase as starters (docs/design/library-seeds.md): the universal org's showcase apps and the themes they
+ * switch between (a diagram scheme each, docs/design/shape-colour-slots.md), and a link to the universal org's release of
  * every shape they draw, at the starter id and name the shape has there. A shape that draws
  * another is followed, so every name the apps compose is there
  */
-export async function shapeStarters(dir: string = seedDirOf(SEED_OWNERS.shapes)): Promise<Seed> {
+export async function shapeStarters(dir: string = seedDirOf(SEED_OWNERS.universal)): Promise<Seed> {
     const seed = await readSeed(dir);
     const byName = new Map(seed.map((namespace) => [namespace.path.split('/')[1] as string, namespace]));
     const showcase = (kind: string) => (namespace: SeedNamespace): boolean => headerOf(namespace)?.kind === kind && (namespace.path.split('/')[1] as string).startsWith(SHAPE_SHOWCASE_PREFIX);
@@ -47,7 +47,7 @@ export async function shapeStarters(dir: string = seedDirOf(SEED_OWNERS.shapes))
         const stamp = shape.state['@version'];
         const version = typeof stamp === 'object' && stamp !== null && !Array.isArray(stamp) ? stamp['version'] : undefined;
         if (typeof version !== 'string') throw new Error(`The shape ${name} has no release to link`);
-        links.set(name, { path: shape.path, state: { '@part': shape.state['@part'] as SeedNamespace['state'][string], '@link': { owner: SHAPES_OWNER_ID, id: header.id, name, range: `^${version}` } } });
+        links.set(name, { path: shape.path, state: { '@part': shape.state['@part'] as SeedNamespace['state'][string], '@link': { owner: UNIVERSAL_OWNER_ID, id: header.id, name, range: `^${version}` } } });
         visit(shape.state['tree']);
     };
     apps.forEach((app) => visit(app.state));
@@ -60,14 +60,13 @@ function headerOf(namespace: SeedNamespace): { kind: string; id: string } | unde
     return typeof header['kind'] === 'string' && typeof header['id'] === 'string' ? { kind: header['kind'], id: header['id'] } : undefined;
 }
 
-/** The seed owners a stateui-mcp server installs beside its own owner (the library, the theme org, the shapes org, the icons org, the images org, the scene org): the owner's id and the seed it holds */
+/** The seed owners a stateui-mcp server installs beside its own owner (the library, the theme org, the universal org, the icons org, the images org, the universal org): the owner's id and the seed it holds */
 export const SEED_OWNER_IDS: ReadonlyArray<readonly [string, string]> = Object.freeze([
     [LIBRARY_OWNER_ID, SEED_OWNERS.library] as const,
     [THEMES_OWNER_ID, SEED_OWNERS.themes] as const,
-    [SHAPES_OWNER_ID, SEED_OWNERS.shapes] as const,
+    [UNIVERSAL_OWNER_ID, SEED_OWNERS.universal] as const,
     [ICONS_OWNER_ID, SEED_OWNERS.icons] as const,
-    [IMAGES_OWNER_ID, SEED_OWNERS.images] as const,
-    [SCENE_OWNER_ID, SEED_OWNERS.scene] as const
+    [IMAGES_OWNER_ID, SEED_OWNERS.images] as const
 ]);
 
 /**
@@ -90,7 +89,7 @@ export interface InstallStartersOptions {
     readonly seedOwner?: boolean;
     /**
      * Whether a person's workspace gets copies of the shapes showcase apps (`shapeStarters`); true by default. The edge
-     * gives none: it opens the shapes org's own apps to every person
+     * gives none: it opens the universal org's own apps to every person
      */
     readonly shapeShowcase?: boolean;
 }
@@ -164,15 +163,15 @@ export interface SeedOwnerServices {
 export async function installSeedOwners(
     services: SeedOwnerServices,
     report: UseCaseReport,
-    owners: ReadonlyArray<readonly [string, string]> = SEED_OWNER_IDS.map(([ownerId, owner]) => [ownerId, installedSeedDirOf(owner)] as const)
+    owners: ReadonlyArray<readonly [string, readonly string[]]> = SEED_OWNER_IDS.map(([ownerId, owner]) => [ownerId, installedSeedDirsOf(owner)] as const)
 ): Promise<boolean> {
     const install = services.installSeedOwner;
     if (install === undefined) return false;
     let any = false;
-    for (const [ownerId, dir] of owners) {
+    for (const [ownerId, dirs] of owners) {
         // installSeedOwner installs as the seed's own owner (update)
         const parts: SeedParts = { installSeed: (load) => install(ownerId, load), findByName: async () => undefined };
-        if (await installStarters({ parts, report, seedDirs: [dir], seedOwner: true })) any = true;
+        if (await installStarters({ parts, report, seedDirs: dirs, seedOwner: true })) any = true;
     }
     return any;
 }

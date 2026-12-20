@@ -62,6 +62,15 @@ export type WritePartResult =
     | { readonly kind: 'not-found' }
     | { readonly kind: 'duplicate-name' };
 
+/** The app a part is assembled for, as `loadPartSource` scopes components: an app itself, a component's own app (none for an owner's), none for a pattern */
+function scopeOf(kind: PartKind, name: string, body: unknown): string | null | undefined {
+    if (kind === 'apps') return name;
+    if (kind === 'patterns') return null;
+    if (kind !== 'components') return undefined;
+    const app = (body as { app?: unknown }).app;
+    return typeof app === 'string' ? app : null;
+}
+
 function recordKey(error: UiBuildError): string | undefined {
     const match = /^\$\.records\.([^.]+)/.exec(error.statePath ?? '');
     return match?.[1];
@@ -94,9 +103,14 @@ export class WritePart {
         }
         const input = versioned as WritePartInput<K>;
         const { kind, name, body } = input;
+        const scoped = await this.scopeProblem(kind, name, body);
+        if (scoped !== undefined) {
+            this.report.info('Part write', { kind, name, outcome: 'invalid', errorCount: 1 });
+            return { kind: 'invalid', errors: [partWriteError(scoped)] };
+        }
         // an extension's check looks for a lens from it to its base, which its body cannot name
         const lenses = kind === 'models' && (body as UiPartBodies['models']).extends !== undefined ? (await this.parts.list('lenses')).map((lens) => ({ kind: 'lenses' as const, name: lens.name })) : [];
-        const own = await loadPartSource(this.parts, [...partReferences(kind, body), ...lenses], kind === 'apps' || kind === 'components' || kind === 'patterns' ? body : undefined);
+        const own = await loadPartSource(this.parts, [...partReferences(kind, body), ...lenses], kind === 'apps' || kind === 'components' || kind === 'patterns' ? body : undefined, scopeOf(kind, name, body));
         const errors = [...this.validator.validatePart(kind, name, body, own), ...(kind === 'bundles' ? await this.bundleErrors(body as UiPartBodies['bundles']) : [])];
         if (!isValid(errors)) {
             this.report.info('Part write', { kind, name, outcome: 'invalid', errorCount: errors.filter(isBlockingError).length });
@@ -161,11 +175,23 @@ export class WritePart {
         return result.kind === 'invalid' ? { kind: 'invalid', errors: [partWriteError(result.reason)] } : result;
     }
 
+    /**
+     * Why a component may not be scoped to the app its body names (docs/design/components-view.md): the owner has no app
+     * of that name, or other apps use the component; undefined for a part with no app
+     */
+    private async scopeProblem(kind: PartKind, name: string, body: unknown): Promise<string | undefined> {
+        const app = kind === 'components' ? (body as { app?: unknown }).app : undefined;
+        if (typeof app !== 'string') return undefined;
+        if ((await this.parts.findByName('apps', app)) === undefined) return `The owner has no app "${app}" for the component to belong to`;
+        const others = (await this.usage.usage()).appsUsing('components', name).filter((user) => user !== app);
+        return others.length === 0 ? undefined : `The component is used by ${others.join(', ')}: it can belong to "${app}" only once no other app uses it`;
+    }
+
     /** The blocking errors of one stored app, assembled with what it reaches now */
     private async appErrors(app: string): Promise<readonly UiBuildError[]> {
         const part = await this.parts.findByName('apps', app);
         if (part === undefined) return [];
-        const source = await loadPartSource(this.parts, partReferences('apps', part.body), part.body);
+        const source = await loadPartSource(this.parts, partReferences('apps', part.body), part.body, app);
         return this.validator.validateAssembled(part.body, source, app).filter(isBlockingError);
     }
 

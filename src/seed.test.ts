@@ -14,7 +14,7 @@ import { createLocalNode, createLocalOwnershipStore } from './mesh/LocalNode.js'
 import type { LocalNode } from './mesh/LocalNode.js';
 import { BATCH_FILE } from './FileEpochStorage.js';
 import { createFileByteStore } from './media/FileByteStore.js';
-import { exportSeed, fileSeedSource, holdsUnder, installSeed, readSeed, seedHashOf, SEED_DIR, SEED_OWNERS, SEED_PACKAGES, seedDirOf, seedEmbeddingsFileOf, SeedNotInstalledError, seedOf, SeedReleaseError, writeSeed } from './seed.js';
+import { exportSeed, fileSeedSource, holdsUnder, installedSeedDirOf, installedSeedDirsOf, installSeed, readSeed, seedHashOf, SEED_DIR, SEED_OWNERS, SEED_PACKAGES, seedDirOf, seedEmbeddingsFileOf, SeedNotInstalledError, seedOf, SeedReleaseError, writeSeed } from './seed.js';
 import type { Seed, SeedTarget } from './seed.js';
 import { parseSeedOptions, runSeed } from './seedCli.js';
 
@@ -353,14 +353,25 @@ describe('seed folders', () => {
 
     it('should ship the seed owners in the reserved range, each folder under seed/', () => {
         // Assert
-        expect(SEED_OWNERS).toEqual({ system: '1', demo: '2', showcase: '3', library: '4', themes: '5', shapes: '6', icons: '7', images: '8', scene: '9' });
+        expect(SEED_OWNERS).toEqual({ system: '1', demo: '2', showcase: '3', library: '4', themes: '5', universal: '6', icons: '7', images: '8' });
         expect(seedDirOf('2')).toBe(join(SEED_DIR, '2'));
+    });
+
+    it('should install the universal org from its package and the folder here, and every other owner from one folder', () => {
+        // Act
+        const universal = installedSeedDirsOf(SEED_OWNERS.universal);
+        const images = installedSeedDirsOf(SEED_OWNERS.images);
+
+        // Assert
+        expect(universal).toEqual([seedDirOf(SEED_OWNERS.universal), join(SEED_DIR, SEED_OWNERS.universal)]);
+        expect(images).toEqual([installedSeedDirOf(SEED_OWNERS.images)]);
+        expect(installedSeedDirsOf(SEED_OWNERS.library)).toEqual([join(SEED_DIR, SEED_OWNERS.library)]);
     });
 
     it('should find the seed a library ships in its package, with its vectors beside it', () => {
         // Act
         const showcase = seedDirOf(SEED_OWNERS.showcase);
-        const shapes = seedDirOf(SEED_OWNERS.shapes);
+        const shapes = seedDirOf(SEED_OWNERS.universal);
 
         // Assert
         expect(SEED_PACKAGES).toEqual({ '3': '@punyts/stateui-components', '6': '@punyts/stateui-2d' });

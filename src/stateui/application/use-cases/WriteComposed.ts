@@ -38,6 +38,8 @@ export interface WriteComposedInput {
     readonly rig?: string;
     /** A 3D prop's named points in metres (docs/design/scene-org.md). Kept when absent; an empty map removes them */
     readonly sockets?: ComposedSockets;
+    /** The one app of the owner that may use it (docs/design/components-view.md). Kept when absent; an empty string makes it the owner's, for every app */
+    readonly app?: string;
 }
 
 export type WriteComposedResult =
@@ -113,12 +115,14 @@ export class WriteComposed {
         const kept = stored as { rig?: RigFamilyName; sockets?: ComposedSockets } | undefined;
         const rig = input.rig ?? kept?.rig;
         const sockets = input.sockets ?? kept?.sockets;
+        const app = input.app ?? (stored as { app?: string } | undefined)?.app;
         const body = {
             tree: input.tree ?? stored?.tree,
             exposes: input.exposes ?? stored?.exposes ?? [],
             ...search,
             ...(rig !== undefined && rig !== '' && { rig }),
-            ...(sockets !== undefined && Object.keys(sockets).length > 0 && { sockets })
+            ...(sockets !== undefined && Object.keys(sockets).length > 0 && { sockets }),
+            ...(app !== undefined && app !== '' && { app })
         } as unknown as ComposedBody;
         const written = await this.writePart.execute({ kind: 'components', name: input.name, body, ...(input.expectedRevision !== undefined && { expectedRevision: input.expectedRevision }) });
         switch (written.kind) {

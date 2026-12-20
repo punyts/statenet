@@ -21,9 +21,11 @@ const SOURCE_KEYS: Partial<Record<PartKind, keyof PartSource>> = {
  * components, missing parts) are left out, so assembling reports them; the owner's parts of the kind with names near one
  * (`nearestNames`) are loaded too, so the error can name them. Only those: an app names library components, and loading
  * every component of an owner who has hundreds made each write of the app take a second. Given the body being assembled (an app, or the
- * component or pattern a probe app holds), the owner's icon parts it or any loaded part names are loaded too (`icons`)
+ * component or pattern a probe app holds), the owner's icon parts it or any loaded part names are loaded too (`icons`).
+ * Given `scope`, the app being assembled (or `null` for none: an owner's component or pattern), a component scoped to
+ * another app (`app` in its body, docs/design/components-view.md) is left out, so its use reads as an unknown component
  */
-export async function loadPartSource(parts: UiPartRepository, start: readonly PartRef[], body?: unknown): Promise<PartSource> {
+export async function loadPartSource(parts: UiPartRepository, start: readonly PartRef[], body?: unknown, scope?: string | null): Promise<PartSource> {
     const source: Record<string, Record<string, unknown>> = {};
     const seen = new Set<string>();
     // The names of each kind, listed once: a name the owner has no part of is known without reading it
@@ -39,7 +41,8 @@ export async function loadPartSource(parts: UiPartRepository, start: readonly Pa
             owned = new Set((await parts.list(ref.kind)).map(({ name }) => name));
             names.set(ref.kind, owned);
         }
-        const part = owned.has(ref.name) ? await parts.findByName(ref.kind, ref.name) : undefined;
+        const found = owned.has(ref.name) ? await parts.findByName(ref.kind, ref.name) : undefined;
+        const part = found !== undefined && ref.kind === 'components' && scope !== undefined && !inScope(found.body, scope) ? undefined : found;
         if (part === undefined) {
             // A library component is not missing, but a misspelt owner component is near the names the owner has
             for (const name of nearestNames(ref.name, owned)) queue.push({ kind: ref.kind, name });
@@ -53,6 +56,12 @@ export async function loadPartSource(parts: UiPartRepository, start: readonly Pa
         if (Object.keys(icons).length > 0) source['icons'] = icons;
     }
     return source as PartSource;
+}
+
+/** Whether a component may be used where `scope` is assembled: it has no app, or it is that app's */
+export function inScope(body: unknown, scope: string | null): boolean {
+    const app = typeof body === 'object' && body !== null ? (body as { app?: unknown }).app : undefined;
+    return typeof app !== 'string' || app === scope;
 }
 
 /** Every string under `value`: the candidates for icon names, as a node may name an icon under any icon-typed property */

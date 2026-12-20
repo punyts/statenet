@@ -128,6 +128,8 @@ export function bodyWithRenamedPart<K extends PartKind>(of: K, body: UiPartBodie
         next = { ...source, composes: mapSources(source['composes'], (item) => (item['dataset'] === from ? { ...item, dataset: to } : item)) };
     } else if ((of === 'models' || of === 'lenses') && (kind === 'models' || kind === 'references')) {
         next = of === 'models' ? modelWithReferences(source, kind, from, to) : lensWithReferences(source, kind, from, to);
+    } else if (of === 'components' && kind === 'apps' && source['app'] === from) {
+        next = { ...source, app: to };
     } else if ((of === 'components' || of === 'patterns') && kind === 'components' && 'tree' in source) {
         next = { ...source, tree: renameComponents(source['tree'], from, to) };
     } else if (of === 'bundles' && isRecord(source['parts']) && Array.isArray(source['parts'][kind])) {

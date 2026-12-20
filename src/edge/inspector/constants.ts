@@ -20,18 +20,17 @@ export const COMPONENT_CATEGORIES = ['layout', 'navigation', 'forms', 'data', 'f
 
 /**
  * The workspaces of the seed owners (docs/design/statenet-seed.md, "Seeds"): the demo apps (owner 2), the component
- * showcase (owner 3), the pattern library (owner 4), the theme org (owner 5), the shapes org (owner 6), the images org
- * (owner 8) and the scene org (owner 9), each installed from its seed at start. A person's own workspace starts with
+ * showcase (owner 3), the pattern library (owner 4), the theme org (owner 5), the universal org (owner 6) and the images
+ * org (owner 8), each installed from its seed at start. A person's own workspace starts with
  * copies of the demo apps and the showcase; the library and the orgs are read, never copied
  */
 export const DEMO_WORKSPACE_ID = '00000000-0000-4000-8000-000000000002';
 export const SHOWCASE_WORKSPACE_ID = '00000000-0000-4000-8000-000000000003';
 export const LIBRARY_WORKSPACE_ID = '00000000-0000-4000-8000-000000000004';
 export const THEMES_WORKSPACE_ID = '00000000-0000-4000-8000-000000000005';
-export const SHAPES_WORKSPACE_ID = '00000000-0000-4000-8000-000000000006';
+export const UNIVERSAL_WORKSPACE_ID = '00000000-0000-4000-8000-000000000006';
 export const ICONS_WORKSPACE_ID = '00000000-0000-4000-8000-000000000007';
 export const IMAGES_WORKSPACE_ID = '00000000-0000-4000-8000-000000000008';
-export const SCENE_WORKSPACE_ID = '00000000-0000-4000-8000-000000000009';
 
 /** An owner of the edge that is nobody's account: its id (also its workspace), its name and its owner number */
 export interface SystemOwner {
@@ -51,10 +50,9 @@ export const SYSTEM_OWNERS: readonly SystemOwner[] = Object.freeze([
     { id: SHOWCASE_WORKSPACE_ID, name: 'Showcase', number: Number(SEED_OWNERS.showcase) },
     { id: LIBRARY_WORKSPACE_ID, name: 'Library', number: Number(SEED_OWNERS.library) },
     { id: THEMES_WORKSPACE_ID, name: 'Themes', number: Number(SEED_OWNERS.themes) },
-    { id: SHAPES_WORKSPACE_ID, name: 'Shapes', number: Number(SEED_OWNERS.shapes) },
+    { id: UNIVERSAL_WORKSPACE_ID, name: 'Universal', number: Number(SEED_OWNERS.universal) },
     { id: ICONS_WORKSPACE_ID, name: 'Icons', number: Number(SEED_OWNERS.icons) },
     { id: IMAGES_WORKSPACE_ID, name: 'Images', number: Number(SEED_OWNERS.images) },
-    { id: SCENE_WORKSPACE_ID, name: 'Scene', number: Number(SEED_OWNERS.scene) },
     { id: PAGES_WORKSPACE_ID, name: 'Magnetic pages', number: 100 }
 ]);
 

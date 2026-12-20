@@ -239,7 +239,8 @@ function showSelector() {
     editor.set({
         view,
         notScreensView: view !== 'screens',
-        noBoard: PAGE_VIEWS.includes(view),
+        // the Components view is a board of its own, which the zoom drives
+        noBoard: PAGE_VIEWS.includes(view) && view !== 'components',
         layers: { ...layers },
         layerLook: Object.fromEntries(LAYERS.map((name) => [name, layers[name] ? 'solid' : 'ghost'])),
         layerTone: Object.fromEntries(LAYERS.map((name) => [name, layers[name] ? 'accent' : 'neutral']))
@@ -1237,8 +1238,8 @@ function viewHeard(event) {
 for (const name of PAGE_VIEWS) viewReady[name] = new Promise((resolve) => { viewArrived[name] = resolve; });
 const takeViewPages = () => PAGE_VIEWS.forEach((name) => {
     shell.page(PAGE_APPS[name], {
-        mounted: (panel, element) => {
-            viewPages[name] = { panel, element };
+        mounted: (panel, element, doc) => {
+            viewPages[name] = { panel, element, canvas: doc ? keyPath(doc, 'canvas') : null };
             element.addEventListener('stateui:raised', viewHeard);
             if (name === 'theme') element.addEventListener('stateui:change', themeChanged);
             if (name === 'components') element.addEventListener('stateui:change', componentsChanged);
@@ -1320,14 +1321,25 @@ shell.onRevision((next) => {
 /*
  * The Components view reads and writes through its page's own logic (magnetic's components.mjs,
  * docs/design/components-view.md). This glue tells the page its app and a new stamp when the view shows, and the
- * editor to draw the screens again once a write lands, since the screens that use a component change with it
+ * editor to draw the screens again once a write lands, since the screens that use a component change with it. The
+ * editor's zoom runs the commands of the page's canvas while the view shows, and shows the page's zoom
  */
 async function readComponents() {
+    shell.canvas.drive({ zoomIn: () => componentsCommand('zoomIn'), zoomOut: () => componentsCommand('zoomOut'), zoomReset: () => componentsCommand('zoomReset'), fit: () => componentsCommand('fit') });
     if (!(await enterPage('components')) || view !== 'components') return;
     pageWrite({ app: appId, stale: Date.now() }, true);
 }
+function componentsCommand(command) {
+    const shown = viewPages.components;
+    if (shown && shown.canvas) shown.panel.command(shown.canvas, command);
+}
 function componentsChanged(event) {
     const change = event.detail;
+    // The canvas zoomed: the editor's zoom says how far
+    if (change && view === 'components' && typeof change.path === 'string' && change.path.startsWith('$.data.components.view')) {
+        const zoom = change.path.endsWith('.zoom') ? change.value : change.value && typeof change.value === 'object' ? change.value.zoom : undefined;
+        if (typeof zoom === 'number') shell.canvas.showZoom(zoom);
+    }
     if (!change || change.path !== '$.data.components.write.status' && change.path !== '$.data.components.write.status.state') return;
     const state = change.value && typeof change.value === 'object' ? change.value.state : change.value;
     if (state === 'ready') shell.editorChanged();
