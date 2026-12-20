@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **The icons and images orgs ship their vectors.** `seed/7.embeddings.json` and `seed/8.embeddings.json` hold the
+  vectors of the icons org's and the images org's parts, and those of the demo, library and themes orgs are made again
+  for their seeds as they are now, so a server on an empty database copies every seed's vectors instead of embedding
+  about 6,000 parts at start. Test: `statenet-server seed-embeddings`, then a start on an empty database that embeds
+  nothing.
 - **A component can belong to one app.** `ui_composed_write` takes `app` (`""` gives it back to the owner); naming an app
   the owner lacks, or one while other apps use the component, is refused. Assembling or writing any other app leaves
   the component out, so using it reads as an unknown component; renaming the app renames the scope. Test:
