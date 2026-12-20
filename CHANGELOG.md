@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **`POST /edit/{app}/components` makes a part a component.** It writes the owner component from the part as stored,
+  then replaces the part with a node that uses it, at the held revision. A root, a part inside a component and a taken
+  or reserved name answer 400, a stale revision 409. The editor's `inspect` records gain `makeOpen`, `makeGo` and
+  `makeWrite`. Test: statenet-server's `src/server/inspectRoutes.test.ts`.
 - **The guide lists every logic function.** Operator functions are described while the paths of the rest still fit the
   topic, then "Also:" names the rest by path. Test: `src/stateui/infrastructure/mcp` tests.
 - **The agent's instructions, the testing fixtures and the hand seeds title a panel with a heading child.** The

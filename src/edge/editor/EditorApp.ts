@@ -319,7 +319,11 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'liveState', type: 'object', default: {} },
         { op: 'set', field: 'styleTokens', type: 'array', default: [] },
         { op: 'set', field: 'styleTheme', type: 'object', default: {} },
-        { op: 'set', field: 'styleNoteHidden', type: 'boolean', default: true }
+        { op: 'set', field: 'styleNoteHidden', type: 'boolean', default: true },
+        // Make component (docs/design/make-component.md): its form open, the name it was asked with, its request effect's holder
+        { op: 'set', field: 'makeOpen', type: 'boolean', default: false },
+        { op: 'set', field: 'makeGo', type: 'string', default: '' },
+        { op: 'set', field: 'makeWrite', type: 'object', default: { error: { reason: '' } } }
     ],
     // The Shared data panel: the same for the datasets shared with the workspace
     sharedPanel: [...texts('sharedStatus'), ...flags('noSharedStatus', 'cannotManageData')],

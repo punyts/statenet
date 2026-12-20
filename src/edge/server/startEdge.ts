@@ -67,7 +67,7 @@ import { ERROR_PAGE, ERROR_TITLES, errorKindOf, errorPageData } from '../http/er
 import { Stripe } from '../billing/Stripe.js';
 import type { StripeOptions } from '../billing/Stripe.js';
 import { orgTextsOf } from '../http/orgText.js';
-import { bindingsOf, childPlacements, copiedTree, isUnsafeOperation, scopePartsFor, layoutTypeOf, logicOf, nameClashes, nodeAt, ownSettings, parentPath, appScopeOf, scopeOf, screensOf, slotsOf, titleOf, treeOf } from '@punyts/stateui-app/document';
+import { bindingsOf, childPlacements, copiedTree, isUnsafeOperation, makeComponent, makeable, scopePartsFor, layoutTypeOf, logicOf, nameClashes, nodeAt, ownSettings, parentPath, appScopeOf, scopeOf, screensOf, slotsOf, titleOf, treeOf } from '@punyts/stateui-app/document';
 import type { ScopeParts } from '@punyts/stateui-app/document';
 import type { Shapes } from '@punyts/stateui-app/document';
 import { COMPONENT_CATEGORIES, DEMO_WORKSPACE_ID, ICONS_WORKSPACE_ID, IMAGES_WORKSPACE_ID, isMadeAppId, LIBRARY_WORKSPACE_ID, SCENE_WORKSPACE_ID, SHAPES_WORKSPACE_ID, THEMES_WORKSPACE_ID, MAX_NODE_OPERATIONS, PAGES_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, SYSTEM_USER_ID } from '../inspector/constants.js';
@@ -2623,7 +2623,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     /**
      * What the editor's inspector reads and writes of an app, each with the person's own tools: the app's source for the
      * reads the page computes itself (`/source`), one checked node write (`/nodes`), the component library
-     * (`/components`), the latest logic runs of the server (`/trace`) and the changes to the screens (`POST /screens`)
+     * (`/components`), a part made a component of the owner's (`POST /components`, docs/design/make-component.md), the
+     * latest logic runs of the server (`/trace`) and the changes to the screens (`POST /screens`)
      */
     async function inspectRoute(request: IncomingMessage, response: ServerResponse, method: string, services: StateUiServices, app: AppPart, what: string): Promise<void> {
         const tools = toolsOf(services);
@@ -2725,6 +2726,52 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             const written = await services.parts.findById('apps', app.id).then((part) => part ?? app);
             const after = await services.instanceViews.message(written, 'attach');
             sendJson(response, 200, { revision: written.revision, ...screensOf(after.document as Record<string, unknown>) });
+            return;
+        }
+        // A part made a component: the component written from the part as stored, then the part replaced by a node that
+        // uses it, at the revision the person saw
+        if (what === '/components' && method === 'POST') {
+            const body = await readJsonBody(request, MAX_FORM_BYTES);
+            const path = isRecord(body) && typeof body['path'] === 'string' ? body['path'] : '';
+            const name = isRecord(body) && typeof body['name'] === 'string' ? body['name'].trim() : '';
+            const expected = isRecord(body) ? body['revision'] : undefined;
+            if (typeof expected !== 'number' || !Number.isInteger(expected)) {
+                sendJson(response, 400, { message: REVISION_NEEDED });
+                return;
+            }
+            const tree = treeOf(path);
+            if (!makeable(path) || tree === undefined) {
+                sendJson(response, 400, { message: 'Send the path of a part inside a screen or the app node; a root is not made a component.' });
+                return;
+            }
+            if (app.revision !== expected) {
+                sendJson(response, 409, { message: 'The app changed since; read it again.' });
+                return;
+            }
+            const part = nodeAt(app.body as unknown as Record<string, unknown>, path);
+            if (part === undefined) {
+                sendJson(response, 400, { message: 'The part is not in the app as stored: it is inside a component of its own.' });
+                return;
+            }
+            const made = makeComponent(name, part);
+            const composedWrite = tools.find((tool) => tool.name === 'ui_composed_write');
+            const write = tools.find((tool) => tool.name === 'ui_nodes_write');
+            if (composedWrite === undefined || write === undefined) throw new HttpError(500, 'No component or node write tool', 'internal');
+            const written = await composedWrite.run({ name, tree: made.tree, exposes: made.exposes } as never);
+            if (written.isError) {
+                const refused = (written.body ?? {}) as Record<string, unknown>;
+                const message = refused['error'] === 'duplicate-name'
+                    ? `You already have a component named "${name}": give another name.`
+                    : refused['error'] === 'invalid-name'
+                        ? `"${name}" cannot name a component: use lower-case letters, digits and dashes, and not the name of a library component.`
+                        : typeof refused['message'] === 'string' ? refused['message'] : 'The component was refused.';
+                sendJson(response, 400, { message, errors: refused['errors'] ?? [] });
+                return;
+            }
+            const outcome = await write.run({ app: app.name, screen: tree, expectedRevision: expected, operations: [{ op: 'set', path, value: made.node }] } as never);
+            const result = (outcome.body ?? {}) as Record<string, unknown>;
+            if (outcome.isError) sendJson(response, result['error'] === 'conflict' ? 409 : 400, { message: typeof result['message'] === 'string' ? result['message'] : 'The change was refused.', errors: result['errors'] ?? [], component: name });
+            else sendJson(response, 200, { revision: result['revision'], component: name });
             return;
         }
         if (what === '/components' && method === 'GET') {
