@@ -7,6 +7,7 @@ import { METHODS } from '../stores/connections.js';
 import { FIELD_TYPES, SIDE, SIDE_APP, SIDE_BLANK, SIDE_FIELDS, SIDE_HEARING } from '../side/SidePage.js';
 import { STATENET, STATENET_APP, STATENET_HEARING } from '../statenet/StatenetPage.js';
 import { THEME, THEME_APP, THEME_HEARING, themePresetChoices } from '../theme/ThemePage.js';
+import { COMPONENTS, COMPONENTS_APP, COMPONENTS_HEARING } from '../components/ComponentsPage.js';
 import { SCRIPT_TEXTS } from './text.js';
 import { HEARING_JS, hearingJs } from './raised.js';
 import { COMMANDS_TEXT_JS } from './pressActions.js';
@@ -65,19 +66,20 @@ const EXPRESSION_FUNCTIONS = ${JSON.stringify(LOGIC_FUNCTION_NAMES)};
 const NET_OWN = ${JSON.stringify(STATENET.own)};
 const SIDE_OWN = ${JSON.stringify(SIDE.own)};
 const THEME_OWN = ${JSON.stringify(THEME.own)};
+const COMPONENTS_OWN = ${JSON.stringify(COMPONENTS.own)};
 const LOGIC_OWN = ${JSON.stringify(LOGIC.own)};
 const LOCALE_OWN = ${JSON.stringify(LOCALE.own)};
-${hearingJs('netHearing', STATENET_HEARING)}${hearingJs('sideHearing', SIDE_HEARING)}${hearingJs('themeHearing', THEME_HEARING)}${hearingJs('logicHearing', LOGIC_HEARING)}${hearingJs('localeHearing', LOCALE_HEARING)}const shell = window.magneticShell;
+${hearingJs('netHearing', STATENET_HEARING)}${hearingJs('sideHearing', SIDE_HEARING)}${hearingJs('themeHearing', THEME_HEARING)}${hearingJs('componentsHearing', COMPONENTS_HEARING)}${hearingJs('logicHearing', LOGIC_HEARING)}${hearingJs('localeHearing', LOCALE_HEARING)}const shell = window.magneticShell;
 const host = window.stateuiHost;
 if (!shell) return;
 const editor = shell.editor;
 const appId = document.body.dataset.appId;
 const base = '/edit/' + encodeURIComponent(appId) + '/views';
-const VIEWS = ['screens', 'statenet', 'theme', 'logic', 'locale'];
+const VIEWS = ['screens', 'statenet', 'theme', 'components', 'logic', 'locale'];
 /** The views shown by a page of Magnetic's in the area the panels leave, each with its own state and its table of what it hears */
-const PAGE_VIEWS = ['theme', 'logic', 'locale'];
-const PAGE_OWN = { theme: THEME_OWN, logic: LOGIC_OWN, locale: LOCALE_OWN };
-const PAGE_HEARING = { theme: themeHearing, logic: logicHearing, locale: localeHearing };
+const PAGE_VIEWS = ['theme', 'components', 'logic', 'locale'];
+const PAGE_OWN = { theme: THEME_OWN, components: COMPONENTS_OWN, logic: LOGIC_OWN, locale: LOCALE_OWN };
+const PAGE_HEARING = { theme: themeHearing, components: componentsHearing, logic: logicHearing, locale: localeHearing };
 const LAYERS = ['layout', 'data', 'logic', 'boxes'];
 const VIEW_KEY = 'magnetic.editorView.' + appId;
 const LAYERS_KEY = 'magnetic.layers';
@@ -88,8 +90,8 @@ const SIDE_BLANK = ${JSON.stringify(SIDE_BLANK)};
 const SIDE_FIELDS = ${JSON.stringify(SIDE_FIELDS)};
 const SIDE_APP = ${JSON.stringify(SIDE_APP)};
 /** The editor's canvas pages, by view: each a live embeddedApp first on its stage, shown by its hidden flag */
-const PAGE_APPS = { screens: ${JSON.stringify(SCREENS_APP)}, statenet: ${JSON.stringify(STATENET_APP)}, theme: ${JSON.stringify(THEME_APP)}, logic: ${JSON.stringify(LOGIC_APP)}, locale: ${JSON.stringify(LOCALE_APP)} };
-const PAGE_HIDDEN = { screens: 'boardHidden', statenet: 'statenetHidden', theme: 'themeHidden', logic: 'logicHidden', locale: 'localeHidden' };
+const PAGE_APPS = { screens: ${JSON.stringify(SCREENS_APP)}, statenet: ${JSON.stringify(STATENET_APP)}, theme: ${JSON.stringify(THEME_APP)}, components: ${JSON.stringify(COMPONENTS_APP)}, logic: ${JSON.stringify(LOGIC_APP)}, locale: ${JSON.stringify(LOCALE_APP)} };
+const PAGE_HIDDEN = { screens: 'boardHidden', statenet: 'statenetHidden', theme: 'themeHidden', components: 'componentsHidden', logic: 'logicHidden', locale: 'localeHidden' };
 const FIELD_TYPES = ${JSON.stringify(FIELD_TYPES)};
 const METHODS = ${JSON.stringify(METHODS)};
 
@@ -214,6 +216,7 @@ function shown(value) { return value === undefined ? '' : typeof value === 'stri
 
 function contextOf() {
     if (view === 'theme') return ['theme'];
+    if (view === 'components') return ['layout'];
     if (view === 'statenet') return ['data'];
     if (view === 'logic') return ['logic'];
     if (view === 'locale') return ['locale'];
@@ -276,6 +279,7 @@ function setView(name, led) {
 function load() {
     if (view === 'statenet') return loadGraph();
     if (view === 'theme') return readTheme();
+    if (view === 'components') return readComponents();
     if (view === 'logic') return loadLogic();
     if (view === 'locale') return loadLocale();
     return Promise.resolve();
@@ -1237,6 +1241,7 @@ const takeViewPages = () => PAGE_VIEWS.forEach((name) => {
             viewPages[name] = { panel, element };
             element.addEventListener('stateui:raised', viewHeard);
             if (name === 'theme') element.addEventListener('stateui:change', themeChanged);
+            if (name === 'components') element.addEventListener('stateui:change', componentsChanged);
             element.addEventListener('focusout', reloadLeft);
             viewArrived[name]();
             if (view !== name) return;
@@ -1246,7 +1251,7 @@ const takeViewPages = () => PAGE_VIEWS.forEach((name) => {
         },
         disposed: () => {
             const gone = viewPages[name];
-            if (gone) { gone.element.removeEventListener('stateui:raised', viewHeard); gone.element.removeEventListener('stateui:change', themeChanged); gone.element.removeEventListener('focusout', reloadLeft); }
+            if (gone) { gone.element.removeEventListener('stateui:raised', viewHeard); gone.element.removeEventListener('stateui:change', themeChanged); gone.element.removeEventListener('stateui:change', componentsChanged); gone.element.removeEventListener('focusout', reloadLeft); }
             if (name === 'locale') flushTranslations();
             delete viewPages[name];
             if (page && page.view === name) page = null;
@@ -1309,6 +1314,24 @@ shell.onRevision((next) => {
     themeHeld = next;
     pageWrite({ appRevision: next, stale: Date.now() }, true);
 });
+
+// ---- Components ----------------------------------------------------------------------------------------------------
+
+/*
+ * The Components view reads and writes through its page's own logic (magnetic's components.mjs,
+ * docs/design/components-view.md). This glue tells the page its app and a new stamp when the view shows, and the
+ * editor to draw the screens again once a write lands, since the screens that use a component change with it
+ */
+async function readComponents() {
+    if (!(await enterPage('components')) || view !== 'components') return;
+    pageWrite({ app: appId, stale: Date.now() }, true);
+}
+function componentsChanged(event) {
+    const change = event.detail;
+    if (!change || change.path !== '$.data.components.write.status' && change.path !== '$.data.components.write.status.state') return;
+    const state = change.value && typeof change.value === 'object' ? change.value.state : change.value;
+    if (state === 'ready') shell.editorChanged();
+}
 
 /** The reads of the Logic and Locale views in flight: only the last one started draws, so a read that began before a write cannot undo what the write showed */
 let readTurn = 0;

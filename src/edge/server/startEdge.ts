@@ -82,6 +82,7 @@ import { ADMIN_PAGE } from '../admin/AdminApp.js';
 import { SCREENS } from '../screens/ScreensPage.js';
 import { STATENET } from '../statenet/StatenetPage.js';
 import { THEME } from '../theme/ThemePage.js';
+import { COMPONENTS } from '../components/ComponentsPage.js';
 import { LOCALE } from '../locale/LocalePage.js';
 import { localeLibrary, nodeLocale } from '@punyts/stateui-app/document';
 import { LOGIC } from '../logic/LogicPage.js';
@@ -175,13 +176,14 @@ const SEEDED_PAGES: readonly SeededPage[] = [
     { name: 'magnetic-support', title: "A member's state, for support" },
     { name: 'magnetic-invite', title: 'An invite' },
     { name: 'magnetic-shared', title: 'Shared by me' },
-    ...[EDITOR, SCREENS, STATENET, THEME, LOGIC, LOCALE, SIDE].map((contract) => ({ name: contract.name, title: contract.title, contract }))
+    ...[EDITOR, SCREENS, STATENET, THEME, COMPONENTS, LOGIC, LOCALE, SIDE].map((contract) => ({ name: contract.name, title: contract.title, contract }))
 ];
 /** The editor's pages that `views.ts` and `screens.ts` mount, by the path each is served at to a signed-in person */
 const EDITOR_PAGES: ReadonlyMap<string, PageContract> = new Map([
     ['/assets/screens.json', SCREENS],
     ['/assets/statenet.json', STATENET],
     ['/assets/theme.json', THEME],
+    ['/assets/components.json', COMPONENTS],
     ['/assets/logic.json', LOGIC],
     ['/assets/locale.json', LOCALE],
     ['/assets/side.json', SIDE]

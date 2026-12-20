@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- **The editor's Components view.** `GET /edit/{app}/views/components` answers the owner's components with their
+  trees, exposed paths, search fields and the apps and components that use each; `POST` creates one (a column panel
+  holding a text), writes its details or tree, or deletes it, at its revision. A taken or library name and a component
+  in use answer 400 with a reason, a stale revision 409. The view selector gains Components (`magnetic-components`,
+  `/assets/components.json`, the `componentsPane`), whose page reads and writes through its own logic; `views.ts` only
+  hands it the app and a stamp. Test: statenet-server's `src/server/viewRoutes.test.ts`.
 - **`POST /edit/{app}/components` makes a part a component.** It writes the owner component from the part as stored,
   then replaces the part with a node that uses it, at the held revision. A root, a part inside a component and a taken
   or reserved name answer 400, a stale revision 409. The editor's `inspect` records gain `makeOpen`, `makeGo` and

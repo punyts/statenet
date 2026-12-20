@@ -8,6 +8,7 @@ import { SCREENS_APP } from '../screens/ScreensPage.js';
 import { SIDE_APP } from '../side/SidePage.js';
 import { STATENET_APP } from '../statenet/StatenetPage.js';
 import { THEME_APP } from '../theme/ThemePage.js';
+import { COMPONENTS_APP } from '../components/ComponentsPage.js';
 import { ZOOM_CSS } from './zoom.js';
 import { EDITOR, EDITOR_FIELDS, EDITOR_HEARING } from '../editor/EditorApp.js';
 import { HEARING_JS, hearingJs } from './raised.js';
@@ -185,6 +186,7 @@ const PLACED_PAGES = {
     [${JSON.stringify(SCREENS_APP)}]: { url: '/assets/screens.json', title: T['screens.board'], keys: ['escape'] },
     [${JSON.stringify(STATENET_APP)}]: { url: '/assets/statenet.json', title: T['shell.view.statenet'] },
     [${JSON.stringify(THEME_APP)}]: { url: '/assets/theme.json', title: T['shell.view.theme'] },
+    [${JSON.stringify(COMPONENTS_APP)}]: { url: '/assets/components.json', title: T['shell.view.components'] },
     [${JSON.stringify(LOGIC_APP)}]: { url: '/assets/logic.json', title: T['shell.view.logic'] },
     [${JSON.stringify(LOCALE_APP)}]: { url: '/assets/locale.json', title: T['shell.view.locale'] }
 };

@@ -223,6 +223,9 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         '$.data.panes.themeHidden': [
             'themePane.hidden'
         ],
+        '$.data.panes.componentsHidden': [
+            'componentsPane.hidden'
+        ],
         '$.data.panes.logicHidden': [
             'logicPane.hidden'
         ],
