@@ -9,8 +9,8 @@ import { localeRefusal } from '../locale/localeFields.js';
  * `/assets/inspect.js`: the editor's inspector, after `/assets/host.js` and `/assets/shell.js`.
  *
  * The inspector's tabs are part of the editor app (`magneticShell.editor`): this script writes what they show into the
- * editor's data (its records, such as `$.data.inspector`, and the lists `components`, `paths`, `feed`), fills its
- * `propertyFields` panel with
+ * editor's data (its records, such as `$.data.inspector`, and the lists `components` and `partData`, the selected part's
+ * links to state that the Data tab shows), fills its `propertyFields` panel with
  * a field per property, and acts on what it hears from the editor. The board draws the selection, the hover and where a
  * part lands over the live app (`magneticScreens.markSelected`, `magneticScreens.placing`: its card's inspect drawing
  * over the live app's boxes and drop zones, docs/design/editor-all-stateui.md 4d).
@@ -90,9 +90,8 @@ if (shell) shell.boardLayer(zoneLayer);
 function liveApp() { return window.magneticScreens ? window.magneticScreens.liveApp() : null; }
 const editor = shell ? shell.editor : null;
 const TEXT_SAVE_MS = 600;
-const FLASH_MS = 1200;
-const MAX_PATHS = 400;
-const MAX_FEED = 40;
+/** How long the selected part's links wait after a change of state before they are shown again */
+const PART_DATA_MS = 150;
 
 let selected = null;
 let placing = null;
@@ -125,12 +124,9 @@ const blocksOf = {};
 const blockIcons = {};
 /** The component categories, in the library's order (GET /components) */
 let categories = [];
+/** The app's state and what uses each path, read when the Data tab opens and kept up with each change of state */
 let stateInfo = null;
-let pathKeys = [];
-let chosenPath = null;
-const flashing = new Map();
-const feed = [];
-let feedCount = 0;
+let partDataTimer = null;
 const saveTimers = new Map();
 /** The property saves waiting out the typing delay, by the path they write: flushPropertySaves sends them at once */
 const propertySaves = new Map();
@@ -662,8 +658,10 @@ function showProperties(info) {
     crumbPaths = crumbs.map((crumb) => crumb.path);
     const items = Object.fromEntries(crumbs.map((crumb, index) => ['c' + index, { _label: crumb.label }]));
     const summary = info.component && info.component.summary ? '. ' + info.component.summary : '';
-    editor.set({ crumbs: items, crumb: 'c' + (crumbs.length - 1), noSelection: false, heading: info.settings.component + summary, cannotRemove: parentOf(info.path) === null, propertiesLanguages: languagesShown(), styleTokens: (info.component && info.component.tokens) || [], styleNoteHidden: Boolean(info.component && info.component.tokens && info.component.tokens.length > 0), styleTheme: info.settings.theme || {}, nodeInfo: info, nodeScope: selected && selected.path === info.path ? selected.scope : null });
+    editor.set({ crumbs: items, crumb: 'c' + (crumbs.length - 1), noSelection: false, hasSelection: true, heading: info.settings.component + summary, propertiesLanguages: languagesShown(), styleTokens: (info.component && info.component.tokens) || [], styleNoteHidden: Boolean(info.component && info.component.tokens && info.component.tokens.length > 0), styleTheme: info.settings.theme || {}, nodeInfo: info, nodeScope: selected && selected.path === info.path ? selected.scope : null });
     followLive(info);
+    // The Data tab, once opened, shows the part's links as the document now has them: a write may have changed them
+    if (stateInfo) void loadState();
 }
 
 /** The languages the properties section draws translations in besides the app's: those the Locale view holds unsaved and the one the board shows */
@@ -695,7 +693,8 @@ function clearProperties() {
     editor.set({ liveState: {}, styleTokens: [], styleTheme: {}, styleNoteHidden: true });
     crumbPaths = [];
     actionQueue.length = 0;
-    editor.set({ crumbs: {}, crumb: '', noSelection: true, heading: T['inspect.pressS'], cannotRemove: true, nodeInfo: null, nodeScope: null });
+    editor.set({ crumbs: {}, crumb: '', noSelection: true, hasSelection: false, heading: T['inspect.pressS'], nodeInfo: null, nodeScope: null });
+    showPartData();
 }
 
 /**
@@ -1040,45 +1039,27 @@ function setValueAt(path, value) {
     else at[steps[steps.length - 1]] = value;
 }
 
-function showPaths() {
-    if (!stateInfo) return;
-    const records = {};
-    const keyOf = new Map();
-    pathKeys = [];
-    const visit = (value, path, parent, depth) => {
-        if (pathKeys.length >= MAX_PATHS) return;
-        const key = 'p' + pathKeys.length;
-        pathKeys.push(path);
-        keyOf.set(path, key);
-        const branch = value !== null && typeof value === 'object';
-        const size = branch ? Object.keys(value).length : 0;
-        const label = (flashing.has(path) ? '● ' : '') + (parent === null ? 'data' : lastKey(path)) + (branch ? ' (' + size + ')' : ': ' + preview(value));
-        records[key] = { id: key, label, hasChildren: branch && size > 0, ...(parent !== null && { parentId: keyOf.get(parent) }) };
-        if (branch && depth < 6) for (const [name, inner] of Object.entries(value).slice(0, 100)) visit(inner, path + '.' + name, path, depth + 1);
-    };
-    visit(stateInfo.data, '$.data', null, 0);
-    editor.write([{ path: '$.data.paths', value: records }]);
-}
-
-function showDetail(path) {
-    if (!stateInfo) return;
-    chosenPath = path;
-    const names = (list) => (list.length === 0 ? T['inspect.nothing'] : (list.length > 8 ? fill(T['inspect.andMore'], { list: list.slice(0, 8).join(', '), count: list.length - 8 }) : list.join(', ')));
-    const shownBy = stateInfo.bindings.filter((binding) => related(binding.path, path)).map((binding) => lastKey(binding.node) + '.' + binding.property);
-    const readBy = stateInfo.logic.filter((unit) => unit.reads.some((read) => related(read, path))).map((unit) => unit.kind + ' ' + unit.name);
-    // A link is two way: a part whose component writes the linked property (a field's value) writes the path too
-    const writtenBy = [
-        ...stateInfo.bindings.filter((binding) => binding.writes && related(binding.path, path)).map((binding) => lastKey(binding.node) + '.' + binding.property),
-        ...stateInfo.logic.filter((unit) => unit.writes.some((write) => related(write, path))).map((unit) => unit.kind + ' ' + unit.name)
-    ];
-    editor.set({
-        noDetail: false,
-        detailPath: path,
-        detailValue: fill(T['inspect.value'], { value: clip(JSON.stringify(valueAt(path)) || T['inspect.nothing'], 300) }),
-        detailShown: fill(T['inspect.shownBy'], { names: names(shownBy) }),
-        detailRead: fill(T['inspect.readBy'], { names: names(readBy) }),
-        detailWritten: fill(T['inspect.writtenBy'], { names: names(writtenBy) })
-    });
+/**
+ * The selected part's links to state, for the Data tab: each property linked to a path of $.data, with the path's value,
+ * the logic that reads it and the parts and logic that write it; none while nothing is selected or the state is not read
+ */
+function showPartData() {
+    const rows = {};
+    if (stateInfo && selected) {
+        const names = (list) => (list.length === 0 ? T['inspect.nothing'] : (list.length > 8 ? fill(T['inspect.andMore'], { list: list.slice(0, 8).join(', '), count: list.length - 8 }) : list.join(', ')));
+        stateInfo.bindings.filter((binding) => binding.node === selected.path).forEach((binding, index) => {
+            const path = binding.path;
+            const readBy = stateInfo.logic.filter((unit) => unit.reads.some((read) => related(read, path))).map((unit) => unit.kind + ' ' + unit.name);
+            // A link is two way: a part whose component writes the linked property (a field's value) writes the path too
+            const writtenBy = [
+                ...stateInfo.bindings.filter((other) => other.writes && related(other.path, path)).map((other) => lastKey(other.node) + '.' + other.property),
+                ...stateInfo.logic.filter((unit) => unit.writes.some((write) => related(write, path))).map((unit) => unit.kind + ' ' + unit.name)
+            ];
+            const note = [fill(T['inspect.value'], { value: preview(valueAt(path)) }), fill(T['inspect.readBy'], { names: names(readBy) }), fill(T['inspect.writtenBy'], { names: names(writtenBy) })].join(' · ');
+            rows['l' + index] = { id: 'l' + index, line: binding.property.replace(/^_/, '') + ' ← ' + path, note };
+        });
+    }
+    editor.write([{ path: '$.data.partData', value: rows }]);
 }
 
 async function loadState() {
@@ -1088,50 +1069,15 @@ async function loadState() {
         says(error.message, true);
         return;
     }
-    showPaths();
-    if (chosenPath) showDetail(chosenPath);
-}
-
-function showFeed() {
-    editor.write([{ path: '$.data.feed', value: Object.fromEntries(feed.map((entry) => [entry.id, entry])) }]);
-}
-
-function addFeed(line) {
-    feedCount += 1;
-    feed.unshift({ id: 'e' + feedCount, line: new Date().toLocaleTimeString() + '  ' + line });
-    feed.length = Math.min(feed.length, MAX_FEED);
-    showFeed();
-}
-
-let treeTimer = null;
-let traceTimer = null;
-const seenRuns = new Set();
-async function readTrace() {
-    let trace;
-    try { trace = await getJson('/trace'); } catch { return; }
-    for (const run of (trace.runs || []).slice().reverse()) {
-        const id = JSON.stringify(run);
-        if (seenRuns.has(id)) continue;
-        seenRuns.add(id);
-        const name = run.unit || run.name || run.rule || run.machine || 'logic';
-        addFeed('Logic ran: ' + (typeof name === 'string' ? name : JSON.stringify(name)) + (run.trigger ? ' on ' + run.trigger : ''));
-    }
+    showPartData();
 }
 
 addEventListener('stateui:change', (event) => {
     const change = event.detail;
-    if (!change || typeof change.path !== 'string' || !change.path.startsWith('$.data')) return;
-    addFeed(fill(change.origin === 'user' ? T['inspect.youSet'] : T['inspect.appSet'], { path: change.path, value: preview(change.value) }));
-    if (!stateInfo) return;
+    if (!change || typeof change.path !== 'string' || !change.path.startsWith('$.data') || !stateInfo) return;
     setValueAt(change.path, change.value);
-    flashing.set(change.path, Date.now());
-    setTimeout(() => {
-        if (Date.now() - (flashing.get(change.path) || 0) >= FLASH_MS) { flashing.delete(change.path); showPaths(); }
-    }, FLASH_MS);
-    clearTimeout(treeTimer);
-    treeTimer = setTimeout(() => { showPaths(); if (chosenPath) showDetail(chosenPath); }, 150);
-    clearTimeout(traceTimer);
-    traceTimer = setTimeout(readTrace, 800);
+    clearTimeout(partDataTimer);
+    partDataTimer = setTimeout(showPartData, PART_DATA_MS);
 });
 
 /**
@@ -1238,9 +1184,7 @@ function onHeard(name, payload) {
             if (crumbPaths[index]) void select(crumbPaths[index]);
             return;
         }
-        case 'remove': void removeSelected(); return;
         // Move: the selected part is placed again, in a drop zone of the live card (its own place and what it holds have none)
-        case 'moveSelected': if (selected && parentOf(selected.path) !== null) startPlacing({ move: selected.path, label: lastKey(selected.path) }); return;
         case 'search': search = String(valueOf(payload) ?? ''); showLibrary(); return;
         case 'category': category = String(valueOf(payload) ?? 'all'); showLibrary(); return;
         case 'blockLayer': { const next = String(valueOf(payload) ?? 'components'); if (next !== blockLayer) void showLayer(next); return; }
@@ -1259,27 +1203,12 @@ function onHeard(name, payload) {
             return;
         case 'placingCancel': if (placing) stopPlacing(T['inspect.cancelled']); else if (letGoOfAim(T['inspect.cancelled'])) shell.showBlocks(false); return;
         case 'dragEnd': dragEnded(); return;
-        case 'path': {
-            const chosen = valueOf(payload);
-            const key = Array.isArray(chosen) ? chosen[0] : chosen;
-            const path = pathKeys[Number(String(key).replace(/^p/, ''))];
-            if (path) showDetail(path);
-            return;
-        }
-        case 'ask': if (chosenPath) shell.ask(chosenPath); return;
-        case 'addToChat': addSelectedToChat(); return;
         case 'tab': if (String(valueOf(payload)) === 'data') void loadState(); return;
         case 'inspectorClose': closeInspector(); if (shell.tool() !== 'use') shell.setTool('use'); return;
     }
 }
 
 /** Gives the selected node to the agent with the next request: it shows on the chat bar by its label, such as "button · save" */
-function addSelectedToChat() {
-    if (!selected) return;
-    shell.ask(selected.path, selected.label, false);
-    says(T['inspect.addedToChat']);
-}
-
 /** The write effects' history (Undo and Redo, history.ts) */
 const HISTORY_AT = '$.data.writes.history';
 let replayed = 0;
@@ -1374,7 +1303,7 @@ document.addEventListener('keydown', (event) => {
     /** A + of the Layout layer: the library opens aimed at the container, and the component pressed goes at its end */
     shell.placeInto = (path, key, layout, accepts) => aimAt(path, key, layout, accepts);
     // The editor writes again what it shows each time it (re)loads
-    editor.onReady(() => { showLibrary(); showFeed(); if (selected) showProperties(selected.info); else clearProperties(); });
+    editor.onReady(() => { showLibrary(); if (selected) showProperties(selected.info); else clearProperties(); });
     try {
         const listed = await getJson('/components');
         layouts = listed.layouts || {};

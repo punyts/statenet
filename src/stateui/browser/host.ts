@@ -1907,7 +1907,8 @@ export function installHostApi(live: LiveView | undefined): void {
             read: (path: string, names: readonly string[]): Record<string, unknown> => {
                 const store = live?.liveStore();
                 if (store === undefined) return {};
-                return Object.fromEntries(names.map((name) => [name, copy(store.peek(`${path}.${name}`) as Json)]).filter(([, value]) => value !== undefined));
+                // A value the node does not hold yet is left out before it is copied: undefined is not JSON
+                return Object.fromEntries(names.map((name) => [name, store.peek(`${path}.${name}`) as Json | undefined]).filter(([, value]) => value !== undefined).map(([name, value]) => [name, copy(value)]));
             },
             set: (path: string, name: string, value: Json): void => {
                 live?.liveStore()?.set(`${path}.${name}`, copy(value) as never);

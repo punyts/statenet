@@ -22,7 +22,7 @@ export const EDITOR_APP = 'magnetic-editor';
  *
  * - The page writes the editor's data, a record per namespace (`$.data.app`, `chat`, `inspector`, `sharing`,
  *   `appearance`, `mounting`, `feedback`, `canvas`, `rail`, `screensPanel`, `connectionsPanel`, `sharedPanel`: `RECORDS`), and the
- *   lists `messages`, `calls`, `links`, `components`, `screens`, `connections`, `shared`, `paths` and `feed`.
+ *   lists `messages`, `calls`, `links`, `components`, `screens`, `connections`, `shared` and `partData`.
  * - The page hears what the person does through the ids of the editor's nodes (`EDITOR_HEARING`) and acts on it.
  * - Two parts are found by their key wherever they are: `stage`, the full-window area whose children float (each is
  *   let through), and `propertyFields`, the panel the page fills with a field per property of the selected node. The
@@ -44,16 +44,11 @@ export const EDITOR_HEARING: Hearing = {
     'stop.press': { name: 'stop' },
     'continue.press': { name: 'continue' },
     'crumb.select': { name: 'crumb' },
-    'addToChat.press': { name: 'addToChat' },
-    'remove.press': { name: 'remove' },
-    'moveSelected.press': { name: 'moveSelected' },
     'connectionAsk.press': { name: 'connectionAsk', from: 'row.id' },
     'sharedAsk.press': { name: 'sharedAsk', from: 'row.id' },
     'screenColumns.change': { name: 'screenColumns' },
     'screenGo.press': { name: 'screenGo', from: 'row.name' },
     'category.change': { name: 'category' },
-    'path.select': { name: 'path' },
-    'ask.press': { name: 'ask' },
     'tab.change': { name: 'tab' },
     'orgOpen.change': { name: 'orgOpen' },
     'teamDefaults.change': { name: 'teamDefaults' },
@@ -152,7 +147,7 @@ export const EDITOR_HEARING: Hearing = {
 
 /** The fields of the editor's data that are true until the page says otherwise: what starts hidden */
 const HIDDEN_AT_FIRST = [
-    'noSelection', 'noDetail', 'noFocus', 'noDataLine', 'noNotice', 'cannotRemove', 'notWorking', 'notBlank', 'noStatus', 'noModels', 'noMessages', 'noContinue',
+    'noSelection', 'noFocus', 'noDataLine', 'noNotice', 'notWorking', 'notBlank', 'noStatus', 'noModels', 'noMessages', 'noContinue',
     'isHome', 'notHome', 'noScreensStatus', 'notInOrg', 'noConnectionsStatus', 'cannotManage', 'noSharedStatus', 'cannotManageData', 'noBudget', 'noShownIn',
     'noPersonas', 'noPersonaNote', 'noBranchPeople', 'hasBranchPeople', 'noCodeStatus', 'notPlacing'
 ];
@@ -199,10 +194,10 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     ],
     // The inspector: what it is doing, the selection's breadcrumb and heading, the open tab, and the state path chosen
     inspector: [
-        ...texts('inspectorStatus', 'heading', 'detailPath', 'detailValue', 'detailShown', 'detailRead', 'detailWritten', 'crumb'),
+        ...texts('inspectorStatus', 'heading', 'crumb'),
         { op: 'set', field: 'crumbs', type: 'object', default: {} },
         { op: 'set', field: 'tab', type: 'string', default: 'properties' },
-        ...flags('noSelection', 'cannotRemove', 'noDetail')
+        ...flags('noSelection', 'hasSelection')
     ],
     // The Share sheet: what a new link allows, whether the org may open the app, whether the editor runs the org's team
     // defaults of it (docs/design/instance-layers-and-history.md), and what the last change said
@@ -364,7 +359,7 @@ export const EDITOR_FIELDS: Readonly<Record<string, string>> = (() => {
 /** The names of the models of the editor's data, a model per namespace and one per list: the inspector leaves them out */
 export const EDITOR_MODELS: readonly string[] = [
     ...Object.keys(RECORDS).map(modelOf),
-    ...['magnetic-message', 'magnetic-call', 'magnetic-link', 'magnetic-mount', 'magnetic-connection', 'magnetic-screen', 'inspector-component', 'inspector-path', 'inspector-change']
+    ...['magnetic-message', 'magnetic-call', 'magnetic-link', 'magnetic-mount', 'magnetic-connection', 'magnetic-screen', 'inspector-component', 'inspector-link']
 ];
 
 /** The choices of how many screens the canvas lays side by side in a row */
