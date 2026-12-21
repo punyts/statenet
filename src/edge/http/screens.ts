@@ -1,4 +1,4 @@
-import { SCREEN_COLUMNS } from '../editor/EditorApp.js';
+import { SCREEN_COLUMNS_MOST } from '../editor/EditorApp.js';
 import { SCREENS, SCREENS_APP, SCREENS_HEARING, SCREENS_KEYS } from '../screens/ScreensPage.js';
 import { HEARING_JS, hearingJs } from './raised.js';
 import { SCRIPT_TEXTS } from './text.js';
@@ -21,7 +21,7 @@ import { SCRIPT_TEXTS } from './text.js';
  * - **Weight:** one card at a time holds an app, the live one: every other card shows its name and mounts none. When a
  *   pan or zoom ends out of names, or the board opens on a kept view, the screen with the most of its card in view
  *   (`mostInView`; the screen worked on keeps a tie) becomes the one worked on, as a press on it would make it.
- * - **Names:** zoomed out (below both `NAMES_BELOW_ZOOM` and `NAMES_BELOW_FIT` of the zoom that fits a card), however
+ * - **Names:** zoomed out (below both the board settings' `namesBelow` and `NAMES_BELOW_FIT` of the zoom that fits a card), however
  *   many cards are in view, every card shows only its name (`names`), without its head's title,
  *   and no app is mounted; the cards can then be dragged. Pressing a card selects its screen: the
  *   live app goes there and shows; Escape, its × or a press on the empty canvas deselects it. Zooming back in ends the
@@ -76,23 +76,36 @@ const CORNER = 96;
 const EDGE = 24;
 /** The width of the border of a screen's frame on the board, in the screens' pixels */
 const FRAME = 1;
-/** The zoom below which every card shows only its name, however few are in view: a screen there is too small to read */
+/** The zoom below which every card shows only its name at first, however few are in view: a screen there is too small to read */
 const NAMES_BELOW_ZOOM = 0.4;
+/** The lowest and highest zoom the board's settings take for names alone */
+const NAMES_BELOW_RANGE = [0.1, 0.8];
 /** The share of the zoom that fits a card below which every card shows only its name: on a small window, where the fit is under NAMES_BELOW_ZOOM, a step or two out from it still shows the apps */
 const NAMES_BELOW_FIT = 0.6;
 /** How long the view rests before it is kept on the server */
 const KEEP_MS = 600;
 const COLUMNS_KEY = 'magnetic.screenColumns';
-const COLUMN_CHOICES = ${JSON.stringify(SCREEN_COLUMNS)};
+const NAMES_KEY = 'magnetic.screenNamesBelow';
+const COLUMNS_MOST = ${SCREEN_COLUMNS_MOST};
+/** A count of screens in a row the board's settings take */
+function columnsFit(count) { return Number.isInteger(count) && count >= 1 && count <= COLUMNS_MOST; }
 
 /** How many screens a row holds: what this browser chose, five at first */
 function storedColumns() {
     try {
         const kept = Number(localStorage.getItem(COLUMNS_KEY));
-        return COLUMN_CHOICES.includes(kept) ? kept : 5;
+        return columnsFit(kept) ? kept : 5;
     } catch { return 5; }
 }
 let columns = storedColumns();
+/** The zoom below which every card shows only its name: what this browser chose in the board's settings, NAMES_BELOW_ZOOM at first */
+function storedNamesBelow() {
+    try {
+        const kept = Number(localStorage.getItem(NAMES_KEY));
+        return localStorage.getItem(NAMES_KEY) !== null && kept >= NAMES_BELOW_RANGE[0] && kept <= NAMES_BELOW_RANGE[1] ? kept : NAMES_BELOW_ZOOM;
+    } catch { return NAMES_BELOW_ZOOM; }
+}
+let namesBelow = storedNamesBelow();
 const NAME = /^[a-z][a-z0-9-]*$/;
 
 let screens = [];
@@ -197,7 +210,7 @@ function show() {
         current: screen.name === current
     })));
     if (current !== renameFor) { renameFor = current; typedRename = current || ''; }
-    editor.set({ screenName: current || '', screenRename: current || '', isHome: current === start, notHome: current !== start, screenColumns: 'n' + columns });
+    editor.set({ screenName: current || '', screenRename: current || '', isHome: current === start, notHome: current !== start, screenColumns: columns, screenNamesBelow: namesBelow });
 }
 
 /** The screen to zoom into from the editor: the selected one, else the one most in view, else the one worked on */
@@ -434,7 +447,7 @@ function fit() {
 /** True when every card should show only its name: zoomed out, however many cards are in view */
 function namesWanted() {
     const box = places.values().next().value;
-    return view.zoom < (box ? Math.min(NAMES_BELOW_ZOOM, fitZoom(box) * NAMES_BELOW_FIT) : NAMES_BELOW_ZOOM);
+    return view.zoom < (box ? Math.min(namesBelow, fitZoom(box) * NAMES_BELOW_FIT) : namesBelow);
 }
 
 /** Names on or off, and the cards in view active: written when they change. Names ending ends the selection */
@@ -910,12 +923,21 @@ async function onHeard(name, payload) {
         }
         case 'screenHome': if (current) await change({ action: 'home', name: current }); return;
         case 'screenColumns': {
-            const chosen = Number(String(valueOf(payload) || '').replace(/^n/, ''));
-            if (!COLUMN_CHOICES.includes(chosen) || chosen === columns) return;
+            const chosen = Number(valueOf(payload));
+            if (!columnsFit(chosen) || chosen === columns) return;
             columns = chosen;
             try { localStorage.setItem(COLUMNS_KEY, String(chosen)); } catch { /* not kept: this page still uses it */ }
             show();
             draw();
+            return;
+        }
+        case 'screenNamesBelow': {
+            const chosen = Number(valueOf(payload));
+            if (!(chosen >= NAMES_BELOW_RANGE[0] && chosen <= NAMES_BELOW_RANGE[1]) || chosen === namesBelow) return;
+            namesBelow = chosen;
+            try { localStorage.setItem(NAMES_KEY, String(chosen)); } catch { /* not kept: this page still uses it */ }
+            show();
+            settle();
             return;
         }
         case 'screenDelete': {

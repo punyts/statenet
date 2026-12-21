@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- **The Screens board's settings, and the rail's layers in a menu on a short window.** The Screens view's rail has a
+  "..." at its top for the board's settings: Screens in a row (a slider, 1 to `SCREEN_COLUMNS_MOST`, 10) and the zoom
+  below which the screens show only their names (a slider, 10% to 80%, 40% at first), both kept in the browser. Below
+  750px of height the page sets `isShort`, and the rail folds its layers into a menu whose buttons end in `Menu`.
+  Breaking: `SCREEN_COLUMNS` is `SCREEN_COLUMNS_MOST` and `screenColumns` is a number. Tests: `src/edge/http`,
+  magnetic's `test/systemSeed.test.ts`.
 - **Search starts its background work after the seed install.** `EdgeSearch` has `start()`, which the edge calls once
   the seed owners are installed; the backend begins embedding and loading the product's knowledge there, so that work's
   memory never adds to the install's on a first start. Breaking: an `EdgeSearch` implements `start`. Test:

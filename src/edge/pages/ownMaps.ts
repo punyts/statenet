@@ -33,15 +33,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
             'toolSelect.tone',
             'toolSelectTop.tone'
         ],
-        '$.data.blocks.blockAimed': [
-            'blockLayer.hidden'
-        ],
-        '$.data.blocks.libraryOpen': [
-            'libraryPane.open'
-        ],
-        '$.data.blocks.notPlacing': [
-            'placingPart.hidden'
-        ],
         '$.data.rail.libraryLook': [
             'library.variant',
             'libraryTop.variant'
@@ -50,43 +41,58 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
             'library.tone',
             'libraryTop.tone'
         ],
+        '$.data.app.isShort': [
+            'railLayersLabelPart.hidden',
+            'railLayersPart.hidden'
+        ],
         '$.data.rail.layerLook.layout': [
             'layerLayout.variant',
+            'layerLayoutMenu.variant',
             'layerLayoutTop.variant'
         ],
         '$.data.rail.layerTone.layout': [
             'layerLayout.tone',
+            'layerLayoutMenu.tone',
             'layerLayoutTop.tone'
         ],
         '$.data.rail.layerLook.data': [
             'layerData.variant',
+            'layerDataMenu.variant',
             'layerDataTop.variant'
         ],
         '$.data.rail.layerTone.data': [
             'layerData.tone',
+            'layerDataMenu.tone',
             'layerDataTop.tone'
         ],
         '$.data.rail.layerLook.logic': [
             'layerLogic.variant',
+            'layerLogicMenu.variant',
             'layerLogicTop.variant'
         ],
         '$.data.rail.layerTone.logic': [
             'layerLogic.tone',
+            'layerLogicMenu.tone',
             'layerLogicTop.tone'
         ],
         '$.data.rail.layerLook.boxes': [
             'layerBoxes.variant',
+            'layerBoxesMenu.variant',
             'layerBoxesTop.variant'
         ],
         '$.data.rail.layerTone.boxes': [
             'layerBoxes.tone',
+            'layerBoxesMenu.tone',
             'layerBoxesTop.tone'
+        ],
+        '$.data.app.notShort': [
+            'layersMenuPart.hidden'
         ],
         '$.data.canvas.notScreensView': [
             'toolsPart.hidden',
             'linePart.hidden',
-            'layersLabelPart.hidden',
-            'layersPart.hidden',
+            'railTopLayersLabelPart.hidden',
+            'railTopLayersPart.hidden',
             'sizeTop.hidden',
             'frameTop.hidden'
         ],
@@ -126,6 +132,12 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         '$.data.chat.noModels': [
             'model.hidden'
         ],
+        '$.data.blocks.libraryOpen': [
+            'libraryPane.open'
+        ],
+        '$.data.blocks.blockAimed': [
+            'blockLayer.hidden'
+        ],
         '$.data.screensPanel.isHome': [
             'screenHome.hidden'
         ],
@@ -137,9 +149,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         ],
         '$.data.connectionsPanel.noConnectionsStatus': [
             'connectionsStatusPart.hidden'
-        ],
-        '$.data.code.noCodeStatus': [
-            'codeStatusPart.hidden'
         ],
         '$.data.connectionsPanel.cannotManage': [
             'connectionsManage.hidden'
@@ -167,18 +176,21 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         '$.data.inspect.styleNoteHidden': [
             'styleNotePart.hidden'
         ],
+        '$.data.code.noCodeStatus': [
+            'codeStatusPart.hidden'
+        ],
         '$.data.sharing.notInOrg': [
             'orgOpen.hidden',
             'teamDefaults.hidden',
             'defaultsNotePart.hidden'
         ],
+        '$.data.sharing.hasBranchPeople': [
+            'branchNonePart.hidden'
+        ],
         '$.data.sharing.noBranchPeople': [
             'branchPerson.hidden',
             'branchPath.hidden',
             'branchMakePart.hidden'
-        ],
-        '$.data.sharing.hasBranchPeople': [
-            'branchNonePart.hidden'
         ],
         '$.data.appearance.noPersonas': [
             'persona.hidden'
@@ -186,14 +198,14 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         '$.data.appearance.noPersonaNote': [
             'inUsePart.hidden'
         ],
+        '$.data.blocks.notPlacing': [
+            'placingPart.hidden'
+        ],
         '$.data.app.noNotice': [
             'noticePart.hidden'
         ],
         '$.data.panes.chatHidden': [
             'chatPane.hidden'
-        ],
-        '$.data.panes.codeHidden': [
-            'codePane.hidden'
         ],
         '$.data.panes.shareHidden': [
             'sharePane.hidden'
@@ -239,6 +251,9 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         ],
         '$.data.panes.boardHidden': [
             'boardPane.hidden'
+        ],
+        '$.data.panes.codeHidden': [
+            'codePane.hidden'
         ]
     },
     'magnetic-screens': {

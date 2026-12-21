@@ -47,6 +47,7 @@ export const EDITOR_HEARING: Hearing = {
     'connectionAsk.press': { name: 'connectionAsk', from: 'row.id' },
     'sharedAsk.press': { name: 'sharedAsk', from: 'row.id' },
     'screenColumns.change': { name: 'screenColumns' },
+    'screenNamesBelow.change': { name: 'screenNamesBelow' },
     'screenGo.press': { name: 'screenGo', from: 'row.name' },
     'category.change': { name: 'category' },
     'tab.change': { name: 'tab' },
@@ -103,6 +104,10 @@ export const EDITOR_HEARING: Hearing = {
     'layerDataTop.press': { name: 'layerData' },
     'layerLogicTop.press': { name: 'layerLogic' },
     'layerBoxesTop.press': { name: 'layerBoxes' },
+    'layerLayoutMenu.press': { name: 'layerLayout' },
+    'layerDataMenu.press': { name: 'layerData' },
+    'layerLogicMenu.press': { name: 'layerLogic' },
+    'layerBoxesMenu.press': { name: 'layerBoxes' },
     'libraryTop.press': { name: 'library' },
     'idea1.press': { name: 'idea1' },
     'idea2.press': { name: 'idea2' },
@@ -149,7 +154,7 @@ export const EDITOR_HEARING: Hearing = {
 const HIDDEN_AT_FIRST = [
     'noSelection', 'noCrumbs', 'noFocus', 'noDataLine', 'noNotice', 'notWorking', 'notBlank', 'noStatus', 'noModels', 'noMessages', 'noContinue',
     'isHome', 'notHome', 'noScreensStatus', 'notInOrg', 'noConnectionsStatus', 'cannotManage', 'noSharedStatus', 'cannotManageData', 'noBudget', 'noShownIn',
-    'noPersonas', 'noPersonaNote', 'noBranchPeople', 'hasBranchPeople', 'noCodeStatus', 'notPlacing'
+    'noPersonas', 'noPersonaNote', 'noBranchPeople', 'hasBranchPeople', 'noCodeStatus', 'notPlacing', 'notShort'
 ];
 
 /**
@@ -175,7 +180,7 @@ const flags = (...fields: string[]): Operation[] => fields.map((field) => ({ op:
 const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     // The app worked on and the window it is edited in: its name and workspace, a notice over everything, and whether
     // the window is narrow (below 760px) and the app blank
-    app: [...texts('appName', 'workspaceName', 'notice'), ...flags('noNotice', 'isNarrow', 'blank', 'notBlank')],
+    app: [...texts('appName', 'workspaceName', 'notice'), ...flags('noNotice', 'isNarrow', 'isShort', 'notShort', 'blank', 'notBlank')],
     // The chat bar and the chat: the status and data lines, what the next request is about, the model, the agent's
     // activity and the person's agent use
     chat: [
@@ -270,7 +275,7 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     ],
     // The Screens panel: the screen worked on, the names typed, what the last change said, and how many screens the
     // canvas lays side by side before it starts a new row
-    screensPanel: [...texts('screenName', 'screenRename', 'screenNew', 'screensStatus'), { op: 'set', field: 'screenColumns', type: 'string', default: 'n5' }, ...flags('isHome', 'notHome', 'noScreensStatus')],
+    screensPanel: [...texts('screenName', 'screenRename', 'screenNew', 'screensStatus'), { op: 'set', field: 'screenColumns', type: 'number', default: 5 }, { op: 'set', field: 'screenNamesBelow', type: 'number', default: 0.4 }, ...flags('isHome', 'notHome', 'noScreensStatus')],
     // The Connections panel: what it says of the workspace's connections, and whether the person may manage them
     connectionsPanel: [...texts('connectionsStatus'), ...flags('noConnectionsStatus', 'cannotManage')],
     // The Blocks modal (docs/design/magnetic-editor-blocks.md): whether it is open, the layer shown (components,
@@ -366,8 +371,8 @@ export const EDITOR_MODELS: readonly string[] = [
     ...['magnetic-message', 'magnetic-call', 'magnetic-link', 'magnetic-mount', 'magnetic-connection', 'magnetic-screen', 'inspector-component', 'inspector-link']
 ];
 
-/** The choices of how many screens the canvas lays side by side in a row */
-export const SCREEN_COLUMNS = [1, 2, 3, 4, 5, 6, 8, 10] as const;
+/** The most screens the canvas lays side by side in a row: the board's settings take 1 to this */
+export const SCREEN_COLUMNS_MOST = 10;
 
 /** The editor's contract with `shell.ts`: its panes' flags go to the panes by id, as its other own state does */
 export const EDITOR: PageContract = contractOf(EDITOR_APP, 'The editor', ['request', 'home'], [EDITOR_KEYS.stage, EDITOR_KEYS.propertyFields]);

@@ -1680,11 +1680,14 @@ if (!editing() && !hinted) { hint.hidden = false; setTimeout(hideHint, 5000); }
 const NARROW = window.matchMedia('(max-width: 759.98px)');
 // Below 480px the chat bar has no room for the model beside the request, so the model menu goes (the last one chosen stays)
 const PHONE = window.matchMedia('(max-width: 479.98px)');
+// Below this height the wide rail has no room for its layers beside its tools, so they fold into a menu
+const SHORT = window.matchMedia('(max-height: 749.98px)');
 // The rail shows in the Screens view only: the other views (views.js) have their tools in their sheet
 let appView = false;
-function showWidth() { ed({ narrowHidden: !NARROW.matches, wideHidden: NARROW.matches || appView, isNarrow: NARROW.matches, noModels: MODELS.length < 2 || PHONE.matches }); }
+function showWidth() { ed({ narrowHidden: !NARROW.matches, wideHidden: NARROW.matches || appView, isNarrow: NARROW.matches, isShort: SHORT.matches, notShort: !SHORT.matches, noModels: MODELS.length < 2 || PHONE.matches }); }
 NARROW.addEventListener('change', showWidth);
 PHONE.addEventListener('change', showWidth);
+SHORT.addEventListener('change', showWidth);
 
 /** Everything the editor shows, written again after it (re)loads */
 function showAll() {
