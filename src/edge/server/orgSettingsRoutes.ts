@@ -12,7 +12,7 @@ import type { PageLook } from '../http/pages.js';
 import { EDITOR_APP } from '../editor/EditorApp.js';
 import { isMadeAppId } from '../inspector/constants.js';
 import { allows, isAppPermission, moveAppToOrg } from '../orgs/AppAccess.js';
-import { closeLostViews, createOrgApp, mailInvite, MAKING_ORGS_CLOSED } from './orgRoutes.js';
+import { closeLostViews, createOrgApp, mailInvite } from './orgRoutes.js';
 import type { OrgRouteContext } from './orgRoutes.js';
 
 /** What the org settings pages work with, beyond the org routes' context */
@@ -87,7 +87,7 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
     /** The person's orgs, with an error when there is one */
     async function sendList(request: IncomingMessage, response: ServerResponse, user: User, error?: string, status = 200): Promise<void> {
         const look = await context.lookOf(request, user.id);
-        await send(request, response, look, 'magnetic-orgs', orgListData({ makeOrgs: context.makeOrgs !== false, look, orgs: await orgs.of(user.id), ...(error !== undefined && { error }) }), status);
+        await send(request, response, look, 'magnetic-orgs', orgListData({ look, orgs: await orgs.of(user.id), ...(error !== undefined && { error }) }), status);
     }
 
     /** An org's page as the person sees it now, on the screen of their role */
@@ -185,7 +185,6 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
             // admin sees what is stored); Policies checks each
             const domains = [...new Set(text(form, 'agentWebDomains').split(/[\s,]+/).map((domain) => domain.trim().toLowerCase()).filter((domain) => domain !== '').map((domain) => (/^[\x21-\x7e]*$/.test(domain) ? domain : domainToASCII(domain) || domain)))];
             await context.policies.set(user.id, org.id, {
-                personalWorkspaces: on('personalWorkspaces'),
                 externalLinks: on('externalLinks'),
                 grantsInOrg: on('grantsInOrg'),
                 connections: on('connections'),
@@ -237,7 +236,6 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
             if (method !== 'POST') return false;
             const form = await context.readForm(request);
             try {
-                if (context.makeOrgs === false) throw new OrgError(403, MAKING_ORGS_CLOSED);
                 const org = await orgs.create(user.id, { name: text(form, 'name'), slug: text(form, 'slug') });
                 context.redirect(response, `/settings/orgs/${org.id}`);
             } catch (error) {

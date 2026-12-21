@@ -94,21 +94,13 @@ export function ledgerTokens(usage: TokenUsage): Required<IterationTokens> {
     };
 }
 
+/**
+ * The limits of agent use (docs/design/agent-use.md). A turn in an org's app is paid by the org, within its monthly
+ * budget; a turn in a person's own app by the agent use they bought or were given
+ */
 export interface BudgetLimits {
-    /** Dollars each user may spend on agent turns per UTC day; undefined for no daily limit */
+    /** Dollars each user may spend on agent turns an org pays for, per UTC day; undefined for no daily limit */
     readonly dailyPerUser?: number | undefined;
-    /** Dollars each user may spend on agent turns ever, such as a beta's one-time allowance; undefined for none */
-    readonly perUserTotal?: number | undefined;
-    /**
-     * Only the first this many people (by when they first signed in) get `perUserTotal`; the others start with none and
-     * may buy agent use. Undefined for everyone
-     */
-    readonly allowanceUsers?: number | undefined;
-    /**
-     * The slug of the beta org (docs/design/magnetic-beta.md): only those holding one of its first `allowanceUsers`
-     * places get `perUserTotal`, instead of the first people to sign in
-     */
-    readonly betaOrg?: string | undefined;
     /** Dollars the whole server may spend per UTC month */
     readonly monthly: number;
     /** True when people can buy more agent use (Agent use on Your apps): the refusals say where */
@@ -146,17 +138,27 @@ export type ChatEntry =
 /** The source kind of chat entries in the embedding index; an entry's source id is its id */
 export const CHAT_SOURCE = 'chat';
 
+/** What a person has spent of agent use, and what they hold */
+export interface AgentSpend {
+    readonly today: number;
+    /** Spent in their own workspace, ever: what their credit pays for */
+    readonly own: number;
+    /** The server's spend this UTC month */
+    readonly month: number;
+    /** What they bought or were given, less refunds */
+    readonly credit: number;
+}
+
 /** What agent turns have cost, as a ledger of requests, and the limits a turn must be under to start */
 export interface BudgetStore {
     readonly limits: BudgetLimits;
-    /** A person's spend today, in total and this month, and what they bought */
-    spent(userId: string): Promise<{ today: number; total: number; month: number; bought: number }>;
-    /** The one-time allowance the person gets, or undefined for none */
-    allowanceOf(userId: string): Promise<number | undefined>;
-    /** Why a turn may not start, or undefined when it may */
-    check(userId: string): Promise<BudgetRefusal>;
-    /** Whether every allowance place is taken */
-    allowanceFull(): Promise<boolean>;
+    /**
+     * A person's spend today (everywhere), in their own workspace ever, the server's this month, and the agent use they
+     * bought or were given (less refunds)
+     */
+    spent(userId: string): Promise<AgentSpend>;
+    /** Why the person may not start a turn in a workspace (their own, or an org's), or undefined when they may */
+    check(userId: string, workspaceId: string): Promise<BudgetRefusal>;
     /** What the agent spent in a workspace this UTC month */
     workspaceSpent(workspaceId: string): Promise<number>;
     /** A workspace's spend this UTC month by person and app */

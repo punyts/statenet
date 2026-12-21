@@ -22,12 +22,8 @@ export const SETTINGS_RECORD = 'site';
 export interface SettingsRecord {
     /** The service's name: the brand texts, and who an invite from the server comes from */
     readonly name: string;
-    /** Only the first this many people get the free agent use; 0 for everyone */
-    readonly places: number;
     /** The dollar amounts of agent use people may buy, comma-separated */
     readonly topUps: string;
-    /** The name the beta org is made with */
-    readonly betaOrgName: string;
     /** The name the company's own org is made with; empty for its slug */
     readonly companyOrgName: string;
     /** Who runs the server, for the privacy page */
@@ -39,10 +35,7 @@ export interface SettingsRecord {
 /** The settings as the edge uses them */
 export interface SiteSettings {
     readonly name: string;
-    /** Undefined for everyone */
-    readonly places: number | undefined;
     readonly topUps: readonly number[];
-    readonly betaOrgName: string;
     /** Undefined: the org's slug */
     readonly companyOrgName: string | undefined;
     /** Both an operator and a contact: the privacy page shows and feedback is mailed there */
@@ -66,11 +59,9 @@ const FRESH_MS = 30_000;
 export function settingsProblems(record: SettingsRecord): Record<string, string> {
     const problems: Record<string, string> = {};
     if (record.name.trim() === '') problems['name'] = 'Give the service a name.';
-    for (const key of ['name', 'betaOrgName', 'companyOrgName', 'operator', 'contactEmail'] as const) if (record[key].length > MAX_TEXT) problems[key] = `At most ${MAX_TEXT} characters.`;
-    if (!Number.isInteger(record.places) || record.places < 0) problems['places'] = 'A whole number, 0 for everyone.';
+    for (const key of ['name', 'companyOrgName', 'operator', 'contactEmail'] as const) if (record[key].length > MAX_TEXT) problems[key] = `At most ${MAX_TEXT} characters.`;
     const amounts = topUpsOf(record.topUps);
     if (amounts === undefined) problems['topUps'] = `Up to ${MAX_TOP_UPS} whole dollar amounts from 1 to 1000, comma-separated.`;
-    if (record.betaOrgName.trim() === '') problems['betaOrgName'] = 'Give the beta org a name.';
     if (record.contactEmail !== '' && !EMAIL.test(record.contactEmail)) problems['contactEmail'] = 'An email address, or nothing.';
     if ((record.operator.trim() === '') !== (record.contactEmail === '')) problems[record.operator.trim() === '' ? 'operator' : 'contactEmail'] = 'The privacy page needs both the operator and the contact, or neither.';
     return problems;
@@ -88,8 +79,7 @@ function topUpsOf(text: string): number[] | undefined {
 export function settingsRecordOf(stored: unknown, defaults: SettingsRecord): SettingsRecord {
     const value = typeof stored === 'object' && stored !== null ? (stored as Record<string, unknown>) : {};
     const text = (key: keyof SettingsRecord): string => (typeof value[key] === 'string' ? (value[key] as string) : (defaults[key] as string));
-    const places = typeof value['places'] === 'number' && Number.isInteger(value['places']) && (value['places'] as number) >= 0 ? (value['places'] as number) : defaults.places;
-    return { name: text('name'), places, topUps: text('topUps'), betaOrgName: text('betaOrgName'), companyOrgName: text('companyOrgName'), operator: text('operator'), contactEmail: text('contactEmail') };
+    return { name: text('name'), topUps: text('topUps'), companyOrgName: text('companyOrgName'), operator: text('operator'), contactEmail: text('contactEmail') };
 }
 
 /** The settings a record gives */
@@ -98,9 +88,7 @@ export function siteSettingsOf(record: SettingsRecord, defaults: SettingsRecord)
     const email = record.contactEmail.trim();
     return {
         name: record.name.trim() === '' ? defaults.name : record.name.trim(),
-        places: record.places > 0 ? record.places : undefined,
         topUps: topUpsOf(record.topUps) ?? topUpsOf(defaults.topUps) ?? [],
-        betaOrgName: record.betaOrgName.trim() === '' ? defaults.betaOrgName : record.betaOrgName.trim(),
         companyOrgName: record.companyOrgName.trim() === '' ? undefined : record.companyOrgName.trim(),
         privacy: operator !== '' && EMAIL.test(email) ? { operator, email } : undefined
     };
@@ -114,7 +102,7 @@ export function seedSettings(systemSeed: string): SettingsRecord {
     if (typeof record !== 'object' || record === null) throw new Error(`The system seed has no settings record (${file})`);
     const stored = record as Record<string, unknown>;
     const text = (key: string): string => (typeof stored[key] === 'string' ? (stored[key] as string) : '');
-    return { name: text('name'), places: typeof stored['places'] === 'number' ? stored['places'] : 0, topUps: text('topUps'), betaOrgName: text('betaOrgName'), companyOrgName: text('companyOrgName'), operator: text('operator'), contactEmail: text('contactEmail') };
+    return { name: text('name'), topUps: text('topUps'), companyOrgName: text('companyOrgName'), operator: text('operator'), contactEmail: text('contactEmail') };
 }
 
 /**

@@ -7,6 +7,18 @@
   750px of height the page sets `isShort`, and the rail folds its layers into a menu whose buttons end in `Menu`.
   Breaking: `SCREEN_COLUMNS` is `SCREEN_COLUMNS_MOST` and `screenColumns` is a number. Tests: `src/edge/http`,
   magnetic's `test/systemSeed.test.ts`.
+- **Every person has their own workspace; an org's budget or a person's credit pays for the agent.** The org policy
+  `personalWorkspaces`, its refusal and its text are gone: `/new` and a remix make the app in the person's own
+  workspace, and the agent's `ui_workspace` always lists it with each org where they build (owner, 2026-12-20). A turn
+  in an org's app needs the org's `monthlyBudget` (`ORG_NO_AGENT` without one, `ORG_BUDGET_SPENT` once spent); the
+  daily limit and the server's monthly cap hold only those. A turn in a person's own app needs agent use they bought or
+  were given. `BudgetStore.check(userId, workspaceId)`; `AgentSpend` is `{ today, own, month, credit }`; `BudgetLimits`
+  has no `perUserTotal`. Breaking. Docs: `docs/design/agent-use.md`. Tests: statenet-server's
+  `src/server/enterprise.test.ts`, `agent.test.ts`, `agentRoutes.test.ts`, `billing.test.ts`.
+- **The beta is gone.** `stores/beta.ts`, `server/betaRoutes.ts`, the `magnetic-beta` page, the sign-in's full notice,
+  the free allowance on Admin and Agent use, the settings `places` and `betaOrgName`, `ServerOrg.kind` and the switch
+  that closed making orgs are removed. Breaking. Tests: `src/edge/settings/Settings.test.ts`, statenet-server's
+  `src/server/admin.test.ts`.
 - **Search starts its background work after the seed install.** `EdgeSearch` has `start()`, which the edge calls once
   the seed owners are installed; the backend begins embedding and loading the product's knowledge there, so that work's
   memory never adds to the install's on a first start. Breaking: an `EdgeSearch` implements `start`. Test:

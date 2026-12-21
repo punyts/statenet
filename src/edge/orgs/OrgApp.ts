@@ -123,12 +123,12 @@ function head(title: string, under: string | undefined, notice?: string, error?:
 }
 
 /** `GET /settings/orgs`: the person's orgs, and making one */
-export function orgListData(view: { readonly makeOrgs?: boolean; readonly look: PageLook; readonly orgs: readonly Membership[]; readonly error?: string }): OrgPageData {
+export function orgListData(view: { readonly look: PageLook; readonly orgs: readonly Membership[]; readonly error?: string }): OrgPageData {
     const t = orgTextsOf(view.look.language);
     return {
         title: t['orgs.pageTitle'],
         data: {
-            '$.data.orgs': { ...head(t['orgs.title'], t['orgs.intro'], undefined, view.error), noMaking: view.makeOrgs === false },
+            '$.data.orgs': { ...head(t['orgs.title'], t['orgs.intro'], undefined, view.error) },
             '$.data.orgList': Object.fromEntries(view.orgs.map((org) => [org.id, { id: org.id, name: org.name, role: t[`orgs.roleName.${org.role}`], href: `/settings/orgs/${org.id}` }]))
         }
     };
@@ -268,7 +268,6 @@ function enterpriseFields(t: OrgTexts, view: OrgPageView, enterprise: Enterprise
     }));
     data['$.data.spend'] = keyed('s', enterprise.spend.rows, (row) => ({ person: row.person, app: row.app, dollars: dollars(row.dollars), requests: String(row.requests) }));
     return {
-        personalWorkspaces: policy.personalWorkspaces,
         externalLinks: policy.externalLinks,
         grantsInOrg: policy.grantsInOrg,
         connections: policy.connections,

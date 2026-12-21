@@ -20,12 +20,11 @@ export interface PersonRow {
     readonly email: string | null;
     readonly emailVerified: boolean;
     readonly createdAt: Date;
+    /** What their own apps' agent turns cost */
     readonly spent: number;
     readonly paid: number;
     readonly given: number;
     readonly lastAgentUse: Date | null;
-    /** Their place in the beta org (1 for the first to join), or null when they hold none */
-    readonly betaPlace: number | null;
 }
 
 /** One message on the admin Feedback page */
@@ -60,7 +59,7 @@ export interface AdminListStore {
 /** What the admin pages read and change, across every person */
 export interface AdminStore {
     overview(): Promise<Overview>;
-    people(betaOrg?: string): Promise<PersonRow[]>;
+    people(): Promise<PersonRow[]>;
     personName(userId: string): Promise<string | undefined>;
     /** Gives a person agent use, as a gift on their ledger */
     give(input: { readonly userId: string; readonly dollars: number; readonly note: string; readonly by: string }): Promise<void>;

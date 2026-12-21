@@ -22,8 +22,6 @@ import type { AppAccess } from '../orgs/AppAccess.js';
 export interface EdgeStoreContext {
     /** Seals the secrets the stores keep for others; absent without the server's secret key */
     readonly box?: SecretBox;
-    /** The server's secret key, which signs the beta's link */
-    readonly secretKey?: string;
     readonly connectionGuard: GuardOptions;
     readonly resolveTxt?: TxtResolver;
     readonly budgets: BudgetLimits & { readonly canBuy: boolean };

@@ -61,7 +61,6 @@ import { requestsRoutes } from './requestsRoutes.js';
 import { PendingRequests } from '../requests/PendingRequests.js';
 import { billingRoutes } from './billingRoutes.js';
 import { adminRoutes } from './adminRoutes.js';
-import { betaRoutes } from './betaRoutes.js';
 import { inviteRoutes } from './inviteRoutes.js';
 import { BUSY_TITLES, isInstanceBusy } from '../http/busy.js';
 import { ERROR_PAGE, ERROR_TITLES, errorKindOf, errorPageData } from '../http/errorPage.js';
@@ -164,7 +163,6 @@ const SEEDED_PAGES: readonly SeededPage[] = [
     { name: HOME_PAGE, title: 'Your apps' },
     { name: ADMIN_PAGE, title: 'Admin' },
     { name: APPS_PAGE, title: 'The apps boards' },
-    { name: 'magnetic-beta', title: 'The beta link' },
     { name: 'magnetic-privacy', title: 'Privacy' },
     { name: 'magnetic-busy', title: 'Busy, try again' },
     { name: ERROR_PAGE, title: 'Not found, refused or failed' },
@@ -215,11 +213,12 @@ const SEED_WORKSPACES: ReadonlyArray<readonly [string, string]> = [
  */
 const APP_PATH = /^\/(?:apps|paths\/[^/]+\/instance)\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})(?:\.test)?(?:\/|$)/i;
 /** Said when an org's monthly agent budget is spent: turns in its apps wait for next month */
+/** Said when an org gives no agent use: it has no monthly budget */
+export const ORG_NO_AGENT = "Your org gives no agent use. Everything else still works; an org admin can set a monthly agent budget in the org's settings.";
 export const ORG_BUDGET_SPENT = "Your org has used this month's agent budget. Everything else still works, and the agent will be back next month.";
 /** Said to a member of an org that keeps its apps in the org, who tries to make one of their own */
 /** Said when no org has its own sign-in for the domain of the work email typed */
 export const NO_ORG_SIGN_IN = "No organisation signs in here with that email's domain. Sign in another way.";
-export const NO_PERSONAL_APPS ='Your org keeps apps in the org, not in your own workspace: make this app in the org instead (Orgs on Your apps).';
 /** What a person sees, and their browser is told, when an app shared with them is taken back */
 export const REVOKED_MESSAGE = 'This app is no longer shared with you.';
 /** The title of that page: never the app's name, which the person no longer has */
@@ -240,11 +239,8 @@ export interface EdgeAgentOptions {
     readonly effort?: AgentEffort;
     /** The Claude API's web tools the agent gets, which an org's `agentWeb` policy may turn off; default `off` */
     readonly web?: AgentWeb;
-    /**
-     * Default $1 per user per day and $100 per month for the server. Who gets `perUserTotal` (`allowanceUsers`) is a
-     * setting, the beta's places
-     */
-    readonly budgets?: Omit<BudgetLimits, 'allowanceUsers' | 'canBuy'>;
+    /** Default $1 per user per day and $100 per month for the server */
+    readonly budgets?: Omit<BudgetLimits, 'canBuy'>;
     readonly limits?: TurnLimits;
 }
 
@@ -332,7 +328,7 @@ export interface EdgeOptions {
      */
     readonly statenet?: StatenetOptions;
     /**
-     * People buy more agent use after their allowance (`agent.budgets.perUserTotal`) through Stripe Checkout
+     * People buy agent use for their own apps through Stripe Checkout
      * (docs/design/magnetic-payments.md). Absent: the Agent use page shows the balance only
      */
     readonly payments?: PaymentsOptions;
@@ -553,14 +549,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     // The product's settings: the system seed's until the seed owners are installed below, then the dataset's
     const settings = new Settings(seedSettings(options.systemSeed), Date.now, (error) => options.report.info('Reading the settings failed', { error: error instanceof Error ? error.message : String(error) }));
     const budgetOptions = options.agent?.budgets ?? DEFAULT_BUDGETS;
-    /** The budgets, with the beta's places read from the settings each time */
-    const budgetLimits: BudgetLimits & { readonly canBuy: boolean } = {
-        ...budgetOptions,
-        get allowanceUsers() {
-            return settings.current.places;
-        },
-        canBuy: options.payments !== undefined && budgetOptions.perUserTotal !== undefined
-    };
+    const budgetLimits: BudgetLimits & { readonly canBuy: boolean } = { ...budgetOptions, canBuy: options.payments !== undefined };
     let origin = '';
     const publicOrigin = options.publicOrigin?.replace(/\/+$/, '');
     if (options.connectionGuard !== undefined && (options.connectionGuard.allowHttp === true || options.connectionGuard.allowPrivate === true) && !LOOPBACK.has(options.host.toLowerCase()))
@@ -568,7 +557,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const connectionGuard = options.connectionGuard ?? {};
     const stores = backend.stores({
         ...(box !== undefined && { box }),
-        ...(options.secretKey !== undefined && { secretKey: options.secretKey }),
         connectionGuard,
         ...(options.resolveTxt !== undefined && { resolveTxt: options.resolveTxt }),
         budgets: budgetLimits,
@@ -577,7 +565,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         removeState: (workspaceId, addresses) => stateWriter.remove(workspaceId, addresses),
         origin: () => publicOrigin ?? origin
     });
-    const { accounts, sessions, deviceLinks, agentTokens, stamps, orgs, policies, domains, connections, sso, saml, scim, scimDirectory, keys, signInRules: rules, samlSignIn, budgets, credits, feedback, admins, grants, shareAnswers, beta } = stores;
+    const { accounts, sessions, deviceLinks, agentTokens, stamps, orgs, policies, domains, connections, sso, saml, scim, scimDirectory, keys, signInRules: rules, samlSignIn, budgets, credits, feedback, admins, grants, shareAnswers } = stores;
     // Magnetic's own apps are made by one server at a time, as several may share the database
     const exclusive = backend.exclusive;
     const access = new AppAccess(stores);
@@ -605,15 +593,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     if (runtimeOrigin !== undefined && publicOrigin === undefined) throw new Error('A runtime origin needs a public origin beside it');
     if (runtimeOrigin !== undefined && new URL(runtimeOrigin).host === new URL(publicOrigin as string).host) throw new Error('The runtime origin must be another host than the public origin, so an app cannot reach the session cookie');
     const secure = options.secureCookies ?? publicOrigin?.startsWith('https://') ?? false;
-    /** In the beta (docs/design/magnetic-beta.md) nobody makes an org */
-    const inBeta = options.agent?.budgets?.betaOrg !== undefined;
     const signIn = new OidcSignIn(options.providers ?? [], { publicOrigin: () => publicOrigin ?? origin, allowHttp: options.allowHttpProviders === true });
     const providerButtons = signIn.providers.map((provider) => ({ name: provider.name, label: provider.label }));
-    /** The notice of the sign-in page while the beta is full: people may still sign in, and hear of the next one */
-    const betaNotice = async (t: ReturnType<typeof textsOf>): Promise<string> => {
-        if (!inBeta || !(await budgets.allowanceFull())) return '';
-        return fill(t['signin.betaFullText'], { places: String(settings.current.places), provider: providerButtons[0]?.label ?? '' });
-    };
     /**
      * The sign-in page, a StateUI app in the browser's language: a button per provider and per development user. Over
      * the network listener it offers neither, only how to sign in with a link from another device. With `button` it
@@ -629,7 +610,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const people = button !== undefined ? [{ id: button.id, label: button.label }] : network ? [] : devUsers.map((name) => ({ id: name, label: fill(t['signin.as'], { name: options.devProfiles?.[name]?.label ?? name }) }));
         // What a person's button does: a test person signs in, a device link's "Continue as" uses the link, or it goes to a page
         const peopleKind = button?.go !== undefined ? 'go' : button?.post !== undefined ? 'link' : 'dev';
-        const notice = said !== undefined ? said : button?.notice !== undefined ? button.notice : network && button === undefined ? t['signin.networkText'] : await betaNotice(t);
+        const notice = said !== undefined ? said : button?.notice !== undefined ? button.notice : network && button === undefined ? t['signin.networkText'] : '';
         return appPage({
             look,
             title: fill(t['signin.title'], { brand: settings.current.name }),
@@ -949,7 +930,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         }
     });
     // The server's orgs, made before the pages: the company org holds Magnetic's own pages (docs/design/magnetic-orgs-and-invites.md)
-    const serverOrgs = options.serverOrgs === undefined || options.serverOrgs.length === 0 ? [] : await exclusive('server-orgs', () => ensureServerOrgs({ orgs, policies, report: (message, fields) => options.report.info(message, fields) }, options.serverOrgs ?? [], (org) => (org.kind === 'beta' ? settings.current.betaOrgName : (settings.current.companyOrgName ?? org.slug))));
+    const serverOrgs = options.serverOrgs === undefined || options.serverOrgs.length === 0 ? [] : await exclusive('server-orgs', () => ensureServerOrgs({ orgs, policies, report: (message, fields) => options.report.info(message, fields) }, options.serverOrgs ?? [], (org) => settings.current.companyOrgName ?? org.slug));
     const pagesWorkspaceId = serverOrgs.find((org) => org.pages === true)?.workspaceId ?? PAGES_WORKSPACE_ID;
     /** Magnetic's pages of the system seed, as the seed has them or as an admin published them */
     const seedPages = new SeedPages(fixedWorkspace(SYSTEM_USER_ID), stores.pages, pagesWorkspaceId, fixedWorkspace(pagesWorkspaceId), toolsOf, stamps, SEEDED_PAGES, exclusive);
@@ -991,11 +972,12 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             ].filter((fact): fact is string => fact !== undefined);
             return facts.length === 0 ? undefined : facts.join('\n');
         },
-        // An org's monthly budget, which every turn in its workspace spends
+        // An org's monthly budget, which every turn in its workspace spends: an org without one gives no agent use
         workspaceRefusal: async (workspaceId: string): Promise<string | undefined> => {
             const org = await orgs.byWorkspace(workspaceId);
-            const limit = org === undefined ? undefined : (await policies.get(org.id)).monthlyBudget;
-            if (limit === undefined) return undefined;
+            if (org === undefined) return undefined;
+            const limit = (await policies.get(org.id)).monthlyBudget;
+            if (limit === undefined) return ORG_NO_AGENT;
             return (await budgets.workspaceSpent(workspaceId)) >= limit ? ORG_BUDGET_SPENT : undefined;
         },
         chats: stores.chats,
@@ -1134,12 +1116,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         return (await policies.get(org.id)).externalLinks || (await orgs.role(org.id, userId)) !== undefined;
     }
 
-    /** Why the person may not make apps of their own, or `undefined`: an org of theirs keeps its apps in the org */
-    async function personalRefusal(userId: string): Promise<string | undefined> {
-        for (const policy of (await policies.ofMember(userId)).values()) if (!policy.personalWorkspaces) return NO_PERSONAL_APPS;
-        return undefined;
-    }
-
     /**
      * The web tools of a turn in an app: the server's `--agent-web`, off when the app's org turns `agentWeb` off, and
      * narrowed to the org's `agentWebDomains`
@@ -1183,7 +1159,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         samlEntityId: (orgId: string) => samlSignIn.entityIdOf(orgId),
         budgets,
         ssoRedirectUri: () => signIn.redirectUri(CUSTOM_PROVIDER),
-        makeOrgs: !inBeta,
         orgDeleted: async (workspaceId: string, members: readonly string[]) => {
             for (const userId of members) closeOrgViews(userId, 'all', 'The org was deleted');
             await workspaces.reopen(workspaceId);
@@ -1306,20 +1281,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         iconPaths,
         report: (message, fields) => options.report.info(message, fields)
     });
-    // The beta (docs/design/magnetic-beta.md): one org, joined through a link signed with the server's key
-    if (budgetLimits.betaOrg !== undefined && options.secretKey === undefined) throw new Error('The beta org needs secretKey, which signs the beta link');
-    const handleBeta =
-        beta === undefined
-            ? async () => false
-            : betaRoutes({
-                  beta,
-                  budgets,
-                  signedIn,
-                  lookOf,
-                  sendBetaPage: (request, response, look, title, data) => sendSeedPage(request, response, look, 'magnetic-beta', title, data),
-                  redirect: (response, location) => redirect(response, location),
-                  report: (message, fields) => options.report.info(message, fields)
-              });
     // An invite's link, signed in or not (docs/design/magnetic-orgs-and-invites.md)
     const handleInvite = inviteRoutes({
         orgs,
@@ -1360,13 +1321,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         admin: stores.admin,
         admins,
         seeded: seedPages,
-        allowance: () => {
-            const people = budgetLimits.allowanceUsers;
-            return { ...(budgetLimits.perUserTotal !== undefined && { dollars: budgetLimits.perUserTotal }), ...(people !== undefined && { people }), monthly: budgetLimits.monthly, ...(beta !== undefined && { betaOrg: beta.slug }) };
-        },
+        monthly: budgetLimits.monthly,
         settings,
-        ...(beta !== undefined && { beta }),
-        origin: () => publicOrigin ?? origin,
         signedIn,
         readForm,
         sendSeedPage: async (request, response, name, title, data, status) => {
@@ -1467,7 +1423,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         redirect: (response, location) => redirect(response, location),
         report: (message, fields) => options.report.info(message, fields),
         places: async (userId) => {
-            const own = (await personalRefusal(userId)) === undefined ? [{ id: userId, kind: 'own' as const, name: 'Your own workspace' }] : [];
+            const own = [{ id: userId, kind: 'own' as const, name: 'Your own workspace' }];
             const built = (await orgs.of(userId)).filter((org) => atLeast(org.role, 'builder')).map((org) => ({ id: org.workspaceId, kind: 'org' as const, name: org.name, slug: org.slug, role: org.role }));
             return [...own, ...built];
         },
@@ -1739,8 +1695,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const t = textsOf(look.language);
         const all = await services.instanceViews.list();
         const changed = (at: Date): string => fill(t['home.changed'], { date: at.toLocaleDateString(look.language === 'en' ? 'en-GB' : look.language, { day: 'numeric', month: 'short', year: 'numeric' }) });
-        // Their own: the apps of their own workspace, and those of their orgs they edit or manage (an org that keeps apps
-        // in the org has their new ones there), newest first
+        // Their own: the apps of their own workspace, and those of their orgs they edit or manage, newest first
         // the shapes showcases are the universal org's, which every person uses (a copy a workspace still holds opens them too)
         const showcases = await (await workspaces.get(UNIVERSAL_WORKSPACE_ID)).instanceViews.list();
         const own: Array<{ readonly id: string; readonly name: string; readonly updatedAt: Date; readonly org?: string }> = [...all].filter((app) => app.name !== EDITOR_APP && app.name !== HOME_PAGE && !showcases.some((showcase) => showcase.id === app.id));
@@ -1761,18 +1716,16 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const shared = (await sharedApps(user.id))
             .filter((app) => answers.get(app.appId) !== 'rejected')
             .map((app): HomeCard => ({ id: app.appId, name: app.name, note: fill(t[app.right === 'use' ? 'home.sharedUse' : 'home.sharedView'], { owner: app.ownerName }), own: false, answered: answers.get(app.appId) === 'accepted' }));
-        // The agent use they have had, against all they may have (their allowance and what they bought)
+        // The agent use of their own apps, against what they bought or were given; their orgs pay for the rest
         const spent = await budgets.spent(user.id);
-        const allowance = await budgets.allowanceOf(user.id);
-        const total = allowance === undefined ? undefined : allowance + spent.bought;
-        const usedCents = Math.round(spent.total * 100);
-        const totalCents = total === undefined ? Math.max(1, usedCents) : Math.max(1, Math.round(total * 100));
+        const usedCents = Math.round(spent.own * 100);
+        const totalCents = Math.max(1, Math.round(spent.credit * 100));
         const usage = {
-            line: total === undefined ? fill(t['home.usageNoLimit'], { used: usd(spent.total) }) : fill(t['home.usageOf'], { used: usd(spent.total), total: usd(total) }),
+            line: fill(t['home.usageOf'], { used: usd(spent.own), total: usd(spent.credit) }),
             today: fill(t['home.usageToday'], { today: usd(spent.today) }),
             usedCents: Math.min(usedCents, totalCents),
             totalCents,
-            tone: total === undefined ? ('accent' as const) : spent.total >= total ? ('danger' as const) : spent.total >= total * 0.8 ? ('warning' as const) : ('accent' as const)
+            tone: spent.own >= spent.credit ? ('danger' as const) : spent.own >= spent.credit * 0.8 ? ('warning' as const) : ('accent' as const)
         };
         // The person's orgs, and the invites waiting for their verified email
         const orgWords = orgTextsOf(look.language);
@@ -1784,8 +1737,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             orgs: memberships,
             invites,
             admin: await admins.is(user.id),
-            makeOrgs: !inBeta,
-            usage,
+                usage,
             person: { name: user.name, email: user.email ?? '' },
             requests: await pendingRequests.count((await managedWorkspaces(orgs, user)).map((workspace) => workspace.id)),
             personas: (await settingsOf(user.id)).personas,
@@ -1854,11 +1806,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             return;
         }
         if (!remix || grant.right !== 'remix') throw new HttpError(405, 'Not allowed', 'method_not_allowed');
-        if ((await personalRefusal(who.user.id)) !== undefined) {
-            if (wantsJson(request)) sendJson(response, 403, { message: t['link.noPersonal'] });
-            else sendAppPage(request, response, await linkPageOf(request, look, fill(t['link.remixTitle'], { name: app.name }), t['link.noPersonal']), 403);
-            return;
-        }
         const mine = await workspaces.get(who.user.id);
         const copied = await copyAppParts(owner.parts, mine.parts, grant.appId, { functions: mine.functions });
         if (copied.kind !== 'copied') {
@@ -2289,28 +2236,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             if (who === undefined) throw new HttpError(401, 'Sign in first', 'unauthorized');
             const json = (request.headers.accept ?? '').includes('application/json');
             const typed = (await readForm(request)).get('name') ?? '';
-            const noPersonal = await personalRefusal(who.user.id);
-            if (noPersonal !== undefined) {
-                // An org that keeps apps in the org: the app is made there, in the first such org that lets them build
-                // (docs/design/magnetic-orgs-and-invites.md)
-                const policiesOf = await policies.ofMember(who.user.id);
-                const home = (await orgs.of(who.user.id)).find((org) => policiesOf.get(org.id)?.personalWorkspaces === false && atLeast(org.role, 'builder'));
-                if (home === undefined) {
-                    if (json) sendJson(response, 403, { message: noPersonal });
-                    else redirect(response, '/settings/orgs');
-                    return true;
-                }
-                try {
-                    const made = await createOrgApp(orgContext, who.user.id, home.id, home.workspaceId, typed);
-                    if (json) sendJson(response, 201, { id: made.id });
-                    else redirect(response, `/edit/${encodeURIComponent(made.id)}`);
-                } catch (error) {
-                    if (!(error instanceof OrgError)) throw error;
-                    if (json) sendJson(response, error.status, { message: error.message });
-                    else redirect(response, '/');
-                }
-                return true;
-            }
             const services = await workspaces.get(who.user.id);
             const name = appNameOf(typed);
             const create = toolsOf(services).find((tool) => tool.name === 'ui_app_create');
@@ -2354,7 +2279,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         if (await handleRequests(request, response, method, path)) return true;
         if (await handleAgent(request, response, method, path)) return true;
         if (await handleAdmin(request, response, method, path, url.searchParams)) return true;
-        if (await handleBeta(request, response, method, path)) return true;
         if (await handleBilling(request, response, method, path, url.searchParams)) return true;
         if (await handleGrants(request, response, method, path, url.searchParams)) return true;
         if (method === 'GET' && path === '/search') {
@@ -2509,11 +2433,17 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             return;
         }
         if (what === '/budget' && method === 'GET') {
-            // What the person has of agent use, for the line above the chat bar, and why they may not ask now
-            const spent = await budgets.spent(userId);
-            const allowance = await budgets.allowanceOf(userId);
+            // The agent use that pays for this app's turns, for the line above the chat bar, and why they may not ask now:
+            // their own credit in their own workspace, the org's monthly budget in an org's
             const refusal = await turns.refusal(userId, { id: appId, name: app.name, workspaceId });
-            sendJson(response, 200, { used: spent.total, ...(allowance !== undefined && { total: allowance + spent.bought }), ...(refusal !== undefined && { refusal }) });
+            const org = await orgs.byWorkspace(workspaceId);
+            if (org === undefined) {
+                const spent = await budgets.spent(userId);
+                sendJson(response, 200, { used: spent.own, total: spent.credit, ...(refusal !== undefined && { refusal }) });
+            } else {
+                const limit = (await policies.get(org.id)).monthlyBudget;
+                sendJson(response, 200, { used: await budgets.workspaceSpent(workspaceId), ...(limit !== undefined && { total: limit }), ...(refusal !== undefined && { refusal }) });
+            }
             return;
         }
         if (what === '/stop' && method === 'POST') {

@@ -287,7 +287,7 @@ export class AgentTurns {
             this.running.has(userId) ? { refused: 'The agent is still working on your last request.' } : this.busy.has(place) ? { refused: APP_BUSY } : undefined;
         const before = taken();
         if (before !== undefined) return before;
-        const refusal = (await this.options.budgets.check(userId)) ?? (await this.workspaceRefusal(userId, app));
+        const refusal = (await this.options.budgets.check(userId, app.workspaceId ?? userId)) ?? (await this.workspaceRefusal(userId, app));
         if (refusal !== undefined) return { refused: refusal };
         // Again after the await: another turn may have taken the person or the app meanwhile
         const after = taken();
@@ -321,7 +321,7 @@ export class AgentTurns {
     /** Why the app's workspace refuses a turn now, when it is not the person's own */
     /** Why the person may not start a turn in the app now (their budget or their org's), or undefined when they may */
     async refusal(userId: string, app: TurnApp): Promise<string | undefined> {
-        return (await this.options.budgets.check(userId)) ?? (await this.workspaceRefusal(userId, app));
+        return (await this.options.budgets.check(userId, app.workspaceId ?? userId)) ?? (await this.workspaceRefusal(userId, app));
     }
 
     private async workspaceRefusal(userId: string, app: TurnApp): Promise<string | undefined> {
@@ -429,7 +429,7 @@ export class AgentTurns {
             await budgets.charge(userId, spent, { workspaceId: app.workspaceId ?? userId, appId: app.id, model, usage });
         };
         /** Why the turn may not send another request after a charge: the person's budget, or the workspace's */
-        const spentOut = async (): Promise<string | undefined> => (await budgets.check(userId)) ?? (await this.workspaceRefusal(userId, app));
+        const spentOut = async (): Promise<string | undefined> => (await budgets.check(userId, app.workspaceId ?? userId)) ?? (await this.workspaceRefusal(userId, app));
 
         try {
             const connections = this.options.connectionFacts === undefined ? undefined : await this.options.connectionFacts(app.workspaceId ?? userId).catch(() => undefined);

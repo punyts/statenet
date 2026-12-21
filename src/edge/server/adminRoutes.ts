@@ -1,10 +1,10 @@
-import type { AdminListStore, AdminStore, BetaStore } from '../stores/index.js';
+import type { AdminListStore, AdminStore } from '../stores/index.js';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { FEEDBACK_KINDS } from '../stores/feedback.js';
 import { type FeedbackFilter } from '../stores/admin.js';
 import { type User } from '../accounts/identity.js';
 import { ADMIN_PAGE, adminData } from '../admin/AdminApp.js';
-import type { AdminSection, AllowanceInfo, BetaInfo } from '../admin/AdminApp.js';
+import type { AdminSection } from '../admin/AdminApp.js';
 import { usd } from '../http/money.js';
 import type { SeedPages } from '../pages/SeedPages.js';
 import { type Settings, SettingsError, type SettingsRecord } from '../settings/Settings.js';
@@ -17,14 +17,10 @@ export interface AdminRouteContext {
     readonly admins: AdminListStore;
     /** The pages of the system seed, which admins edit in drafts and publish over the seed */
     readonly seeded: SeedPages;
-    /** Who gets free agent use now: the places are a setting */
-    readonly allowance: () => AllowanceInfo;
+    /** The server's agent budget per UTC month */
+    readonly monthly: number;
     /** Magnetic's settings, which the Settings tab edits */
     readonly settings: Settings;
-    /** The beta, when the server runs one (`--beta-org`) */
-    readonly beta?: BetaStore;
-    /** The origin people reach the server at, for the beta link */
-    readonly origin: () => string;
     readonly signedIn: (request: IncomingMessage) => Promise<{ readonly user: User } | undefined>;
     readonly readForm: (request: IncomingMessage) => Promise<URLSearchParams>;
     /** Sends the system seed's app `name` as the page, with the data it writes into the app once it is ready */
@@ -63,28 +59,21 @@ const backTo = (value: string | null): string => (value !== null && /^\/admin\/f
  * such pages. Answers true when it handled the request
  */
 export function adminRoutes(context: AdminRouteContext) {
-    const { admin, admins, beta, seeded } = context;
+    const { admin, admins, seeded } = context;
 
-    async function betaInfo(): Promise<BetaInfo | undefined> {
-        if (beta === undefined) return undefined;
-        const status = await beta.status();
-        return { slug: status.slug, taken: status.taken, ...(status.places !== undefined && { places: status.places }), link: `${context.origin()}/beta/${beta.code}` };
-    }
 
     /** The admin app on `section`, with every tab's data and what was just done or refused */
     async function send(request: IncomingMessage, response: ServerResponse, section: AdminSection, filter: FeedbackFilter, said: { readonly notice?: string; readonly error?: string } = {}, status = 200, settings: SettingsRecord = context.settings.record): Promise<void> {
         const statuses = await seeded.status();
         const publishers = new Map<string, string>();
         for (const page of statuses) if (page.published !== undefined) publishers.set(page.published.by, (await admin.personName(page.published.by)) ?? 'an admin');
-        const betaNow = await betaInfo();
         const data = adminData({
             section,
             overview: await admin.overview(),
-            allowance: context.allowance(),
-            ...(betaNow !== undefined && { beta: betaNow }),
+            monthly: context.monthly,
             feedback: await admin.feedback(filter),
             filter,
-            people: await admin.people(beta?.slug),
+            people: await admin.people(),
             pages: statuses,
             publishers,
             settings,
@@ -158,12 +147,9 @@ export function adminRoutes(context: AdminRouteContext) {
         if (method === 'POST' && path === '/admin/settings') {
             const form = await context.readForm(request);
             const text = (name: string): string => (form.get(name) ?? '').trim();
-            const places = text('sitePlaces');
             const record: SettingsRecord = {
                 name: text('siteName'),
-                places: /^\d{1,9}$/.test(places) ? Number(places) : -1,
                 topUps: text('siteTopUps'),
-                betaOrgName: text('siteBetaOrg'),
                 companyOrgName: text('siteCompanyOrg'),
                 operator: text('siteOperator'),
                 contactEmail: text('siteContact')

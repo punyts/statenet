@@ -74,8 +74,6 @@ export interface HomeData {
     readonly orgs?: readonly HomeCard[];
     /** An invite's id, "Join <org>", and the role and who sent it */
     readonly invites?: readonly HomeCard[];
-    /** False: Make an org hides, as nobody makes one */
-    readonly makeOrgs?: boolean;
     /** Whether the person runs the server: Admin shows */
     readonly admin?: boolean;
     readonly usage?: HomeUsage;
@@ -139,7 +137,6 @@ export function homeData(data: HomeData, look: PageLook, tab: string = FIRST_TAB
             tabNow: tab,
             requestsLine: requests === 0 ? '' : fill(textsOf(look.language)['home.requestsWaiting'], { count: String(requests) }),
             admin: data.admin === true,
-            makeOrg: data.makeOrgs !== false,
             name: data.person?.name ?? '',
             email: data.person?.email ?? '',
             persona: data.persona === undefined || data.persona === '' ? BASE_PERSONA : data.persona,

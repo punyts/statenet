@@ -74,9 +74,6 @@ export function billingRoutes(context: BillingRouteContext) {
 
     async function show(request: IncomingMessage, response: ServerResponse, user: User, extra: Pick<BillingView, 'notice' | 'error' | 'pending'> = {}): Promise<void> {
         const spent = await budgets.spent(user.id);
-        const allowance = await budgets.allowanceOf(user.id);
-        const full = budgets.limits.perUserTotal;
-        const first = budgets.limits.allowanceUsers;
         const look = await context.lookOf(request, user.id);
         await context.sendSeedPage(
             request,
@@ -84,7 +81,7 @@ export function billingRoutes(context: BillingRouteContext) {
             look,
             BILLING_PAGE,
             billingTitle(look),
-            billingData({ look, ...(allowance !== undefined && { allowance }), ...(allowance === 0 && full !== undefined && { firstOnly: { allowance: full, people: first, full: await budgets.allowanceFull() } }), bought: spent.bought, spent: spent.total, credits: await credits.of(user.id), topUps: topUps(), packs: await packsFor(user.id), workspace: user.id, ...extra })
+            billingData({ look, bought: spent.credit, spent: spent.own, credits: await credits.of(user.id), topUps: topUps(), packs: await packsFor(user.id), workspace: user.id, ...extra })
         );
     }
 

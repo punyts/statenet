@@ -209,10 +209,10 @@ export type AppMoveStores = Pick<EdgeStores, 'orgs' | 'permissions' | 'appMoves'
  * Moves an app from a person's own workspace into an org's: the app keeps its id (so its URLs and links keep working).
  * Everything is checked first: the org, the person's role in it, the app, and both owners' numbers. Then a pending move
  * is written (`app_move`); the parts the app reaches are copied into the org as one batch under one write token (all or
- * none; the personal workspace keeps its copies, so its other apps keep working); one transaction copies the bytes
+ * none; the mover's own workspace keeps its copies, so its other apps keep working); one transaction copies the bytes
  * the app, its copied parts and its instances refer to into the org's byte store, moves its preview errors,
  * chats and links, and marks the move done; the aggregate then moves people's state of the
- * app (each instance is a namespace of its own, moved after the commit); and the personal app is deleted last. A move
+ * app (each instance is a namespace of its own, moved after the commit); and the app in their own workspace is deleted last. A move
  * cut short is finished from its row when tried again. The owner's own instance becomes their instance as a member: it
  * was already at their own id. The person who moved it manages it in the org, and nobody else has it until they give
  * access. The person must be a builder or above in the org. A starter app (one whose id is not a random UUID, the same in
@@ -225,23 +225,23 @@ export async function moveAppToOrg(
     partsOf: (workspaceId: string) => Promise<UiPartRepository>,
     input: { readonly userId: string; readonly appId: string; readonly orgId: string; readonly functions: readonly FunctionEntry[] }
 ): Promise<MovedApp> {
-    const personal = input.userId.toLowerCase();
+    const own = input.userId.toLowerCase();
     const appId = input.appId.toLowerCase();
     if (!isMadeAppId(appId)) throw new OrgError(409, 'A starter app stays in your own workspace; copy it to make an app you can move.');
     const org = await stores.orgs.get(input.orgId);
-    const role: OrgRole | undefined = org === undefined ? undefined : await stores.orgs.role(input.orgId, personal);
+    const role: OrgRole | undefined = org === undefined ? undefined : await stores.orgs.role(input.orgId, own);
     if (org === undefined || role === undefined) throw new OrgError(404, 'No such org.');
     if (!atLeast(role, 'builder')) throw new OrgError(403, 'Only builders and above can bring apps into the org.');
     const target = org.workspaceId;
-    const fromNumber = await stores.permissions.numberOf(personal);
+    const fromNumber = await stores.permissions.numberOf(own);
     const intoNumber = await stores.permissions.numberOf(input.orgId);
     if (fromNumber === undefined || intoNumber === undefined) throw new OrgError(404, 'No such org.');
-    const from = await partsOf(personal);
+    const from = await partsOf(own);
     const app = await from.findById('apps', appId);
-    const pending = await stores.appMoves.pending(personal, appId);
+    const pending = await stores.appMoves.pending(own, appId);
     if (pending !== undefined && pending.orgId !== input.orgId) throw new OrgError(409, 'This app is being moved into another org; move it there first.');
     if (pending === undefined && app === undefined) throw new OrgError(404, 'You have no app with this id.');
-    if (pending === undefined) await stores.appMoves.start(personal, appId, input.orgId);
+    if (pending === undefined) await stores.appMoves.start(own, appId, input.orgId);
 
     let moved = pending?.copied as MovedApp | undefined;
     if (moved === undefined) {
@@ -255,7 +255,7 @@ export async function moveAppToOrg(
             if (copied.kind !== 'copied') throw new OrgError(409, copied.kind === 'failed' ? copied.reason : 'The app could not be moved.');
             moved = { appId, name: copied.app.name, parts: copied.parts, missingFunctions: copied.missingFunctions ?? [] };
         }
-        await stores.appMoves.copied(personal, appId, moved);
+        await stores.appMoves.copied(own, appId, moved);
     }
     const result = moved;
 
@@ -271,10 +271,10 @@ export async function moveAppToOrg(
         }
         const partHashes = [...bodies.reduce<Map<string, number>>((found, body) => addByteHashes(body, found), new Map()).keys()];
         await stores.appMoves.move({
-            userId: personal,
+            userId: own,
             appId,
             orgId: input.orgId,
-            from: personal,
+            from: own,
             into: target,
             fromNumber,
             intoNumber,
@@ -283,17 +283,17 @@ export async function moveAppToOrg(
         });
     }
 
-    // People's state of the app keeps its addresses: the mover's own was already at their number (the personal
+    // People's state of the app keeps its addresses: the mover's own was already at their number (their own
     // workspace's owner is them), which is where their state is in the org too. The aggregate moves each namespace
-    const addresses = await stores.heads.appAddresses(personal, appId);
-    for (const address of addresses) await state.move(address, personal, target);
+    const addresses = await stores.heads.appAddresses(own, appId);
+    for (const address of addresses) await state.move(address, own, target);
 
-    // the personal app goes last, so a move cut short before here still has it to finish from
+    // the app in their own workspace goes last, so a move cut short before here still has it to finish from
     const left = await from.findById('apps', appId);
     if (left !== undefined) {
         const removed = await from.delete('apps', left.name, left.revision);
         if (removed.kind !== 'deleted') throw new OrgError(409, 'The app changed while it was moved; try again.');
     }
-    await stores.appMoves.forget(personal, appId);
+    await stores.appMoves.forget(own, appId);
     return result;
 }

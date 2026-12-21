@@ -7,8 +7,6 @@ import type { Language } from '../person/settings.js';
 const EN = {
     'billing.pageTitle': 'Agent use · Magnetic',
     'billing.gift': 'Given by Magnetic',
-    'billing.firstOnly': 'This beta has reached its {people} people, who each got {amount} of free agent use. We’ll contact you when we run the next beta test.',
-    'billing.betaLink': 'The free {amount} of agent use in this beta comes with its invite link.',
     'billing.addOf': 'Add {amount}',
     'billing.payment': 'Payment',
     'billing.refund': 'Refund',
@@ -35,8 +33,6 @@ export type BillingTexts = Record<BillingTextKey, string>;
 const DE: BillingTexts = {
     'billing.pageTitle': 'Agentennutzung · Magnetic',
     'billing.gift': 'Von Magnetic geschenkt',
-    'billing.firstOnly': 'Diese Beta hat ihre {people} Personen erreicht, die je {amount} kostenlose Agentennutzung bekamen. Wir melden uns, wenn wir den nächsten Betatest starten.',
-    'billing.betaLink': 'Die kostenlosen {amount} Agentennutzung dieser Beta gibt es mit ihrem Einladungslink.',
     'billing.addOf': '{amount} hinzufügen',
     'billing.payment': 'Zahlung',
     'billing.refund': 'Erstattung',
@@ -60,8 +56,6 @@ const DE: BillingTexts = {
 const FR: BillingTexts = {
     'billing.pageTitle': 'Utilisation de l’agent · Magnetic',
     'billing.gift': 'Offert par Magnetic',
-    'billing.firstOnly': 'Cette bêta a atteint ses {people} personnes, qui ont chacune reçu {amount} d’utilisation gratuite de l’agent. Nous vous contacterons lors du prochain test bêta.',
-    'billing.betaLink': 'Les {amount} gratuits d’utilisation de l’agent de cette bêta viennent avec son lien d’invitation.',
     'billing.addOf': 'Ajouter {amount}',
     'billing.payment': 'Paiement',
     'billing.refund': 'Remboursement',
@@ -85,8 +79,6 @@ const FR: BillingTexts = {
 const ES: BillingTexts = {
     'billing.pageTitle': 'Uso del agente · Magnetic',
     'billing.gift': 'Regalo de Magnetic',
-    'billing.firstOnly': 'Esta beta ya tiene sus {people} personas, que recibieron {amount} gratis de uso del agente cada una. Te avisaremos cuando hagamos la próxima prueba beta.',
-    'billing.betaLink': 'Los {amount} gratis de uso del agente de esta beta vienen con su enlace de invitación.',
     'billing.addOf': 'Añadir {amount}',
     'billing.payment': 'Pago',
     'billing.refund': 'Reembolso',

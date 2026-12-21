@@ -7,7 +7,7 @@ export const msSince = (start: number): number => Math.round((performance.now() 
 const WORD = /^(?:[A-Za-z][a-z]*(?:[-.][a-z]+)*|v[0-9])$/;
 
 /** Segments whose next segment is always an id, a code or a token, even when it looks like a word */
-const BEFORE_ID = new Set(['s', 'beta', 'link', 'allow', 'invites', 'shares', 'share', 'edit', 'apps', 'Users', 'Groups', 'feedback', 'people', 'orgs', 'grants', 'saml', 'v2', 'members', 'groups', 'domains', 'instances']);
+const BEFORE_ID = new Set(['s', 'link', 'allow', 'invites', 'shares', 'share', 'edit', 'apps', 'Users', 'Groups', 'feedback', 'people', 'orgs', 'grants', 'saml', 'v2', 'members', 'groups', 'domains', 'instances']);
 
 /**
  * A request's path as a route pattern, for a report: each segment that is not a plain word, or follows a segment that

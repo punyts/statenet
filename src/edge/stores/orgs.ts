@@ -142,8 +142,6 @@ export function domainOf(email: string | undefined): string | undefined {
 
 /** What an org allows, beyond roles and access lists */
 export interface OrgPolicy {
-    /** Whether the org's members may keep apps in their own workspace; default on */
-    readonly personalWorkspaces: boolean;
     /** Whether share links to the org's apps open for people outside the org; default off */
     readonly externalLinks: boolean;
     /** Whether someone with a verified email at a verified domain of the org joins it as a member when they sign in; default off */
@@ -162,7 +160,7 @@ export interface OrgPolicy {
     readonly agentModels?: readonly string[];
     /** Days chats in the org's apps, and the state of people no longer in the org, are kept; absent to keep them */
     readonly retentionDays?: number;
-    /** Dollars the agent may spend in the org's apps per UTC month; absent for no org limit (each person's own still holds) */
+    /** Dollars the agent may spend in the org's apps per UTC month; absent when the org gives no agent use */
     readonly monthlyBudget?: number;
     /** Whether people's devices may take write tokens over the org's state (docs/design/statenet-write-token.md); default on */
     readonly deviceTokens: boolean;
@@ -170,13 +168,13 @@ export interface OrgPolicy {
     readonly tokenOfflineHours?: number;
 }
 
-export const DEFAULT_POLICY: OrgPolicy = { personalWorkspaces: true, externalLinks: false, autoJoin: false, requireSso: false, grantsInOrg: false, connections: true, agentWeb: true, deviceTokens: true };
+export const DEFAULT_POLICY: OrgPolicy = { externalLinks: false, autoJoin: false, requireSso: false, grantsInOrg: false, connections: true, agentWeb: true, deviceTokens: true };
 
 /** A change of policies: a value to set, or `null` to go back to the default */
 export type PolicyChange = { -readonly [K in keyof OrgPolicy]?: OrgPolicy[K] | null };
 
 /** The on-and-off policies */
-export const POLICY_SWITCHES = ['personalWorkspaces', 'externalLinks', 'autoJoin', 'requireSso', 'grantsInOrg', 'connections', 'agentWeb', 'deviceTokens'] as const;
+export const POLICY_SWITCHES = ['externalLinks', 'autoJoin', 'requireSso', 'grantsInOrg', 'connections', 'agentWeb', 'deviceTokens'] as const;
 
 /** The most host names in `agentWebDomains`: the API's domain lists grow every web request */
 export const MAX_WEB_DOMAINS = 50;
@@ -419,8 +417,6 @@ export interface SignInRuleStore {
 /** One org the server keeps (docs/design/magnetic-orgs-and-invites.md) */
 export interface ServerOrg {
     readonly slug: string;
-    /** Which of the server's orgs it is: its name when it is made is a setting (`betaOrgName`, `companyOrgName`) */
-    readonly kind: 'company' | 'beta';
     /** The org's agent budget per UTC month, given when the server makes it */
     readonly monthlyBudget?: number;
     /** The org that holds Magnetic's own pages: their drafts are apps in its workspace (docs/design/magnetic-editable.md) */
@@ -435,7 +431,7 @@ export interface ServerOrgsContext {
 }
 
 /**
- * Makes each of the server's orgs that is not there yet, with no members, apps kept in the org and its budget; the
+ * Makes each of the server's orgs that is not there yet, with no members and its budget; the
  * policies are the org's own after that. Answers each org, in the order given. Run under a lock when servers share
  * the database
  */
@@ -481,7 +477,7 @@ async function ensure(context: ServerOrgsContext, want: ServerOrg, name: string)
         if (error instanceof OrgError && error.status === 409) return (await context.orgs.bySlug(want.slug)) as Org;
         throw error;
     }
-    await context.policies.set(SERVER_ACTOR, org.id, { personalWorkspaces: false, ...(want.monthlyBudget !== undefined && { monthlyBudget: want.monthlyBudget }) });
+    if (want.monthlyBudget !== undefined) await context.policies.set(SERVER_ACTOR, org.id, { monthlyBudget: want.monthlyBudget });
     context.report('Made a server org', { org: org.slug });
     return org;
 }

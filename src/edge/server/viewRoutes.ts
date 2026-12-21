@@ -577,7 +577,7 @@ export function viewRoutes(context: ViewRouteContext) {
         const appUses = apps.flatMap((part) => (part === undefined ? [] : [{ name: part.name, uses: componentsOf(part.body) }]));
         const componentUses = owned.map((part) => ({ name: part.name, uses: componentsOf((part.body as unknown as JsonRecord)['tree']) }));
         return {
-            // the app the view is open on, and whose the workspace is: a person's components are personal, an org's the org's
+            // the app the view is open on, and whose the workspace is: a person's components are their own, an org's the org's
             app: place.app.name,
             owner: place.workspaceId === place.user.id ? 'person' : 'org',
             universal: [...(await context.universalComponents())],

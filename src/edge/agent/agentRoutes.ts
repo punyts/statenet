@@ -160,7 +160,7 @@ export function agentRoutes(context: AgentRouteContext) {
         const own = places.find((entry) => entry.kind === 'own');
         if (own !== undefined) return { place: own, places };
         if (places.length === 1) return { place: places[0] as AgentPlace, places };
-        return { refused: places.length === 0 ? 'The person has no workspace to build in: their orgs keep apps in the org, and they are a builder in none' : 'Choose the workspace to work in with ui_workspace', places };
+        return { refused: places.length === 0 ? 'The person has no workspace to build in' : 'Choose the workspace to work in with ui_workspace', places };
     }
 
     /** `ui_workspace`: lists the person's places, or chooses one by id, slug or "own" */
