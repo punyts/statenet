@@ -72,6 +72,11 @@ export interface EdgeSearch {
     procedures(workspaceId: string, parts: () => SearchParts): Readonly<Record<string, AppProcedure>>;
     /** The library by meaning, for the catalog searches the keywords answer weakly */
     readonly catalogMeanings: CatalogMeanings;
+    /**
+     * Begins the background work: embedding what changed and loading the product's knowledge. The edge calls it once the
+     * seed owners are installed, so that work's memory never adds to the install's on a server's first start
+     */
+    start(): void;
     stop(): Promise<void>;
 }
 

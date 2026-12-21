@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **Search starts its background work after the seed install.** `EdgeSearch` has `start()`, which the edge calls once
+  the seed owners are installed; the backend begins embedding and loading the product's knowledge there, so that work's
+  memory never adds to the install's on a first start. Breaking: an `EdgeSearch` implements `start`. Test:
+  statenet-server's `src/server/startEdge.test.ts`.
 - **The inspector's breadcrumb stops at the selected part's parent.** The heading under it names the part; a screen or
   the app, which has no parent, shows no breadcrumb (`noCrumbs`). Test: magnetic's `test/systemSeed.test.ts` (the
   editor's own map).

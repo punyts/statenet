@@ -927,6 +927,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             }
         });
     }
+    search?.start();
     await settings.attach({
         read: async () => {
             const { services, release } = await fixedWorkspace(SYSTEM_USER_ID)();
