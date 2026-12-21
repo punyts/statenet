@@ -21,7 +21,7 @@ import { SCRIPT_TEXTS } from './text.js';
  * - **Weight:** one card at a time holds an app, the live one: every other card shows its name and mounts none. When a
  *   pan or zoom ends out of names, or the board opens on a kept view, the screen with the most of its card in view
  *   (`mostInView`; the screen worked on keeps a tie) becomes the one worked on, as a press on it would make it.
- * - **Names:** zoomed out (below both the board settings' `namesBelow` and `NAMES_BELOW_FIT` of the zoom that fits a card), however
+ * - **Names:** zoomed out (below the zoom chosen in the board's settings; before a choice, below both `NAMES_BELOW_ZOOM` and `NAMES_BELOW_FIT` of the zoom that fits a card), however
  *   many cards are in view, every card shows only its name (`names`), without its head's title,
  *   and no app is mounted; the cards can then be dragged. Pressing a card selects its screen: the
  *   live app goes there and shows; Escape, its × or a press on the empty canvas deselects it. Zooming back in ends the
@@ -98,14 +98,14 @@ function storedColumns() {
     } catch { return 5; }
 }
 let columns = storedColumns();
-/** The zoom below which every card shows only its name: what this browser chose in the board's settings, NAMES_BELOW_ZOOM at first */
+/** The zoom below which every card shows only its name that this browser chose in the board's settings, or null before a choice */
 function storedNamesBelow() {
     try {
         const kept = Number(localStorage.getItem(NAMES_KEY));
-        return localStorage.getItem(NAMES_KEY) !== null && kept >= NAMES_BELOW_RANGE[0] && kept <= NAMES_BELOW_RANGE[1] ? kept : NAMES_BELOW_ZOOM;
-    } catch { return NAMES_BELOW_ZOOM; }
+        return localStorage.getItem(NAMES_KEY) !== null && kept >= NAMES_BELOW_RANGE[0] && kept <= NAMES_BELOW_RANGE[1] ? kept : null;
+    } catch { return null; }
 }
-let namesBelow = storedNamesBelow();
+let namesChosen = storedNamesBelow();
 const NAME = /^[a-z][a-z0-9-]*$/;
 
 let screens = [];
@@ -210,7 +210,7 @@ function show() {
         current: screen.name === current
     })));
     if (current !== renameFor) { renameFor = current; typedRename = current || ''; }
-    editor.set({ screenName: current || '', screenRename: current || '', isHome: current === start, notHome: current !== start, screenColumns: columns, screenNamesBelow: namesBelow });
+    editor.set({ screenName: current || '', screenRename: current || '', isHome: current === start, notHome: current !== start, screenColumns: columns, screenNamesBelow: namesChosen ?? NAMES_BELOW_ZOOM });
 }
 
 /** The screen to zoom into from the editor: the selected one, else the one most in view, else the one worked on */
@@ -444,10 +444,14 @@ function fit() {
     settle();
 }
 
-/** True when every card should show only its name: zoomed out, however many cards are in view */
+/**
+ * True when every card should show only its name: zoomed out, however many cards are in view. A zoom chosen in the board's
+ * settings holds as it is; before a choice it is NAMES_BELOW_ZOOM, or less on a small window, whose fit keeps the apps
+ */
 function namesWanted() {
+    if (namesChosen !== null) return view.zoom < namesChosen;
     const box = places.values().next().value;
-    return view.zoom < (box ? Math.min(namesBelow, fitZoom(box) * NAMES_BELOW_FIT) : namesBelow);
+    return view.zoom < (box ? Math.min(NAMES_BELOW_ZOOM, fitZoom(box) * NAMES_BELOW_FIT) : NAMES_BELOW_ZOOM);
 }
 
 /** Names on or off, and the cards in view active: written when they change. Names ending ends the selection */
@@ -933,8 +937,8 @@ async function onHeard(name, payload) {
         }
         case 'screenNamesBelow': {
             const chosen = Number(valueOf(payload));
-            if (!(chosen >= NAMES_BELOW_RANGE[0] && chosen <= NAMES_BELOW_RANGE[1]) || chosen === namesBelow) return;
-            namesBelow = chosen;
+            if (!(chosen >= NAMES_BELOW_RANGE[0] && chosen <= NAMES_BELOW_RANGE[1]) || chosen === namesChosen) return;
+            namesChosen = chosen;
             try { localStorage.setItem(NAMES_KEY, String(chosen)); } catch { /* not kept: this page still uses it */ }
             show();
             settle();

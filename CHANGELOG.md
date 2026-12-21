@@ -3,7 +3,8 @@
 ## Unreleased
 - **The Screens board's settings, and the rail's layers in a menu on a short window.** The Screens view's rail has a
   "..." at its top for the board's settings: Screens in a row (a slider, 1 to `SCREEN_COLUMNS_MOST`, 10) and the zoom
-  below which the screens show only their names (a slider, 10% to 80%, 40% at first), both kept in the browser. Below
+  below which the screens show only their names (a slider, 10% to 80%, 40% at first; a choice holds as it is, not
+  capped by the share of the fit zoom), both kept in the browser. Below
   750px of height the page sets `isShort`, and the rail folds its layers into a menu whose buttons end in `Menu`.
   Breaking: `SCREEN_COLUMNS` is `SCREEN_COLUMNS_MOST` and `screenColumns` is a number. Tests: `src/edge/http`,
   magnetic's `test/systemSeed.test.ts`.
