@@ -40,6 +40,8 @@ export const VALIDATION_PREFIX_TOPICS: Readonly<Record<string, string>> = Object
     'SUI-USES': 'parts',
     'SUI-USES-NEEDS': 'modules',
     'SUI-ROUTE': 'paths',
+    'SUI-LINK': 'links',
+    'SUI-LAYOUT-UNSUPPORTED': 'spacing',
     'SUI-NODE-MISSING': 'paths',
     'SUI-INSTANCE': 'live-view',
     'SUI-DOC-ORDER': 'keys',

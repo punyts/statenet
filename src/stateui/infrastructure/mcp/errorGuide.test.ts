@@ -39,6 +39,8 @@ describe('the map from error code to guide topic', () => {
         expect(guideFor('SUI-USES-NEEDS')).toBe('modules');
         expect(guideFor('SUI-DOC-LIMIT-SCENES')).toBe('scene3d');
         expect(guideFor('SUI-RUN-3D')).toBe('scene3d-models');
+        expect(guideFor('SUI-LINK-ROW')).toBe('links');
+        expect(guideFor('SUI-LAYOUT-UNSUPPORTED')).toBe('spacing');
     });
 
     it('should not map a code of a family with no topic, or a code that only shares the letters of a prefix', () => {
