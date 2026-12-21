@@ -147,7 +147,7 @@ export const EDITOR_HEARING: Hearing = {
 
 /** The fields of the editor's data that are true until the page says otherwise: what starts hidden */
 const HIDDEN_AT_FIRST = [
-    'noSelection', 'noFocus', 'noDataLine', 'noNotice', 'notWorking', 'notBlank', 'noStatus', 'noModels', 'noMessages', 'noContinue',
+    'noSelection', 'noCrumbs', 'noFocus', 'noDataLine', 'noNotice', 'notWorking', 'notBlank', 'noStatus', 'noModels', 'noMessages', 'noContinue',
     'isHome', 'notHome', 'noScreensStatus', 'notInOrg', 'noConnectionsStatus', 'cannotManage', 'noSharedStatus', 'cannotManageData', 'noBudget', 'noShownIn',
     'noPersonas', 'noPersonaNote', 'noBranchPeople', 'hasBranchPeople', 'noCodeStatus', 'notPlacing'
 ];
@@ -197,7 +197,7 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         ...texts('inspectorStatus', 'heading', 'crumb'),
         { op: 'set', field: 'crumbs', type: 'object', default: {} },
         { op: 'set', field: 'tab', type: 'string', default: 'properties' },
-        ...flags('noSelection', 'hasSelection')
+        ...flags('noSelection', 'noCrumbs', 'hasSelection')
     ],
     // The Share sheet: what a new link allows, whether the org may open the app, whether the editor runs the org's team
     // defaults of it (docs/design/instance-layers-and-history.md), and what the last change said

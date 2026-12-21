@@ -654,11 +654,12 @@ async function sendLocale(code, writes, drop, step) {
 
 
 function showProperties(info) {
-    const crumbs = crumbsOf(info.path, CRUMB_WORDS, labelFor);
+    // The trail to the part's parent: the heading below it names the part itself
+    const crumbs = crumbsOf(info.path, CRUMB_WORDS, labelFor).slice(0, -1);
     crumbPaths = crumbs.map((crumb) => crumb.path);
     const items = Object.fromEntries(crumbs.map((crumb, index) => ['c' + index, { _label: crumb.label }]));
     const summary = info.component && info.component.summary ? '. ' + info.component.summary : '';
-    editor.set({ crumbs: items, crumb: 'c' + (crumbs.length - 1), noSelection: false, hasSelection: true, heading: info.settings.component + summary, propertiesLanguages: languagesShown(), styleTokens: (info.component && info.component.tokens) || [], styleNoteHidden: Boolean(info.component && info.component.tokens && info.component.tokens.length > 0), styleTheme: info.settings.theme || {}, nodeInfo: info, nodeScope: selected && selected.path === info.path ? selected.scope : null });
+    editor.set({ crumbs: items, crumb: '', noCrumbs: crumbs.length === 0, noSelection: false, hasSelection: true, heading: info.settings.component + summary, propertiesLanguages: languagesShown(), styleTokens: (info.component && info.component.tokens) || [], styleNoteHidden: Boolean(info.component && info.component.tokens && info.component.tokens.length > 0), styleTheme: info.settings.theme || {}, nodeInfo: info, nodeScope: selected && selected.path === info.path ? selected.scope : null });
     followLive(info);
     // The Data tab, once opened, shows the part's links as the document now has them: a write may have changed them
     if (stateInfo) void loadState();
@@ -693,7 +694,7 @@ function clearProperties() {
     editor.set({ liveState: {}, styleTokens: [], styleTheme: {}, styleNoteHidden: true });
     crumbPaths = [];
     actionQueue.length = 0;
-    editor.set({ crumbs: {}, crumb: '', noSelection: true, hasSelection: false, heading: T['inspect.pressS'], nodeInfo: null, nodeScope: null });
+    editor.set({ crumbs: {}, crumb: '', noCrumbs: true, noSelection: true, hasSelection: false, heading: T['inspect.pressS'], nodeInfo: null, nodeScope: null });
     showPartData();
 }
 

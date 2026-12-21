@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **The inspector's breadcrumb stops at the selected part's parent.** The heading under it names the part; a screen or
+  the app, which has no parent, shows no breadcrumb (`noCrumbs`). Test: magnetic's `test/systemSeed.test.ts` (the
+  editor's own map).
 - **The guide topic links.** How a node links to data: a `<-` key against a plain value, a list or grid linked to a
   dataset with `$row` in its row template, and one record on its own screen (a press copies `$row` and navigates; a
   screen param is loaded by a rule with `{ record: "$.data.products.{{ $.route.params.id }}" }`, since a link cannot
