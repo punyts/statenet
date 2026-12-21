@@ -18,6 +18,8 @@ import { DEFAULT_LOCALE, isLanguageCode } from '@punyts/stateui-app/core';
 import { APP_TREE, localeInfo, overlayPaths } from '@punyts/stateui-app/document';
 import { FACET_KINDS, facetOfPath, isFacetKind, namedFacets, resolveModel, resolveTheme } from '@punyts/stateui-app/core';
 import type { FacetedTheme } from '@punyts/stateui-app/core';
+import { componentPreviews, componentSettings, previewNames } from './componentPreviews.js';
+import type { PreviewSources } from './componentPreviews.js';
 import { CodeRefusal, MOST_OPERATIONS, batches, codePath, componentsOf, logicOperations as logicCodeOperations, modelOperations, sameJson, themeOperations, treeOperations } from './codeDiff.js';
 import type { LocaleLibrary } from '@punyts/stateui-app/document';
 import { bindingOfSample, fieldsFill, freeName, isLibraryLayer, LAYER_ICONS, libraryBlocks, themeBlocks } from './blocks.js';
@@ -74,6 +76,8 @@ export interface ViewRouteContext {
     readonly shapes: Shapes;
     /** The universal org's components (docs/design/components-view.md): each one's name, category and summary */
     readonly universalComponents: () => Promise<readonly JsonRecord[]>;
+    /** Where the Components view's previews come from beyond the workspace: the library, its examples and the universal org */
+    readonly previews: Omit<PreviewSources, 'own'>;
     /** The component library as the Locale view reads it: the components, the languages they ship and their overlays */
     readonly locale: LocaleLibrary;
     /** The path data of icons by name, those of the runtime's core set left out */
@@ -554,6 +558,18 @@ export function viewRoutes(context: ViewRouteContext) {
      * tree, exposed paths and search fields, and the apps and other components that use it. The page lays them out
      * as cards in the browser; the library's components it reads from the editor's `GET components`
      */
+    /** The previews' sources for one place: the workspace's components in the app's scope, then the library's and the universal org's */
+    function previewSources(place: ViewPlace): PreviewSources {
+        return {
+            ...context.previews,
+            own: async (name) => {
+                const part = await place.services.parts.findByName('components', name);
+                const body = part?.body as unknown as JsonRecord | undefined;
+                return body === undefined || (typeof body['app'] === 'string' && body['app'] !== place.app.name) ? undefined : body;
+            }
+        };
+    }
+
     async function components(place: ViewPlace): Promise<JsonRecord> {
         const found = await Promise.all((await place.services.parts.list('components')).map((summary) => place.services.parts.findByName('components', summary.name)));
         const owned = found.flatMap((part) => (part === undefined ? [] : [part]));
@@ -1270,6 +1286,16 @@ export function viewRoutes(context: ViewRouteContext) {
                 case 'GET components':
                     answer = await components(place);
                     break;
+                case 'GET previews': {
+                    const sources = previewSources(place);
+                    const name = url.searchParams.get('name');
+                    if (name !== null) {
+                        // one component, drawn large, with the settings a person may try
+                        const previews = await componentPreviews(previewNames(JSON.stringify([name])), sources);
+                        answer = { name, preview: previews[name] ?? null, settings: previews[name] === undefined ? {} : await componentSettings(name, previews[name], sources) };
+                    } else answer = { previews: await componentPreviews(previewNames(url.searchParams.get('names')), sources) };
+                    break;
+                }
                 case 'POST components':
                     answer = await changeComponent(place, await body());
                     break;

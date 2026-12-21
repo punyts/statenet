@@ -1,11 +1,24 @@
 # Changelog
 
 ## Unreleased
+- **The guide topic links.** How a node links to data: a `<-` key against a plain value, a list or grid linked to a
+  dataset with `$row` in its row template, and one record on its own screen (a press copies `$row` and navigates; a
+  screen param is loaded by a rule with `{ record: "$.data.products.{{ $.route.params.id }}" }`, since a link cannot
+  read `$.route`). `SUI-LINK-*` errors name it; the spacing topic says only some components take a layout, and
+  `SUI-LAYOUT-UNSUPPORTED` names spacing. `ui_nodes_write` says to write a large screen a section per call, since a
+  long call can be cut off before it is sent. Tests: `src/stateui/infrastructure/mcp/errorGuide.test.ts`, stateui-mcp's
+  `src/infrastructure/mcp/instructions.test.ts`.
 - **The icons and images orgs ship their vectors.** `seed/7.embeddings.json` and `seed/8.embeddings.json` hold the
   vectors of the icons org's and the images org's parts, and those of the demo, library and themes orgs are made again
   for their seeds as they are now, so a server on an empty database copies every seed's vectors instead of embedding
   about 6,000 parts at start. Test: `statenet-server seed-embeddings`, then a start on an empty database that embeds
   nothing.
+- **The Components view's previews.** `GET /edit/{app}/views/previews?names=[...]` draws up to 48 components as
+  resolved, inert nodes: a built-in from its example in the component showcase app, a composed one (the workspace's in
+  the app's scope, else the universal org's) from its tree with every composed component inside resolved; `on`, `@id`,
+  links, own maps and `{{ }}` text are taken out, and shapes are left out. `?name=` gives one with its settings: a
+  built-in's settable properties, or a composed component's exposed paths. Test:
+  `src/edge/server/componentPreviews.test.ts`.
 - **A component can belong to one app.** `ui_composed_write` takes `app` (`""` gives it back to the owner); naming an app
   the owner lacks, or one while other apps use the component, is refused. Assembling or writing any other app leaves
   the component out, so using it reads as an unknown component; renaming the app renames the scope. Test:

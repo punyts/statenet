@@ -54,6 +54,7 @@ import type { GuardOptions } from '../connections/guard.js';
 import { CallLimits, httpCatalog } from '../connections/httpEffect.js';
 import { connectionRoutes } from './connectionRoutes.js';
 import { viewRoutes } from './viewRoutes.js';
+import { showcaseExamples } from './componentPreviews.js';
 import { dataRoutes } from './dataRoutes.js';
 import { managedWorkspaces } from '../settings/SettingsPages.js';
 import { requestsRoutes } from './requestsRoutes.js';
@@ -71,7 +72,7 @@ import { bindingsOf, childPlacements, copiedTree, isUnsafeOperation, makeCompone
 import type { ScopeParts } from '@punyts/stateui-app/document';
 import type { Shapes } from '@punyts/stateui-app/document';
 import { COMPONENT_CATEGORIES, DEMO_WORKSPACE_ID, ICONS_WORKSPACE_ID, IMAGES_WORKSPACE_ID, isMadeAppId, LIBRARY_WORKSPACE_ID, UNIVERSAL_WORKSPACE_ID, THEMES_WORKSPACE_ID, MAX_NODE_OPERATIONS, PAGES_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, SYSTEM_USER_ID } from '../inspector/constants.js';
-import { appLanguages, isLanguageCode, LAYOUTS, matchLanguage } from '@punyts/stateui-app/core';
+import { appLanguages, isLanguageCode, LAYOUTS, libraryFromCatalog, matchLanguage } from '@punyts/stateui-app/core';
 import { EDITOR, EDITOR_APP, EDITOR_MODELS, EditorApps } from '../editor/EditorApp.js';
 import { isBlankApp, STARTER_APP_LAYOUT, starterScreen } from '../editor/StarterScreen.js';
 import { SeedPages } from '../pages/SeedPages.js';
@@ -970,6 +971,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const iconCatalog = new StateUiComponentCatalog(catalogFile, backend.components.icons);
     const iconPaths = (names: readonly string[]): Readonly<Record<string, string>> => iconCatalog.iconPaths(names.filter((name) => !coreIcons.has(name)));
     /** The shapes of the library's components by name: their properties, events and commands */
+    let showcaseExampleNodes: Promise<Record<string, Record<string, unknown>>> | undefined;
     let universalComponents: Promise<ReadonlyArray<Record<string, unknown>>> | undefined;
     const shapes: Shapes = Object.fromEntries(catalogFile.components.map((component) => [component.name, component.shape ?? {}]));
     let system: string | undefined;
@@ -1289,6 +1291,16 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                 return [{ name: part.name, category: typeof body['category'] === 'string' ? body['category'] : '', summary: typeof body['summary'] === 'string' ? body['summary'] : '' }];
             });
         })()),
+        previews: {
+            library: libraryFromCatalog(catalogFile as never),
+            shapes,
+            // read once: the showcase changes only with its seed, at a start
+            examples: () => (showcaseExampleNodes ??= (async () => {
+                const services = await workspaces.get(SHOWCASE_WORKSPACE_ID);
+                return showcaseExamples((await services.parts.findByName('apps', 'component-showcase'))?.body);
+            })()),
+            universal: async (name) => (await (await workspaces.get(UNIVERSAL_WORKSPACE_ID)).parts.findByName('components', name))?.body as unknown as Record<string, unknown> | undefined
+        },
         locale: localeTexts,
         iconPaths,
         report: (message, fields) => options.report.info(message, fields)
