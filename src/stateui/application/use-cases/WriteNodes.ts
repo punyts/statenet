@@ -7,6 +7,7 @@ import type { UiBuildError } from '../../domain/UiBuildError.js';
 import type { UiPart, UiPartBodies } from '../../domain/UiPart.js';
 import type { UiPartRepository } from '../ports/UiPartRepository.js';
 import type { UseCaseReport } from '../ports/UseCaseReport.js';
+import { parseDocumentPath, resolveDocumentPath } from '../../domain/DocumentPath.js';
 import { TREE_ROOT, applyNodeOperation, treeStatePath, withTreeStatePath } from '../../domain/nodeOperations.js';
 import type { NodeOperation, TreeTarget } from '../../domain/nodeOperations.js';
 import { orderedMapKeyErrors } from '../../domain/orderedMap.js';
@@ -26,7 +27,14 @@ export interface WriteNodesInput {
 
 export type WriteNodesResult =
     /** `added`: the path of each node an `add` made, by operation index */
-    | { readonly kind: 'written'; readonly revision: number; readonly warnings: readonly UiBuildError[]; readonly added: readonly { readonly index: number; readonly path: string }[] }
+    /** `order`: the keys of each children map the write added to, moved in or set, in their order after it */
+    | {
+          readonly kind: 'written';
+          readonly revision: number;
+          readonly warnings: readonly UiBuildError[];
+          readonly added: readonly { readonly index: number; readonly path: string }[];
+          readonly order: readonly ChildOrder[];
+      }
     | { readonly kind: 'not-found'; readonly nearest: readonly string[] }
     /** The app has no screen of that name; `nearest` are its screen names */
     | { readonly kind: 'screen-not-found'; readonly nearest: readonly string[] }
@@ -34,6 +42,38 @@ export type WriteNodesResult =
     | { readonly kind: 'invalid-operation'; readonly index: number; readonly error: UiBuildError }
     | { readonly kind: 'missing-parts'; readonly missing: readonly MissingPart[] }
     | { readonly kind: 'invalid'; readonly errors: readonly UiBuildError[] };
+
+/** The keys of one children map after a write, in order: children render in this order */
+export interface ChildOrder {
+    readonly path: string;
+    readonly keys: readonly string[];
+}
+
+/** The path of the map holding the entry at `path`: the path without its last segment */
+function parentOf(path: string): string {
+    return path.slice(0, Math.max(0, path.lastIndexOf('.')));
+}
+
+/** The children maps the operations wrote into, with their keys in order in the written tree `holder` */
+function childOrders(holder: JsonObject, operations: readonly NodeOperation[], added: readonly { index: number; path: string }[]): ChildOrder[] {
+    const maps: string[] = [];
+    const note = (path: string): void => {
+        if (/(^|\.)children$/.test(path) && !maps.includes(path)) maps.push(path);
+    };
+    for (const each of added) note(parentOf(each.path));
+    for (const operation of operations) {
+        if (operation.op === 'move') note(operation.to ?? parentOf(operation.path));
+        else if (operation.op === 'set' || operation.op === 'merge') note(operation.path);
+    }
+    const orders: ChildOrder[] = [];
+    for (const path of maps) {
+        const parsed = parseDocumentPath(path);
+        if (!parsed.ok) continue;
+        const resolved = resolveDocumentPath(holder, parsed.path);
+        if (resolved.found && isJsonObject(resolved.value)) orders.push({ path, keys: Object.keys(resolved.value) });
+    }
+    return orders;
+}
 
 /** The tree of the target in an app body, or `undefined` for a screen the app does not have */
 export function targetTree(body: UiPartBodies['apps'], target: TreeTarget): JsonObject | undefined {
@@ -102,7 +142,8 @@ export class WriteNodes {
             ...(error.statePath !== undefined && { statePath: treeStatePath(target) + error.statePath.slice('$.app'.length) })
         }));
         if (keyErrors.length > 0) return { kind: 'invalid', errors: keyErrors };
-        return this.store(app, target, isJsonObject(root) ? root : undefined, operations, input.expectedRevision, applied.added);
+        const order = childOrders(applied.holder, operations, applied.added);
+        return this.store(app, target, isJsonObject(root) ? root : undefined, operations, input.expectedRevision, applied.added, order);
     }
 
     private apply(
@@ -127,7 +168,8 @@ export class WriteNodes {
         tree: JsonObject | undefined,
         operations: readonly NodeOperation[],
         expectedRevision: number,
-        added: readonly { index: number; path: string }[]
+        added: readonly { index: number; path: string }[],
+        order: readonly ChildOrder[]
     ): Promise<WriteNodesResult> {
         const body = withTree(app.body, target, tree, operations);
         const check = await checkPartApp(this.parts, this.validator, app.name, body);
@@ -135,7 +177,7 @@ export class WriteNodes {
         const written = await this.parts.write('apps', app.name, body, expectedRevision);
         switch (written.kind) {
             case 'written':
-                return { kind: 'written', revision: written.revision, warnings: check.warnings, added };
+                return { kind: 'written', revision: written.revision, warnings: check.warnings, added, order };
             case 'conflict':
                 return written;
             case 'not-found':

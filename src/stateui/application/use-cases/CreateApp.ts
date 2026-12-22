@@ -1,4 +1,5 @@
-import { partNameProblem } from '../../domain/UiPart.js';
+import { partNameProblem, screenNameProblem } from '../../domain/UiPart.js';
+import { APP_TREE } from '../../domain/nodeOperations.js';
 import type { JsonObject } from '../../domain/JsonValue.js';
 import type { UiBuildError } from '../../domain/UiBuildError.js';
 import type { UiPartBodies } from '../../domain/UiPart.js';
@@ -12,7 +13,8 @@ import type { UiAppValidator } from '../ports/UiAppValidator.js';
 /** The screen a new app of parts starts with, so that `start` names a screen; `ui_screen_create` adds the rest */
 export const FIRST_SCREEN = 'home';
 const FIRST_SCREEN_TITLE = 'Home';
-const FIRST_SCREEN_ROOT = { component: 'panel' };
+/** The root of a screen made as a placeholder: `ui_screen_create` fills a screen whose root is still this */
+export const PLACEHOLDER_ROOT = { component: 'panel' } as const;
 /** The component of the app node */
 const APP_COMPONENT = 'app';
 
@@ -29,6 +31,17 @@ export interface CreatePartAppInput {
     readonly app?: JsonObject;
     /** The root of the first screen `home`: a node tree or a screen pattern; a bare `panel` when absent */
     readonly home?: TreeChoice;
+    /**
+     * The app's other screens, made as placeholders: a title, params and a bare panel root, which `ui_screen_create`
+     * fills. A navigate to one of them is valid from the start
+     */
+    readonly screens?: readonly ScreenPlaceholder[];
+}
+
+export interface ScreenPlaceholder {
+    readonly name: string;
+    readonly title?: string;
+    readonly params?: JsonObject;
 }
 
 export type CreatePartAppResult =
@@ -72,9 +85,20 @@ export class CreatePartApp {
         const problem = partNameProblem(input.name);
         if (problem !== undefined) return { kind: 'invalid-name', reason: problem };
         const home = input.home === undefined
-            ? ({ kind: 'tree', tree: structuredClone(FIRST_SCREEN_ROOT), slots: [] } as const)
+            ? ({ kind: 'tree', tree: structuredClone(PLACEHOLDER_ROOT) as JsonObject, slots: [] } as const)
             : treeOf(input.home, await this.patterns.catalog(), `$.screens.${FIRST_SCREEN}`, 'pattern' in input.home ? await patternModels(this.parts, input.data) : undefined);
         if (home.kind !== 'tree') return home;
+        const placeholders: Record<string, JsonObject> = {};
+        for (const screen of input.screens ?? []) {
+            const reason = screenNameProblem(screen.name) ?? (screen.name === APP_TREE ? `"${APP_TREE}" names the app node, so no screen takes it` : undefined);
+            if (reason !== undefined) return { kind: 'invalid-name', reason };
+            if (screen.name === FIRST_SCREEN || Object.hasOwn(placeholders, screen.name)) return { kind: 'invalid-name', reason: `The screen "${screen.name}" is named twice; home is the first screen` };
+            placeholders[screen.name] = {
+                ...(screen.title !== undefined && { title: screen.title }),
+                ...(screen.params !== undefined && { params: screen.params }),
+                root: structuredClone(PLACEHOLDER_ROOT) as JsonObject
+            };
+        }
         const app = {
             ...(input.title !== undefined && { _title: input.title }),
             ...input.app,
@@ -90,7 +114,7 @@ export class CreatePartApp {
             ...(Object.keys(uses).length > 0 && { uses }),
             start: FIRST_SCREEN,
             app,
-            screens: { [FIRST_SCREEN]: { title: FIRST_SCREEN_TITLE, root: home.tree } }
+            screens: { [FIRST_SCREEN]: { title: FIRST_SCREEN_TITLE, root: home.tree }, ...placeholders }
         } as unknown as UiPartBodies['apps'];
         const check = await checkPartApp(this.parts, this.validator, input.name, body);
         if (check.kind !== 'checked') return check;

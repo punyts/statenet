@@ -1,6 +1,34 @@
 # Changelog
 
 ## Unreleased
+- **Children may be written as a list.** `ui_nodes_write`, `ui_app_create`, `ui_screen_create`, `ui_composed_write` and
+  `ui_pattern_write` take a node's `children` as `[{ "@key", component, ... }]` and store it as the ordered map, so an agent
+  whose JSON keys get sorted keeps the order; a value merged into a node and the app node take one too. The list key is
+  `@key`, since `key` is a property of tables and lists; a duplicate or integer-like key is refused
+  (`childrenListsToMaps`, `childrenOfNode`).
+  `ui_nodes_write` returns `order`, the child keys of each map it changed in stored order. Test: stateui-mcp's
+  `test/nodeTools.test.ts`.
+- **Every tool takes the app paths it gives.** `ui_get` on an app reads the runtime form `screens.<s>.children…`,
+  node operations take the stored form `screens.<s>.root.children…`, and `ui_tree` takes `root…`
+  (`storedAppPath`, `runtimeNodePath` in `toolKit.ts`, `treePath`). Test: stateui-mcp's `test/nodeTools.test.ts`.
+- **`ui_app_create` takes placeholder screens.** `screens: [{ name, title?, params? }]` adds each with a bare panel, so
+  a menu can navigate to screens not built yet without `SUI-ROUTE-SCREEN`; `ui_screen_create` fills a placeholder,
+  keeping its title and params. Test: stateui-mcp's `test/partAppTools.test.ts`.
+- **A bare new screen names the screen patterns that fit it.** `ui_screen_create` returns `patterns` (up to three, by
+  the screen's title or name) when the root has at most one child and the search is not weak. Test: stateui-mcp's
+  `test/partAppTools.test.ts`.
+- **Theme results list only the failing contrast pairs.** Breaking: `ui_theme_create` and `ui_theme_write` return
+  `contrast: { checked, modes, failing }`, and the edge's theme routes `contrast` as the failing pairs; an unresolved
+  pair counts as failing. A preset name given as `from` is refused with "give it as preset, not from". Tests:
+  stateui-mcp's `test/themeTools.test.ts`, `test/themePresets.test.ts`.
+- **Icon and component search match any word.** Results rank by how many words match, and a plural falls back to its
+  singular, so "shopping bags cart" finds the cart icons. `ui_tokens_list` with no group or query returns the token
+  names by group, without their values. Test: stateui-mcp's `test/tools.test.ts`.
+- **The guide topic `commerce`, and shorter tool descriptions.** The topic covers the store patterns, products, adding
+  to a bag with a rule, totals with `sumWhere` and checkout with `save-data`. The build steps say to name planned
+  screens as placeholders and to write a screen one section per call. The external uses text moved from
+  `ui_app_create` to the topic `parts`, and computes and effects in `ui_logic_write` point to their topics. Tests:
+  stateui-mcp's `src/infrastructure/mcp/instructions.test.ts`, `test/toolSet.test.ts`.
 - **The guide topic `drawing-play`.** How a drawing game runs: `play`, bodies, copies, contacts, keys and trying
   it with `ui_interact`; the instructions point to it. Tests: stateui-mcp's `src/infrastructure/mcp/instructions.test.ts`
   and `test/toolSet.test.ts`.

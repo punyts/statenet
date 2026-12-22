@@ -24,7 +24,10 @@ import { createPatternTools } from './patternTools.js';
 import { createRunTools } from './runTools.js';
 import { createStateTools } from './stateTools.js';
 import { createThemeTools } from './themeTools.js';
+import { fail } from './toolKit.js';
 import type { ToolOutcome, UiToolDefinition } from './toolKit.js';
+import { childrenListsToMaps, childrenOfNode } from '../../domain/childrenList.js';
+import type { JsonObject, JsonValue } from '../../domain/JsonValue.js';
 
 /** What the workspace's tools run on: the use cases, the live views and the running instances (`StateUiServices` has it all) */
 export interface WorkspaceToolDependencies {
@@ -69,7 +72,55 @@ export function createWorkspaceTools(dependencies: WorkspaceToolDependencies): r
         ...createPatternTools(useCases),
         ...createStateTools({ useCases, instanceViews, ...(dependencies.mediaEdge !== undefined && { streams: dependencies.mediaEdge }) }),
         ...createRunTools({ useCases, hub, liveViews, calls, ...(effects !== undefined && { effects }), instanceViews, ...(authorities !== undefined && { logic: authorities }) })
-    ].map(reportedTool);
+    ].map((tool) => reportedTool(TREE_TOOLS.has(tool.name) ? withChildrenLists(tool) : tool));
+}
+
+/** The tools that take node trees, whose children may be given as a list (`childrenListsToMaps`) */
+const TREE_TOOLS = new Set(['ui_nodes_write', 'ui_app_create', 'ui_screen_create', 'ui_composed_write', 'ui_pattern_write']);
+
+/**
+ * The tool with every `children` list of a node in its arguments made a keyed map, in order, before it runs; a
+ * `ui_nodes_write` value set on a `children` path may be a list too. A list that cannot be taken is the call's error
+ */
+function withChildrenLists(tool: UiToolDefinition): UiToolDefinition {
+    const run = async (args: Readonly<Record<string, unknown>>): Promise<ToolOutcome> => {
+        const operations = args['operations'];
+        let given: Record<string, unknown> = { ...args };
+        if (Array.isArray(operations)) {
+            const taken: unknown[] = [];
+            for (const [index, operation] of operations.entries()) {
+                const value = childrenValue(operation, `operations[${index}].value`);
+                if (!value.ok) return fail('invalid-argument', value.message, { argument: value.path });
+                taken.push(value.operation);
+            }
+            given = { ...given, operations: taken };
+        }
+        if (given['app'] !== undefined) {
+            const app = childrenOfNode(given['app'] as JsonValue, 'app');
+            if (!app.ok) return fail('invalid-argument', app.message, { argument: app.path });
+            given = { ...given, app: app.value };
+        }
+        const converted = childrenListsToMaps(given as JsonValue, '');
+        if (!converted.ok) return fail('invalid-argument', converted.message.replace(/^\./, ''), { argument: converted.path.replace(/^\./, '') });
+        return tool.run(converted.value as Readonly<Record<string, unknown>>);
+    };
+    return { ...tool, run };
+}
+
+type TakenOperation = { readonly ok: true; readonly operation: unknown } | { readonly ok: false; readonly message: string; readonly path: string };
+
+/**
+ * A node operation with its value's children lists taken: a list set on a `children` path is the children of a node,
+ * and a value with a children list and no component (a merge into a node) is that node
+ */
+function childrenValue(operation: unknown, at: string): TakenOperation {
+    if (typeof operation !== 'object' || operation === null) return { ok: true, operation };
+    const { path, value } = operation as Record<string, unknown>;
+    if (value === undefined) return { ok: true, operation };
+    const onChildren = typeof path === 'string' && /(^|\.)children$/.test(path) && Array.isArray(value);
+    const taken = onChildren ? childrenListsToMaps({ component: 'node', children: value as JsonValue[] }, at) : childrenOfNode(value as JsonValue, at);
+    if (!taken.ok) return taken;
+    return { ok: true, operation: { ...operation, value: onChildren ? (taken.value as JsonObject)['children'] : taken.value } };
 }
 
 /** The category of the tool calls' reports */

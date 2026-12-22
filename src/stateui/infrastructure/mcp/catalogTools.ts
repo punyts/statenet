@@ -116,7 +116,7 @@ export function createCatalogTools(
         {
             name: 'ui_tokens_list',
             description:
-                'List the theme tokens a "theme" override may set, with type, default value, a one-line description and the kind of facet that sets it (facet), filtered by group or words, and optionally the shipped theme overlays by kind (mode, brand, motion). Token names for theme overrides and overlay names for theme switches come from this tool; component token names come from ui_component_get. Values are checked when the document is written.',
+                'List the theme tokens a "theme" override may set, with type, default value, a one-line description and the kind of facet that sets it (facet), filtered by group or words, and optionally the shipped theme overlays by kind (mode, brand, motion). With neither group nor words it lists only the token names, by group ({ count, names }): ask for a group or words for the detail Token names for theme overrides and overlay names for theme switches come from this tool; component token names come from ui_component_get. Values are checked when the document is written.',
             inputSchema: TOKENS_LIST.schema,
             annotations: READ_ONLY,
             run: (args) => {
@@ -132,6 +132,12 @@ export function createCatalogTools(
                         group: result.group,
                         groups: result.groups
                     });
+                }
+                // With no group or words: every token name, by group, without the detail, so one call shows them all
+                if (parsed.value.group === undefined && parsed.value.query === undefined) {
+                    const names: Record<string, string[]> = {};
+                    for (const token of result.tokens) (names[token.group] ??= []).push(token.path);
+                    return succeed({ count: result.tokens.length, names, ...(result.overlays !== undefined && { overlays: result.overlays }) });
                 }
                 return succeed({
                     count: result.tokens.length,

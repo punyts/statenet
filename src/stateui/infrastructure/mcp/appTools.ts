@@ -3,7 +3,7 @@ import { formatRenderedTree } from '../../application/outline/formatRenderedTree
 import { BrowserUnavailableError } from '../preview/previewBrowser.js';
 import type { PreviewBrowser } from '../preview/previewBrowser.js';
 import { PART_APP_FIELDS, USES_TEXT, runPartAppCreate } from './partAppTools.js';
-import { CREATES, READ_ONLY, defineInput, documentPath, fail, statePath, succeed, withGuides } from './toolKit.js';
+import { CREATES, READ_ONLY, defineInput, fail, runtimeNodePath, statePath, succeed, withGuides } from './toolKit.js';
 import type { ToolOutcome, UiToolDefinition } from './toolKit.js';
 import { isRunTarget, RUN_APP_FIELDS, runName, runTargets } from './runTarget.js';
 import type { RunTargetDependencies } from './runTarget.js';
@@ -58,7 +58,7 @@ export function createAppTools(
         {
             name: 'ui_app_create',
             description:
-                `Build time: create an app of the owner's parts, with a title, the parts it uses, the app node (app: its layout, toasts and app events; the title becomes its _title, the document title) and the first screen, home (its start screen; home: a node tree or a screen pattern from ui_patterns_search). An app is its screens: there is no frame around them, so a header or menu shared by several screens is placed in each screen (ui_composed_write makes it one composed component). ui_screen_create adds more screens. A glyph ui_icons_list does not have is an icon part of the owner (ui_icons_write). ${USES_TEXT}. Here themes, data and logic are the three parts of uses. The app is checked as a whole first: a part that does not exist comes back with the nearest names, an error with its part and path, and nothing is created. Returns { name, id, revision, start, slots, warnings }: slots are the home pattern's places to fill, each { name, path, description } with the node path for ui_nodes_write (none for a node tree).`,
+                `Build time: create an app of the owner's parts, with a title, the parts it uses, the app node (app: its layout, toasts and app events; the title becomes its _title, the document title) and the first screen, home (its start screen; home: a node tree or a screen pattern from ui_patterns_search). screens makes the plan's other screens as placeholders, so menus can navigate to them at once; ui_screen_create fills each placeholder or adds a screen. ${USES_TEXT}. Here themes, data and logic are the three parts of uses. The app is checked as a whole first: a part that does not exist comes back with the nearest names, an error with its part and path, and nothing is created. Returns { name, id, revision, start, slots, warnings }: slots are the home pattern's places to fill, each { name, path, description } with the node path for ui_nodes_write (none for a node tree).`,
             inputSchema: APP_CREATE.schema,
             annotations: CREATES,
             run: async (args) => {
@@ -99,7 +99,7 @@ export function createAppTools(
                     if (content === true || logic === true) return fail('invalid-argument', 'rendered lists what the page draws; leave content and logic out', { argument: 'rendered' });
                     if (browser === undefined) return fail('browser-unavailable', 'This server has no headless browser, so it cannot list what the page draws');
                     // Without a path: everything the page draws, the app node and the screen it shows (the one asked for is opened first)
-                    const under = path === undefined ? '$' : statePath(path);
+                    const under = path === undefined ? '$' : statePath(runtimeNodePath(path, screen));
                     try {
                         if (screen !== undefined) await browser.open(target.appId, target.viewRevision, { screen });
                         const drawn = await browser.rendered(target.appId, target.viewRevision, under);
@@ -116,7 +116,7 @@ export function createAppTools(
                     }
                 }
                 const at = {
-                    ...(path !== undefined && { path: documentPath(path) }),
+                    ...(path !== undefined && { path: runtimeNodePath(path, screen) }),
                     ...(depth !== undefined && { depth }),
                     ...(paths !== undefined && { paths })
                 };

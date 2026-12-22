@@ -90,19 +90,31 @@ function pathData(path: IconPath): string {
 }
 
 /** How well an icon matches the words: lower is better. `undefined` when a word is in no name, tag or category */
+/** How well one word names an icon: 0 its name, 1 its name's start, 2 in its name, 4 a tag, 5 its category; undefined for none */
+function wordScore(name: string, entry: IconEntry, word: string): number | undefined {
+    if (name === word) return 0;
+    if (name.startsWith(word)) return 1;
+    if (name.includes(word)) return 2;
+    if (entry.tags.some((tag) => String(tag).toLowerCase().includes(word))) return 4;
+    if (entry.category.toLowerCase().includes(word)) return 5;
+    return undefined;
+}
+
+/**
+ * An icon's rank for the words, lower first, or undefined when no word names it. Any word may match: an icon that
+ * more words name ranks first, then the best match of a word. A plural word also matches its singular ("bags" is "bag")
+ */
 function rank(name: string, entry: IconEntry, words: readonly string[]): number | undefined {
-    let worst = 0;
+    if (words.length === 0) return 0;
+    let matched = 0;
+    let best = Number.POSITIVE_INFINITY;
     for (const word of words) {
-        let score: number | undefined;
-        if (name === word) score = 0;
-        else if (name.startsWith(word)) score = 1;
-        else if (name.includes(word)) score = 2;
-        else if (entry.tags.some((tag) => String(tag).toLowerCase().includes(word))) score = 4;
-        else if (entry.category.toLowerCase().includes(word)) score = 5;
-        if (score === undefined) return undefined;
-        worst = Math.max(worst, score);
+        const score = wordScore(name, entry, word) ?? (word.length > 3 && word.endsWith('s') ? wordScore(name, entry, word.slice(0, -1)) : undefined);
+        if (score === undefined) continue;
+        matched += 1;
+        best = Math.min(best, score);
     }
-    return worst;
+    return matched === 0 ? undefined : (words.length - matched) * 10 + best;
 }
 
 /** The candidates of a category and tier; either may be absent */

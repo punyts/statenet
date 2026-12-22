@@ -24,7 +24,7 @@ const EXPECTED = {
     description: 'The app revision you last read (a screen and the app node are parts of their app). When it has changed since, nothing is written'
 } as const;
 const PATH_TEXT =
-    'A path in the tree that starts with root, such as "root.children.hero._title" ("root" is the screen\'s root node, or the app node). The run-time form also works: "$.screens.product.children.buy" for a screen, "$.app.toasts" for the app node';
+    'A path in the tree that starts with root, such as "root.children.hero._title" ("root" is the screen\'s root node, or the app node). The run-time form ("$.screens.product.children.buy", "$.app.toasts") and the stored form ("screens.product.root.children.buy") also work';
 
 const NODE_ITEMS = {
     op: {
@@ -230,7 +230,7 @@ export function createNodeTools(useCases: Pick<UiBuilderUseCases, 'writeNodes' |
     return [
         {
             name: 'ui_nodes_write',
-            description: `Build time: change the nodes of one tree of an app: a screen (screen: its name) or the app node (screen: "app": its layout, toasts and on; an app is its screens, so a header or menu goes in each screen), with up to ${MAX_OPERATIONS_PER_WRITE} add, set, remove, merge and move operations on paths that start with root. They apply in order to a copy, and later ones see the paths earlier ones made. add puts a node into the children of the node at path and returns its path; move keeps the key and subtree of an entry ({ op: "move", path, before | after } reorders it, with to it moves into another map). A set through a missing parent fails: write the parent first or use merge. The app is then checked as a whole with every part it uses and written as one change, or not at all; the shell must keep its one outlet. Write a large screen in several calls, a section or slot each (a long call can be cut off before it is sent): a skeleton of empty sections first, then each one with add or set; a card repeated in rows or screens is one row template or one ui_composed_write part, not a copy each time. Links to data (<-records, $row): ui_guide topic links. Pass expectedRevision, the app's. Returns { app, screen, revision, warnings, added: [{ index, path }] }.`,
+            description: `Build time: change the nodes of one tree of an app: a screen (screen: its name) or the app node (screen: "app": its layout, toasts and on; an app is its screens, so a header or menu goes in each screen), with up to ${MAX_OPERATIONS_PER_WRITE} add, set, remove, merge and move operations on paths that start with root. They apply in order to a copy, and later ones see the paths earlier ones made. add puts a node into the children of the node at path and returns its path; move keeps the key and subtree of an entry ({ op: "move", path, before | after } reorders it, with to it moves into another map). A set through a missing parent fails: write the parent first or use merge. The app is then checked as a whole with every part it uses and written as one change, or not at all; the shell must keep its one outlet. Write a large screen in several calls, a section or slot each (a long call can be cut off before it is sent): a skeleton of empty sections first, then each one with add or set; a card repeated in rows or screens is one row template or one ui_composed_write part, not a copy each time. Children may be given as a list, [{ "@key", component, ... }], to keep their order: a map's keys can be reordered on the way. Links to data (<-records, $row): ui_guide topic links. Pass expectedRevision, the app's. Returns { app, screen, revision, warnings, added: [{ index, path }], order?: [{ path, keys }] }: order lists the children of each map the write changed, in their stored order.`,
             inputSchema: NODES_WRITE.schema,
             annotations: WRITES,
             run: async (args) => {
@@ -245,7 +245,7 @@ export function createNodeTools(useCases: Pick<UiBuilderUseCases, 'writeNodes' |
                     operations.push(converted);
                 }
                 const result = await writeNodes.execute({ app, target, expectedRevision, operations });
-                if (result.kind === 'written') return succeed({ app, screen, revision: result.revision, warnings: withGuides(result.warnings), added: result.added });
+                if (result.kind === 'written') return succeed({ app, screen, revision: result.revision, warnings: withGuides(result.warnings), added: result.added, ...(result.order.length > 0 && { order: result.order }) });
                 return sharedOutcome(result, app, screen);
             }
         },

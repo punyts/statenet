@@ -97,13 +97,22 @@ function reportBody(name: string, report: ThemeReport): Record<string, unknown> 
         revision: report.revision,
         warnings: withGuides(report.warnings),
         ...(report.moreApps > 0 && { moreApps: report.moreApps }),
-        contrast: report.contrast,
+        contrast: contrastSummary(report.contrast),
         reaches: report.reaches
     };
 }
 
+/**
+ * The contrast of a theme as a result carries it: the count of pairs checked, the modes, and only the pairs that do
+ * not pass AA. The whole table ran to thousands of characters a call, nearly all of them passing pairs
+ */
+function contrastSummary(pairs: ThemeReport['contrast']): Record<string, unknown> {
+    const failing = pairs.filter((pair) => !('passesAA' in pair) || pair.passesAA !== true);
+    return { checked: pairs.length, modes: [...new Set(pairs.map((pair) => pair.mode))], failing };
+}
+
 const REPORT_TEXT =
-    'contrast: the WCAG ratio of each text token on its surface in each mode ({ mode, text, surface, ratio, passesAA }, AA being 4.5; ratio "unresolved" when a side is not an opaque colour); reaches: for each written token, the components whose own tokens (ui_component_get) refer to it, directly or through a semantic token; a token component styles read directly, such as color.text.base, lists none; warnings: the apps that use the theme and now have errors, by name';
+    'contrast: { checked, modes, failing }: the count of text tokens checked on their surfaces in each mode, and those under WCAG AA 4.5 ({ mode, text, surface, ratio, passesAA }; ratio "unresolved" when a side is not an opaque colour); reaches: for each written token, the components whose own tokens (ui_component_get) refer to it, directly or through a semantic token; a token component styles read directly, such as color.text.base, lists none; warnings: the apps that use the theme and now have errors, by name';
 
 /** `ui_theme_create` and `ui_theme_write`, when the server has parts */
 export function createThemeTools(useCases: Pick<UiBuilderUseCases, 'createTheme' | 'writeTheme'>, presets: readonly ThemePresetSummary[] = []): readonly UiToolDefinition[] {
@@ -140,6 +149,9 @@ export function createThemeTools(useCases: Pick<UiBuilderUseCases, 'createTheme'
                     case 'duplicate-name':
                         return fail('duplicate-name', `A theme named "${name}" already exists; pick another name or change it with ui_theme_write`, { argument: 'name' });
                     case 'not-found':
+                        if (from !== undefined && presetNames.includes(from)) {
+                            return fail('not-found', `No theme of yours is named "${from}"; "${from}" is a preset: give it as preset, not from`, { argument: 'from', preset: from });
+                        }
                         return fail('not-found', `No theme named "${from}"${result.nearest.length > 0 ? `; nearest: ${result.nearest.join(', ')}` : '; ui_list lists the themes'}`, {
                             argument: 'from',
                             nearest: result.nearest

@@ -248,6 +248,26 @@ export function documentPath(path: string): string {
     return path.startsWith('$.') ? path.slice(2) : path;
 }
 
+/**
+ * A path into a stored app part from any of the forms the tools show: the stored form ("screens.home.root.children.x")
+ * as it is, and the run-time form ("$.screens.home.children.x"), which has no root segment, with root put back
+ */
+export function storedAppPath(path: string): string {
+    const plain = documentPath(path);
+    return plain.replace(/^screens\.([^.]+)\.(?!(?:root|title|params|locales|keep)(?:\.|$))/, 'screens.$1.root.');
+}
+
+/**
+ * A run-time node path ("screens.home.children.x") from any of the forms the tools show: the stored form
+ * ("screens.home.root.children.x") loses its root segment, and a tree path ("root.children.x") is placed under
+ * `screen` (or the app node without one)
+ */
+export function runtimeNodePath(path: string, screen: string | undefined): string {
+    const plain = documentPath(path);
+    if (plain === 'root' || plain.startsWith('root.')) return (screen === undefined ? 'app' : `screens.${screen}`) + plain.slice('root'.length);
+    return plain.replace(/^screens\.([^.]+)\.root(?=\.|$)/, 'screens.$1');
+}
+
 /** A state path from a path given either way: "app.children.main" becomes "$.app.children.main" */
 export function statePath(path: string): string {
     if (path === '') return '$';

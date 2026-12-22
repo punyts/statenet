@@ -48,7 +48,9 @@ export function treePath(text: string, target: TreeTarget): string | undefined {
     if (segments[0] === TREE_ROOT) return plain;
     const anchor = target.kind === 'app' ? ['app'] : ['screens', target.screen];
     if (anchor.some((segment, index) => segments[index] !== segment)) return undefined;
-    return [TREE_ROOT, ...segments.slice(anchor.length)].join('.');
+    // The stored form of a screen holds its tree under root: "screens.home.root.children.x" is "root.children.x"
+    const rest = target.kind === 'screen' && segments[anchor.length] === TREE_ROOT ? segments.slice(anchor.length + 1) : segments.slice(anchor.length);
+    return [TREE_ROOT, ...rest].join('.');
 }
 
 /** An error's state path in the tree's run-time form: `$.root.children.x` of a screen is `$.screens.home.children.x` */

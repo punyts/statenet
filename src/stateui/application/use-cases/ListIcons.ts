@@ -37,11 +37,11 @@ function clampLimit(limit: number | undefined): number {
     return Math.min(Math.max(Math.trunc(limit), 1), MAX_ICON_LIST_LIMIT);
 }
 
-/** True when every word of `query` is in the name, a tag or the category */
+/** True when no words are asked for, or any word of `query` is in the name, a tag or the category (as the icons org's search matches) */
 function matchesWords(icon: IconMatch, query: string | undefined): boolean {
     const words = (query ?? '').toLowerCase().split(/\s+/).filter((word) => word !== '');
     const text = [icon.name, icon.category, ...icon.tags].join(' ').toLowerCase();
-    return words.every((word) => text.includes(word));
+    return words.length === 0 || words.some((word) => text.includes(word) || (word.length > 3 && word.endsWith('s') && text.includes(word.slice(0, -1))));
 }
 
 function strings(value: unknown): string[] {

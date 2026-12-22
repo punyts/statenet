@@ -43,6 +43,12 @@ function isRecord(value: unknown): value is JsonRecord {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+/** The pairs of text and surface under AA a theme write reports (`ui_theme_write`'s contrast.failing) */
+function failingPairs(contrast: unknown): unknown[] {
+    const failing = isRecord(contrast) ? contrast['failing'] : undefined;
+    return Array.isArray(failing) ? failing : [];
+}
+
 /** What the view routes need of the server */
 export interface ViewRouteContext {
     readonly toolsOf: (services: StateUiServices) => readonly UiToolDefinition[];
@@ -488,7 +494,7 @@ export function viewRoutes(context: ViewRouteContext) {
                 if (!themes.includes(name)) throw new Refused(404, 'The app does not use that theme.');
                 if (operations.length === 0) throw new Refused(400, 'Send the operations to make.');
                 const written = await call(place.services, 'ui_theme_write', { theme: name, expectedRevision: typeof body['revision'] === 'number' ? body['revision'] : undefined, operations });
-                return { revision: written['revision'], contrast: written['contrast'] ?? [], warnings: written['warnings'] ?? [] };
+                return { revision: written['revision'], contrast: failingPairs(written['contrast']), warnings: written['warnings'] ?? [] };
             }
             case 'facet': {
                 // Any theme of the workspace, which the Theme view manages, used by this app or not. A facet of the theme
@@ -508,7 +514,7 @@ export function viewRoutes(context: ViewRouteContext) {
                 // A facet named takes the kind's values: the theme's own tokens of that kind, which would win over it, go
                 const operations = facet === '' ? [{ op: 'remove-facet', facet: kind }] : [{ op: 'set-facet', facet: kind, name: facet }, ...ownTokenRemovals(current.body as unknown as FacetedTheme, kind)];
                 const written = await call(place.services, 'ui_theme_write', { theme: name, expectedRevision: typeof body['revision'] === 'number' ? body['revision'] : undefined, operations });
-                return { theme: name, revision: written['revision'], contrast: written['contrast'] ?? [], warnings: written['warnings'] ?? [] };
+                return { theme: name, revision: written['revision'], contrast: failingPairs(written['contrast']), warnings: written['warnings'] ?? [] };
             }
             case 'delete': {
                 // A workspace theme no app uses, this one or another, goes from the workspace

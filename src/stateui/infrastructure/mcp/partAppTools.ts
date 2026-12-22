@@ -1,6 +1,6 @@
 import type { UiBuilderUseCases } from '../../config/createUiBuilder.js';
 import type { MissingPart, TreeChoice } from '../../application/partAppCheck.js';
-import type { CreatePartApp, CreatePartAppResult } from '../../application/use-cases/CreateApp.js';
+import type { CreatePartApp, CreatePartAppResult, ScreenPlaceholder } from '../../application/use-cases/CreateApp.js';
 import type { ScreenEntry } from '../../application/use-cases/ConfigureApp.js';
 import type { CreateScreenResult } from '../../application/use-cases/CreateScreen.js';
 import { PART_KIND_WORDS } from '../../domain/partReferences.js';
@@ -12,7 +12,7 @@ import type { ToolOutcome, UiToolDefinition } from './toolKit.js';
 
 /** What the descriptions of the app and screen tools teach about `uses` */
 export const USES_TEXT =
-    'uses: { themes: ["theme-name", ...] (the first is the default; a person can switch between them), data: { name: { dataset: "dataset-name" } or { model: "model-name", scope: "person" } } (each $.data.name the app reads, bound to an owner dataset, or a dataset of that model each person gets their own copy of), logic: { "module-name": { params: { ... } } } (owner logic modules, each with values for the params it declares; every data name a module needs must be bound under data), external: { alias: { app: "<app id>", path: "$.data.notes" } } (another app the logic reads: the state the person has in that app, under path, shown read only at $.external.alias; the logic runs on its changes, and nothing of it is stored), or external: { alias: { owner: "<workspace id>", dataset: "dataset-name" } } (a dataset another owner shared with this workspace: its records, a record map, read only at $.external.alias while the share holds; only datasets the server says were shared can be read) }';
+    'uses: { themes: ["theme-name", ...] (the first is the default; a person can switch between them), data: { name: { dataset: "dataset-name" } or { model: "model-name", scope: "person" } } (each $.data.name the app reads, bound to an owner dataset, or a dataset of that model each person gets their own copy of), logic: { "module-name": { params: { ... } } } (owner logic modules, each with values for the params it declares; every data name a module needs must be bound under data), external: another app or a shared dataset the logic reads (topic parts) }';
 
 /** What the descriptions teach about a node tree or a pattern */
 const TREE_TEXT =
@@ -40,7 +40,12 @@ export const PART_APP_FIELDS = {
     },
     logic: { type: 'object', description: 'uses.logic, each owner logic module by name with { params: { ... } }' },
     app: APP_ARGUMENT,
-    home: HOME_ARGUMENT
+    home: HOME_ARGUMENT,
+    screens: {
+        type: 'json',
+        schema: { type: 'array', items: { type: 'object', properties: { name: { type: 'string' }, title: { type: 'string' }, params: { type: 'object' } }, required: ['name'] }, maxItems: 50 },
+        description: 'The other screens of the plan as placeholders, each { name, title?, params? } with a bare panel root, so a menu or link can navigate to them now; ui_screen_create fills each one (pattern or root)'
+    }
 } as const;
 
 const CONFIGURE = defineInput({
@@ -158,6 +163,7 @@ export interface PartAppCreateArguments {
     readonly logic?: JsonObject;
     readonly app?: JsonObject;
     readonly home?: JsonObject;
+    readonly screens?: unknown;
 }
 
 /** `ui_app_create`: an app of parts */
@@ -169,6 +175,10 @@ export async function runPartAppCreate(createPartApp: CreatePartApp, args: PartA
     if (args.app !== undefined && Object.hasOwn(args.app, 'component') && args.app['component'] !== 'app') {
         return fail('invalid-argument', "app holds the app node's properties; its component is always 'app'", { argument: 'app.component' });
     }
+    const screens = args.screens;
+    if (screens !== undefined && !(Array.isArray(screens) && screens.every(isPlaceholderEntry))) {
+        return fail('invalid-argument', 'screens must be a list of { name, title?, params? }', { argument: 'screens' });
+    }
     const home = args.home === undefined ? undefined : treeChoice(args.home, 'home');
     if (home !== undefined && 'isError' in home) return home;
     const result = await createPartApp.execute({
@@ -178,12 +188,19 @@ export async function runPartAppCreate(createPartApp: CreatePartApp, args: PartA
         ...(args.title !== undefined && { title: args.title }),
         ...(themes !== undefined && { themes: themes as string[] }),
         ...(args.data !== undefined && { data: args.data }),
-        ...(args.logic !== undefined && { logic: args.logic })
+        ...(args.logic !== undefined && { logic: args.logic }),
+        ...(screens !== undefined && { screens: screens as ScreenPlaceholder[] })
     });
     if (result.kind === 'created') {
         return succeed({ name: result.name, id: result.id, revision: result.revision, start: 'home', slots: result.slots, warnings: withGuides(result.warnings) });
     }
     return sharedOutcome(result, 'home', 'created');
+}
+
+function isPlaceholderEntry(value: unknown): boolean {
+    if (!isScreenEntry(value)) return false;
+    const params = (value as unknown as Record<string, unknown>)['params'];
+    return params === undefined || (typeof params === 'object' && params !== null && !Array.isArray(params));
 }
 
 function isScreenEntry(value: unknown): value is ScreenEntry {
@@ -239,7 +256,7 @@ export function createPartAppTools(useCases: Pick<UiBuilderUseCases, 'configureA
         {
             name: 'ui_screen_create',
             description:
-                'Build time: add a screen to an app (the first of an app with none becomes its start): a title, typed params and a root, either a node tree (root) or a library screen pattern from ui_patterns_search (pattern, with patternParams for its params; a field, fields or codes param left out takes the fields or codes of the model its dataset param binds in uses.data, any other its default), copied once as ordinary nodes. The screen is the whole view while the app shows it (the app\'s layout places it), so it places its own header and menu: a navigate command names the screen as its target and passes the params as its value. Adding a screen writes the app: expectedRevision is the app\'s, and the result has the app\'s new revision. The app is checked as a whole first. Returns { app, name, revision, slots, warnings }: slots are the places of the pattern to fill, each { name, path, description } with the node path for ui_nodes_write (none for a root).',
+                'Build time: add a screen to an app (the first of an app with none becomes its start), or fill a placeholder screen ui_app_create made (it keeps its title and params unless given): a title, typed params and a root, either a node tree (root) or a library screen pattern from ui_patterns_search (pattern, with patternParams for its params; a field, fields or codes param left out takes the fields or codes of the model its dataset param binds in uses.data, any other its default), copied once as ordinary nodes. The screen is the whole view while the app shows it (the app\'s layout places it), so it places its own header and menu: a navigate command names the screen as its target and passes the params as its value. Adding a screen writes the app: expectedRevision is the app\'s, and the result has the app\'s new revision. The app is checked as a whole first. Returns { app, name, revision, slots, warnings, patterns? }: slots are the places of the pattern to fill, each { name, path, description } with the node path for ui_nodes_write (none for a root); patterns, for a root with at most one child, names screen patterns that match the screen and could build it at once.',
             inputSchema: SCREEN.schema,
             annotations: WRITES,
             run: async (args) => {
@@ -263,7 +280,7 @@ export function createPartAppTools(useCases: Pick<UiBuilderUseCases, 'configureA
                     ...(title !== undefined && { title }),
                     ...(params !== undefined && { params })
                 });
-                if (result.kind === 'created') return succeed({ app, name, revision: result.revision, slots: result.slots, warnings: withGuides(result.warnings) });
+                if (result.kind === 'created') return succeed({ app, name, revision: result.revision, slots: result.slots, warnings: withGuides(result.warnings), ...(result.patterns.length > 0 && { patterns: result.patterns }) });
                 return sharedOutcome(result, pattern !== undefined ? 'pattern' : 'root', 'created');
             }
         }

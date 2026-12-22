@@ -2,7 +2,7 @@ import type { UiBuilderUseCases } from '../../config/createUiBuilder.js';
 import { PART_KINDS } from '../../domain/partName.js';
 import type { PartKind } from '../../domain/partName.js';
 import type { LiveViews } from '../preview/LiveViews.js';
-import { DESTROYS, READ_ONLY, defineInput, documentPath, fail, succeed } from './toolKit.js';
+import { DESTROYS, READ_ONLY, defineInput, documentPath, fail, storedAppPath, succeed } from './toolKit.js';
 import type { ToolOutcome, UiToolDefinition } from './toolKit.js';
 
 /** The kinds the generic tools take: the part kinds and the screens of an app */
@@ -119,7 +119,7 @@ export function createPartTools(
                 const target = screenApp(kind, parsed.value.app);
                 if (target.error !== undefined) return target.error;
                 const options = {
-                    ...(path !== undefined && { path: documentPath(path) }),
+                    ...(path !== undefined && { path: kind === 'apps' && resolved !== true ? storedAppPath(path) : documentPath(path) }),
                     ...(depth !== undefined && { depth }),
                     ...(resolved !== undefined && { resolved })
                 };
