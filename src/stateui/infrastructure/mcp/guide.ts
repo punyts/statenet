@@ -176,6 +176,14 @@ const SCENE3D_BEHAVIOR = [
     '- Check a scene with ui_screenshot of its path: it waits until the scene, its models and textures are drawn and its transitions have arrived (a playing animate or clip does not hold it back).'
 ].join('\n');
 
+/** The game loop of a drawing (docs/design/stateui-game-2d.md): play, body, velocity, contact, keys, and trying a game */
+const DRAWING_PLAY = [
+    '- A drawing game: play { running, gravity } on the drawing (gravity [0, 2 x the viewBox height] down by default, in drawing units per second squared; y grows down). While running is true, each rect, circle, ellipse, polygon, polyline, path, drawText, drawImage, drawGroup or drawRepeat copy with a body moves itself 60 times a second by its velocity ([x, y] per second, y down), the keys held on body.control ({ "ArrowLeft": [-120, 0] }) and gravity when body.falls. body.solid makes it collide with the solids of the same parent as its box, or as a circle for a circle scaled evenly; body.onContact is stop (default), bounce or pass. bounds ({ x, y, width, height }) keeps it inside a box: give the ball and paddle the play field. Walls are solid bodies with no velocity.',
+    '- The game moves a shape by its x and y and writes them back; give a body x and y, never cx or cy. State is written only when bodies meet (x, y and velocity), when one comes to rest and when running turns false; never per frame. Each body that met raises contact { key, with, repeat, side }: with is the other shape key, a copy record key (repeat names its drawRepeat) or bounds; side is left, right, top or bottom. on.contact on the shape (on the row for a copy, with $row at its record) scores, removes a record (a brick) or ends the game; it is written to $.raised.<path without $.>.contact for a rule. A set of velocity, x or y while the game runs is taken up: serve with set velocity [80, -120] on key Space.',
+    '- keys on the drawing (arrows, Space, Enter, Escape, a-z, 0-9) makes the focused drawing raise key { key } for a listed key; the keys of a control are taken while the game runs. A copy that moves needs "<-x" and "<-y" linked to $row fields (and "<-velocity" to keep its speed); without them the copy is no body (SUI-RUN-DRAW). Bricks that never move need no links.',
+    '- Try a game with ui_interact: focus the drawing, then key with value ArrowRight and hold in ms (at most 5000); the call waits for the bodies to rest and lists in moving the drawings still moving. ui_state_get reads where they stopped.'
+].join('\n');
+
 /** The game loop of a scene3d (docs/design/stateui-game-loop.md): play, body, velocity, contact, and trying a game */
 const SCENE3D_PLAY = [
     '- A scene3d game: play { running, gravity } on the scene (gravity [0, -9.8, 0] by default). While running is true, each mesh, group3d, model or repeat3d copy with a body moves itself 60 times a second by its velocity ([x, y, z] per second, a node property beside position), the keys held on body.control ({ "ArrowLeft": [-6, 0, 0] }, scene keys only) and gravity when body.falls. body.solid makes it collide with the solids of the same parent as its box, or as a sphere for a sphere mesh scaled evenly; body.onContact is stop (default), bounce or pass. bounds ({ x, z, width, depth }) keeps it on a board. Walls and floors are solid bodies with no velocity.',
@@ -337,6 +345,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = Object.freeze([
     { name: 'files', when: 'you read an uploaded file or bind a node to one', text: fixed(FILES), alwaysOn: false },
     { name: 'drawing', when: 'a drawing and its shapes', text: fixed(DRAWING), alwaysOn: false },
     { name: 'drawing-shapes', when: 'a diagram shape', text: fixed(DRAWING_SHAPES), alwaysOn: false },
+    { name: 'drawing-play', when: 'a real-time game in a drawing (play, body, contact)', text: fixed(DRAWING_PLAY), alwaysOn: false },
     { name: 'paint-field', when: 'a paintField (a painted signature or sketch)', text: fixed(PAINT_FIELD), alwaysOn: false },
     { name: 'scene3d', when: 'a scene3d, its node values and its camera', text: fixed(SCENE3D), alwaysOn: false },
     { name: 'scene3d-models', when: 'a 3D model file, a repeat3d or a GLB export', text: fixed(SCENE3D_MODELS), alwaysOn: false },

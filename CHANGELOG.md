@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **The guide topic `drawing-play`.** How a drawing game runs: `play`, bodies, copies, contacts, keys and trying
+  it with `ui_interact`; the instructions point to it. Tests: stateui-mcp's `src/infrastructure/mcp/instructions.test.ts`
+  and `test/toolSet.test.ts`.
 - **The Screens board's settings, and the rail's layers in a menu on a short window.** The Screens view's rail has a
   "..." at its top for the board's settings: Screens in a row (a slider, 1 to `SCREEN_COLUMNS_MOST`, 10) and the zoom
   below which the screens show only their names (a slider, 10% to 80%, 40% at first; a choice holds as it is, not
