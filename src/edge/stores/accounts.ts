@@ -68,7 +68,7 @@ export function sessionKeyOf(token: string): string {
     return createHash('sha256').update(token).digest('base64url');
 }
 
-/** The people who sign in (`app_user`, `identity`) */
+/** The people who sign in (their `account` and `identities` records) */
 export interface AccountStore {
     user(id: string): Promise<User | undefined>;
     users(ids: readonly string[]): Promise<Map<string, User>>;

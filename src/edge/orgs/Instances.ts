@@ -8,7 +8,7 @@ import { atLeast, OrgError, type OrgStore } from '../stores/orgs.js';
 import { type EdgeStores } from '../stores/index.js';
 
 /** The stores the instances of org apps read through */
-export type InstanceStores = Pick<EdgeStores, 'heads' | 'directory' | 'apps'>;
+export type InstanceStores = Pick<EdgeStores, 'heads' | 'directory' | 'apps' | 'orgs' | 'accounts'>;
 
 /** One member's instance of an org app, as the list of who uses it shows it */
 export interface InstanceSummary {
@@ -45,7 +45,11 @@ export class AppInstances {
     /** The members who have an instance of the app, the most recently used first */
     async list(actorId: string, orgId: string, workspaceId: string, appId: string): Promise<InstanceSummary[]> {
         if (!allows(await this.access.permission(actorId, workspaceId, appId), 'manage')) throw new OrgError(403, 'Only people who manage the app can see who uses it.');
-        return (await this.stores.heads.users(workspaceId, appId, orgId)).map((row) => ({ userId: row.userId, name: row.name, updatedAt: row.updatedAt.toISOString() }));
+        // Only the org's members, named from their accounts
+        const rows = await this.stores.heads.users(workspaceId, appId);
+        const members = new Set((await Promise.all(rows.map(async (row) => ((await this.stores.orgs.role(orgId, row.userId)) === undefined ? undefined : row.userId)))).filter((id) => id !== undefined));
+        const people = await this.stores.accounts.users([...members]);
+        return rows.filter((row) => members.has(row.userId)).map((row) => ({ userId: row.userId, name: people.get(row.userId)?.name ?? '', updatedAt: row.updatedAt.toISOString() }));
     }
 
     /** One member's instance of the app, read only, for an org admin or owner; written to the audit log */

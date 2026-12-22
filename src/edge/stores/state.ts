@@ -28,8 +28,8 @@ export interface StateHeadStore {
     heads(workspaceId: string, prefixes: readonly string[]): Promise<StateHead[]>;
     /** The heads under an address prefix, without test runs', the latest saved first */
     recent(workspaceId: string, prefix: string): Promise<StateHead[]>;
-    /** The org's members with their own state of an app in its workspace, the latest saved first */
-    users(workspaceId: string, appId: string, orgId: string): Promise<Array<{ readonly userId: string; readonly name: string; readonly updatedAt: Date }>>;
+    /** The people with their own state of an app in a workspace, the latest saved first */
+    users(workspaceId: string, appId: string): Promise<Array<{ readonly userId: string; readonly updatedAt: Date }>>;
     /** A namespace's value and last save, read together; `undefined` when it has none */
     read(workspaceId: string, address: string): Promise<{ readonly updatedAt: Date; readonly value: Record<string, unknown> } | undefined>;
     /** Lets go at once of what a node orders, for the next server on the database */

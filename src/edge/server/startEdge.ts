@@ -24,6 +24,9 @@ import { type Grant, GRANT_RIGHTS, type GrantRight } from '../stores/sharing.js'
 import { isLanguage, isMode, isMotion, isPersonaName, isSettingsAddress, languageOf, lookOf as lookOfSettings, type Language, NO_SETTINGS, personaEditChange, personSettingsModel, personaEditOf, SETTING_KEYS, settingsInUse } from '../person/settings.js';
 import type { PersonSettings, SettingsChange, SettingsSet } from '../person/settings.js';
 import { PersonSettingsNamespaces, PersonSettingsStore, SettingsRefused } from '../person/PersonSettingsNamespaces.js';
+import { EdgeNamespaces, StateEdgeRecords } from '../records/StateEdgeRecords.js';
+import { ownerOfEdgeAddress } from '../records/lookups.js';
+import type { ServerNamespaces } from '../../node/StatenetNode.js';
 import { msSince, routeOf } from '../http/reporting.js';
 import { ClaudeModel } from '../agent/AgentModel.js';
 import type { AgentModel } from '../agent/AgentModel.js';
@@ -555,7 +558,19 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     if (options.connectionGuard !== undefined && (options.connectionGuard.allowHttp === true || options.connectionGuard.allowPrivate === true) && !LOOPBACK.has(options.host.toLowerCase()))
         throw new Error('Calls to http or private addresses are only allowed on a loopback host');
     const connectionGuard = options.connectionGuard ?? {};
+    /** The numbers owners go by in addresses, grants and keys (docs/design/statenet-network.md, "`$` is the owner") */
+    const owners = new OwnerNumbers(backend.owners);
+    await owners.load();
+    /** The authority of a namespace this server orders, once the node is started below */
+    let nodeAuthority: ((address: string) => Promise<Authority | undefined>) | undefined;
+    /**
+     * The edge's records (docs/design/edge-state.md): every owner's in its own state namespace, `<owner>/edge`, changed
+     * through the authority the node orders and found by the lookups the aggregate keeps
+     */
+    const records = new StateEdgeRecords(backend.records, owners, (address) => (nodeAuthority === undefined ? Promise.reject(new Error('The statenet node is not started yet')) : nodeAuthority(address)));
     const stores = backend.stores({
+        records,
+        numbers: owners,
         ...(box !== undefined && { box }),
         connectionGuard,
         ...(options.resolveTxt !== undefined && { resolveTxt: options.resolveTxt }),
@@ -577,9 +592,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         return org === undefined || (await policies.get(org.id)).connections;
     }
     /** Each owner's signing key and the grants of state (docs/design/statenet-relays.md, S4); grants need the server's key */
-    /** The numbers owners go by in addresses, grants and keys (docs/design/statenet-network.md, "`$` is the owner") */
-    const owners = new OwnerNumbers(backend.owners);
-    await owners.load();
     const stateGrants = keys.available ? new StateGrants(stores, keys, policies, owners) : undefined;
     const instances = new AppInstances(stores, orgs, access, stateGrants, owners);
     /** Semantic search: apps, parts, earlier chats and records by meaning, when the backend has an embedder */
@@ -657,6 +669,14 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
      * through the aggregate in the person's own workspace (its id is the person's)
      */
     const settingsNamespaces: PersonSettingsNamespaces = new PersonSettingsNamespaces(async (address): Promise<EpochStorage> => stateWriter.forWorkspace(await owners.idOfName(address.split('/')[0] ?? '')), personSettingsModel(options.systemSeed));
+    /** The owners' edge records, `<owner>/edge`: hosted by the server itself and saved through the aggregate in the owner's workspace */
+    const edgeNamespaces = new EdgeNamespaces(async (address): Promise<EpochStorage> => stateWriter.forWorkspace(await owners.idOfName(ownerOfEdgeAddress(address))));
+    /** The namespaces the server hosts itself: people's settings and the owners' edge records */
+    const ownNamespaces: ServerNamespaces = {
+        holds: (address) => settingsNamespaces.holds(address) || edgeNamespaces.holds(address),
+        hosted: (address, epoch) => (edgeNamespaces.holds(address) ? edgeNamespaces.hosted(address, epoch) : settingsNamespaces.hosted(address, epoch)),
+        release: (address) => (edgeNamespaces.holds(address) ? edgeNamespaces.release(address) : settingsNamespaces.release(address))
+    };
     /** This server's node of the statenet, when it is one of several on the database */
     const statenet =
         options.statenet === undefined || box === undefined
@@ -673,7 +693,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                   namespaces: namespaceWorkspaces,
                   partChanges,
                   owners,
-                  own: settingsNamespaces,
+                  own: ownNamespaces,
                   options: options.statenet,
                   report: (message, fields) => options.report.info(message, fields)
               });
@@ -721,7 +741,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                       namespaceWorkspaces,
                       owners,
                       undefined,
-                      settingsNamespaces
+                      ownNamespaces
                   ),
                   ownership: backend.node.ownership(),
                   ...(tokenContext !== undefined && { context: tokenContext }),
@@ -736,6 +756,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const ownerNode = statenet === undefined ? (claims as NonNullable<typeof claims>).node : backend.node.patientNode(statenet.mesh.node);
     /** The authority of a namespace this server orders, taken by its owner node; undefined when it cannot be taken */
     const authorityAt = async (address: string): Promise<Authority | undefined> => ((await ownerNode.claim(address)) ? ownerNode.authorityOf(address) : undefined);
+    nodeAuthority = authorityAt;
     const personSettings = new PersonSettingsStore(authorityAt);
     /**
      * The node's write tokens (docs/design/statenet-write-token.md): a device of a signed-in person takes the authority
@@ -929,6 +950,11 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             }
         }
     });
+    // What an earlier storage kept, copied into the records before anything is made of them
+    if (backend.carryOver !== undefined) {
+        const carryOver = backend.carryOver;
+        await exclusive('edge-carry-over', () => carryOver(records));
+    }
     // The server's orgs, made before the pages: the company org holds Magnetic's own pages (docs/design/magnetic-orgs-and-invites.md)
     const serverOrgs = options.serverOrgs === undefined || options.serverOrgs.length === 0 ? [] : await exclusive('server-orgs', () => ensureServerOrgs({ orgs, policies, report: (message, fields) => options.report.info(message, fields) }, options.serverOrgs ?? [], (org) => settings.current.companyOrgName ?? org.slug));
     const pagesWorkspaceId = serverOrgs.find((org) => org.pages === true)?.workspaceId ?? PAGES_WORKSPACE_ID;

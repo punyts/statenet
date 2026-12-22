@@ -17,9 +17,15 @@ import type { EdgeStores } from '../stores/index.js';
 import type { TxtResolver } from '../stores/orgs.js';
 import type { Exclusive } from '../stores/storage.js';
 import type { AppAccess } from '../orgs/AppAccess.js';
+import type { EdgeRecords } from '../records/records.js';
+import type { EdgeRecordStorage } from '../records/StateEdgeRecords.js';
 
 /** What the stores are built with: the server's settings and the few things they call back into the server for */
 export interface EdgeStoreContext {
+    /** The edge's records in the owners' state namespaces (docs/design/edge-state.md) */
+    readonly records: EdgeRecords;
+    /** The numbers owners go by in the statenet, for what answers owners by number */
+    readonly numbers: OwnerNumbers;
     /** Seals the secrets the stores keep for others; absent without the server's secret key */
     readonly box?: SecretBox;
     readonly connectionGuard: GuardOptions;
@@ -102,6 +108,13 @@ export interface EdgeBackend {
     /** Work no two servers on the same storage do at once, by key */
     readonly exclusive: Exclusive;
     readonly owners: OwnerStore;
+    /**
+     * Copies what an earlier storage kept into the edge's records, once, before the server's orgs are made and before it
+     * serves (docs/design/edge-state.md, Decisions); absent when there is nothing to copy
+     */
+    readonly carryOver?: (records: EdgeRecords) => Promise<void>;
+    /** What the edge's records need of the database: stored edge state, lookups and the owner registry */
+    readonly records: EdgeRecordStorage;
     readonly node: EdgeNodeBackend;
     /** One workspace's storage for its services */
     workspaceStorage(workspaceId: string, options: { readonly namespaces: WorkspaceNamespaces; readonly owners: OwnerNumbers; readonly epochOf?: (address: string) => number | undefined }): ServicesStorage;
