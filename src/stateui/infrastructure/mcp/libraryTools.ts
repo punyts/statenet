@@ -7,7 +7,7 @@ import type { TakeLibraryPartResult } from '../../application/use-cases/TakeLibr
 import { PART_KINDS } from '../../domain/partName.js';
 import { isJsonObject } from '../../domain/JsonValue.js';
 import type { JsonObject } from '../../domain/JsonValue.js';
-import { READ_ONLY, WRITES, defineInput, fail, succeed, withGuides } from './toolKit.js';
+import { ARCHETYPE_SEARCH_TEXT, READ_ONLY, WRITES, defineInput, fail, succeed, withGuides } from './toolKit.js';
 import type { ToolOutcome, UiToolDefinition } from './toolKit.js';
 
 const REFERENCE_WRITE = defineInput({
@@ -64,7 +64,7 @@ const PARTS_SEARCH = defineInput({
     need: { type: 'string', required: true, description: 'What the records are for, in plain words ("the people a company deals with", "units of length")' },
     kinds: { type: 'json', schema: { type: 'array', items: { type: 'string', enum: LIBRARY_KINDS } }, description: 'The kinds to search; models, references, lenses and bundles by default, every kind in the library (of datasets only the images org images, unless data is asked for)' },
     library: { type: 'boolean', description: 'true searches the library\'s released parts (any owner may take them with ui_version take) instead of your own' },
-    archetype: { type: 'string', enum: [...ARCHETYPES, ANY_ARCHETYPE], description: 'The archetype of the app you build (ui_app_create archetype): parts of another archetype rank lower and come marked outside: true. Name another archetype to search there first, or any to rank them all alike' },
+    archetype: { type: 'string', enum: [...ARCHETYPES, ANY_ARCHETYPE], description: ARCHETYPE_SEARCH_TEXT },
     limit: { type: 'integer', minimum: 1, maximum: 50, description: 'At most this many hits (10 by default)' }
 });
 
@@ -185,7 +185,7 @@ export function createLibraryTools(useCases: Pick<UiBuilderUseCases, 'writeLibra
         {
             name: 'ui_version',
             description:
-                'Build time: plan or publish a release of a part of any kind, or take a library part (take, from). The version follows what the change does to data written against the last release: a removed or retyped field, a removed code or a changed lens is major; an optional field or a code added minor; words a patch. A first release is 1.0.0 with first: true and no bump; a part derived from a base (base, owner) gets <base version>+<owner>.<n>. Publishing is refused while the part names a model, reference set or dataset the owner lacks (a bundle: any part). Returns { version, hash, bump?, first?, unchanged, changes, previous?, revision, released }. With take: link makes a read-only part that reads the newest library release in the range; copy makes your own part, released as <version>+<owner>.1, and taken again merges the newer release into your edits; what the part needs is linked too, and a bundle takes every part it names (a pack only when free; credit is its attribution, to show where the parts are used). Returns { parts: [{ kind, name, take, from, version, kept? }], version, conflicts, warnings, credit? }.',
+                'Build time: plan or publish a release of a part of any kind, or take a library part (take, from). The bump follows what the change does to data written against the last release: a removed or retyped field, a removed code or a changed lens is major; an added optional field or code minor; words a patch. A first release is 1.0.0 with first: true and no bump; a part derived from a base (base, owner) gets <base version>+<owner>.<n>. Publishing is refused while the part names a model, reference set or dataset the owner lacks (a bundle: any part). Returns { version, hash, bump?, first?, unchanged, changes, previous?, revision, released }. take: link makes a read-only part reading the newest release in the range; copy your own part, released as <version>+<owner>.1, which taken again merges the newer release into your edits. What the part needs is linked too; a bundle takes every part it names (a pack only when free; credit is its attribution, shown where the parts are used). Returns { parts: [{ kind, name, take, from, version, kept? }], version, conflicts, warnings, credit? }.',
             inputSchema: VERSION.schema,
             annotations: WRITES,
             run: async (args) => {

@@ -6,7 +6,7 @@ import type { ToolOutcome } from './toolKit.js';
 
 /** The fields every run-time tool takes to name what it runs on: an app part's instance */
 export const RUN_APP_FIELDS = {
-    app: { type: 'string', required: true, description: 'The app name (ui_list kind "apps"): the tool runs on the instance of the app, never on its definition' }
+    app: { type: 'string', required: true, description: 'The app name (ui_list kind "apps"); the tool acts on its instance, never its definition' }
 } as const;
 
 /** What a run-time tool runs on: the owner's own instance of an app part */

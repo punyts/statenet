@@ -3,20 +3,20 @@ import type { ArchetypeScope } from '@punyts/stateui-app/core';
 import type { UiBuilderUseCases } from '../../config/createUiBuilder.js';
 import { DEFAULT_ICON_LIST_LIMIT, MAX_ICON_LIST_LIMIT } from '../../application/use-cases/ListIcons.js';
 import { DEFAULT_SEARCH_LIMIT, MAX_SEARCH_LIMIT } from '../StateUiComponentCatalog.js';
-import { READ_ONLY, defineInput, fail, succeed } from './toolKit.js';
+import { ARCHETYPE_SEARCH_TEXT, READ_ONLY, defineInput, fail, succeed } from './toolKit.js';
 import type { UiToolDefinition } from './toolKit.js';
 
 const COMPONENTS_SEARCH = defineInput({
     need: { type: 'string', required: true, allowEmpty: true, description: 'What the component is for, in plain words, such as "pick a date range" or "show totals by month"' },
     category: { type: 'string', description: 'Only components of this category (the index in the server instructions lists them)' },
     tier: { type: 'string', description: 'Only components of this tier: root (draws itself), composed (a ready-made tree of other components) or shape (a mark a chart or diagram draws, such as a bar or a node)' },
-    archetype: { type: 'string', enum: [...ARCHETYPES, ANY_ARCHETYPE], description: 'The archetype of the app you build (ui_app_create archetype): components of another archetype rank lower and come marked outside: true. Name another archetype to search there first, or any to rank them all alike' },
+    archetype: { type: 'string', enum: [...ARCHETYPES, ANY_ARCHETYPE], description: ARCHETYPE_SEARCH_TEXT },
     limit: { type: 'integer', minimum: 1, description: `How many results (default ${DEFAULT_SEARCH_LIMIT}, at most ${MAX_SEARCH_LIMIT})` }
 });
 
 const PATTERNS_SEARCH = defineInput({
     need: { type: 'string', required: true, description: 'What the screen is for, in plain words, such as "online store product page" or "sign in"' },
-    archetype: { type: 'string', enum: [...ARCHETYPES, ANY_ARCHETYPE], description: 'The archetype of the app you build (ui_app_create archetype): patterns of another archetype rank lower and come marked outside: true. Name another archetype to search there first, or any to rank them all alike' },
+    archetype: { type: 'string', enum: [...ARCHETYPES, ANY_ARCHETYPE], description: ARCHETYPE_SEARCH_TEXT },
     limit: { type: 'integer', minimum: 1, description: `How many results (default ${DEFAULT_SEARCH_LIMIT}, at most ${MAX_SEARCH_LIMIT})` }
 });
 
@@ -46,7 +46,7 @@ export function createCatalogTools(
         {
             name: 'ui_components_search',
             description:
-                'Find the components for a need, described in plain words ("pick a date range", "step through checkout"), library and owner (ui_composed_write) components, best first (with archetype, its own first and the others marked outside: true): name, category, tier, source (library or owner), summary, the purpose phrases that matched and an example node. Search once per part of your plan; ui_component_get gives the full shape of the one you choose. The result is never empty: weak: true means nothing fitted well, and a need that matches nothing returns the category index and the components of the nearest category. On a server with embeddings, byMeaning: true marks a component found by what the need means rather than by its words.',
+                'Find the components for a need, described in plain words ("pick a date range", "step through checkout"), library and owner (ui_composed_write) components, best first: name, category, tier, source (library or owner), summary, the purpose phrases that matched and an example node. Search once per part of your plan; ui_component_get gives the full shape of the one you choose. The result is never empty: weak: true means nothing fitted well, and a need that matches nothing returns the category index and the components of the nearest category. On a server with embeddings, byMeaning: true marks a component found by what the need means rather than by its words.',
             inputSchema: COMPONENTS_SEARCH.schema,
             annotations: READ_ONLY,
             run: async (args) => {
@@ -69,7 +69,7 @@ export function createCatalogTools(
         {
             name: 'ui_patterns_search',
             description:
-                'Find a ready screen for a need, described in plain words ("online store product page", "sign in"), your own patterns (ui_pattern_write) and the library ones, best first (with archetype, its own first and the others marked outside: true): name, kind, from (the address and version of a library pattern; absent for your own), summary, the purpose phrases that matched, its slots (where your content goes), its params (a title and the dataset paths, with defaults) and the components it uses. Start a screen from the one that fits (ui_app_create home or ui_screen_create pattern), then fill its slots. Shell screens (universal.screen.bottomTabs, feed, homeTiles, threePane, canvasWorkspace, chatFirst, lanes, magazine, controlRoom, splitHero, stepByStep, topNavigation, sideNavigation, marketing) bring the frame of a screen: search by what the app is for and where it is used. The result is never empty: weak: true means nothing fitted well, and a need that matches nothing lists the patterns. On a server with embeddings, byMeaning: true marks a pattern found by what the need means rather than by its words.',
+                'Find a ready screen for a need, described in plain words ("online store product page", "sign in"), your own patterns (ui_pattern_write) and the library ones, best first: name, kind, from (the address and version of a library pattern; absent for your own), summary, the purpose phrases that matched, its slots (where your content goes), its params (a title and the dataset paths, with defaults) and the components it uses. Start a screen from the one that fits (ui_app_create home or ui_screen_create pattern), then fill its slots. Shell screens (universal.screen.bottomTabs, feed, homeTiles, threePane, canvasWorkspace, chatFirst, lanes, magazine, controlRoom, splitHero, stepByStep, topNavigation, sideNavigation, marketing) bring the frame of a screen, its header and menu: search by what the app is for and where it is used. The result is never empty: weak: true means nothing fitted well, and a need that matches nothing lists the patterns. On a server with embeddings, byMeaning: true marks a pattern found by what the need means rather than by its words.',
             inputSchema: PATTERNS_SEARCH.schema,
             annotations: READ_ONLY,
             run: async (args) => {
@@ -87,7 +87,7 @@ export function createCatalogTools(
         {
             name: 'ui_component_get',
             description:
-                'Get what you need to use one component: its properties (type, a description, and default, allowed values, validators and required only where they apply; runtime: true marks a value the component sets while the app runs, kind: "content" a translatable text; appliesWhen gives the values of other properties under which the component reads it, so set it only there; writtenOn names the events the component writes it on, such as the open of a drawer on open and close, which their actions read; written: true a value to link, never to set). Properties set behaviour: wrapping, scrolling (overflow), truncation (truncate) and named widths; tokens set the look, shared and layout settings, slots, events, commands, tokens (the component tokens its look reads: sizes, colours and spacing, with type and default, such as image.fill; set them in a node "theme" to change that node and its subtree), an example node and the languages it ships. A composed component gives its tree and the paths it exposes instead of properties. An unknown name returns the nearest names.',
+                'Get what you need to use one component. Its properties, which set behaviour (wrapping, overflow, truncate, named widths): type, description, and default, allowed values, validators and required where they apply; runtime: true is a value the component sets as the app runs, kind: "content" a translatable text, appliesWhen the values of other properties under which it is read (set it only then), writtenOn the events that write it (a drawer\'s open on open and close), written: true a value to link, never set. Then shared and layout settings, slots, events, commands, tokens (what its look reads: sizes, colours, spacing, with type and default, such as image.fill; set them in a node "theme" for that node and its subtree), an example node and its languages. A composed component gives its tree and the paths it exposes instead of properties. An unknown name returns the nearest names.',
             inputSchema: COMPONENT_GET.schema,
             annotations: READ_ONLY,
             run: (args) => {

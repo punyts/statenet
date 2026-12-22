@@ -13,15 +13,15 @@ const KIND = {
     type: 'string',
     enum: LIST_KINDS,
     required: true,
-    description: 'apps, themes, logic (modules), models, references (reference sets), lenses, data (datasets), components, patterns, icons, bundles, or screens (of the app named by app)'
+    description: 'The kind; logic is modules, references reference sets, data datasets, screens those of app'
 } as const;
-const NAME = { type: 'string', required: true, description: 'The part name (a slug such as "order-form", or dotted such as "common.party.person"), or the screen name with kind "screens"' } as const;
+const NAME = { type: 'string', required: true, description: 'The part name ("order-form", "common.party.person"), or with kind "screens" the screen name' } as const;
 const APP = { type: 'string', description: 'With kind "screens": the app whose screens these are' } as const;
 const EXPECTED = {
     type: 'integer',
     minimum: 1,
     required: true,
-    description: 'The revision you last read (for a screen, its app\'s). When it has changed since, nothing changes and the result says the current revision'
+    description: 'The revision you last read (for a screen, its app\'s); when it has changed, nothing changes and the result gives the current one'
 } as const;
 
 const LIST = defineInput({

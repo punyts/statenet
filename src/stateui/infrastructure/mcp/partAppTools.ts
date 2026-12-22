@@ -29,19 +29,19 @@ export const APP_ARGUMENT = {
 
 export const HOME_ARGUMENT = {
     type: 'object',
-    description: `The root of the first screen, home: ${TREE_TEXT}. An app is its screens, with no frame around them: a shell screen pattern (universal.screen.bottomTabs, feed, homeTiles, threePane, canvasWorkspace, topNavigation, sideNavigation and others) brings a header and a menu, and a header or menu shared by several screens is placed in each (ui_composed_write makes it one composed component). A bare panel when left out`
+    description: `The root of the first screen, home: ${TREE_TEXT}. A shell screen pattern (ui_patterns_search lists them) brings a header and a menu; an app has no frame, so a header or menu shared by screens is placed in each (best one ui_composed_write component). A bare panel when left out`
 } as const;
 
 /** The `ui_app_create` arguments of an app of parts, beside `name` */
 export const PART_APP_FIELDS = {
     title: { type: 'string', description: 'The title' },
     archetype: { type: 'string', enum: [...ARCHETYPES], description: 'What the app is built as: app (screens over data, the default), deck (slides), document (pages to print or export), workbook (a spreadsheet), diagram (a drawing of shapes), game2d (a drawing with play), model3d (a 3D model in a scene) or game3d (a scene with play). It picks the guide (ui_guide <archetype>) and what searches show first' },
-    themes: { type: 'json', schema: { type: 'array', items: { type: 'string' } }, description: 'uses.themes, a list of owner theme names; the first is the default' },
+    themes: { type: 'json', schema: { type: 'array', items: { type: 'string' } }, description: 'uses.themes, owner theme names; the first is the default, and a person can switch between them' },
     data: {
         type: 'object',
-        description: 'uses.data, each $.data name bound to { dataset: "dataset-name" } or { model: "model-name", scope: "person" }'
+        description: 'uses.data: each $.data.name the app reads, bound to an owner dataset { dataset: "dataset-name" }, or { model: "model-name", scope: "person" }, a dataset of that model each person gets their own copy of'
     },
-    logic: { type: 'object', description: 'uses.logic, each owner logic module by name with { params: { ... } }' },
+    logic: { type: 'object', description: 'uses.logic: each owner logic module by name with { params: { ... } }, values for the params it declares; every data name a module needs must be bound under data' },
     app: APP_ARGUMENT,
     home: HOME_ARGUMENT,
     screens: {
@@ -56,7 +56,7 @@ const CONFIGURE = defineInput({
     expectedRevision: { type: 'integer', minimum: 1, required: true, description: 'The app revision you last read; when it has changed since, nothing changes' },
     title: { type: 'string', description: 'The new title' },
     archetype: { type: 'string', enum: [...ARCHETYPES], description: 'What the app is built as (see ui_app_create)' },
-    uses: { type: 'object', description: 'The new uses, whole: it replaces the old one and is checked with every binding and module together' },
+    uses: { type: 'object', description: `The new ${USES_TEXT}, whole: it replaces the old one and is checked with every binding and module together` },
     start: { type: 'string', description: 'The screen the app opens on; it must be one of the app\'s screens' },
     locale: { type: 'string', description: 'The language the app\'s texts are written in, such as "de" or "pt-BR"; an app with none is in "en". One that has translations is refused' },
     ephemeral: {
@@ -222,7 +222,7 @@ export function createPartAppTools(useCases: Pick<UiBuilderUseCases, 'configureA
     return [
         {
             name: 'ui_app_configure',
-            description: `Build time: change an app's title, archetype, uses, start screen, default language, ephemeral paths, or the order and titles of its screens (state shared but never stored, such as a pointer); every other field stays as it is. ${USES_TEXT}. A new uses replaces the old one whole and is checked with every binding and module together: a part that does not exist comes back with the nearest names, an error (such as a module need left unbound) with its part. Returns { name, revision, warnings }.`,
+            description: `Build time: change an app's title, archetype, uses, start screen, default language, ephemeral paths, or the order and titles of its screens (state shared but never stored, such as a pointer); every other field stays as it is. A part that does not exist comes back with the nearest names, an error (such as a module need left unbound) with its part. Returns { name, revision, warnings }.`,
             inputSchema: CONFIGURE.schema,
             annotations: WRITES,
             run: async (args) => {
@@ -263,7 +263,7 @@ export function createPartAppTools(useCases: Pick<UiBuilderUseCases, 'configureA
         {
             name: 'ui_screen_create',
             description:
-                'Build time: add a screen to an app (the first of an app with none becomes its start), or fill a placeholder screen ui_app_create made (it keeps its title and params unless given): a title, typed params and a root, either a node tree (root) or a library screen pattern from ui_patterns_search (pattern, with patternParams for its params; a field, fields or codes param left out takes the fields or codes of the model its dataset param binds in uses.data, any other its default), copied once as ordinary nodes. The screen is the whole view while the app shows it (the app\'s layout places it), so it places its own header and menu: a navigate command names the screen as its target and passes the params as its value. Adding a screen writes the app: expectedRevision is the app\'s, and the result has the app\'s new revision. The app is checked as a whole first. Returns { app, name, revision, slots, warnings, patterns? }: slots are the places of the pattern to fill, each { name, path, description } with the node path for ui_nodes_write (none for a root); patterns, for a root with at most one child, names screen patterns that match the screen and could build it at once.',
+                'Build time: add a screen to an app (the first becomes its start), or fill a placeholder ui_app_create made (keeping its title and params unless given): a title, typed params and a root, a node tree (root) or a screen pattern from ui_patterns_search (pattern, patternParams; a field, fields or codes param left out takes those of the model its dataset param binds in uses.data, any other its default), copied once as ordinary nodes. The screen is the whole view while shown, so it places its own header and menu; a navigate command targets it by name with the params as value. It writes the app: expectedRevision and the returned revision are the app\'s, and the app is checked as a whole first. Returns { app, name, revision, slots, warnings, patterns? }: slots are the places of the pattern to fill, each { name, path, description } with the node path for ui_nodes_write (none for a root); patterns, for a root with at most one child, names screen patterns that match the screen and could build it at once.',
             inputSchema: SCREEN.schema,
             annotations: WRITES,
             run: async (args) => {

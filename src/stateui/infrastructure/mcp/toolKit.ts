@@ -365,3 +365,6 @@ export const DESTROYS: ToolAnnotations = {
     idempotentHint: false,
     openWorldHint: false
 };
+
+/** The archetype argument of the searches, in one place */
+export const ARCHETYPE_SEARCH_TEXT = 'The archetype of the app (topic archetypes): its own results first, the rest marked outside: true; another archetype searches there first, any ranks all alike';

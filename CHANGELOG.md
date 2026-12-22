@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- **The tool list says each thing once.** The working loop and its rules go on `ui_list` only (the server instructions
+  hold them); the archetype, kind, part name and run-target app arguments are shorter; `ui_theme_create` refers to
+  `ui_theme_write` for its result fields, `ui_app_configure` describes `uses` on its argument, and `ui_app_create` on
+  `themes`, `data` and `logic`; `ui_model_write` leaves the field types and validators to their arguments; the theme
+  presets drop their repeated titles and say the shadcn/ui family's shared phrase once (`describePresets`); the longest
+  descriptions are reworded with every fact kept. The local server's tool list went from 95,827 to 89,494 characters.
+  Tests: stateui-mcp `test/toolSet.test.ts`, `test/themePresets.test.ts`.
 - **Searches and the guide follow the archetype.** `ui_app_create` and `ui_app_configure` take `archetype`.
   `ui_components_search`, `ui_patterns_search` and `ui_parts_search` take `archetype`: what fits comes first, the rest
   is marked `outside: true`, and a result whose best hit is outside is weak; `any` ranks them alike. Breaking:

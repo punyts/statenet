@@ -20,7 +20,8 @@ export interface AgentToolDependencies extends WorkspaceToolDependencies {
     readonly viewUrl: (appId: string) => string;
 }
 
-const START_HERE_TOOLS = new Set(['ui_list', 'ui_theme_create', 'ui_app_create', 'ui_components_search']);
+/** The working loop goes on ui_list only: the server instructions hold it too, and four copies cost every prompt */
+const START_HERE_TOOLS = new Set(['ui_list']);
 
 /**
  * Every tool an agent building apps gets: the guide, the workspace's tools and, with a browser, the browser's tools

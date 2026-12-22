@@ -19,7 +19,7 @@ const DATA_ITEMS = {
         required: true,
         enum: ['add', 'set', 'merge', 'remove', 'move'],
         description:
-            'add puts a new record under a generated key (returned in "added"); set replaces a record or one of its fields; merge deep-merges an object into it; remove deletes a record or a field; move reorders a record'
+            'add puts a new record under a generated key (never integer-like; returned in "added"); set replaces a record or one of its fields; merge deep-merges an object into it; remove deletes a record or a field; move reorders a record'
     },
     path: {
         type: 'string',
@@ -128,7 +128,7 @@ export function createDataTools(useCases: Pick<UiBuilderUseCases, 'writeData' | 
         tools.push({
             name: 'ui_data_write',
             description:
-                'Build and run time: add, set, merge, remove or move records of an owner dataset: seed data at build time, corrections while apps run. A missing dataset is created by its first write, which names its model. add gives the record a generated key (never integer-like) and returns it in "added". Paths are below the records: "p1" is a record, "p1.price" one of its fields. Every record the write touches is checked against the dataset\'s model; a record that does not fit refuses the whole write (invalid-records, each error naming its record and field). expectedRevision is optional: running apps change datasets too, so without it the operations apply to the newest records. Every open app bound to the dataset shows the change at once. Returns { dataset, revision, created, added }.',
+                'Build and run time: add, set, merge, remove or move records of an owner dataset: seed data at build time, corrections while apps run. A missing dataset is created by its first write, which names its model. Paths are below the records: "p1" is a record, "p1.price" one of its fields. Every record the write touches is checked against the dataset\'s model; a record that does not fit refuses the whole write (invalid-records, each error naming its record and field). Every open app bound to the dataset shows the change at once. Returns { dataset, revision, created, added }.',
             inputSchema: DATA_WRITE.schema,
             annotations: WRITES,
             run: async (args) => {

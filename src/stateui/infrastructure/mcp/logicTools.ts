@@ -53,17 +53,17 @@ function toOperation(item: LogicItem, index: number): LogicOperation | ToolOutco
 }
 
 const DESCRIPTION = [
-    'Build time: write machines, rules, tables, compute units and effects by name in an app\'s own logic (app) or in a logic module (module), set whole or removed.',
+    'Build time: write machines, rules, tables, computes and effects by name, set whole or removed, in an app\'s own logic (app) or a logic module (module).',
     'Triggers: "when" is a state path ("$.data.bag.{id}.qty"; * and {name} match one segment) or the "result" of a save-data or delete-data command, narrowed by "is", "was" (the value the change replaced, $previous) and "if" (an expression).',
-    'Commands ("do"): set, merge, copy, toggle, increment, reset, save-data, delete-data, pull-data, query, notify, navigate, reject; a rule whose only command is reject is a guard that refuses the change.',
+    'Commands ("do"): set, merge, copy, toggle, increment, reset, save-data, delete-data, pull-data, query, notify, navigate, reject; a rule whose only command is reject is a guard.',
     'Machines: { state, initial, transitions: [{ from?, when, do?, to? }] }. Tables: { inputs, outputs, rows } write values only: an input is a path, or { path | value, values | breaks }; a row gives conditions for those inputs and values for the outputs, the first matching row wins, and every combination needs a row (a last row with no conditions is the default). rows: { from } takes the rows from a data map.',
     'Computes ({ inputs, run, outputs }) and effects ({ request, run, status, ... }) run host functions: topic effects; an effect that calls a server route: topic requests.',
     'Timers: "debounce": ms waits for a path to be quiet; "after": ms on a machine transition with "from" fires that long after the machine entered the state.',
     'call (machines only) asks a server procedure and the machine gets the answer as its "as" result.',
-    'Every unit takes runs: "server" (the default) or "browser": in a Full-mode app a browser unit runs in the person\'s page on their changes, and its writes reach the server as theirs do; outside Full mode every unit runs in the browser. A guard, an effect, a call and any $.server path stay on the server (SUI-LOGIC-RUNS).',
+    'runs: "server" (default) or "browser": in a Full-mode app a browser unit runs in the person\'s page on their changes and writes as they do; outside Full mode every unit runs in the browser. Guards, effects, calls and $.server paths stay on the server (SUI-LOGIC-RUNS).',
     'A module names no node or screen and touches only the data in its needs (SUI-MODULE-NODE, SUI-MODULE-NEEDS); it reads its params as $params.<name>. Create it with needs and params on its first write (no expectedRevision); an app uses it through ui_app_configure.',
     'The app is checked as a whole, the module by the module rules; nothing is written when anything blocks.',
-    'Returns { app | module, revision, created, units: [{ group, kind, name, position, reads, writes, runs }], warnings }: position is the unit\'s place in the run order (a unit runs after the units that write under its trigger path; an app\'s order includes its modules), absent for a guard; runs is "server" or "browser".'
+    'Returns { app | module, revision, created, units: [{ group, kind, name, position, reads, writes, runs }], warnings }: position is the unit\'s place in the run order (a unit runs after the units that write under its trigger path; an app\'s order includes its modules), absent for a guard.'
 ].join(' ');
 
 /** `ui_logic_write`, when the server has parts */

@@ -9,10 +9,37 @@ import type { FacetKind } from '@punyts/stateui-app/core';
 
 const FACET_WORDS = 'palette (palette, color; mode overlays), typography (font, text), spacing (scale, space, size, density), shape (radius, border, focus, icon and component radii), elevation (elevation; mode overlays), motion (motion; motion overlays), material (material: colour, roughness and metalness of 3D surfaces)';
 
+/**
+ * The presets, described once each: a summary that starts with the preset's own title drops it, and a closing phrase
+ * three or more summaries share (the shadcn/ui family's "crisp borders and small radius") is said once for the group
+ */
+function describePresets(presets: readonly ThemePresetSummary[]): string {
+    const summaries = presets.map((preset) => ({ name: preset.name, summary: preset.summary.replace(/^[^:]{1,40}: /, '') }));
+    const tails = new Map<string, number>();
+    for (const { summary } of summaries) {
+        const tail = lastClause(summary);
+        if (tail !== undefined) tails.set(tail, (tails.get(tail) ?? 0) + 1);
+    }
+    const shared = [...tails].filter(([, count]) => count >= 3).map(([tail]) => tail);
+    const own = summaries.map(({ name, summary }) => {
+        const tail = lastClause(summary);
+        const body = tail !== undefined && shared.includes(tail) ? summary.slice(0, -(tail.length + 2)) : summary;
+        return body === '' ? name : `${name} (${body})`;
+    });
+    const groups = shared.map((tail) => `${summaries.filter(({ summary }) => lastClause(summary) === tail).map(({ name }) => name).join(', ')}: ${tail}`);
+    return [own.join('; '), ...groups].join('. ');
+}
+
+/** The text after a summary's last ", ", when it has one */
+function lastClause(summary: string): string | undefined {
+    const at = summary.lastIndexOf(', ');
+    return at < 0 ? undefined : summary.slice(at + 2);
+}
+
 /** The input of ui_theme_create: `preset` is an enum of the theme org's themes, each described, when there are any */
 function themeCreateInput(presets: readonly ThemePresetSummary[]) {
     const names = presets.map((preset) => preset.name);
-    const described = presets.map((preset) => (preset.summary === '' ? preset.name : `${preset.name} (${preset.summary})`)).join('; ');
+    const described = describePresets(presets);
     return defineInput({
         name: { type: 'string', required: true, description: 'The new theme\'s name: a part name, such as "harbor" or "brand.harbor"' },
         from: { type: 'string', description: 'A theme of yours to copy (ui_list kind "themes"), with all its tokens and overlays' },
@@ -46,7 +73,7 @@ const THEME_ITEMS = {
 const THEME_WRITE = defineInput({
     theme: { type: 'string', required: true, description: 'The theme name from ui_list (kind "themes")' },
     expectedRevision: { type: 'integer', minimum: 1, description: 'The theme revision you last read; when it has changed since, nothing is written. Leave it out to create the theme, starting with no tokens' },
-    facet: { type: 'string', enum: [...FACET_KINDS], description: `Creating only: make the theme a facet of this kind, a reusable part other themes name in their facets; it may set only its kind's groups: ${FACET_WORDS}. A facet is never listed in an app's themes` },
+    facet: { type: 'string', enum: [...FACET_KINDS], description: 'Creating only: make the theme a facet of this kind, a reusable part other themes name in their facets; it may set only its kind\'s groups (ui_theme_create facets lists them). A facet is never listed in an app\'s themes' },
     operations: {
         type: 'list',
         required: true,
@@ -112,7 +139,7 @@ function contrastSummary(pairs: ThemeReport['contrast']): Record<string, unknown
 }
 
 const REPORT_TEXT =
-    'contrast: { checked, modes, failing }: the count of text tokens checked on their surfaces in each mode, and those under WCAG AA 4.5 ({ mode, text, surface, ratio, passesAA }; ratio "unresolved" when a side is not an opaque colour); reaches: for each written token, the components whose own tokens (ui_component_get) refer to it, directly or through a semantic token; a token component styles read directly, such as color.text.base, lists none; warnings: the apps that use the theme and now have errors, by name';
+    'contrast { checked, modes, failing }: the count of text tokens checked on their surfaces per mode, and those under WCAG AA 4.5 ({ mode, text, surface, ratio, passesAA }; ratio "unresolved" when a side is not an opaque colour); reaches: per written token, the components whose own tokens (ui_component_get) refer to it, directly or through a semantic token (none for a token styles read directly, such as color.text.base); warnings: the apps using the theme that now have errors';
 
 /** `ui_theme_create` and `ui_theme_write`, when the server has parts */
 export function createThemeTools(useCases: Pick<UiBuilderUseCases, 'createTheme' | 'writeTheme'>, presets: readonly ThemePresetSummary[] = []): readonly UiToolDefinition[] {
@@ -123,7 +150,7 @@ export function createThemeTools(useCases: Pick<UiBuilderUseCases, 'createTheme'
     return [
         {
             name: 'ui_theme_create',
-            description: `Build time: create a theme as a copy of one of yours (from) or of a theme org theme (preset), or mix one from facets by kind (facets); give exactly one. The copy has its own id and starts at revision 1; change it with ui_theme_write, and an app uses it by naming it in its themes. Returns { theme, revision, warnings, contrast, reaches, overlays }: overlays names the overlays the copy already has, with their kind (a preset's dark mode), which ui_theme_write changes rather than adds. ${REPORT_TEXT}.`,
+            description: `Build time: create a theme as a copy of one of yours (from) or of a theme org theme (preset), or mix one from facets by kind (facets); give exactly one. The copy has its own id and starts at revision 1; change it with ui_theme_write, and an app uses it by naming it in its themes. Returns { theme, revision, warnings, contrast, reaches, overlays }: contrast, reaches and warnings as ui_theme_write gives them; overlays names the overlays the copy already has, with their kind (a preset's dark mode), which ui_theme_write changes rather than adds.`,
             inputSchema: THEME_CREATE.schema,
             annotations: CREATES,
             run: async (args) => {
