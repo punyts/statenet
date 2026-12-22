@@ -1,6 +1,7 @@
 export * from './application/IndexedUiPartRepository.js';
 export * from './application/LibraryReleases.js';
 export * from './application/UsageIndex.js';
+export * from './application/archetypeGuides.js';
 export * from './application/catalogTexts.js';
 export * from './application/collectIconNames.js';
 export * from './application/componentView.js';

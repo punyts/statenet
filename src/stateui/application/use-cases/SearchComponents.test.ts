@@ -19,6 +19,22 @@ describe('SearchComponents', () => {
         expect(search).toHaveBeenCalledWith({ need: 'pick a date', limit: 3 }, []);
     });
 
+    it('should rank the components of the archetype first and mark the others outside, leaving none out', async () => {
+        // Arrange
+        const hit = (name: string) => ({ name, category: 'graphics', tier: 'root', summary: name, matched: [], example: { component: name }, source: 'library' as const });
+        const search = vi.fn().mockReturnValue({ results: [hit('scene3d'), hit('slideDeck'), hit('text')], weak: false });
+        const useCase = new SearchComponents({ search, list: () => [] });
+
+        // Act
+        const outcome = await useCase.execute({ need: 'show a picture', archetype: 'deck', limit: 3 });
+
+        // Assert
+        const result = (outcome as { result: ComponentSearchResult }).result;
+        expect(result.results.map((found) => [found.name, found.outside ?? false])).toEqual([['slideDeck', false], ['text', false], ['scene3d', true]]);
+        expect(result.weak).toBe(false);
+        expect(search).toHaveBeenCalledWith({ need: 'show a picture', archetype: 'deck', limit: 20 }, []);
+    });
+
     it('should answer an unknown category or tier with the allowed values', async () => {
         // Arrange
         const useCase = new SearchComponents({

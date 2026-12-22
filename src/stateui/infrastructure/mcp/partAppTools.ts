@@ -1,3 +1,5 @@
+import { ARCHETYPES } from '@punyts/stateui-app/core';
+import type { Archetype } from '@punyts/stateui-app/core';
 import type { UiBuilderUseCases } from '../../config/createUiBuilder.js';
 import type { MissingPart, TreeChoice } from '../../application/partAppCheck.js';
 import type { CreatePartApp, CreatePartAppResult, ScreenPlaceholder } from '../../application/use-cases/CreateApp.js';
@@ -33,6 +35,7 @@ export const HOME_ARGUMENT = {
 /** The `ui_app_create` arguments of an app of parts, beside `name` */
 export const PART_APP_FIELDS = {
     title: { type: 'string', description: 'The title' },
+    archetype: { type: 'string', enum: [...ARCHETYPES], description: 'What the app is built as: app (screens over data, the default), deck (slides), document (pages to print or export), workbook (a spreadsheet), diagram (a drawing of shapes), game2d (a drawing with play), model3d (a 3D model in a scene) or game3d (a scene with play). It picks the guide (ui_guide <archetype>) and what searches show first' },
     themes: { type: 'json', schema: { type: 'array', items: { type: 'string' } }, description: 'uses.themes, a list of owner theme names; the first is the default' },
     data: {
         type: 'object',
@@ -52,6 +55,7 @@ const CONFIGURE = defineInput({
     name: { type: 'string', required: true, description: 'The app name from ui_list (kind "apps")' },
     expectedRevision: { type: 'integer', minimum: 1, required: true, description: 'The app revision you last read; when it has changed since, nothing changes' },
     title: { type: 'string', description: 'The new title' },
+    archetype: { type: 'string', enum: [...ARCHETYPES], description: 'What the app is built as (see ui_app_create)' },
     uses: { type: 'object', description: 'The new uses, whole: it replaces the old one and is checked with every binding and module together' },
     start: { type: 'string', description: 'The screen the app opens on; it must be one of the app\'s screens' },
     locale: { type: 'string', description: 'The language the app\'s texts are written in, such as "de" or "pt-BR"; an app with none is in "en". One that has translations is refused' },
@@ -158,6 +162,7 @@ function sharedOutcome(result: Exclude<CreatePartAppResult | CreateScreenResult,
 export interface PartAppCreateArguments {
     readonly name: string;
     readonly title?: string;
+    readonly archetype?: string;
     readonly themes?: unknown;
     readonly data?: JsonObject;
     readonly logic?: JsonObject;
@@ -186,6 +191,7 @@ export async function runPartAppCreate(createPartApp: CreatePartApp, args: PartA
         ...(home !== undefined && { home }),
         ...(args.app !== undefined && { app: args.app }),
         ...(args.title !== undefined && { title: args.title }),
+        ...(args.archetype !== undefined && { archetype: args.archetype as Archetype }),
         ...(themes !== undefined && { themes: themes as string[] }),
         ...(args.data !== undefined && { data: args.data }),
         ...(args.logic !== undefined && { logic: args.logic }),
@@ -216,13 +222,13 @@ export function createPartAppTools(useCases: Pick<UiBuilderUseCases, 'configureA
     return [
         {
             name: 'ui_app_configure',
-            description: `Build time: change an app's title, uses, start screen, default language, ephemeral paths, or the order and titles of its screens (state shared but never stored, such as a pointer); every other field stays as it is. ${USES_TEXT}. A new uses replaces the old one whole and is checked with every binding and module together: a part that does not exist comes back with the nearest names, an error (such as a module need left unbound) with its part. Returns { name, revision, warnings }.`,
+            description: `Build time: change an app's title, archetype, uses, start screen, default language, ephemeral paths, or the order and titles of its screens (state shared but never stored, such as a pointer); every other field stays as it is. ${USES_TEXT}. A new uses replaces the old one whole and is checked with every binding and module together: a part that does not exist comes back with the nearest names, an error (such as a module need left unbound) with its part. Returns { name, revision, warnings }.`,
             inputSchema: CONFIGURE.schema,
             annotations: WRITES,
             run: async (args) => {
                 const parsed = CONFIGURE.parse(args);
                 if (!parsed.ok) return invalidArgument(parsed);
-                const { name, expectedRevision, title, uses, start, locale, ephemeral, screens } = parsed.value;
+                const { name, expectedRevision, title, archetype, uses, start, locale, ephemeral, screens } = parsed.value;
                 if (ephemeral !== undefined && (!Array.isArray(ephemeral) || !ephemeral.every((item) => typeof item === 'string'))) {
                     return fail('invalid-argument', 'ephemeral is a list of state paths', { argument: 'ephemeral' });
                 }
@@ -235,6 +241,7 @@ export function createPartAppTools(useCases: Pick<UiBuilderUseCases, 'configureA
                     name,
                     expectedRevision,
                     ...(title !== undefined && { title }),
+                    ...(archetype !== undefined && { archetype: archetype as Archetype }),
                     ...(uses !== undefined && { uses }),
                     ...(start !== undefined && { start }),
                     ...(locale !== undefined && { locale })
@@ -243,7 +250,7 @@ export function createPartAppTools(useCases: Pick<UiBuilderUseCases, 'configureA
                     case 'configured':
                         return succeed({ name, revision: result.revision, warnings: withGuides(result.warnings) });
                     case 'nothing-to-change':
-                        return fail('invalid-argument', 'Give title, uses, start, locale, ephemeral or screens', { argument: 'title' });
+                        return fail('invalid-argument', 'Give title, archetype, uses, start, locale, ephemeral or screens', { argument: 'title' });
                     case 'not-found':
                         return sharedOutcome(result, 'name', 'changed');
                     case 'conflict':

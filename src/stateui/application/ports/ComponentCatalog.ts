@@ -1,3 +1,4 @@
+import type { ArchetypeScope } from '@punyts/stateui-app/core';
 import type { JsonObject } from '../../domain/JsonValue.js';
 import type { CatalogMeaning } from './CatalogMeanings.js';
 
@@ -107,6 +108,8 @@ export interface ComponentSearchQuery {
     readonly category?: string;
     /** Only components of this tier; one of the tiers the catalog uses */
     readonly tier?: string;
+    /** What is built: the components of another archetype rank lower; `any` ranks them all alike */
+    readonly archetype?: ArchetypeScope;
     /** How many results; 5 by default, at most 20 */
     readonly limit?: number;
 }
@@ -124,6 +127,8 @@ export interface ComponentSearchHit {
     readonly example: JsonObject;
     /** Where the component comes from: the library, or the owner (`ui_composed_write`) */
     readonly source: 'library' | 'owner';
+    /** True when the component belongs to another archetype than the one searched for */
+    readonly outside?: true;
 }
 
 /**

@@ -1,3 +1,5 @@
+import { ANY_ARCHETYPE, nameFits } from '@punyts/stateui-app/core';
+import { ARCHETYPE_WIDE_LIMIT, limitOf, rankForArchetype } from '../archetypeRanking.js';
 import { InvalidSearchArgumentError } from '../ports/ComponentCatalog.js';
 import type { CatalogMeanings, CatalogText } from '../ports/CatalogMeanings.js';
 import type { PartPatterns } from '../partPatterns.js';
@@ -14,7 +16,8 @@ export type SearchPatternsResult =
 
 /**
  * Pattern parts, the owner's and the library's released ones, ranked for a need in plain words, a library one with its from;
- * never empty (a need with no match lists the patterns of the kind). With `meanings`, a weak keyword result is merged
+ * never empty (a need with no match lists the patterns). With `archetype`, the patterns of another archetype rank lower
+ * and are marked outside. With `meanings`, a weak keyword result is merged
  * with the library ranked by the need's meaning
  */
 export class SearchPatterns {
@@ -24,6 +27,14 @@ export class SearchPatterns {
     ) {}
 
     async execute(query: PatternSearchQuery): Promise<SearchPatternsResult> {
+        const { archetype } = query;
+        if (archetype === undefined || archetype === ANY_ARCHETYPE) return this.search(query);
+        const found = await this.search({ ...query, limit: ARCHETYPE_WIDE_LIMIT });
+        if (found.kind !== 'found') return found;
+        return { kind: 'found', result: rankForArchetype(found.result, (name) => nameFits(archetype, name), limitOf(query.limit)) };
+    }
+
+    private async search(query: PatternSearchQuery): Promise<SearchPatternsResult> {
         const catalog = await this.patterns.catalog();
         try {
             const words = catalog.search(query);

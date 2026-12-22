@@ -1,3 +1,5 @@
+import { ANY_ARCHETYPE, ARCHETYPES } from '@punyts/stateui-app/core';
+import type { ArchetypeScope } from '@punyts/stateui-app/core';
 import type { UiBuilderUseCases } from '../../config/createUiBuilder.js';
 import { LIBRARY_KINDS } from '../../application/use-cases/LibraryParts.js';
 import type { LibraryKind, WriteLibraryPartResult } from '../../application/use-cases/LibraryParts.js';
@@ -62,6 +64,7 @@ const PARTS_SEARCH = defineInput({
     need: { type: 'string', required: true, description: 'What the records are for, in plain words ("the people a company deals with", "units of length")' },
     kinds: { type: 'json', schema: { type: 'array', items: { type: 'string', enum: LIBRARY_KINDS } }, description: 'The kinds to search; models, references, lenses and bundles by default, every kind in the library (of datasets only the images org images, unless data is asked for)' },
     library: { type: 'boolean', description: 'true searches the library\'s released parts (any owner may take them with ui_version take) instead of your own' },
+    archetype: { type: 'string', enum: [...ARCHETYPES, ANY_ARCHETYPE], description: 'The archetype of the app you build (ui_app_create archetype): parts of another archetype rank lower and come marked outside: true. Name another archetype to search there first, or any to rank them all alike' },
     limit: { type: 'integer', minimum: 1, maximum: 50, description: 'At most this many hits (10 by default)' }
 });
 
@@ -228,8 +231,8 @@ export function createLibraryTools(useCases: Pick<UiBuilderUseCases, 'writeLibra
             run: async (args) => {
                 const parsed = PARTS_SEARCH.parse(args);
                 if (!parsed.ok) return fail('invalid-argument', parsed.message, { argument: parsed.argument });
-                const { need, kinds, limit, library } = parsed.value;
-                const hits = await searchParts.execute({ need, ...(kinds !== undefined && { kinds: kinds as readonly LibraryKind[] }), ...(limit !== undefined && { limit }), ...(library !== undefined && { library }) });
+                const { need, kinds, limit, library, archetype } = parsed.value;
+                const hits = await searchParts.execute({ need, ...(archetype !== undefined && { archetype: archetype as ArchetypeScope }), ...(kinds !== undefined && { kinds: kinds as readonly LibraryKind[] }), ...(limit !== undefined && { limit }), ...(library !== undefined && { library }) });
                 if (hits === undefined) return fail('invalid-argument', 'This owner is the library: search its parts without library', { argument: 'library' });
                 return succeed({ hits });
             }

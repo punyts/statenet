@@ -1,3 +1,4 @@
+import type { Archetype } from '@punyts/stateui-app/core';
 import { partNameProblem, screenNameProblem } from '../../domain/UiPart.js';
 import { APP_TREE } from '../../domain/nodeOperations.js';
 import type { JsonObject } from '../../domain/JsonValue.js';
@@ -21,6 +22,8 @@ const APP_COMPONENT = 'app';
 export interface CreatePartAppInput {
     readonly name: string;
     readonly title?: string;
+    /** What the app is built as; `app` when absent */
+    readonly archetype?: Archetype;
     /** `uses.themes`: theme names, the first the default */
     readonly themes?: readonly string[];
     /** `uses.data`: each name the app reads under `$.data` bound to `{ dataset }` or `{ model, scope: "person" }` */
@@ -111,6 +114,7 @@ export class CreatePartApp {
         };
         const body = {
             ...(input.title !== undefined && { title: input.title }),
+            ...(input.archetype !== undefined && { archetype: input.archetype }),
             ...(Object.keys(uses).length > 0 && { uses }),
             start: FIRST_SCREEN,
             app,

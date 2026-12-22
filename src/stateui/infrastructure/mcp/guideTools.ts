@@ -1,3 +1,5 @@
+import { ARCHETYPES } from '@punyts/stateui-app/core';
+import { archetypeGuideText } from '../../application/archetypeGuides.js';
 import { GUIDE_TOPIC_NAMES, GUIDE_TOPICS } from './guide.js';
 import type { GuideContext } from './guide.js';
 import { buildServerInstructions } from './instructions.js';
@@ -11,7 +13,7 @@ import type { UiToolDefinition } from './toolKit.js';
 export const GUIDE_FALLBACK_TOPIC = 'start';
 
 const GUIDE = defineInput({
-    topic: { type: 'string', description: 'The topic to read, such as "logic"; leave it out for the index of topics with when to read each' }
+    topic: { type: 'string', description: 'The topic to read, such as "logic", or an archetype for its build steps, such as "deck"; leave it out for the index of topics with when to read each' }
 });
 
 /**
@@ -21,12 +23,16 @@ const GUIDE = defineInput({
  * the pointer lines), the fallback for a client that does not show them; its own table text is their build steps 1 to 5
  */
 export function createGuideTools(context: GuideContext): readonly UiToolDefinition[] {
-    const texts = new Map(GUIDE_TOPICS.map((topic) => [topic.name, topic.name === GUIDE_FALLBACK_TOPIC ? buildServerInstructions(context.index, context.presets) : topic.text(context)]));
+    const texts = new Map([
+        ...GUIDE_TOPICS.map((topic): [string, string] => [topic.name, topic.name === GUIDE_FALLBACK_TOPIC ? buildServerInstructions(context.index, context.presets) : topic.text(context)]),
+        ...ARCHETYPES.map((archetype): [string, string] => [archetype, archetypeGuideText(archetype)])
+    ]);
+    const names = [...GUIDE_TOPIC_NAMES, ...ARCHETYPES];
     const index = GUIDE_TOPICS.map((topic) => ({ name: topic.name, when: topic.when }));
     return [
         {
             name: 'ui_guide',
-            description: `Guide: read one topic of how-to guidance before the step it names. { topic } answers { topic, text }; no topic answers the index { topics: [{ name, when }] }. Topics: ${GUIDE_TOPIC_NAMES.filter((name) => name !== GUIDE_FALLBACK_TOPIC).join(', ')}; and ${GUIDE_FALLBACK_TOPIC}, which only repeats the server instructions for a client that does not show them.`,
+            description: `Guide: read one topic of how-to guidance before the step it names. { topic } answers { topic, text }; no topic answers the index { topics: [{ name, when }] }. Topics: ${GUIDE_TOPIC_NAMES.filter((name) => name !== GUIDE_FALLBACK_TOPIC).join(', ')}; the archetypes, each its build steps: ${ARCHETYPES.join(', ')}; and ${GUIDE_FALLBACK_TOPIC}, which only repeats the server instructions for a client that does not show them.`,
             inputSchema: GUIDE.schema,
             annotations: READ_ONLY,
             run: (args) => {
@@ -35,7 +41,7 @@ export function createGuideTools(context: GuideContext): readonly UiToolDefiniti
                 const { topic } = parsed.value;
                 if (topic === undefined) return succeed({ topics: index });
                 const text = texts.get(topic);
-                if (text === undefined) return fail('unknown-topic', `No guide topic named "${topic}"; use one of: ${GUIDE_TOPIC_NAMES.join(', ')}`, { topic, topics: GUIDE_TOPIC_NAMES });
+                if (text === undefined) return fail('unknown-topic', `No guide topic named "${topic}"; use one of: ${names.join(', ')}`, { topic, topics: names });
                 return succeed({ topic, text });
             }
         }

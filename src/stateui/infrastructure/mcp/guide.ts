@@ -8,6 +8,7 @@
 
 import { LOGIC_FUNCTION_NAMES } from '@punyts/stateui-app/core';
 import type { FunctionEntry } from '@punyts/stateui-app/core';
+import { archetypesText } from '../../application/archetypeGuides.js';
 import type { CategoryIndexEntry } from '../../application/ports/ComponentCatalog.js';
 
 /** What a topic text may depend on: the catalog's category index and the library's theme preset names */
@@ -46,11 +47,11 @@ function startText({ presets }: GuideContext): string {
     return [
         'Build steps, in this order. The order is guidance: a new app goes through all of them, and an edit starts at the step the change needs (a new field starts at data, a new screen at screens).',
         [
-            '1. Plan: ui_list to see what the owner already has, then decide the screens, the shell (how people move between them, suited to the app and device; a side menu only for many sections), the sections of each, the mood of the theme (colors, type and shape that suit the subject), the data and how it behaves. Make no catalog call yet. A large app (more than three screens, or one that writes to an owner dataset other apps use): show the plan to the user and wait for their OK before you build. A small app: go straight on.',
+            '1. Plan: choose the archetype, what the app is built as: app (these steps), deck, document, workbook, diagram, game2d, model3d or game3d (ui_guide <archetype> gives its own steps); the app and every search take it as archetype. Then ui_list to see what the owner already has, and decide the screens, the shell (how people move between them, suited to the app and device; a side menu only for many sections), the sections of each, the mood of the theme (colors, type and shape that suit the subject), the data and how it behaves. Make no catalog call yet. A large app (more than three screens, or one that writes to an owner dataset other apps use): show the plan to the user and wait for their OK before you build. A small app: go straight on.',
             `2. Theme: ui_theme_create (from another theme${presets.length > 0 ? ', or from a preset' : ''}) or ui_theme_write without expectedRevision (a first theme); token names come from ui_tokens_list.`,
             '3. Data: ui_parts_search for a model the owner has (library: true searches the library, ui_version take takes from it), else ui_model_write for the fields of a record (ui_reference_write for its code and unit sets), ui_data_write for a dataset of that model with seed records.',
             '4. App: ui_patterns_search with the shell in plain words ("phone app with bottom tabs"), then ui_app_create with home { pattern, params }, the themes, data bindings and logic it uses, and the other screens of the plan as placeholders (screens), so a menu can navigate to them before they are built. An app is its screens, with no frame: a header or menu shared by screens is best one composed component (ui_composed_write) in each. The result lists the slots of home: the node paths to fill.',
-            '5. Screens: ui_patterns_search with kind screen and each screen of the plan ("finance dashboard with totals and a trend"), then ui_screen_create with pattern and patternParams (the path params of a pattern name the datasets bound in uses.data). The result lists the slots of the screen. With no pattern that fits, give a root node.'
+            '5. Screens: ui_patterns_search with each screen of the plan ("finance dashboard with totals and a trend"), then ui_screen_create with pattern and patternParams (the path params of a pattern name the datasets bound in uses.data). The result lists the slots of the screen. With no pattern that fits, give a root node.'
         ].join('\n')
     ].join('\n\n');
 }
@@ -330,6 +331,7 @@ function fixed(text: string): (context: GuideContext) => string {
 export const GUIDE_TOPICS: readonly GuideTopic[] = Object.freeze([
     { name: 'start', when: 'you build an app, only if your client did not show you the server instructions (it repeats them in full; skip it when you have them)', text: startText, alwaysOn: true },
     { name: 'sections', when: 'you fill the sections of a screen, add logic or check an app (the later build steps, the theme presets and the component categories)', text: sectionsText, alwaysOn: true },
+    { name: 'archetypes', when: 'you choose what an app is built as (app, deck, document, workbook, diagram, game2d, model3d, game3d)', text: () => archetypesText(), alwaysOn: false },
     { name: 'parts', when: 'you plan the parts of an app', text: fixed(PARTS), alwaysOn: false },
     { name: 'paths', when: 'you write a node, screen or route path, or look at a running app with ui_tree', text: fixed(PATHS), alwaysOn: false },
     { name: 'links', when: 'you link a node to data (a list or grid to a dataset, a screen to one record, a screen param)', text: fixed(LINKS), alwaysOn: false },

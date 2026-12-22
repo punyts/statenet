@@ -63,7 +63,7 @@ function isPlaceholder(screen: unknown): boolean {
 
 /** The screen patterns whose purpose phrases matched the need; none for a weak search */
 function hints(catalog: PatternCatalog, need: string): PatternHint[] {
-    const found = catalog.search({ need: need.replace(/[-_]/g, ' '), kind: 'screen', limit: MAX_HINTS });
+    const found = catalog.search({ need: need.replace(/[-_]/g, ' '), limit: MAX_HINTS });
     if (found.weak) return [];
     return found.results.filter((hit) => !hit.byMeaning && hit.matched.length > 0).map((hit) => ({ name: hit.name, summary: hit.summary }));
 }

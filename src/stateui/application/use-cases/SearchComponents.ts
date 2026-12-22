@@ -1,3 +1,5 @@
+import { ANY_ARCHETYPE, componentFits } from '@punyts/stateui-app/core';
+import { ARCHETYPE_WIDE_LIMIT, limitOf, rankForArchetype } from '../archetypeRanking.js';
 import { InvalidSearchArgumentError } from '../ports/ComponentCatalog.js';
 import type { CatalogMeaning, CatalogMeanings, CatalogText } from '../ports/CatalogMeanings.js';
 import type { ComponentCatalog, ComponentSearchQuery, ComponentSearchResult, OwnerComponent } from '../ports/ComponentCatalog.js';
@@ -14,7 +16,8 @@ export type SearchComponentsResult =
 
 /**
  * Components, the library's and the owner's (`ui_composed_write`, read at each call), ranked for a need in plain words,
- * each with its source; never empty (a need with no match falls back to a category). With `meanings`, a weak keyword
+ * each with its source; never empty (a need with no match falls back to a category). With `archetype`, the components of
+ * another archetype rank lower and are marked outside. With `meanings`, a weak keyword
  * result is merged with the library ranked by the need's meaning
  */
 export class SearchComponents {
@@ -27,6 +30,15 @@ export class SearchComponents {
     private texts: CatalogText[] | undefined;
 
     async execute(query: ComponentSearchQuery): Promise<SearchComponentsResult> {
+        const { archetype } = query;
+        if (archetype === undefined || archetype === ANY_ARCHETYPE) return this.search(query);
+        // a wider search, so what fits can come up from below the limit
+        const found = await this.search({ ...query, limit: ARCHETYPE_WIDE_LIMIT });
+        if (found.kind !== 'found') return found;
+        return { kind: 'found', result: rankForArchetype(found.result, (name) => componentFits(archetype, name), limitOf(query.limit)) };
+    }
+
+    private async search(query: ComponentSearchQuery): Promise<SearchComponentsResult> {
         const owner = await this.ownerComponents();
         try {
             const words = this.catalog.search(query, owner);

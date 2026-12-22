@@ -1,3 +1,5 @@
+import { ANY_ARCHETYPE, ARCHETYPES } from '@punyts/stateui-app/core';
+import type { ArchetypeScope } from '@punyts/stateui-app/core';
 import type { UiBuilderUseCases } from '../../config/createUiBuilder.js';
 import { DEFAULT_ICON_LIST_LIMIT, MAX_ICON_LIST_LIMIT } from '../../application/use-cases/ListIcons.js';
 import { DEFAULT_SEARCH_LIMIT, MAX_SEARCH_LIMIT } from '../StateUiComponentCatalog.js';
@@ -8,12 +10,13 @@ const COMPONENTS_SEARCH = defineInput({
     need: { type: 'string', required: true, allowEmpty: true, description: 'What the component is for, in plain words, such as "pick a date range" or "show totals by month"' },
     category: { type: 'string', description: 'Only components of this category (the index in the server instructions lists them)' },
     tier: { type: 'string', description: 'Only components of this tier: root (draws itself), composed (a ready-made tree of other components) or shape (a mark a chart or diagram draws, such as a bar or a node)' },
+    archetype: { type: 'string', enum: [...ARCHETYPES, ANY_ARCHETYPE], description: 'The archetype of the app you build (ui_app_create archetype): components of another archetype rank lower and come marked outside: true. Name another archetype to search there first, or any to rank them all alike' },
     limit: { type: 'integer', minimum: 1, description: `How many results (default ${DEFAULT_SEARCH_LIMIT}, at most ${MAX_SEARCH_LIMIT})` }
 });
 
 const PATTERNS_SEARCH = defineInput({
     need: { type: 'string', required: true, description: 'What the screen is for, in plain words, such as "online store product page" or "sign in"' },
-    kind: { type: 'string', description: 'Only patterns of this kind: screen, the one kind' },
+    archetype: { type: 'string', enum: [...ARCHETYPES, ANY_ARCHETYPE], description: 'The archetype of the app you build (ui_app_create archetype): patterns of another archetype rank lower and come marked outside: true. Name another archetype to search there first, or any to rank them all alike' },
     limit: { type: 'integer', minimum: 1, description: `How many results (default ${DEFAULT_SEARCH_LIMIT}, at most ${MAX_SEARCH_LIMIT})` }
 });
 
@@ -43,15 +46,16 @@ export function createCatalogTools(
         {
             name: 'ui_components_search',
             description:
-                'Find the components for a need, described in plain words ("pick a date range", "step through checkout"), library and owner (ui_composed_write) components, best first: name, category, tier, source (library or owner), summary, the purpose phrases that matched and an example node. Search once per part of your plan; ui_component_get gives the full shape of the one you choose. The result is never empty: weak: true means nothing fitted well, and a need that matches nothing returns the category index and the components of the nearest category. On a server with embeddings, byMeaning: true marks a component found by what the need means rather than by its words.',
+                'Find the components for a need, described in plain words ("pick a date range", "step through checkout"), library and owner (ui_composed_write) components, best first (with archetype, its own first and the others marked outside: true): name, category, tier, source (library or owner), summary, the purpose phrases that matched and an example node. Search once per part of your plan; ui_component_get gives the full shape of the one you choose. The result is never empty: weak: true means nothing fitted well, and a need that matches nothing returns the category index and the components of the nearest category. On a server with embeddings, byMeaning: true marks a component found by what the need means rather than by its words.',
             inputSchema: COMPONENTS_SEARCH.schema,
             annotations: READ_ONLY,
             run: async (args) => {
                 const parsed = COMPONENTS_SEARCH.parse(args);
                 if (!parsed.ok) return fail('invalid-argument', parsed.message, { argument: parsed.argument });
-                const { need, category, tier, limit } = parsed.value;
+                const { need, category, tier, limit, archetype } = parsed.value;
                 const outcome = await useCases.searchComponents.execute({
                     need,
+                    ...(archetype !== undefined && { archetype: archetype as ArchetypeScope }),
                     ...(category !== undefined && { category }),
                     ...(tier !== undefined && { tier }),
                     ...(limit !== undefined && { limit })
@@ -65,15 +69,15 @@ export function createCatalogTools(
         {
             name: 'ui_patterns_search',
             description:
-                'Find a ready screen for a need, described in plain words ("online store product page", "sign in"), your own patterns (ui_pattern_write) and the library ones, best first: name, kind, from (the address and version of a library pattern; absent for your own), summary, the purpose phrases that matched, its slots (where your content goes), its params (a title and the dataset paths, with defaults) and the components it uses. Start a screen from the one that fits (ui_app_create home or ui_screen_create pattern), then fill its slots. Shell screens (universal.screen.bottomTabs, feed, homeTiles, threePane, canvasWorkspace, chatFirst, lanes, magazine, controlRoom, splitHero, stepByStep, topNavigation, sideNavigation, marketing) bring the frame of a screen: search by what the app is for and where it is used. The result is never empty: weak: true means nothing fitted well, and a need that matches nothing lists the patterns. On a server with embeddings, byMeaning: true marks a pattern found by what the need means rather than by its words.',
+                'Find a ready screen for a need, described in plain words ("online store product page", "sign in"), your own patterns (ui_pattern_write) and the library ones, best first (with archetype, its own first and the others marked outside: true): name, kind, from (the address and version of a library pattern; absent for your own), summary, the purpose phrases that matched, its slots (where your content goes), its params (a title and the dataset paths, with defaults) and the components it uses. Start a screen from the one that fits (ui_app_create home or ui_screen_create pattern), then fill its slots. Shell screens (universal.screen.bottomTabs, feed, homeTiles, threePane, canvasWorkspace, chatFirst, lanes, magazine, controlRoom, splitHero, stepByStep, topNavigation, sideNavigation, marketing) bring the frame of a screen: search by what the app is for and where it is used. The result is never empty: weak: true means nothing fitted well, and a need that matches nothing lists the patterns. On a server with embeddings, byMeaning: true marks a pattern found by what the need means rather than by its words.',
             inputSchema: PATTERNS_SEARCH.schema,
             annotations: READ_ONLY,
             run: async (args) => {
                 const parsed = PATTERNS_SEARCH.parse(args);
                 if (!parsed.ok) return fail('invalid-argument', parsed.message, { argument: parsed.argument });
-                const { need, kind, limit } = parsed.value;
+                const { need, archetype, limit } = parsed.value;
                 if (need.trim() === '') return fail('invalid-argument', 'need must say what the screen is for', { argument: 'need' });
-                const outcome = await useCases.searchPatterns.execute({ need, ...(kind !== undefined && { kind }), ...(limit !== undefined && { limit }) });
+                const outcome = await useCases.searchPatterns.execute({ need, ...(archetype !== undefined && { archetype: archetype as ArchetypeScope }), ...(limit !== undefined && { limit }) });
                 if (outcome.kind === 'invalid-argument') {
                     return fail('invalid-argument', `Unknown ${outcome.argument}; use one of: ${outcome.allowed.join(', ')}`, { argument: outcome.argument, allowed: outcome.allowed });
                 }

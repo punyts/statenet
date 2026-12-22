@@ -1,3 +1,4 @@
+import type { Archetype } from '@punyts/stateui-app/core';
 import { partWriteError } from '../../domain/partLink.js';
 import { PART_SHAPE_CODE } from '../../domain/UiPart.js';
 import { nearestNames } from '../../domain/nearestNames.js';
@@ -15,6 +16,8 @@ export interface ConfigureAppInput {
     readonly name: string;
     readonly expectedRevision: number;
     readonly title?: string;
+    /** What the app is built as */
+    readonly archetype?: Archetype;
     /** Replaces the whole `uses` (themes, data bindings, logic modules with params) */
     readonly uses?: JsonObject;
     /** The screen the app opens on */
@@ -42,7 +45,7 @@ export type ConfigureAppResult =
     | { readonly kind: 'invalid'; readonly errors: readonly UiBuildError[] };
 
 /**
- * Changes an app's title (and the app node's `_title` with it), `uses`, `start`, default language `locale`, ephemeral paths, or the order and titles of its screens, and nothing
+ * Changes an app's title (and the app node's `_title` with it), archetype, `uses`, `start`, default language `locale`, ephemeral paths, or the order and titles of its screens, and nothing
  * else: the other fields are carried over as read. The changed app
  * is checked as a whole (`checkPartApp`), so a new `uses` is checked with every binding and module together, a `locale`
  * that is not a language code is `SUI-BLUEPRINT-SHAPE` and one that holds translations is `SUI-LOCALE-BASE`
@@ -61,8 +64,8 @@ export class ConfigureApp {
     }
 
     private async configure(input: ConfigureAppInput): Promise<ConfigureAppResult> {
-        const { name, expectedRevision, title, uses, start, locale, ephemeral, screens } = input;
-        if (title === undefined && uses === undefined && start === undefined && locale === undefined && ephemeral === undefined && screens === undefined) {
+        const { name, expectedRevision, title, archetype, uses, start, locale, ephemeral, screens } = input;
+        if (title === undefined && archetype === undefined && uses === undefined && start === undefined && locale === undefined && ephemeral === undefined && screens === undefined) {
             return { kind: 'nothing-to-change' };
         }
         const app = await this.parts.findByName('apps', name);
@@ -76,6 +79,7 @@ export class ConfigureApp {
             ...(ephemeral === undefined ? app.body : rest),
             // the title is also the app node's _title, the document title
             ...(title !== undefined && { title, ...(appNode !== undefined && { app: { ...appNode, _title: title } }) }),
+            ...(archetype !== undefined && { archetype }),
             ...(uses !== undefined && { uses }),
             ...(start !== undefined && { start }),
             ...(locale !== undefined && { locale }),

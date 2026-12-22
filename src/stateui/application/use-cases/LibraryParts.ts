@@ -1,5 +1,5 @@
-import { VERSION_KEY, applyDefaults, applyLensToRecords, composeRecords, createSearchIndex, localPartName, planRelease, resolveModel } from '@punyts/stateui-app/core';
-import type { JsonObject as LibraryJsonObject, ModelPart, ReferencePart, ReleasePlan, SearchEntry, VersionChange } from '@punyts/stateui-app/core';
+import { ANY_ARCHETYPE, VERSION_KEY, applyDefaults, nameFits, applyLensToRecords, composeRecords, createSearchIndex, localPartName, planRelease, resolveModel } from '@punyts/stateui-app/core';
+import type { ArchetypeScope, JsonObject as LibraryJsonObject, ModelPart, ReferencePart, ReleasePlan, SearchEntry, VersionChange } from '@punyts/stateui-app/core';
 import { isJsonObject } from '../../domain/JsonValue.js';
 import { nearestNames } from '../../domain/nearestNames.js';
 import { partNameProblem } from '../../domain/UiPart.js';
@@ -245,6 +245,8 @@ export interface PartHit {
     readonly terms?: JsonObject;
     /** An image found by the meaning of the need, not its words */
     readonly byMeaning?: true;
+    /** True when the part belongs to another archetype than the one searched for */
+    readonly outside?: true;
 }
 
 /** How many images the meaning of a need ranks, the most a search returns */
@@ -324,6 +326,18 @@ function entryOf(kind: LibraryKind, name: string, body: JsonObject): SearchEntry
  * and fields); with `library`, the newest releases of the library's parts instead. Undefined when there is no library
  * to search
  */
+/** What `ui_parts_search` asks */
+export interface SearchPartsInput {
+    readonly need: string;
+    readonly kinds?: readonly LibraryKind[];
+    readonly limit?: number;
+    readonly library?: boolean;
+    readonly archetype?: ArchetypeScope;
+}
+
+/** The most hits a parts search returns */
+export const MAX_PARTS_LIMIT = 50;
+
 export class SearchParts {
     constructor(
         private readonly parts: UiPartRepository,
@@ -331,7 +345,20 @@ export class SearchParts {
         private readonly meanings?: CatalogMeanings
     ) {}
 
-    async execute(input: { readonly need: string; readonly kinds?: readonly LibraryKind[]; readonly limit?: number; readonly library?: boolean }): Promise<readonly PartHit[] | undefined> {
+    /**
+     * With `archetype`, the parts of another archetype (by name, `nameFits`) rank lower and are marked outside; none is
+     * left out for it
+     */
+    async execute(input: SearchPartsInput): Promise<readonly PartHit[] | undefined> {
+        const { archetype } = input;
+        if (archetype === undefined || archetype === ANY_ARCHETYPE) return this.search(input);
+        const hits = await this.search({ ...input, limit: MAX_PARTS_LIMIT });
+        if (hits === undefined) return undefined;
+        const fits = (hit: PartHit): boolean => nameFits(archetype, hit.name);
+        return [...hits.filter(fits), ...hits.filter((hit) => !fits(hit)).map((hit) => ({ ...hit, outside: true as const }))].slice(0, input.limit ?? 10);
+    }
+
+    private async search(input: SearchPartsInput): Promise<readonly PartHit[] | undefined> {
         if (input.library === true) return this.searchLibrary(input);
         const entries: SearchEntry[] = [];
         const summaries = new Map<string, string | undefined>();

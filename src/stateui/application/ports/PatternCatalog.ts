@@ -1,3 +1,4 @@
+import type { ArchetypeScope } from '@punyts/stateui-app/core';
 import type { JsonValue, PatternKind, PatternPart } from '@punyts/stateui-app/core';
 import type { CatalogMeaning } from './CatalogMeanings.js';
 
@@ -10,11 +11,11 @@ export interface PatternEntry extends PatternPart {
     readonly from?: string;
 }
 
-/** What a person needs a screen for, in plain words, with an optional kind */
+/** What a person needs a screen for, in plain words, with the archetype being built */
 export interface PatternSearchQuery {
     readonly need: string;
-    /** Only patterns of this kind: `screen`, the one kind */
-    readonly kind?: string;
+    /** What is built: the patterns of another archetype rank lower; `any` ranks them all alike */
+    readonly archetype?: ArchetypeScope;
     /** How many results; 5 by default, at most 20 */
     readonly limit?: number;
 }
@@ -32,6 +33,8 @@ export interface PatternSearchHit {
     readonly name: string;
     readonly kind: PatternKind;
     readonly summary: string;
+    /** True when the pattern belongs to another archetype than the one searched for */
+    readonly outside?: true;
     /** The purpose phrases that hold a need word, then need words matched only elsewhere; empty for a fallback entry */
     readonly matched: readonly string[];
     /** True when the need's meaning found it, not its words */
@@ -45,8 +48,7 @@ export interface PatternSearchHit {
 }
 
 /**
- * Never empty: a need with no match falls back to the patterns of the kind, or of both kinds when no kind is given or
- * the kind has no patterns
+ * Never empty: a need with no match lists the patterns
  */
 export interface PatternSearchResult {
     readonly results: readonly PatternSearchHit[];
@@ -56,8 +58,7 @@ export interface PatternSearchResult {
 
 /**
  * The pattern parts an owner can start a screen from, read only: its own and the library's released ones, an own
- * pattern winning over a library pattern of its name. `search` ranks patterns for a need and throws
- * `InvalidSearchArgumentError` for an unknown kind
+ * pattern winning over a library pattern of its name. `search` ranks patterns for a need
  */
 export interface PatternCatalog {
     get(name: string): PatternEntry | undefined;

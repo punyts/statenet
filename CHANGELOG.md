@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- **Searches and the guide follow the archetype.** `ui_app_create` and `ui_app_configure` take `archetype`.
+  `ui_components_search`, `ui_patterns_search` and `ui_parts_search` take `archetype`: what fits comes first, the rest
+  is marked `outside: true`, and a result whose best hit is outside is weak; `any` ranks them alike. Breaking:
+  `ui_patterns_search` no longer takes `kind`. The topic `archetypes` lists them and `ui_guide <archetype>` answers one
+  archetype's steps (`ARCHETYPE_GUIDES`); build step 1 starts with choosing it, and Magnetic's agent sets it on the
+  first turn. Tests: `src/stateui/application/archetypeGuides.test.ts`, `use-cases/SearchComponents.test.ts`.
 - **Children may be written as a list.** `ui_nodes_write`, `ui_app_create`, `ui_screen_create`, `ui_composed_write` and
   `ui_pattern_write` take a node's `children` as `[{ "@key", component, ... }]` and store it as the ordered map, so an agent
   whose JSON keys get sorted keeps the order; a value merged into a node and the app node take one too. The list key is
