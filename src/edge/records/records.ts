@@ -16,8 +16,8 @@ export interface EdgeChange<T> {
     readonly result: T;
 }
 
-/** The kinds of owner the registry gives numbers to */
-export type OwnerKind = 'user' | 'org';
+/** The kinds of owner the registry gives numbers to; system owners are registered by the server, never through `register` */
+export type OwnerKind = 'user' | 'org' | 'system';
 
 /**
  * The edge's records (docs/design/edge-state.md): every owner's in its own state namespace, `<owner>/edge`, found by

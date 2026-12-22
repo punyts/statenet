@@ -126,7 +126,7 @@ export class Permissions implements PermissionStore {
         if (filter.owner !== undefined) return NUMBER.test(filter.owner) ? [filter.owner] : [];
         if (filter.subject !== undefined) return this.ownersFound('permission-subject', filter.subject);
         if (filter.madeBy !== undefined) return this.ownersFound('permission-maker', filter.madeBy);
-        return this.numbersOf([...(await this.records.owners('user')), ...(await this.records.owners('org'))]);
+        return this.numbersOf([...(await this.records.owners('user')), ...(await this.records.owners('org')), ...(await this.records.owners('system'))]);
     }
 
     numberOf(id: string): Promise<string | undefined> {
