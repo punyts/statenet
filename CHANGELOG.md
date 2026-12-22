@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **A name typed in the Screens panel's Rename survives a reload of the list.** Fix: each reload wrote the screen's own
+  name into the field, which came back as a change and replaced what was typed, so Rename renamed nothing. The field
+  is now written what was typed, which is the screen's name until something else is typed (`screens.ts`). Covered by
+  the e2e `screens.spec.ts` "a screen is copied with its parts, renamed, opened on, and the other deleted".
 - **The tool list says each thing once.** The working loop and its rules go on `ui_list` only (the server instructions
   hold them); the archetype, kind, part name and run-target app arguments are shorter; `ui_theme_create` refers to
   `ui_theme_write` for its result fields, `ui_app_configure` describes `uses` on its argument, and `ui_app_create` on

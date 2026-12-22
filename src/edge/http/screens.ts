@@ -210,7 +210,7 @@ function show() {
         current: screen.name === current
     })));
     if (current !== renameFor) { renameFor = current; typedRename = current || ''; }
-    editor.set({ screenName: current || '', screenRename: current || '', isHome: current === start, notHome: current !== start, screenColumns: columns, screenNamesBelow: namesChosen ?? NAMES_BELOW_ZOOM });
+    editor.set({ screenName: current || '', screenRename: typedRename, isHome: current === start, notHome: current !== start, screenColumns: columns, screenNamesBelow: namesChosen ?? NAMES_BELOW_ZOOM });
 }
 
 /** The screen to zoom into from the editor: the selected one, else the one most in view, else the one worked on */
