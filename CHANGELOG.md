@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **The editor's live screen shows each new revision again.** Fix: the attached app's `document` follower handed the
+  host's own document to the embeddedApp, whose store merged the next revision into it, so the host planned that
+  revision against itself, found nothing to write, and the tile kept the first revision until a reload. The follower
+  now hands out a copy, and the runtime in the page is posted a copy as a frame is (`host.ts`). Covered by the e2e
+  `EditorPage.ask`, which waits for the agent's words on the live screen.
 - **A name typed in the Screens panel's Rename survives a reload of the list.** Fix: each reload wrote the screen's own
   name into the field, which came back as a change and replaced what was typed, so Rename renamed nothing. The field
   is now written what was typed, which is the screen's name until something else is typed (`screens.ts`). Covered by

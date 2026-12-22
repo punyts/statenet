@@ -776,10 +776,14 @@ export class LiveView {
         this.channel.report({ viewId: this.viewId, ...body });
     }
 
-    /** Posts to the runtime; the buffers in `transfer` move to the frame; in the page it takes the message as it is */
+    /**
+     * Posts to the runtime; the buffers in `transfer` move to it. The runtime in the page is handed a copy, as a frame's
+     * is by postMessage: its store keeps the document it loads and merges later writes into it, which must not change
+     * the host's document (`sentDocument`, against which the next revision is planned)
+     */
     private post(message: Record<string, unknown>, transfer: Transferable[] = []): void {
         if (this.surface === 'page') {
-            this.runtime?.handle({ v: PROTOCOL_VERSION, nonce: this.nonce, ...message });
+            this.runtime?.handle(structuredClone({ v: PROTOCOL_VERSION, nonce: this.nonce, ...message }, { transfer }));
             return;
         }
         this.frame?.contentWindow?.postMessage({ v: PROTOCOL_VERSION, nonce: this.nonce, ...message }, { targetOrigin: this.runtimeOrigin, transfer });
@@ -1306,9 +1310,11 @@ export class LiveView {
                 this.navigate(screen);
                 return undefined;
             },
+            // A copy: the follower writes it into a store, which merges the next revision into the object it was
+            // given; the host's own document is what the next revision is planned against
             document: (changed) => {
                 const listener = (document: Json): void => {
-                    if (this.attached === request) changed(document as never);
+                    if (this.attached === request) changed(copy(document) as never);
                 };
                 this.documentListeners.add(listener);
                 if (this.app !== undefined) listener(this.app.document as Json);
