@@ -19,13 +19,9 @@ import type { WritePart, WritePartResult } from './WritePart.js';
 
 /**
  * The kinds `ui_parts_search` reads: the owner's models, reference sets, lenses and bundles by default; the public
- * owners' (the library, the orgs) every kind but datasets, and of datasets only the images org's images (datasets of the
- * `image` model) unless `data` is asked for
+ * owners' (the library, the orgs) every kind but datasets unless `data` is asked for; the images org's images are assets
  */
-export const LIBRARY_KINDS = ['models', 'references', 'lenses', 'logic', 'patterns', 'components', 'themes', 'icons', 'bundles', 'data'] as const;
-
-/** The model of the images org's records: a dataset of it is an image, searched by its title, alt text, tags and purposes */
-export const IMAGE_MODEL = 'universal.media.image';
+export const LIBRARY_KINDS = ['models', 'references', 'lenses', 'logic', 'patterns', 'components', 'themes', 'assets', 'bundles', 'data'] as const;
 
 /** The kinds an owner's own search reads by default */
 const OWN_KINDS: readonly LibraryKind[] = ['models', 'references', 'lenses', 'bundles'];
@@ -255,7 +251,7 @@ const IMAGE_MEANING_LIMIT = 20;
 /** The text an image is embedded by: its title, alt text, purposes and tags */
 export function imageMeaningText(body: JsonObject): string | undefined {
     const record = recordsOf(body)[0];
-    if (body['model'] !== IMAGE_MODEL || record === undefined) return undefined;
+    if (body['type'] !== 'image' || record === undefined) return undefined;
     const lines = [record['title'], record['alt'], strings(record['purposes']).join('; '), strings(record['tags']).join(', ')].filter((line): line is string => typeof line === 'string' && line !== '');
     return lines.length > 0 ? lines.join('\n') : undefined;
 }
@@ -271,26 +267,26 @@ function recordsOf(body: JsonObject): JsonObject[] {
     return isJsonObject(records) ? Object.values(records).filter(isJsonObject) : [];
 }
 
-/** The summary of a part: its `summary`, or for an image (a dataset of `image` records) its first record's title and alt text */
+/** The summary of a part: its `summary`, or for an image asset its record's title and alt text */
 function summaryOf(body: JsonObject): string | undefined {
     if (typeof body['summary'] === 'string') return body['summary'];
     const record = recordsOf(body)[0];
-    if (body['model'] !== IMAGE_MODEL || record === undefined) return undefined;
+    if (body['type'] !== 'image' || record === undefined) return undefined;
     const text = [record['title'], record['alt']].filter((item): item is string => typeof item === 'string' && item !== '');
     return text.length > 0 ? text.join(': ') : undefined;
 }
 
 /**
  * The search texts of one part: its purposes, name (and a bundle's title), summary, and field names, codes and labels; a
- * bundle's sources and the names of its parts; an image's (a dataset of `image` records) title, alt text, tags and
- * purposes; an icon's tags and category
+ * bundle's sources and the names of its parts; an image asset's title, alt text, tags and
+ * purposes; an asset's tags, type and taxonomy steps
  */
 function entryOf(kind: LibraryKind, name: string, body: JsonObject): SearchEntry {
     const properties: string[] = [];
     const purposes = strings(body['purposes']);
     const names = typeof body['title'] === 'string' ? [name, body['title']] : [name];
     const summaries = typeof body['summary'] === 'string' ? [body['summary']] : [];
-    if (kind === 'data' && body['model'] === IMAGE_MODEL) {
+    if (kind === 'assets' && body['type'] === 'image') {
         for (const record of recordsOf(body)) {
             if (typeof record['title'] === 'string') names.push(record['title']);
             if (typeof record['alt'] === 'string') summaries.push(record['alt']);
@@ -314,6 +310,9 @@ function entryOf(kind: LibraryKind, name: string, body: JsonObject): SearchEntry
     for (const key of ['from', 'to', 'roleOf', 'extends']) if (typeof body[key] === 'string') properties.push(body[key] as string);
     properties.push(...strings(body['sources']), ...strings(body['tags']));
     if (typeof body['category'] === 'string') properties.push(body['category']);
+    // an asset is found by its type and the steps of its taxonomy (docs/design/assets.md)
+    if (typeof body['taxonomy'] === 'string') properties.push(...body['taxonomy'].split('.'));
+    if (kind === 'assets' && typeof body['type'] === 'string') properties.push(body['type']);
     for (const names of Object.values(isJsonObject(body['parts']) ? body['parts'] : {})) properties.push(...strings(names));
     return {
         id: `${kind}/${name}`,
@@ -387,8 +386,8 @@ export class SearchParts {
         if (this.library === undefined) return undefined;
         const releases = new Map<string, ReleasedBody>();
         for (const release of await this.library.latest(input.kinds ?? LIBRARY_KINDS)) {
-            // without kinds, a dataset is searched only when it is an image: the library's sample datasets are found through their bundles
-            if (input.kinds === undefined && release.kind === 'data' && release.body['model'] !== IMAGE_MODEL) continue;
+            // without kinds, datasets are left out: the library's sample datasets are found through their bundles
+            if (input.kinds === undefined && release.kind === 'data') continue;
             releases.set(`${release.kind}/${release.name}`, release);
         }
         const entries = [...releases.values()].map((release) => entryOf(release.kind as LibraryKind, release.name, release.body));
@@ -407,8 +406,8 @@ export class SearchParts {
         // the places the words leave are filled with the images closest in meaning to the need, which words often miss
         if (hits.length >= limit || this.meanings === undefined) return hits;
         const images = [...releases.values()].flatMap((release) => {
-            const text = release.kind === 'data' ? imageMeaningText(release.body) : undefined;
-            return text === undefined ? [] : [{ name: `data/${release.name}`, text }];
+            const text = release.kind === 'assets' ? imageMeaningText(release.body) : undefined;
+            return text === undefined ? [] : [{ name: `assets/${release.name}`, text }];
         });
         if (images.length === 0) return hits;
         const meaning = await this.meanings.rank('image', input.need, images, IMAGE_MEANING_LIMIT).catch(() => undefined);

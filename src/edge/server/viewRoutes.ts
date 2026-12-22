@@ -22,7 +22,7 @@ import { componentPreviews, componentSettings, previewNames } from './componentP
 import type { PreviewSources } from './componentPreviews.js';
 import { CodeRefusal, MOST_OPERATIONS, batches, codePath, componentsOf, logicOperations as logicCodeOperations, modelOperations, sameJson, themeOperations, treeOperations } from './codeDiff.js';
 import type { LocaleLibrary } from '@punyts/stateui-app/document';
-import { bindingOfSample, fieldsFill, freeName, isLibraryLayer, LAYER_ICONS, libraryBlocks, themeBlocks } from './blocks.js';
+import { assetNode, bindingOfSample, fieldsFill, freeName, isLibraryLayer, LAYER_ICONS, libraryBlocks, themeBlocks } from './blocks.js';
 import type { Block } from './blocks.js';
 import { themeOrgPresets } from '../../stateui/infrastructure/ThemeOrgPresets.js';
 import { themeLayerParts } from '../theme/themeLayers.js';
@@ -231,7 +231,7 @@ export function viewRoutes(context: ViewRouteContext) {
             return Object.fromEntries(found.filter((entry): entry is readonly [string, string] => entry[1] !== undefined));
         };
         const appRead = appNow(place);
-        const [app, document, apps, datasets, models, modules, themes, components, patterns, shared, listed, sharedWith, personApps, appNames, statenet] = await Promise.all([
+        const [app, document, apps, datasets, models, modules, themes, components, patterns, assets, shared, listed, sharedWith, personApps, appNames, statenet] = await Promise.all([
             appRead,
             documentOf(place),
             each('apps', async (name, id) => {
@@ -255,6 +255,8 @@ export function viewRoutes(context: ViewRouteContext) {
             names('themes'),
             names('components'),
             names('patterns'),
+            // An asset by name only: a taken icon pack is thousands, and the tree reads none of their bodies
+            place.services.parts.list('assets').then((listed) => listed.map((summary) => summary.name)),
             context.sharedDatasets(place.workspaceId),
             context.connections.list(place.workspaceId),
             appRead.then((found) => context.sharedCount(place.workspaceId, found.id)),
@@ -289,6 +291,7 @@ export function viewRoutes(context: ViewRouteContext) {
             modules,
             components,
             patterns,
+            assets,
             connections,
             ownerNames,
             appNames,
@@ -1167,13 +1170,13 @@ export function viewRoutes(context: ViewRouteContext) {
      * patterns, the theme org's presets, the sample datasets or the logic modules, each with its card's words and icon
      */
     async function blocks(place: ViewPlace, layer: string | null): Promise<JsonRecord> {
-        if (!isLibraryLayer(layer)) throw new Refused(400, 'Say screens, themes, data or logic.');
+        if (!isLibraryLayer(layer)) throw new Refused(400, 'Say assets, screens, themes, data or logic.');
         if (layer === 'themes') return { layer, blocks: themeBlocks(themeOrgPresets().presets()) as unknown as JsonRecord[], icons: context.iconPaths([LAYER_ICONS.themes]) };
         const releases = place.services.libraryReleases;
         if (releases === undefined) return { layer, blocks: [], icons: {} };
-        const kinds = layer === 'screens' ? (['patterns'] as const) : layer === 'data' ? (['data'] as const) : (['logic'] as const);
+        const kinds = layer === 'assets' ? (['assets'] as const) : layer === 'screens' ? (['patterns'] as const) : layer === 'data' ? (['data'] as const) : (['logic'] as const);
         const library = releases.owners.find((owner) => owner.address === LIBRARY_ADDRESS_OWNER)?.id;
-        const listed: Block[] = libraryBlocks(layer, await releases.latest(kinds), (release) => releases.ownerIdOf(release) === library, (release) => releases.fromOf(release));
+        const listed: Block[] = libraryBlocks(layer, await releases.latest(kinds), (release) => layer === 'assets' || releases.ownerIdOf(release) === library, (release) => releases.fromOf(release));
         return { layer, blocks: listed as unknown as JsonRecord[], icons: context.iconPaths([LAYER_ICONS[layer]]) };
     }
 
@@ -1182,7 +1185,8 @@ export function viewRoutes(context: ViewRouteContext) {
      * owner's, the app's default; a sample dataset of the library is written as a dataset of the owner's with its records
      * (its model linked from the library) under a name of the owner's, and bound in the app by the name the library's screens read it under (`sampleCashEntries`
      * as `cashEntries`). Pressed again, it is bound once. Dropped on a part that names no fields (`component`: a
-     * table, a chart), the answer's `fill` holds the columns or series it takes from the model's fields
+     * table, a chart), the answer's `fill` holds the columns or series it takes from the model's fields. An asset of an
+     * org is linked into the owner's assets (once) and the answer's `node` is the node that places it
      */
     async function useBlock(place: ViewPlace, body: JsonRecord): Promise<JsonRecord> {
         const name = typeof body['name'] === 'string' ? body['name'] : '';
@@ -1226,8 +1230,17 @@ export function viewRoutes(context: ViewRouteContext) {
                 const appRevision = await useInApp(place, revision, (now) => ({ ...now, data: { ...(isRecord(now['data']) ? now['data'] : {}), [binding]: { dataset } } }));
                 return { path: `$.data.${binding}`, fill, appRevision };
             }
+            case 'assets': {
+                const releases = place.services.libraryReleases;
+                const release = releases === undefined ? undefined : (await releases.latest(['assets'])).find((each) => each.name === name);
+                const type = release?.body['type'];
+                if (release === undefined || typeof type !== 'string' || type === 'icon') throw new Refused(404, 'No asset with that name.');
+                if ((await place.services.parts.findByName('assets', name)) === undefined) await call(place.services, 'ui_version', { take: 'link', from: releases!.fromOf(release) });
+                const node = assetNode(name, type);
+                return { asset: name, type, ...(node !== undefined && { node: node as JsonRecord }) };
+            }
             default:
-                throw new Refused(400, 'Say themes or data: screens and logic are asked of the agent.');
+                throw new Refused(400, 'Say themes, data or assets: screens and logic are asked of the agent.');
         }
     }
 

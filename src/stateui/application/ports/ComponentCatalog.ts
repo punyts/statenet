@@ -57,27 +57,11 @@ export interface ShapeComponentEntry extends ComponentEntryBase {
 /** The full catalog entry of a component */
 export type ComponentEntry = RootComponentEntry | ComposedComponentEntry | ShapeComponentEntry;
 
-export interface IconQuery {
-    /** Words that must each appear in the icon name, one of its tags or its category */
-    readonly query?: string;
-    readonly category?: string;
-    /** Only the icons of this pack of the icons org (`core`, `tabler.arrows`) */
-    readonly pack?: string;
-    readonly filled?: boolean;
-    readonly limit?: number;
-}
-
-export interface IconMatch {
+/** One icon of the icons org (`SEED_OWNERS.icons`), as `ui_assets_search` finds it when no library releases are served */
+export interface OrgIcon {
     readonly name: string;
-    readonly category: string;
+    readonly taxonomy: string;
     readonly tags: readonly string[];
-    readonly hasFilled: boolean;
-}
-
-export interface IconSearchResult {
-    readonly matches: readonly IconMatch[];
-    /** How many icons matched in all, before `limit` */
-    readonly total: number;
 }
 
 /** A semantic theme token: what a node's `theme` override may set */
@@ -182,9 +166,10 @@ export interface ComponentCatalog {
     search(query: ComponentSearchQuery, owner?: readonly OwnerComponent[], meaning?: CatalogMeaning): ComponentSearchResult;
     /** One entry per category that has members, in the order of `COMPONENT_CATEGORIES` */
     categoryIndex(): readonly CategoryIndexEntry[];
-    searchIcons(query: IconQuery): IconSearchResult;
-    /** The icons org's packs by name, with how many icons each holds */
-    iconPacks(): Readonly<Record<string, number>>;
+    /** The icons org's icons, by name */
+    orgIcons(): readonly OrgIcon[];
+    /** The icon names of one of the icons org's packs (`core`, `tabler.arrows`), or undefined for no such pack */
+    orgIconPack(name: string): readonly string[] | undefined;
     /** The semantic tokens, in the order of the default token tree; primitive and component tokens are not here */
     listTokens(): readonly ThemeToken[];
     /** The shipped overlays, by kind (`mode`, `brand`, `motion`) and in the order the library ships them */

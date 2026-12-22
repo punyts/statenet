@@ -295,7 +295,8 @@ export class StatenetPartRepository implements UiPartRepository {
         }
         // statenet's install checks each release (`seedReleaseProblem`), and again, under its write token, that none of
         // the seed's namespaces was ever written, unless the owner is the seed's own (update)
-        const target: SeedTarget = { owner: this.owners.of(this.ownerId), take: (scope) => this.node.take(scope) };
+        // a seed owner's own seed (update) also empties the parts it no longer holds
+        const target: SeedTarget = { owner: this.owners.of(this.ownerId), take: (scope) => this.node.take(scope), ...(options.update === true && { partAddresses: () => this.namespaces.partAddresses() }) };
         const installed = await installSeed(seed, target, { checkRelease: seedReleaseProblem, update: options.update === true }).catch((error: unknown) => {
             forget();
             throw error instanceof SeedReleaseError ? new SeedPartError(error.message) : error;

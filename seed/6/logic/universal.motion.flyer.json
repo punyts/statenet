@@ -7,9 +7,6 @@
   "needs": {
     "flyer": {
       "model": "universal.motion.mover"
-    },
-    "clips": {
-      "model": "universal.scene.clip"
     }
   },
   "params": {},
@@ -57,7 +54,8 @@
         {
           "mode": "idle"
         }
-      ]
+      ],
+      "runs": "browser"
     }
   },
   "rules": {
@@ -72,13 +70,14 @@
           "target": "$.data.flyer.{id}.animate",
           "value": {
             "name": "keyframes",
-            "duration": "{{ $.data.clips.idle.duration }}",
-            "loop": "{{ $.data.clips.idle.loop }}",
-            "blend": "{{ $.data.clips.idle.blend }}",
-            "keys": "{{ $.data.clips.idle.keys }}"
+            "duration": "{{ $.runtime.assets.universal.bird.clips.records.idle.duration }}",
+            "loop": "{{ $.runtime.assets.universal.bird.clips.records.idle.loop }}",
+            "blend": "{{ $.runtime.assets.universal.bird.clips.records.idle.blend }}",
+            "keys": "{{ $.runtime.assets.universal.bird.clips.records.idle.keys }}"
           }
         }
-      ]
+      ],
+      "runs": "browser"
     },
     "playHop": {
       "when": {
@@ -91,13 +90,14 @@
           "target": "$.data.flyer.{id}.animate",
           "value": {
             "name": "keyframes",
-            "duration": "{{ $.data.clips.hop.duration }}",
-            "loop": "{{ $.data.clips.hop.loop }}",
-            "blend": "{{ $.data.clips.hop.blend }}",
-            "keys": "{{ $.data.clips.hop.keys }}"
+            "duration": "{{ $.runtime.assets.universal.bird.clips.records.hop.duration }}",
+            "loop": "{{ $.runtime.assets.universal.bird.clips.records.hop.loop }}",
+            "blend": "{{ $.runtime.assets.universal.bird.clips.records.hop.blend }}",
+            "keys": "{{ $.runtime.assets.universal.bird.clips.records.hop.keys }}"
           }
         }
-      ]
+      ],
+      "runs": "browser"
     },
     "playFlap": {
       "when": {
@@ -110,13 +110,14 @@
           "target": "$.data.flyer.{id}.animate",
           "value": {
             "name": "keyframes",
-            "duration": "{{ $.data.clips.flap.duration }}",
-            "loop": "{{ $.data.clips.flap.loop }}",
-            "blend": "{{ $.data.clips.flap.blend }}",
-            "keys": "{{ $.data.clips.flap.keys }}"
+            "duration": "{{ $.runtime.assets.universal.bird.clips.records.flap.duration }}",
+            "loop": "{{ $.runtime.assets.universal.bird.clips.records.flap.loop }}",
+            "blend": "{{ $.runtime.assets.universal.bird.clips.records.flap.blend }}",
+            "keys": "{{ $.runtime.assets.universal.bird.clips.records.flap.keys }}"
           }
         }
-      ]
+      ],
+      "runs": "browser"
     },
     "playGlide": {
       "when": {
@@ -129,13 +130,14 @@
           "target": "$.data.flyer.{id}.animate",
           "value": {
             "name": "keyframes",
-            "duration": "{{ $.data.clips.glide.duration }}",
-            "loop": "{{ $.data.clips.glide.loop }}",
-            "blend": "{{ $.data.clips.glide.blend }}",
-            "keys": "{{ $.data.clips.glide.keys }}"
+            "duration": "{{ $.runtime.assets.universal.bird.clips.records.glide.duration }}",
+            "loop": "{{ $.runtime.assets.universal.bird.clips.records.glide.loop }}",
+            "blend": "{{ $.runtime.assets.universal.bird.clips.records.glide.blend }}",
+            "keys": "{{ $.runtime.assets.universal.bird.clips.records.glide.keys }}"
           }
         }
-      ]
+      ],
+      "runs": "browser"
     },
     "face": {
       "when": {
@@ -148,11 +150,12 @@
           "target": "$.data.flyer.{id}.heading",
           "value": "{{ heading($.data.flyer.{id}.at, $trigger) }}"
         }
-      ]
+      ],
+      "runs": "browser"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:9c0efaf9ae624af567caaa42dbff0d7ab9ea2d70042c03f71a76b5b7676fc58f"
+    "version": "2.0.0",
+    "hash": "sha256:08b6f252e0484bd7e0bc856a2751f5b61b1e543c667bdb83f47a8bcedda9d562"
   }
 }

@@ -1,5 +1,5 @@
 import type { ReleasedBody } from '../../stateui/domain/releasedBody.js';
-import { bindingOfSample, fieldsFill, freeName, libraryBlocks, themeBlocks, wordsOf } from './blocks.js';
+import { assetNode, bindingOfSample, fieldsFill, freeName, libraryBlocks, themeBlocks, wordsOf } from './blocks.js';
 
 const release = (kind: ReleasedBody['kind'], name: string, body: ReleasedBody['body']): ReleasedBody => ({ kind, id: name, name, version: '1.0.0', hash: 'h', body });
 const isLibrary = (library: boolean) => (): boolean => library;
@@ -45,6 +45,30 @@ describe('the editor blocks', () => {
 
         // Assert
         expect(blocks).toEqual([]);
+    });
+
+    it('should list the shapes, props, images and clips of the assets layer by taxonomy root, and leave out icons', () => {
+        // Arrange
+        const releases = [
+            release('assets', 'universal.bpmn.userTask', { type: 'shape', taxonomy: 'diagrams.bpmn', title: 'User task', summary: 'A task a person does', tags: ['task'] }),
+            release('assets', 'chat', { type: 'icon', taxonomy: 'ui.communication', outline: ['M4 5h16'] }),
+            release('data', 'business.accounting.sampleCashEntries', { model: 'x' })
+        ];
+
+        // Act
+        const blocks = libraryBlocks('assets', releases, isLibrary(true), fromOf);
+
+        // Assert
+        expect(blocks).toEqual([
+            { name: 'universal.bpmn.userTask', title: 'User task', summary: 'A task a person does', purposes: ['task', 'diagrams.bpmn', 'Bpmn'], icon: 'photo', group: 'diagrams', type: 'shape', from: 'library.universal.bpmn.userTask@1.0.0' }
+        ]);
+    });
+
+    it('should place a shape or prop as its component and an image over its record raster', () => {
+        // Act, Assert
+        expect(assetNode('universal.bpmn.userTask', 'shape')).toEqual({ component: 'universal.bpmn.userTask' });
+        expect(assetNode('images.wood.oak', 'image')).toEqual({ component: 'image', '<-raster': '$.runtime.assets.images.wood.oak.records.image' });
+        expect(assetNode('universal.biped.clips', 'clip')).toBeUndefined();
     });
 
     it('should make a block of each theme preset with its own name as the title', () => {

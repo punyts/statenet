@@ -103,6 +103,9 @@ export class WriteComposed {
                 return { kind: 'invalid-name', reason: `"${input.name}" is a library component; the library reserves its component names, so pick another name` };
             }
             if ((await this.parts.findByName('components', input.name)) !== undefined) return { kind: 'duplicate-name' };
+            // A shape or a prop asset is a node's component by its name too (docs/design/assets.md)
+            const asset = (await this.parts.findByName('assets', input.name))?.body as { type?: unknown } | undefined;
+            if (asset?.type === 'shape' || asset?.type === 'prop') return { kind: 'invalid-name', reason: `"${input.name}" is one of the owner's ${asset.type} assets, used as a component by that name, so pick another name` };
             if (input.tree === undefined) return { kind: 'invalid-argument', argument: 'tree', reason: 'tree is required to create a component' };
         } else {
             const part = await this.parts.findByName('components', input.name);

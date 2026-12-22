@@ -1,6 +1,25 @@
 # Changelog
 
 ## Unreleased
+- **Assets: `ui_assets_search` and `ui_assets_write`.** Breaking. They replace `ui_icons_list` and `ui_icons_write`
+  (`SearchAssets`, `WriteAssets`; `ListIcons` and `WriteIcons` are gone). The search narrows by type, taxonomy code, set
+  and own or library, ranks with BM25 and fills with images by meaning, and counts by taxonomy code with no query;
+  with no seed owners installed it falls back to the icons org in the component catalog (`ComponentCatalog.orgIcons`,
+  `orgIconPack` replace `searchIcons` and `iconPacks`). `loadPartSource` loads the assets an app names, and an app's
+  node names reach its assets in part references and the missing-parts check, and a link into `$.runtime.assets` inside
+  an expression loads its asset. A shape or a prop may not take a library component's or an owner component's name,
+  nor a composed component a shape's or a prop's. Tests:
+  `src/stateui/application/partSource.test.ts`, `src/stateui/domain/partReferences.test.ts`, stateui-mcp's
+  `test/assetTools.test.ts`.
+- **The seeds are assets.** The icons org's icons, the universal org's shapes, props and clips, and the images org's
+  images are `asset/` parts with a taxonomy, and their packs name `parts.assets`. A seed owner's parts the seed no
+  longer holds are removed when its hash changes (`SeedTarget.partAddresses`). Test: `src/seed.test.ts`.
+- **The Statenet tree addresses a dotted part name whole.** Fix: `$.assets.universal.bpmn.task` read its header and
+  revision at `<owner>/asset/task`. Test: `src/edge/inspector/viewInfo.test.ts`.
+- **The editor's Assets layer and branch.** The Blocks modal lists the public owners' shapes, props, images and clips
+  (`GET views/blocks?layer=assets`), one chip per taxonomy root; pressing one links it into the owner's assets and
+  places it as a component (`placeAsset`), and a clip says a figure plays it. The Statenet tree has `$.assets`. Tests:
+  `src/edge/server/blocks.test.ts`, `src/edge/inspector/viewInfo.test.ts`.
 - **The tool list says each thing once.** The working loop and its rules go on `ui_list` only (the server instructions
   hold them); the archetype, kind, part name and run-target app arguments are shorter; `ui_theme_create` refers to
   `ui_theme_write` for its result fields, `ui_app_configure` describes `uses` on its argument, and `ui_app_create` on

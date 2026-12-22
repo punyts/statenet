@@ -1,0 +1,140 @@
+{
+  "@part": {
+    "id": "c849f5ae-9553-595a-b15d-a4bd388be782",
+    "kind": "assets",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "type": "prop",
+  "taxonomy": "places.rooms",
+  "summary": "Door: a wooden door leaf on a hinge at its left edge; turn children.hinge.rotation to open it",
+  "purposes": [
+    "door that opens",
+    "hinged door for a doorway",
+    "build a room in a 3D scene",
+    "walls and floors for an interior"
+  ],
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "hinge": {
+        "component": "group3d",
+        "position": [
+          -0.44,
+          0,
+          0
+        ],
+        "children": {
+          "panel": {
+            "component": "mesh",
+            "geometry": {
+              "kind": "box",
+              "width": 0.88,
+              "height": 2.03,
+              "depth": 0.04
+            },
+            "material": {
+              "color": "{material.wood.color}",
+              "roughness": "{material.wood.roughness}",
+              "metalness": "{material.wood.metalness}"
+            },
+            "castShadow": true,
+            "receiveShadow": true,
+            "position": [
+              0.44,
+              1.015,
+              0
+            ]
+          },
+          "knob": {
+            "component": "mesh",
+            "geometry": {
+              "kind": "cylinder",
+              "radiusTop": 0.025,
+              "radiusBottom": 0.025,
+              "height": 0.06
+            },
+            "material": {
+              "color": "{material.brushedmetal.color}",
+              "roughness": "{material.brushedmetal.roughness}",
+              "metalness": "{material.brushedmetal.metalness}"
+            },
+            "castShadow": true,
+            "receiveShadow": true,
+            "position": [
+              0.8,
+              1,
+              0.04
+            ],
+            "rotation": [
+              90,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    },
+    {
+      "path": "children.hinge.rotation",
+      "description": "The door's swing: [0, 90, 0] opens it inwards"
+    },
+    {
+      "path": "children.hinge.animate",
+      "description": "A keyframes clip of its rotation, such as the mechanisms' hingeOpen"
+    }
+  ],
+  "sockets": {
+    "handle": {
+      "at": [
+        0.36,
+        1,
+        0.06
+      ],
+      "facing": [
+        0,
+        0,
+        1
+      ]
+    },
+    "hinge": {
+      "at": [
+        -0.44,
+        0,
+        0
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ac168d2d5fc654d8fbd0f66b45814609d164e03fd25d7426e821252ccbf5cbac"
+  }
+}

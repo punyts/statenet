@@ -31,7 +31,7 @@ export const SEED_LEFT_OUT: readonly string[] = Object.freeze(["system", "instan
  * The keys of an owner's tree a seed holds: the parts' first-layer keys (docs/design/statenet-patterns.md,
  * "First-layer keys"). An export leaves out every other key; a seed folder that holds another is refused
  */
-export const SEED_KEYS: readonly string[] = Object.freeze(["component", "model", "logic", "reference", "lens", "theme", "locale", "icon", "bundle", "data"]);
+export const SEED_KEYS: readonly string[] = Object.freeze(["component", "model", "logic", "reference", "lens", "theme", "locale", "asset", "bundle", "data"]);
 
 /** Root keys a seed's namespace never holds: what stays on the authority (`server`) and what never syncs (`runtime`) */
 const REFUSED_ROOT_KEYS: readonly string[] = Object.freeze(["server", "runtime"]);
@@ -441,6 +441,12 @@ export interface SeedTarget {
      * own namespaces are looked at
      */
     holdsAnything?(): Promise<boolean>;
+    /**
+     * The addresses of the owner that hold a part (`@part`) now. An update of a changed seed empties those the seed no
+     * longer holds, so a part the seed dropped or moved to another key (`icon/` to `asset/`) does not stay beside it.
+     * Without it, nothing is removed
+     */
+    partAddresses?(): Promise<readonly string[]>;
 }
 
 export type SeedInstall =
@@ -541,7 +547,10 @@ export const installSeed = async (seed: Seed, target: SeedTarget, options: Insta
     if (pending.length === 0) return { result: "present" };
     const writesHash = hash !== undefined && !current;
     const addresses = pending.map((namespace) => `${target.owner}/${namespace.path}`);
-    const held = await target.take([{ prefix: `${target.owner}/`, pattern: "$", addresses: writesHash ? [...addresses, hashAddress] : addresses }]);
+    // a seed owner's parts the changed seed no longer holds
+    const inSeed = new Set(seed.map((namespace) => `${target.owner}/${namespace.path}`));
+    const stale = writesHash && target.partAddresses !== undefined ? (await target.partAddresses()).filter((address) => !inSeed.has(address)) : [];
+    const held = await target.take([{ prefix: `${target.owner}/`, pattern: "$", addresses: writesHash ? [...addresses, ...stale, hashAddress] : addresses }]);
     const giveBack = async (): Promise<void> => {
         const end = await held.return();
         if (end.result !== "returned") throw new SeedNotInstalledError(target.owner, `the token ended ${end.result}`);
@@ -571,6 +580,11 @@ export const installSeed = async (seed: Seed, target: SeedTarget, options: Insta
             held.order(address, { id: randomUUID(), path: "$", op: "replace", value: atRevision(namespace.state, (held.revision(address) ?? 0) + 1) });
             ordered++;
         }
+        // emptied, as a delete empties a part: its index entry and read-model row go with it
+        for (const address of stale) {
+            held.order(address, { id: randomUUID(), path: "$", op: "replace", value: {} });
+            ordered++;
+        }
         // the seed's hash lands in the same batch, so the next update of an unchanged seed loads none of its namespaces
         if (writesHash) held.order(hashAddress, { id: randomUUID(), path: "$", op: "replace", value: { hash } });
     } catch (error) {
@@ -580,7 +594,7 @@ export const installSeed = async (seed: Seed, target: SeedTarget, options: Insta
     await giveBack();
     if (written !== undefined) {
         if (ordered === 0) return { result: "present" };
-        report(CATEGORY, "Updated the seed of %s: %s of %s namespaces replaced", [target.owner, ordered, seed.length]);
+        report(CATEGORY, "Updated the seed of %s: %s of %s namespaces replaced, %s it no longer holds emptied", [target.owner, ordered - stale.length, seed.length, stale.length]);
         return { result: "updated", namespaces: ordered };
     }
     report(CATEGORY, "Installed the seed of %s: %s namespaces", [target.owner, seed.length]);

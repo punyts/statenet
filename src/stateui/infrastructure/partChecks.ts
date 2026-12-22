@@ -1,4 +1,4 @@
-import { APP_COMPONENT, buildError, clipRigErrors, facetProblems, iconPartProblems, isAppIconName, MAX_APP_ICON_NAME_LENGTH, checkPattern, checkRecord, composedSourceProblems, lensTargets, sensitiveFields, localPartName, modelTargets, nearestNames, readBlueprint, readLens, readModel, readModule, readBundle, readPattern, readReference, isSubstitute, resolveModel, validateApp, versionProblems } from '@punyts/stateui-app/core';
+import { APP_COMPONENT, buildError, clipRigErrors, facetProblems, assetPartProblems, checkPattern, checkRecord, composedSourceProblems, lensTargets, sensitiveFields, localPartName, modelTargets, nearestNames, readBlueprint, readLens, readModel, readModule, readBundle, readPattern, readReference, isSubstitute, resolveModel, validateApp, versionProblems } from '@punyts/stateui-app/core';
 import type { AppBlueprint, ComponentLibrary, JsonObject as LibraryJsonObject, FunctionLookup, JsonValue as LibraryJsonValue, LibraryEntry, Node, PartSource, PatternKind } from '@punyts/stateui-app/core';
 import type { UiPartError } from '../application/ports/UiAppValidator.js';
 import { PART_KIND_WORDS } from '../domain/partReferences.js';
@@ -77,21 +77,40 @@ function componentErrors(name: string, body: UiPartBodies['components'], parts: 
     return probeErrors('components', name, undefined, { component: name } as Node, { ...parts, components }, context);
 }
 
-function datasetErrors(name: string, body: UiPartBodies['data'], parts: PartSource): UiBuildError[] {
-    const version = versionProblems(body as unknown as LibraryJsonObject, 'data');
+/**
+ * An asset (docs/design/assets.md): its shape first (`assetPartProblems`), then a shape or a prop as a composed
+ * component of a probe app is, and an image's or a clip's records as a dataset's of its model are
+ */
+function assetErrors(name: string, body: UiPartBodies['assets'], parts: PartSource, context: PartCheckContext): UiBuildError[] {
+    const version = isJsonObject(body as never) ? versionProblems(body as unknown as LibraryJsonObject, 'assets') : [];
     if (version.length > 0) return version;
-    if (!isJsonObject(body.records)) return [shapeError('data', name, '$.records', 'must be an object of records by key')];
+    const shape = assetPartProblems(name, body as unknown as LibraryJsonValue).map((problem) => shapeError('assets', name, problem.path, problem.reason));
+    if (shape.length > 0) return shape;
+    if (body.type === 'shape' || body.type === 'prop') {
+        const assets = { ...parts.assets, [name]: body };
+        return probeErrors('assets', name, undefined, { component: name } as Node, { ...parts, assets }, context);
+    }
+    if (body.type === 'image' || body.type === 'clip') return datasetErrors(name, { model: body.model, records: body.records }, parts, 'assets');
+    return [];
+}
+
+function datasetErrors(name: string, body: UiPartBodies['data'], parts: PartSource, kind: 'data' | 'assets' = 'data'): UiBuildError[] {
+    if (kind === 'data') {
+        const version = versionProblems(body as unknown as LibraryJsonObject, 'data');
+        if (version.length > 0) return version;
+    }
+    if (!isJsonObject(body.records)) return [shapeError(kind, name, '$.records', 'must be an object of records by key')];
     if (body.model === undefined) {
         const notRecords = Object.keys(body.records).filter((key) => !isJsonObject(body.records[key]));
-        return notRecords.map((key) => shapeError('data', name, `$.records.${key}`, 'a record must be an object'));
+        return notRecords.map((key) => shapeError(kind, name, `$.records.${key}`, 'a record must be an object'));
     }
-    if (typeof body.model !== 'string') return [shapeError('data', name, '$.model', 'must be the name of a model')];
+    if (typeof body.model !== 'string') return [shapeError(kind, name, '$.model', 'must be the name of a model')];
     const model = parts.models?.[body.model];
     if (model === undefined) {
         const near = nearestNames(body.model, Object.keys(parts.models ?? {}));
-        return [shapeError('data', name, '$.model', `the owner has no model "${body.model}"; nearest names: ${near.length > 0 ? near.join(', ') : '(none)'}`)];
+        return [shapeError(kind, name, '$.model', `the owner has no model "${body.model}"; nearest names: ${near.length > 0 ? near.join(', ') : '(none)'}`)];
     }
-    if (model.composes !== undefined) return [shapeError('data', name, '$.model', `"${body.model}" is a composed model, whose records are computed on read and never stored`)];
+    if (model.composes !== undefined) return [shapeError(kind, name, '$.model', `"${body.model}" is a composed model, whose records are computed on read and never stored`)];
     // A clip (docs/design/scene-org.md) keys only its rig family's bones
     const clips = clipRigErrors(body.records as unknown as LibraryJsonValue, '$.records');
     if (clips.length > 0) return clips;
@@ -238,9 +257,8 @@ export function partErrors<K extends PartKind>(kind: K, name: string, body: UiPa
             return readBundle(body as unknown as LibraryJsonValue).errors;
         case 'patterns':
             return patternErrors(name, body as UiPartBodies['patterns'], parts, context);
-        case 'icons':
-            if (!isAppIconName(name)) return [shapeError(kind, name, '$', `the name "${name}" must be lower-case letters, digits and hyphens, at most ${MAX_APP_ICON_NAME_LENGTH} characters`)];
-            return [...iconPartProblems(body as unknown as LibraryJsonValue).map((problem) => shapeError(kind, name, problem.path, problem.reason)), ...(isJsonObject(body as never) ? versionProblems(body as unknown as LibraryJsonObject, 'icons') : [])];
+        case 'assets':
+            return assetErrors(name, body as UiPartBodies['assets'], parts, context);
         default:
             return [shapeError(kind, name, '$', 'its kind has no check')];
     }

@@ -50,6 +50,6 @@ describe('loadPartSource', () => {
 
         // Assert
         expect(find.mock.calls.map(([kind, name]) => `${kind}/${name}`).sort()).toEqual(['components/banner', 'components/card', 'data/stock', 'models/product', 'themes/brand']);
-        expect(list.mock.calls.map(([kind]) => kind).sort()).toEqual(['components', 'data', 'models', 'themes']);
+        expect(list.mock.calls.map(([kind]) => kind).sort()).toEqual(['assets', 'components', 'data', 'models', 'themes']);
     });
 });

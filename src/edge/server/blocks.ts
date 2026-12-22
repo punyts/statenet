@@ -3,19 +3,23 @@ import { FIELDS_PROPERTY } from '@punyts/stateui-app/document';
 
 /**
  * The layers of blocks the editor's Blocks modal offers, in its order (docs/design/magnetic-editor-blocks.md): the
- * components come from the component catalog, the rest from the library's releases (the theme org's presets for themes)
+ * components come from the component catalog, the assets from the orgs' releases (docs/design/assets.md), the rest from
+ * the library's releases (the theme org's presets for themes)
  */
-export const BLOCK_LAYERS = ['components', 'screens', 'themes', 'data', 'logic'] as const;
+export const BLOCK_LAYERS = ['components', 'assets', 'screens', 'themes', 'data', 'logic'] as const;
 export type BlockLayer = (typeof BLOCK_LAYERS)[number];
 
 /** The layers whose blocks the server lists from the library: the components are the catalog's */
-export const LIBRARY_LAYERS = ['screens', 'themes', 'data', 'logic'] as const;
+export const LIBRARY_LAYERS = ['assets', 'screens', 'themes', 'data', 'logic'] as const;
 export type LibraryLayer = (typeof LIBRARY_LAYERS)[number];
 
 export const isLibraryLayer = (value: unknown): value is LibraryLayer => typeof value === 'string' && (LIBRARY_LAYERS as readonly string[]).includes(value);
 
 /** The icon a library block shows: one per layer, since a part names no icon of its own */
-export const LAYER_ICONS: Readonly<Record<LibraryLayer, string>> = { screens: 'layout-dashboard', themes: 'palette', data: 'database', logic: 'git-branch' };
+export const LAYER_ICONS: Readonly<Record<LibraryLayer, string>> = { assets: 'photo', screens: 'layout-dashboard', themes: 'palette', data: 'database', logic: 'git-branch' };
+
+/** The asset types the assets layer lists: an icon is named by its name and needs no block */
+const BLOCK_ASSET_TYPES: ReadonlySet<unknown> = new Set(['shape', 'prop', 'image', 'clip']);
 
 /** One block as the modal lists it */
 export interface Block {
@@ -27,8 +31,10 @@ export interface Block {
     /** More words the search reads */
     readonly purposes: readonly string[];
     readonly icon: string;
-    /** The chip it is found under: the first segment of its name (`business`, `science`), or a theme's facet-free `theme` */
+    /** The chip it is found under: the first segment of its name (`business`, `science`), a theme's facet-free `theme`, an asset's taxonomy root (`diagrams`) */
     readonly group: string;
+    /** An asset's type: shape, prop, image or clip */
+    readonly type?: string;
     /** The release, `<address>@<version>` (`<name>@<version>` for a dataset, which has no address); absent for a theme preset */
     readonly from?: string;
 }
@@ -47,6 +53,7 @@ const stringsOf = (value: unknown): string[] => (Array.isArray(value) ? value.fi
 function titleOf(layer: LibraryLayer, release: ReleasedBody): string {
     const segments = release.name.split('.');
     const last = segments[segments.length - 1] ?? release.name;
+    if (layer === 'assets') return textOf(release.body['title']) || wordsOf(last);
     if (layer === 'screens') {
         const params = release.body['params'];
         const title = isRecord(params) && isRecord(params['title']) ? params['title']['default'] : undefined;
@@ -62,12 +69,13 @@ function titleOf(layer: LibraryLayer, release: ReleasedBody): string {
 function fitsLayer(layer: LibraryLayer, release: ReleasedBody): boolean {
     if (layer === 'screens') return release.kind === 'patterns' && release.body['kind'] === 'screen';
     if (layer === 'data') return release.kind === 'data';
+    if (layer === 'assets') return release.kind === 'assets' && BLOCK_ASSET_TYPES.has(release.body['type']);
     return layer === 'logic' && release.kind === 'logic';
 }
 
 /**
- * The library's blocks of a layer from its newest releases: those of the library owner only, so an images org dataset
- * or a shape is left out. Sorted by group, then by title
+ * The library's blocks of a layer from its newest releases, those `isLibrary` keeps: the library owner's for screens,
+ * data and logic; every public owner's for assets, grouped by taxonomy root. Sorted by group, then by title
  */
 export function libraryBlocks(layer: Exclude<LibraryLayer, 'themes'>, releases: readonly ReleasedBody[], isLibrary: (release: ReleasedBody) => boolean, fromOf: (release: ReleasedBody) => string): Block[] {
     const blocks: Block[] = [];
@@ -75,7 +83,11 @@ export function libraryBlocks(layer: Exclude<LibraryLayer, 'themes'>, releases: 
         if (!fitsLayer(layer, release) || !isLibrary(release)) continue;
         const subject = release.name.split('.').slice(1, -1).map(wordsOf).join(' · ');
         const summary = textOf(release.body['summary']) || subject;
-        blocks.push({ name: release.name, title: titleOf(layer, release), summary, purposes: [...stringsOf(release.body['purposes']), subject], icon: LAYER_ICONS[layer], group: release.name.split('.')[0] ?? '', from: fromOf(release) });
+        const asset = layer === 'assets';
+        const taxonomy = asset ? textOf(release.body['taxonomy']) : '';
+        const group = asset ? (taxonomy.split('.')[0] ?? '') : (release.name.split('.')[0] ?? '');
+        const purposes = [...stringsOf(release.body['purposes']), ...(asset ? [...stringsOf(release.body['tags']), taxonomy] : []), subject];
+        blocks.push({ name: release.name, title: titleOf(layer, release), summary, purposes, icon: LAYER_ICONS[layer], group, ...(asset && { type: textOf(release.body['type']) }), from: fromOf(release) });
     }
     return blocks.sort((a, b) => a.group.localeCompare(b.group) || a.title.localeCompare(b.title));
 }
@@ -93,6 +105,16 @@ export function themeBlocks(presets: readonly { readonly name: string; readonly 
             group: 'theme'
         };
     });
+}
+
+/**
+ * The node a placed asset is (docs/design/assets.md, "Resolution"): a shape or a prop by its name as a component; an
+ * image as an image over its record's raster; a clip has no node of its own (a figure's rig plays it)
+ */
+export function assetNode(name: string, type: string): Record<string, unknown> | undefined {
+    if (type === 'shape' || type === 'prop') return { component: name };
+    if (type === 'image') return { component: 'image', '<-raster': `$.runtime.assets.${name}.records.image` };
+    return undefined;
 }
 
 /** The name a library dataset is bound under, the one the library's screens read: `…sampleCashEntries` as `cashEntries` */

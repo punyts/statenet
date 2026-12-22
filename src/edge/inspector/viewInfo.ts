@@ -58,6 +58,7 @@ export type TreeKind =
     | 'unit'
     | 'component'
     | 'pattern'
+    | 'asset'
     | 'connection'
     | 'endpoint'
     | 'person'
@@ -210,6 +211,8 @@ export interface TreeInput {
     readonly modules: readonly { readonly name: string; readonly units: readonly { readonly group: string; readonly name: string }[]; readonly needs: readonly string[] }[];
     readonly components: readonly string[];
     readonly patterns: readonly string[];
+    /** The owner's assets (docs/design/assets.md), their own and the ones they link */
+    readonly assets: readonly string[];
     readonly connections: readonly GraphConnection[];
     /** The name of each workspace that shares a dataset, by its id */
     readonly ownerNames: Readonly<Record<string, string>>;
@@ -281,7 +284,7 @@ function places(node: unknown, component: string): boolean {
 
 
 /**
- * The owner's statenet as a tree of state paths: `$`, then `$.components`, `$.themes`, `$.data`, `$.models`, `$.logic`,
+ * The owner's statenet as a tree of state paths: `$`, then `$.components`, `$.assets`, `$.themes`, `$.data`, `$.models`, `$.logic`,
  * `$.connections`, `$.functions` and `$.people`, each holding every part of that kind the owner has. An
  * app's definition is a component (docs/design/state-definitions-and-instances.md), so the owner's apps are under
  * `$.components` beside its composed and library components. A part the
@@ -412,6 +415,17 @@ export function ownerTreeOf(input: TreeInput): { nodes: TreeNode[]; edges: TreeE
     // Patterns are stored at `component` too (`<owner>/component/<pattern>`): one name is one component
     for (const pattern of input.patterns) add({ id: `$.components.${pattern}`, parent: '$.components', kind: 'pattern', label: pattern, note: '', used: false });
 
+    // $.assets: an asset is used when the app names it as an icon, places it as a component or reads its records
+    const iconNames = isRecord(document['icons']) ? Object.keys(document['icons']) : [];
+    const recorded = isRecord(document['assets']) ? Object.keys(document['assets']) : [];
+    const assetsUsed = new Set([...iconNames, ...recorded, ...composed]);
+    branch('$.assets', '$', '$.assets', input.assets.some((name) => assetsUsed.has(name)));
+    for (const asset of input.assets) {
+        const used = assetsUsed.has(asset);
+        add({ id: `$.assets.${asset}`, parent: '$.assets', kind: 'asset', label: asset, note: '', used });
+        if (used) edges.push({ from: app, to: `$.assets.${asset}`, kind: 'uses' });
+    }
+
     // $.connections with their endpoints, and an endpoint the logic calls that its connection lacks
     const calls = callsOf(document);
     const called = new Set(calls.map((call) => call.connection));
@@ -511,8 +525,8 @@ export function ownerTreeOf(input: TreeInput): { nodes: TreeNode[]; edges: TreeE
 // ---- The overlay tree ----------------------------------------------------------------------------------------------
 
 /** The key under the owner each branch of parts is stored at */
-const PART_BRANCHES: Readonly<Record<string, string>> = { '$.components': 'component', '$.themes': 'theme', '$.data': 'data', '$.models': 'model', '$.logic': 'logic' };
-const PART_NODES = new Set<TreeKind>(['app', 'component', 'pattern', 'theme', 'dataset', 'model', 'module']);
+const PART_BRANCHES: Readonly<Record<string, string>> = { '$.components': 'component', '$.assets': 'asset', '$.themes': 'theme', '$.data': 'data', '$.models': 'model', '$.logic': 'logic' };
+const PART_NODES = new Set<TreeKind>(['app', 'component', 'pattern', 'asset', 'theme', 'dataset', 'model', 'module']);
 
 /** True when the instance's stored state has a value at `path` */
 function overlaySet(overlay: JsonRecord, path: readonly string[]): boolean {
@@ -558,7 +572,8 @@ function overlayTree(nodes: Map<string, TreeNode>, edges: TreeEdge[], statenet: 
         } else if (key !== undefined && node.kind === 'branch') {
             drawn.push({ ...node, label: `${statenet.owner}/${key}` });
         } else if (branchKey !== undefined && PART_NODES.has(node.kind)) {
-            const address = `${statenet.owner}/${branchKey}/${last}`;
+            // A part's whole name follows its branch: a dotted one (universal.bpmn.task) is one name
+            const address = `${statenet.owner}/${branchKey}/${node.id.slice((node.parent ?? '').length + 1)}`;
             byAddress.set(address, node.id);
             drawn.push({ ...node, ...at(address) });
         } else if (node.kind === 'instance') {

@@ -194,6 +194,27 @@ describe('installSeed', () => {
         expect((await node.storage.load('4/theme/tide'))?.revision).toBe(1);
     });
 
+    it("should empty a seed owner's parts that a changed seed no longer holds, when the target lists them", async () => {
+        // Arrange
+        const node = await nodeOver();
+        const dropped = { path: 'component/chat', state: { '@part': { id: 'c1', kind: 'components', createdAt: '2026-11-29T00:00:00.000Z' }, tree: {} } };
+        const asset = { path: 'asset/chat', state: { '@part': { id: 'a1', kind: 'assets', createdAt: '2026-11-29T00:00:00.000Z' }, type: 'icon', taxonomy: 'ui.communication', outline: ['M4 5h16'] } };
+        const options = { update: true };
+        await installSeed([dropped], node.target('4'), options);
+        await stored(node.storage, '4/component/chat');
+        const target: SeedTarget = { ...node.target('4'), partAddresses: async () => ['4/component/chat'] };
+
+        // Act
+        const updated = await installSeed([asset], target, options);
+        await expect.poll(async () => (await node.storage.load('4/component/chat'))?.revision, { timeout: 5000 }).toBe(2);
+
+        // Assert
+        // the asset is new, so the seed is installed there; the part it dropped is emptied in the same batch
+        expect(updated).toEqual({ result: 'installed', namespaces: 1 });
+        expect((await node.storage.load('4/component/chat'))?.state).toEqual({});
+        expect((await node.storage.load('4/asset/chat'))?.state).toEqual(asset.state);
+    });
+
     it('should never overwrite: a second install, or one over an owner that holds anything, leaves it alone', async () => {
         // Arrange
         const node = await nodeOver();

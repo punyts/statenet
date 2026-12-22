@@ -1,0 +1,89 @@
+{
+  "@part": {
+    "id": "29b83708-45f3-511f-b902-cd1baadd3503",
+    "kind": "assets",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "type": "prop",
+  "taxonomy": "places.rooms",
+  "summary": "Floor tile: a 1 m square floor tile, 5 cm thick, its top at y 0",
+  "purposes": [
+    "tile a floor",
+    "square floor piece",
+    "build a room in a 3D scene",
+    "walls and floors for an interior"
+  ],
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "tile": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 1,
+          "height": 0.05,
+          "depth": 1
+        },
+        "material": {
+          "color": "{material.stone.color}",
+          "roughness": "{material.stone.roughness}",
+          "metalness": "{material.stone.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          -0.025,
+          0
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "sockets": {
+    "top": {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c0ced7f28a21ede9a6a0938de9553ab52834df3461ea7e1d8ffe5c0a9aa9e9f3"
+  }
+}

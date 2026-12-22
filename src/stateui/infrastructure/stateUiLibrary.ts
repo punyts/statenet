@@ -75,7 +75,8 @@ export function isCatalogFile(value: unknown): value is CatalogFile {
 export type IconPath = string | { readonly d: string; readonly fill?: true; readonly stroke?: false; readonly opacity?: number };
 
 export interface IconEntry {
-    readonly category: string;
+    /** Its taxonomy code under `ui` (`ui.arrows`) */
+    readonly taxonomy: string;
     readonly tags: readonly string[];
     readonly outline: readonly IconPath[];
     /** Present only when the icon set ships a filled variant */
@@ -155,8 +156,9 @@ function isPathList(value: unknown): value is readonly IconPath[] {
 }
 
 /**
- * Reads the icons org's seed (`<dir>/icon/<name>.json` and its packs, `<dir>/bundle/<name>.json`) into an `IconsFile`.
- * The seed is statenet's own (`seed/7`), committed; an icon without outline paths is left out, and a folder that is not
+ * Reads the icons org's seed (its icon assets, `<dir>/asset/<name>.json` of type icon, and its packs,
+ * `<dir>/bundle/<name>.json`) into an `IconsFile`. The seed is statenet's own (`seed/7`), committed; an icon's category is
+ * its taxonomy below `ui` (`ui.arrows` is `arrows`), an icon without outline paths is left out, and a folder that is not
  * there gives no icons
  */
 export function readIconSeed(dir: string = seedDirOf(SEED_OWNERS.icons)): IconsFile {
@@ -169,10 +171,11 @@ export function readIconSeed(dir: string = seedDirOf(SEED_OWNERS.icons)): IconsF
             .map((file) => [file.slice(0, -'.json'.length), JSON.parse(readFileSync(join(folder, file), 'utf8')) as Record<string, unknown>]);
     };
     const icons: Record<string, IconEntry> = {};
-    for (const [name, body] of read('icon')) {
-        if (!isPathList(body['outline'])) continue;
+    for (const [name, body] of read('asset')) {
+        if (body['type'] !== 'icon' || !isPathList(body['outline'])) continue;
+        const taxonomy = typeof body['taxonomy'] === 'string' ? body['taxonomy'] : '';
         icons[name] = {
-            category: typeof body['category'] === 'string' ? body['category'] : '',
+            taxonomy,
             tags: Array.isArray(body['tags']) ? body['tags'].filter((tag): tag is string => typeof tag === 'string') : [],
             outline: body['outline'],
             ...(isPathList(body['filled']) && { filled: body['filled'] })
@@ -180,8 +183,8 @@ export function readIconSeed(dir: string = seedDirOf(SEED_OWNERS.icons)): IconsF
     }
     const packs: Record<string, readonly string[]> = {};
     for (const [name, body] of read('bundle')) {
-        const parts = body['parts'] as { icons?: unknown } | undefined;
-        if (Array.isArray(parts?.icons)) packs[name] = parts.icons.filter((icon): icon is string => typeof icon === 'string');
+        const parts = body['parts'] as { assets?: unknown } | undefined;
+        if (Array.isArray(parts?.assets)) packs[name] = parts.assets.filter((icon): icon is string => typeof icon === 'string');
     }
     return { icons, packs };
 }

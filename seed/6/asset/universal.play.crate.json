@@ -1,0 +1,143 @@
+{
+  "@part": {
+    "id": "c8b49d70-d3a1-5bff-8a74-fb0b028bc264",
+    "kind": "assets",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "type": "prop",
+  "taxonomy": "objects.play",
+  "summary": "Crate: a wooden crate 0.6 m on a side, banded",
+  "purposes": [
+    "crate to push or stack",
+    "wooden box",
+    "game object in a 3D scene",
+    "pick-up or obstacle for a game"
+  ],
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "box": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.6,
+          "height": 0.6,
+          "depth": 0.6
+        },
+        "material": {
+          "color": "{material.wood.color}",
+          "roughness": "{material.wood.roughness}",
+          "metalness": "{material.wood.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.3,
+          0
+        ]
+      },
+      "bandTop": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.62,
+          "height": 0.05,
+          "depth": 0.62
+        },
+        "material": {
+          "color": "{material.metal.color}",
+          "roughness": "{material.metal.roughness}",
+          "metalness": "{material.metal.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.52,
+          0
+        ]
+      },
+      "bandLow": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.62,
+          "height": 0.05,
+          "depth": 0.62
+        },
+        "material": {
+          "color": "{material.metal.color}",
+          "roughness": "{material.metal.roughness}",
+          "metalness": "{material.metal.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.08,
+          0
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "sockets": {
+    "top": {
+      "at": [
+        0,
+        0.6,
+        0
+      ],
+      "facing": [
+        0,
+        1,
+        0
+      ]
+    },
+    "push": {
+      "at": [
+        0,
+        0.3,
+        0.3
+      ],
+      "facing": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5e7c89d6f22ffbfd986cc800fc19b2de9a18f104a1e1678fd66b20183ff2e164"
+  }
+}

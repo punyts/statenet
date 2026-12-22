@@ -338,6 +338,22 @@ export class PartNamespaces {
     }
 
     /**
+     * The owner's addresses whose stored state holds a part header (`@part` of any kind, one no longer known too), or
+     * none when the storage cannot list its addresses
+     */
+    async partAddresses(): Promise<string[]> {
+        if (this.store.addresses === undefined) return [];
+        const found: string[] = [];
+        for (const address of await this.store.addresses(`${this.owners.of(this.ownerId)}/`)) {
+            const open = this.authorities.get(address);
+            const state = open !== undefined ? (await open).state() : (await this.store.load(address))?.state;
+            const header = typeof state === 'object' && state !== null ? (state as Record<string, unknown>)['@part'] : undefined;
+            if (typeof header === 'object' && header !== null) found.push(address);
+        }
+        return found;
+    }
+
+    /**
      * Rebuilds the index from the stored parts (a node that starts, or an index lost or behind): an entry for each part
      * the storage holds, unless the index has it at that revision or newer, and no entry for a part whose namespace
      * holds no part with its id, written as one replace of the index (one durable write however many parts changed).

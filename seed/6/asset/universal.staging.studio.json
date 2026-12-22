@@ -1,0 +1,106 @@
+{
+  "@part": {
+    "id": "bac48c74-0e88-5dd0-8258-595ea6f400fb",
+    "kind": "assets",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "type": "prop",
+  "taxonomy": "scenes.staging",
+  "summary": "Studio lights: a key, a fill and a rim light, soft and neutral, for showing a model",
+  "purposes": [
+    "three-point lighting",
+    "light a product or figure",
+    "light a 3D scene",
+    "lighting set-up for a scene"
+  ],
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "key": {
+        "component": "light",
+        "kind": "directional",
+        "color": "{palette.white}",
+        "intensity": 2.2,
+        "position": [
+          4,
+          6,
+          5
+        ],
+        "shadows": true
+      },
+      "fill": {
+        "component": "light",
+        "kind": "directional",
+        "color": "{palette.blue.100}",
+        "intensity": 0.8,
+        "position": [
+          -5,
+          3,
+          3
+        ]
+      },
+      "rim": {
+        "component": "light",
+        "kind": "directional",
+        "color": "{palette.white}",
+        "intensity": 1.2,
+        "position": [
+          0,
+          5,
+          -6
+        ]
+      },
+      "ambient": {
+        "component": "light",
+        "kind": "ambient",
+        "color": "{palette.white}",
+        "intensity": 0.3
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "rotation",
+      "description": "The rig's turn about y: where its key light comes from"
+    },
+    {
+      "path": "scale",
+      "description": "Its spread, [1, 1, 1] for a scene about 10 m across"
+    },
+    {
+      "path": "children.key.intensity",
+      "description": "The key light's brightness"
+    },
+    {
+      "path": "children.fill.intensity",
+      "description": "The fill light's brightness"
+    },
+    {
+      "path": "children.rim.intensity",
+      "description": "The rim light's brightness"
+    },
+    {
+      "path": "children.ambient.intensity",
+      "description": "The ambient light's brightness"
+    }
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5d73cd51c31aca9ca6db653384c507c531a8ac6a7f01709c0de2a18a5285121f"
+  }
+}

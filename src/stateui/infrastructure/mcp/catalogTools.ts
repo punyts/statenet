@@ -1,7 +1,8 @@
-import { ANY_ARCHETYPE, ARCHETYPES } from '@punyts/stateui-app/core';
+import { ANY_ARCHETYPE, ARCHETYPES, ASSET_TYPES } from '@punyts/stateui-app/core';
+import type { AssetType } from '@punyts/stateui-app/core';
 import type { ArchetypeScope } from '@punyts/stateui-app/core';
 import type { UiBuilderUseCases } from '../../config/createUiBuilder.js';
-import { DEFAULT_ICON_LIST_LIMIT, MAX_ICON_LIST_LIMIT } from '../../application/use-cases/ListIcons.js';
+import { DEFAULT_ASSET_LIMIT, MAX_ASSET_LIMIT } from '../../application/use-cases/SearchAssets.js';
 import { DEFAULT_SEARCH_LIMIT, MAX_SEARCH_LIMIT } from '../StateUiComponentCatalog.js';
 import { ARCHETYPE_SEARCH_TEXT, READ_ONLY, defineInput, fail, succeed } from './toolKit.js';
 import type { UiToolDefinition } from './toolKit.js';
@@ -24,12 +25,13 @@ const COMPONENT_GET = defineInput({
     name: { type: 'string', required: true, description: 'The component name from ui_components_search, such as "button"' }
 });
 
-const ICONS_LIST = defineInput({
-    query: { type: 'string', description: 'Words that must each match an icon name, tag or category' },
-    category: { type: 'string', description: 'Only icons of this category' },
-    pack: { type: 'string', description: 'Only the icons of this pack of the icons org, such as "core" or "tabler.arrows"; a list without words or pack names the packs' },
-    filled: { type: 'boolean', description: 'true: only icons that have a filled variant' },
-    limit: { type: 'integer', minimum: 1, maximum: MAX_ICON_LIST_LIMIT, description: `How many icons to return (default ${DEFAULT_ICON_LIST_LIMIT})` }
+const ASSETS_SEARCH = defineInput({
+    query: { type: 'string', description: 'What the asset is, in plain words ("arrow left", "a BPMN user task", "oak wood texture"); absent lists by name and counts the assets by taxonomy code' },
+    type: { type: 'string', enum: [...ASSET_TYPES], description: 'Only assets of this type: icon, shape (2D), prop (3D figure or prop), image or clip (animation clips)' },
+    taxonomy: { type: 'string', description: 'Only assets at this taxonomy code or below it, such as "diagrams.bpmn" or "ui.arrows"' },
+    set: { type: 'string', description: 'Only the assets of this set (a bundle of assets, yours or an org\'s), such as "tabler.arrows" or "universal.bpmn.bundle"' },
+    from: { type: 'string', enum: ['own', 'library'], description: 'own: only your assets (yours and the ones you linked); library: only the orgs\'; absent: both, yours first' },
+    limit: { type: 'integer', minimum: 1, maximum: MAX_ASSET_LIMIT, description: `How many to return (default ${DEFAULT_ASSET_LIMIT})` }
 });
 
 const TOKENS_LIST = defineInput({
@@ -38,9 +40,9 @@ const TOKENS_LIST = defineInput({
     includeOverlays: { type: 'boolean', description: 'true: also list the shipped theme overlays by kind with the token groups each kind may touch' }
 });
 
-/** The catalog tools: discover the components, icons and theme tokens an application can use */
+/** The catalog tools: discover the components, assets and theme tokens an application can use */
 export function createCatalogTools(
-    useCases: Pick<UiBuilderUseCases, 'searchComponents' | 'searchPatterns' | 'getComponent' | 'listIcons' | 'listTokens'>
+    useCases: Pick<UiBuilderUseCases, 'searchComponents' | 'searchPatterns' | 'getComponent' | 'searchAssets' | 'listTokens'>
 ): readonly UiToolDefinition[] {
     return [
         {
@@ -99,21 +101,24 @@ export function createCatalogTools(
             }
         },
         {
-            name: 'ui_icons_list',
+            name: 'ui_assets_search',
             description:
-                "Search the icons an app may name by words, tag, category or pack: the owner's icon parts (ui_icons_write, or linked from a pack) first, then the icons org's. Returns icon names with category, tags, whether a filled variant exists and source (owner or org), best matches first, how many more matched, and with no words the icons org's packs. An owner's icon wins over the org's of the same name. Icon names in an application must come from this list.",
-            inputSchema: ICONS_LIST.schema,
+                "Search the assets an app may use: icons, 2D shapes, 3D props and figures, images and animation clips, yours (ui_assets_write, or linked from a set you took) first, then the orgs' (the icons, universal and images orgs). Narrow by type, taxonomy code and set. Returns { hits: [{ name, type, taxonomy, title?, summary?, source (own, linked or library), from? }], total, more, taxonomy? } best first; with no query, by name with the count at each taxonomy code. An icon is named by its name (icon: \"chat\"), wherever it comes from; a library shape, prop, image or clip is taken first with ui_version take from its from (link it to follow its updates), then a shape or prop is a node's component and an image or clip is read at $.runtime.assets.<name>. Icon names in an application must come from this search.",
+            inputSchema: ASSETS_SEARCH.schema,
             annotations: READ_ONLY,
             run: async (args) => {
-                const parsed = ICONS_LIST.parse(args);
+                const parsed = ASSETS_SEARCH.parse(args);
                 if (!parsed.ok) return fail('invalid-argument', parsed.message, { argument: parsed.argument });
-                const outcome = await useCases.listIcons.execute({
-                    ...(parsed.value.query !== undefined && { query: parsed.value.query }),
-                    ...(parsed.value.category !== undefined && { category: parsed.value.category }),
-                    ...(parsed.value.filled !== undefined && { filled: parsed.value.filled }),
-                    ...(parsed.value.pack !== undefined && { pack: parsed.value.pack }),
-                    ...(parsed.value.limit !== undefined && { limit: parsed.value.limit })
+                const { query, type, taxonomy, set, from, limit } = parsed.value;
+                const outcome = await useCases.searchAssets.execute({
+                    ...(query !== undefined && { query }),
+                    ...(type !== undefined && { type: type as AssetType }),
+                    ...(taxonomy !== undefined && { taxonomy }),
+                    ...(set !== undefined && { set }),
+                    ...(from !== undefined && { from: from as 'own' | 'library' }),
+                    ...(limit !== undefined && { limit })
                 });
+                if (outcome.kind === 'invalid') return fail('invalid-argument', outcome.reason, {});
                 return succeed(outcome.result);
             }
         },

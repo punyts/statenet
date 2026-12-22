@@ -12,8 +12,12 @@ const SOURCE_KEYS: Partial<Record<PartKind, keyof PartSource>> = {
     references: 'references',
     lenses: 'lenses',
     data: 'datasets',
-    components: 'components'
+    components: 'components',
+    assets: 'assets'
 };
+
+/** A link into where the runtime holds the assembled document's image and clip assets, by dotted name, anywhere in a text (an expression reads one inside its braces) */
+const ASSETS_PATH = /\$\.runtime\.assets\.([A-Za-z][\w.-]*)/g;
 
 /**
  * The owner parts reachable from `start`, loaded into a `PartSource`: each part found brings in the parts it names
@@ -21,7 +25,7 @@ const SOURCE_KEYS: Partial<Record<PartKind, keyof PartSource>> = {
  * components, missing parts) are left out, so assembling reports them; the owner's parts of the kind with names near one
  * (`nearestNames`) are loaded too, so the error can name them. Only those: an app names library components, and loading
  * every component of an owner who has hundreds made each write of the app take a second. Given the body being assembled (an app, or the
- * component or pattern a probe app holds), the owner's icon parts it or any loaded part names are loaded too (`icons`).
+ * component or pattern a probe app holds), the owner's icon, image and clip assets it or any loaded part names are loaded too (`assets`).
  * Given `scope`, the app being assembled (or `null` for none: an owner's component or pattern), a component scoped to
  * another app (`app` in its body, docs/design/components-view.md) is left out, so its use reads as an unknown component
  */
@@ -44,16 +48,17 @@ export async function loadPartSource(parts: UiPartRepository, start: readonly Pa
         const found = owned.has(ref.name) ? await parts.findByName(ref.kind, ref.name) : undefined;
         const part = found !== undefined && ref.kind === 'components' && scope !== undefined && !inScope(found.body, scope) ? undefined : found;
         if (part === undefined) {
-            // A library component is not missing, but a misspelt owner component is near the names the owner has
-            for (const name of nearestNames(ref.name, owned)) queue.push({ kind: ref.kind, name });
+            // A library component is not missing, but a misspelt owner component is near the names the owner has; a
+            // name that is not an asset is a component's
+            if (ref.kind !== 'assets') for (const name of nearestNames(ref.name, owned)) queue.push({ kind: ref.kind, name });
             continue;
         }
         (source[key] ??= {})[ref.name] = part.body;
         queue.push(...partReferences(ref.kind, part.body));
     }
     if (body !== undefined) {
-        const icons = await namedIcons(parts, [body, ...Object.values(source).flatMap((kind) => Object.values(kind))]);
-        if (Object.keys(icons).length > 0) source['icons'] = icons;
+        const assets = await namedAssets(parts, [body, ...Object.values(source).flatMap((kind) => Object.values(kind))]);
+        if (Object.keys(assets).length > 0) source['assets'] = { ...source['assets'], ...assets };
     }
     return source as PartSource;
 }
@@ -72,21 +77,33 @@ export function stringsOf(value: unknown, into: Set<string>): void {
 }
 
 /**
- * The owner's icon parts (their own and the ones they link) that the bodies name: a string anywhere in them that is the
- * name of an icon part. They ride in the assembled document's `icons`, so they win over the icons org's of the same name.
- * The owner's own come before the ones they link (a taken pack), up to `MAX_APP_ICONS`: a linked org icon the cap leaves
- * out still resolves through the org
+ * The owner's icon, image and clip assets (their own and the ones they link) that the bodies name: an icon by a string
+ * anywhere in them that is its name, as a node may name an icon under any icon-typed property; an image or a clip by a
+ * link into `$.runtime.assets.<name>`. Icons ride in the assembled document's `icons`, so they win over the icons org's
+ * of the same name: the owner's own come before the ones they link (a taken pack), up to `MAX_APP_ICONS`, and a
+ * linked org icon the cap leaves out still resolves through the org
  */
-async function namedIcons(parts: UiPartRepository, bodies: readonly unknown[]): Promise<Record<string, unknown>> {
-    const owned = (await parts.list('icons')).map(({ name }) => name);
+async function namedAssets(parts: UiPartRepository, bodies: readonly unknown[]): Promise<Record<string, unknown>> {
+    const owned = (await parts.list('assets')).map(({ name }) => name);
     if (owned.length === 0) return {};
     const strings = new Set<string>();
     for (const body of bodies) stringsOf(body, strings);
+    const read = new Set<string>();
+    for (const text of strings) {
+        for (const match of text.matchAll(ASSETS_PATH)) {
+            const steps = (match[1] ?? '').split('.');
+            for (let count = 1; count <= steps.length; count++) read.add(steps.slice(0, count).join('.'));
+        }
+    }
     const own: [string, unknown][] = [];
     const linked: [string, unknown][] = [];
-    for (const name of owned.filter((icon) => strings.has(icon)).sort()) {
-        const part = await parts.findByName('icons', name);
-        if (part !== undefined) (part.link === undefined ? own : linked).push([name, part.body]);
+    const recorded: [string, unknown][] = [];
+    for (const name of owned.filter((asset) => strings.has(asset) || read.has(asset)).sort()) {
+        const part = await parts.findByName('assets', name);
+        if (part === undefined) continue;
+        const type = (part.body as { type?: unknown }).type;
+        if (type === 'icon' && strings.has(name)) (part.link === undefined ? own : linked).push([name, part.body]);
+        else if ((type === 'image' || type === 'clip') && read.has(name)) recorded.push([name, part.body]);
     }
-    return Object.fromEntries([...own, ...linked].slice(0, MAX_APP_ICONS));
+    return Object.fromEntries([...[...own, ...linked].slice(0, MAX_APP_ICONS), ...recorded]);
 }

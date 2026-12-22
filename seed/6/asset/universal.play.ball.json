@@ -1,0 +1,82 @@
+{
+  "@part": {
+    "id": "b7312e2c-831d-500f-bfc3-b11f17a5189c",
+    "kind": "assets",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "type": "prop",
+  "taxonomy": "objects.play",
+  "summary": "Ball: a ball 0.22 m across resting on the floor",
+  "purposes": [
+    "ball to kick",
+    "bouncing ball",
+    "game object in a 3D scene",
+    "pick-up or obstacle for a game"
+  ],
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "ball": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "sphere",
+          "radius": 0.11
+        },
+        "material": {
+          "color": "{material.rubber.color}",
+          "roughness": "{material.rubber.roughness}",
+          "metalness": "{material.rubber.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.11,
+          0
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "sockets": {
+    "top": {
+      "at": [
+        0,
+        0.22,
+        0
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0ea250dbf9963fe3bb26b25e1ff28b1fc02a550d05f02a43c0b809040a541f36"
+  }
+}

@@ -234,6 +234,8 @@ describe("The editor's views of an app", () => {
             modules: [{ name: 'billing', units: [{ group: 'rules', name: 'total' }], needs: [] }, { name: 'spare', units: [], needs: [] }],
             components: ['appHeader', 'footer'],
             patterns: ['cardList'],
+
+            assets: [],
             connections: [{ name: 'weather', host: 'api.example.com', endpoints: [{ name: 'today', method: 'GET', path: '/today' }] }, { name: 'mail', host: 'mail.example.com', endpoints: [] }],
             ownerNames: { w2: 'Acme' },
             appNames: { a2: 'Stock' },
@@ -244,7 +246,7 @@ describe("The editor's views of an app", () => {
 
         // Assert
         const node = (id: string) => tree.nodes.find((candidate) => candidate.id === id);
-        expect(tree.nodes.filter((each) => each.parent === '$').map((each) => each.id)).toEqual(['$.components', '$.themes', '$.data', '$.models', '$.logic', '$.connections', '$.functions', '$.people']);
+        expect(tree.nodes.filter((each) => each.parent === '$').map((each) => each.id)).toEqual(['$.components', '$.themes', '$.data', '$.models', '$.logic', '$.assets', '$.connections', '$.functions', '$.people']);
         expect(tree.nodes.every((each) => each.parent === null || (each.id.startsWith(each.parent + '.') && tree.nodes.some((other) => other.id === each.parent)))).toBe(true);
         expect(node('$.components.tasks')).toMatchObject({ kind: 'app', label: 'Tasks', current: true, count: 3, screens: ['home', 'details'] });
         expect(node('$.components.stock')).toMatchObject({ used: false, appId: 'a2' });
@@ -296,7 +298,7 @@ describe("The editor's views of an app", () => {
         const tree = ownerTreeOf({
             app: { id: 'A1', name: 'tasks', title: 'Tasks', uses: { data: { tasks: { dataset: 'tasks' } } }, document, sharedWith: 0 },
             apps: [{ id: 'A1', name: 'tasks', title: 'Tasks' }],
-            themes: [], datasets: [{ name: 'tasks', keys: [] }], models: [], modules: [], components: ['appHeader'], patterns: ['cardList'], connections: [],
+            themes: [], datasets: [{ name: 'tasks', keys: [] }], models: [], modules: [], components: ['appHeader'], patterns: ['cardList'], assets: ['universal.bpmn.task'], connections: [],
             ownerNames: {}, appNames: {}, manages: true,
             person: { id: 'U1', name: 'Ana', apps: [{ id: 'A1', updatedAt: '2026-11-17T10:00:00.000Z' }] },
             functions: [],
@@ -328,6 +330,8 @@ describe("The editor's views of an app", () => {
         // A pattern is a component: one branch, at `component`
         expect(node('$.components.cardList')).toMatchObject({ kind: 'pattern', address: '17/component/cardList' });
         expect(node('$.patterns')).toBeUndefined();
+        // A dotted name is one part: its address holds the whole name
+        expect(node('$.assets.universal.bpmn.task')).toMatchObject({ kind: 'asset', address: '17/asset/universal.bpmn.task' });
         // Held by a token that is held; a fenced token holds nothing
         expect(node('$.data.tasks')).toMatchObject({ address: '17/data/tasks', revision: 9, held: true });
         expect(node('$.system.parts')).toMatchObject({ kind: 'index', note: '3', address: '17/system/parts', revision: 12 });
@@ -353,7 +357,7 @@ describe("The editor's views of an app", () => {
         const tree = ownerTreeOf({
             app: { id: 'a1', name: 'tasks', title: 'Tasks', uses: {}, document, sharedWith: 0 },
             apps: [{ id: 'a1', name: 'tasks', title: 'Tasks' }, { id: 'a2', name: 'stock', title: 'Stock' }],
-            themes: [], datasets: [], models: [], modules: [], components: [], patterns: [], connections: [],
+            themes: [], datasets: [], models: [], modules: [], components: [], patterns: [], assets: [], connections: [],
             ownerNames: {}, appNames: {}, manages: false,
             person: { id: 'u1', name: 'Ana', apps: [{ id: 'a1', updatedAt: '2026-11-17T10:00:00.000Z' }, { id: 'a2', updatedAt: '2026-11-16T10:00:00.000Z' }] },
             functions: []
@@ -386,6 +390,8 @@ describe("The editor's views of an app", () => {
             modules: [],
             components: [],
             patterns: [],
+
+            assets: [],
             connections: [],
             ownerNames: {},
             appNames: {},
@@ -418,6 +424,8 @@ describe("The editor's views of an app", () => {
             modules: [{ name: 'diagrams', units: [{ group: 'computes', name: 'layout' }], needs: [] }],
             components: [],
             patterns: [],
+
+            assets: [],
             connections: [],
             ownerNames: {},
             appNames: {},

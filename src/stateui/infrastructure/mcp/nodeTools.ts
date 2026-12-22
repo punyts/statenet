@@ -1,7 +1,7 @@
 import { LANGUAGE_CODE } from '@punyts/stateui-app/core';
 import type { UiBuilderUseCases } from '../../config/createUiBuilder.js';
 import type { MissingPart } from '../../application/partAppCheck.js';
-import type { IconOperation } from '../../application/use-cases/WriteIcons.js';
+import type { AssetOperation } from '../../application/use-cases/WriteAssets.js';
 import type { LocaleOperation } from '../../application/use-cases/WriteLocale.js';
 import { MAX_OPERATIONS_PER_WRITE } from '../../domain/limits.js';
 import { PART_KIND_WORDS } from '../../domain/partReferences.js';
@@ -82,54 +82,42 @@ const LOCALE_WRITE = defineInput({
     }
 });
 
-const ICON_ITEMS = {
-    op: { type: 'string', required: true, enum: ['set', 'remove'], description: 'set adds the icon or replaces it whole, remove deletes it' },
+const ASSET_ITEMS = {
+    op: { type: 'string', required: true, enum: ['set', 'remove'], description: 'set adds the asset or replaces it whole, remove deletes it' },
     name: {
         type: 'string',
         required: true,
-        description: 'The icon name: lower-case letters, digits and dashes, such as "chat" or "zoom-fit". It wins over the icons org icon of the same name'
+        description: 'The asset name: a part name ("universal.flowchart.step", "brand.logo"); an icon\'s is lower-case letters, digits and dashes ("chat"), and wins over the icons org icon of the same name'
     },
-    outline: {
+    asset: {
         type: 'json',
-        schema: { type: 'array', items: {} },
+        schema: { type: 'object' },
         description:
-            'set only: the outline paths in a 24×24 view box, each the d of an SVG <path> ("M4 5h16v11H9l-5 4z") or { d, fill: true, stroke: false, opacity } for a part the icon fills. They are stroked round with the icon stroke of the theme. Path data only: a circle or rect is written as a path (a circle of radius 8 at 12,12 is "M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0")'
-    },
-    filled: { type: 'json', schema: { type: 'array', items: {} }, description: 'set only, optional: the paths of a filled variant, drawn when a node sets filled: true' },
-    category: { type: 'string', description: 'set only, optional: the category ui_icons_list files it under' },
-    tags: { type: 'json', schema: { type: 'array', items: { type: 'string' } }, description: 'set only, optional: the words ui_icons_list finds it by' }
+            'set only: the whole asset. Every asset has type (icon, shape, prop, image or clip), taxonomy (a code under ui, diagrams, illustration, nature, people, objects, places, textures or scenes, such as "ui.arrows" or "diagrams.flowchart"), and optional title, summary, tags and purposes (what a search finds it by). An icon adds outline: its paths in a 24×24 view box, each the d of an SVG <path> or { d, fill: true, stroke: false, opacity }, and optional filled (path data only: a circle of radius 8 at 12,12 is "M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"). A shape (a drawGroup tree) or a prop (a group3d tree) adds tree and exposes, as a composed component, and a prop optionally rig and sockets. An image or a clip adds model and records (an image\'s one record is "image")'
+    }
 } as const;
 
-const ICONS_WRITE = defineInput({
+const ASSETS_WRITE = defineInput({
     operations: {
         type: 'list',
         required: true,
         minItems: 1,
         maxItems: MAX_OPERATIONS_PER_WRITE,
-        description: 'The icons set or removed, in order, as one checked write',
-        items: ICON_ITEMS
+        description: 'The assets set or removed, in order, as one checked write',
+        items: ASSET_ITEMS
     }
 });
 
-type IconItem = ParsedArguments<typeof ICON_ITEMS>;
+type AssetItem = ParsedArguments<typeof ASSET_ITEMS>;
 
-/** One parsed item as an icon operation, or the argument error for a field the operation does not take */
-function toIconOperation(item: IconItem, index: number): IconOperation | ToolOutcome {
+/** One parsed item as an asset operation, or the argument error for a field the operation does not take */
+function toAssetOperation(item: AssetItem, index: number): AssetOperation | ToolOutcome {
     if (item.op === 'remove') {
-        for (const name of ['outline', 'filled', 'category', 'tags'] as const) if (item[name] !== undefined) return misplaced(index, name, 'is not allowed for remove');
+        if (item.asset !== undefined) return misplaced(index, 'asset', 'is not allowed for remove');
         return { op: 'remove', name: item.name };
     }
-    if (!Array.isArray(item.outline)) return misplaced(index, 'outline', 'is required for set: a list of path data');
-    if (item.filled !== undefined && !Array.isArray(item.filled)) return misplaced(index, 'filled', 'must be a list of path data');
-    if (item.tags !== undefined && !Array.isArray(item.tags)) return misplaced(index, 'tags', 'must be a list of words');
-    return {
-        op: 'set',
-        name: item.name,
-        outline: item.outline as never,
-        ...(item.filled !== undefined && { filled: item.filled as never }),
-        ...(item.category !== undefined && { category: item.category }),
-        ...(item.tags !== undefined && { tags: item.tags as never })
-    };
+    if (typeof item.asset !== 'object' || item.asset === null || Array.isArray(item.asset)) return misplaced(index, 'asset', 'is required for set: the whole asset, { type, taxonomy, … }');
+    return { op: 'set', name: item.name, asset: item.asset as unknown as Extract<AssetOperation, { op: 'set' }>['asset'] };
 }
 
 function invalidArgument(parsed: { argument: string; message: string }): ToolOutcome {
@@ -223,10 +211,10 @@ function sharedOutcome(result: SharedResult, app: string, screen: string): ToolO
     }
 }
 
-/** `ui_nodes_write`, `ui_locale_write` and `ui_icons_write`, when the server has parts */
-export function createNodeTools(useCases: Pick<UiBuilderUseCases, 'writeNodes' | 'writeLocale' | 'writeIcons'>): readonly UiToolDefinition[] {
-    const { writeNodes, writeLocale, writeIcons } = useCases;
-    if (writeNodes === undefined || writeLocale === undefined || writeIcons === undefined) return [];
+/** `ui_nodes_write`, `ui_locale_write` and `ui_assets_write`, when the server has parts */
+export function createNodeTools(useCases: Pick<UiBuilderUseCases, 'writeNodes' | 'writeLocale' | 'writeAssets'>): readonly UiToolDefinition[] {
+    const { writeNodes, writeLocale, writeAssets } = useCases;
+    if (writeNodes === undefined || writeLocale === undefined || writeAssets === undefined) return [];
     return [
         {
             name: 'ui_nodes_write',
@@ -279,20 +267,20 @@ export function createNodeTools(useCases: Pick<UiBuilderUseCases, 'writeNodes' |
             }
         },
         {
-            name: 'ui_icons_write',
-            description: `Build time: write the owner's icon parts, for a glyph the icons org does not have: up to ${MAX_OPERATIONS_PER_WRITE} operations that set an icon by name (its outline paths in a 24×24 view box, as SVG path data, optionally a filled variant, a category and tags) or remove one. Any app of the owner names it as it names any icon (icon: "chat"), and it wins over the icons org's icon of the same name; ui_icons_list lists it. Path data only: no markup, url( or other attributes, and a circle or rect is written as a path. The operations apply in order; the first that fails stops the write. Returns { set, removed (icon names), warnings }.`,
-            inputSchema: ICONS_WRITE.schema,
+            name: 'ui_assets_write',
+            description: `Build time: write the owner's assets (icons, shapes, props, images and clips), for content the orgs do not have: up to ${MAX_OPERATIONS_PER_WRITE} operations that set an asset by name (its whole body) or remove one. Any app of the owner names an icon as it names any icon (icon: "chat"), winning over the icons org's of the same name; places a shape or a prop as a node whose component is its name; and reads an image or a clip at $.runtime.assets.<name> ("<-raster": "$.runtime.assets.<name>.records.image"). ui_assets_search finds it, and a bundle of assets (ui_bundle_write, parts.assets) is a set to share. The operations apply in order; the first that fails stops the write. Returns { set, removed (asset names), warnings }.`,
+            inputSchema: ASSETS_WRITE.schema,
             annotations: WRITES,
             run: async (args) => {
-                const parsed = ICONS_WRITE.parse(args);
+                const parsed = ASSETS_WRITE.parse(args);
                 if (!parsed.ok) return invalidArgument(parsed);
-                const operations: IconOperation[] = [];
+                const operations: AssetOperation[] = [];
                 for (const [index, item] of parsed.value.operations.entries()) {
-                    const converted = toIconOperation(item, index);
+                    const converted = toAssetOperation(item, index);
                     if (!('op' in converted)) return converted;
                     operations.push(converted);
                 }
-                const result = await writeIcons.execute({ operations });
+                const result = await writeAssets.execute({ operations });
                 if (result.kind === 'written') return succeed({ set: result.set, removed: result.removed, warnings: withGuides(result.warnings) });
                 if (result.kind === 'invalid-operation') return fail('invalid-operation', `Operation ${result.index} could not be applied: ${result.error.message}`, { index: result.index, errors: [result.error], set: result.set, removed: result.removed });
                 return fail('invalid', 'The write is not valid', { errors: result.errors });

@@ -1,0 +1,156 @@
+{
+  "@part": {
+    "id": "9d149907-fa7a-541a-9dc7-a868f97be1a2",
+    "kind": "assets",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "type": "prop",
+  "taxonomy": "objects.play",
+  "summary": "Ramp: a ramp 1 m wide rising 0.5 m over 1.5 m towards -z",
+  "purposes": [
+    "ramp to jump from",
+    "slope up to a platform",
+    "game object in a 3D scene",
+    "pick-up or obstacle for a game"
+  ],
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "ramp": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "custom",
+          "vertices": [
+            [
+              -0.5,
+              0,
+              0.75
+            ],
+            [
+              0.5,
+              0,
+              0.75
+            ],
+            [
+              0.5,
+              0,
+              -0.75
+            ],
+            [
+              -0.5,
+              0,
+              -0.75
+            ],
+            [
+              -0.5,
+              0.5,
+              -0.75
+            ],
+            [
+              0.5,
+              0.5,
+              -0.75
+            ]
+          ],
+          "faces": [
+            [
+              0,
+              3,
+              2,
+              1
+            ],
+            [
+              0,
+              1,
+              5,
+              4
+            ],
+            [
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              0,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5
+            ]
+          ],
+          "shading": "flat"
+        },
+        "material": {
+          "color": "{material.wood.color}",
+          "roughness": "{material.wood.roughness}",
+          "metalness": "{material.wood.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "sockets": {
+    "bottom": {
+      "at": [
+        0,
+        0,
+        0.75
+      ],
+      "facing": [
+        0,
+        0,
+        1
+      ]
+    },
+    "top": {
+      "at": [
+        0,
+        0.5,
+        -0.75
+      ],
+      "facing": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:52eb58797dbb4d5a94741f6963ca17e90a78a1b8d3de6b6bc86ae08a28a6d3cf"
+  }
+}

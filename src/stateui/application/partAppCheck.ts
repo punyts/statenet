@@ -40,7 +40,7 @@ export function tolerating<E extends UiBuildError>(errors: readonly E[], tolerat
 
 /**
  * Checks an app body before it is stored, as a whole: every theme, dataset, model and logic module it names exists
- * (components are left to the validator, since most are the library's), its blueprint reads, and the app assembled with
+ * (components and the assets its nodes compose are left to the validator, since most are the library's), its blueprint reads, and the app assembled with
  * those parts has no blocking error, wherever the error is: an unbound module need is an error of the module. An error
  * `options.tolerate` names is a warning (`ui_locale_write` tolerates the stale overlay paths the app already had)
  */
@@ -48,7 +48,7 @@ export async function checkPartApp(parts: UiPartRepository, validator: UiAppVali
     const references = partReferences('apps', body);
     const missing: MissingPart[] = [];
     for (const reference of references) {
-        if (reference.kind === 'components' || (await parts.findByName(reference.kind, reference.name)) !== undefined) continue;
+        if (reference.kind === 'components' || reference.kind === 'assets' || (await parts.findByName(reference.kind, reference.name)) !== undefined) continue;
         const known = (await parts.list(reference.kind)).map((summary) => summary.name);
         missing.push({ kind: reference.kind, name: reference.name, nearest: nearestNames(reference.name, known) });
     }

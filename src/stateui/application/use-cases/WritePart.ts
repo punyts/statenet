@@ -110,7 +110,7 @@ export class WritePart {
         }
         // an extension's check looks for a lens from it to its base, which its body cannot name
         const lenses = kind === 'models' && (body as UiPartBodies['models']).extends !== undefined ? (await this.parts.list('lenses')).map((lens) => ({ kind: 'lenses' as const, name: lens.name })) : [];
-        const own = await loadPartSource(this.parts, [...partReferences(kind, body), ...lenses], kind === 'apps' || kind === 'components' || kind === 'patterns' ? body : undefined, scopeOf(kind, name, body));
+        const own = await loadPartSource(this.parts, [...partReferences(kind, body), ...lenses], kind === 'apps' || kind === 'components' || kind === 'patterns' || kind === 'assets' ? body : undefined, scopeOf(kind, name, body));
         const errors = [...this.validator.validatePart(kind, name, body, own), ...(kind === 'bundles' ? await this.bundleErrors(body as UiPartBodies['bundles']) : [])];
         if (!isValid(errors)) {
             this.report.info('Part write', { kind, name, outcome: 'invalid', errorCount: errors.filter(isBlockingError).length });

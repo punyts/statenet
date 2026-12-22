@@ -451,8 +451,9 @@ async function commitDrop(where) {
         const value = what.value ? JSON.parse(JSON.stringify(what.value)) : { component: what.component };
         // A layout takes all of its container: the space left in a row or a column, the whole area of an adhoc layout;
         // a grid's cell stretches it already. A component lands at its own size, at the point in an adhoc layout
-        if (what.value && (kind === 'row' || kind === 'column')) value.placement = { grow: 1 };
-        else if (what.value && kind === 'adhoc') value.placement = { x: '0px', y: '0px', width: '100%', height: '100%' };
+        const preset = what.value && !what.asset;
+        if (preset && (kind === 'row' || kind === 'column')) value.placement = { grow: 1 };
+        else if (preset && kind === 'adhoc') value.placement = { x: '0px', y: '0px', width: '100%', height: '100%' };
         else if (kind === 'adhoc') value.placement = { x: x + 'px', y: y + 'px' };
         // The page names the new node, so Undo can take it away again
         const key = await freeKey(where.target, what.component);
@@ -980,7 +981,26 @@ function pickBlock(name) {
     const block = (blocksOf[blockLayer] || []).find((each) => each.name === name);
     if (!block) return;
     shell.showBlocks(false);
+    if (blockLayer === 'assets') { void placeAsset(block); return; }
     startPlacing({ block, layer: blockLayer, label: block.title });
+}
+
+/**
+ * An asset pressed (docs/design/assets.md): the server links it into the owner's assets, once, and answers the node
+ * that places it; a shape, a prop or an image is then placed as a component is. A clip has no node: a figure plays it
+ */
+async function placeAsset(block) {
+    if (block.type === 'clip') { says(T['blocks.clip']); return; }
+    says(T['inspect.saving']);
+    try {
+        const response = await shell.send('views', { what: 'blocks', layer: 'assets', name: block.name });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok || !body.node || typeof body.node.component !== 'string') { says(body.message || T['blocks.failed'], true); return; }
+        says('');
+        startPlacing({ component: body.node.component, label: block.title, ...(Object.keys(body.node).length > 1 && { value: body.node, asset: true }) });
+    } catch {
+        says(T['blocks.failed'], true);
+    }
 }
 
 /**

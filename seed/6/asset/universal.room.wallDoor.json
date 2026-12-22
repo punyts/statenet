@@ -1,0 +1,155 @@
+{
+  "@part": {
+    "id": "533ccbfc-a3f6-520e-a3ad-579eb599e62d",
+    "kind": "assets",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "type": "prop",
+  "taxonomy": "places.rooms",
+  "summary": "Wall with door: a 2 m wall with a 0.9 × 2.05 m doorway for the door prop",
+  "purposes": [
+    "wall with a doorway",
+    "entrance in a wall",
+    "build a room in a 3D scene",
+    "walls and floors for an interior"
+  ],
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "left": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.55,
+          "height": 2.5,
+          "depth": 0.15
+        },
+        "material": {
+          "color": "{material.concrete.color}",
+          "roughness": "{material.concrete.roughness}",
+          "metalness": "{material.concrete.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          -0.725,
+          1.25,
+          0
+        ]
+      },
+      "right": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.55,
+          "height": 2.5,
+          "depth": 0.15
+        },
+        "material": {
+          "color": "{material.concrete.color}",
+          "roughness": "{material.concrete.roughness}",
+          "metalness": "{material.concrete.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0.725,
+          1.25,
+          0
+        ]
+      },
+      "top": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.9,
+          "height": 0.4500000000000002,
+          "depth": 0.15
+        },
+        "material": {
+          "color": "{material.concrete.color}",
+          "roughness": "{material.concrete.roughness}",
+          "metalness": "{material.concrete.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          2.275,
+          0
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "sockets": {
+    "left": {
+      "at": [
+        -1,
+        0,
+        0
+      ],
+      "facing": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "right": {
+      "at": [
+        1,
+        0,
+        0
+      ],
+      "facing": [
+        1,
+        0,
+        0
+      ]
+    },
+    "door": {
+      "at": [
+        -0.45,
+        0,
+        0
+      ],
+      "facing": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:281824804ada50b06f6938bcd482079aa6dee8d32d4fa2a90ddf29d8a4d2f556"
+  }
+}

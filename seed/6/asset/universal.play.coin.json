@@ -1,0 +1,104 @@
+{
+  "@part": {
+    "id": "cb121ef7-95d7-5c87-a816-9314be14c1de",
+    "kind": "assets",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "type": "prop",
+  "taxonomy": "objects.play",
+  "summary": "Coin: a spinning coin 0.3 m across, floating 0.5 m up, to collect",
+  "purposes": [
+    "coin to collect",
+    "spinning pick-up",
+    "game object in a 3D scene",
+    "pick-up or obstacle for a game"
+  ],
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "coin": {
+        "component": "group3d",
+        "position": [
+          0,
+          0.5,
+          0
+        ],
+        "animate": {
+          "name": "spin",
+          "duration": 2000,
+          "loop": true
+        },
+        "children": {
+          "disc": {
+            "component": "mesh",
+            "geometry": {
+              "kind": "cylinder",
+              "radiusTop": 0.15,
+              "radiusBottom": 0.15,
+              "height": 0.03
+            },
+            "material": {
+              "color": "{material.metal.color}",
+              "roughness": "{material.metal.roughness}",
+              "metalness": "{material.metal.metalness}"
+            },
+            "castShadow": true,
+            "receiveShadow": true,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              90,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "sockets": {
+    "centre": {
+      "at": [
+        0,
+        0.5,
+        0
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:167177f467b718c01ab36fc4e788c5f72a3d1191a0763ba67019092a7b281c06"
+  }
+}

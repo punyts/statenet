@@ -75,4 +75,4 @@ export function buildServerInstructions(index: readonly CategoryIndexEntry[], pr
 }
 
 /** Appended to the descriptions of the tools a build starts with, so the loop is in front of the model at the first call */
-export const START_HERE = 'Start of the working loop: ui_list, ui_theme_create, ui_model_write, ui_patterns_search, ui_app_create, ui_screen_create, ui_components_search, ui_nodes_write, ui_validate, ui_preview (see the build steps in the server instructions, or ui_guide topic start when they are not shown). Icon names come from ui_icons_list, keys must not be integer-like ("o42", not "42"), and a set through a missing parent fails (add the parent first or use merge).';
+export const START_HERE = 'Start of the working loop: ui_list, ui_theme_create, ui_model_write, ui_patterns_search, ui_app_create, ui_screen_create, ui_components_search, ui_nodes_write, ui_validate, ui_preview (see the build steps in the server instructions, or ui_guide topic start when they are not shown). Icon names come from ui_assets_search, keys must not be integer-like ("o42", not "42"), and a set through a missing parent fails (add the parent first or use merge).';

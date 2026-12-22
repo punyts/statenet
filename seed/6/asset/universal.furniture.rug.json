@@ -1,0 +1,89 @@
+{
+  "@part": {
+    "id": "de14b958-6eee-5b15-94c9-9751895d0ad1",
+    "kind": "assets",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "type": "prop",
+  "taxonomy": "objects.furniture",
+  "summary": "Rug: a rug 2 × 1.4 m, 1 cm thick",
+  "purposes": [
+    "rug on the floor",
+    "carpet under a table",
+    "furnish a room in a 3D scene",
+    "interior furniture to place"
+  ],
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "rug": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 2,
+          "height": 0.01,
+          "depth": 1.4
+        },
+        "material": {
+          "color": "{material.fabric.color}",
+          "roughness": "{material.fabric.roughness}",
+          "metalness": "{material.fabric.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.005,
+          0
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "sockets": {
+    "centre": {
+      "at": [
+        0,
+        0.01,
+        0
+      ],
+      "facing": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8215a68705654da1dcf21ba74fd4e00249a2ba969e56b6c9cb012e652a085548"
+  }
+}

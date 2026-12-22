@@ -2,12 +2,9 @@ import { COMPONENT_CATEGORIES, createSearchIndex } from '@punyts/stateui-app/cor
 import type { SearchEntry, SearchIndex } from '@punyts/stateui-app/core';
 import { InvalidSearchArgumentError } from '../application/ports/ComponentCatalog.js';
 import type { CatalogMeaning } from '../application/ports/CatalogMeanings.js';
-import type { CategoryIndexEntry, ComponentCatalog, ComponentEntry, ComponentSearchHit, ComponentSearchQuery, ComponentSearchResult, ComponentSummary, IconMatch, IconQuery, IconSearchResult, OwnerComponent, ThemeOverlayEntry, ThemeToken } from '../application/ports/ComponentCatalog.js';
+import type { CategoryIndexEntry, ComponentCatalog, ComponentEntry, ComponentSearchHit, ComponentSearchQuery, ComponentSearchResult, ComponentSummary, OrgIcon, OwnerComponent, ThemeOverlayEntry, ThemeToken } from '../application/ports/ComponentCatalog.js';
 import { fuseRanks } from './fuseRanks.js';
 import type { CatalogFile, CatalogFileComponent, IconEntry, IconPath, IconsFile } from './stateUiLibrary.js';
-
-export const DEFAULT_ICON_LIMIT = 30;
-export const MAX_ICON_LIMIT = 100;
 
 export const DEFAULT_SEARCH_LIMIT = 5;
 export const MAX_SEARCH_LIMIT = 20;
@@ -87,34 +84,6 @@ function toEntry(component: CatalogFileComponent): ComponentEntry {
 
 function pathData(path: IconPath): string {
     return typeof path === 'string' ? path : path.d;
-}
-
-/** How well an icon matches the words: lower is better. `undefined` when a word is in no name, tag or category */
-/** How well one word names an icon: 0 its name, 1 its name's start, 2 in its name, 4 a tag, 5 its category; undefined for none */
-function wordScore(name: string, entry: IconEntry, word: string): number | undefined {
-    if (name === word) return 0;
-    if (name.startsWith(word)) return 1;
-    if (name.includes(word)) return 2;
-    if (entry.tags.some((tag) => String(tag).toLowerCase().includes(word))) return 4;
-    if (entry.category.toLowerCase().includes(word)) return 5;
-    return undefined;
-}
-
-/**
- * An icon's rank for the words, lower first, or undefined when no word names it. Any word may match: an icon that
- * more words name ranks first, then the best match of a word. A plural word also matches its singular ("bags" is "bag")
- */
-function rank(name: string, entry: IconEntry, words: readonly string[]): number | undefined {
-    if (words.length === 0) return 0;
-    let matched = 0;
-    let best = Number.POSITIVE_INFINITY;
-    for (const word of words) {
-        const score = wordScore(name, entry, word) ?? (word.length > 3 && word.endsWith('s') ? wordScore(name, entry, word.slice(0, -1)) : undefined);
-        if (score === undefined) continue;
-        matched += 1;
-        best = Math.min(best, score);
-    }
-    return matched === 0 ? undefined : (words.length - matched) * 10 + best;
 }
 
 /** The candidates of a category and tier; either may be absent */
@@ -258,33 +227,12 @@ export class StateUiComponentCatalog implements ComponentCatalog {
         return best?.category ?? this.categories[0]?.category ?? '';
     }
 
-    searchIcons(query: IconQuery): IconSearchResult {
-        const words = (query.query ?? '').toLowerCase().split(/\s+/).filter((word) => word !== '');
-        const category = query.category?.toLowerCase();
-        const limit = Math.min(Math.max(Math.trunc(query.limit ?? DEFAULT_ICON_LIMIT), 0), MAX_ICON_LIMIT);
-
-        const ranked: { name: string; entry: IconEntry; score: number }[] = [];
-        const pack = query.pack === undefined ? undefined : new Set(Object.hasOwn(this.icons.packs, query.pack) ? this.icons.packs[query.pack] : []);
-        for (const [name, entry] of Object.entries(this.icons.icons)) {
-            if (pack !== undefined && !pack.has(name)) continue;
-            if (category !== undefined && entry.category.toLowerCase() !== category) continue;
-            if (query.filled !== undefined && (entry.filled !== undefined) !== query.filled) continue;
-            const score = rank(name, entry, words);
-            if (score !== undefined) ranked.push({ name, entry, score });
-        }
-        ranked.sort((a, b) => a.score - b.score || a.name.localeCompare(b.name));
-
-        const matches: IconMatch[] = ranked.slice(0, limit).map(({ name, entry }) => ({
-            name,
-            category: entry.category,
-            tags: entry.tags.map(String),
-            hasFilled: entry.filled !== undefined
-        }));
-        return { matches, total: ranked.length };
+    orgIcons(): readonly OrgIcon[] {
+        return Object.entries(this.icons.icons).map(([name, entry]) => ({ name, taxonomy: entry.taxonomy, tags: entry.tags.map(String) }));
     }
 
-    iconPacks(): Readonly<Record<string, number>> {
-        return Object.fromEntries(Object.entries(this.icons.packs).map(([name, icons]) => [name, icons.length]));
+    orgIconPack(name: string): readonly string[] | undefined {
+        return Object.hasOwn(this.icons.packs, name) ? this.icons.packs[name] : undefined;
     }
 
     listTokens(): readonly ThemeToken[] {

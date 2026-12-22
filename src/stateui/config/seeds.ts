@@ -43,7 +43,7 @@ export async function shapeStarters(dir: string = seedDirOf(SEED_OWNERS.universa
     const link = (name: string): void => {
         const shape = byName.get(name);
         const header = shape === undefined ? undefined : headerOf(shape);
-        if (shape === undefined || header?.kind !== 'components' || links.has(name)) return;
+        if (shape === undefined || header?.kind !== 'assets' || links.has(name)) return;
         const stamp = shape.state['@version'];
         const version = typeof stamp === 'object' && stamp !== null && !Array.isArray(stamp) ? stamp['version'] : undefined;
         if (typeof version !== 'string') throw new Error(`The shape ${name} has no release to link`);

@@ -7,9 +7,6 @@
   "needs": {
     "swimmer": {
       "model": "universal.motion.mover"
-    },
-    "clips": {
-      "model": "universal.scene.clip"
     }
   },
   "params": {},
@@ -50,7 +47,8 @@
         {
           "mode": "sway"
         }
-      ]
+      ],
+      "runs": "browser"
     }
   },
   "rules": {
@@ -65,13 +63,14 @@
           "target": "$.data.swimmer.{id}.animate",
           "value": {
             "name": "keyframes",
-            "duration": "{{ $.data.clips.slither.duration }}",
-            "loop": "{{ $.data.clips.slither.loop }}",
-            "blend": "{{ $.data.clips.slither.blend }}",
-            "keys": "{{ $.data.clips.slither.keys }}"
+            "duration": "{{ $.runtime.assets.universal.chain.clips.records.slither.duration }}",
+            "loop": "{{ $.runtime.assets.universal.chain.clips.records.slither.loop }}",
+            "blend": "{{ $.runtime.assets.universal.chain.clips.records.slither.blend }}",
+            "keys": "{{ $.runtime.assets.universal.chain.clips.records.slither.keys }}"
           }
         }
-      ]
+      ],
+      "runs": "browser"
     },
     "playCoil": {
       "when": {
@@ -84,13 +83,14 @@
           "target": "$.data.swimmer.{id}.animate",
           "value": {
             "name": "keyframes",
-            "duration": "{{ $.data.clips.coil.duration }}",
-            "loop": "{{ $.data.clips.coil.loop }}",
-            "blend": "{{ $.data.clips.coil.blend }}",
-            "keys": "{{ $.data.clips.coil.keys }}"
+            "duration": "{{ $.runtime.assets.universal.chain.clips.records.coil.duration }}",
+            "loop": "{{ $.runtime.assets.universal.chain.clips.records.coil.loop }}",
+            "blend": "{{ $.runtime.assets.universal.chain.clips.records.coil.blend }}",
+            "keys": "{{ $.runtime.assets.universal.chain.clips.records.coil.keys }}"
           }
         }
-      ]
+      ],
+      "runs": "browser"
     },
     "playSwim": {
       "when": {
@@ -103,13 +103,14 @@
           "target": "$.data.swimmer.{id}.animate",
           "value": {
             "name": "keyframes",
-            "duration": "{{ $.data.clips.swim.duration }}",
-            "loop": "{{ $.data.clips.swim.loop }}",
-            "blend": "{{ $.data.clips.swim.blend }}",
-            "keys": "{{ $.data.clips.swim.keys }}"
+            "duration": "{{ $.runtime.assets.universal.chain.clips.records.swim.duration }}",
+            "loop": "{{ $.runtime.assets.universal.chain.clips.records.swim.loop }}",
+            "blend": "{{ $.runtime.assets.universal.chain.clips.records.swim.blend }}",
+            "keys": "{{ $.runtime.assets.universal.chain.clips.records.swim.keys }}"
           }
         }
-      ]
+      ],
+      "runs": "browser"
     },
     "playSway": {
       "when": {
@@ -122,13 +123,14 @@
           "target": "$.data.swimmer.{id}.animate",
           "value": {
             "name": "keyframes",
-            "duration": "{{ $.data.clips.sway.duration }}",
-            "loop": "{{ $.data.clips.sway.loop }}",
-            "blend": "{{ $.data.clips.sway.blend }}",
-            "keys": "{{ $.data.clips.sway.keys }}"
+            "duration": "{{ $.runtime.assets.universal.chain.clips.records.sway.duration }}",
+            "loop": "{{ $.runtime.assets.universal.chain.clips.records.sway.loop }}",
+            "blend": "{{ $.runtime.assets.universal.chain.clips.records.sway.blend }}",
+            "keys": "{{ $.runtime.assets.universal.chain.clips.records.sway.keys }}"
           }
         }
-      ]
+      ],
+      "runs": "browser"
     },
     "face": {
       "when": {
@@ -141,11 +143,12 @@
           "target": "$.data.swimmer.{id}.heading",
           "value": "{{ heading($.data.swimmer.{id}.at, $trigger) }}"
         }
-      ]
+      ],
+      "runs": "browser"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:59cdd1c8cbe8a8787a762f6ac8cb0ea236dfec020a2458393d7a91f35346c41a"
+    "version": "2.0.0",
+    "hash": "sha256:4bad8e0f128d848a574adbc673bcca673282fb2ad42b19442d0a135cda0edee9"
   }
 }

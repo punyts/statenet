@@ -8,11 +8,13 @@ const PATTERN = Object.freeze({
 }) as unknown as UiPartBodies['patterns'];
 
 describe('partReferences', () => {
-    it('should find the components of a pattern tree once each, through arrays', () => {
+    it('should find the components of a pattern tree once each, through arrays, each also as an asset', () => {
         // Act, Assert
         expect(partReferences('patterns', PATTERN)).toEqual([
             { kind: 'components', name: 'stack' },
-            { kind: 'components', name: 'card' }
+            { kind: 'assets', name: 'stack' },
+            { kind: 'components', name: 'card' },
+            { kind: 'assets', name: 'card' }
         ]);
     });
 

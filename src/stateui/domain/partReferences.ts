@@ -15,7 +15,7 @@ export const PART_KIND_WORDS: Readonly<Record<PartKind, string>> = {
     data: 'dataset',
     components: 'component',
     patterns: 'pattern',
-    icons: 'icon',
+    assets: 'asset',
     bundles: 'bundle'
 };
 
@@ -64,7 +64,10 @@ function appReferences(app: UiPartBodies['apps'], refs: Refs): void {
     for (const screen of Object.values(isRecord(app.screens) ? app.screens : {})) {
         if (isRecord(screen)) componentNames(screen['root'], names);
     }
-    for (const name of names) refs.add('components', name);
+    for (const name of names) {
+        refs.add('components', name);
+        refs.add('assets', name);
+    }
 }
 
 /** The targets of a model or a lens read loosely: a body that does not read as its kind gives what can be found */
@@ -86,9 +89,9 @@ function readLoosely(kind: 'models' | 'lenses', body: unknown): { models: string
 
 /**
  * The parts a part names directly, once each, in the order found. A theme: the facets it names; an app: its themes, its datasets (a person
- * binding names a model), its logic modules and the components in its app node and screens; a logic module: the models of
+ * binding names a model), its logic modules and the components and assets in its app node and screens; a logic module: the models of
  * its `needs`; a dataset: its model; a model: the models and reference sets its form, base and fields name, and the datasets it composes; a lens: its two
- * models and the unit sets it converts with; a component or a pattern: the components in its tree; a bundle: every part it
+ * models and the unit sets it converts with; a component or a pattern: the components and assets in its tree; an asset: the components and assets of a shape's or a prop's tree, or an image's or a clip's model; a bundle: every part it
  * names (never a bundle). Component names include
  * library components, which are no parts: the caller keeps only the names the owner has. Bodies are read loosely, so a
  * part that does not read as its kind gives what can be found
@@ -115,9 +118,19 @@ export function partReferences<K extends PartKind>(kind: K, body: UiPartBodies[K
         for (const source of Object.values(isRecord(composes) ? composes : {})) if (isRecord(source)) refs.add('data', source['dataset']);
     }
     else if (kind === 'components' || kind === 'patterns') {
-        for (const name of componentNames((body as UiPartBodies['components' | 'patterns']).tree)) refs.add('components', name);
+        for (const name of componentNames((body as UiPartBodies['components' | 'patterns']).tree)) {
+            refs.add('components', name);
+            refs.add('assets', name);
+        }
         // a component scoped to an app (docs/design/components-view.md) names it, so renaming the app renames the scope
         if (kind === 'components' && isRecord(body)) refs.add('apps', body['app']);
+    } else if (kind === 'assets' && isRecord(body)) {
+        // a shape or prop names the components and assets of its tree; an image or a clip its model
+        for (const name of componentNames(body['tree'])) {
+            refs.add('components', name);
+            refs.add('assets', name);
+        }
+        refs.add('models', body['model']);
     } else if (kind === 'bundles') {
         const parts = isRecord(body) ? body['parts'] : undefined;
         for (const [named, names] of Object.entries(isRecord(parts) ? parts : {})) {

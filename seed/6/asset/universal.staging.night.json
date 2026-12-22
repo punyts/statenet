@@ -1,0 +1,91 @@
+{
+  "@part": {
+    "id": "7f100307-f6ed-5401-a9c6-0c3f57588284",
+    "kind": "assets",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "type": "prop",
+  "taxonomy": "scenes.staging",
+  "summary": "Night: cool dim moonlight and one warm point light",
+  "purposes": [
+    "night scene",
+    "moonlit street",
+    "light a 3D scene",
+    "lighting set-up for a scene"
+  ],
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "moon": {
+        "component": "light",
+        "kind": "directional",
+        "color": "{palette.blue.200}",
+        "intensity": 0.5,
+        "position": [
+          -3,
+          8,
+          -4
+        ],
+        "shadows": true
+      },
+      "lamp": {
+        "component": "light",
+        "kind": "point",
+        "color": "{palette.amber.300}",
+        "intensity": 3,
+        "position": [
+          2,
+          3,
+          2
+        ]
+      },
+      "ambient": {
+        "component": "light",
+        "kind": "ambient",
+        "color": "{palette.blue.900}",
+        "intensity": 0.25
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "rotation",
+      "description": "The rig's turn about y: where its key light comes from"
+    },
+    {
+      "path": "scale",
+      "description": "Its spread, [1, 1, 1] for a scene about 10 m across"
+    },
+    {
+      "path": "children.moon.intensity",
+      "description": "The moon light's brightness"
+    },
+    {
+      "path": "children.lamp.intensity",
+      "description": "The lamp light's brightness"
+    },
+    {
+      "path": "children.ambient.intensity",
+      "description": "The ambient light's brightness"
+    }
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fdd288beb70f8ad9515047a2aa1485d1820956f8d22b1bb4c2f615ecf45d8169"
+  }
+}

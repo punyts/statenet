@@ -1,0 +1,89 @@
+{
+  "@part": {
+    "id": "61acac22-3b84-5b85-8a0a-5a9fe07dc221",
+    "kind": "assets",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "type": "prop",
+  "taxonomy": "objects.play",
+  "summary": "Platform: a platform 2 × 2 m, its top 0.5 m up, to jump onto",
+  "purposes": [
+    "platform to stand on",
+    "level for a platform game",
+    "game object in a 3D scene",
+    "pick-up or obstacle for a game"
+  ],
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "top": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 2,
+          "height": 0.5,
+          "depth": 2
+        },
+        "material": {
+          "color": "{material.concrete.color}",
+          "roughness": "{material.concrete.roughness}",
+          "metalness": "{material.concrete.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.25,
+          0
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "sockets": {
+    "top": {
+      "at": [
+        0,
+        0.5,
+        0
+      ],
+      "facing": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:221627b6098bdc23b1cf34e81e7d6c0b7ba77b177db8a543478b627ed006fcbe"
+  }
+}

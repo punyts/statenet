@@ -97,14 +97,17 @@ export async function copyAppParts(
         queue.push(...partReferences(part.kind, part.body as never));
     }
 
-    // The source's icon parts that the app or a reached part names: a string anywhere in them that is an icon part's name
-    const iconNames = (await from.list('icons')).map(({ name }) => name);
-    if (iconNames.length > 0) {
+    // The source's assets that the app or a reached part names and no reference reached: a string anywhere in them that
+    // is an asset's name (an icon) or starts a `$.runtime.assets` link to it (an image or a clip)
+    const assetNames = (await from.list('assets')).map(({ name }) => name).filter((name) => !seen.has(`assets/${name}`));
+    if (assetNames.length > 0) {
         const strings = new Set<string>();
         for (const body of [app.body, ...reached.map((part) => part.body)]) stringsOf(body, strings);
-        for (const name of iconNames.filter((icon) => strings.has(icon)).sort()) {
-            const icon = await from.findByName('icons', name);
-            if (icon !== undefined) reached.push(icon);
+        const links = [...strings].filter((text) => text.startsWith('$.runtime.assets.'));
+        const named = (asset: string): boolean => strings.has(asset) || links.some((link) => link === `$.runtime.assets.${asset}` || link.startsWith(`$.runtime.assets.${asset}.`));
+        for (const name of assetNames.filter(named).sort()) {
+            const asset = await from.findByName('assets', name);
+            if (asset !== undefined) reached.push(asset);
         }
     }
 
@@ -115,7 +118,7 @@ export async function copyAppParts(
     const toMake: UiPart[] = [];
     for (const part of reached) {
         const existing = await to.findByName(part.kind, part.name);
-        if (existing !== undefined && (part.kind === 'icons' || JSON.stringify(existing.body) === JSON.stringify(part.body))) continue;
+        if (existing !== undefined && (part.kind === 'assets' || JSON.stringify(existing.body) === JSON.stringify(part.body))) continue;
         let name = part.name;
         if (existing !== undefined) {
             // An earlier copy of the part with the same body (`theme-7`) is used as it is, whatever number it took

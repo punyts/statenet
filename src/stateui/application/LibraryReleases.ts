@@ -14,8 +14,8 @@ export const LIBRARY_ADDRESS_OWNER = 'library';
 export const THEMES_ADDRESS_OWNER = 'themes';
 
 /**
- * The universal org's owner in a dotted address (`universal.component.universal.bpmn.userTask`,
- * `universal.component.universal.biped.person`; docs/design/shapes-org.md, scene-org.md)
+ * The universal org's owner in a dotted address (`universal.asset.universal.bpmn.userTask`,
+ * `universal.asset.universal.biped.person`; docs/design/shapes-org.md, scene-org.md)
  */
 export const UNIVERSAL_ADDRESS_OWNER = 'universal';
 
@@ -54,7 +54,7 @@ const ADDRESS_PART_KINDS: Readonly<Partial<Record<AddressKind, readonly PartKind
     reference: ['references'],
     lens: ['lenses'],
     theme: ['themes'],
-    icon: ['icons'],
+    asset: ['assets'],
     bundle: ['bundles']
 };
 
@@ -265,4 +265,4 @@ function newestOf(entries: readonly ReleasedEntry[]): ReleasedEntry {
 }
 
 /** The PART_KINDS that can be searched among the public owners' parts */
-export const LIBRARY_SEARCH_KINDS: readonly PartKind[] = ['models', 'references', 'lenses', 'logic', 'patterns', 'components', 'themes', 'icons', 'bundles'];
+export const LIBRARY_SEARCH_KINDS: readonly PartKind[] = ['models', 'references', 'lenses', 'logic', 'patterns', 'components', 'themes', 'assets', 'bundles'];

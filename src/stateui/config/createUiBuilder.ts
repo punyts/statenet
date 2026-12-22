@@ -26,7 +26,7 @@ import { GetPart } from '../application/use-cases/GetPart.js';
 import { SearchComponents } from '../application/use-cases/SearchComponents.js';
 import { SearchPatterns } from '../application/use-cases/SearchPatterns.js';
 import { ListParts } from '../application/use-cases/ListParts.js';
-import { ListIcons } from '../application/use-cases/ListIcons.js';
+import { SearchAssets } from '../application/use-cases/SearchAssets.js';
 import { ListTokens } from '../application/use-cases/ListTokens.js';
 import { RecordPreviewErrors } from '../application/use-cases/RecordPreviewErrors.js';
 import { RecordPreviewLoad } from '../application/use-cases/RecordPreviewLoad.js';
@@ -41,7 +41,7 @@ import { QueryData } from '../application/use-cases/QueryData.js';
 import { RenamePart } from '../application/use-cases/RenamePart.js';
 import { WriteData } from '../application/use-cases/WriteData.js';
 import { CreateTheme, WriteTheme } from '../application/use-cases/WriteTheme.js';
-import { WriteIcons } from '../application/use-cases/WriteIcons.js';
+import { WriteAssets } from '../application/use-cases/WriteAssets.js';
 import { WriteLocale } from '../application/use-cases/WriteLocale.js';
 import { WriteNodes } from '../application/use-cases/WriteNodes.js';
 import { WritePart } from '../application/use-cases/WritePart.js';
@@ -92,7 +92,7 @@ export interface UiBuilderUseCases {
     readonly searchComponents: SearchComponents;
     readonly searchPatterns: SearchPatterns;
     readonly getComponent: GetComponent;
-    readonly listIcons: ListIcons;
+    readonly searchAssets: SearchAssets;
     readonly listTokens: ListTokens;
     readonly recordPreviewErrors: RecordPreviewErrors;
     readonly recordPreviewLoad: RecordPreviewLoad;
@@ -113,7 +113,7 @@ export interface UiBuilderUseCases {
     readonly writePattern: WritePattern;
     readonly writeNodes: WriteNodes;
     readonly writeLocale: WriteLocale;
-    readonly writeIcons: WriteIcons;
+    readonly writeAssets: WriteAssets;
     readonly listParts: ListParts;
     readonly getPart: GetPart;
     /** Deleting an app removes its instance */
@@ -146,7 +146,7 @@ export function createUiBuilderUseCases(ports: UiBuilderPorts, options: UiBuilde
         searchComponents: new SearchComponents(catalog, parts, ports.meanings),
         searchPatterns: new SearchPatterns(patterns, ports.meanings),
         getComponent: new GetComponent(catalog),
-        listIcons: new ListIcons(catalog, parts),
+        searchAssets: new SearchAssets(parts, catalog, ports.library?.releases, ports.meanings),
         listTokens: new ListTokens(catalog),
         recordPreviewErrors: new RecordPreviewErrors(previewLog, now, report),
         recordPreviewLoad: new RecordPreviewLoad(previewLog, report),
@@ -167,7 +167,7 @@ export function createUiBuilderUseCases(ports: UiBuilderPorts, options: UiBuilde
         createScreen: new CreateScreen(parts, validator, patterns, report),
         writeNodes: new WriteNodes(parts, validator, report),
         writeLocale: new WriteLocale(parts, validator, report),
-        writeIcons: new WriteIcons(parts, writePart, report),
+        writeAssets: new WriteAssets(parts, writePart, catalog, report),
         listParts: new ListParts(parts, report),
         getPart: new GetPart(parts, validator, report),
         deletePart: new DeletePart(parts, parts, validator, report, { instances: [ports.ownInstances, instances], states: instanceStates, folder: appFolders, ...(ports.removeApp !== undefined && { removeApp: ports.removeApp }) }),

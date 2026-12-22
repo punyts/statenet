@@ -1,0 +1,76 @@
+{
+  "@part": {
+    "id": "ae498d8d-8e79-56da-a933-0f3db23470c8",
+    "kind": "assets",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "type": "prop",
+  "taxonomy": "scenes.staging",
+  "summary": "Overcast: soft even light with faint shadows, a grey day",
+  "purposes": [
+    "cloudy day",
+    "flat soft outdoor light",
+    "light a 3D scene",
+    "lighting set-up for a scene"
+  ],
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "sky": {
+        "component": "light",
+        "kind": "directional",
+        "color": "{palette.neutral.100}",
+        "intensity": 1.1,
+        "position": [
+          1,
+          10,
+          2
+        ],
+        "shadows": true
+      },
+      "ambient": {
+        "component": "light",
+        "kind": "ambient",
+        "color": "{palette.neutral.200}",
+        "intensity": 0.9
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "rotation",
+      "description": "The rig's turn about y: where its key light comes from"
+    },
+    {
+      "path": "scale",
+      "description": "Its spread, [1, 1, 1] for a scene about 10 m across"
+    },
+    {
+      "path": "children.sky.intensity",
+      "description": "The sky light's brightness"
+    },
+    {
+      "path": "children.ambient.intensity",
+      "description": "The ambient light's brightness"
+    }
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c49a2215c1e660c12fa132defe70f3bb8d8909817a3b1352654ca43033c4e15e"
+  }
+}

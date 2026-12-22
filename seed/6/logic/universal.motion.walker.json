@@ -7,9 +7,6 @@
   "needs": {
     "walker": {
       "model": "universal.motion.mover"
-    },
-    "clips": {
-      "model": "universal.scene.clip"
     }
   },
   "params": {},
@@ -62,7 +59,8 @@
         {
           "mode": "idle"
         }
-      ]
+      ],
+      "runs": "browser"
     }
   },
   "rules": {
@@ -77,13 +75,14 @@
           "target": "$.data.walker.{id}.animate",
           "value": {
             "name": "keyframes",
-            "duration": "{{ $.data.clips.idle.duration }}",
-            "loop": "{{ $.data.clips.idle.loop }}",
-            "blend": "{{ $.data.clips.idle.blend }}",
-            "keys": "{{ $.data.clips.idle.keys }}"
+            "duration": "{{ $.runtime.assets.universal.biped.clips.records.idle.duration }}",
+            "loop": "{{ $.runtime.assets.universal.biped.clips.records.idle.loop }}",
+            "blend": "{{ $.runtime.assets.universal.biped.clips.records.idle.blend }}",
+            "keys": "{{ $.runtime.assets.universal.biped.clips.records.idle.keys }}"
           }
         }
-      ]
+      ],
+      "runs": "browser"
     },
     "playWalk": {
       "when": {
@@ -96,13 +95,14 @@
           "target": "$.data.walker.{id}.animate",
           "value": {
             "name": "keyframes",
-            "duration": "{{ $.data.clips.walk.duration }}",
-            "loop": "{{ $.data.clips.walk.loop }}",
-            "blend": "{{ $.data.clips.walk.blend }}",
-            "keys": "{{ $.data.clips.walk.keys }}"
+            "duration": "{{ $.runtime.assets.universal.biped.clips.records.walk.duration }}",
+            "loop": "{{ $.runtime.assets.universal.biped.clips.records.walk.loop }}",
+            "blend": "{{ $.runtime.assets.universal.biped.clips.records.walk.blend }}",
+            "keys": "{{ $.runtime.assets.universal.biped.clips.records.walk.keys }}"
           }
         }
-      ]
+      ],
+      "runs": "browser"
     },
     "playRun": {
       "when": {
@@ -115,13 +115,14 @@
           "target": "$.data.walker.{id}.animate",
           "value": {
             "name": "keyframes",
-            "duration": "{{ $.data.clips.run.duration }}",
-            "loop": "{{ $.data.clips.run.loop }}",
-            "blend": "{{ $.data.clips.run.blend }}",
-            "keys": "{{ $.data.clips.run.keys }}"
+            "duration": "{{ $.runtime.assets.universal.biped.clips.records.run.duration }}",
+            "loop": "{{ $.runtime.assets.universal.biped.clips.records.run.loop }}",
+            "blend": "{{ $.runtime.assets.universal.biped.clips.records.run.blend }}",
+            "keys": "{{ $.runtime.assets.universal.biped.clips.records.run.keys }}"
           }
         }
-      ]
+      ],
+      "runs": "browser"
     },
     "playJump": {
       "when": {
@@ -134,13 +135,14 @@
           "target": "$.data.walker.{id}.animate",
           "value": {
             "name": "keyframes",
-            "duration": "{{ $.data.clips.jumpAir.duration }}",
-            "loop": "{{ $.data.clips.jumpAir.loop }}",
-            "blend": "{{ $.data.clips.jumpAir.blend }}",
-            "keys": "{{ $.data.clips.jumpAir.keys }}"
+            "duration": "{{ $.runtime.assets.universal.biped.clips.records.jumpAir.duration }}",
+            "loop": "{{ $.runtime.assets.universal.biped.clips.records.jumpAir.loop }}",
+            "blend": "{{ $.runtime.assets.universal.biped.clips.records.jumpAir.blend }}",
+            "keys": "{{ $.runtime.assets.universal.biped.clips.records.jumpAir.keys }}"
           }
         }
-      ]
+      ],
+      "runs": "browser"
     },
     "playFall": {
       "when": {
@@ -153,13 +155,14 @@
           "target": "$.data.walker.{id}.animate",
           "value": {
             "name": "keyframes",
-            "duration": "{{ $.data.clips.fall.duration }}",
-            "loop": "{{ $.data.clips.fall.loop }}",
-            "blend": "{{ $.data.clips.fall.blend }}",
-            "keys": "{{ $.data.clips.fall.keys }}"
+            "duration": "{{ $.runtime.assets.universal.biped.clips.records.fall.duration }}",
+            "loop": "{{ $.runtime.assets.universal.biped.clips.records.fall.loop }}",
+            "blend": "{{ $.runtime.assets.universal.biped.clips.records.fall.blend }}",
+            "keys": "{{ $.runtime.assets.universal.biped.clips.records.fall.keys }}"
           }
         }
-      ]
+      ],
+      "runs": "browser"
     },
     "face": {
       "when": {
@@ -172,11 +175,12 @@
           "target": "$.data.walker.{id}.heading",
           "value": "{{ heading($.data.walker.{id}.at, $trigger) }}"
         }
-      ]
+      ],
+      "runs": "browser"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:60b19d848a3c244cfc5a5ba1a681ab7b815dee8306e63999eb7ab4ab07a49954"
+    "version": "2.0.0",
+    "hash": "sha256:58012ef593c686cc3173b6942b6b0cb886cd2308dfc361d6372d24d283a7389c"
   }
 }
