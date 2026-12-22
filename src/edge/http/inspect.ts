@@ -58,10 +58,11 @@ import { localeRefusal } from '../locale/localeFields.js';
  *   A conflict or a refusal shows the field as the app holds it; a text typed while its field is being saved is
  *   compared with what is being sent; a server not reached keeps the text as typed and says it was not saved.
  *   A linked text has no Translations: its line says it is not translated.
- * - Text typed into any field of the inspector that the person has not left is drawn as typed when the fields are
- *   drawn again (a later revision read, a write's answer), so the text and caret stay and the other fields show the
- *   new revision; once the field is left and the saves are written, the fields are drawn from the part
- *   (`typedFields.ts`). A conflict on the field's own write, or a refusal of its translation, shows the app's value at once.
+ * - Text typed into a field of the inspector that the person has not left is kept as typed when the fields are drawn
+ *   again (a later revision read, a write's answer), so the text and caret stay and the other fields show the new
+ *   revision; once the field is left, it shows the part (the property inspector, stateui-components). A conflict on
+ *   the field's own write, or its refusal, shows the app's value at once: the inspector's `drop` command lets go of
+ *   what was typed, and the part is read and drawn again even when it reads as before.
  * - The library (a panel of the editor beside the rail): drag a component onto the app, or press it and then click
  *   where it goes. Its Layout category starts with the layouts (row, column, grid, adhoc), each dropped as an empty
  *   bordered panel with that layout that takes all of its container (grow 1 in a row or a column, the whole area of an
@@ -231,15 +232,17 @@ async function sendNodes(operations, undo, heard) {
     if (response.status === 409) {
         // The app changed elsewhere: what is shown is read again, the field written included (what was typed was not
         // written); the write effects empty Undo and Redo
-        await reread(true, true);
+        dropTyped();
+        await reread(true, true, true);
         says(T['views.changedElsewhere']);
         return undefined;
     }
     if (!response.ok) {
         const first = Array.isArray(body.errors) ? body.errors.find((error) => error.severity !== 'warning') || body.errors[0] : undefined;
         says(refusalText(first, operations) || body.message || T['inspect.changeRefused'], true);
-        // What the part may name is read again; the fields stay as the person left them
-        await reread(false, true);
+        // What the part holds is read again and shown, the field refused included
+        dropTyped();
+        await reread(true, true, true);
         return undefined;
     }
     shell.revised(body.revision);
@@ -627,7 +630,7 @@ async function sendLocale(code, writes, drop, step) {
         return false;
     }
     if (response.status === 409) {
-        // The person's own write was not made: the fields show what the app holds, not the text typed (typedFields)
+        // The person's own write was not made: the fields show what the app holds, not the text typed
         if (drop) drop();
         await reread(true, true);
         says(T['views.changedElsewhere']);
@@ -653,13 +656,15 @@ async function sendLocale(code, writes, drop, step) {
 /** A field for a setting of a layout or a placement (a FieldSpec of stateui-app), heard by its id (onRaised) */
 
 
-function showProperties(info) {
+function showProperties(info, again) {
     // The trail to the part's parent: the heading below it names the part itself
     const crumbs = crumbsOf(info.path, CRUMB_WORDS, labelFor).slice(0, -1);
     crumbPaths = crumbs.map((crumb) => crumb.path);
     const items = Object.fromEntries(crumbs.map((crumb, index) => ['c' + index, { _label: crumb.label }]));
     const summary = info.component && info.component.summary ? '. ' + info.component.summary : '';
-    editor.set({ crumbs: items, crumb: '', noCrumbs: crumbs.length === 0, noSelection: false, hasSelection: true, heading: info.settings.component + summary, propertiesLanguages: languagesShown(), styleTokens: (info.component && info.component.tokens) || [], styleNoteHidden: Boolean(info.component && info.component.tokens && info.component.tokens.length > 0), styleTheme: info.settings.theme || {}, nodeInfo: info, nodeScope: selected && selected.path === info.path ? selected.scope : null });
+    editor.set({ crumbs: items, crumb: '', noCrumbs: crumbs.length === 0, noSelection: false, hasSelection: true, heading: info.settings.component + summary, propertiesLanguages: languagesShown(), styleTokens: (info.component && info.component.tokens) || [], styleNoteHidden: Boolean(info.component && info.component.tokens && info.component.tokens.length > 0), styleTheme: info.settings.theme || {}, nodeScope: selected && selected.path === info.path ? selected.scope : null });
+    // The part read starts the sections' computes; again, also when it reads as before
+    editor.set({ nodeInfo: info }, again);
     followLive(info);
     // The Data tab, once opened, shows the part's links as the document now has them: a write may have changed them
     if (stateInfo) void loadState();
@@ -716,8 +721,21 @@ async function readNode(path, inWrite) {
  * part to read, the app's revision alone is read (the screens answer it), so the next write is not refused again.
  * inWrite is true when a write of the page reads again itself (readNode)
  */
-async function reread(redraw, inWrite) {
+/** The properties section's fields show what the part holds, the text typed in them let go of (its write was not made) */
+function dropTyped() {
+    const at = editor.pathOf('props');
+    if (at) editor.command(at, 'drop');
+}
+
+/**
+ * Reads the selected part again; with redraw its sections are drawn from it, and with again also when it reads as
+ * before (a write not made leaves the part as it was, while its fields show what was typed or chosen). A read
+ * answered after a later one was asked for is dropped: it holds the part as it was before a write since made
+ */
+let readsAsked = 0;
+async function reread(redraw, inWrite, again) {
     const node = selected;
+    const asked = ++readsAsked;
     let read;
     try {
         if (!node) throw new Error('nothing selected');
@@ -727,10 +745,10 @@ async function reread(redraw, inWrite) {
         await shell.readRevision();
         return;
     }
-    if (selected !== node) return;
+    if (selected !== node || asked !== readsAsked) return;
     node.info = read.info;
     node.scope = read.scope;
-    if (redraw) showProperties(node.info);
+    if (redraw) showProperties(node.info, again);
 }
 
 /**
@@ -1105,47 +1123,62 @@ addEventListener('stateui:change', (event) => {
  * as data: a section's write (<section>Write: what, operations, back) is sent as the page's own node writes are, with
  * its Undo step, and the part read again; a problem (problem, values) is said. goTo selects a part. Each is emptied
  * once taken, with the section's intent. Until 4d moves Undo into state
+
  */
 const SECTION_WRITE = /^\$\.data\.inspect\.(\w+)Write$/;
+/** The section write being sent: the next waits for it, so writes reach the app in the order they were made */
+let sectionOut = Promise.resolve();
 async function onSection(change) {
     const at = SECTION_WRITE.exec(change.path);
     if (at && change.value && typeof change.value === 'object') {
         const section = at[1];
         const written = change.value;
         editor.set({ [section + 'Intent']: null, [section + 'Write']: null });
-        if (typeof written.problem === 'string') { says(fill(T['inspect.' + written.problem], written.values || {}), true); return; }
-        // A part to select (a list's row) or a view to show, in place of a write
-        if (typeof written.select === 'string') { void select(written.select); return; }
-        if (typeof written.view === 'string') { if (written.held !== undefined) editor.set({ [section + 'Held']: written.held }); if (shell.showView) shell.showView(written.view); return; }
-        if (typeof written.unit === 'string') { if (shell.openUnit) shell.openUnit(written.unit); return; }
-        const operations = Array.isArray(written.operations) ? written.operations : [];
-        const units = Array.isArray(written.units) ? written.units : [];
-        // What the section holds is kept once its write is made: at once with none, and not after a refusal
-        const keep = () => { if (written.held !== undefined) editor.set({ [section + 'Held']: written.held }); };
-        const locale = written.locale && typeof written.locale.language === 'string' && Array.isArray(written.locale.writes) ? written.locale : null;
-        if (operations.length === 0 && units.length === 0 && !locale) { keep(); return; }
-        if (!selected) return;
-        const node = selected;
-        const what = fill(T['inspect.' + written.what] || written.what, written.values || {});
-        // A translation: one write of the Locale view's route, which Undo takes back to what the text held
-        if (locale) {
-            if (!(await sendLocale(locale.language, locale.writes, null, translationStep(what, locale.language, locale.writes[0], locale.held)))) return;
-            keep();
-            if (selected === node) await reread(true);
-            return;
-        }
-        const back = Array.isArray(written.back) ? written.back : [];
-        const way = Array.isArray(written.undo) ? { what, back: written.undo } : back.length > 0 ? { what, operations: back } : undefined;
-        if (operations.length > 0 && !(await writeNodes(operations, way))) return;
-        if (units.length > 0 && !(await sendUnits(units))) { if (selected === node) await reread(true); return; }
-        keep();
-        if (selected === node) await reread(true);
+        const out = sectionOut.then(() => sendSection(section, written));
+        sectionOut = out.catch(() => undefined);
+        await out;
         return;
     }
     if (change.path === '$.data.inspect.goTo' && typeof change.value === 'string' && change.value !== '') {
         editor.set({ goTo: '' });
         void select(change.value);
     }
+}
+
+/** Sends one section write of onSection; an events write has the part read again as soon as it is drawn in the live app */
+async function sendSection(section, written) {
+    if (typeof written.problem === 'string') { says(fill(T['inspect.' + written.problem], written.values || {}), true); return; }
+    // A part to select (a list's row) or a view to show, in place of a write
+    if (typeof written.select === 'string') { void select(written.select); return; }
+    if (typeof written.view === 'string') { if (written.held !== undefined) editor.set({ [section + 'Held']: written.held }); if (shell.showView) shell.showView(written.view); return; }
+    if (typeof written.unit === 'string') { if (shell.openUnit) shell.openUnit(written.unit); return; }
+    const operations = Array.isArray(written.operations) ? written.operations : [];
+    const units = Array.isArray(written.units) ? written.units : [];
+    // What the section holds is kept once its write is made: at once with none, and not after a refusal
+    const keep = () => { if (written.held !== undefined) editor.set({ [section + 'Held']: written.held }); };
+    const locale = written.locale && typeof written.locale.language === 'string' && Array.isArray(written.locale.writes) ? written.locale : null;
+    if (operations.length === 0 && units.length === 0 && !locale) { keep(); return; }
+    if (!selected) return;
+    const node = selected;
+    const what = fill(T['inspect.' + written.what] || written.what, written.values || {});
+    // A translation: one write of the Locale view's route, which Undo takes back to what the text held
+    if (locale) {
+        if (!(await sendLocale(locale.language, locale.writes, null, translationStep(what, locale.language, locale.writes[0], locale.held)))) return;
+        keep();
+        if (selected === node) await reread(true);
+        return;
+    }
+    const back = Array.isArray(written.back) ? written.back : [];
+    const way = Array.isArray(written.undo) ? { what, back: written.undo } : back.length > 0 ? { what, operations: back } : undefined;
+    if (operations.length > 0) {
+        const sent = writeNodes(operations, way);
+        // Drawn in the live app at once: an action added next is computed from the actions as written
+        if (section === 'events' && selected === node) void reread(true, true);
+        if (!(await sent)) return;
+    }
+    if (units.length > 0 && !(await sendUnits(units))) { if (selected === node) await reread(true); return; }
+    keep();
+    if (selected === node) await reread(true);
 }
 
 /**

@@ -268,16 +268,17 @@ const FIELD_AT = new Map(Object.entries(FIELDS).map(([name, path]) => [path, nam
 
 /**
  * Writes fields of the editor, each by its name alone, at its path in FIELDS; the same value written again changes
- * nothing. A field that is a node's own state (chatHidden, noSelection, libraryLook) is written to that node by its id,
+ * nothing, unless again (a section's input the logic is to run on once more). A field that is a node's own state
+ * (chatHidden, noSelection, libraryLook) is written to that node by its id,
  * the others to their namespace of the editor's data ($.data.chat, $.data.inspector, ...). A name the editor does not
  * have is a mistake in this script
  */
-function ed(fields) {
+function ed(fields, again) {
     const writes = [];
     for (const [name, value] of Object.entries(fields)) {
         const path = FIELDS[name];
         if (path === undefined) throw new Error('The editor has no field ' + name);
-        if (JSON.stringify(editorState[name]) === JSON.stringify(value)) continue;
+        if (!again && JSON.stringify(editorState[name]) === JSON.stringify(value)) continue;
         editorState[name] = value;
         writes.push({ path, value });
     }

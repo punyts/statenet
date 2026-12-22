@@ -1,15 +1,6 @@
 # Changelog
 
 ## Unreleased
-- **The editor's live screen shows each new revision again.** Fix: the attached app's `document` follower handed the
-  host's own document to the embeddedApp, whose store merged the next revision into it, so the host planned that
-  revision against itself, found nothing to write, and the tile kept the first revision until a reload. The follower
-  now hands out a copy, and the runtime in the page is posted a copy as a frame is (`host.ts`). Covered by the e2e
-  `EditorPage.ask`, which waits for the agent's words on the live screen.
-- **A name typed in the Screens panel's Rename survives a reload of the list.** Fix: each reload wrote the screen's own
-  name into the field, which came back as a change and replaced what was typed, so Rename renamed nothing. The field
-  is now written what was typed, which is the screen's name until something else is typed (`screens.ts`). Covered by
-  the e2e `screens.spec.ts` "a screen is copied with its parts, renamed, opened on, and the other deleted".
 - **The tool list says each thing once.** The working loop and its rules go on `ui_list` only (the server instructions
   hold them); the archetype, kind, part name and run-target app arguments are shorter; `ui_theme_create` refers to
   `ui_theme_write` for its result fields, `ui_app_configure` describes `uses` on its argument, and `ui_app_create` on
@@ -51,9 +42,23 @@
   screens as placeholders and to write a screen one section per call. The external uses text moved from
   `ui_app_create` to the topic `parts`, and computes and effects in `ui_logic_write` point to their topics. Tests:
   stateui-mcp's `src/infrastructure/mcp/instructions.test.ts`, `test/toolSet.test.ts`.
+- **The inspector's section writes go one at a time, each from the part as the one before wrote it.** Fix: an action added while another write was on its way was computed from the part before that write, so Redo added while Undo was being saved dropped the Undo. A section write waits for the one before; an Events write has the part read again as soon as it is drawn in the live app. A read answered after a later one was asked for is dropped, so a switch or field drawn from the part before a write no longer writes that part's value back (`e2e/inspector.spec.ts`).
 - **The guide topic `drawing-play`.** How a drawing game runs: `play`, bodies, copies, contacts, keys and trying
   it with `ui_interact`; the instructions point to it. Tests: stateui-mcp's `src/infrastructure/mcp/instructions.test.ts`
   and `test/toolSet.test.ts`.
+- **The inspector shows the app's value after a conflict or a refusal of a property's write.** Fix: the field kept the
+  text typed, and the part read back as before started no compute. The property inspector's `drop` lets go of what
+  was typed, and the part is drawn again even when it reads as before (`ed(fields, again)` in `shell.ts`,
+  `inspect.ts`). Covered by the e2e `inspector.spec.ts` conflict and revision tests.
+- **The editor's live screen shows each new revision again.** Fix: the attached app's `document` follower handed the
+  host's own document to the embeddedApp, whose store merged the next revision into it, so the host planned that
+  revision against itself, found nothing to write, and the tile kept the first revision until a reload. The follower
+  now hands out a copy, and the runtime in the page is posted a copy as a frame is (`host.ts`). Covered by the e2e
+  `EditorPage.ask`, which waits for the agent's words on the live screen.
+- **A name typed in the Screens panel's Rename survives a reload of the list.** Fix: each reload wrote the screen's own
+  name into the field, which came back as a change and replaced what was typed, so Rename renamed nothing. The field
+  is now written what was typed, which is the screen's name until something else is typed (`screens.ts`). Covered by
+  the e2e `screens.spec.ts` "a screen is copied with its parts, renamed, opened on, and the other deleted".
 - **The Screens board's settings, and the rail's layers in a menu on a short window.** The Screens view's rail has a
   "..." at its top for the board's settings: Screens in a row (a slider, 1 to `SCREEN_COLUMNS_MOST`, 10) and the zoom
   below which the screens show only their names (a slider, 10% to 80%, 40% at first; a choice holds as it is, not
