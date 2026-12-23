@@ -6,9 +6,10 @@
   database holds the old edge tables. Breaking. Test: statenet-server's route tests.
 - **A unique lookup key two owners claim at once goes to one of them.** Fix: `StateEdgeRecords.change` checked a
   unique key with `find` and then wrote, so two changes at once could both pass and the second owner's record was saved
-  without its lookup row. It now claims the change's new unique keys through `EdgeRecordStorage.claim` before writing
-  and throws `LookupTaken` when the claim is refused; a change whose write fails gives the claim up through
-  `EdgeRecordStorage.restore`. Breaking: `EdgeRecordStorage` adds `claim` and `restore`. Test: statenet-pg's
+  without its lookup row. It now claims the change's new unique keys through `EdgeRecordStorage.claim` first, throws
+  `LookupTaken` when another owner's change claims one, then checks with `find` and writes, and gives the claim up
+  (`EdgeRecordStorage.release`) once the save is durable or the change fails. Breaking: `EdgeRecordStorage` adds
+  `claim` and `release`. Test: statenet-pg's
   `src/state/edgeRecords.test.ts`.
 - **Show data in… a field's Value opens its chooser where it is drawn.** Fix: a property the part's events write (a
   field's Value) is drawn on the inspector's Events tab, while Show data in… and Change showed the Properties tab, where

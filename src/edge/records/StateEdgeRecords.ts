@@ -31,13 +31,13 @@ export interface EdgeRecordStorage {
     /** The live rows of a lookup with a key (folded as the lookup folds it) */
     find(lookup: string, key: string, now: Date): Promise<readonly StoredLookupHit[]>;
     /**
-     * Takes unique lookup keys for an edge namespace atomically, before the change that gives them is written: writes
-     * every row, or none when another address's live row holds one of the keys, answering that lookup's name. Two
-     * claims of one key at once, from any server, never both succeed
+     * Claims unique lookup keys for an edge namespace atomically, all or none, while the change that gives them is
+     * checked and written: answers the name of a lookup whose key another address claims. Two claims of one key at
+     * once, from any server, never both succeed; a claim its server never releases lapses
      */
     claim(address: string, rows: readonly LookupRow[]): Promise<string | undefined>;
-    /** Rewrites an edge namespace's lookup rows from its stored state: gives up the claim of a change that was not saved */
-    restore(address: string, workspaceId: string): Promise<void>;
+    /** Gives up an edge namespace's claims of these keys */
+    release(address: string, rows: readonly LookupRow[]): Promise<void>;
     /** Registers an owner, answering its number: the one it has when it is registered */
     register(kind: OwnerKind, id: string, workspaceId: string): Promise<string>;
     /** Every registered owner of a kind, by id */
@@ -139,7 +139,7 @@ export class StateEdgeRecords implements EdgeRecords {
     async change<T>(owner: string, work: (records: JsonObject) => EdgeChange<T> | Promise<EdgeChange<T>>): Promise<T> {
         const place = await this.place(owner);
         if (place === undefined) throw new Error(`No owner number is known for ${owner}`);
-        const { address, workspaceId } = place;
+        const { address } = place;
         const run = async (): Promise<T> => {
             const authority = await this.authorityAt(address);
             if (authority === undefined) throw new Error(`The records of ${address} cannot be reached now`);
@@ -150,15 +150,16 @@ export class StateEdgeRecords implements EdgeRecords {
             const after = applyWrites(before, writes);
             const claimed = await this.claimUnique(address, before, after);
             try {
+                await this.checkUnique(address, claimed);
                 // a delete of what is not there is nothing to write, and the authority refuses a missing parent
                 const effective = writes.filter((write) => write.op !== 'delete' || authority.get(write.path) !== undefined);
                 if (effective.length > 0) {
                     authority.writeAll(effective.map((write) => (write.op === 'delete' ? { path: write.path, op: 'delete' as const } : { path: write.path, op: 'set' as const, value: write.value as JsonValue })));
                     await authority.whenDurable();
                 }
-            } catch (error) {
-                if (claimed) await this.storage.restore(address, workspaceId).catch(() => undefined);
-                throw error;
+            } finally {
+                // the saved rows hold the keys from here on
+                if (claimed.length > 0) await this.storage.release(address, claimed).catch(() => undefined);
             }
             return result;
         };
@@ -172,17 +173,26 @@ export class StateEdgeRecords implements EdgeRecords {
     }
 
     /**
-     * Claims in storage the unique keys a change gives its owner (live, and not held before it), refusing the change
-     * when another owner's live record holds one. Answers whether anything was claimed
+     * Claims the unique keys a change gives its owner (live, and not held before it), so that no other change takes
+     * one until this one is saved: refuses the change when another owner's change claims one. Answers the rows claimed
      */
-    private async claimUnique(address: string, before: JsonObject, after: JsonObject): Promise<boolean> {
+    private async claimUnique(address: string, before: JsonObject, after: JsonObject): Promise<LookupRow[]> {
         const held = new Set(uniqueRowsOf(lookupRowsOf(before)).map((row) => `${row.name}\n${row.key}`));
         const now = this.now().toISOString();
         const fresh = uniqueRowsOf(lookupRowsOf(after)).filter((row) => !held.has(`${row.name}\n${row.key}`) && (row.expiresAt === undefined || row.expiresAt > now));
-        if (fresh.length === 0) return false;
+        if (fresh.length === 0) return [];
         const taken = await this.storage.claim(address, fresh);
         if (taken !== undefined) throw new LookupTaken(taken);
-        return true;
+        return fresh;
+    }
+
+    /** Refuses a change whose claimed keys another owner's live record holds */
+    private async checkUnique(address: string, claimed: readonly LookupRow[]): Promise<void> {
+        const now = this.now();
+        for (const row of claimed) {
+            const hits = await this.storage.find(row.name, row.key, now);
+            if (hits.some((hit) => hit.address !== address)) throw new LookupTaken(row.name);
+        }
     }
 
     async find(lookup: string, key: string): Promise<LookupHit[]> {
