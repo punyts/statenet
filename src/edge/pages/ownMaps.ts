@@ -359,30 +359,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
     'magnetic-locale': {
         '$.data.locale.noBack': [
             'back.hidden'
-        ],
-        '$.data.locale.noRefusal': [
-            'refused.hidden'
-        ],
-        '$.data.locale.refusalOpen': [
-            'refused.open'
-        ],
-        '$.data.locale.noStale': [
-            'staleLinePart.hidden'
-        ],
-        '$.data.locale.noOther': [
-            'otherLanguage.hidden'
-        ],
-        '$.data.locale.hasRows': [
-            'emptyPart.hidden'
-        ],
-        '$.data.locale.noRows': [
-            'rowsPart.hidden'
-        ],
-        '$.data.locale.noMore': [
-            'moreRows.hidden'
-        ],
-        '$.data.locale.noLinked': [
-            'linkedPart.hidden'
         ]
     },
     'magnetic-side': {

@@ -1,6 +1,4 @@
-import { LANGUAGE_CODE } from '@punyts/stateui-app/core';
-import { LOCALE, LOCALE_APP, LOCALE_HEARING, LOCALE_LANGUAGES, LOCALE_PAGE_ROWS } from '../locale/LocalePage.js';
-import { LOCALE_FIELDS_JS } from '../locale/localeFields.js';
+import { LOCALE, LOCALE_APP, LOCALE_HEARING } from '../locale/LocalePage.js';
 import { LOGIC, LOGIC_APP, LOGIC_HEARING } from '../logic/LogicPage.js';
 import { SCREENS_APP } from '../screens/ScreensPage.js';
 import { METHODS } from '../stores/connections.js';
@@ -51,14 +49,15 @@ import { LOGIC_FUNCTION_NAMES } from '@punyts/stateui-app/core';
  *   where it is and to the missing ones, a hundred at a time; a line says how many translations name texts that are
  *   gone, with Remove them, and how many linked texts follow their data. Show the app in picks a language (the default,
  *   the app's and the library's) that Show on the board shows the board's live app in (`magneticShell.showIn`) and Open
- *   the run page opens the app's own page in (`/apps/<id>?locale=<code>`).
+ *   the run page opens the app's own page in (`/apps/<id>?locale=<code>`). The page reads and writes through its own
+ *   logic; this script acts on what it asks.
  *
  * Every change goes through the person's own tools on the server (`POST /edit/<id>/views/<what>`), as the agent's do;
  * a refusal shows the tool's message, and a change elsewhere meanwhile a sentence of the page's. The views' text is `T` (the page's texts), and the agent's next request is told
  * about the view shown (`magneticShell.contextOf`).
  */
 export const VIEWS_JS = String.raw`${SCRIPT_TEXTS}(function views() {
-${HEARING_JS}${COMMANDS_TEXT_JS}${LOCALE_FIELDS_JS}${RECORD_LABEL_JS}${LOGIC_FORMS_JS}${COMPUTED_VALUE_JS}${effectWrite.toString()}
+${HEARING_JS}${COMMANDS_TEXT_JS}${RECORD_LABEL_JS}${LOGIC_FORMS_JS}${COMPUTED_VALUE_JS}${effectWrite.toString()}
 ${undoOf.toString()}
 ${unitStep.toString()}
 /** The functions a logic expression may call by name: the fixed library and the logic engine's lookup */
@@ -254,8 +253,6 @@ function showSelector() {
 /** Shows a view; led when a card of Statenet led there, so the page offers the way back */
 function setView(name, led) {
     if (!VIEWS.includes(name)) return;
-    // Leaving the Locale view saves what waits for its pause
-    if (view === 'locale' && name !== 'locale') flushTranslations();
     fromGraph = Boolean(led && view === 'statenet' && PAGE_VIEWS.includes(name));
     if (name !== 'statenet') leaveGraph();
     if (!PAGE_VIEWS.includes(name)) leavePage();
@@ -282,7 +279,6 @@ function load() {
     if (view === 'statenet') return loadGraph();
     if (view === 'components') return readComponents();
     if (view === 'logic') return loadLogic();
-    if (view === 'locale') return loadLocale();
     return Promise.resolve();
 }
 
@@ -1232,7 +1228,6 @@ function viewHeard(event) {
     if (name === 'back') { setView('statenet'); return; }
     if (name === 'dismiss') { says(''); return; }
     if (page.view === 'logic') void logicHeard(name, payload);
-    else if (page.view === 'locale') localeHeard(name, payload);
 }
 // The editor places every page; the shell hands each over once it is mounted, and each time it is mounted again. A page
 // mounted again while its view shows has nothing in it: the view is read and drawn again
@@ -1253,7 +1248,6 @@ const takeViewPages = () => PAGE_VIEWS.forEach((name) => {
         disposed: () => {
             const gone = viewPages[name];
             if (gone) { gone.element.removeEventListener('stateui:raised', viewHeard); gone.element.removeEventListener('stateui:change', componentsChanged); gone.element.removeEventListener('focusout', reloadLeft); }
-            if (name === 'locale') flushTranslations();
             delete viewPages[name];
             if (page && page.view === name) page = null;
             viewReady[name] = new Promise((resolve) => { viewArrived[name] = resolve; });
@@ -1319,290 +1313,35 @@ function componentsChanged(event) {
 /** The reads of the Logic and Locale views in flight: only the last one started draws, so a read that began before a write cannot undo what the write showed */
 let readTurn = 0;
 
-// ---- Locale --------------------------------------------------------------------------------------------------------
+// ---- Locale ------------------------------------------------------------------------------------------------------
 
 /*
- * The Locale view reads the app's texts and translations (GET locale) and draws them with localeFields
- * (src/locale/localeFields.ts) from what the person chose: the language to translate into, where, Only missing and how
- * many rows show, and the languages they added. A choice changes what shows and reads nothing. A translation typed is
- * saved when its field is left or after a pause in typing (POST locale, at the page's one revision; a conflict reads
- * the revision again and sends it once more), and a field cleared removes it. Before the rows are drawn again every
- * translation waiting for its pause is saved and shown; the view is not read again while a save waits or runs, nor
- * while a field is being typed in (the revision's reload waits until it is left). A language added is held here until
- * its first translation is saved; Remove takes a held one away and removes a saved one from the app, after a confirm,
- * once the saves under way are done and with what waits in that language dropped
+ * The Locale view reads and writes through its page's own logic (magnetic's locale.mjs, docs/design/editor-all-stateui.md
+ * 5b), and the editor hands it the app, the revision, the view shown and the language the board shows the app in (its
+ * embeddedApp's inputs). It keeps in the editor (its outputs) the language translated into, which the agent is told
+ * with the view's context, the languages it holds unsaved, which the inspector's Translations offer a field in too,
+ * and what it asks: Show on the board shows the board's live app in the language chosen (held by the shell, not
+ * saved) with the Screens view, and Open the run page opens the app's own page in it in a new tab
  */
-/** How many more texts each Show more shows */
-const LOCALE_PAGE_ROWS = ${LOCALE_PAGE_ROWS};
-/** The pause in typing after which a translation is saved, as the inspector's texts */
-const TRANSLATION_SAVE_MS = 600;
-/** The languages Add a language offers, and the one pattern a typed code must match */
-const LOCALE_LANGUAGES = ${JSON.stringify(LOCALE_LANGUAGES)};
-const LANGUAGE_PATTERN = ${JSON.stringify(LANGUAGE_CODE.source)};
-let locale = null;
-const localeChoice = { language: '', where: 'all', onlyMissing: false, shown: LOCALE_PAGE_ROWS, added: [], newLanguage: '', chosenDefault: '', offered: LOCALE_LANGUAGES, preview: '' };
-/** The translations waiting for a pause in typing, by row id: { timer, save, language } */
-const translationsWaiting = new Map();
-/** Every translation waiting for its pause saved now: its field was left, or the rows are about to be drawn again */
-function flushTranslations() {
-    for (const waiting of [...translationsWaiting.values()]) { clearTimeout(waiting.timer); waiting.save(); }
+let translating = '';
+let languagesHeld = [];
+const localeAsk = { go: '', locale: '' };
+editor.onChange((change) => {
+    if (change.path === '$.data.canvas.translating') translating = typeof change.value === 'string' ? change.value : '';
+    else if (change.path === '$.data.canvas.languagesHeld') languagesHeld = Array.isArray(change.value) ? change.value.filter((code) => typeof code === 'string') : [];
+    else if (change.path === '$.data.canvas.localeAsk.go' || change.path === '$.data.canvas.localeAsk.locale') localeAsk[change.path.slice(change.path.lastIndexOf('.') + 1)] = typeof change.value === 'string' ? change.value : '';
+    else if (change.path === '$.data.canvas.localeAsk.at' && localeAsk.locale) localeAsked(localeAsk.go, localeAsk.locale);
+});
+function localeAsked(go, code) {
+    if (go === 'board') { shell.showIn({ locale: code }); setView('screens'); return; }
+    if (go === 'run') window.open(new URL('/apps/' + encodeURIComponent(appId) + '?locale=' + encodeURIComponent(code), location.href).href, '_blank', 'noopener');
 }
-/** The translation saves under way */
-let translationsSaving = 0;
-const languageNames = (() => { try { return new Intl.DisplayNames([document.documentElement.lang || 'en'], { type: 'language' }); } catch { return null; } })();
-/** A language's name in the editor's language, or its code where the browser has none */
-function languageName(code) { try { return (languageNames && languageNames.of(code)) || code; } catch { return code; } }
-/** The language the person translates into, which the agent is told with the Locale view's context */
-shell.translatingOf = () => (view === 'locale' && localeChoice.language) || '';
-/** The languages added here and not saved yet, which the inspector's Translations offer a field in too */
-shell.languagesHeld = () => localeChoice.added.slice();
-
-/** The view read and drawn; not while a translation waits for its pause or is being saved, unless forced (its own conflict) */
-async function loadLocale(force) {
-    if (force !== true && (translationsWaiting.size > 0 || translationsSaving > 0)) return;
-    const turn = ++readTurn;
-    let answer;
-    try { answer = await getJson('/locale'); } catch (error) { if (turn === readTurn) says(error.message, true); return; }
-    if (turn !== readTurn) return;
-    locale = answer;
-    shell.revised(answer.revision, true);
-    if (view !== 'locale' || !(await enterPage('locale')) || view !== 'locale') return;
-    drawLocale();
-}
-
-function drawLocale() {
-    if (!locale || !page || page.view !== 'locale') return;
-    // A translation typed and not yet saved goes now, and is shown, so the rows drawn again keep it
-    flushTranslations();
-    // A language added here is the app's once its first translation is saved
-    localeChoice.added = localeChoice.added.filter((code) => !locale.languages.includes(code) && code !== locale.locale);
-    // Show the app in starts at the language the board shows
-    if (localeChoice.preview === '') localeChoice.preview = shell.previewLocale() || '';
-    const fields = localeFields(locale, localeChoice, T, languageName);
-    localeChoice.newLanguage = fields.newLanguage;
-    localeChoice.language = fields.language;
-    localeChoice.where = fields.where;
-    localeChoice.preview = fields.preview;
-    pageWrite(fields);
-}
-
-/** A choice of the texts list: drawn again from the first rows, unless it is the choice already made (a field's echo) */
-function localeHeard(name, payload) {
-    const value = payload && typeof payload === 'object' && 'value' in payload ? payload.value : payload;
-    const choose = (key, chosen) => {
-        if (localeChoice[key] === chosen) return;
-        localeChoice[key] = chosen;
-        localeChoice.shown = LOCALE_PAGE_ROWS;
-        drawLocale();
-    };
-    switch (name) {
-        case 'translate': case 'pickLanguage': if (typeof value === 'string' && value) choose('language', value); return;
-        case 'pickWhere': if (typeof value === 'string' && value) choose('where', value); return;
-        case 'pickMissing': choose('onlyMissing', value === true); return;
-        case 'more': localeChoice.shown += LOCALE_PAGE_ROWS; drawLocale(); return;
-        case 'chooseNew': if (typeof value === 'string' && value !== localeChoice.newLanguage) { localeChoice.newLanguage = value; pageWrite({ noOther: value !== 'other' }); } return;
-        case 'addLanguage': addLanguage(); return;
-        case 'removeLanguage': if (typeof value === 'string' && value) void removeLanguage(value); return;
-        case 'removeStale': void removeStale(); return;
-        case 'chooseDefault': if (typeof value === 'string' && value) localeChoice.chosenDefault = value; return;
-        case 'setDefault': void setDefault(); return;
-        case 'translation': if (payload && typeof payload === 'object') translationTyped(payload); return;
-        case 'choosePreview': if (typeof value === 'string' && value) localeChoice.preview = value; return;
-        case 'previewBoard': void previewBoard(); return;
-        case 'previewRun': void previewRun(); return;
-        default:
-    }
-}
-
-/** Add a language: the one chosen, or the code typed; held by the page and picked to translate into, saved with its first translation */
-function addLanguage() {
-    if (!locale) return;
-    const typed = localeHearing.known('$.data.locale.otherLanguage');
-    const adding = languageToAdd(localeChoice.newLanguage, typeof typed === 'string' ? typed : '', locale.locale, LANGUAGE_PATTERN);
-    if (!adding) return;
-    if (adding.refused) { says(fill(T[adding.refused], { name: languageName(locale.locale) }), true); return; }
-    says('');
-    if (!locale.languages.includes(adding.code) && !localeChoice.added.includes(adding.code)) localeChoice.added = [...localeChoice.added, adding.code];
-    localeChoice.language = adding.code;
-    localeChoice.newLanguage = '';
-    localeChoice.shown = LOCALE_PAGE_ROWS;
-    localeHearing.keep('$.data.locale.otherLanguage', '');
-    pageWrite({ otherLanguage: '' });
-    drawLocale();
-}
-
-/** How many translations a language holds in the app: its texts, and those whose text is gone */
-function translationsIn(code) {
-    return locale.rows.filter((row) => typeof row.values[code] === 'string').length + locale.stale.filter((path) => path.language === code).reduce((sum, path) => sum + path.count, 0);
-}
-
-/** Remove: a language held by the page goes; one the app holds is removed from every tree, after a confirm with its name and count */
-async function removeLanguage(code) {
-    if (!locale || code === locale.locale) return;
-    // What waits to be saved in the language goes with it, and the saves under way finish first, so none adds it back
-    // after it is removed (and a held language whose first save was under way is the app's by then)
-    for (const [id, waiting] of [...translationsWaiting]) if (waiting.language === code) { clearTimeout(waiting.timer); translationsWaiting.delete(id); }
-    do await shell.written(); while (translationsSaving > 0);
-    if (!locale) return;
-    if (!locale.languages.includes(code)) {
-        localeChoice.added = localeChoice.added.filter((each) => each !== code);
-        drawLocale();
-        return;
-    }
-    if (!confirm(fill(T['views.locale.removeConfirm'], { name: languageName(code), count: translationsIn(code) }))) return;
-    const answer = await change('locale', { language: code, remove: true }, loadLocale);
-    localeChoice.added = localeChoice.added.filter((each) => each !== code);
-    if (answer) await loadLocale();
-}
-
-/** Whether Make it the default language is being saved: a second press waits for none and does nothing */
-let defaultSaving = false;
-/**
- * Make it the default language: the language chosen in "The app's texts are written in" becomes the language the app's texts
- * are written in, which moves no text. Choosing one only shows it; nothing is saved until the press. The default the
- * app does not name yet (its "not set" entry) is named by pressing with it chosen. The translations waiting are saved
- * first, so one in that language refuses it. A language the page held is the default from now on, and the old default,
- * which holds no translation, leaves the list. A refusal is said in the person's words (translations in that language,
- * or translations whose texts are gone, with the path) and the choice shows the default again
- */
-async function setDefault() {
-    if (!locale || defaultSaving) return;
-    const code = localeChoice.chosenDefault || locale.locale;
-    const named = () => code === locale.locale && locale.localeSet;
-    if (named()) return;
-    defaultSaving = true;
-    try {
-        flushTranslations();
-        do await shell.written(); while (translationsSaving > 0);
-        if (!locale || named()) return;
-        const answer = await change('locale', { default: code }, loadLocale);
-        localeChoice.chosenDefault = '';
-        if (!answer) {
-            const refused = localeRefusal(lastRefusal);
-            if (refused) says(fill(T[refused.key], { name: languageName(code), path: refused.path }), true);
-            pageWrite({ defaultLanguage: locale.locale });
-            return;
-        }
-        localeChoice.added = localeChoice.added.filter((each) => each !== code);
-        await loadLocale();
-    } finally {
-        defaultSaving = false;
-    }
-}
-
-/** Remove them: every translation whose text is gone */
-async function removeStale() {
-    if (!locale || locale.stale.length === 0) return;
-    const answer = await change('locale', { removeStale: true }, loadLocale);
-    if (answer) await loadLocale();
-}
-
-/**
- * A translation typed in a text's row: saved once typing pauses, in the language picked when it was typed. Each new
- * keystroke of the same row puts the save off again, and leaving the field saves it at once (flushTranslations). The
- * value the app holds needs no save: a redraw writes every row's field again and each field echoes what it was given
- */
-function translationTyped(record) {
-    if (typeof record.id !== 'string' || typeof record.value !== 'string' || !locale) return;
-    const language = localeChoice.language;
-    const waiting = translationsWaiting.get(record.id);
-    if (waiting) { clearTimeout(waiting.timer); translationsWaiting.delete(record.id); }
-    const row = locale.rows.find((each) => each.tree + ':' + each.path === record.id);
-    const held = row && typeof row.values[language] === 'string' ? row.values[language] : '';
-    if ((record.value.trim() === '' ? '' : record.value) === held) return;
-    const save = () => { translationsWaiting.delete(record.id); void saveTranslation(record.id, language, record.value); };
-    translationsWaiting.set(record.id, { timer: setTimeout(save, TRANSLATION_SAVE_MS), save, language });
-    // The field typed in, heard by its own blur: focusout from it to another control of the page never reaches the page's
-    // element (both retarget to the same host there, so the browser does not dispatch it above that host)
-    const field = typedField();
-    if (field) field.addEventListener('blur', flushTranslations, { once: true });
-}
-/** The input of the page shown that has the focus, through the shadow roots that hold it; null when none has */
-function typedField() {
-    if (!page) return null;
-    let active = document.activeElement;
-    while (active && active.shadowRoot && active.shadowRoot.activeElement) active = active.shadowRoot.activeElement;
-    return active && /^(INPUT|TEXTAREA)$/.test(active.tagName) && editing() ? active : null;
-}
-
-/**
- * Saves a translation: set, or removed when the field is cleared; nothing when it is what the app holds. The read the
- * view draws from takes the saved text, so the next draw shows it; the view is read again once no save waits and no
- * field is typed in. A refusal says why in the person's words for a path that is gone or a linked text
- */
-async function saveTranslation(id, language, value) {
-    const row = locale && locale.rows.find((each) => each.tree + ':' + each.path === id);
-    if (!row || !language || language === locale.locale) return;
-    const text = value.trim() === '' ? '' : value;
-    const before = typeof row.values[language] === 'string' ? row.values[language] : '';
-    if (text === before) return;
-    const write = text === '' ? { tree: row.tree, op: 'remove', path: row.path } : { tree: row.tree, op: 'set', path: row.path, value: text };
-    const hold = (held) => { if (held === '') delete row.values[language]; else row.values[language] = held; };
-    // The read the view draws from holds what was typed from now on, so rows drawn before the answer keep it
-    hold(text);
-    translationsSaving++;
-    let answer;
-    try {
-        // A conflict is a write of the agent's or another window's that came first; the revision read again (sendChange
-        // does), the same write of one path goes once more. Refused again, the view is read again
-        let conflicted = false;
-        answer = await change('locale', { language, writes: [write] }, async () => { conflicted = true; });
-        if (!answer && conflicted) answer = await change('locale', { language, writes: [write] }, () => loadLocale(true));
-    } finally {
-        translationsSaving--;
-    }
-    if (!answer) { hold(before); refusedInWords(row); return; }
-    if (!locale.languages.includes(language) && text !== '') locale.languages = [...locale.languages, language].sort();
-    if (translationsWaiting.size === 0 && translationsSaving === 0) {
-        if (editing()) {
-            // The person is in another field: the counts and the languages Show the app in offers change now, the rows
-            // once they leave it
-            localeChoice.added = localeChoice.added.filter((code) => !locale.languages.includes(code));
-            const fields = localeFields(locale, localeChoice, T, languageName);
-            localeChoice.preview = fields.preview;
-            pageWrite({ languages: fields.languages, previewOptions: fields.previewOptions, preview: fields.preview });
-            reloadWaiting = true;
-        } else await loadLocale();
-    }
-}
-
-/** The language chosen in Show the app in, the default when none is; the translations waiting are saved first, so it shows them */
-async function previewChosen() {
-    flushTranslations();
-    do await shell.written(); while (translationsSaving > 0);
-    return locale ? localeChoice.preview || locale.locale : '';
-}
-
-/**
- * Show on the board: the board's live app in the language chosen (held by the shell, not saved), and the Screens view,
- * whose top line says it while it is not the default
- */
-async function previewBoard() {
-    const code = await previewChosen();
-    if (!code || !locale) return;
-    shell.showIn({ locale: code });
-    setView('screens');
-}
-
-/**
- * Open the run page: the app on its own page in a new tab, in the language chosen (?locale=, which the host reads first).
- * The tab opens within the press, while the browser still allows a new tab, and goes to the run page once the
- * translations waiting are saved; a browser that blocks it is said so in the status line
- */
-async function previewRun() {
-    const tab = window.open('', '_blank');
-    if (!tab) { says(T['views.locale.runBlocked'], true); return; }
-    tab.opener = null;
-    const code = await previewChosen();
-    if (!code) { tab.close(); return; }
-    tab.location.href = new URL('/apps/' + encodeURIComponent(appId) + '?locale=' + encodeURIComponent(code), location.href).href;
-}
-
-/** A translation refused for a path that is gone or a linked text, said in the person's words with the path */
-function refusedInWords(row) {
-    const refused = localeRefusal(lastRefusal);
-    if (refused && refused.key !== 'views.locale.refused.default') says(fill(T[refused.key], { path: refused.path || row.path }), true);
-}
+shell.translatingOf = () => (view === 'locale' && translating) || '';
+shell.languagesHeld = () => languagesHeld.slice();
+// The board's language, which Show the app in starts at
+const boardShown = (code) => editor.set({ boardLocale: code || '' });
+shell.onShownIn(boardShown);
+boardShown(shell.previewLocale());
 
 // ---- Logic ---------------------------------------------------------------------------------------------------------
 

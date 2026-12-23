@@ -3,7 +3,7 @@ import { LIBRARY_RANK_JS } from './libraryRank.js';
 import { MAX_NODE_OPERATIONS } from '../inspector/constants.js';
 import { CRUMBS_JS } from './crumbs.js';
 import { HISTORY_JS } from './history.js';
-import { localeRefusal } from '../locale/localeFields.js';
+import { localeRefusal } from '../locale/localeRefusal.js';
 
 /**
  * `/assets/inspect.js`: the editor's inspector, after `/assets/host.js` and `/assets/shell.js`.

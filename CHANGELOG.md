@@ -1,6 +1,15 @@
 # Changelog
 
 ## Unreleased
+- **The Locale view reads and writes through its page's own logic.** Its section of `views.ts` and `LOCALE_FIELDS_JS`
+  are gone: the page script hears only Back, keeps the language translated into and the languages held from the
+  editor, and acts on Show on the board and Open the run page. `localeFields.ts` is gone (its fields moved to
+  stateui-components' `localeView`); `localeRefusal`, which the inspector uses, is in `src/edge/locale/localeRefusal.ts`.
+  Breaking: `LOCALE_LANGUAGES` and `LOCALE_PAGE_ROWS` are gone and `LOCALE_HEARING` holds Back only. Tests in
+  `localeRefusal.test.ts`.
+- **A locale change writes several trees.** `POST /edit/<id>/views/locale` takes writes of any trees, writes each tree
+  in turn at the revision the last answered, and answers the last revision with every warning; it refused a change
+  of two trees before. Test in statenet-server's `src/server/viewRoutes.test.ts`.
 - **The editor's agent is a port.** The turn loop, Magnetic's system prompt, `ClaudeModel`, the model menu, the web
   tools, the image-host rule and `MockAgentModel` moved to magnetic-agent (docs/design/magnetic-agent-repo.md).
   `src/edge/agent/EdgeAgent.ts` holds the port: `EdgeAgent` (`start`, `refusal`, `stop`, `isRunning`, `subscribe`,

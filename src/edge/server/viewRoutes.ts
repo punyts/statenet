@@ -140,7 +140,7 @@ class Refused extends Error {
  *   it is (a theme's tokens, a module's unit, a new model) answers none.
  * - `GET locale`: the app's texts, each with its translations by language and the components' own, the count of linked
  *   texts, and the translations whose text is gone (`localeInfo`). `POST locale` (at the app's revision, answering
- *   `appRevision`): translations of one tree set or removed, a language removed, the translations whose text is gone
+ *   `appRevision`): translations set or removed, a language removed, the translations whose text is gone
  *   removed, or the app's default language set (`changeLocale`).
  * - `GET kept?view=statenet` and `POST kept`: where the person left the view of this app (`EditorViews`).
  * - `GET code`: the parts the Code pane lists; `GET code?kind=&name=`: one part's JSON, revision and Expanded;
@@ -747,7 +747,8 @@ export function viewRoutes(context: ViewRouteContext) {
 
     /**
      * A change of the app's translations, at the revision the page holds (400 without one; a conflict is the tool's
-     * 409): `writes`, 1 to `MAX_LOCALE_WRITES` set or remove operations of one tree in one language; `remove: true`,
+     * 409): `writes`, 1 to `MAX_LOCALE_WRITES` set or remove operations in one language, one `ui_locale_write` per tree
+     * in the order the trees first come, chained by the revision each answers; `remove: true`,
      * the language taken out of every tree that holds it; or `removeStale: true`, every translation whose text is gone
      * taken out; or `default`, the language the app's texts are written in, set through `ui_app_configure` (a language
      * that holds translations is refused there with `SUI-LOCALE-BASE`). A removal is one `ui_locale_write` per tree and
@@ -800,19 +801,24 @@ export function viewRoutes(context: ViewRouteContext) {
         if (!Array.isArray(writes) || writes.length === 0 || writes.length > MAX_LOCALE_WRITES || !writes.every(isRecord)) {
             throw new Refused(400, `Send "writes": 1 to ${MAX_LOCALE_WRITES} writes, each { tree, op, path, value? }.`);
         }
-        const tree = (writes[0] as JsonRecord)['tree'];
-        if (typeof tree !== 'string' || tree === '') throw new Refused(400, 'Name the tree of the writes: app, or a screen.');
-        const operations = (writes as JsonRecord[]).map((write) => {
-            if (write['tree'] !== tree) throw new Refused(400, 'The writes of one change are of one tree.');
+        const trees = new Map<string, JsonRecord[]>();
+        for (const write of writes as JsonRecord[]) {
+            const tree = write['tree'];
+            if (typeof tree !== 'string' || tree === '') throw new Refused(400, 'Name the tree of each write: app, or a screen.');
             const path = write['path'];
             if (typeof path !== 'string' || !path.startsWith('root.')) throw new Refused(400, 'A write names a path below the tree, starting with root.');
-            if (write['op'] === 'remove') return { op: 'remove', path };
-            if (write['op'] !== 'set') throw new Refused(400, 'A write is set or remove.');
-            if (typeof write['value'] !== 'string' || write['value'] === '') throw new Refused(400, 'A translation is a text; clear it with remove.');
-            return { op: 'set', path, value: write['value'] };
-        });
-        const written = await call(place.services, 'ui_locale_write', { app: app.name, screen: tree, language, expectedRevision: revision, operations });
-        return { appRevision: written['revision'], warnings: shownWarnings(written) };
+            if (write['op'] !== 'remove' && write['op'] !== 'set') throw new Refused(400, 'A write is set or remove.');
+            if (write['op'] === 'set' && (typeof write['value'] !== 'string' || write['value'] === '')) throw new Refused(400, 'A translation is a text; clear it with remove.');
+            trees.set(tree, [...(trees.get(tree) ?? []), write['op'] === 'remove' ? { op: 'remove', path } : { op: 'set', path, value: write['value'] as string }]);
+        }
+        let at = revision;
+        const warnings: unknown[] = [];
+        for (const [tree, operations] of trees) {
+            const written = await call(place.services, 'ui_locale_write', { app: app.name, screen: tree, language, expectedRevision: at, operations });
+            at = written['revision'] as number;
+            warnings.push(...shownWarnings(written));
+        }
+        return { appRevision: at, warnings: warnings as JsonRecord[] };
     }
 
     /**

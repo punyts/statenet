@@ -246,7 +246,9 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         ...flags('notScreensView', 'noBoard', 'noShownIn'),
         // What the canvas's pages are handed (their embeddedApps' inputs) and keep here (their outputs)
         { op: 'set', field: 'noBack', type: 'boolean', default: true },
-        ...texts('themeOpen', 'themeChosen')
+        ...texts('themeOpen', 'themeChosen', 'boardLocale', 'translating'),
+        { op: 'set', field: 'languagesHeld', type: 'array', default: [] },
+        { op: 'set', field: 'localeAsk', type: 'object', default: { go: '', locale: '', at: 0 } }
     ],
     // Code mode (docs/design/magnetic-code-mode.md): Preview or Code, the part shown ("<kind>:<name>") among the app's
     // parts, Stored or Expanded, the text, the path at the cursor, the problems of the last refused write, and what the
