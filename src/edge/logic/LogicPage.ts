@@ -15,18 +15,9 @@ export const LOGIC_GROUPS: readonly string[] = Object.keys(UNIT_GROUPS);
 /** Where a unit runs: the lanes, in the order they show */
 export const LANES = ['server', 'browser'] as const;
 
-/** What the page script hears of the Logic view (src/http/raised.ts): the kind of unit and its name are kept as they change, for New */
+/** What the page script hears of the Logic view: only Back, to Statenet; the page reads and writes through its own logic */
 export const LOGIC_HEARING: Hearing = {
-    'unit.press': { name: 'open', from: 'row.id' },
-    'toServer.press': { name: 'move', from: 'row.id' },
-    'toBrowser.press': { name: 'move', from: 'row.id' },
-    'deleteUnit.press': { name: 'delete', from: 'row.id' },
-    'lanes.move': { name: 'move' },
-    'back.press': { name: 'back' },
-    'refused.close': { name: 'dismiss' },
-    'group.change': { keep: '$.data.logic.group' },
-    'unitName.change': { keep: '$.data.logic.unitName' },
-    'create.press': { name: 'create', from: '$.data.logic.group' }
+    'back.press': { name: 'back' }
 };
 
 /** The Logic view's contract with `views.ts` */

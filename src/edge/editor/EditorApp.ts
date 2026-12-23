@@ -248,7 +248,11 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'noBack', type: 'boolean', default: true },
         ...texts('themeOpen', 'themeChosen', 'boardLocale', 'translating'),
         { op: 'set', field: 'languagesHeld', type: 'array', default: [] },
-        { op: 'set', field: 'localeAsk', type: 'object', default: { go: '', locale: '', at: 0 } }
+        { op: 'set', field: 'localeAsk', type: 'object', default: { go: '', locale: '', at: 0 } },
+        // The Logic view's unit open at the side, what the editor said of it, and what the view asks (open a unit or a new one)
+        ...texts('logicChosen'),
+        { op: 'set', field: 'logicSays', type: 'object', default: { status: '', refusal: '', at: 0 } },
+        { op: 'set', field: 'logicAsk', type: 'object', default: { go: '', unit: '', group: '', name: '', at: 0 } }
     ],
     // Code mode (docs/design/magnetic-code-mode.md): Preview or Code, the part shown ("<kind>:<name>") among the app's
     // parts, Stored or Expanded, the text, the path at the cursor, the problems of the last refused write, and what the
@@ -304,7 +308,8 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'history', type: 'object', default: { undo: [], redo: [], replayed: 0 } },
         { op: 'set', field: 'nodesWrite', type: 'object', default: {} },
         { op: 'set', field: 'screensWrite', type: 'object', default: {} },
-        { op: 'set', field: 'viewsWrite', type: 'object', default: {} }
+        { op: 'set', field: 'viewsWrite', type: 'object', default: {} },
+        { op: 'set', field: 'logicWrite', type: 'object', default: {} }
     ],
     // The inspector's sections (stage 4c): the node read and its scope, a part to select, and per section the intent
     // the person gave and the write made of it; what a section shows is its nodes' own state

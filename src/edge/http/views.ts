@@ -128,10 +128,14 @@ function says(text, refused) {
     clearTimeout(saidClear);
     said = text || '';
     const fields = { status: refused ? '' : said, refusal: refused ? said : '', noRefusal: !refused || !said, refusalOpen: true };
+    // The Logic view's page says it with its own line, which takes the latest of its own and this
+    if (page && page.view === 'logic') { editor.set({ logicSays: { status: fields.status, refusal: fields.refusal, at: Date.now() } }); return; }
     if (page) { pageWrite(fields); return; }
     netWrite({ ...fields, noStatus: refused || !said });
 }
-function unchoose() { if (chosenUnit !== null) { chosenUnit = null; drawLogic(); } }
+/** The unit open at the side, which the Logic view's page lights in its lane */
+function chose(id) { chosenUnit = id; editor.set({ logicChosen: id || '' }); }
+function unchoose() { if (chosenUnit !== null) chose(null); }
 function closeSide() {
     sideOpen = false;
     editor.set({ sideHidden: true });
@@ -1227,7 +1231,6 @@ function viewHeard(event) {
     const { name, payload } = heard;
     if (name === 'back') { setView('statenet'); return; }
     if (name === 'dismiss') { says(''); return; }
-    if (page.view === 'logic') void logicHeard(name, payload);
 }
 // The editor places every page; the shell hands each over once it is mounted, and each time it is mounted again. A page
 // mounted again while its view shows has nothing in it: the view is read and drawn again
@@ -1348,42 +1351,6 @@ boardShown(shell.previewLocale());
 let logic = null;
 /** The unit open in the side panel, lit in its lane */
 let chosenUnit = null;
-function triggerText(trigger) {
-    if (!trigger || typeof trigger !== 'object') return shown(trigger);
-    const at = trigger.path || (trigger.result ? '→ ' + trigger.result : '');
-    const parts = [at];
-    if ('is' in trigger) parts.push('= ' + shown(trigger.is));
-    if ('was' in trigger) parts.push(T['views.was'] + ' ' + shown(trigger.was));
-    if (trigger.after) parts.push(T['views.after'] + ' ' + shown(trigger.after));
-    return parts.filter(Boolean).join(' ');
-}
-/** The part a rule runs on a press of: its trigger is only a button's #name.pressed; null for any other trigger */
-function pressedPart(trigger) {
-    if (!trigger || typeof trigger !== 'object' || Object.keys(trigger).length !== 1 || typeof trigger.path !== 'string') return null;
-    const found = /^#([A-Za-z_][\w-]*)\.pressed$/.exec(trigger.path);
-    return found ? found[1] : null;
-}
-/** What a unit does, in a line: a machine's transitions, a rule's when and do, an effect's request, a table's or compute's inputs and outputs */
-function doesText(unit) {
-    const value = unit.value || {};
-    if (unit.group === 'machines') return (value.transitions || []).map((transition) => [].concat(transition.from || '*').join('|') + ' → ' + (transition.to || '·')).join(', ') || shown(value.initial);
-    if (unit.group === 'rules') {
-        const pressed = pressedPart(value.when);
-        return (pressed === null ? T['views.when'] + ' ' + triggerText(value.when) : fill(T['views.runsWhenPressed'], { part: pressed })) + ' → ' + commandsText(value.do);
-    }
-    if (unit.group === 'effects') return triggerText({ path: value.request }) + ' → ' + commandsText(value.run);
-    // A table's and a compute's inputs and outputs by name, a compute after the function it runs
-    const names = (map) => (map && typeof map === 'object' && !Array.isArray(map) ? Object.keys(map).join(', ') : shown(map));
-    const run = unit.group === 'computes' && typeof value.run === 'string' ? value.run.slice(value.run.lastIndexOf('.') + 1) + ': ' : '';
-    return run + names(value.inputs) + ' → ' + names(value.outputs);
-}
-
-/** The server keeps what a browser cannot be trusted with: a guard, an effect, a call, a $.server path */
-function serverOnly(unit) {
-    const text = JSON.stringify(unit.value || {});
-    return unit.kind === 'guard' || unit.group === 'effects' || text.includes('"call"') || text.includes('$.server');
-}
-
 function unitId(unit) { return unit.group + '.' + unit.name; }
 
 async function loadLogic() {
@@ -1395,8 +1362,6 @@ async function loadLogic() {
     // What the Logic view draws from is the app at this revision, and its writes go at the one the page holds. The
     // page read it here, so what the inspector shows of a part is read again when this moves the revision on
     shell.revised(answer.revision, true);
-    if (view !== 'logic' || !(await enterPage('logic')) || view !== 'logic') return;
-    drawLogic();
     unitReread();
     openPendingUnit();
 }
@@ -1425,62 +1390,19 @@ function openPendingUnit() {
     if (unit) void unitEditor(unit);
 }
 
-function drawLogic() {
-    if (!logic || !page || page.view !== 'logic') return;
-    const units = logic.units.map((unit, index) => ({
-        id: unitId(unit),
-        runs: unit.runs === 'browser' ? 'browser' : 'server',
-        order: index + 1,
-        kind: T['views.unit.' + unit.kind] || unit.kind,
-        title: unit.name + (unit.position !== undefined ? ' #' + (unit.position + 1) : ''),
-        does: doesText(unit),
-        paths: (unit.reads.length ? T['views.reads'] + ' ' + unit.reads.join(', ') : '') + (unit.writes.length ? '  ' + T['views.writes'] + ' ' + unit.writes.join(', ') : ''),
-        chosen: unitId(unit) === chosenUnit,
-        fixed: !unit.own,
-        noServer: !unit.own || unit.runs !== 'browser',
-        noBrowser: !unit.own || unit.runs === 'browser' || serverOnly(unit),
-        // Its last run in the test run failed: said on the card, with the engine's reason
-        failure: typeof unit.failed === 'string' ? fill(T['views.unitFailed'], { reason: unit.failed }) : '',
-        noFailure: typeof unit.failed !== 'string'
-    }));
-    const handlers = logic.handlers.map((handler, index) => ({ id: 'h' + index, screen: handler.screen, does: handler.node.replace(/^\$\.screens\.[^.]+\.root/, '') + ' · ' + handler.event + ' → ' + commandsText(handler.commands) }));
-    pageWrite({ units, handlers, hasUnits: units.length > 0, noHandlers: handlers.length === 0 });
-}
-
-async function logicHeard(name, payload) {
-    const id = typeof payload === 'string' ? payload : payload && typeof payload === 'object' && typeof payload.key === 'string' ? payload.key : '';
-    const unit = logic && logic.units.find((each) => unitId(each) === id);
-    switch (name) {
-        case 'open': if (unit) void unitEditor(unit); return;
-        case 'move': {
-            if (!unit) return;
-            // The button moves a unit to the other lane; a drag says which lane it was dropped in
-            const to = typeof payload === 'string' ? (unit.runs === 'browser' ? 'server' : 'browser') : payload.to;
-            if (to === (unit.runs === 'browser' ? 'browser' : 'server')) { drawLogic(); return; }
-            if (!unit.own) { says(fill(T['views.fromModule'], { module: unit.module || '' }), true); drawLogic(); return; }
-            if (to === 'browser' && serverOnly(unit)) { says(T['views.mustServer'], true); drawLogic(); return; }
-            const value = JSON.parse(JSON.stringify(unit.value || {}));
-            if (to === 'browser') value.runs = 'browser'; else delete value.runs;
-            if (!(await writeUnit(id, value, unit.value))) drawLogic();
-            return;
-        }
-        case 'delete': if (unit && unit.own && confirm(fill(T['views.deleteUnitConfirm'], { name: unit.name }))) await writeUnit(id, null, unit.value); return;
-        case 'create': {
-            // The name is the one typed in the page, beside the kind
-            const group = Object.hasOwn(UNIT_KINDS, payload) ? payload : 'rules';
-            const typed = logicHearing.known('$.data.logic.unitName');
-            const unitName = typeof typed === 'string' ? typed.trim() : '';
-            if (!unitName) { says(T['views.unitNameNeeded'], true); return; }
-            says('');
-            pageWrite({ unitName: '' });
-            // A new unit opens as an empty form and is written on its first Save
-            if (logic && logic.units.some((each) => unitId(each) === group + '.' + unitName)) { says(fill(T['views.unitTaken'], { name: unitName }), true); return; }
-            void unitEditor({ group, kind: UNIT_KINDS[group], name: unitName, own: true, isNew: true });
-            return;
-        }
-        default:
-    }
-}
+/*
+ * The Logic view's page draws the lanes, moves and deletes units and names a new one through its own logic (magnetic's
+ * logic.mjs, docs/design/editor-all-stateui.md 5c). It asks here to open a unit at the side ('logicAsk': 'open' with
+ * its id, 'new' with its group and name), where the forms edit it; the unit open is lit in its lane ('logicChosen')
+ */
+const logicAsk = { go: '', unit: '', group: '', name: '' };
+editor.onChange((change) => {
+    if (!change.path.startsWith('$.data.canvas.logicAsk.')) return;
+    const field = change.path.slice('$.data.canvas.logicAsk.'.length);
+    if (field !== 'at') { if (Object.hasOwn(logicAsk, field)) logicAsk[field] = typeof change.value === 'string' ? change.value : ''; return; }
+    if (logicAsk.go === 'new' && logicAsk.name) void unitEditor({ group: logicAsk.group, kind: UNIT_KINDS[logicAsk.group] || 'rule', name: logicAsk.name, own: true, isNew: true });
+    else if (logicAsk.go === 'open' && logicAsk.unit) { unitToOpen = logicAsk.unit; void loadLogic(); }
+});
 
 /**
  * Sets a unit, or removes it (value null), through the person's tools; true when it was written. The write is the next
@@ -1766,8 +1688,7 @@ async function unitEditor(unit) {
             noCode: false,
             noSave: true
         }, {});
-        chosenUnit = id;
-        drawLogic();
+        chose(id);
         return;
     }
     const scope = await scopeForForms();
@@ -1785,8 +1706,7 @@ async function unitEditor(unit) {
         madeBy: unit.isNew ? null : madeByOf(unit.group, unit.value)
     };
     drawUnit(fits ? '' : fitsNotText(made.fitsNot));
-    chosenUnit = unit.isNew ? null : id;
-    drawLogic();
+    chose(unit.isNew ? null : id);
 }
 
 // ---- The layers on the screen cards ------------------------------------------------------------------------------

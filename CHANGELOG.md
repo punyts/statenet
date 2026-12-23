@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **The Logic view reads and writes through its page's own logic.** `views.ts` no longer draws its lanes or hears its
+  cards: the page moves and deletes units through the editor's `logicWrite` and asks to open a unit at the side
+  (`logicAsk`), where `views.ts` keeps the forms until the side panel moves (5d); it lights the unit open
+  (`logicChosen`) and says the forms' line through the page (`logicSays`). Breaking: `LOGIC_HEARING` holds Back only.
+  The editor's `writes` gain `logicWrite`. Covered by statenet-server's `sitePages.test.ts`.
 - **The Locale view reads and writes through its page's own logic.** Its section of `views.ts` and `LOCALE_FIELDS_JS`
   are gone: the page script hears only Back, keeps the language translated into and the languages held from the
   editor, and acts on Show on the board and Open the run page. `localeFields.ts` is gone (its fields moved to

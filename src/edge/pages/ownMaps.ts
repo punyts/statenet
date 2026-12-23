@@ -340,20 +340,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
     'magnetic-logic': {
         '$.data.logic.noBack': [
             'back.hidden'
-        ],
-        '$.data.logic.noRefusal': [
-            'refused.hidden'
-        ],
-        '$.data.logic.refusalOpen': [
-            'refused.open'
-        ],
-        '$.data.logic.hasUnits': [
-            'nonePart.hidden'
-        ],
-        '$.data.logic.noHandlers': [
-            'handlersTitlePart.hidden',
-            'handlersNotePart.hidden',
-            'handlersPart.hidden'
         ]
     },
     'magnetic-locale': {
