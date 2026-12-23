@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- **Show data in… a field's Value opens its chooser where it is drawn.** Fix: a property the part's events write (a
+  field's Value) is drawn on the inspector's Events tab, while Show data in… and Change showed the Properties tab, where
+  no chooser opened. The inspector now shows the Events tab for such a property. Test: the workspace's
+  `e2e/build-by-hand.spec.ts`.
+- **A refused translation shows what the app holds.** Fix: after a conflict or a refusal of a translation typed in the
+  inspector, its typed text was kept: the write let go of nothing and the part read again as before. It now lets go
+  of what was typed (`dropTyped`) and draws the fields again. Test: the workspace's `e2e/locale-view.spec.ts`.
 - **Statenet's + adds a part again.** Fix: the page's write effect sends `what` as the view of its route, so the
   add's `what` (dataset, model, module, binding) overwrote `add` and the page posted to `views/dataset`, refused
   with 405. The add's kind is now `part` (`views/add` reads `part`). Tests: statenet-server's

@@ -633,7 +633,8 @@ async function sendLocale(code, writes, drop, step) {
     if (response.status === 409) {
         // The person's own write was not made: the fields show what the app holds, not the text typed
         if (drop) drop();
-        await reread(true, true);
+        // Again: the part may read as before, and its fields still hold the text typed
+        await reread(true, true, true);
         says(T['views.changedElsewhere']);
         return false;
     }
@@ -643,7 +644,7 @@ async function sendLocale(code, writes, drop, step) {
         const first = errors.find((error) => error && error.severity !== 'warning');
         says(refused ? fill(T[refused.key], { path: refused.path || writes[0].path, name: languageName(code) }) : (first && first.message) || body.message || T['inspect.changeRefused'], true);
         if (drop) drop();
-        await reread(true, true);
+        await reread(true, true, true);
         return false;
     }
     shell.revised(body.appRevision);
@@ -1165,6 +1166,17 @@ async function onSection(change) {
     }
 }
 
+/**
+ * A link chooser opened on a property the part's events write (a field's Value) is drawn with the values its events
+ * write, on the Events tab: the inspector shows that tab, as Show data in… and Change showed Properties
+ */
+function showChooser(section, held) {
+    const name = section === 'properties' && held && held.linking && typeof held.linking.name === 'string' ? held.linking.name : null;
+    const shape = name !== null && selected && selected.info && selected.info.component && selected.info.component.properties ? selected.info.component.properties[name] : null;
+    // Once, as the chooser opens: its later steps leave the tab as it is
+    if (shape && Array.isArray(shape.writtenOn) && held.linking.group == null && editor.state.tab !== 'events') showTab('events');
+}
+
 /** Sends one section write of onSection; an events write has the part read again as soon as it is drawn in the live app */
 async function sendSection(section, written) {
     if (typeof written.problem === 'string') { says(fill(T['inspect.' + written.problem], written.values || {}), true); return; }
@@ -1177,13 +1189,13 @@ async function sendSection(section, written) {
     // What the section holds is kept once its write is made: at once with none, and not after a refusal
     const keep = () => { if (written.held !== undefined) editor.set({ [section + 'Held']: written.held }); };
     const locale = written.locale && typeof written.locale.language === 'string' && Array.isArray(written.locale.writes) ? written.locale : null;
-    if (operations.length === 0 && units.length === 0 && !locale) { keep(); return; }
+    if (operations.length === 0 && units.length === 0 && !locale) { keep(); showChooser(section, written.held); return; }
     if (!selected) return;
     const node = selected;
     const what = fill(T['inspect.' + written.what] || written.what, written.values || {});
     // A translation: one write of the Locale view's route, which Undo takes back to what the text held
     if (locale) {
-        if (!(await sendLocale(locale.language, locale.writes, null, translationStep(what, locale.language, locale.writes[0], locale.held)))) return;
+        if (!(await sendLocale(locale.language, locale.writes, dropTyped, translationStep(what, locale.language, locale.writes[0], locale.held)))) return;
         keep();
         if (selected === node) await reread(true);
         return;
