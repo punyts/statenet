@@ -2,7 +2,9 @@ import type { AgentTokenStore } from '../stores/index.js';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { HttpError } from '../../stateui/index.js';
 import { fail, succeed } from '../../stateui/index.js';
-import type { ToolOutcome, UiToolDefinition } from '../../stateui/index.js';
+import type { Kit, ToolOutcome, UiToolDefinition } from '../../stateui/index.js';
+import { ARCHETYPES } from '@punyts/stateui-app/core';
+import type { Archetype } from '@punyts/stateui-app/core';
 import { isAgentAsk, sessionKeyOf } from '../stores/accounts.js';
 import { languageOf } from '../person/settings.js';
 import { type User } from '../accounts/identity.js';
@@ -48,6 +50,8 @@ const WORKSPACE_TOOL_DEFINITION = {
 /** The tools an agent works with in a person's workspace, and the instructions that go with them */
 export interface AgentWorkspace {
     readonly tools: readonly UiToolDefinition[];
+    /** The archetype kits: a remote stateui-mcp lists the core and loads one kit at a time */
+    readonly kits: Readonly<Record<Archetype, Kit<UiToolDefinition>>>;
     readonly instructions: string;
     readonly release: () => void;
 }
@@ -184,7 +188,8 @@ export function agentRoutes(context: AgentRouteContext) {
         if ('refused' in found) return { status: 403, outcome: { isError: true, body: { error: 'forbidden', message: found.refused, workspaces: found.places } } };
         const workspace = await context.workspace(userId, found.place.id);
         try {
-            const tool = workspace.tools.find((entry) => entry.name === name);
+            // the core or any kit's tool: the remote server keeps which kit is loaded
+            const tool = [...workspace.tools, ...ARCHETYPES.flatMap((archetype) => workspace.kits[archetype].tools)].find((entry) => entry.name === name);
             if (tool === undefined) return { status: 200, outcome: { isError: true, body: { error: 'unknown-tool', message: `Unknown tool: ${name}` } } };
             let outcome: ToolOutcome;
             try {
@@ -228,8 +233,10 @@ export function agentRoutes(context: AgentRouteContext) {
             }
             const workspace = await context.workspace(userId, place.id);
             try {
-                const tools = [WORKSPACE_TOOL_DEFINITION, ...workspace.tools.map((tool) => ({ name: tool.name, description: tool.description, inputSchema: tool.inputSchema, annotations: tool.annotations }))];
-                context.sendJson(response, 200, { instructions: `${workspace.instructions}\n\nWorkspaces: the tools work in one workspace of the person's, their own or an org's they build in. ui_workspace lists them and chooses one.`, tools });
+                const definition = (tool: UiToolDefinition) => ({ name: tool.name, description: tool.description, inputSchema: tool.inputSchema, annotations: tool.annotations });
+                const tools = [WORKSPACE_TOOL_DEFINITION, ...workspace.tools.map(definition)];
+                const kits = Object.fromEntries(ARCHETYPES.map((archetype) => [archetype, { archetype, tools: workspace.kits[archetype].tools.map(definition), instructions: workspace.kits[archetype].instructions }]));
+                context.sendJson(response, 200, { instructions: `${workspace.instructions}\n\nWorkspaces: the tools work in one workspace of the person's, their own or an org's they build in. ui_workspace lists them and chooses one.`, tools, kits });
             } finally {
                 workspace.release();
             }

@@ -1,8 +1,8 @@
 import { ARCHETYPES } from '@punyts/stateui-app/core';
-import { archetypeGuideText } from '../../application/archetypeGuides.js';
 import { GUIDE_TOPIC_NAMES, GUIDE_TOPICS } from './guide.js';
 import type { GuideContext } from './guide.js';
 import { buildServerInstructions } from './instructions.js';
+import { kitInstructions } from './kits.js';
 import { defineInput, fail, READ_ONLY, succeed } from './toolKit.js';
 import type { UiToolDefinition } from './toolKit.js';
 
@@ -25,14 +25,14 @@ const GUIDE = defineInput({
 export function createGuideTools(context: GuideContext): readonly UiToolDefinition[] {
     const texts = new Map([
         ...GUIDE_TOPICS.map((topic): [string, string] => [topic.name, topic.name === GUIDE_FALLBACK_TOPIC ? buildServerInstructions(context.index, context.presets) : topic.text(context)]),
-        ...ARCHETYPES.map((archetype): [string, string] => [archetype, archetypeGuideText(archetype)])
+        ...ARCHETYPES.map((archetype): [string, string] => [archetype, kitInstructions(archetype)])
     ]);
     const names = [...GUIDE_TOPIC_NAMES, ...ARCHETYPES];
     const index = GUIDE_TOPICS.map((topic) => ({ name: topic.name, when: topic.when }));
     return [
         {
             name: 'ui_guide',
-            description: `Guide: read one topic of how-to guidance before the step it names. { topic } answers { topic, text }; no topic answers the index { topics: [{ name, when }] }. Topics: ${GUIDE_TOPIC_NAMES.filter((name) => name !== GUIDE_FALLBACK_TOPIC).join(', ')}; the archetypes, each its build steps: ${ARCHETYPES.join(', ')}; and ${GUIDE_FALLBACK_TOPIC}, which only repeats the server instructions for a client that does not show them.`,
+            description: `Guide: read one topic of how-to guidance before the step it names. { topic } answers { topic, text }; no topic answers the index { topics: [{ name, when }] }. Topics: ${GUIDE_TOPIC_NAMES.filter((name) => name !== GUIDE_FALLBACK_TOPIC).join(', ')}; the archetypes, each its build steps and topics (reading one loads its kit): ${ARCHETYPES.join(', ')}; and ${GUIDE_FALLBACK_TOPIC}, which only repeats the server instructions for a client that does not show them.`,
             inputSchema: GUIDE.schema,
             annotations: READ_ONLY,
             run: (args) => {

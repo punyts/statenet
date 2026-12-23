@@ -128,6 +128,7 @@ export * from './infrastructure/mcp/errorTopics.js';
 export * from './infrastructure/mcp/guide.js';
 export * from './infrastructure/mcp/guideTools.js';
 export * from './infrastructure/mcp/instructions.js';
+export * from './infrastructure/mcp/kits.js';
 export * from './infrastructure/mcp/libraryTools.js';
 export * from './infrastructure/mcp/logicTools.js';
 export * from './infrastructure/mcp/modelTools.js';

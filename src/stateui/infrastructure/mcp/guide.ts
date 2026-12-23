@@ -29,6 +29,11 @@ export interface GuideTopic {
     readonly text: (context: GuideContext) => string;
     /** The server instructions give the topic in full; the others get one pointer line there */
     readonly alwaysOn: boolean;
+    /**
+     * The topic belongs to archetypes other than app: its pointer line is in the kits of the archetypes that read it
+     * (docs/design/mcp-archetype-kits.md), not in the core instructions. ui_guide answers it whatever kit is loaded
+     */
+    readonly kit?: true;
 }
 
 /** A topic is about one screen of text */
@@ -349,26 +354,26 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = Object.freeze([
     { name: 'live-view', when: 'you preview, test or watch a running app', text: fixed(LIVE_VIEW), alwaysOn: false },
     { name: 'files', when: 'you read an uploaded file or bind a node to one', text: fixed(FILES), alwaysOn: false },
     { name: 'drawing', when: 'a drawing and its shapes', text: fixed(DRAWING), alwaysOn: false },
-    { name: 'drawing-shapes', when: 'a diagram shape', text: fixed(DRAWING_SHAPES), alwaysOn: false },
-    { name: 'drawing-play', when: 'a real-time game in a drawing (play, body, contact)', text: fixed(DRAWING_PLAY), alwaysOn: false },
+    { name: 'drawing-shapes', when: 'a diagram shape', text: fixed(DRAWING_SHAPES), alwaysOn: false, kit: true },
+    { name: 'drawing-play', when: 'a real-time game in a drawing (play, body, contact)', text: fixed(DRAWING_PLAY), alwaysOn: false, kit: true },
     { name: 'paint-field', when: 'a paintField (a painted signature or sketch)', text: fixed(PAINT_FIELD), alwaysOn: false },
-    { name: 'scene3d', when: 'a scene3d, its node values and its camera', text: fixed(SCENE3D), alwaysOn: false },
-    { name: 'scene3d-models', when: 'a 3D model file, a repeat3d or a GLB export', text: fixed(SCENE3D_MODELS), alwaysOn: false },
-    { name: 'scene3d-behavior', when: 'a pressable 3D node, scene keys, a label3d or motion', text: fixed(SCENE3D_BEHAVIOR), alwaysOn: false },
-    { name: 'scene3d-play', when: 'a real-time game in a scene3d (play, body, contact)', text: fixed(SCENE3D_PLAY), alwaysOn: false },
-    { name: 'scene3d-modeling', when: 'a 3D shape modelled by vertices and faces (edit mode, extrude)', text: fixed(SCENE3D_MODELING), alwaysOn: false },
-    { name: 'scene3d-shapes', when: 'a 3D shape from parameters (loft, revolve, scatter)', text: fixed(SCENE3D_SHAPES), alwaysOn: false },
-    { name: 'scene3d-staging', when: 'staging a 3D scene (shadows, fog, a backdrop, a photo)', text: fixed(SCENE3D_STAGING), alwaysOn: false },
-    { name: 'scene3d-surface', when: 'a mesh texture, bump map or sculpting', text: fixed(SCENE3D_SURFACE), alwaysOn: false },
-    { name: 'scene3d-character', when: 'a 3D character, keyframes, a path or a video', text: fixed(SCENE3D_CHARACTER), alwaysOn: false },
-    { name: 'scene3d-travel', when: 'a 3D walk, leap or hit check', text: fixed(SCENE3D_TRAVEL), alwaysOn: false },
-    { name: 'scene3d-blocks', when: 'ready 3D parts', text: fixed(SCENE3D_BLOCKS), alwaysOn: false },
+    { name: 'scene3d', when: 'a scene3d, its node values and its camera', text: fixed(SCENE3D), alwaysOn: false, kit: true },
+    { name: 'scene3d-models', when: 'a 3D model file, a repeat3d or a GLB export', text: fixed(SCENE3D_MODELS), alwaysOn: false, kit: true },
+    { name: 'scene3d-behavior', when: 'a pressable 3D node, scene keys, a label3d or motion', text: fixed(SCENE3D_BEHAVIOR), alwaysOn: false, kit: true },
+    { name: 'scene3d-play', when: 'a real-time game in a scene3d (play, body, contact)', text: fixed(SCENE3D_PLAY), alwaysOn: false, kit: true },
+    { name: 'scene3d-modeling', when: 'a 3D shape modelled by vertices and faces (edit mode, extrude)', text: fixed(SCENE3D_MODELING), alwaysOn: false, kit: true },
+    { name: 'scene3d-shapes', when: 'a 3D shape from parameters (loft, revolve, scatter)', text: fixed(SCENE3D_SHAPES), alwaysOn: false, kit: true },
+    { name: 'scene3d-staging', when: 'staging a 3D scene (shadows, fog, a backdrop, a photo)', text: fixed(SCENE3D_STAGING), alwaysOn: false, kit: true },
+    { name: 'scene3d-surface', when: 'a mesh texture, bump map or sculpting', text: fixed(SCENE3D_SURFACE), alwaysOn: false, kit: true },
+    { name: 'scene3d-character', when: 'a 3D character, keyframes, a path or a video', text: fixed(SCENE3D_CHARACTER), alwaysOn: false, kit: true },
+    { name: 'scene3d-travel', when: 'a 3D walk, leap or hit check', text: fixed(SCENE3D_TRAVEL), alwaysOn: false, kit: true },
+    { name: 'scene3d-blocks', when: 'ready 3D parts', text: fixed(SCENE3D_BLOCKS), alwaysOn: false, kit: true },
     { name: 'requests', when: 'a request effect that calls a route of the server', text: fixed(REQUESTS), alwaysOn: false },
     { name: 'frames', when: 'an appFrame, a message or grant into an app, or a screen with keep', text: fixed(FRAMES), alwaysOn: false },
-    { name: 'slides', when: 'a slide deck', text: fixed(SLIDES), alwaysOn: false },
-    { name: 'documents', when: 'a document of pages to print or export to Word', text: fixed(DOCUMENTS), alwaysOn: false },
-    { name: 'spreadsheets', when: 'a spreadsheet editor, workbook or viewer with formulas', text: fixed(SPREADSHEETS), alwaysOn: false },
-    { name: 'sheet-commands', when: 'styling cells or sending commands to a sheet', text: fixed(SHEET_COMMANDS), alwaysOn: false },
+    { name: 'slides', when: 'a slide deck', text: fixed(SLIDES), alwaysOn: false, kit: true },
+    { name: 'documents', when: 'a document of pages to print or export to Word', text: fixed(DOCUMENTS), alwaysOn: false, kit: true },
+    { name: 'spreadsheets', when: 'a spreadsheet editor, workbook or viewer with formulas', text: fixed(SPREADSHEETS), alwaysOn: false, kit: true },
+    { name: 'sheet-commands', when: 'styling cells or sending commands to a sheet', text: fixed(SHEET_COMMANDS), alwaysOn: false, kit: true },
     { name: 'shortcuts', when: 'a keyboard shortcut (a key binding) or logic running a node-command', text: fixed(SHORTCUTS), alwaysOn: false },
     { name: 'texts', when: 'a text with values filled in (placeholders, formats, plurals)', text: fixed(TEXTS), alwaysOn: false },
     { name: 'colours', when: 'you color by rank, status or kind, or give diagram shapes a color scheme', text: fixed(COLOURS), alwaysOn: false },

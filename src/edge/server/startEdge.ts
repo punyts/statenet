@@ -3,7 +3,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { APP_PAGE_CSP, COMMON_HEADERS, copyAppParts, HttpError, installStarters, isNetworkRequest, loadChunk3d, loadHostScript, loadReadsScript, loadRuntimeBundle, MemoryGrantKeys, PathTokens, requestHostName, startHttpServer } from '../../stateui/index.js';
-import { buildServerInstructions, createAgentTools, createStateUiServices, StateUiComponentCatalog, toComponentView } from '../../stateui/index.js';
+import { buildServerInstructions, createAgentTools, createKits, createStateUiServices, StateUiComponentCatalog, toComponentView } from '../../stateui/index.js';
 import { editorLibrary, editorSourceParts } from '@punyts/stateui-app/document';
 import { appNamespace, defaultsPersonOf, starterId } from '../../stateui/index.js';
 import type { GrantKeys, HttpTenant, NetworkListener, PreviewBrowser, TenantAnswer, UiToolDefinition } from '../../stateui/index.js';
@@ -978,6 +978,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     let universalComponents: Promise<ReadonlyArray<Record<string, unknown>>> | undefined;
     const shapes: Shapes = Object.fromEntries(catalogFile.components.map((component) => [component.name, component.shape ?? {}]));
     let system: string | undefined;
+    /** The archetype kits of the agent's tools (docs/design/mcp-archetype-kits.md); no group has tools of its own yet */
+    const agentKits = createKits<UiToolDefinition>();
     const stripe = options.payments === undefined ? undefined : new Stripe(options.payments.stripe);
     const turns = new AgentTurns({
         model: options.agent?.model ?? new ClaudeModel(),
@@ -1011,7 +1013,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                 const services = await workspaces.get(workspaceId);
                 const tools = [...toolsOf(services), ...(search?.tools(userId, workspaceId, services.parts) ?? [])];
                 system ??= agentSystemPrompt(services, agentBrowser, (options.agent?.limits ?? DEFAULT_TURN_LIMITS).toolCalls, tools.some((tool) => tool.name === 'knowledge_search'));
-                return { tools, system, release };
+                return { tools, kits: agentKits, system, release };
             } catch (error) {
                 release();
                 throw error;
@@ -1457,6 +1459,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                 const knowledge = tools.some((tool) => tool.name === 'knowledge_search');
                 return {
                     tools,
+                    kits: agentKits,
                     instructions: `${buildServerInstructions(services.categoryIndex, (services.presets ?? []).map((preset) => preset.name))}${knowledge ? `\n\n${KNOWLEDGE_INSTRUCTIONS}` : ''}`,
                     release
                 };

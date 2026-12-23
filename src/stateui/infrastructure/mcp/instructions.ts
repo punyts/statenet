@@ -63,14 +63,14 @@ export function pointerLine(topic: Pick<GuideTopic, 'name' | 'when'>): string {
 /**
  * The `instructions` field of the server, shown by the client to the model, built from the guide's topics with the
  * catalog's category index and presets: the opening line, the paragraph on ui_guide, the always-on topics in full in
- * table order, then one pointer line for each other topic, in table order, as one block at the end. The guide topic
+ * table order, then one pointer line for each other topic that is not a kit's, in table order, as one block at the end. The guide topic
  * start answers the same text
  */
 export function buildServerInstructions(index: readonly CategoryIndexEntry[], presets: readonly string[] = [], topics: readonly GuideTopic[] = GUIDE_TOPICS): string {
     const context = contextOf(index, presets);
     let text = `${OPENING}\n\n${GUIDE_INTRO}`;
     for (const topic of topics.filter((entry) => entry.alwaysOn)) text += `${CONTINUES.has(topic.name) ? '\n' : '\n\n'}${topic.text(context)}`;
-    const pointers = topics.filter((entry) => !entry.alwaysOn).map(pointerLine);
+    const pointers = topics.filter((entry) => !entry.alwaysOn && entry.kit !== true).map(pointerLine);
     return pointers.length > 0 ? `${text}\n\n${pointers.join('\n')}` : text;
 }
 

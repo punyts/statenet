@@ -1,7 +1,10 @@
 import type { BudgetStore, ChatStore } from '../stores/index.js';
 import Anthropic from '@anthropic-ai/sdk';
 import { report as reportCategory } from '@punyts/core';
-import type { ToolOutcome, UiToolDefinition } from '../../stateui/index.js';
+import { archetypeLoadedBy, KitSession, kitNotLoaded } from '../../stateui/index.js';
+import type { Kit, ToolOutcome, UiToolDefinition } from '../../stateui/index.js';
+import { DEFAULT_ARCHETYPE, isArchetype } from '@punyts/stateui-app/core';
+import type { Archetype } from '@punyts/stateui-app/core';
 import { partialAnswerOf } from './AgentModel.js';
 import type { AgentModel, ModelMessage, ModelRequest } from './AgentModel.js';
 import { type ChatEntry, costOf, type TokenUsage, type ToolLine, type TurnOutcome } from '../stores/agent.js';
@@ -53,6 +56,8 @@ export interface TurnApp {
 /** What a turn works with: the tools of the user's workspace, the system prompt, and a hold on the workspace released when the turn ends */
 export interface TurnWorkspace {
     readonly tools: readonly UiToolDefinition[];
+    /** The archetype kits: a turn adds the kit of the app's archetype to the tools and the system prompt */
+    readonly kits: Readonly<Record<Archetype, Kit<UiToolDefinition>>>;
     /** The same for every turn, so it is cached */
     readonly system: string;
     release(): void;
@@ -363,6 +368,13 @@ export class AgentTurns {
         const withheld = withheldTools(this.options.browser === true);
         const tools = workspace.tools.filter((tool) => !withheld.has(tool.name));
         const byName = new Map(tools.map((tool) => [tool.name, tool]));
+        // The kit of the app's archetype (docs/design/mcp-archetype-kits.md): its tools after the core's and its
+        // instructions after the system prompt. A call that sets another archetype loads that kit for the next request
+        const kits = new KitSession(tools, workspace.kits);
+        const archetypeRead = await runTool(byName.get('ui_get'), 'ui_get', { kind: 'apps', name: app.name, path: 'archetype' });
+        const appArchetype = archetypeRead.isError ? undefined : (archetypeRead.body as { value?: unknown }).value;
+        kits.load(isArchetype(appArchetype) ? appArchetype : DEFAULT_ARCHETYPE);
+        const kitSystem = (): string => `${workspace.system}\n\n${workspace.kits[kits.loaded ?? DEFAULT_ARCHETYPE].instructions}`;
         const lines: ToolLine[] = [];
         const said: string[] = [];
         let cost = 0;
@@ -449,7 +461,7 @@ export class AgentTurns {
                 const requestStarted = performance.now();
                 try {
                     response = await this.options.model.request(
-                        this.request(model, workspace.system, tools, messages, web, container),
+                        this.request(model, kitSystem(), kits.tools(), messages, web, container),
                         {
                             text: (delta) => {
                                 spoken += delta;
@@ -568,7 +580,10 @@ export class AgentTurns {
                         if (!read.isError) imageHosts.noteLinks((read.body as { value?: unknown }).value);
                     }
                     const refusedAt = imageHosts.refusal(use.name, use.input, web);
-                    const result = refusedAt !== undefined ? imageHostRefusal(refusedAt) : await runTool(byName.get(use.name), use.name, use.input);
+                    const found = kits.find(use.name);
+                    const result = refusedAt !== undefined ? imageHostRefusal(refusedAt) : found !== undefined && 'notLoaded' in found ? kitNotLoaded(use.name, found.notLoaded) : await runTool(found?.tool, use.name, use.input);
+                    const loads = result.isError ? undefined : archetypeLoadedBy(use.name, (typeof use.input === 'object' && use.input !== null ? use.input : {}) as Readonly<Record<string, unknown>>);
+                    if (loads !== undefined) kits.load(loads);
                     if (refusedAt === undefined && !result.isError) imageHosts.record(use.name, use.input, web);
                     if (refusedAt !== undefined) reportCategory('statenet.edge.agent', 'Tool refused', { tool: use.name });
                     else reportCategory('statenet.edge.agent', 'Tool called', { appId: app.id, tool: use.name, ok: !result.isError, ms: msSince(toolStarted) });

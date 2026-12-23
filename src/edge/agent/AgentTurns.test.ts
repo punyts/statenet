@@ -1,6 +1,7 @@
 import type { BudgetStore, ChatStore } from '../stores/index.js';
 import { addListener, getCategories, removeListener, setCategories } from '@punyts/core';
 import type { ListenerFn } from '@punyts/core';
+import { createKits } from '../../stateui/index.js';
 import type { ToolOutcome, UiToolDefinition } from '../../stateui/index.js';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { withPartialAnswer } from './AgentModel.js';
@@ -99,7 +100,7 @@ function harness(steps: Step[], options: { validity?: boolean[]; limits?: TurnLi
         model,
         modelName: 'claude-opus-5-5',
         effort: 'high',
-        workspace: async () => ({ tools, system: 'system', release: () => undefined }),
+        workspace: async () => ({ tools, kits: createKits<UiToolDefinition>(), system: 'system', release: () => undefined }),
         budgets,
         chats,
         report: { info: () => undefined },
