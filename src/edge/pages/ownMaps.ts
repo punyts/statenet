@@ -228,9 +228,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         '$.data.panes.feedbackHidden': [
             'feedbackPane.hidden'
         ],
-        '$.data.panes.sideHidden': [
-            'sidePane.hidden'
-        ],
         '$.data.panes.statenetHidden': [
             'statenetPane.hidden'
         ],
@@ -334,124 +331,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
     'magnetic-locale': {
         '$.data.locale.noBack': [
             'back.hidden'
-        ]
-    },
-    'magnetic-side': {
-        '$.data.part.noNotes': [
-            'notesPart.hidden'
-        ],
-        '$.data.part.noNote': [
-            'notePart.hidden'
-        ],
-        '$.data.part.noDetail': [
-            'detailPart.hidden'
-        ],
-        '$.data.part.noPath': [
-            'pathPart.hidden'
-        ],
-        '$.data.part.noActions': [
-            'actionsPart.hidden'
-        ],
-        '$.data.part.noOpenApp': [
-            'openApp.hidden'
-        ],
-        '$.data.part.noOpenLogic': [
-            'openLogic.hidden'
-        ],
-        '$.data.part.noEditTheme': [
-            'editTheme.hidden'
-        ],
-        '$.data.part.noMakeDefault': [
-            'makeDefault.hidden'
-        ],
-        '$.data.part.noRemoveTheme': [
-            'removeTheme.hidden'
-        ],
-        '$.data.part.noUse': [
-            'use.hidden'
-        ],
-        '$.data.part.noOpenConnections': [
-            'openConnections.hidden'
-        ],
-        '$.data.links.noLinks': [
-            'linksPartPart.hidden'
-        ],
-        '$.data.unit.noUnitPart': [
-            'unitPartPart.hidden'
-        ],
-        '$.data.unit.noMadeBy': [
-            'madeByRowPart.hidden'
-        ],
-        '$.data.unit.noUnitNote': [
-            'unitNotePart.hidden'
-        ],
-        '$.data.unit.noUnit': [
-            'unitLinesPart.hidden',
-            'unitSave.hidden'
-        ],
-        '$.data.unit.noJsonSwitch': [
-            'unitJson.hidden'
-        ],
-        '$.data.unit.noFormSwitch': [
-            'unitForm.hidden'
-        ],
-        '$.data.code.noCode': [
-            'codePartPart.hidden'
-        ],
-        '$.data.code.noSave': [
-            'save.hidden'
-        ],
-        '$.data.code.noDelete': [
-            'delete.hidden'
-        ],
-        '$.data.code.noInputs': [
-            'inputsTitlePart.hidden',
-            'inputsPart.hidden'
-        ],
-        '$.data.code.noOutputs': [
-            'outputsTitlePart.hidden',
-            'outputsPart.hidden'
-        ],
-        '$.data.dataset.noRecords': [
-            'recordsPart.hidden'
-        ],
-        '$.data.dataset.noMore': [
-            'morePart.hidden'
-        ],
-        '$.data.model.noFields': [
-            'fieldsPart.hidden'
-        ],
-        '$.data.connection.noManage': [
-            'connectionPart.hidden',
-            'saveUrl.hidden'
-        ],
-        '$.data.connection.noSecret': [
-            'secretRowPart.hidden',
-            'keep.hidden'
-        ],
-        '$.data.connection.noConnect': [
-            'connect.hidden'
-        ],
-        '$.data.connection.noEndpoints': [
-            'endpointsPartPart.hidden'
-        ],
-        '$.data.connection.noTried': [
-            'triedPart.hidden'
-        ],
-        '$.data.form.noForm': [
-            'formPart.hidden'
-        ],
-        '$.data.form.noName': [
-            'name.hidden'
-        ],
-        '$.data.form.noChoice': [
-            'choice.hidden'
-        ],
-        '$.data.form.noSecond': [
-            'second.hidden'
-        ],
-        '$.data.form.noRecord': [
-            'recordPart.hidden'
         ]
     }
 };

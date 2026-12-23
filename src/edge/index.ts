@@ -34,7 +34,6 @@ export * from './editor/EditorApp.js';
 export * from './editor/EditorViews.js';
 export * from './grants/StateGrants.js';
 export * from './home/HomeApp.js';
-export * from './http/computedValue.js';
 export * from './inspector/constants.js';
 export * from './locale/LocalePage.js';
 export * from './logic/LogicPage.js';

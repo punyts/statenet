@@ -1287,7 +1287,6 @@ function historyChanged(change) {
     if (typeof count !== 'number' || count === replayed) return;
     replayed = count;
     void reread(true);
-    if (shell.logicReplayed) shell.logicReplayed();
     shell.editorChanged();
     shell.appChanged();
 }

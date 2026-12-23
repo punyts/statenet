@@ -302,7 +302,8 @@ export function viewRoutes(context: ViewRouteContext) {
             functions: place.services.functions,
             statenet: { ...statenet, headers: Object.fromEntries([...headers].map(([at, header]) => [`${statenet.owner}/${at}`, header])) }
         });
-        return { revision: app.revision, manages: place.manages, app: app.name, ...built };
+        // The presets a new theme starts from, which the side panel offers under the themes' +
+        return { revision: app.revision, manages: place.manages, app: app.name, presets: themePresetChoices(), ...built };
     }
 
     /** A binding name for a dataset: its name in camel case, made free among the app's bindings */

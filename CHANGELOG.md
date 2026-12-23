@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **`views.ts` is gone: the side panel reads, shows and writes through its own logic.** The side's editors, the
+  logic unit forms and the page script's writes to the panel moved to magnetic's side page and stateui-components'
+  side functions. What only the page can do (the view selector and layers, the editor's zoom over a page's canvas,
+  what the side covers of Statenet's canvas, the app scope for the unit forms, the board's language and where the side
+  and the Locale view ask to go) is a block of `SHELL_JS`; `/assets/views.js` is no longer served. The graph route
+  answers the theme `presets` the side's new-theme form offers. Breaking: `SIDE_HEARING` is empty and
+  `SidePage.ts` exports only `SIDE_APP`, `SIDE_HEARING` and `SIDE`; `computedValue.ts`, `pressActions.ts`,
+  `logicForms.ts` and `side/recordLabel.ts` are removed, and `PAGE_OWN` has no side panel. Covered by
+  statenet-server's `sitePages.test.ts` and `src/edge/http/pageScripts.test.ts`.
 - **Statenet's page reads and draws the tree through its own logic.** `views.ts` no longer reads the graph for the page, writes its cards, keeps its view or hears it: it opens the side's editors on the page's asks (`statenetAsk`), tells it the card the side shows, what covers its canvas, the parts made and when to read again, and drives its canvas from the editor's zoom. `STATENET_HEARING` is empty and `magnetic-statenet` has no own map. Breaking. Tests: statenet-server `sitePages.test.ts`, `viewRoutes.test.ts`.
 - **The Logic view reads and writes through its page's own logic.** `views.ts` no longer draws its lanes or hears its
   cards: the page moves and deletes units through the editor's `logicWrite` and asks to open a unit at the side

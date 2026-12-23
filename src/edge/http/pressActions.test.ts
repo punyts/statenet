@@ -1,11 +1,8 @@
-import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { scopeOf } from '@punyts/stateui-app/document';
-import { COMMANDS_TEXT_JS } from './pressActions.js';
 import { actionChoices, actionKind, actionWrites, actionsOf, commandsText, placeValue, screenFits, tellWords, withName } from '@punyts/stateui-app/document';
 import type { ActionChoices, WhereTarget } from '@punyts/stateui-app/document';
 import { textsOf } from './text.js';
-import { VIEWS_JS } from './views.js';
 
 const P = '$.screens.home.children.go';
 const about = { command: 'navigate', target: 'about' };
@@ -313,14 +310,5 @@ describe('what an event of a part does', () => {
         expect(tellWords(parent, textsOf('de'))).toBe('Text field darum');
         expect(tellWords({ kind: 'part', component: 'form', label: 'Entry' }, textsOf('de'))).toBe('form · Entry');
         expect(tellWords({ kind: 'self', component: 'button', label: '' }, textsOf('de'))).toBe('Dieses Teil');
-    });
-
-    it('should be the same functions in the page scripts, which hold their text', () => {
-        // Arrange
-        const page = runInNewContext(`${COMMANDS_TEXT_JS}({ commandsText })`) as { commandsText: typeof commandsText };
-
-        // Act and Assert
-        expect(page.commandsText({ command: 'set', target: '#note.hidden', value: true })).toBe('set #note.hidden');
-        expect(VIEWS_JS).toContain(COMMANDS_TEXT_JS);
     });
 });
