@@ -252,7 +252,16 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         // The Logic view's unit open at the side, what the editor said of it, and what the view asks (open a unit or a new one)
         ...texts('logicChosen'),
         { op: 'set', field: 'logicSays', type: 'object', default: { status: '', refusal: '', at: 0 } },
-        { op: 'set', field: 'logicAsk', type: 'object', default: { go: '', unit: '', group: '', name: '', at: 0 } }
+        { op: 'set', field: 'logicAsk', type: 'object', default: { go: '', unit: '', group: '', name: '', at: 0 } },
+        // Statenet's page: the card the side shows, what was said of a change there, the parts made this visit, a stamp
+        // to read the tree again and what the panels cover; back from it, where its view is and what it asks
+        ...texts('statenetSide'),
+        { op: 'set', field: 'statenetSays', type: 'object', default: { status: '', refusal: '', at: 0 } },
+        { op: 'set', field: 'statenetMade', type: 'array', default: [] },
+        { op: 'set', field: 'statenetAgain', type: 'number', default: 0 },
+        { op: 'set', field: 'statenetInset', type: 'object', default: { top: 0, right: 0, bottom: 0, left: 0 } },
+        { op: 'set', field: 'statenetLook', type: 'object', default: { x: 0, y: 0, zoom: 1 } },
+        { op: 'set', field: 'statenetAsk', type: 'object', default: { go: '', id: '', at: 0 } }
     ],
     // Code mode (docs/design/magnetic-code-mode.md): Preview or Code, the part shown ("<kind>:<name>") among the app's
     // parts, Stored or Expanded, the text, the path at the cursor, the problems of the last refused write, and what the

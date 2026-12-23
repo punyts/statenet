@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+- **Statenet's page reads and draws the tree through its own logic.** `views.ts` no longer reads the graph for the page, writes its cards, keeps its view or hears it: it opens the side's editors on the page's asks (`statenetAsk`), tells it the card the side shows, what covers its canvas, the parts made and when to read again, and drives its canvas from the editor's zoom. `STATENET_HEARING` is empty and `magnetic-statenet` has no own map. Breaking. Tests: statenet-server `sitePages.test.ts`, `viewRoutes.test.ts`.
 - **The Logic view reads and writes through its page's own logic.** `views.ts` no longer draws its lanes or hears its
   cards: the page moves and deletes units through the editor's `logicWrite` and asks to open a unit at the side
   (`logicAsk`), where `views.ts` keeps the forms until the side panel moves (5d); it lights the unit open

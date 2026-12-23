@@ -3,7 +3,7 @@ import { LOGIC, LOGIC_APP, LOGIC_HEARING } from '../logic/LogicPage.js';
 import { SCREENS_APP } from '../screens/ScreensPage.js';
 import { METHODS } from '../stores/connections.js';
 import { FIELD_TYPES, SIDE, SIDE_APP, SIDE_BLANK, SIDE_FIELDS, SIDE_HEARING } from '../side/SidePage.js';
-import { STATENET, STATENET_APP, STATENET_HEARING } from '../statenet/StatenetPage.js';
+import { STATENET_APP } from '../statenet/StatenetPage.js';
 import { THEME, THEME_APP, THEME_HEARING, themePresetChoices } from '../theme/ThemePage.js';
 import { COMPONENTS, COMPONENTS_APP, COMPONENTS_HEARING } from '../components/ComponentsPage.js';
 import { SCRIPT_TEXTS } from './text.js';
@@ -28,10 +28,9 @@ import { LOGIC_FUNCTION_NAMES } from '@punyts/stateui-app/core';
  *   library aimed at it (docs/design/editor-layout-xray.md); Data lists the state paths the screen reads and writes down its right edge, `$.external` ones as from
  *   outside; Logic marks the nodes with handlers, lists the app's units that touch the screen down its left edge,
  *   each marked Server or Browser, and draws an arrow to each screen it leads to.
- * - **Statenet**: the owner's tree by state path from `GET /edit/<id>/views/graph`, shown by Magnetic's page
- *   `magnetic-statenet` (`src/statenet/StatenetPage.ts`), which the editor places on its stage: a canvas that pans and zooms, with its
- *   branches on its right and left sides, every part with what the app does not use lying flat, and one level below a
- *   part. The editor's zoom runs the canvas's commands while it shows. Pressing a node opens its editor at the side:
+ * - **Statenet**: Magnetic's page `magnetic-statenet` (`src/statenet/StatenetPage.ts`), which the editor places on its
+ *   stage, reads and draws the owner's tree through its own logic. The editor's zoom runs the canvas's commands while
+ *   it shows. Pressing a node asks here to open its editor at the side:
  *   a dataset's records, a model's fields, a path of the state, a module's unit, a connection and its endpoints (for
  *   those who manage connections). A + on a branch or a part opens a form that makes what it holds and puts it to use
  *   in the app.
@@ -62,13 +61,12 @@ ${undoOf.toString()}
 ${unitStep.toString()}
 /** The functions a logic expression may call by name: the fixed library and the logic engine's lookup */
 const EXPRESSION_FUNCTIONS = ${JSON.stringify(LOGIC_FUNCTION_NAMES)};
-const NET_OWN = ${JSON.stringify(STATENET.own)};
 const SIDE_OWN = ${JSON.stringify(SIDE.own)};
 const THEME_OWN = ${JSON.stringify(THEME.own)};
 const COMPONENTS_OWN = ${JSON.stringify(COMPONENTS.own)};
 const LOGIC_OWN = ${JSON.stringify(LOGIC.own)};
 const LOCALE_OWN = ${JSON.stringify(LOCALE.own)};
-${hearingJs('netHearing', STATENET_HEARING)}${hearingJs('sideHearing', SIDE_HEARING)}${hearingJs('themeHearing', THEME_HEARING)}${hearingJs('componentsHearing', COMPONENTS_HEARING)}${hearingJs('logicHearing', LOGIC_HEARING)}${hearingJs('localeHearing', LOCALE_HEARING)}const shell = window.magneticShell;
+${hearingJs('sideHearing', SIDE_HEARING)}${hearingJs('themeHearing', THEME_HEARING)}${hearingJs('componentsHearing', COMPONENTS_HEARING)}${hearingJs('logicHearing', LOGIC_HEARING)}${hearingJs('localeHearing', LOCALE_HEARING)}const shell = window.magneticShell;
 const host = window.stateuiHost;
 if (!shell) return;
 const editor = shell.editor;
@@ -131,7 +129,7 @@ function says(text, refused) {
     // The Logic view's page says it with its own line, which takes the latest of its own and this
     if (page && page.view === 'logic') { editor.set({ logicSays: { status: fields.status, refusal: fields.refusal, at: Date.now() } }); return; }
     if (page) { pageWrite(fields); return; }
-    netWrite({ ...fields, noStatus: refused || !said });
+    if (view === 'statenet') editor.set({ statenetSays: { status: fields.status, refusal: fields.refusal, at: Date.now() } });
 }
 /** The unit open at the side, which the Logic view's page lights in its lane */
 function chose(id) { chosenUnit = id; editor.set({ logicChosen: id || '' }); }
@@ -142,8 +140,7 @@ function closeSide() {
     sideActs = {};
     unitOpen = null;
     unchoose();
-    chosenBox = null;
-    if (view === 'statenet') netWrite({ selected: '', inset: insetOf() });
+    netSide('');
 }
 
 async function getJson(path) {
@@ -280,7 +277,7 @@ function setView(name, led) {
 }
 
 function load() {
-    if (view === 'statenet') return loadGraph();
+    if (view === 'statenet') return enterGraph();
     if (view === 'components') return readComponents();
     if (view === 'logic') return loadLogic();
     return Promise.resolve();
@@ -309,30 +306,21 @@ shell.onEscape(() => { if (view !== 'screens' && sideOpen) { closeSide(); return
 
 /*
  * Statenet is Magnetic's page magnetic-statenet (src/statenet/StatenetPage.ts), which the editor places on its stage
- * and shows while the view does: a canvas that pans and zooms around the owner's tree. This script writes its $.data.statenet (the cards, the
- * links, the chosen card, the view and what the panels cover), acts on what it hears from it (STATENET_HEARING), and runs the commands of its canvas
- * (the node keyed canvas) for the editor's zoom
+ * and shows while the view does. The page reads the owner's tree, draws it, keeps where the person left the view and
+ * says what happened through its own logic (docs/design/editor-all-stateui.md, 5d); the editor hands it the card the
+ * side shows (statenetSide), what was said of a change there (statenetSays), the parts made this visit (statenetMade),
+ * a stamp to read again (statenetAgain) and what the panels cover (statenetInset), and takes back where its view is
+ * (statenetLook, whose zoom the editor's zoom shows) and what it asks (statenetAsk: open a card at the side, close the
+ * side, add under a card). This script runs the commands of its canvas (the node keyed canvas) for the editor's zoom
+ * and opens the side's editors, which read the tree here until the side is a page of its own
  */
-const NET = '$.data.statenet';
-/** Keeping where the person left the view waits this long after a pan or a zoom ends, so a run of them keeps one */
-const NET_KEEP_MS = 500;
-let netKeeping = 0;
-let graph = null;
 /** The mounted page: its panel, its element and the path of its canvas; null until the editor has it mounted */
 let net = null;
-/** Resolves once the editor has Statenet's page mounted */
-let netArrived = () => undefined;
-let netReady = new Promise((resolve) => { netArrived = resolve; });
-/** Where the view is, written again to a page mounted again; null until the kept one is read */
-let netLook = null;
-/** The mount under way, so a second load waits for it */
-let netMounting = null;
-/** The view is fitted to the tree once its cards are placed, when the person kept no view of the app's Statenet */
-let netFitted = false;
-/** The nodes and links last written, so a reload that left the tree as it was writes nothing */
-let netDrawn = '';
-/** The card a press chose, with its box in the tree, to bring into view beside the panel it opens */
-let chosenBox = null;
+/** The tree as the side's editors last read it, and the revision it was read at */
+let graph = null;
+let graphRevision = null;
+/** The parts made from a + of the tree this visit, drawn whether or not the app uses them */
+const graphMade = new Set();
 
 /** The state path of the node a key names in a document, as shell.js finds the editor's stage */
 function keyPath(doc, key) {
@@ -351,9 +339,6 @@ function keyPath(doc, key) {
     }
     return null;
 }
-function netWrite(fields) {
-    if (net) net.panel.write(ownWrites(NET_OWN, Object.entries(fields).map(([name, value]) => ({ path: NET + '.' + name, value }))));
-}
 function netCommand(command, value) {
     if (net && net.canvas) net.panel.command(net.canvas, command, value);
 }
@@ -371,262 +356,64 @@ function insetOf() {
     }
     return inset;
 }
-addEventListener('resize', () => { if (net) netWrite({ inset: insetOf() }); });
+/** Tells the page which card the side shows and what covers its canvas */
+function netSide(id) {
+    if (view === 'statenet') editor.set({ statenetSide: id || '', statenetInset: insetOf() });
+}
+addEventListener('resize', () => { if (view === 'statenet') editor.set({ statenetInset: insetOf() }); });
 
 // The editor places Statenet's page; the shell hands it over once it is mounted, and each time it is mounted again
 // (taken at the end of this script, once everything its script uses is there)
 const takeNetPage = () => shell.page(PAGE_APPS.statenet, {
-    mounted: (panel, element, doc) => {
-        net = { panel, element, canvas: doc ? keyPath(doc, 'canvas') : null };
-        element.addEventListener('stateui:raised', netHeard);
-        element.addEventListener('focusout', reloadLeft);
-        netDrawn = '';
-        if (netLook) netWrite({ view: netLook, inset: insetOf(), selected: '' });
-        netArrived();
-        if (netLook && view === 'statenet') void loadGraph();
-    },
-    disposed: () => {
-        if (net) { net.element.removeEventListener('stateui:raised', netHeard); net.element.removeEventListener('focusout', reloadLeft); }
-        net = null;
-        netReady = new Promise((resolve) => { netArrived = resolve; });
-    }
+    mounted: (panel, element, doc) => { net = { panel, element, canvas: doc ? keyPath(doc, 'canvas') : null }; },
+    disposed: () => { net = null; }
 });
-/** True once a page is mounted; false, after saying so, when the editor has not mounted it in time */
-function arrived(ready) {
-    return Promise.race([ready.then(() => true), new Promise((resolve) => setTimeout(() => resolve(false), 10000))]).then((done) => {
-        if (!done) says(T['views.refused'], true);
-        return done;
-    });
-}
 
-/** Statenet's page, mounted, with the editor's zoom: the first time on the view the person left */
+/** The editor's zoom runs the page's canvas */
 function enterGraph() {
     shell.canvas.drive({ zoomIn: () => netCommand('zoomIn'), zoomOut: () => netCommand('zoomOut'), zoomReset: () => netCommand('zoomReset'), fit: () => netCommand('fit') });
-    if (netLook) {
-        shell.canvas.showZoom(netLook.zoom);
-        return net ? Promise.resolve(true) : arrived(netReady);
-    }
-    if (netMounting) return netMounting;
-    netMounting = (async () => {
-        try {
-            // Where the person left the view is theirs on the server (GET kept), so it follows them to any browser
-            const [ready, kept] = await Promise.all([
-                net ? Promise.resolve(true) : arrived(netReady),
-                getJson('/kept?view=statenet').then((answer) => answer.place, () => null)
-            ]);
-            if (!ready || view !== 'statenet') return false;
-            const look = kept && typeof kept.x === 'number' && typeof kept.y === 'number' && typeof kept.zoom === 'number' ? { x: kept.x, y: kept.y, zoom: kept.zoom } : null;
-            netFitted = look !== null;
-            netLook = look || { x: 0, y: 0, zoom: 1 };
-            netWrite({ view: netLook, inset: insetOf(), selected: '' });
-            shell.canvas.showZoom(netLook.zoom);
-            return true;
-        } finally {
-            netMounting = null;
-        }
-    })();
-    return netMounting;
+    editor.set({ statenetInset: insetOf() });
+    return Promise.resolve();
 }
 function leaveGraph() {
-    chosenBox = null;
     shell.canvas.drive(null);
 }
 
-function netHeard(event) {
-    const heard = netHearing.heard(event.detail);
-    if (!heard) return;
-    const { name, payload } = heard;
-    const id = payload && typeof payload === 'object' && typeof payload.id === 'string' ? payload.id : typeof payload === 'string' ? payload : '';
-    const box = payload && typeof payload === 'object' ? payload.box : undefined;
-    switch (name) {
-        // A press on the chosen card lets it go, as the panel's x, a press on the empty canvas and Escape do
-        case 'select': if (id) choose(id, box); else closeSide(); return;
-        case 'open': if (id) choose(id, box); return;
-        case 'press': closeSide(); return;
-        case 'dismiss': says(''); return;
-        case 'add': {
-            const node = graph && graph.nodes.find((each) => each.id === id);
-            if (node && node.add) { chosenBox = null; void addUnder(node); }
-            return;
-        }
-        case 'view':
-            if (payload && typeof payload.zoom === 'number') {
-                netLook = { x: payload.x, y: payload.y, zoom: payload.zoom };
-                keepNetView({ ...netLook });
-                shell.canvas.showZoom(payload.zoom);
-            }
-            return;
-        case 'layout': if (!netFitted) { netFitted = true; netCommand('fit'); } return;
-        default:
+/** The tree the side's editors read: read again once the app moved on */
+async function graphNow() {
+    const revision = document.body.dataset.revision || null;
+    if (!graph || revision !== graphRevision) {
+        graph = await getJson('/graph');
+        graphRevision = revision;
     }
+    return graph;
+}
+/** A change at the side: the page reads its tree again, and so do the side's editors */
+async function loadGraph() {
+    graph = null;
+    editor.set({ statenetAgain: Date.now(), statenetMade: [...graphMade] });
+    try { await graphNow(); } catch (error) { says(error.message, true); }
 }
 
-/** Keeps where the person left the view, once a run of pans and zooms ends; a refusal only loses the place */
-function keepNetView(place) {
-    clearTimeout(netKeeping);
-    netKeeping = setTimeout(() => {
-        void fetch(base + '/kept', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ view: 'statenet', place }) }).catch(() => undefined);
-    }, NET_KEEP_MS);
-}
-
-/** A card was pressed: a part's editor opens beside it; the pill at the end of a branch shows all of its parts, or fewer */
-function choose(id, box) {
-    if (!graph) return;
-    if (id.endsWith('#more')) {
-        const branch = id.slice(0, -'#more'.length);
-        if (graphOpened.has(branch)) graphOpened.delete(branch); else graphOpened.add(branch);
-        netWrite({ selected: '' });
-        drawGraph();
-        return;
-    }
-    const node = graph.nodes.find((each) => each.id === id);
+// What the page asks: a card opened at the side ('open'), the side closed ('close'), a part added under a card ('add')
+const netAsk = { go: '', id: '' };
+editor.onChange((change) => {
+    if (change.path === '$.data.canvas.statenetLook.zoom' && typeof change.value === 'number' && view === 'statenet') { shell.canvas.showZoom(change.value); return; }
+    if (!change.path.startsWith('$.data.canvas.statenetAsk.')) return;
+    const field = change.path.slice('$.data.canvas.statenetAsk.'.length);
+    if (field !== 'at') { if (Object.hasOwn(netAsk, field)) netAsk[field] = typeof change.value === 'string' ? change.value : ''; return; }
+    void netAsked(netAsk.go, netAsk.id);
+});
+async function netAsked(go, id) {
+    if (view !== 'statenet') return;
+    if (go === 'close' || !id) { if (sideOpen) closeSide(); return; }
+    let tree;
+    try { tree = await graphNow(); } catch (error) { says(error.message, true); return; }
+    const node = tree.nodes.find((each) => each.id === id);
     if (!node) return;
-    chosenBox = box && typeof box === 'object' ? { id, box } : null;
+    if (go === 'add') { if (node.add) void addUnder(node); return; }
     if (node.kind === 'branch' || node.kind === 'owner') void sideShow(node.id, { title: node.label, ...notes('', '', node.id) });
     else void openNode(node);
-}
-
-function kindText(node) { return T['views.kind.' + node.kind] || node.kind; }
-/** Where a namespace stands now: its revision, the node that orders it (and the epoch), and a write token holding it */
-function whereText(node) {
-    return [
-        node.revision !== undefined ? fill(T['views.note.revision'], { revision: node.revision }) : '',
-        node.authority ? fill(T['views.note.orderedBy'], { node: node.authority.node, epoch: node.authority.epoch }) : '',
-        node.held ? T['views.note.held'] : '',
-        node.overlaid ? T['views.note.overlaid'] : ''
-    ].filter(Boolean).join(' · ');
-}
-function noteText(node) { return [kindNote(node), whereText(node)].filter(Boolean).join(' · '); }
-function kindNote(node) {
-    const unused = node.used ? '' : T['views.note.unused'];
-    const joined = (text) => [text, unused].filter(Boolean).join(' · ');
-    switch (node.kind) {
-        case 'app': return node.current ? T['views.note.authority'] + (node.count ? ' · ' + fill(T['views.note.shared'], { count: node.count }) : '') : T['views.note.anotherApp'];
-        case 'theme': return joined(node.isDefault ? T['views.note.defaultTheme'] : '');
-        case 'binding': return '$.data.' + node.note;
-        case 'personal': return fill(T['views.note.personal'], { model: node.note });
-        case 'dataset': return joined(node.note ? fill(T['views.note.ofModel'], { model: node.note }) : '');
-        case 'record': return '';
-        case 'unit': return T['views.unit.' + (UNIT_KINDS[node.note] || '')] || node.note;
-        case 'shared': return fill(T['views.note.sharedBy'], { name: node.note || T['views.note.anotherOwner'] });
-        case 'otherApp': return fill(T['views.note.otherApp'], { path: node.note });
-        case 'person': return T['views.note.person'];
-        case 'instance': return fill(T['views.note.lastUsed'], { date: new Date(node.updatedAt).toLocaleDateString(document.documentElement.lang || undefined) });
-        case 'endpoint': return node.missing ? fill(T['views.note.missing'], { connection: node.note }) : node.note;
-        case 'function': return joined(fill(T['views.note.function'], { kind: T['views.fn.' + node.note] || node.note, runs: node.fn.runs.map((side) => T['views.fn.' + side] || side).join(', ') }));
-        case 'library': return joined('');
-        case 'model': case 'module': case 'component': case 'connection': case 'pattern': return joined(node.note);
-        case 'index': return fill(T['views.note.entries'], { count: node.note });
-        case 'token': return [fill(T['views.note.token'], { subject: node.note, date: new Date(node.token.until).toLocaleString(document.documentElement.lang || undefined) }), node.token.status === 'fenced' ? T['views.note.fenced'] : '', node.token.connected ? '' : T['views.note.away']].filter(Boolean).join(' · ');
-        case 'overlay': return '';
-        default: return node.note;
-    }
-}
-/** The leaves below a part: the diagram wraps them in one block beside it */
-const LEAVES = ['screen', 'binding', 'personal', 'state', 'record', 'field', 'unit', 'endpoint', 'shared', 'otherApp', 'instance'];
-
-/** How many parts a branch shows that the app does not use, before a pill for the rest */
-const UNUSED_SHOWN = 6;
-/** The branches whose every part shows, this visit */
-const graphOpened = new Set();
-/** The parts made from a + of the tree this visit, drawn whether or not the app uses them */
-const graphMade = new Set();
-
-/**
- * The nodes drawn: every branch, each part the app uses, and the first UNUSED_SHOWN others of a branch (all of them
- * once the branch is opened). A part the app does not use is drawn without what it holds; its editor shows that. The
- * server's tree lists a parent before its children, so one pass decides
- */
-function shownNodes() {
-    const nodes = new Map(graph.nodes.map((node) => [node.id, node]));
-    const shown = new Set();
-    const unused = new Map();
-    const hidden = new Map();
-    for (const node of graph.nodes) {
-        const parent = node.parent === null ? null : nodes.get(node.parent);
-        if (parent && !shown.has(parent.id)) continue;
-        const isPart = parent && parent.kind === 'branch' && parent.parent === '$';
-        if (isPart && !node.used && !graphOpened.has(parent.id) && !graphMade.has(node.id)) {
-            const count = (unused.get(parent.id) || 0) + 1;
-            unused.set(parent.id, count);
-            if (count > UNUSED_SHOWN) { hidden.set(parent.id, (hidden.get(parent.id) || 0) + 1); continue; }
-        }
-        if (parent && parent.kind !== 'branch' && parent.kind !== 'owner' && !parent.used) continue;
-        shown.add(node.id);
-    }
-    return { shown, hidden };
-}
-
-/** The load under way, whether another was asked for meanwhile, and the revision the last one read */
-let graphLoading = null;
-let graphAgain = false;
-let graphRevision = null;
-
-/**
- * Reads the tree and draws it, one load at a time: a load asked for while one runs runs once after it. The tree is
- * fetched while the page mounts
- */
-async function loadGraph() {
-    if (graphLoading) { graphAgain = true; return graphLoading; }
-    graphLoading = (async () => {
-        graphRevision = document.body.dataset.revision || null;
-        const fetched = getJson('/graph');
-        fetched.catch(() => undefined);
-        if (!(await enterGraph())) return;
-        try { graph = await fetched; } catch (error) { says(error.message, true); return; }
-        drawGraph();
-    })();
-    try { await graphLoading; } finally { graphLoading = null; }
-    if (graphAgain) { graphAgain = false; return loadGraph(); }
-}
-
-/** One card of the page: the record its template draws */
-function cardOf(node, note) {
-    const pill = node.kind === 'branch' || node.kind === 'owner';
-    return {
-        id: node.id,
-        parent: node.parent || '',
-        wrap: LEAVES.includes(node.kind),
-        label: node.label,
-        kind: pill ? '' : kindText(node),
-        note,
-        noKind: pill,
-        noNote: !note,
-        noAdd: !node.add,
-        addLabel: node.add ? fill(T['views.addTo'], { path: node.id }) : '',
-        // A part has room around its texts; a pill and a leaf of a block less
-        padding: pill || LEAVES.includes(node.kind) ? 'sm' : 'md',
-        corners: pill ? 'pill' : 'rounded',
-        // A part the app does not use, or one outside the owner's, lies flat; the app being edited is selected
-        elevation: pill || !node.used || node.outside ? 'flat' : 'raised',
-        current: Boolean(node.current),
-        muted: !pill && !node.used
-    };
-}
-
-/** Writes the tree to Statenet's page: the cards shown, a pill at the end of each branch with parts left out, the links */
-function drawGraph() {
-    if (view !== 'statenet' || !graph || !net) return;
-    const { shown, hidden } = shownNodes();
-    const nodes = [];
-    const pills = [];
-    for (const node of graph.nodes) {
-        if (!shown.has(node.id)) continue;
-        const pill = node.kind === 'branch' || node.kind === 'owner';
-        const note = pill ? '' : [noteText(node), node.more ? fill(T['views.note.more'], { count: node.more }) : ''].filter(Boolean).join(' · ');
-        nodes.push(cardOf(node, note));
-        // A branch with parts left out ends in a pill that shows them all; an opened one in a pill that shows fewer
-        if (!pill || node.parent !== '$') continue;
-        const left = hidden.get(node.id) || 0;
-        if (left === 0 && !graphOpened.has(node.id)) continue;
-        pills.push({ ...cardOf({ id: node.id + '#more', parent: node.id, kind: 'branch', label: left > 0 ? fill(T['views.note.more'], { count: left }) : T['views.showFewer'], used: true }, ''), wrap: false, noAdd: true });
-    }
-    const links = graph.edges.filter((edge) => shown.has(edge.from) && shown.has(edge.to)).map((edge) => ({ from: edge.from, to: edge.to, kind: edge.kind, label: edge.label || '' }));
-    const drawn = JSON.stringify({ nodes: [...nodes, ...pills], links });
-    // A new revision that left the tree as it was (a screen's layout, a token) writes nothing
-    if (drawn === netDrawn) return;
-    netDrawn = drawn;
-    netWrite({ nodes: [...nodes, ...pills], links, selected: sideOpen ? sideNode : '' });
 }
 
 // ---- The side panel: a page of Magnetic's --------------------------------------------------------------------------
@@ -710,8 +497,8 @@ function mountSide() {
 }
 
 /**
- * Shows a part at the side: its fields over the blank, and what its buttons do. The chosen card is lit, and brought into
- * view beside the panel, which now covers part of the canvas
+ * Shows a part at the side: its fields over the blank, and what its buttons do. Statenet's page lights the card and
+ * hears what the panel now covers of its canvas
  */
 async function sideShow(id, fields, acts) {
     unchoose();
@@ -725,9 +512,7 @@ async function sideShow(id, fields, acts) {
     all.noNotes = all.noNote && all.noDetail && all.noPath;
     all.noActions = ['noOpenApp', 'noOpenLogic', 'noEditTheme', 'noMakeDefault', 'noRemoveTheme', 'noUse', 'noOpenConnections'].every((flag) => all[flag]);
     sideWrite(all);
-    if (view !== 'statenet' || !net) return;
-    netWrite({ selected: id || '', inset: insetOf() });
-    if (chosenBox && chosenBox.id === id) netCommand('lookAt', chosenBox.box);
+    netSide(id);
 }
 
 /** The panel's fields for a note, a line of text and a path */
@@ -1722,7 +1507,7 @@ shell.layers = () => (view === 'screens' ? { ...layers } : {});
 let reloadWaiting = false;
 /** Whether the person types in a field of the side panel or of the page shown, through the shadow roots that hold it */
 const editing = () => {
-    const within = [sideElement, page && page.element, view === 'statenet' && net && net.element].filter(Boolean);
+    const within = [sideElement, page && page.element].filter(Boolean);
     let active = document.activeElement;
     let inside = false;
     while (active) {
@@ -1733,9 +1518,8 @@ const editing = () => {
     return inside && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName);
 };
 new MutationObserver(() => {
-    if (view === 'screens') return;
-    // The revision is written again as it was (a reconnect): Statenet's tree is read only for a new one
-    if (view === 'statenet' && graph && (document.body.dataset.revision || null) === graphRevision) return;
+    // Statenet's page reads its tree again itself
+    if (view === 'screens' || view === 'statenet') return;
     if (editing()) reloadWaiting = true; else void load();
 }).observe(document.body, { attributes: true, attributeFilter: ['data-revision'] });
 const reloadLeft = () => setTimeout(() => { if (reloadWaiting && !editing()) { reloadWaiting = false; if (view !== 'screens') void load(); } }, 0);

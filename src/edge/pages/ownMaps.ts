@@ -321,17 +321,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
             'statusPart.hidden'
         ]
     },
-    'magnetic-statenet': {
-        '$.data.statenet.noStatus': [
-            'statusPart.hidden'
-        ],
-        '$.data.statenet.noRefusal': [
-            'refused.hidden'
-        ],
-        '$.data.statenet.refusalOpen': [
-            'refused.open'
-        ]
-    },
     'magnetic-theme': {
         '$.data.theme.noBack': [
             'back.hidden'
