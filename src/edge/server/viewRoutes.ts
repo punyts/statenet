@@ -338,7 +338,8 @@ export function viewRoutes(context: ViewRouteContext) {
      * the owner has, or the app's use of a part it does not use yet
      */
     async function addPart(place: ViewPlace, body: JsonRecord): Promise<JsonRecord> {
-        const what = typeof body['what'] === 'string' ? body['what'] : '';
+        // `part`, not `what`: the write effect's route takes `what` for the view (views/add)
+        const what = typeof body['part'] === 'string' ? body['part'] : '';
         const name = typeof body['name'] === 'string' ? body['name'].trim() : '';
         const named = (words: string): void => {
             if (!NAME.test(name)) throw new Refused(400, `A ${words} name is lower case letters, digits and dashes, starting with a letter.`);

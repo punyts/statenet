@@ -157,7 +157,7 @@ async function getJson(path) {
 function writesApp(what, body) {
     if (what === 'locale') return true;
     if (what === 'logic') return body.module === undefined;
-    if (what === 'add') return body.what !== 'model';
+    if (what === 'add') return body.part !== 'model';
     if (what === 'theme') return body.action !== 'write' && body.action !== 'facet' && body.action !== 'delete';
     return false;
 }
@@ -834,7 +834,7 @@ async function addUnder(node) {
                 const free = namesOf('dataset').filter((name) => !bound.has(name));
                 if (free.length === 0) return sideShow(node.id, { title: T['views.new.binding'], ...notes(T['views.noFreeDataset']) });
                 return addForm(node, T['views.new.binding'], { choice: { label: T['views.dataset'], values: free }, second: T['views.bindingName'], detail: T['views.bindingAuto'] }, async (form) => {
-                    const answer = await change('add', { what: 'binding', dataset: form.choice, binding: (form.second || '').trim() }); if (answer) await added(answer);
+                    const answer = await change('add', { part: 'binding', dataset: form.choice, binding: (form.second || '').trim() }); if (answer) await added(answer);
                 });
             }
             case 'theme': {
@@ -848,14 +848,14 @@ async function addUnder(node) {
                 if (models.length === 0) return sideShow(node.id, { title: T['views.new.dataset'], ...notes(T['views.needModel']) });
                 // The first record's fields follow the model chosen
                 return addForm(node, T['views.new.dataset'], { name: T['views.name'], choice: { label: T['views.model'], values: models }, record: recordOf(models[0]), note: T['views.firstRecord'] }, async (form) => {
-                    const answer = await change('add', { what: 'dataset', name: (form.name || '').trim(), model: form.choice, record: recordValue(form.record) }); if (answer) await added(answer);
+                    const answer = await change('add', { part: 'dataset', name: (form.name || '').trim(), model: form.choice, record: recordValue(form.record) }); if (answer) await added(answer);
                 }, { acts: { choose: (model) => { if (typeof model === 'string') sideWrite({ 'form.record': recordOf(model) }); } } });
             }
             case 'record': return datasetEditor(await getJson('/part?kind=data&name=' + encodeURIComponent(nameOf(node))), node.id);
             case 'model':
                 return addForm(node, T['views.new.model'], { name: T['views.name'], second: T['views.fieldName'], choice: { label: T['views.fieldType'], values: FIELD_TYPES } }, async (form) => {
                     if (!(form.second || '').trim()) { says(T['views.fieldNameNeeded'], true); return; }
-                    const answer = await change('add', { what: 'model', name: (form.name || '').trim(), field: form.second.trim(), type: form.choice }); if (answer) await added(answer);
+                    const answer = await change('add', { part: 'model', name: (form.name || '').trim(), field: form.second.trim(), type: form.choice }); if (answer) await added(answer);
                 });
             case 'field': return modelEditor(await getJson('/part?kind=models&name=' + encodeURIComponent(nameOf(node))), node.id);
             case 'module': {
@@ -863,7 +863,7 @@ async function addUnder(node) {
                 const bindings = graph.nodes.filter((each) => each.kind === 'binding').map((each) => each.label);
                 if (bindings.length === 0) return sideShow(node.id, { title: T['views.new.module'], ...notes(T['views.needBinding']) });
                 return addForm(node, T['views.new.module'], { name: T['views.name'], choice: { label: T['views.worksOn'], values: bindings } }, async (form) => {
-                    const answer = await change('add', { what: 'module', name: (form.name || '').trim(), need: form.choice }); if (answer) await added(answer);
+                    const answer = await change('add', { part: 'module', name: (form.name || '').trim(), need: form.choice }); if (answer) await added(answer);
                 });
             }
             case 'unit': {
@@ -943,7 +943,7 @@ function componentEditor(node) {
 
 function moduleEditor(node) {
     if (!node.used) {
-        const use = useAct(() => change('add', { what: 'useModule', name: node.label }));
+        const use = useAct(() => change('add', { part: 'useModule', name: node.label }));
         return sideShow(node.id, { title: node.label, ...notes(T['views.moduleNote']), ...use.fields }, use.acts);
     }
     return sideShow(node.id, { title: node.label, ...notes(T['views.moduleNote']), noOpenLogic: false }, { openLogic: () => setView('logic', true) });
@@ -980,7 +980,7 @@ async function openNode(node) {
             case 'state': return stateEditor(node.note, node.id);
             case 'dataset': {
                 if (node.used) return datasetEditor(await part('data', nameOf(node)), node.id);
-                return datasetEditor(await part('data', nameOf(node)), node.id, useAct(() => change('add', { what: 'binding', dataset: nameOf(node) })));
+                return datasetEditor(await part('data', nameOf(node)), node.id, useAct(() => change('add', { part: 'binding', dataset: nameOf(node) })));
             }
             case 'record': return datasetEditor(await part('data', nameOf(above(node, 1))), node.id);
             case 'model': return modelEditor(await part('models', nameOf(node)), node.id);

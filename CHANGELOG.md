@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **Statenet's + adds a part again.** Fix: the page's write effect sends `what` as the view of its route, so the
+  add's `what` (dataset, model, module, binding) overwrote `add` and the page posted to `views/dataset`, refused
+  with 405. The add's kind is now `part` (`views/add` reads `part`). Tests: statenet-server's
+  `src/server/viewRoutes.test.ts`, the workspace's `e2e/views.spec.ts`.
 - **Assets: `ui_assets_search` and `ui_assets_write`.** Breaking. They replace `ui_icons_list` and `ui_icons_write`
   (`SearchAssets`, `WriteAssets`; `ListIcons` and `WriteIcons` are gone). The search narrows by type, taxonomy code, set
   and own or library, ranks with BM25 and fills with images by meaning, and counts by taxonomy code with no query;
