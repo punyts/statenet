@@ -1,6 +1,17 @@
 # Changelog
 
 ## Unreleased
+- **The editor's agent is a port.** The turn loop, Magnetic's system prompt, `ClaudeModel`, the model menu, the web
+  tools, the image-host rule and `MockAgentModel` moved to magnetic-agent (docs/design/magnetic-agent-repo.md).
+  `src/edge/agent/EdgeAgent.ts` holds the port: `EdgeAgent` (`start`, `refusal`, `stop`, `isRunning`, `subscribe`,
+  `stopAll`, `models`), `AgentHost` (what the edge lends the agent: budgets, chats, the browser flag, each workspace's
+  services, tools and kits, the org's refusal, the connection facts), `EdgeAgentFactory` and `noAgent`, and what both
+  sides share (`CONTEXT_TOGGLES`, `AgentEvent`, `TurnApp`, `TurnView`, `AGENT_WEB_MODES`, `TurnWeb`, `NO_WEB`,
+  `BROWSER_TOOLS`, `withheldTools`, `KNOWLEDGE_INSTRUCTIONS`). `EdgeAgentOptions` takes `make` in place of `model`,
+  `modelName`, `models`, `effort` and `limits`; `RunningEdge.turns` is `agent`; `DEFAULT_AGENT_MODEL` and
+  `AgentEffort` moved. An edge given no agent refuses every turn with `NO_AGENT_MESSAGE`. `asAgent` and
+  `MAGNETIC_AGENT_ID` are exported. statenet no longer depends on `@anthropic-ai/sdk`. Breaking. Test:
+  `src/edge/agent/AgentSessions.test.ts` (the withheld tools); the loop's tests moved with it.
 - **The agent's tools come as a core and archetype kits.** `kits.ts` (docs/design/mcp-archetype-kits.md) gives each
   archetype a kit: the tools of its groups (office, scene, play, drawing; none has tools yet) and its instructions, the
   archetype's guide and the pointer lines of its topics. The guide topics marked `kit` (slides, documents, the

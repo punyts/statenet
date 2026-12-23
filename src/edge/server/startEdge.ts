@@ -28,18 +28,12 @@ import { EdgeNamespaces, StateEdgeRecords } from '../records/StateEdgeRecords.js
 import { ownerOfEdgeAddress } from '../records/lookups.js';
 import type { ServerNamespaces } from '../../node/StatenetNode.js';
 import { msSince, routeOf } from '../http/reporting.js';
-import { ClaudeModel } from '../agent/AgentModel.js';
-import type { AgentModel } from '../agent/AgentModel.js';
 import { AGENT_COOKIE, AgentSessions, fromThisMachine } from '../agent/AgentSessions.js';
-import { AgentTurns, CONTEXT_TOGGLES, DEFAULT_TURN_LIMITS, withheldTools } from '../agent/AgentTurns.js';
+import { CONTEXT_TOGGLES, KNOWLEDGE_INSTRUCTIONS, noAgent, NO_WEB, withheldTools } from '../agent/EdgeAgent.js';
 import { agentRoutes, bearerOf } from '../agent/agentRoutes.js';
 import type { SignInButton } from '../agent/agentRoutes.js';
 import { actingAgent } from '../agent/acting.js';
-import type { ContextToggle, TurnLimits } from '../agent/AgentTurns.js';
-import { agentSystemPrompt, KNOWLEDGE_INSTRUCTIONS } from '../agent/instructions.js';
-import { AGENT_MODELS, modelChoice } from '../agent/models.js';
-import { NO_WEB } from '../agent/webTools.js';
-import type { AgentWeb, TurnWeb } from '../agent/webTools.js';
+import type { AgentWeb, ContextToggle, EdgeAgent, EdgeAgentFactory, TurnWeb } from '../agent/EdgeAgent.js';
 import { APPS_PAGE, appsBoard } from '../apps/AppsBoard.js';
 import type { AppTile } from '../apps/AppsBoard.js';
 import { seedSettings, Settings, SETTINGS_DATASET, SETTINGS_MODEL, SETTINGS_RECORD } from '../settings/Settings.js';
@@ -227,24 +221,13 @@ export const REVOKED_MESSAGE = 'This app is no longer shared with you.';
 /** The title of that page: never the app's name, which the person no longer has */
 export const REVOKED_TITLE = 'Not shared';
 
-/** The model of the agent when no other is given: the cheapest, as every turn is paid for */
-export const DEFAULT_AGENT_MODEL = 'claude-haiku-5-5';
-export type AgentEffort = 'low' | 'medium' | 'high' | 'xhigh' | 'max';
-
 export interface EdgeAgentOptions {
-    /** Replaces the Claude API, for tests */
-    readonly model?: AgentModel;
-    /** The model of a turn that names none; default `claude-haiku-5-5` */
-    readonly modelName?: string;
-    /** The models people may pick in the editor; default Haiku, Sonnet and Opus 5.5 (`AGENT_MODELS`) */
-    readonly models?: readonly string[];
-    /** Default `high` */
-    readonly effort?: AgentEffort;
+    /** Makes the editor's agent (such as magnetic-agent's `magneticAgent`); absent, the server has none and its chat says so */
+    readonly make?: EdgeAgentFactory;
     /** The Claude API's web tools the agent gets, which an org's `agentWeb` policy may turn off; default `off` */
     readonly web?: AgentWeb;
     /** Default $1 per user per day and $100 per month for the server */
     readonly budgets?: Omit<BudgetLimits, 'canBuy'>;
-    readonly limits?: TurnLimits;
 }
 
 export interface EdgeOptions {
@@ -380,7 +363,7 @@ export interface RunningEdge {
     toolsOf(services: StateUiServices): readonly UiToolDefinition[];
     readonly workspaces: Workspaces;
     readonly signIn: OidcSignIn;
-    readonly turns: AgentTurns;
+    readonly agent: EdgeAgent;
     readonly budgets: BudgetStore;
     /** Each workspace's connections to outside APIs */
     readonly connections: ConnectionStore;
@@ -576,7 +559,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         ...(options.resolveTxt !== undefined && { resolveTxt: options.resolveTxt }),
         budgets: budgetLimits,
         admins: options.admins ?? [],
-        models: () => turns.models,
+        models: () => agentModels,
         removeState: (workspaceId, addresses) => stateWriter.remove(workspaceId, addresses),
         origin: () => publicOrigin ?? origin
     });
@@ -977,16 +960,14 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     let showcaseExampleNodes: Promise<Record<string, Record<string, unknown>>> | undefined;
     let universalComponents: Promise<ReadonlyArray<Record<string, unknown>>> | undefined;
     const shapes: Shapes = Object.fromEntries(catalogFile.components.map((component) => [component.name, component.shape ?? {}]));
-    let system: string | undefined;
     /** The archetype kits of the agent's tools (docs/design/mcp-archetype-kits.md); no group has tools of its own yet */
     const agentKits = createKits<UiToolDefinition>();
     const stripe = options.payments === undefined ? undefined : new Stripe(options.payments.stripe);
-    const turns = new AgentTurns({
-        model: options.agent?.model ?? new ClaudeModel(),
-        modelName: options.agent?.modelName ?? DEFAULT_AGENT_MODEL,
-        models: options.agent?.models ?? AGENT_MODELS.map((model) => model.id),
-        effort: options.agent?.effort ?? 'high',
+    const agentHost = {
         budgets,
+        chats: stores.chats,
+        browser: agentBrowser,
+        report: options.report,
         // What the workspace can reach beyond its own parts: its connections, and the datasets other owners shared with it
         connectionFacts: async (workspaceId: string) => {
             const facts = [
@@ -1003,23 +984,21 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             if (limit === undefined) return ORG_NO_AGENT;
             return (await budgets.workspaceSpent(workspaceId)) >= limit ? ORG_BUDGET_SPENT : undefined;
         },
-        chats: stores.chats,
-        browser: agentBrowser,
-        ...(options.agent?.limits !== undefined && { limits: options.agent.limits }),
-        report: options.report,
-        workspace: async (userId, workspaceId) => {
+        workspace: async (userId: string, workspaceId: string) => {
             const release = workspaces.retain(workspaceId);
             try {
                 const services = await workspaces.get(workspaceId);
-                const tools = [...toolsOf(services), ...(search?.tools(userId, workspaceId, services.parts) ?? [])];
-                system ??= agentSystemPrompt(services, agentBrowser, (options.agent?.limits ?? DEFAULT_TURN_LIMITS).toolCalls, tools.some((tool) => tool.name === 'knowledge_search'));
-                return { tools, kits: agentKits, system, release };
+                return { services, tools: [...toolsOf(services), ...(search?.tools(userId, workspaceId, services.parts) ?? [])], kits: agentKits, release };
             } catch (error) {
                 release();
                 throw error;
             }
         }
-    });
+    };
+    /** The editor's agent the provider passed in, or none */
+    const agent: EdgeAgent = options.agent?.make?.(agentHost) ?? noAgent(agentHost);
+    /** The ids of the models people may pick, the default first */
+    const agentModels = agent.models.map((model) => model.id);
     /** The open view sockets of each session (by the hash of its token), closed when it signs out */
     const sessionSockets = new Map<string, Set<(reason: string, revoked?: boolean) => void>>();
     /** The open view sockets of apps shared with a person, by `<userId>/<appId>`, closed when a link is revoked */
@@ -1154,7 +1133,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     /** The models a person may pick for an app: the server's, narrowed by the org's policy for an app of an org */
     async function modelsFor(orgId: string | undefined): Promise<readonly string[]> {
         const allowed = orgId === undefined ? undefined : (await policies.get(orgId)).agentModels;
-        return allowed === undefined ? turns.models : turns.models.filter((model) => allowed.includes(model));
+        return allowed === undefined ? agentModels : agentModels.filter((model) => allowed.includes(model));
     }
 
     const orgContext = {
@@ -1191,7 +1170,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const handleScim = scimRoutes({ access, workspaces, closeOrgViews, orgs, scim, directory: scimDirectory, origin: () => publicOrigin ?? origin });
     const handleGrants = grantRoutes({ stores, grants: stateGrants, keys, owners, revoked: (revoked) => sharedData?.revoked(revoked), orgs, signedIn, readJson: (request) => readJsonBody(request, MAX_FORM_BYTES), readForm, sendJson, sendSeedPage, wantsJson, redirect: (response, location) => redirect(response, location), lookOf });
     const handleMounts = mountRoutes({ grants: stateGrants, directory: stores.directory, owners, members: (userId, orgId) => orgs.members(userId, orgId), revoked: (revoked) => sharedData?.revoked(revoked), readJson: (request) => readJsonBody(request, MAX_FORM_BYTES), sendJson });
-    const handleOrgSettings = orgSettingsRoutes({ ...orgContext, readForm, sendSeedPage, wantsJson, redirect: (response, location) => redirect(response, location), models: () => turns.models });
+    const handleOrgSettings = orgSettingsRoutes({ ...orgContext, readForm, sendSeedPage, wantsJson, redirect: (response, location) => redirect(response, location), models: () => agentModels });
     const handleConnections = connectionRoutes({
         connections,
         orgs,
@@ -2332,7 +2311,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
          * workspace. The editor syncs with the test run's (docs/design/stateui-test-runs.md)
          */
         person: string,
-        models: readonly string[] = turns.models,
+        models: readonly string[] = agentModels,
         workspace?: string,
         org?: string,
         /** The editor's "Team defaults" mode of an org's app: the page runs the org's defaults (docs/design/instance-layers-and-history.md) */
@@ -2358,7 +2337,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             ...(chunk3d !== undefined && { chunk3d: chunk3d.hash }),
             namespace: defaults ? services.instanceViews.defaultsNamespace(app) : editing ? services.instanceViews.namespace(app) : services.instanceViews.namespace(app, person),
             ...(defaults && { defaults: true }),
-            models: models.map(modelChoice),
+            models: models.map((id) => agent.models.find((model) => model.id === id) ?? { id, label: id }),
             editing,
             blank: isBlankApp(app.body),
             ...(workspace !== undefined && { workspace }),
@@ -2417,7 +2396,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             };
             open.add(close);
             sessionSockets.set(key, open);
-            const stopListening = await turns.subscribe(userId, appId, (event) => response.write(`data: ${JSON.stringify(event)}\n\n`), workspaceId);
+            const stopListening = await agent.subscribe(userId, appId, (event) => response.write(`data: ${JSON.stringify(event)}\n\n`), workspaceId);
             const beat = setInterval(() => response.write(': beat\n\n'), 25_000);
             response.on('close', () => {
                 clearInterval(beat);
@@ -2440,18 +2419,18 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             const focus = Array.isArray(fields.focus) ? fields.focus.filter((entry): entry is string => typeof entry === 'string' && FOCUS_PATH.test(entry)).slice(0, MAX_FOCUS) : [];
             // The language the person translates into in the Locale view, told to the agent with the locale toggle
             const translating = typeof fields.translating === 'string' && isLanguageCode(fields.translating) ? fields.translating : undefined;
-            if (fields.model !== undefined && (typeof fields.model !== 'string' || !turns.models.includes(fields.model))) {
+            if (fields.model !== undefined && (typeof fields.model !== 'string' || !agentModels.includes(fields.model))) {
                 sendJson(response, 400, { message: 'Choose one of the models offered.' });
                 return;
             }
             // An org may narrow the models its people pick; a turn that names none takes the first it allows
             const allowed = await modelsFor(place.orgId);
-            const model = typeof fields.model === 'string' ? fields.model : allowed.includes(turns.models[0] as string) ? undefined : allowed[0];
+            const model = typeof fields.model === 'string' ? fields.model : allowed.includes(agentModels[0] as string) ? undefined : allowed[0];
             if ((model !== undefined && !allowed.includes(model)) || allowed.length === 0) {
                 sendJson(response, 409, { message: `Your org does not allow this model. Choose one of: ${allowed.join(', ')}.` });
                 return;
             }
-            const started = await turns.start(userId, { id: appId, name: app.name, workspaceId }, text, context, model, focus, await webFor(place.orgId), translating === undefined ? {} : { translating });
+            const started = await agent.start(userId, { id: appId, name: app.name, workspaceId }, text, context, model, focus, await webFor(place.orgId), translating === undefined ? {} : { translating });
             if ('refused' in started) sendJson(response, 409, { message: started.refused });
             else sendJson(response, 202, { ok: true });
             return;
@@ -2459,7 +2438,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         if (what === '/budget' && method === 'GET') {
             // The agent use that pays for this app's turns, for the line above the chat bar, and why they may not ask now:
             // their own credit in their own workspace, the org's monthly budget in an org's
-            const refusal = await turns.refusal(userId, { id: appId, name: app.name, workspaceId });
+            const refusal = await agent.refusal(userId, { id: appId, name: app.name, workspaceId });
             const org = await orgs.byWorkspace(workspaceId);
             if (org === undefined) {
                 const spent = await budgets.spent(userId);
@@ -2471,7 +2450,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             return;
         }
         if (what === '/stop' && method === 'POST') {
-            sendJson(response, 200, { stopped: turns.stop(userId) });
+            sendJson(response, 200, { stopped: agent.stop(userId) });
             return;
         }
         if (what?.startsWith('/share') === true && !allows(place.permission, 'manage')) {
@@ -2919,7 +2898,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         ...(stateGrants !== undefined && { stateGrants }),
         workspaces,
         signIn,
-        turns,
+        agent,
         budgets,
         connections,
         grants,
@@ -2934,7 +2913,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             clearInterval(revocations);
             clearInterval(retention);
             clearInterval(samlMetadata);
-            await turns.stopAll();
+            await agent.stopAll();
             await search?.stop();
             await http.close();
             // the tokens end first, so what their devices held is ordered here again and let go with the rest

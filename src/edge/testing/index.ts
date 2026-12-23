@@ -2,4 +2,3 @@
 export * from './mockOidcProvider.js';
 export * from './mockSamlProvider.js';
 export * from './homeOf.js';
-export * from './mockAgentModel.js';

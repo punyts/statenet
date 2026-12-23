@@ -169,8 +169,14 @@ Postgres code.
   domains, policies, SSO, SCIM; grants, requests, share answers and permissions; connections and their calls; search,
   media, billing (Stripe), budgets and credits; datasets, live views and the editor's server; the write tokens'
   socket; the seed pages (`SeedPages`: home, sign-in, admin, the apps boards, the editor's pages) and the person
-  pages (`PersonPages`); the agent service (`AgentSessions`, `AgentTurns`, the model, web tools), which runs the
-  StateUI tools of `@punyts/statenet/stateui` in process.
+  pages (`PersonPages`); the editor's chat (`/edit/<id>/turns`, `/events`, `/stop`) and the agent's browser sessions
+  (`AgentSessions`).
+- `EdgeAgent` (`src/edge/agent/EdgeAgent.ts`, docs/design/magnetic-agent-repo.md): the port of the editor's agent.
+  The edge lends it an `AgentHost` (the budgets, the chats, each workspace's StateUI tools and kits, the org's
+  refusal, the connection facts) and calls `start`, `subscribe`, `stop` and `refusal` from its routes. A provider
+  passes the agent as `agent.make` (statenet-server passes magnetic-agent's `magneticAgent`); without one the edge
+  has none (`noAgent`) and its chat says so. The port also holds what the edge and an agent share: the context
+  toggles, the event stream's `AgentEvent`, the web modes and `withheldTools`.
 - `EdgeBackend` (`src/edge/server/backend.ts`): what the composer passes: the stores (`src/edge/stores/`: accounts,
   orgs, permissions, grants, billing, agent, connections, feedback, beta, admin, pages, apps, state,
   storage, directory), the node's storage pieces, the component library, search with its tools and procedures, and
@@ -194,8 +200,7 @@ Postgres code.
 - local TLS for development (`localTls`) and the route reports (`routeOf`, the categories `statenet.edge.http`,
   `.signin`, `.agent`, `.pages`, `.statenet`, `.billing`, `.scim`).
 
-`@punyts/statenet/edge/testing` holds stand-ins for tests: `startMockOidcProvider`, `startMockSamlProvider` and
-`MockAgentModel`.
+`@punyts/statenet/edge/testing` holds stand-ins for tests: `startMockOidcProvider` and `startMockSamlProvider`.
 
 The brand texts (`src/edge/http/text.ts`), the inviter's name in org mail and the logo are still Magnetic's; they
 become the system owner's settings later (docs/design/statenet-seed.md, "Proposed, not yet decided").
