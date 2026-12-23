@@ -108,11 +108,6 @@ export interface EdgeBackend {
     /** Work no two servers on the same storage do at once, by key */
     readonly exclusive: Exclusive;
     readonly owners: OwnerStore;
-    /**
-     * Copies what an earlier storage kept into the edge's records, once, before the server's orgs are made and before it
-     * serves (docs/design/edge-state.md, Decisions); absent when there is nothing to copy
-     */
-    readonly carryOver?: (records: EdgeRecords) => Promise<void>;
     /** What the edge's records need of the database: stored edge state, lookups and the owner registry */
     readonly records: EdgeRecordStorage;
     readonly node: EdgeNodeBackend;

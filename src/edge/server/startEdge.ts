@@ -950,11 +950,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             }
         }
     });
-    // What an earlier storage kept, copied into the records before anything is made of them
-    if (backend.carryOver !== undefined) {
-        const carryOver = backend.carryOver;
-        await exclusive('edge-carry-over', () => carryOver(records));
-    }
     // The server's orgs, made before the pages: the company org holds Magnetic's own pages (docs/design/magnetic-orgs-and-invites.md)
     const serverOrgs = options.serverOrgs === undefined || options.serverOrgs.length === 0 ? [] : await exclusive('server-orgs', () => ensureServerOrgs({ orgs, policies, report: (message, fields) => options.report.info(message, fields) }, options.serverOrgs ?? [], (org) => settings.current.companyOrgName ?? org.slug));
     const pagesWorkspaceId = serverOrgs.find((org) => org.pages === true)?.workspaceId ?? PAGES_WORKSPACE_ID;
