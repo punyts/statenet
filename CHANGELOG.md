@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **The edge backend's carry-over is removed.** `EdgeBackend` no longer has the optional `carryOver`, and `startEdge`
+  no longer runs it before the server's orgs are made: the hosted database was reset after the edge state move, so no
+  database holds the old edge tables. Breaking. Test: statenet-server's route tests.
 - **A unique lookup key two owners claim at once goes to one of them.** Fix: `StateEdgeRecords.change` checked a
   unique key with `find` and then wrote, so two changes at once could both pass and the second owner's record was saved
   without its lookup row. It now claims the change's new unique keys through `EdgeRecordStorage.claim` before writing
