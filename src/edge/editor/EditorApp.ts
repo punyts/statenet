@@ -180,7 +180,7 @@ const flags = (...fields: string[]): Operation[] => fields.map((field) => ({ op:
 const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     // The app worked on and the window it is edited in: its name and workspace, a notice over everything, and whether
     // the window is narrow (below 760px) and the app blank
-    app: [...texts('appName', 'workspaceName', 'notice'), ...flags('noNotice', 'isNarrow', 'isShort', 'notShort', 'blank', 'notBlank')],
+    app: [...texts('appId', 'appName', 'workspaceName', 'notice'), ...flags('noNotice', 'isNarrow', 'isShort', 'notShort', 'blank', 'notBlank')],
     // The chat bar and the chat: the status and data lines, what the next request is about, the model, the agent's
     // activity and the person's agent use
     chat: [
@@ -243,7 +243,10 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         // The frame's size among the common sizes of the device chosen (`1280x800`), and those sizes as options
         { op: 'set', field: 'frame', type: 'string', default: '1280x800' },
         { op: 'set', field: 'frames', type: 'object', default: {} },
-        ...flags('notScreensView', 'noBoard', 'noShownIn')
+        ...flags('notScreensView', 'noBoard', 'noShownIn'),
+        // What the canvas's pages are handed (their embeddedApps' inputs) and keep here (their outputs)
+        { op: 'set', field: 'noBack', type: 'boolean', default: true },
+        ...texts('themeOpen', 'themeChosen')
     ],
     // Code mode (docs/design/magnetic-code-mode.md): Preview or Code, the part shown ("<kind>:<name>") among the app's
     // parts, Stored or Expanded, the text, the path at the cursor, the problems of the last refused write, and what the

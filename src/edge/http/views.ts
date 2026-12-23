@@ -273,13 +273,13 @@ function setView(name, led) {
     shell.showInspector(false);
     closeSide();
     says('');
+    editor.set({ noBack: !fromGraph });
     pageWrite({ noBack: !fromGraph });
     void load();
 }
 
 function load() {
     if (view === 'statenet') return loadGraph();
-    if (view === 'theme') return readTheme();
     if (view === 'components') return readComponents();
     if (view === 'logic') return loadLogic();
     if (view === 'locale') return loadLocale();
@@ -929,7 +929,8 @@ function themeEditor(node) {
         return sideShow(node.id, { title: name, ...notes(T['views.note.unused']), ...use.fields }, use.acts);
     }
     return sideShow(node.id, { title: name, ...notes(node.isDefault ? T['views.note.defaultTheme'] : T['views.kind.theme']), noEditTheme: false, noMakeDefault: Boolean(node.isDefault), noRemoveTheme: false }, {
-        editTheme: () => { openTheme = name; setView('theme', true); },
+        // Written empty first, so the same theme opened again is a change the page hears
+        editTheme: () => { editor.set({ themeOpen: '' }); editor.set({ themeOpen: name }); setView('theme', true); },
         makeDefault: () => act('default'),
         removeTheme: () => { if (confirm(fill(T['views.removeThemeConfirm'], { name }))) return act('remove'); return undefined; }
     });
@@ -1241,7 +1242,6 @@ const takeViewPages = () => PAGE_VIEWS.forEach((name) => {
         mounted: (panel, element, doc) => {
             viewPages[name] = { panel, element, canvas: doc ? keyPath(doc, 'canvas') : null };
             element.addEventListener('stateui:raised', viewHeard);
-            if (name === 'theme') element.addEventListener('stateui:change', themeChanged);
             if (name === 'components') element.addEventListener('stateui:change', componentsChanged);
             element.addEventListener('focusout', reloadLeft);
             viewArrived[name]();
@@ -1252,7 +1252,7 @@ const takeViewPages = () => PAGE_VIEWS.forEach((name) => {
         },
         disposed: () => {
             const gone = viewPages[name];
-            if (gone) { gone.element.removeEventListener('stateui:raised', viewHeard); gone.element.removeEventListener('stateui:change', themeChanged); gone.element.removeEventListener('stateui:change', componentsChanged); gone.element.removeEventListener('focusout', reloadLeft); }
+            if (gone) { gone.element.removeEventListener('stateui:raised', viewHeard); gone.element.removeEventListener('stateui:change', componentsChanged); gone.element.removeEventListener('focusout', reloadLeft); }
             if (name === 'locale') flushTranslations();
             delete viewPages[name];
             if (page && page.view === name) page = null;
@@ -1279,41 +1279,12 @@ function leavePage() {
 
 /*
  * The Theme view reads and writes through its page's own logic (magnetic's theme.mjs, docs/design/editor-all-stateui.md
- * 5a). Until the shell is StateUI (stage 6) this glue tells the page its app, the app's name and the editor's revision
- * of the app, reads it again when another writer moves that revision, and hands the revision its own writes leave, and
- * the editor's reload, back to the shell
+ * 5a), and the editor hands it the app, its name, the revision, the view shown and the theme Statenet opens (its
+ * embeddedApp's inputs); the theme it shows is kept in the editor (themeChosen, its outputs), which the Code pane opens
  */
-/** The theme the page shows, as it last said: what Statenet's card leads to and the code panel opens */
 let chosenTheme = null;
-/** The app revision the page holds, as it last said */
-let themeHeld = null;
-/** The theme Statenet's card asked the Theme view to open, until the page is told */
-let openTheme = null;
-/** Shows the Theme view: the page reads its app's themes with a new stamp, and opens the theme Statenet asked for */
-async function readTheme() {
-    if (!(await enterPage('theme')) || view !== 'theme') return;
-    const revision = shell.revision();
-    const open = openTheme;
-    openTheme = null;
-    pageWrite({ app: appId, appName: document.body.dataset.appName || '', ...(typeof revision === 'number' && { appRevision: revision }), ...(open !== null && { mapSelected: open }), stale: Date.now() }, true);
-}
-/** What the page changed: the theme chosen, the app revision its write left, a write answered */
-function themeChanged(event) {
-    const change = event.detail;
-    if (!change || typeof change.path !== 'string' || !change.path.startsWith('$.data.theme.')) return;
-    const path = change.path.slice('$.data.theme.'.length);
-    if (path === 'chosen' && typeof change.value === 'string') chosenTheme = change.value || null;
-    else if (path === 'appRevision' && typeof change.value === 'number') { themeHeld = change.value; shell.revised(change.value); }
-    else if (/^(appWrite|partWrite)\.status(\.state)?$/.test(path)) {
-        const state = change.value && typeof change.value === 'object' ? change.value.state : change.value;
-        if (state === 'ready') shell.editorChanged();
-    }
-}
-// Another writer (the inspector, the agent, another window) moved the app on: the page holds the new revision and reads again
-shell.onRevision((next) => {
-    if (view !== 'theme' || !page || page.view !== 'theme' || next === themeHeld) return;
-    themeHeld = next;
-    pageWrite({ appRevision: next, stale: Date.now() }, true);
+editor.onChange((change) => {
+    if (change.path === '$.data.canvas.themeChosen') chosenTheme = typeof change.value === 'string' && change.value !== '' ? change.value : null;
 });
 
 // ---- Components ----------------------------------------------------------------------------------------------------

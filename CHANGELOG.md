@@ -12,6 +12,13 @@
   `AgentEffort` moved. An edge given no agent refuses every turn with `NO_AGENT_MESSAGE`. `asAgent` and
   `MAGNETIC_AGENT_ID` are exported. statenet no longer depends on `@anthropic-ai/sdk`. Breaking. Test:
   `src/edge/agent/AgentSessions.test.ts` (the withheld tools); the loop's tests moved with it.
+- **The editor is handed its app when it mounts, and its pages through their inputs.** The editor page carries the
+  editor's data (`magnetic-editor-data`: the app's id, name and workspace) and writes it as changes the editor's logic
+  hears once it is ready. A page the host attaches for an `embeddedApp` takes `write` (changes its logic hears) and
+  gives `state`, what its own logic changed, so the editor hands its pages data through `inputs` and keeps theirs through
+  `outputs`. The Theme view's glue left `views.ts`: the page gets its app, name, revision, the view shown, the way back
+  and the theme Statenet opens from the editor, which keeps the theme it shows (`themeChosen`); the shell takes a
+  revision a page keeps in the editor. Test: `npm test` (src/edge); the workspace's `e2e/` editor specs.
 - **The agent's tools come as a core and archetype kits.** `kits.ts` (docs/design/mcp-archetype-kits.md) gives each
   archetype a kit: the tools of its groups (office, scene, play, drawing; none has tools yet) and its instructions, the
   archetype's guide and the pointer lines of its topics. The guide topics marked `kit` (slides, documents, the

@@ -96,6 +96,7 @@ export function shellPage(options: ShellPageOptions): string {
         '<div class="alone" id="alone"></div>',
         `<p class="hint" id="hint" role="status" hidden>${escapeHtml(t['shell.hintBefore'])} <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>-</kbd> ${escapeHtml(t['shell.hintAfter'])}</p>`,
         `<script type="application/json" id="magnetic-models">${JSON.stringify(models).replace(/</g, '\\u003c')}</script>`,
+        `<script type="application/json" id="magnetic-editor-data">${JSON.stringify(editorData(options, t)).replace(/</g, '\\u003c')}</script>`,
         textBlock(options.look.language, options.brand),
         `<script src="/assets/page/${escapeHtml(options.pageBundle)}.js"></script>`,
         '<script type="module" src="/assets/host.js"></script>',
@@ -110,6 +111,14 @@ export function shellPage(options: ShellPageOptions): string {
         '</html>',
         ''
     ].join('\n');
+}
+
+/**
+ * What the editor is handed when it mounts, by field (`EDITOR_FIELDS`), written as changes its logic hears: the app it
+ * edits, the app's name and its workspace's. Its pages get them from it (their embeddedApps' inputs)
+ */
+function editorData(options: ShellPageOptions, t: ReturnType<typeof textsOf>): Record<string, string> {
+    return { appId: options.appId, appName: options.name, workspaceName: options.workspace ?? t['shell.ownWorkspace'], themesApp: options.appId };
 }
 
 /** The board of apps of the app's workspace, with the app's tile selected: where zooming out of the editor goes */
@@ -173,6 +182,8 @@ const base = '/edit/' + encodeURIComponent(appId);
 const host = window.stateuiHost;
 const holder = document.getElementById('editor');
 const MODELS = JSON.parse(document.getElementById('magnetic-models').textContent || '[]');
+/** What the editor is handed when it mounts (shellPage's editorData), by field */
+const EDITOR_DATA = JSON.parse(document.getElementById('magnetic-editor-data').textContent || '{}');
 const OUTCOMES = { stopped: T['chat.stopped'], limit: T['chat.limit'], refused: T['chat.refused'], failed: T['chat.failed'], budget: T['chat.budget'] };
 const READY_MS = 10000;
 
@@ -377,6 +388,7 @@ async function mountEditor(which) {
             holder.removeEventListener('stateui:ready', onReady);
             clearTimeout(timer);
             ready = true;
+            panel.write(Object.entries(EDITOR_DATA).map(([name, value]) => ({ path: FIELDS[name], value })), { logic: true });
             const queued = ownWrites(OWN, pending.splice(0));
             const icons = Object.keys(pendingIcons).length > 0 ? { icons: { ...pendingIcons } } : {};
             for (const name of Object.keys(pendingIcons)) delete pendingIcons[name];
@@ -1507,6 +1519,8 @@ function showIn(change) {
  * rail close; the theme its choice names is the one the screens show, the live view's own (view({ theme }))
  */
 changeListeners.push((change) => {
+    // A page of the canvas kept a revision of its own write in the editor (its embeddedApp's outputs)
+    if (change.path === FIELDS.heldRevision && typeof change.value === 'number') revised(change.value);
     if (change.path === FIELDS.sidePanel && typeof change.value === 'string') sideChanged(change.value);
     if (change.path === FIELDS.themesShownName && typeof change.value === 'string' && change.value !== '' && host && host.view) host.view({ theme: change.value });
     // The mode the screens show, apart from the editor's: system gives them the person's mode again
@@ -1694,9 +1708,6 @@ SHORT.addEventListener('change', showWidth);
 function showAll() {
     const blank = document.body.dataset.blank === 'true' && messages.length === 0;
     ed({
-        appName: document.body.dataset.appName || '',
-        themesApp: appId,
-        workspaceName: document.body.dataset.workspaceName || T['shell.ownWorkspace'],
         size,
         frame,
         frames: Object.fromEntries(SIZES[size].map((key) => [key, { _label: key.replace('x', ' × ') }])),

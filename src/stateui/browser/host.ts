@@ -1850,7 +1850,9 @@ function appHost(live: LiveView | undefined, pages: () => SitePages | undefined,
 
 /**
  * A site page in the element an `embeddedApp` gives: a panel in the page that fills it, the reports of its nodes with an
- * `@id` handed to the `embeddedApp` as well as raised on the element, and the provider told when it is mounted and let go
+ * `@id` handed to the `embeddedApp` as well as raised on the element, and the provider told when it is mounted and let go.
+ * The `embeddedApp` writes into the page's state with `write` (changes its logic hears) and follows what the page's own
+ * logic changes with `state`
  */
 function attachPage(
     name: string,
@@ -1866,15 +1868,44 @@ function attachPage(
     element.addEventListener('stateui:raised', onRaised);
     const panel = panelOf(element, { document: app.document, ...(app.icons !== undefined && { icons: app.icons }), ...(app.keys !== undefined && { keys: app.keys }), inPage: true, fill: true }, app.title ?? name);
     site.mounted?.(name, panel, element);
+    // What the page's own logic changed, as the panel hears it: kept for `state.get`, and told to its followers
+    const heard: JsonRecord = {};
+    const followers = new Set<{ readonly root: string; readonly changed: (path: string, value: Json | undefined) => void }>();
+    const onChange = (event: Event): void => {
+        const change = (event as CustomEvent<unknown>).detail;
+        if (!isRecord(change) || typeof change['path'] !== 'string') return;
+        const path = change['path'];
+        const value = change['op'] === 'delete' || !isJson(change['value']) ? undefined : (change['value'] as Json);
+        if (value === undefined) delete heard[path];
+        else heard[path] = copy(value);
+        for (const follower of [...followers]) {
+            if (path === follower.root || path.startsWith(`${follower.root}.`)) follower.changed(path, value === undefined ? undefined : copy(value));
+        }
+    };
+    element.addEventListener('stateui:change', onChange);
     let disposed = false;
     return {
         navigate: (screen) => {
             panel.command(screen, 'navigate');
             return undefined;
         },
+        write: (writes) => {
+            if (!disposed) panel.write(writes.map(({ path, value }) => ({ path, value: copy(value as Json) })), { logic: true });
+        },
+        // A page runs in a runtime of its own: what it holds is known here as far as its changes were heard
+        state: {
+            get: (path) => (path in heard ? (copy(heard[path] as Json) as never) : undefined),
+            follow: (root, changed) => {
+                const follower = { root, changed: changed as (path: string, value: Json | undefined) => void };
+                followers.add(follower);
+                return () => followers.delete(follower);
+            }
+        },
         dispose: () => {
             if (disposed) return;
             disposed = true;
+            followers.clear();
+            element.removeEventListener('stateui:change', onChange);
             element.removeEventListener('stateui:raised', onRaised);
             panel.dispose();
             site.disposed?.(name, panel);
