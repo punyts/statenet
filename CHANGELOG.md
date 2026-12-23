@@ -1,6 +1,17 @@
 # Changelog
 
 ## Unreleased
+- **The agent's tools come as a core and archetype kits.** `kits.ts` (docs/design/mcp-archetype-kits.md) gives each
+  archetype a kit: the tools of its groups (office, scene, play, drawing; none has tools yet) and its instructions, the
+  archetype's guide and the pointer lines of its topics. The guide topics marked `kit` (slides, documents, the
+  spreadsheet, diagram-shape, 2D play and 3D topics) leave the core instructions; `ui_guide <archetype>` answers the
+  kit's instructions, and every topic stays readable. `KitSession` keeps one session's loaded kit: a successful
+  `ui_app_create` or `ui_app_configure` with `archetype`, or `ui_guide <archetype>`, loads it, the two app tools answer
+  it as `kit`, a tool of a kit not loaded fails with `kit-not-loaded`, and mode `all` lists every kit's tools from the
+  start. The edge's agent adds the kit of the app's archetype to each turn's tools and system prompt and swaps it when a
+  call sets another archetype; `GET /agent/tools` answers every kit beside the core. Breaking: `TurnWorkspace` and
+  `AgentWorkspace` need `kits`. Tests: `src/stateui/infrastructure/mcp/kits.test.ts`, stateui-mcp's
+  `test/toolSet.test.ts` and `src/infrastructure/mcp/instructions.test.ts`.
 - **The edge backend's carry-over is removed.** `EdgeBackend` no longer has the optional `carryOver`, and `startEdge`
   no longer runs it before the server's orgs are made: the hosted database was reset after the edge state move, so no
   database holds the old edge tables. Breaking. Test: statenet-server's route tests.
