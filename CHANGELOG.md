@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Code mode is out of the page.** `/assets/code.js` and `src/edge/http/code.ts` are removed, with the Code
+  pane's hearing and texts: the editor's logic lists, reads and writes the parts. The board's Code switch writes the
+  editor's `codeMode` and reads it back. Breaking. Covered by magnetic's `test/systemSeed.test.ts`.
 - **The editor's window is its own logic.** The shell no longer copies links, opens the running app, leaves for the
   board or keeps the frame, layers, model and screens' mode in `localStorage`: the editor's logic does, through browser
   effects and `navigate` with `tab`. The editor is mounted with `window`, and a panel's `leave` is now `window`

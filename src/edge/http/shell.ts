@@ -105,7 +105,6 @@ export function shellPage(options: ShellPageOptions): string {
         '<script type="module" src="/assets/shell.js"></script>',
         '<script type="module" src="/assets/inspect.js"></script>',
         '<script type="module" src="/assets/screens.js"></script>',
-        '<script type="module" src="/assets/code.js"></script>',
         '</body>',
         '</html>',
         ''

@@ -41,15 +41,6 @@ export const EDITOR_HEARING: Hearing = {
     'screenGo.press': { name: 'screenGo', from: 'row.name' },
     'category.change': { name: 'category' },
     'views.change': { name: 'view' },
-    'codePreview.press': { name: 'codeMode', send: 'preview' },
-    'codePart.change': { name: 'codePart' },
-    'codeShown.change': { name: 'codeShown' },
-    'codeFormat.press': { name: 'codeFormat' },
-    'codeReload.press': { name: 'codeReload' },
-    'codeSave.press': { name: 'codeSave' },
-    'codeEditor.save': { name: 'codeSave' },
-    'codeEditor.input': { name: 'codeInput' },
-    'codeEditor.pathChange': { name: 'codeCursor' },
     'viewMenu.change': { name: 'view' },
     'previewBack.press': { name: 'previewBack' },
     'blockLayer.change': { name: 'blockLayer' },
@@ -252,7 +243,14 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'codeParts', type: 'object', default: {} },
         { op: 'set', field: 'codeShown', type: 'string', default: 'stored' },
         { op: 'set', field: 'codeProblems', type: 'object', default: {} },
-        ...flags('codeReadonly', 'noCodeStatus')
+        ...flags('codeReadonly', 'noCodeStatus'),
+        // What Code mode holds (codeStep: the drafts, the part read or written), the event folded into it, a press of
+        // its head, its words, the revision a write answered, the part the cursor names on leaving, and the view route's
+        // list, read and write
+        ...['codeHeld', 'codeNext', 'codeEvent', 'codeWords', 'codeInspect'].map((field) => ({ op: 'set', field, type: 'any' })),
+        { op: 'set', field: 'codePress', type: 'string', default: '' },
+        { op: 'set', field: 'codeRevision', type: 'number', default: 0 },
+        ...['codeList', 'codeRead', 'codeWrite'].map((field) => ({ op: 'set', field, type: 'object', default: {} }))
     ],
     // The rail: the pointer tool, the layers on the screen tiles, and how its buttons look: solid while on, ghost while
     // off, the accent while on, the ink while off (the page writes the looks with the tool, the layers and the panels)

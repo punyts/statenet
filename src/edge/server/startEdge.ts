@@ -43,7 +43,6 @@ import { HOME_MODELS, HOME_PAGE, homeData, isTabKey, keepTab, keptTab } from '..
 import { fill, textsOf } from '../http/text.js';
 import { INSPECT_JS } from '../http/inspect.js';
 import { SCREENS_JS } from '../http/screens.js';
-import { CODE_JS } from '../http/code.js';
 import type { Mailer } from '../mail/Mailer.js';
 import { connectionFacts, paramsOf } from '../connections/facts.js';
 import type { GuardOptions } from '../connections/guard.js';
@@ -2069,10 +2068,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         }
         if (method === 'GET' && path === '/assets/screens.js') {
             sendAsset(response, 'text/javascript', SCREENS_JS);
-            return true;
-        }
-        if (method === 'GET' && path === '/assets/code.js') {
-            sendAsset(response, 'text/javascript', CODE_JS);
             return true;
         }
         if (method === 'GET' && path === '/assets/reads.js') {

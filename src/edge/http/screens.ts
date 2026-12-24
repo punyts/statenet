@@ -314,7 +314,7 @@ function tiles() {
             noHead: names,
             // Preview and Code are the live card's: Code shows the part this screen is
             noCode: !live || names,
-            mode: live && window.magneticCode && window.magneticCode.mode() === 'code' ? 'code' : 'preview',
+            mode: live && editor && editor.state.codeMode === 'code' ? 'code' : 'preview',
             noMore: !names,
             noClose: !(names && selected === screen.name),
             moreLabel: fill(T['screens.more'], { name: screen.title }),
@@ -832,12 +832,10 @@ async function onBoard(name, payload) {
     switch (name) {
         case 'press': { const screen = screenOf(payload); if (screen) press(screen); return; }
         case 'menu': { const screen = screenOf(payload); if (screen) openMenu(screen); return; }
-        // the live card's Preview and Code: Code opens the part this screen is (code.js)
+        // the live card's Preview and Code: the editor's Code mode (its CODE_LOGIC) opens the part this screen is
         case 'codeMode': {
-            const code = window.magneticCode;
             const value = valueOf(payload);
-            if (code && value === 'code' && code.mode() !== 'code') await code.enter();
-            else if (code && value === 'preview' && code.mode() !== 'preview') code.leave();
+            if (editor && (value === 'code' || value === 'preview')) editor.set({ codeMode: value });
             draw();
             return;
         }
@@ -1036,6 +1034,8 @@ if (shell && editor && host) {
     });
     shell.onZoomIn(zoomPick);
     shell.address.onChange((address) => addressMoved(address));
+    // Code mode entered or left in the editor (its Preview button too): the live card's switch shows it
+    if (editor) editor.onChange((change) => { if (change.path === '$.data.code.codeMode') draw(); });
     // A new document: the list again. A screen just added or renamed was chosen before the live app had the document
     // that holds it, so the app could not go there and stayed where it was: it is sent there now
     new MutationObserver(() => {

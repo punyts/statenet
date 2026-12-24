@@ -1363,8 +1363,6 @@ document.addEventListener('keydown', (event) => {
         const held = selected && (selected.path === path || selected.path.startsWith(path + '.'));
         if ((await writeNodes([{ op: 'remove', path }])) && held) unselect();
     };
-    /** The state path of the part selected, or null: the Code pane opens it (/assets/code.js) */
-    shell.selectedPath = () => (selected ? selected.path : null);
     /** A + of the Layout layer: the library opens aimed at the container, and the component pressed goes at its end */
     shell.placeInto = (path, key, layout, accepts) => aimAt(path, key, layout, accepts);
     // The editor writes again what it shows each time it (re)loads
