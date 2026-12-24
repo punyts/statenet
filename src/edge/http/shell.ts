@@ -153,20 +153,6 @@ body.view.shell[data-status]::after { top: 0.9rem; right: auto; left: 50%; trans
 body.shell.editing .hint { display: none; }
 ${ZOOM_CSS}`;
 
-/**
- * `/assets/layers.css`: the zones of a block (`/assets/inspect.js`) and the views' layers over
- * the board. They are drawn in the board page's own element, inside its embeddedApp's shadow root, where the page's
- * sheets do not reach: the shell links this sheet there (`magneticShell.boardLayer`). The colours are the page's custom
- * properties, which the shadow root inherits
- */
-export const LAYERS_CSS = `/* A block's zones on the board (inspect.js): the whole board, or the gaps between the screens' cards; each takes a press */
-.zone-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-.zone-layer[hidden] { display: none; }
-.zone-layer .zone { position: absolute; box-sizing: border-box; pointer-events: auto; cursor: copy; border: 2px dashed color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--accent) 6%, transparent); }
-.zone-layer .zone:hover { border-style: solid; background: color-mix(in srgb, var(--accent) 16%, transparent); }
-.zone-layer .zone.whole .tag { left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 4px 12px; font-size: 14px; }
-.zone-layer .zone .tag { position: absolute; left: 8px; top: 8px; padding: 1px 6px; border-radius: 4px; background: var(--accent); color: var(--paper); font: 12px system-ui, sans-serif; white-space: nowrap; }
-`;
 
 /**
  * `/assets/shell.js`, after the host script: mounts the editor and drives it (the chat, Share, the choices, the tools,
@@ -199,7 +185,6 @@ const PLACED_PAGES = {
     [${JSON.stringify(LOGIC_APP)}]: { url: '/assets/logic.json', title: T['shell.view.logic'] },
     [${JSON.stringify(LOCALE_APP)}]: { url: '/assets/locale.json', title: T['shell.view.locale'] }
 };
-const BOARD_PAGE = ${JSON.stringify(SCREENS_APP)};
 /** The documents of the placed pages, by name, as last opened: a script finds its nodes in it */
 const placedDocuments = {};
 /** The placed pages mounted now, by name: { panel, element } */
@@ -219,7 +204,6 @@ host.pages({
     },
     mounted(name, panel, element) {
         placed[name] = { panel, element };
-        if (name === BOARD_PAGE) holdLayers();
         if (placedScripts[name]) placedScripts[name].mounted(panel, element, placedDocuments[name]);
     },
     // An editor mounted again may mount the page again before the old one is let go: only the page mounted now counts
@@ -230,26 +214,6 @@ host.pages({
     }
 });
 
-/*
- * The layers drawn over the board (the inspector's, the views'): in the board page's own element, after its panel, so
- * they lie over its canvas and under the editor's panels. The element is in its embeddedApp's shadow root, where the
- * page's sheets do not reach: layers.css is linked there. A board mounted again takes the layers again
- */
-const boardLayers = [];
-function holdLayers() {
-    const board = placed[BOARD_PAGE];
-    if (!board) return;
-    const root = board.element.getRootNode();
-    if (root instanceof ShadowRoot && !root.querySelector('link[data-layers]')) {
-        const link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = '/assets/layers.css';
-        link.dataset.layers = '';
-        root.prepend(link);
-    }
-    board.element.style.position = 'relative';
-    for (const layer of boardLayers) if (layer.parentNode !== board.element) board.element.append(layer);
-}
 
 // The editor: a StateUI app the page drives through its data and hears through the ids of its nodes
 let panel = null;
@@ -679,6 +643,11 @@ changeListeners.push((change) => {
         if (asked && typeof asked.kind === 'string' && asked.kind !== '' && asked.at !== zoomAt) { zoomAt = asked.at; zoom(asked.kind); }
         return;
     }
+    // The icons the Blocks' cards name that the core set lacks (BLOCKS_LOGIC): the runtime's icons, which logic does not write
+    if (change.path === FIELDS.blocksIcons) {
+        if (change.value && typeof change.value === 'object' && Object.keys(change.value).length > 0) write([{ path: FIELDS.blocksIcons, value: change.value }], change.value);
+        return;
+    }
     if (change.path === FIELDS.toolNow) {
         if (typeof change.value === 'string' && change.value !== tool) { tool = change.value; for (const listener of toolListeners) listener(tool); }
         return;
@@ -1074,17 +1043,6 @@ const magneticShell = {
         placedScripts[name] = script;
         if (placed[name]) script.mounted(placed[name].panel, placed[name].element, placedDocuments[name]);
     },
-    /** Draws a layer over the board, now and whenever the board is mounted again (inspect.js, the views) */
-    boardLayer(node) {
-        boardLayers.push(node);
-        holdLayers();
-    },
-    /** Where the board's element is in the window, which the layers in it are placed from: { left, top } */
-    boardOrigin() {
-        const board = placed[BOARD_PAGE];
-        const box = board ? board.element.getBoundingClientRect() : null;
-        return box ? { left: box.left, top: box.top } : { left: 0, top: 0 };
-    },
     tool: () => tool,
     setTool,
     onTool: (listener) => toolListeners.push(listener),
@@ -1146,7 +1104,6 @@ const magneticShell = {
     /** Sends a request to the agent as if typed in the chat bar: the Blocks modal asks for a library screen or module */
     request: (text) => sendRequest(text),
     /** Shows or hides the Blocks modal */
-    showBlocks: (open) => ed({ libraryOpen: open }),
     revised,
     readRevision,
     onRevision: (listener) => revisionListeners.push(listener),

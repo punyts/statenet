@@ -1,7 +1,4 @@
 import { SCRIPT_TEXTS } from './text.js';
-import { LIBRARY_RANK_JS } from './libraryRank.js';
-import { MAX_NODE_OPERATIONS } from '../inspector/constants.js';
-import { HISTORY_JS } from './history.js';
 
 /**
  * `/assets/inspect.js`: the editor's inspector, after `/assets/host.js` and `/assets/shell.js`.
@@ -12,13 +9,11 @@ import { HISTORY_JS } from './history.js';
  * editor's data (its records, such as `$.data.inspector`, and the lists `components` and `partData`, the selected part's
  * links to state that the Data tab shows), fills its `propertyFields` panel with
  * a field per property, and acts on what it hears from the editor. The board draws the selection, the hover and where a
- * part lands over the live app (`magneticScreens.placing`: its card's inspect drawing
- * over the live app's boxes and drop zones, docs/design/editor-all-stateui.md 4d).
+ * part lands over the live app.
  * What a person changes of the selected part is the editor's logic too (`INSPECT_WRITES_LOGIC`, 6j): its writes go
  * through the editor's write effects one at a time, each with its Undo step, and say a refusal in the person's words;
- * this script draws each node write in the live app before the server answers. Placing a part still writes from here
- * (`magneticShell.send`, the editor's write effects) until 6k. The app follows through its sync, as it does for the
- * agent.
+ * this script draws each node write in the live app before the server answers, the Blocks' placing writes
+ * (`BLOCKS_LOGIC`, 6k) included. The app follows through its sync, as it does for the agent.
  *
  * - Select (S): hover outlines a node, a click selects it; the breadcrumb selects a parent; Escape lets go.
  * - Properties: first the part's State (its component's `state` properties as the live app holds them, followed while
@@ -64,62 +59,19 @@ import { HISTORY_JS } from './history.js';
  *   revision; once the field is left, it shows the part (the property inspector, stateui-components). A conflict on
  *   the field's own write, or its refusal, shows the app's value at once: the inspector's `drop` command lets go of
  *   what was typed, and the part is read and drawn again even when it reads as before.
- * - The library (a panel of the editor beside the rail): drag a component onto the app, or press it and then click
- *   where it goes. Its Layout category starts with the layouts (row, column, grid, adhoc), each dropped as an empty
- *   bordered panel with that layout that takes all of its container (grow 1 in a row or a column, the whole area of an
- *   adhoc layout, the cell of a grid), a section that takes components and more layouts in turn. Placing, the live
- *   app's `embeddedApp` tiles every container of the screen with drop zones (`drop`, `dropZones`): between the
- *   children of a column or row, the halves of each child of a grid, all of an `adhoc` layout (at the point, in
- *   pixels), never the app node, whose children are the screens. The board draws them over the live card, the one under
- *   the pointer with its container and line, and every section dashed with its name and layout; a press on a zone, or
- *   a library card's drag let go on one, places it there (`shell.dropInto`), and a drag let go anywhere else (or
- *   Escape) is cancelled. Move places the selected part again the same way; Alt+Arrow moves it before or after its
- *   sibling.
+ * - The Blocks modal and placing a block or a component are the editor's logic (`BLOCKS_LOGIC`, 6k).
  * - State: `$.data` as a tree, what shows, reads and writes each path (a part whose component writes a property linked
  *   to it, such as a field's value, and the logic units), and the changes as they happen.
  */
-export const INSPECT_JS = String.raw`${SCRIPT_TEXTS}${LIBRARY_RANK_JS}${HISTORY_JS}
+export const INSPECT_JS = String.raw`${SCRIPT_TEXTS}
 const appId = document.body.dataset.appId;
 const base = '/edit/' + encodeURIComponent(appId);
 const shell = window.magneticShell;
 const host = window.stateuiHost;
-// The zones of a block over the board, in the board's own pixels: each takes the press that places the block there
-const zoneLayer = document.createElement('div');
-zoneLayer.className = 'zone-layer';
-zoneLayer.hidden = true;
-if (shell) shell.boardLayer(zoneLayer);
-/** The live app on the board: its element and screen, or null while none is on it */
-function liveApp() { return window.magneticScreens ? window.magneticScreens.liveApp() : null; }
 const editor = shell ? shell.editor : null;
-const TEXT_SAVE_MS = 600;
 /** How long the selected part's links wait after a change of state before they are shown again */
 const PART_DATA_MS = 150;
 
-let placing = null;
-/** Bumped by each start and stop of placing, so a late read for an earlier one is dropped */
-let placingRun = 0;
-/**
- * While a block other than a component is placed, its zones on the board, outside the live app: the whole board for a
- * theme, a logic module or a dataset the screen has no part for, the gaps between the screens' cards for a screen
- */
-let zones = null;
-/** A name logic, links and on targets find a part by */
-const NAME = /^[A-Za-z_][A-Za-z0-9_-]*$/;
-let library = [];
-/** stateui-app's layouts, by type: each with its settings and the placement fields of a child */
-let layouts = {};
-/** The key of a select's "not set" choice */
-const UNSET = '_unset';
-let search = '';
-let category = 'all';
-/** The Blocks modal's layer shown: components, or the library's screens, themes, data or logic */
-let blockLayer = 'components';
-/** The library's blocks of each layer, read once when the layer is first shown (GET views/blocks) */
-const blocksOf = {};
-/** The path data of the icons the cards show, by name, which the core set lacks: sent with the cards that name them */
-const blockIcons = {};
-/** The component categories, in the library's order (GET /components) */
-let categories = [];
 /** The app's state and what uses each path, read when the Data tab opens and kept up with each change of state */
 let stateInfo = null;
 let partDataTimer = null;
@@ -128,22 +80,9 @@ function says(message) {
     editor.set({ inspectorStatus: message || '' });
 }
 
-/** Shows a tab of the editor's sidebar, also when it shows it already */
-function showTab(name) {
-    editor.set({ tab: '' });
-    editor.set({ tab: name });
-}
-
 function lastKey(path) { return path.slice(path.lastIndexOf('.') + 1); }
-function parentOf(path) { const match = /^(.*)\.children\.[^.]+$/.exec(path); return match ? match[1] : null; }
 function clip(text, size) { return text.length > size ? text.slice(0, size - 1) + '…' : text; }
 function preview(value) { return clip(value === undefined ? T['inspect.nothing'] : JSON.stringify(value), 48); }
-function labelFor(name) {
-    const words = name.replace(/^_/, '').replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase();
-    return words.charAt(0).toUpperCase() + words.slice(1);
-}
-function nodeLabel(node) { return node.component + ' · ' + lastKey(node.path); }
-
 // What the page reads of its app (/assets/reads.js): without it, each read says it failed
 const reads = window.magneticReads;
 if (reads && document.body.classList.contains('editing')) reads.prepare();
@@ -157,362 +96,6 @@ async function readHeld(what, ...args) {
     return answer;
 }
 
-async function getJson(path) {
-    const response = await fetch(base + path);
-    const body = await response.json().catch(() => ({}));
-    if (!response.ok) throw Object.assign(new Error(body.message || T['inspect.requestFailed']), { status: response.status });
-    return body;
-}
-
-/** The most operations one node write holds (the tool's limit): a rename that needs more is not sent */
-const MAX_NODE_OPERATIONS = ${MAX_NODE_OPERATIONS};
-
-
-/**
- * One checked write of nodes, after the page's writes before it (the inspector's, the Screens panel's, a view's): each
- * goes at the revision the page holds then, which the answer moves on. way is how a setting write is taken back,
- * { what, operations } (the node write back) or { what, back } (the writes back, history.ts), and makes it the next
- * Undo of the write effects' history; a write without one empties Undo and Redo. drawn hears the node paths the write's adds made once it is drawn in
- * the live app, before the server answers (a drop selects its node then)
- */
-function writeNodes(operations, way, drawn) {
-    const undo = way ? undoOf(appId, way.what, way.back || [{ operations: way.operations }]) : undefined;
-    return sendNodes(operations, undo, drawn);
-}
-
-/** What a refusal says in the person's words, by its code; any other shows the tool's message */
-function refusalText(error, operations) {
-    if (error && error.code === 'SUI-NODE-ID-TWICE') {
-        const named = operations.find((operation) => operation.op === 'set' && /\.@id$/.test(operation.path));
-        if (named) return fill(T['inspect.nameTaken'], { name: named.value });
-    }
-    if (error && (error.code === 'SUI-ROUTE-SCREEN' || error.code === 'SUI-ROUTE-PARAMS')) {
-        // The write's own navigate or screen (a link's params are refused beside its screen), or one elsewhere in the
-        // app, which is named by its path
-        const at = typeof error.statePath === 'string' ? error.statePath : '';
-        const own = operations.some((operation) => at === operation.path || at.startsWith(operation.path + '.') || at === operation.path.replace(/\.screen$/, '.params'));
-        if (!own) return fill(T['inspect.refused.elsewhere'], { path: at });
-        return T[error.code === 'SUI-ROUTE-SCREEN' ? 'inspect.refused.screen' : 'inspect.refused.params'];
-    }
-    if (error && error.code === 'SUI-LINK-MISSING' && operations.some((operation) => /\.<-[^.]+$/.test(operation.path))) return T['inspect.refused.link'];
-    if (error && error.code === 'SUI-ON-LINKED') return T['inspect.refused.onLinked'];
-    return error && error.message;
-}
-
-/**
- * Sends one node write. The live app draws it at once (reads.draw), before the server answers; the server's document
- * confirms it, and a write refused or not sent shows the server's again
- */
-async function sendNodes(operations, undo, heard) {
-    says(T['inspect.saving']);
-    let drawn = false;
-    let response;
-    try {
-        const added = reads ? reads.draw(operations) : undefined;
-        drawn = Boolean(added);
-        if (drawn) feedLive();
-        if (added && heard) heard(added);
-        response = await shell.send('nodes', { operations, ...(undo ? { undo } : {}) });
-    } catch (error) {
-        if (drawn) { reads.undraw(); feedLive(); }
-        throw error;
-    }
-    const body = await response.json().catch(() => ({}));
-    if (!response.ok && drawn) { reads.undraw(); feedLive(); }
-    if (response.status === 409) {
-        // The app changed elsewhere: what is shown is read again, the field written included (what was typed was not
-        // written); the write effects empty Undo and Redo
-        dropTyped();
-        await reread(true, true, true);
-        says(T['views.changedElsewhere']);
-        return undefined;
-    }
-    if (!response.ok) {
-        const first = Array.isArray(body.errors) ? body.errors.find((error) => error.severity !== 'warning') || body.errors[0] : undefined;
-        says(refusalText(first, operations) || body.message || T['inspect.changeRefused'], true);
-        // What the part holds is read again and shown, the field refused included
-        dropTyped();
-        await reread(true, true, true);
-        return undefined;
-    }
-    shell.revised(body.revision);
-    says(T['inspect.saved']);
-    shell.editorChanged();
-    shell.appChanged();
-    setTimeout(() => { if (editor.state.inspectorStatus === T['inspect.saved']) says(''); }, 1500);
-    return body;
-}
-
-function rectStyle(element, rect) {
-    element.style.left = rect.x + 'px';
-    element.style.top = rect.y + 'px';
-    element.style.width = rect.width + 'px';
-    element.style.height = rect.height + 'px';
-}
-
-/** The line over the board while a component is being placed (the stage's placing); none hides it */
-function placingLine(message) {
-    editor.set(message ? { placingHint: message, notPlacing: false } : { notPlacing: true });
-}
-
-/** What the line says while a block is placed, by what it is */
-function placingMessage(what) {
-    if (what.block) {
-        const key = { data: 'inspect.placeData', themes: 'inspect.placeTheme', logic: 'inspect.placeLogic', screens: 'inspect.placeScreen' }[what.layer];
-        return fill(T[key], { title: what.label });
-    }
-    if (what.move) return fill(T['inspect.placeMove'], { part: what.label });
-    return what.component ? fill(T['inspect.placeComponent'], { component: what.label || what.component }) : T['inspect.placeDrop'];
-}
-
-/**
- * Starts placing what was chosen, with its zones: a component or a moved part goes in a layout section of the screen
- * (the live app's drop zones, drawn by the board: magneticScreens.placing), a dataset on a part that shows records (or
- * the board, when the screen shows none), a theme or a logic module on the board, a screen in a gap between the
- * screens' cards
- */
-function startPlacing(what) {
-    // A block goes back to the tool it was picked with; a component placed is selected
-    placing = what.block ? { ...what, tool: shell.tool() } : what;
-    placingRun += 1;
-    zones = null;
-    shell.setTool('place');
-    const message = placingMessage(what);
-    says(message);
-    placingLine(message);
-    if (!what.block) placeOnApp({ kind: 'part', ...(what.move ? { move: what.move } : {}) });
-    else if (what.layer === 'data') void placeRecords();
-    else showZones(what.layer === 'screens' ? 'gaps' : 'board');
-}
-
-/** The live card shows the drop zones of what is placed; null hides them */
-function placeOnApp(what) {
-    if (window.magneticScreens && window.magneticScreens.placing) window.magneticScreens.placing(what);
-}
-
-/** A dataset goes on the parts of the screen shown that show records; a screen with none takes it on the board */
-async function placeRecords() {
-    const run = placingRun;
-    const live = liveApp();
-    let records = [];
-    try {
-        const info = live && live.screen ? await reads.screen(live.screen) : null;
-        records = info && Array.isArray(info.records) ? info.records : [];
-    } catch { records = []; }
-    if (run !== placingRun) return;
-    if (records.length > 0) { placeOnApp({ kind: 'records' }); return; }
-    const message = fill(T['inspect.placeDataApp'], { title: placing.label });
-    says(message);
-    placingLine(message);
-    showZones('board');
-}
-
-/**
- * Shows the zones of a block on the board: board, one over all of it (the app); gaps, one before the first screen's
- * card and one after each card, in the room between them. They follow the board while it pans and zooms
- */
-function showZones(kind) {
-    const mine = { kind, drawn: '' };
-    zones = mine;
-    zoneLayer.hidden = false;
-    requestAnimationFrame(() => followZones(mine));
-}
-function clearZones() {
-    zones = null;
-    zoneLayer.replaceChildren();
-    zoneLayer.hidden = true;
-}
-/** The zones where they are now, in the board's pixels: each its rect, its tag and what dropping there means */
-function zonesNow() {
-    const whole = (label, at) => [{ rect: { x: 12, y: 12, width: zoneLayer.clientWidth - 24, height: zoneLayer.clientHeight - 24 }, label, at, whole: true }];
-    if (zones.kind === 'board') return whole(T['inspect.zoneApp'], {});
-    const origin = zoneLayer.getBoundingClientRect();
-    const cards = (window.magneticScreens ? window.magneticScreens.cards() : []).map((card) => ({ name: card.name, box: card.element.getBoundingClientRect(), zoom: card.element.getBoundingClientRect().width / (card.element.offsetWidth || 1) || 1 }));
-    if (cards.length === 0) return whole(T['inspect.zoneFirst'], { first: true });
-    // The room between two cards is 160 of the screens' pixels; a zone takes the middle of it
-    const room = (card) => 160 * card.zoom;
-    const zone = (card, left, label, at) => ({ rect: { x: left - origin.left, y: card.box.top - origin.top, width: room(card) * 0.6, height: card.box.height }, label, at });
-    const first = cards.reduce((a, b) => (b.box.top < a.box.top - 1 || (Math.abs(b.box.top - a.box.top) <= 1 && b.box.left < a.box.left) ? b : a));
-    return [
-        zone(first, first.box.left - room(first) * 0.8, T['inspect.zoneFirst'], { first: true }),
-        ...cards.map((card) => zone(card, card.box.right + room(card) * 0.2, fill(T['inspect.zoneAfter'], { screen: card.name }), { after: card.name }))
-    ];
-}
-/** Keeps the zones on the board; ends once they are no longer the ones shown */
-function followZones(mine) {
-    if (zones !== mine) return;
-    const now = zonesNow();
-    const signature = JSON.stringify(now.map((each) => [Math.round(each.rect.x), Math.round(each.rect.y), Math.round(each.rect.width), Math.round(each.rect.height), each.label]));
-    if (signature !== zones.drawn) {
-        zones.drawn = signature;
-        zoneLayer.replaceChildren(...now.map((each) => {
-            const box = document.createElement('div');
-            box.className = each.whole ? 'zone whole' : 'zone';
-            rectStyle(box, each.rect);
-            const tag = document.createElement('span');
-            tag.className = 'tag';
-            tag.textContent = each.label;
-            box.append(tag);
-            box.addEventListener('click', (event) => { event.stopPropagation(); void commitBlock(each.at); });
-            return box;
-        }));
-    }
-    requestAnimationFrame(() => followZones(mine));
-}
-
-/**
- * The container a + of the Layout layer aimed the library at (shell.placeInto): the next component pressed in the
- * library is added at its end. A drag from the library, Cancel and Escape let go of it
- */
-let aimed = null;
-function aimAt(path, key, layout, accepts) {
-    if (placing) stopPlacing();
-    aimed = { path, key, layout, accepts: Array.isArray(accepts) ? accepts : null };
-    if (blockLayer !== 'components') void showLayer('components');
-    else showLibrary();
-    shell.showBlocks(true);
-    const message = fill(T['inspect.placeInto'], { part: key });
-    says(message);
-    placingLine(message);
-}
-function letGoOfAim(message) {
-    if (!aimed) return false;
-    aimed = null;
-    placingLine(null);
-    showLibrary();
-    if (message !== undefined) says(message);
-    return true;
-}
-/** Adds a component pressed in the library at the end of the container aimed at, as a drop there would, and selects it */
-async function addInto(target, name) {
-    const what = libraryPick(name, false);
-    const value = what.value ? JSON.parse(JSON.stringify(what.value)) : { component: what.component };
-    if (what.value && (target.layout === 'row' || target.layout === 'column')) value.placement = { grow: 1 };
-    else if (what.value && target.layout === 'adhoc') value.placement = { x: '0px', y: '0px', width: '100%', height: '100%' };
-    else if (target.layout === 'adhoc') value.placement = { x: '0px', y: '0px' };
-    let chosen = false;
-    const result = await writeNodes([{ op: 'add', path: target.path, value }], undefined, (added) => {
-        if (typeof added[0] !== 'string') return;
-        chosen = true;
-        requestAnimationFrame(() => select(added[0], true));
-    });
-    const key = result && !chosen ? addedKey(result) : null;
-    if (key) setTimeout(() => select(target.path + '.children.' + key), 300);
-}
-
-function stopPlacing(message) {
-    const back = placing && placing.block && placing.tool !== 'place' ? placing.tool : 'select';
-    placing = null;
-    placingRun += 1;
-    placeOnApp(null);
-    placingLine(null);
-    clearZones();
-    if (shell.tool() === 'place') shell.setTool(back);
-    if (message !== undefined) says(message);
-}
-
-function addedKey(result) {
-    const added = Array.isArray(result.added) ? result.added[0] : result.added;
-    if (typeof added === 'string') return lastKey(added);
-    if (added && typeof added.key === 'string') return added.key;
-    if (added && typeof added.path === 'string') return lastKey(added.path);
-    return null;
-}
-
-/**
- * A drop zone of the live card pressed, or a drag let go on it (the board hears it: shell.dropInto): the zone says the
- * container (target), its layout (flow) and where the part goes (before or after a child, the point in an adhoc
- * layout), or for records the part that shows them
- */
-async function commitDrop(where) {
-    const what = placing;
-    if (!what) return;
-    if (what.block) {
-        if (what.layer === 'data' && where.part) await commitBlock({ part: where.part });
-        return;
-    }
-    const position = where.before ? { before: where.before } : where.after ? { after: where.after } : {};
-    const kind = where.flow;
-    const at = where.at && typeof where.at.x === 'number' ? where.at : null;
-    const x = at ? Math.max(0, Math.round(at.x - (where.innerX || 0))) : 0;
-    const y = at ? Math.max(0, Math.round(at.y - (where.innerY || 0))) : 0;
-    stopPlacing();
-    if (what.component) {
-        const value = what.value ? JSON.parse(JSON.stringify(what.value)) : { component: what.component };
-        // A layout takes all of its container: the space left in a row or a column, the whole area of an adhoc layout;
-        // a grid's cell stretches it already. A component lands at its own size, at the point in an adhoc layout
-        const preset = what.value && !what.asset;
-        if (preset && (kind === 'row' || kind === 'column')) value.placement = { grow: 1 };
-        else if (preset && kind === 'adhoc') value.placement = { x: '0px', y: '0px', width: '100%', height: '100%' };
-        else if (kind === 'adhoc') value.placement = { x: x + 'px', y: y + 'px' };
-        // The page names the new node, so Undo can take it away again
-        const key = await freeKey(where.target, what.component);
-        const way = key ? { what: fill(T['inspect.undoPlace'], { part: what.label || what.component }), operations: [{ op: 'remove', path: where.target + '.children.' + key }] } : undefined;
-        // The new node is selected once it is drawn; when it could not be drawn, once the server answers
-        let chosen = false;
-        const result = await writeNodes([{ op: 'add', path: where.target, value, ...(key ? { key } : {}), ...position }], way, (added) => {
-            if (typeof added[0] !== 'string') return;
-            chosen = true;
-            requestAnimationFrame(() => select(added[0], true));
-        });
-        const added = result && !chosen ? addedKey(result) : null;
-        if (added) setTimeout(() => select(where.target + '.children.' + added), 300);
-        return;
-    }
-    const key = lastKey(what.move);
-    const moved = where.target + '.children.' + key;
-    const operations = [{ op: 'move', path: what.move, to: where.target + '.children', ...position }];
-    if (kind === 'adhoc') operations.push({ op: 'merge', path: moved, value: { placement: { x: x + 'px', y: y + 'px' } } });
-    const back = await moveBack(what.move, moved, kind === 'adhoc');
-    const way = back ? { what: fill(T['inspect.undoMove'], { part: what.label || key }), operations: back } : undefined;
-    if (await writeNodes(operations, way)) setTimeout(() => select(moved), 300);
-}
-
-/** A child key of the container not taken yet, from the component's name: the name of a part the page adds */
-async function freeKey(container, component) {
-    const answer = await host.inspect({ paths: [container] });
-    const node = answer && answer.nodes[0];
-    if (!node) return null;
-    const taken = new Set(node.children.map((child) => lastKey(child.path)));
-    const base = String(component).replace(/[^A-Za-z0-9]/g, '') || 'part';
-    if (!taken.has(base)) return base;
-    for (let n = 2; ; n++) if (!taken.has(base + n)) return base + n;
-}
-
-/**
- * The node writes that take a move back: the part goes back into its old container before the sibling it was before
- * (last when it was last), with the placement it had there when the move set one
- */
-async function moveBack(from, moved, placed) {
-    const parent = parentOf(from);
-    if (parent === null) return null;
-    const answer = await host.inspect({ paths: [parent, from] });
-    const container = answer && answer.nodes[0];
-    if (!container) return null;
-    const keys = container.children.map((child) => lastKey(child.path));
-    const at = keys.indexOf(lastKey(from));
-    if (at < 0) return null;
-    const next = keys[at + 1];
-    const back = [{ op: 'move', path: moved, to: parent + '.children', ...(next ? { before: next } : {}) }];
-    if (placed) {
-        const node = answer.nodes[1];
-        const placement = node && node.settings && node.settings.placement;
-        back.push(placement ? { op: 'set', path: from + '.placement', value: placement } : { op: 'remove', path: from + '.placement' });
-    }
-    return back;
-}
-shell.dropInto = (zone) => void commitDrop(zone);
-
-/**
- * A drag from the library let go: on a drop zone the board hears the drop first and places it (shell.dropInto); let go
- * anywhere else, or cancelled, the drag ends and nothing is placed
- */
-function dragEnded() {
-    if (!placing || !placing.dragged) return;
-    const was = placing;
-    setTimeout(() => { if (placing === was) stopPlacing(T['inspect.cancelled']); }, 120);
-}
-
 // The Select tool opens the inspector. Closing it, or going back to using the app, lets the selection go too: nothing
 // stays outlined in an app you are using. Panning with the hand keeps both, to move around what you inspect
 function closeInspector() {
@@ -521,7 +104,6 @@ function closeInspector() {
 }
 
 shell.onTool((tool) => {
-    if (tool !== 'place' && placing) { placing = null; placingRun += 1; placeOnApp(null); placingLine(null); clearZones(); }
     if (tool === 'select') shell.showInspector(true);
     if (tool === 'use') closeInspector();
 });
@@ -597,166 +179,6 @@ function valueOf(payload) {
         if ('selected' in payload) return payload.selected;
     }
     return payload;
-}
-
-/**
- * The layouts the library offers beside the components, first in its Layout category: each an empty panel with that
- * layout, a section to drop components or more layouts into. A region is left out: its children need a region each,
- * so nothing can be dropped into one
- */
-const LAYOUT_PRESETS = {
-    row: { type: 'row', gap: 'md', align: 'center' },
-    column: { type: 'column', gap: 'md' },
-    grid: { type: 'grid', cols: 2, gap: 'md' },
-    adhoc: { type: 'adhoc' }
-};
-/** The icon of each layout's card (the server sends their path data with the components', src/server/startEdge.ts) */
-const LAYOUT_ICONS = { row: 'layout-columns', column: 'layout-rows', grid: 'layout-grid', adhoc: 'layout-board' };
-function layoutEntries() {
-    return Object.entries(LAYOUT_PRESETS).filter(([type]) => layouts[type]).map(([type, layout]) => ({
-        name: fill(T['library.layoutName'], { type }),
-        category: 'layout',
-        summary: T['library.layout.' + type],
-        layout: true,
-        icon: LAYOUT_ICONS[type],
-        value: { component: 'panel', bordered: true, layout, children: {} }
-    }));
-}
-
-/** What a library card places, by the name it shows: a component, or a layout as the panel it makes */
-function libraryPick(name, dragged) {
-    const entry = library.find((component) => component.name === name);
-    return { component: entry && entry.value ? entry.value.component : name, ...(entry && entry.value && { value: entry.value }), label: name, dragged };
-}
-
-/**
- * The blocks of the layer shown, as entries the search ranks: a component by its name, a library block by its title,
- * each in its group (a component's category, the first part of a library name)
- */
-function layerEntries() {
-    if (blockLayer === 'components') {
-        // Aimed at a container that takes only some components (a menu's items), the library is those
-        const fits = aimed && aimed.accepts ? library.filter((component) => aimed.accepts.includes(libraryPick(component.name, false).component)) : library;
-        return fits.map((component) => ({ ...component, title: component.name }));
-    }
-    return (blocksOf[blockLayer] || []).map((block) => ({ name: block.title, category: block.group, summary: block.summary, purposes: block.purposes, title: block.title, icon: block.icon, block }));
-}
-
-/** The groups of the layer shown, as the chips over the cards: All, then the categories or the library's groups */
-function layerGroups() {
-    const groups = blockLayer === 'components' ? categories : [...new Set((blocksOf[blockLayer] || []).map((block) => block.group))];
-    const label = (group) => T[(blockLayer === 'components' ? 'inspector.cat.' : 'blocks.group.') + group] || group;
-    return Object.fromEntries([['all', { _label: T['blocks.all'] }], ...groups.map((group) => [group, { _label: label(group) }])]);
-}
-
-// The Blocks modal's cards: the layer's blocks, within the group, ranked by the search (rankLibrary,
-// src/http/libraryRank.ts): the name typed first, then names that start with it, names that have it, and summaries and
-// purposes that have it. Each card names its icon; the path data of those the core set lacks goes with it
-function showLibrary() {
-    const shown = rankLibrary(layerEntries(), search, category, blockLayer === 'components' ? 200 : 120);
-    const icons = {};
-    for (const entry of shown) if (entry.icon && blockIcons[entry.icon]) icons[entry.icon] = blockIcons[entry.icon];
-    const rows = Object.fromEntries(shown.map((entry, index) => ['k' + index, { id: 'k' + index, name: entry.block ? entry.block.name : entry.name, title: entry.title, summary: brief(entry.summary), icon: entry.icon || 'box' }]));
-    editor.write([{ path: '$.data.components', value: null }, { path: '$.data.components', value: rows }], Object.keys(icons).length > 0 ? icons : undefined);
-    // Aimed at a container, the library is its components only: no screen, theme, dataset or logic goes inside a block
-    const hint = aimed ? fill(T['inspect.placeIntoHint'], { part: aimed.key }) : T[blockLayer === 'components' ? 'inspector.pick' : 'blocks.hint'];
-    editor.set({ blockLayer, blockGroup: category, blockGroups: layerGroups(), blockHint: hint, blockAimed: aimed !== null });
-}
-
-/** Shows a layer of the Blocks modal, reading its blocks the first time */
-async function showLayer(next) {
-    blockLayer = next;
-    category = 'all';
-    if (blockLayer !== 'components' && !blocksOf[blockLayer]) {
-        blocksOf[blockLayer] = [];
-        showLibrary();
-        try {
-            const answer = await getJson('/views/blocks?layer=' + encodeURIComponent(blockLayer));
-            blocksOf[blockLayer] = Array.isArray(answer.blocks) ? answer.blocks : [];
-            Object.assign(blockIcons, answer.icons || {});
-        } catch {
-            delete blocksOf[blockLayer];
-            says(T['blocks.failed'], true);
-        }
-    }
-    if (blockLayer === next) showLibrary();
-}
-
-/**
- * A press of a block that is no component: a theme preset becomes the app's theme and a library dataset is bound in
- * the app, by the server at the revision the page holds; a library screen or logic module is asked of the agent, which
- * binds the data it reads
- */
-/** A library block pressed: the modal closes and the block is placed, in the zones of what it is */
-function pickBlock(name) {
-    const block = (blocksOf[blockLayer] || []).find((each) => each.name === name);
-    if (!block) return;
-    shell.showBlocks(false);
-    if (blockLayer === 'assets') { void placeAsset(block); return; }
-    startPlacing({ block, layer: blockLayer, label: block.title });
-}
-
-/**
- * An asset pressed (docs/design/assets.md): the server links it into the owner's assets, once, and answers the node
- * that places it; a shape, a prop or an image is then placed as a component is. A clip has no node: a figure plays it
- */
-async function placeAsset(block) {
-    if (block.type === 'clip') { says(T['blocks.clip']); return; }
-    says(T['inspect.saving']);
-    try {
-        const response = await shell.send('views', { what: 'blocks', layer: 'assets', name: block.name });
-        const body = await response.json().catch(() => ({}));
-        if (!response.ok || !body.node || typeof body.node.component !== 'string') { says(body.message || T['blocks.failed'], true); return; }
-        says('');
-        startPlacing({ component: body.node.component, label: block.title, ...(Object.keys(body.node).length > 1 && { value: body.node, asset: true }) });
-    } catch {
-        says(T['blocks.failed'], true);
-    }
-}
-
-/**
- * A block dropped in one of its zones: a screen or a logic module is asked of the agent (a screen with its place among
- * the others), a theme becomes the app's default, a dataset is bound in the app and, dropped on a part that shows
- * records, linked from that part's records property in place of what it held
- */
-async function commitBlock(at) {
-    if (!placing || !placing.block) return;
-    const { block, layer: shown } = placing;
-    stopPlacing();
-    if (shown === 'screens' || shown === 'logic') {
-        const where = shown !== 'screens' ? '' : at.first ? ' ' + T['blocks.screenFirst'] : at.after ? ' ' + fill(T['blocks.screenAfter'], { screen: at.after }) : '';
-        await shell.request(fill(T[shown === 'screens' ? 'blocks.askScreen' : 'blocks.askLogic'], { title: block.title, from: block.from || block.name }) + where);
-        return;
-    }
-    const name = block.name;
-    says(T['inspect.saving']);
-    try {
-        // After the page's writes before it, at the revision they leave
-        const response = await shell.send('views', { what: 'blocks', layer: shown, name, ...(at.part && at.part.bare ? { component: at.part.component } : {}) });
-        const body = await response.json().catch(() => ({}));
-        const { ok, status } = response;
-        if (ok) shell.revised(body.appRevision);
-        if (!ok) { says(status === 409 ? T['views.changedElsewhere'] : body.message || T['blocks.failed'], true); return; }
-        const part = at.part;
-        if (shown === 'data' && part && typeof body.path === 'string') {
-            // A part that names no fields takes them from the dataset's: a table its columns, a chart its x and series
-            const fills = part.bare && body.fill ? Object.entries(body.fill).map(([property, value]) => ({ op: 'set', path: part.node + '.' + property, value })) : [];
-            const operations = [...(part.literal ? [{ op: 'remove', path: part.node + '.' + part.property }] : []), { op: 'set', path: part.node + '.<-' + part.property, value: body.path }, ...fills];
-            if (!(await writeNodes(operations))) return;
-            says(fill(T['blocks.linked'], { part: part.key, title: block.title }));
-            return;
-        }
-        says(fill(T[shown === 'themes' ? 'blocks.themed' : 'blocks.bound'], { title: block.title }));
-    } catch {
-        says(T['blocks.failed'], true);
-    }
-}
-
-/** A component's summary cut to what fits two lines of a card: its first clause, at most 64 characters on a word */
-function brief(summary) {
-    const clause = String(summary || '').split(/[:;(]/)[0].trim().replace(/,$/, '');
-    if (clause.length <= 64) return clause;
-    return clause.slice(0, 64).replace(/[\s,]+\S*$/, '') + '…';
 }
 
 // The State tab: $.data as a tree, and what uses the chosen path
@@ -850,12 +272,14 @@ addEventListener('stateui:change', (event) => {
 });
 
 /**
- * The inspector's writes are the editor's logic (INSPECT_WRITES_LOGIC, docs/design/editor-all-stateui.md 6j). Until 6m
+ * The inspector's and the Blocks' writes are the editor's logic (INSPECT_WRITES_LOGIC 6j, BLOCKS_LOGIC 6k). Until 6m
  * the page carries out what they ask of it: each node write drawn in the live app at once (reads.draw), before the
  * server answers, and taken back when it is refused; a view or a logic unit to open; the app changed
  */
 const INSPECT_WRITES_AT = '$.data.writes.';
-const INSPECT_HOLDER = /^\$\.data\.writes\.(inspectWrite|inspectViewsWrite)(?:\.(request|status)(\.state)?)?$/;
+const INSPECT_HOLDER = /^\$\.data\.writes\.(inspectWrite|inspectViewsWrite|placeWrite|blocksWrite)(?:\.(request|status)(\.state)?)?$/;
+/** The node writes the page draws in the live app before the server answers */
+const DRAWN = ['inspectWrite', 'placeWrite'];
 let drawnWrite = null;
 function onWrites(change) {
     const at = INSPECT_HOLDER.exec(change.path);
@@ -865,7 +289,7 @@ function onWrites(change) {
     const whole = part === undefined && value && typeof value === 'object' ? value : {};
     const request = part === 'request' ? value : part === undefined ? whole.request : undefined;
     const status = part === 'status' ? (state ? { state: value } : value) : part === undefined ? whole.status : undefined;
-    if (holder === 'inspectWrite' && (part === 'request' || (part === undefined && 'request' in whole))) {
+    if (DRAWN.includes(holder) && (part === 'request' || (part === undefined && 'request' in whole))) {
         if (!request || !Array.isArray(request.operations) || !reads) drawnWrite = null;
         else if (request.at !== drawnWrite) {
             drawnWrite = reads.draw(request.operations) ? request.at : null;
@@ -873,7 +297,7 @@ function onWrites(change) {
         }
     }
     if (!status || (status.state !== 'ready' && status.state !== 'error')) return;
-    if (holder === 'inspectWrite') {
+    if (DRAWN.includes(holder)) {
         if (status.state === 'error' && drawnWrite !== null) { reads.undraw(); feedLive(); }
         drawnWrite = null;
     }
@@ -913,25 +337,6 @@ function onRaised(report) {
 /** What the script hears of the editor's own nodes (EDITOR_HEARING) */
 function onHeard(name, payload) {
     switch (name) {
-        // Move: the selected part is placed again, in a drop zone of the live card (its own place and what it holds have none)
-        case 'search': search = String(valueOf(payload) ?? ''); showLibrary(); return;
-        case 'category': category = String(valueOf(payload) ?? 'all'); showLibrary(); return;
-        case 'blockLayer': { const next = String(valueOf(payload) ?? 'components'); if (next !== blockLayer) void showLayer(next); return; }
-        case 'place':
-            if (typeof payload !== 'string') return;
-            if (blockLayer !== 'components') { letGoOfAim(); pickBlock(payload); return; }
-            shell.showBlocks(false);
-            if (aimed) { const target = aimed; letGoOfAim(''); void addInto(target, payload); return; }
-            startPlacing(libraryPick(payload, false));
-            return;
-        case 'grab':
-            if (typeof payload !== 'string' || blockLayer !== 'components') return;
-            letGoOfAim();
-            shell.showBlocks(false);
-            startPlacing(libraryPick(payload, true));
-            return;
-        case 'placingCancel': if (placing) stopPlacing(T['inspect.cancelled']); else if (letGoOfAim(T['inspect.cancelled'])) shell.showBlocks(false); return;
-        case 'dragEnd': dragEnded(); return;
         case 'tab': if (String(valueOf(payload)) === 'data') void loadState(); return;
         case 'inspectorClose': closeInspector(); if (shell.tool() !== 'use') shell.setTool('use'); return;
     }
@@ -963,10 +368,8 @@ function closeLink() {
     return true;
 }
 
-// Escape lets go of what is being placed, then closes an open Link chooser, then lets go of the selection
+// Escape closes an open Link chooser, then lets go of the selection (what is placed is the Blocks': BLOCKS_LOGIC)
 function letGo() {
-    if (placing) { stopPlacing(T['inspect.cancelled']); return true; }
-    if (letGoOfAim(T['inspect.cancelled'])) { shell.showBlocks(false); return true; }
     if (closeLink()) return true;
     if (selected) { unselect(); return true; }
     return false;
@@ -987,7 +390,7 @@ document.addEventListener('keydown', (event) => {
     editor.onChange((change) => {
         if (change.path === '$.data.inspect.inspectSelected' || change.path === '$.data.inspect.nodeInfo' || change.path === '$.data.inspect.nodeScope') selectionChanged();
         else if (change.path.startsWith(HISTORY_AT)) historyChanged(change);
-        else if (change.path.startsWith(INSPECT_WRITES_AT + 'inspect')) onWrites(change);
+        else if (change.path.startsWith(INSPECT_WRITES_AT)) onWrites(change);
         else if (change.path === '$.data.inspect.writesView' || change.path === '$.data.inspect.writesUnit') onWritesAsk(change);
     });
     editor.onHeard(onHeard);
@@ -1001,19 +404,7 @@ document.addEventListener('keydown', (event) => {
     shell.inspectPart = (path) => { void select(path); };
     /** A part removed from its container by the Layout layer; the part selected goes with it when it is in it */
     shell.removePart = (path) => { editor.set({ inspectAsk: { kind: 'remove', path, at: Date.now() } }); };
-    /** A + of the Layout layer: the library opens aimed at the container, and the component pressed goes at its end */
-    shell.placeInto = (path, key, layout, accepts) => aimAt(path, key, layout, accepts);
     // The editor writes again what it shows each time it (re)loads
-    editor.onReady(() => { showLibrary(); feedLive(); });
-    try {
-        const listed = await getJson('/components');
-        layouts = listed.layouts || {};
-        categories = Array.isArray(listed.categories) ? listed.categories : [];
-        Object.assign(blockIcons, listed.icons || {});
-        library = [...layoutEntries(), ...(listed.components || [])];
-        showLibrary();
-    } catch {
-        says(T['inspect.failed']);
-    }
+    editor.onReady(feedLive);
 })();
 `;

@@ -7,9 +7,6 @@
  * `POST /edit/<id>/nodes`), one language's translations (`language` and `writes`, `viewsWrite` at
  * `POST /edit/<id>/views/locale`) or logic units set or removed (`units`, `viewsWrite` at `POST /edit/<id>/views/logic`).
  * These functions say what a step holds and turn it into the effects' form.
- *
- * These functions are also the page scripts' own: `HISTORY_JS` is their text. So each must stay self-contained, using
- * only its arguments, the language and the others of this file by name
  */
 
 /** An operation of a node write, or of a language's translations (with the tree it is in) */
@@ -96,4 +93,3 @@ export function unitStep(what: string, unit: string, value: unknown, held: unkno
 }
 
 /** The functions' text, for the page script */
-export const HISTORY_JS = `${[effectWrite, undoOf, overlayPath, translationStep, linkBack, unitStep].map((each) => each.toString()).join('\n')}\n`;

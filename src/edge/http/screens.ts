@@ -59,7 +59,7 @@ async function load() {
 function areas() {
     const free = shell.canvas.freeArea();
     editor.set({
-        boardArea: { free, stage: shell.canvas.stageArea() },
+        boardArea: { free, stage: shell.canvas.stageArea(), page: { width: innerWidth, height: innerHeight } },
         boardInset: { top: free.top, left: free.left, right: Math.max(0, innerWidth - free.left - free.width), bottom: Math.max(0, innerHeight - free.top - free.height) }
     });
 }
@@ -115,10 +115,8 @@ function relayed(relay) {
     switch (relay.kind) {
         case 'box': if (typeof value === 'string' && shell.inspectPart) shell.inspectPart(value); return;
         case 'xrayRemove': if (typeof value === 'string' && shell.removePart) shell.removePart(value); return;
-        case 'xrayAdd': if (value && typeof value.path === 'string' && shell.placeInto) shell.placeInto(value.path, value.key, value.layout || 'column', value.accepts); return;
         case 'xrayUnit': if (typeof value === 'string' && value !== '' && shell.openUnit) shell.openUnit(value); return;
         case 'xrayAsk': if (typeof value === 'string' && shell.ask) shell.ask(value, value); return;
-        case 'dropZone': if (value && typeof value.target === 'string' && shell.dropInto) shell.dropInto({ ...value, at: relay.point }); return;
     }
 }
 
@@ -184,8 +182,7 @@ window.magneticScreens = {
     liveApp,
     cards,
     panBy: (dx, dy) => { if (Number.isFinite(dx) && Number.isFinite(dy)) editor.set({ boardPan: stamp({ dx, dy }) }); },
-    settle: () => undefined,
-    placing: (what) => editor.set({ boardDropping: what && (what.kind === 'part' || what.kind === 'records') ? { kind: what.kind, ...(typeof what.move === 'string' ? { move: what.move } : {}) } : null })
+    settle: () => undefined
 };
 
 if (shell && editor && host) {

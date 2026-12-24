@@ -2,11 +2,19 @@
 
 ## Unreleased
 
+- **The Blocks and placing are out of the page.** Breaking. `/assets/inspect.js` no longer lists the library, shows a
+  layer, ranks the cards, places a component, a layout or a library block, or draws the zones of a block on the board:
+  the editor's logic does (`BLOCKS_LOGIC`). The script draws the Blocks' node writes (`placeWrite`) in the live app
+  before the server answers, as it does the inspector's, and tells the shell the app changed after a `blocksWrite`.
+  `/assets/screens.js` no longer relays the live card's drop zones or the Layout layer's +, and hands the board its page's
+  size; `magneticShell` loses `showBlocks`, `placeInto`, `dropInto` and the board layers, and hands the Blocks'
+  icons to the editor's runtime. `/assets/layers.css`, `libraryRank.ts` and `HISTORY_JS` are removed, and the
+  hearing table loses the Blocks' ids. Covered by `src/edge/http/history.test.ts` and statenet-server's
+  `inspectRoutes.test.ts` and `ScreensPage.test.ts`.
 - **The inspector's writes are out of the page.** Breaking. `/assets/inspect.js` no longer saves a property or the
   theme, removes or moves a part, or sends a section's node, logic or translation writes: the editor's logic does. The
   script draws each of those node writes in the live app before the server answers, takes it back when it is refused,
-  opens a view or a logic unit a section asks for, and tells the shell the app changed; the placing writes stay until
-  6k. The Layout layer's remove is an ask of the logic. `/assets/shell.js` hears Ctrl+Z, Ctrl+Shift+Z, Delete and
+  opens a view or a logic unit a section asks for, and tells the shell the app changed. The Layout layer's remove is an ask of the logic. `/assets/shell.js` hears Ctrl+Z, Ctrl+Shift+Z, Delete and
   Alt+Arrow as the editor's keys (`undo`, `redo`, `delete`, `moveUp`, `moveDown`); Delete and Alt+Arrow take the
   key only while a part is selected. `EditorApp` mirrors the new fields. `localeRefusal` and ten texts the inspector
   no longer says are removed. Test: `src/edge/http/history.test.ts`.

@@ -35,18 +35,10 @@ export const EDITOR_KEYS = { stage: 'stage', propertyFields: 'propertyFields' } 
  * node's id is mostly that name; the narrow rail's copies of the wide rail's buttons end in `Top`
  */
 export const EDITOR_HEARING: Hearing = {
-    'category.change': { name: 'category' },
     'views.change': { name: 'view' },
     'viewMenu.change': { name: 'view' },
     'previewBack.press': { name: 'previewBack' },
-    'blockLayer.change': { name: 'blockLayer' },
-    'search.input': { name: 'search' },
-    'search.change': { name: 'search' },
-    'libraryCard.press': { name: 'place', from: 'row.name' },
-    'libraryCard.dragStart': { name: 'grab', from: 'row.name' },
-    'libraryCard.dragEnd': { name: 'dragEnd' },
-    'inspectorClose.press': { name: 'inspectorClose' },
-    'placingCancel.press': { name: 'placingCancel' }
+    'inspectorClose.press': { name: 'inspectorClose' }
 };
 
 /** The fields of the editor's data that are true until the page says otherwise: what starts hidden */
@@ -261,6 +253,8 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'boardEditing', type: 'boolean', default: true },
         ...['boardList', 'boardFrame', 'boardArea', 'boardInset', 'boardAddress', 'boardAsk', 'boardPan', 'boardPlaces'].map((field) => ({ op: 'set' as const, field, type: 'object' as const, default: {} })),
         ...['boardMark', 'boardDropping', 'boardGo', 'boardRelay', 'boardCodeAsk'].map((field) => ({ op: 'set' as const, field, type: 'any' as const })),
+        // Where a library block placed on the board goes (BLOCKS_LOGIC): 'board', 'gaps' or none
+        { op: 'set', field: 'boardBlockZones', type: 'string', default: '' },
         { op: 'set', field: 'boardZoom', type: 'number', default: 1 },
         { op: 'set', field: 'boardClearNew', type: 'number', default: 0 }
     ],
@@ -278,7 +272,18 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'blockAimed', type: 'boolean', default: false },
         // The line over the board while a component is being placed: what to do, and whether it is hidden
         { op: 'set', field: 'placingHint', type: 'string', default: '' },
-        ...flags('notPlacing')
+        ...flags('notPlacing'),
+        // The Blocks as the editor's logic (BLOCKS_LOGIC, 6k): the words typed, a card pressed or grabbed, a drag let go and
+        // Cancel (each made an ask), what the Blocks hold between runs, the reads of the catalog and of a layer, and what
+        // the shown compute asks of the rest of the editor
+        ...texts('blocksSearch', 'blocksPress', 'blocksGrab'),
+        { op: 'set', field: 'blocksLetGo', type: 'boolean', default: false },
+        { op: 'set', field: 'blocksCancel', type: 'boolean', default: false },
+        { op: 'set', field: 'placingBusy', type: 'boolean', default: false },
+        ...texts('blocksLayerShown', 'blocksGroupShown'),
+        ...['blocksAsk', 'blocksHeld', 'blocksNext', 'blocksRows', 'blocksIcons', 'blocksTool', 'blocksOpen', 'blocksSaid', 'blocksSelect', 'blocksChat', 'blocksWords'].map((field) => ({ op: 'set' as const, field, type: 'any' as const })),
+        { op: 'set', field: 'blocksCatalog', type: 'object', default: {} },
+        { op: 'set', field: 'blocksLayerRead', type: 'object', default: {} }
     ],
     // The app's document writes (docs/design/editor-all-stateui.md, stage 3): the revision the editor holds, each
     // write effect's holder (request, status, value, error), and their Undo history (4d: { undo, redo, replayed, run })
@@ -291,7 +296,10 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'logicWrite', type: 'object', default: {} },
         // The inspector's writes (INSPECT_WRITES_LOGIC, 6j): a part's nodes, and its logic units and translations
         { op: 'set', field: 'inspectWrite', type: 'object', default: {} },
-        { op: 'set', field: 'inspectViewsWrite', type: 'object', default: {} }
+        { op: 'set', field: 'inspectViewsWrite', type: 'object', default: {} },
+        // The Blocks' writes (BLOCKS_LOGIC, 6k): a part placed or a dataset linked, and a library block put to use
+        { op: 'set', field: 'placeWrite', type: 'object', default: {} },
+        { op: 'set', field: 'blocksWrite', type: 'object', default: {} }
     ],
     // The inspector's sections (stage 4c): the node read and its scope, a part to select, and per section the intent
     // the person gave and the write made of it; what a section shows is its nodes' own state

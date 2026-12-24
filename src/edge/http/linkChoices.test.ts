@@ -1,7 +1,4 @@
-import { runInNewContext } from 'node:vm';
 import { describeLink, linkDrawn, linkFits, linkGroups, propertyLinkWrites as linkWrites, unlinkWrites } from '@punyts/stateui-app/document';
-import { INSPECT_JS } from './inspect.js';
-import { textsOf } from './text.js';
 import type { LinkGroup } from '@punyts/stateui-app/document';
 
 const HOME = '$.screens.home.children';
@@ -272,20 +269,4 @@ describe("The inspector's Link chooser", () => {
         expect(describeLink('$.runtime.requests.save', SCOPE)).toEqual({ kind: 'other', text: '$.runtime.requests.save' });
     });
 
-    it("should word a refused link to what is no longer there, and leave another refusal's message as it is", () => {
-        // Arrange: the page script's own refusalText, with the English texts
-        const start = INSPECT_JS.indexOf('function refusalText');
-        const text = INSPECT_JS.slice(start, INSPECT_JS.indexOf('async function sendNodes', start));
-        const refusalText = runInNewContext(`(${text.trim()})`, { T: textsOf('en'), fill: (template: string) => template }) as (error: unknown, operations: unknown[]) => string;
-        const missing = { code: 'SUI-LINK-MISSING', message: 'Link target x is missing', statePath: `${FIELD}` };
-        const link = [{ op: 'set', path: `${FIELD}.<-value`, value: '#gone.value' }];
-
-        // Act
-        const worded = refusalText(missing, link);
-        const elsewhere = refusalText(missing, [{ op: 'set', path: `${FIELD}.value`, value: 'x' }]);
-
-        // Assert
-        expect(worded).toBe('What this links to is no longer there');
-        expect(elsewhere).toBe('Link target x is missing');
-    });
 });

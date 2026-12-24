@@ -38,7 +38,7 @@ import { APPS_PAGE, appsBoard } from '../apps/AppsBoard.js';
 import type { AppTile } from '../apps/AppsBoard.js';
 import { seedSettings, Settings, SETTINGS_DATASET, SETTINGS_MODEL, SETTINGS_RECORD } from '../settings/Settings.js';
 import type { SendSeedPage } from '../settings/SettingsPages.js';
-import { LAYERS_CSS, SHELL_CSS, SHELL_JS, shellPage } from '../http/shell.js';
+import { SHELL_CSS, SHELL_JS, shellPage } from '../http/shell.js';
 import { HOME_MODELS, HOME_PAGE, homeData, isTabKey, keepTab, keptTab } from '../home/HomeApp.js';
 import { fill, textsOf } from '../http/text.js';
 import { INSPECT_JS } from '../http/inspect.js';
@@ -2039,11 +2039,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         }
         if (method === 'GET' && path === '/assets/shell.css') {
             sendAsset(response, 'text/css', SHELL_CSS);
-            return true;
-        }
-        // The layers over the board, linked into the board page's shadow root
-        if (method === 'GET' && path === '/assets/layers.css') {
-            sendAsset(response, 'text/css', LAYERS_CSS);
             return true;
         }
         if (method === 'GET' && path === '/assets/app-page.css') {
