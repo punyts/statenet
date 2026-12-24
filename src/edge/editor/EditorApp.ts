@@ -150,12 +150,11 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     // request sent and what the editor held then, a press, the last line said of a request, what the next request is
     // about and the chip removed from it, the chat's words, and the agent's routes (a turn, stop, the agent use)
     talk: [
-        { op: 'set', field: 'chatInbox', type: 'array', default: [] },
         ...['chatHeld', 'chatNext', 'chatAsk'].map((field) => ({ op: 'set', field, type: 'any' })),
         ...texts('chatSent', 'chatPress', 'chatSaid', 'chatFocusOut'),
         ...['chatFocus', 'chatFocusNext'].map((field) => ({ op: 'set', field, type: 'array', default: [] })),
         { op: 'set', field: 'chatWords', type: 'object', default: {} },
-        ...['turnsWrite', 'stopWrite', 'budgetRead'].map((field) => ({ op: 'set', field, type: 'object', default: {} }))
+        ...['agentEvents', 'turnsWrite', 'stopWrite', 'budgetRead'].map((field) => ({ op: 'set', field, type: 'object', default: {} }))
     ],
     // The frame's logic (FRAME_LOGIC): the frame turned and the size it takes, a press of the zoom and the zoom it asks of
     // the board, the tool in use (placing too), a layer's press, the chat, the agent's activity and the blank app's hint

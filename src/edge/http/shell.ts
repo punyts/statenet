@@ -380,35 +380,15 @@ holder.addEventListener('stateui:raised', (event) => {
 });
 
 /*
- * The chat is the editor's own logic (magnetic's CHAT_LOGIC): the page hands it the agent's events it hears, each
- * numbered and with the time it was heard (chatInbox), and lets go of those it has folded in (chatHeld). The page keeps
- * what only it can do: the stream, the app read again after a turn and the model chosen kept in this browser
+ * The chat is the editor's own logic (magnetic's CHAT_LOGIC), which reads the agent's events itself. The page keeps the
+ * app read again once a turn ends (the conversation's count of turns done, chatHeld.done, moving on)
  */
-let heardSeq = 0;
-let unfolded = [];
-let events = null;
-function time() { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
-function hear(event) {
-    if (!event || typeof event.type !== 'string') return;
-    heardSeq += 1;
-    unfolded.push({ ...event, seq: heardSeq, time: time() });
-    ed({ chatInbox: unfolded.slice() });
-    if (event.type === 'done') editorChanged();
-}
-/** Listens to the agent's events again: the stream opens with the conversation so far, which the editor folds in afresh */
-function listen() {
-    if (events) events.close();
-    unfolded = [];
-    events = new EventSource(base + '/events');
-    events.onmessage = (message) => { try { hear(JSON.parse(message.data)); } catch { /* not an event */ } };
-    events.onerror = () => { if (events.readyState === EventSource.CLOSED) ed({ chatSaid: T['chat.disconnected'] }); };
-}
+let turnsDone;
 changeListeners.push((change) => {
-    if (change.path === '$.data.talk.chatHeld') {
-        const folded = change.value && typeof change.value.seq === 'number' ? change.value.seq : 0;
-        unfolded = unfolded.filter((event) => event.seq > folded);
-        return;
-    }
+    if (change.path !== '$.data.talk.chatHeld') return;
+    const done = change.value && typeof change.value.done === 'number' ? change.value.done : 0;
+    if (turnsDone !== undefined && done > turnsDone) editorChanged();
+    turnsDone = done;
 });
 
 /** Sends a request to the agent as if typed in the chat bar (the editor's logic sends it) */
@@ -1538,7 +1518,6 @@ function showAll() {
         models: Object.fromEntries(MODELS.map((item) => [item.id, { _label: item.label }])),
         noModels: MODELS.length < 2 || PHONE.matches
     });
-    listen();
     showWidth();
     drawShownIn();
     if (editing()) { askOpen(address.open); watchStage(); }

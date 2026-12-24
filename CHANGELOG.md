@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **The agent's events are out of the page.** Breaking. `/assets/shell.js` no longer opens an `EventSource` on
+  `/edit/<id>/events` or hands the editor its events (`talk.chatInbox` is gone): the editor's logic reads them as a
+  streaming read. The page reads the app again when the conversation's count of turns done moves on. The
+  `chat.disconnected` text moved to Magnetic. Covered by statenet-server's `agentRoutes.test.ts`.
 - **The Blocks and placing are out of the page.** Breaking. `/assets/inspect.js` no longer lists the library, shows a
   layer, ranks the cards, places a component, a layout or a library block, or draws the zones of a block on the board:
   the editor's logic does (`BLOCKS_LOGIC`). The script draws the Blocks' node writes (`placeWrite`) in the live app
