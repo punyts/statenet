@@ -6,15 +6,15 @@ import { SCREENS_APP, SCREENS_KEYS } from '../screens/ScreensPage.js';
  *
  * The board is Magnetic's page `magnetic-screens`, which draws and changes the screens through its own logic (its
  * `BOARD_LOGIC`, bound by the editor's `BOARD_BOUND`): the cards, the names, the menu, the Screens panel's asks, the
- * screens writes, the view kept on the server, the address it asks for. This script only carries what the page cannot
+ * screens writes, the view kept on the server, the address (with the editor's address logic). This script only carries what the page cannot
  * read or do itself yet, through the editor's fields:
  *
  * - **In:** the screens listed from the document the live view holds (`boardList`, read again with every new document),
  *   the frame's size (`boardFrame`), what the editor's panels leave free and where a card fits (`boardArea`,
- *   `boardInset`), the address at the start and on Back and Forward (`boardAddress`), whether the editor shows
+ *   `boardInset`), whether the editor shows
  *   (`boardEditing`), and what the inspector asks of the live card (`boardDropping`, `boardPan`); the editor's logic writes the part
  *   selected (`boardMark`).
- * - **Out:** the address the board asks for (`boardGo`), its zoom on the editor's zoom control (`boardZoom`), the live
+ * - **Out:** its zoom on the editor's zoom control (`boardZoom`), the live
  *   app sent to the screen worked on (`screenName`), the inspector's presses on the live card (`boardRelay`), the hand
  *   letting presses through the inspector's shield (`boardHand`, `data-hand`), and the editor's zoom running the canvas.
  * - **Without the editor** the live app fills the window, attached in `#alone`.
@@ -186,8 +186,6 @@ window.magneticScreens = {
 };
 
 if (shell && editor && host) {
-    const address = shell.address.now();
-    editor.set({ boardAddress: stamp({ screen: address.screen, view: address.view, move: false }) });
     frame();
     areas();
     shell.page(SCREENS_APP, {
@@ -198,17 +196,9 @@ if (shell && editor && host) {
     shell.canvas.onSize(frame);
     shell.canvas.onArea(areas);
     addEventListener('resize', areas);
-    shell.onZoomIn(() => state().boardPick || current());
-    shell.address.onChange((moved) => editor.set({ boardAddress: stamp({ screen: moved.screen, view: moved.view, move: true }) }));
     editor.onChange((change) => {
         const value = change.value;
         switch (change.path) {
-            case '$.data.screensPanel.boardGo': {
-                if (!value || typeof value !== 'object') return;
-                const { push, at, ...moved } = value;
-                shell.address.go(moved, { push: push === true });
-                return;
-            }
             case '$.data.screensPanel.boardZoom': if (typeof value === 'number') shell.canvas.showZoom(value, 'base'); return;
             case '$.data.screensPanel.screenName': if (value && shell.editing() && routeScreen() !== value && host.navigate) host.navigate(value); return;
             case '$.data.choices.noScreens': shell.noScreens(value === true); return;

@@ -113,11 +113,12 @@ export function shellPage(options: ShellPageOptions): string {
 
 /**
  * What the editor is handed when it mounts, by field (`EDITOR_FIELDS`), written as changes its logic hears: the app it
- * edits, the app's name and its workspace's, and whether it runs the org's team defaults. Its pages get them from it (their
+ * edits, the app's name and its workspace's, whether it runs the org's team defaults, the board of apps zooming out goes
+ * to and the language the page was made in. Its pages get them from it (their
  * embeddedApps' inputs)
  */
 function editorData(options: ShellPageOptions, t: ReturnType<typeof textsOf>): Record<string, string | boolean> {
-    return { appId: options.appId, appName: options.name, workspaceName: options.workspace ?? t['shell.ownWorkspace'], themesApp: options.appId, teamDefaults: options.defaults === true };
+    return { appId: options.appId, appName: options.name, workspaceName: options.workspace ?? t['shell.ownWorkspace'], themesApp: options.appId, teamDefaults: options.defaults === true, boardUrl: boardOf(options), pageLanguage: options.look.language };
 }
 
 /** The board of apps of the app's workspace, with the app's tile selected: where zooming out of the editor goes */
@@ -408,7 +409,7 @@ function addFocus(path, label) {
 /**
  * The side panel beside the rail (Screens, Connections, Shared data, Themes, the inspector): the editor page's own sidePanel, which its
  * buttons, closes and rules keep, one open at a time (magnetic's SIDE_LOGIC; the editor's logic reads the lists, SHEETS_LOGIC).
- * The page script follows it for the address and the room the frame has, and asks for one from a key or the address
+ * The page script follows it for the room the frame has; the editor's logic keeps it in the address (6n)
  */
 let sidePanel = '';
 function sideChanged(name) { sidePanel = name; }
@@ -417,87 +418,6 @@ function openSide(name, open) {
     ed({ sidePanel: next });
     sideChanged(next);
 }
-/*
- * Where the person is, in the address (docs/design/magnetic-zoom.md, "Where you are is in the URL"), so Back, Forward,
- * a reload and a shared link go there:
- * - the editor or the app alone: /edit/<id> or /apps/<id>; zooming between them pushes an entry;
- * - the screen: /screens/<name> after it, once it changes (a bare /edit/<id> is the screen the app is on); a screen
- *   chosen pushes an entry, the board following the view replaces it (screens.js);
- * - the board's view in the editor: #x,y,zoom while it is the person's own and not the board's fit, replaced as it rests;
- * - what is open in the editor: ?open= with the panel beside the rail (screens, connections, shared) and the sheet
- *   (share, prefs, mounts, feedback), as the editor's logic names it (magnetic's PLACE_LOGIC, openNow), and opened by
- *   it when the address asks (openAsked). Opening one pushes an entry; closing it right after goes back to the entry
- *   before it.
- * The library, the inspector and the views are not in it: the library is a layout kept in this browser, the
- * inspector follows the selection, and a view is kept per app.
- */
-const SCREEN_NAME = /^[a-z][a-z0-9-]*$/;
-const OPEN_NAMES = ['screens', 'connections', 'shared', 'themes', 'share', 'prefs', 'mounts', 'feedback'];
-/** The address read: { editing, screen, view, open } */
-function addressNow() {
-    const parts = location.pathname.split('/');
-    const screen = parts[3] === 'screens' && SCREEN_NAME.test(parts[4] || '') ? parts[4] : null;
-    const numbers = location.hash.slice(1).split(',').map((part) => (part.trim() === '' ? NaN : Number(part)));
-    const view = numbers.length === 3 && numbers.every(Number.isFinite) && numbers[2] > 0 ? { x: numbers[0], y: numbers[1], zoom: numbers[2] } : null;
-    const asked = (new URLSearchParams(location.search).get('open') || '').split(',');
-    return { editing: parts[1] === 'edit', screen, view, open: OPEN_NAMES.filter((name) => asked.includes(name)) };
-}
-/** The address of a place: the view and what is open only with the editor, other query parameters kept */
-function addressOf(at) {
-    const query = new URLSearchParams(location.search);
-    if (at.editing && at.open.length > 0) query.set('open', at.open.join(','));
-    else query.delete('open');
-    const search = query.toString().replace(/%2C/g, ',');
-    const view = at.editing && at.view ? '#' + Math.round(at.view.x) + ',' + Math.round(at.view.y) + ',' + Number(at.view.zoom.toFixed(3)) : '';
-    return (at.editing ? '/edit/' : '/apps/') + encodeURIComponent(appId) + (at.screen ? '/screens/' + at.screen : '') + (search ? '?' + search : '') + view;
-}
-let address = addressNow();
-/** Who hears Back and Forward: (address, the address before) */
-const addressListeners = [];
-/** Moves the address to a place: a new entry (push, with state as the entry's), or this one replaced */
-function go(change, how = {}) {
-    address = { ...address, ...change };
-    if ('screen' in change) ed({ screenAt: address.screen || '' });
-    const url = addressOf(address);
-    if (url === location.pathname + location.search + location.hash) return;
-    if (how.push) history.pushState(how.state || null, '', url);
-    else history.replaceState(history.state, '', url);
-}
-const SIDE_NAMES = ['screens', 'connections', 'shared', 'themes'];
-const SHEET_NAMES = ['share', 'prefs', 'mounts', 'feedback'];
-/** Asks the editor's logic to open what the address names, and to close the rest */
-let openSeq = 0;
-function askOpen(names) {
-    openSeq += 1;
-    ed({ openAsked: { side: names.find((name) => SIDE_NAMES.includes(name)) || '', ...Object.fromEntries(SHEET_NAMES.map((name) => [name, names.includes(name)])), at: openSeq } });
-}
-/** What is open, as the editor's logic names it: kept in the address, and remembered when the person opened it */
-let openShown = [];
-changeListeners.push((change) => {
-    if (change.path !== FIELDS.openNow) return;
-    const before = openShown;
-    const after = typeof change.value === 'string' && change.value !== '' ? change.value.split(',') : [];
-    openShown = after;
-    // What the address asked for is already the address
-    if (!editing() || after.join() === before.join() || after.join() === address.open.join()) return;
-    const opened = after.find((name) => !before.includes(name));
-    if (opened) { go({ open: after }, { push: true, state: { opened, before: location.pathname + location.search + location.hash } }); return; }
-    // Closing what the last entry opened, with nothing else changed since, goes back to the entry before it
-    const entry = history.state;
-    if (entry && before.includes(entry.opened) && !after.includes(entry.opened) && entry.before === addressOf({ ...address, open: after })) {
-        address = { ...address, open: after };
-        history.back();
-        return;
-    }
-    go({ open: after });
-});
-addEventListener('popstate', () => {
-    const was = address;
-    address = addressNow();
-    if (editing()) { askOpen(address.open); ed({ screenAt: address.screen || '' }); }
-    for (const listener of addressListeners) listener(address, was);
-});
-
 // The chat, the agent's activity and the blank app's hint open and close by the editor's logic (magnetic's FRAME_LOGIC)
 function showChat(open) { ed({ chatHidden: !open }); }
 /** Something was put on the app (inspect.js): it is no longer blank, and the hint goes */
@@ -536,11 +456,6 @@ window.addEventListener('magnetic:settings', (event) => {
 });
 let lookGoAt = 0;
 changeListeners.push((change) => {
-    // A language chosen loads the page again, without the Appearance sheet open
-    if (change.path === FIELDS.lookLanguage) {
-        if (typeof change.value === 'string' && change.value !== document.documentElement.lang) go({ open: address.open.filter((name) => name !== 'prefs') });
-        return;
-    }
     if (change.path !== FIELDS.lookGo) return;
     const answer = change.value;
     if (!answer || typeof answer !== 'object' || answer.at === lookGoAt || !answer.change || !answer.look) return;
@@ -656,9 +571,11 @@ changeListeners.push((change) => {
 /** What Escape lets go of, in turn: inspect.js adds placing and the selection, screens.js the selected screen */
 const escapeListeners = [];
 
+// Without the editor, Ctrl+Shift+- (Cmd on a Mac) zooms out to it; in the editor the zoom chords are its key bindings
 document.addEventListener('keydown', (event) => {
-    const level = zoomChord(event);
-    if (level) { event.preventDefault(); if (level === 'in') zoomIn(); else zoomOut(); }
+    if (editing() || zoomChord(event) !== 'out') return;
+    event.preventDefault();
+    zoomOut();
 });
 
 // Where the editor's floating panels are (each child of the stage, as the editor says now and whenever they move), so
@@ -700,27 +617,19 @@ function zoomChord(event) {
     return null;
 }
 
-/** What screens.js picks to zoom into: the selected screen, else the one most in view; null leaves the screen as it is */
-let zoomPick = () => null;
-
-/** Zooming in: from the editor to the running app's own page, on the screen picked; the running app goes no further */
-function zoomIn() {
-    if (!editing()) return;
-    location.assign(addressOf({ ...address, editing: false, screen: zoomPick() || address.screen, view: null, open: [] }));
-}
-
-/** Zooming out: from the running app to the editor's page, on the screen that was showing; from the editor to the board of apps of its workspace, on its tile */
+/** Zooming out of the running app: to the editor's page, on the screen that was showing (the editor zooms by its own logic) */
 function zoomOut() {
-    if (!editing()) location.assign(addressOf({ ...address, editing: true, view: null, open: [] }));
-    else location.assign(document.body.dataset.board || '/');
+    if (!editing()) location.assign('/edit/' + location.pathname.slice('/apps/'.length) + location.search);
 }
 
-
-// A chord an app in the page names comes as stateui:key: the live app's zoom chords (data-host-keys)
+// A chord an app in the page names comes as stateui:key (data-host-keys): the live app's zoom chords, which the live
+// app's runtime keeps from the page, go to the editor's logic as its keys
 addEventListener('stateui:key', (event) => {
     const key = event.detail && event.detail.key;
-    if (key === ${JSON.stringify(ZOOM_KEYS.in)}) zoomIn();
-    else if (key === ${JSON.stringify(ZOOM_KEYS.out)}) zoomOut();
+    const zoom = key === ${JSON.stringify(ZOOM_KEYS.in)} ? 'appZoomIn' : key === ${JSON.stringify(ZOOM_KEYS.out)} ? 'appZoomOut' : null;
+    if (zoom === null) return;
+    if (editing()) ed({ keyPress: zoom });
+    else if (zoom === 'appZoomOut') zoomOut();
 });
 
 // Editing the editor itself: each change shows in the editor around it, a moment after it is saved
@@ -1015,8 +924,6 @@ const magneticShell = {
         ed({ noScreens: on });
     },
     /** The editor shows (true) or goes (false): screens.js moves the live app between the board and the window */
-    /** screens.js: picks the screen to zoom into from the editor and makes it the one worked on; returns its name */
-    onZoomIn: (pick) => { zoomPick = pick; },
     canvas: {
         /** The size of the app's screens, in their own pixels */
         size: frameSize,
@@ -1039,15 +946,6 @@ const magneticShell = {
             if (from === 'base') baseZoom = value;
             if ((from === 'base') === !driver) ed({ zoom: Math.round(value * 100) + '%' });
         }
-    },
-    /**
-     * The address (screens.js): now() is { editing, screen, view, open }; go(change, { push }) moves it; onChange(listener)
-     * hears Back and Forward with the address and the one before
-     */
-    address: {
-        now: () => address,
-        go,
-        onChange: (listener) => addressListeners.push(listener)
     },
     editorChanged,
     appChanged,
@@ -1484,7 +1382,6 @@ SHORT.addEventListener('change', showWidth);
 function showAll() {
     const blank = document.body.dataset.blank === 'true';
     ed({
-        screenAt: address.screen || '',
         toolNow: tool,
         blank,
         notBlank: !blank,
@@ -1495,7 +1392,7 @@ function showAll() {
     });
     showWidth();
     drawShownIn();
-    if (editing()) { askOpen(address.open); watchStage(); }
+    if (editing()) watchStage();
 }
 
 // The running app's page loads no editor: Ctrl+Shift+- loads the editor's page

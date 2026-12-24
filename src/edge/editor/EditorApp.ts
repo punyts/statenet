@@ -73,7 +73,7 @@ const KEPT = ['frame', 'layers', 'model', 'mode', 'board'];
 const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     // The app worked on and the window it is edited in: its name and workspace, a notice over everything, and whether
     // the window is narrow (below 760px) and the app blank
-    app: [...texts('appId', 'appName', 'workspaceName', 'notice'), ...flags('noNotice', 'isNarrow', 'isShort', 'notShort', 'blank', 'notBlank')],
+    app: [...texts('appId', 'appName', 'workspaceName', 'notice', 'boardUrl', 'pageLanguage'), ...flags('noNotice', 'isNarrow', 'isShort', 'notShort', 'blank', 'notBlank')],
     // The chat bar and the chat: the status and data lines, what the next request is about, the model, the agent's
     // activity and the person's agent use
     chat: [
@@ -179,11 +179,12 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     place: [
         { op: 'set', field: 'keyHeard', type: 'object', default: { key: '', at: 0 } },
         { op: 'set', field: 'keyEscape', type: 'object', default: { key: '', typing: false } },
-        ...texts('keyPress', 'sheetAsk', 'openNow', 'screenAt', 'modelKeptShown'),
+        ...texts('keyPress', 'sheetAsk', 'openNow', 'screenAt', 'modelKeptShown', 'appQuery'),
         { op: 'set', field: 'openAsked', type: 'object', default: { side: '', at: 0 } },
         { op: 'set', field: 'escapeAt', type: 'number', default: 0 },
         { op: 'set', field: 'appOpen', type: 'boolean', default: false },
-        ...['copyLink', ...KEPT.flatMap((name) => [`${name}Kept`, `${name}Keep`])].map((field) => ({ op: 'set' as const, field, type: 'object' as const, default: {} }))
+        ...['copyLink', 'addressRead', 'addressBack', ...KEPT.flatMap((name) => [`${name}Kept`, `${name}Keep`])].map((field) => ({ op: 'set' as const, field, type: 'object' as const, default: {} })),
+        ...['addressHeld', 'addressNext', 'addressMoved'].map((field) => ({ op: 'set' as const, field, type: 'any' as const }))
     ],
     // The canvas: the view it shows (Screens, Statenet, Theme, Logic, Locale), the frame's device and size, the zoom, and
     // the language the board shows the app in while it is not the default (the line over the board and its way back)

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **The editor's address leaves the page script.** The address, Back and Forward, what it opens and the zoom
+  chords in the editor are the editor's logic; `magneticShell.address` and `onZoomIn` are gone, and `screens.js` no
+  longer carries the board's address. The editor's data gains `boardUrl` and `pageLanguage`. The running app's
+  Ctrl+Shift+- back to the editor stays in the page script. Breaking. Covered by the seed's build and the route tests.
 - **The editor's keys are out of the page.** Breaking. `/assets/shell.js` no longer hears the editor's keys (V, H, S,
   =, -, 0, 1, A, P, C, D, Undo, Redo, Delete, Alt+Arrow, Escape) or writes `keyHeard`, and `magneticShell.escape` is
   gone; the screens board no longer forwards Escape (`keys`). The editor binds them itself. The zoom chords stay, and
