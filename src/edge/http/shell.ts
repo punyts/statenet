@@ -385,7 +385,7 @@ async function mountEditor(which) {
     editorId = editor.id;
     holder.replaceChildren();
     for (const name of Object.keys(editorState)) delete editorState[name];
-    panel = host.mount(holder, { document: editor.document, icons: editor.icons, inPage: true }, T['editor.title']);
+    panel = host.mount(holder, { document: editor.document, icons: editor.icons, inPage: true, window: true }, T['editor.title']);
     const timer = setTimeout(() => { if (!ready && NEXT_EDITOR[which]) void mountEditor(NEXT_EDITOR[which]); }, READY_MS);
     holder.onstateuiready = null;
     return new Promise((resolve) => {
@@ -446,13 +446,7 @@ changeListeners.push((change) => {
         unfolded = unfolded.filter((event) => event.seq > folded);
         return;
     }
-    if (change.path === '$.data.chat.model' && typeof change.value === 'string' && change.value !== '') { try { localStorage.setItem('magnetic.model', change.value); } catch { /* storage may be blocked */ } }
 });
-
-// The model of the next request, as last chosen in this browser
-let model = '';
-try { model = localStorage.getItem('magnetic.model') || ''; } catch { /* storage may be blocked */ }
-if (!MODELS.some((item) => item.id === model)) model = MODELS.length > 0 ? MODELS[0].id : '';
 
 /** Sends a request to the agent as if typed in the chat bar (the editor's logic sends it) */
 function sendRequest(text) { ed({ chatSent: String(text || '') }, true); }
@@ -520,6 +514,7 @@ const addressListeners = [];
 /** Moves the address to a place: a new entry (push, with state as the entry's), or this one replaced */
 function go(change, how = {}) {
     address = { ...address, ...change };
+    if ('screen' in change) ed({ screenAt: address.screen || '' });
     const url = addressOf(address);
     if (url === location.pathname + location.search + location.hash) return;
     if (how.push) history.pushState(how.state || null, '', url);
@@ -556,7 +551,7 @@ changeListeners.push((change) => {
 addEventListener('popstate', () => {
     const was = address;
     address = addressNow();
-    if (editing()) askOpen(address.open);
+    if (editing()) { askOpen(address.open); ed({ screenAt: address.screen || '' }); }
     for (const listener of addressListeners) listener(address, was);
 });
 
@@ -570,12 +565,8 @@ function appChanged() { if (editorState.blank) ed({ blank: false, notBlank: true
 // base settings). A choice of another is the editor's logic's to write (magnetic's FRAME_LOGIC); the page applies the
 // answer (lookGo)
 /** The mode the screens show (the Themes panel's): system follows the person's mode, light or dark wins over it */
-// The mode the Themes panel chose for the screens, kept for the app on this device (the editor page's state does not sync)
-const SCREENS_MODE_KEY = 'magnetic.screensMode.' + appId;
+// The mode the Themes panel chose for the screens, which the editor's logic keeps for the app in this browser (WINDOW_LOGIC)
 let screensMode = 'system';
-try { screensMode = localStorage.getItem(SCREENS_MODE_KEY) || 'system'; } catch { /* storage may be blocked */ }
-if (screensMode !== 'system' && host && host.view) host.view({ mode: screensMode });
-readyListeners.push(() => ed({ themesShownMode: screensMode }));
 /**
  * The look in use, which the Appearance sheet's menus show (the appearance record): the editor's own $.theme.active
  * and $.locale are not set while a setting is the system's, and the editor runs in the app's language
@@ -614,37 +605,12 @@ changeListeners.push((change) => {
     window.magneticSettings.written(answer.change, answer.look);
 });
 
-heardListeners.push((name, payload) => {
-    const value = valueOf(payload);
-    switch (name) {
-        case 'home': location.assign('/'); return;
-        case 'open': window.open(addressOf({ ...address, editing: false }), '_blank', 'noopener'); return;
-    }
-});
-
-/**
- * What the sheets' logic asks of the page (magnetic's SHEETS_LOGIC, shellGo), which only a window can do: copy a link, open
- * a page of the origin in a new tab, or leave for another (a row asking the agent is the chat's logic)
- */
-let shellGoAt = 0;
-changeListeners.push((change) => {
-    if (change.path !== '$.data.sheets.shellGo') return;
-    const go = change.value;
-    if (!go || typeof go !== 'object' || typeof go.value !== 'string' || go.value === '' || go.at === shellGoAt) return;
-    shellGoAt = go.at;
-    switch (go.go) {
-        case 'copy': navigator.clipboard.writeText(go.value).then(() => ed({ shareStatus: T['share.copied'] }), () => ed({ shareStatus: go.value })); return;
-        case 'open': if (go.value.startsWith('/')) window.open(go.value, '_blank', 'noopener'); return;
-        case 'leave': if (go.value.startsWith('/')) location.assign(go.value); return;
-    }
-});
 
 // The canvas is the screens board's (screens.js), a page the editor places that pans and zooms itself. The page keeps the size the app's
 // screens have on it, kept per app in this browser, and the tools; the zoom control and its keys drive the board, or
 // Statenet while it shows (the views)
 // The frame's device and size, and whether it is turned, are the editor's logic's (magnetic's FRAME_LOGIC); the page
-// keeps them per app in this browser and tells the board
-const FRAME_KEY = 'magnetic.frame.' + appId;
+// tells the board (the logic keeps them per app in this browser)
 let size = 'desktop';
 /** The frame's size among its device's common sizes (magnetic's frameShown), as <width>x<height> before it is turned */
 let frame = '1280x800';
@@ -656,10 +622,6 @@ let baseDriver = null;
 let driver = null;
 /** The board's zoom, shown again when Statenet hands the zoom back */
 let baseZoom = 1;
-
-function keepFrame() {
-    try { localStorage.setItem(FRAME_KEY, JSON.stringify({ size, frame, turned })); } catch { /* storage may be blocked */ }
-}
 
 // Where the frame can show without the floating panels covering it: right of the rail, below the corners, above the
 // chat bar and the zoom, and left of the inspector when it is open and tall. Without overlays it leaves out the panels
@@ -726,7 +688,6 @@ changeListeners.push((change) => {
     else if (change.path === FIELDS.size && typeof change.value === 'string') size = change.value;
     else if (change.path === FIELDS.frame && typeof change.value === 'string') frame = change.value;
     else return;
-    keepFrame();
     for (const listener of sizeListeners) listener();
 });
 
@@ -1084,7 +1045,6 @@ changeListeners.push((change) => {
     // The mode the screens show, apart from the editor's: system gives them the person's mode again
     if (change.path === FIELDS.themesShownMode && typeof change.value === 'string' && change.value !== '' && host && host.view) {
         screensMode = change.value;
-        try { localStorage.setItem(SCREENS_MODE_KEY, screensMode); } catch { /* storage may be blocked */ }
         host.view({ mode: screensMode === 'system' ? document.documentElement.dataset.mode || 'system' : screensMode });
     }
 });
@@ -1251,7 +1211,6 @@ const PAGE_OWN = { theme: ${JSON.stringify(THEME.own)}, components: ${JSON.strin
 ${hearingJs('themeHearing', THEME_HEARING)}${hearingJs('componentsHearing', COMPONENTS_HEARING)}${hearingJs('logicHearing', LOGIC_HEARING)}${hearingJs('localeHearing', LOCALE_HEARING)}const PAGE_HEARING = { theme: themeHearing, components: componentsHearing, logic: logicHearing, locale: localeHearing };
 const LAYERS = ['layout', 'data', 'logic', 'boxes'];
 const VIEW_KEY = 'magnetic.editorView.' + appId;
-const LAYERS_KEY = 'magnetic.layers';
 /** The editor's canvas pages, by view: each a live embeddedApp first on its stage, shown by its hidden flag */
 const PAGE_APPS = { screens: ${JSON.stringify(SCREENS_APP)}, statenet: ${JSON.stringify(STATENET_APP)}, theme: ${JSON.stringify(THEME_APP)}, components: ${JSON.stringify(COMPONENTS_APP)}, logic: ${JSON.stringify(LOGIC_APP)}, locale: ${JSON.stringify(LOCALE_APP)} };
 const PAGE_HIDDEN = { screens: 'boardHidden', statenet: 'statenetHidden', theme: 'themeHidden', components: 'componentsHidden', logic: 'logicHidden', locale: 'localeHidden' };
@@ -1262,9 +1221,7 @@ function store(key, value) { try { localStorage.setItem(key, JSON.stringify(valu
 function arrived(ready) { return Promise.race([ready.then(() => true), new Promise((resolve) => setTimeout(() => resolve(false), 10000))]); }
 
 let view = VIEWS.includes(stored(VIEW_KEY, 'screens')) ? stored(VIEW_KEY, 'screens') : 'screens';
-const layers = Object.assign({ layout: false, data: false, logic: false, boxes: false }, stored(LAYERS_KEY, {}));
-// One layer at a time: of several stored on, the first stays
-for (const name of LAYERS.filter((each) => layers[each]).slice(1)) layers[name] = false;
+const layers = { layout: false, data: false, logic: false, boxes: false };
 
 /** The state path of the node a key names in a document, as the shell finds the editor's stage */
 function keyPath(doc, key) {
@@ -1342,11 +1299,10 @@ editor.onHeard((name, payload) => {
     // The selector echoes a view set from here: only a different view is a change
     if (name === 'view' && typeof value === 'string') { if (value !== view) setView(value); return; }
 });
-// The layers on the screen tiles are the editor's logic's (one at a time, magnetic's FRAME_LOGIC): kept in this browser and
-// drawn on the board
+// The layers on the screen tiles are the editor's logic's (one at a time, magnetic's FRAME_LOGIC, kept in this browser by
+// its WINDOW_LOGIC): drawn on the board
 editor.onChange((change) => {
     if (!follow(layers, '$.data.rail.layers', change)) return;
-    store(LAYERS_KEY, layers);
     showSelector();
     if (shell.overlayChanged) shell.overlayChanged();
     if (window.magneticScreens) window.magneticScreens.settle();
@@ -1606,16 +1562,13 @@ SHORT.addEventListener('change', showWidth);
 function showAll() {
     const blank = document.body.dataset.blank === 'true';
     ed({
-        size,
-        frame,
-        turned,
+        screenAt: address.screen || '',
         toolNow: tool,
         blank,
         notBlank: !blank,
         noScreens,
         appView,
         models: Object.fromEntries(MODELS.map((item) => [item.id, { _label: item.label }])),
-        model,
         noModels: MODELS.length < 2 || PHONE.matches
     });
     listen();
@@ -1623,15 +1576,6 @@ function showAll() {
     drawShownIn();
     if (editing()) { askOpen(address.open); watchStage(); }
 }
-
-(function startCanvas() {
-    let kept = null;
-    try { kept = JSON.parse(localStorage.getItem(FRAME_KEY) || 'null'); } catch { /* storage may be blocked */ }
-    turned = Boolean(kept && kept.turned === true);
-    size = (kept && kept.size) || (innerWidth < 760 ? 'phone' : 'desktop');
-    // The editor's logic settles a frame its device does not have on the device's default
-    frame = kept && typeof kept.frame === 'string' ? kept.frame : size === 'phone' ? '390x844' : '1280x800';
-})();
 
 // The running app's page loads no editor: Ctrl+Shift+- loads the editor's page
 if (host && editing()) {

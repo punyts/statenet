@@ -42,7 +42,7 @@ function block(id: string, value: unknown): string {
  * One of Magnetic's seeded pages (sign in, a share link): the app of the system seed fills the window, run in the page
  * itself on the page bundle (`stateuiHost.mount` with `inPage`, nothing synced). The page writes the server's data
  * into it once it is ready (`/assets/app-page.js`); the rest is the app's own logic: request effects to the server's
- * routes, and `navigate` to a page of the origin, which leaves this one (`leave`)
+ * routes, and `navigate` to a page of the origin, which leaves this one (`window`)
  */
 export function appPage(options: AppPageOptions): string {
     return [
@@ -91,7 +91,7 @@ export const APP_PAGE_JS = String.raw`const read = (id) => JSON.parse(document.g
 const app = read('page-app-document');
 const data = read('page-app-data');
 const holder = document.getElementById('page-app');
-const panel = window.stateuiHost.mount(holder, { ...app, inPage: true, leave: true }, document.title);
+const panel = window.stateuiHost.mount(holder, { ...app, inPage: true, window: true }, document.title);
 holder.addEventListener('stateui:ready', () => {
     panel.write(Object.entries(data).map(([path, value]) => ({ path, value })), { logic: true });
 }, { once: true });

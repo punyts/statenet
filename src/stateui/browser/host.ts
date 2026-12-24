@@ -290,12 +290,6 @@ type AttachRequest = Pick<AppOpenRequest, 'screen' | 'onRaised' | 'onNavigate'>;
 /** A navigation replaces `$.route` or writes below it */
 const ROUTE_PATHS = ['$.route', '$.route.$all'];
 
-/** Loads a page of this window's origin, for a panel that is the page itself (`PanelApp.leave`); another origin is ignored */
-function leaveWindow(path: string): void {
-    const url = new URL(path, window.location.href);
-    if (url.origin === window.location.origin) window.location.assign(url.href);
-}
-
 /** The page bundle's global (`window.stateuiPage`), when the page loaded it */
 function stateuiPage(): StateuiPage | undefined {
     const page = (window as unknown as { stateuiPage?: StateuiPage }).stateuiPage;
@@ -1602,10 +1596,11 @@ interface PanelApp {
     /** True: the panel's element in the page takes the whole of `element` and scrolls (a site page in an `embeddedApp`) */
     readonly fill?: boolean;
     /**
-     * True: the panel is the page itself, and its `navigate` to a `/…` page of the origin loads that page in the window
-     * (`pageLeave`). In the page only; any other panel cannot leave its page
+     * True: the panel is the page itself, so it has the window (the runtime's `window`): its `navigate` to a `/…` page
+     * of the origin loads that page or opens it in a new tab, and its browser effects write the clipboard and keep values
+     * in this browser. In the page only; any other panel has none of these
      */
-    readonly leave?: boolean;
+    readonly window?: boolean;
 }
 
 /** The panel `stateuiHost.mount` returns, and a site page's provider is handed */
@@ -1670,7 +1665,7 @@ class PageView {
             element.append(holder);
             this.holder = holder;
             this.frame = undefined;
-            const runtime = page.createRuntime({ host: holder, nonce: this.nonce, post: (message) => { const copy = structuredClone(message); queueMicrotask(() => this.receive(copy)); }, apps, ...(app.leave === true && { leave: leaveWindow }) });
+            const runtime = page.createRuntime({ host: holder, nonce: this.nonce, post: (message) => { const copy = structuredClone(message); queueMicrotask(() => this.receive(copy)); }, apps, ...(app.window === true && { window: true }) });
             this.runtime = runtime;
             this.keys = (event) => runtime.key(event);
             if ((app.keys ?? []).length > 0) window.addEventListener('keydown', this.keys, true);

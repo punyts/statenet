@@ -35,7 +35,6 @@ export const EDITOR_KEYS = { stage: 'stage', propertyFields: 'propertyFields' } 
  * node's id is mostly that name; the narrow rail's copies of the wide rail's buttons end in `Top`
  */
 export const EDITOR_HEARING: Hearing = {
-    'home.press': { name: 'home' },
     'crumb.select': { name: 'crumb' },
     'screenColumns.change': { name: 'screenColumns' },
     'screenNamesBelow.change': { name: 'screenNamesBelow' },
@@ -52,7 +51,6 @@ export const EDITOR_HEARING: Hearing = {
     'codeEditor.input': { name: 'codeInput' },
     'codeEditor.pathChange': { name: 'codeCursor' },
     'viewMenu.change': { name: 'view' },
-    'open.press': { name: 'open' },
     'previewBack.press': { name: 'previewBack' },
     'blockLayer.change': { name: 'blockLayer' },
     'screenNew.change': { name: 'screenNew' },
@@ -98,6 +96,8 @@ const flags = (...fields: string[]): Operation[] => fields.map((field) => ({ op:
  * (`magnetic-editor-<namespace>`, `magnetic-editor-screens-panel`), named for the part of the editor its fields are about. A field's name is unique
  * across the namespaces, so the page script names a field alone and `EDITOR_FIELDS` says where it is
  */
+/** What the editor keeps in this browser (its WINDOW_LOGIC): the frame per app, the layers, the agent's model, the screens' mode per app */
+const KEPT = ['frame', 'layers', 'model', 'mode'];
 const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     // The app worked on and the window it is edited in: its name and workspace, a notice over everything, and whether
     // the window is narrow (below 760px) and the app blank
@@ -200,12 +200,16 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         ...['settingsWrite', 'frameWords'].map((field) => ({ op: 'set', field, type: 'object', default: {} }))
     ],
     // The address's and the keys' logic (PLACE_LOGIC): a key the page heard, a sheet's button pressed, what is open as the
-    // address names it, what the address asked to open (Back, Forward, a link), and Escape passed on to the page
+    // address names it, what the address asked to open (Back, Forward, a link), and Escape passed on to the page. What
+    // only a window does (WINDOW_LOGIC): the screen the address shows, the running app asked for, the link copied, and
+    // what is kept in this browser (each read and each write a browser effect's holder)
     place: [
         { op: 'set', field: 'keyHeard', type: 'object', default: { key: '', at: 0 } },
-        ...texts('sheetAsk', 'openNow'),
+        ...texts('sheetAsk', 'openNow', 'screenAt', 'modelKeptShown'),
         { op: 'set', field: 'openAsked', type: 'object', default: { side: '', at: 0 } },
-        { op: 'set', field: 'escapeAt', type: 'number', default: 0 }
+        { op: 'set', field: 'escapeAt', type: 'number', default: 0 },
+        { op: 'set', field: 'appOpen', type: 'boolean', default: false },
+        ...['copyLink', ...KEPT.flatMap((name) => [`${name}Kept`, `${name}Keep`])].map((field) => ({ op: 'set' as const, field, type: 'object' as const, default: {} }))
     ],
     // The canvas: the view it shows (Screens, Statenet, Theme, Logic, Locale), the frame's device and size, the zoom, and
     // the language the board shows the app in while it is not the default (the line over the board and its way back)

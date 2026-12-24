@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **The editor's window is its own logic.** The shell no longer copies links, opens the running app, leaves for the
+  board or keeps the frame, layers, model and screens' mode in `localStorage`: the editor's logic does, through browser
+  effects and `navigate` with `tab`. The editor is mounted with `window`, and a panel's `leave` is now `window`
+  (`PanelApp.window`). Breaking. Test: magnetic's `test/systemSeed.test.ts` (the mirror).
+
 - **The editor's keys and what is open are its own logic.** The shell script no longer opens and closes the sheets,
   the Blocks modal or a side panel from a key or the address, nor carries out the editor's keys: it hands the editor a
   key it hears (`$.data.place.keyHeard`) and what the address asks to open (`openAsked`), keeps what the editor says is
