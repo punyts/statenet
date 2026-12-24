@@ -184,7 +184,6 @@ const holder = document.getElementById('editor');
 const MODELS = JSON.parse(document.getElementById('magnetic-models').textContent || '[]');
 /** What the editor is handed when it mounts (shellPage's editorData), by field */
 const EDITOR_DATA = JSON.parse(document.getElementById('magnetic-editor-data').textContent || '{}');
-const OUTCOMES = { stopped: T['chat.stopped'], limit: T['chat.limit'], refused: T['chat.refused'], failed: T['chat.failed'], budget: T['chat.budget'] };
 const READY_MS = 10000;
 
 /*
@@ -302,9 +301,10 @@ function ed(fields, again) {
 }
 /**
  * The records whose writes the editor's logic reacts to: the inspector's sections, the Themes panel, which side panel
- * shows, whether the side page shows, and the sheets (shown, they read their routes)
+ * shows, whether the side page shows, the sheets (shown, they read their routes) and the chat (the agent's events heard,
+ * a request sent, what the next request is about)
  */
-const LOGIC_AT = ['$.data.inspect.', '$.data.themesPanel.', '$.data.rail.sidePanel', '$.data.canvas.sideHidden', '$.data.sheets.'];
+const LOGIC_AT = ['$.data.inspect.', '$.data.themesPanel.', '$.data.rail.sidePanel', '$.data.canvas.sideHidden', '$.data.sheets.', '$.data.talk.'];
 /**
  * Writes paths of the editor's data, with the path data of icons by name that the data names (the Blocks cards'); with
  * logic, as the app's own writes, which its logic reacts to
@@ -414,184 +414,59 @@ holder.addEventListener('stateui:raised', (event) => {
     for (const listener of heardListeners) listener(heard.name, heard.payload);
 });
 
-// The chat: the conversation is the editor's messages; the agent's tool calls its calls
-const messages = [];
-let streaming = null;
-let calls = [];
+/*
+ * The chat is the editor's own logic (magnetic's CHAT_LOGIC): the page hands it the agent's events it hears, each
+ * numbered and with the time it was heard (chatInbox), and lets go of those it has folded in (chatHeld). The page keeps
+ * what only it can do: the stream, the activity drawer's timer, the app read again after a turn and the model chosen
+ * kept in this browser
+ */
+let heardSeq = 0;
+let unfolded = [];
 let running = false;
-let messageCount = 0;
+let events = null;
 function time() { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
-function showMessages() {
-    list('messages', messages);
-    ed({ hasMessages: messages.length > 0, noMessages: messages.length === 0 });
-}
-function addMessage(author, text) {
-    messageCount += 1;
-    const message = { id: 'm' + messageCount, author, text, time: time() };
-    messages.push(message);
-    showMessages();
-    return message;
-}
-function agentMessage() {
-    if (streaming === null) streaming = addMessage(T['editor.agent'], '');
-    return streaming;
-}
-/** How the last turn ended: after a limit, while no turn runs, Continue carries on */
-let lastOutcome = '';
-function showContinue() { ed({ noContinue: running || lastOutcome !== 'limit' }); }
-function finishAgent(entry) {
-    lastOutcome = entry.outcome || '';
-    const message = agentMessage();
-    if (entry.text !== undefined && message.text === '') message.text = entry.text;
-    const steps = entry.tools && entry.tools.length > 0 ? (entry.tools.length === 1 ? T['chat.oneStep'] : fill(T['chat.steps'], { count: entry.tools.length })) : '';
-    const outcome = entry.outcome !== 'finished' || entry.message ? entry.message || OUTCOMES[entry.outcome] || '' : '';
-    const extra = [steps && '_' + steps + '_', outcome && '**' + outcome + '**'].filter(Boolean).join(' · ');
-    if (extra) message.text = (message.text ? message.text + '\n\n' : '') + extra;
-    if (message.text === '') message.text = T['chat.done'];
-    streaming = null;
-    showMessages();
-}
-function setRunning(value) {
-    running = value;
-    ed({ working: value, notWorking: !value });
-    showContinue();
-    if (value) status(T['chat.working']);
-    else if (editorState.status === T['chat.working']) status('');
-}
-function status(text) { ed({ status: text || '', noStatus: !text }); }
-function showCalls() { list('calls', calls); }
-function showHistory(history) {
-    messages.length = 0;
-    streaming = null;
-    for (const entry of history) {
-        if (entry.role === 'person') addMessage(T['editor.you'], entry.text);
-        else finishAgent(entry);
-    }
-    showMessages();
-    showContinue();
-}
-
-function handle(event) {
+function hear(event) {
+    if (!event || typeof event.type !== 'string') return;
+    heardSeq += 1;
+    unfolded.push({ ...event, seq: heardSeq, time: time() });
+    ed({ chatInbox: unfolded.slice() });
     switch (event.type) {
-        case 'state':
-            showHistory(event.history);
-            setRunning(event.running);
-            if (event.running) showDrawer(true);
-            break;
-        case 'person':
-            addMessage(T['editor.you'], event.text);
-            streaming = null;
-            calls = [];
-            showCalls();
-            ed({ note: '' });
-            setRunning(true);
-            showDrawer(true);
-            break;
-        case 'note':
-            ed({ note: ((editorState.note || '') + event.delta).slice(-400) });
-            break;
-        case 'say': {
-            const message = agentMessage();
-            message.text += event.delta;
-            showMessages();
-            break;
-        }
-        case 'tool':
-            ed({ note: '' });
-            calls.push({ id: event.id, line: event.name + (event.summary ? ' — ' + event.summary : '') });
-            showCalls();
-            break;
-        case 'toolDone': {
-            const call = calls.find((item) => item.id === event.id);
-            if (call) { call.line = (event.ok ? '✓ ' : '✗ ') + call.line + ' → ' + event.result; showCalls(); }
-            break;
-        }
-        case 'done':
-            finishAgent({ outcome: event.outcome, message: event.message, tools: [] });
-            setRunning(false);
-            ed({ note: '' });
-            scheduleDrawerClose();
-            editorChanged();
-            void loadBudget();
-            break;
+        case 'state': running = event.running === true; if (running) showDrawer(true); break;
+        case 'person': running = true; showDrawer(true); break;
+        case 'done': running = false; scheduleDrawerClose(); editorChanged(); break;
     }
 }
-
-const events = new EventSource(base + '/events');
-events.onmessage = (message) => handle(JSON.parse(message.data));
-events.onerror = () => { if (events.readyState === EventSource.CLOSED) status(T['chat.disconnected']); };
-
-/** The person's agent use, on the line above the chat bar; the request and Send are off once they may not ask */
-function money(dollars) { return '$' + Number(dollars).toFixed(2); }
-async function loadBudget() {
-    try {
-        const response = await fetch(base + '/budget');
-        if (!response.ok) return;
-        const budget = await response.json();
-        const limited = typeof budget.total === 'number';
-        const spent = limited && budget.used >= budget.total;
-        const line = budget.refusal
-            ? (spent ? fill(T['chat.spentByHand'], { total: money(budget.total) }) : budget.refusal)
-            : limited ? fill(T['chat.budgetLine'], { used: money(budget.used), total: money(budget.total), left: money(Math.max(0, budget.total - budget.used)) }) : '';
-        // The ring: used against the whole budget, in cents; warning from four fifths, danger once spent or refused
-        const used = limited ? Math.round(Math.min(budget.used, budget.total) * 100) : 0;
-        const total = limited ? Math.max(1, Math.round(budget.total * 100)) : 1;
-        const tone = budget.refusal || spent ? 'danger' : used >= total * 0.8 ? 'warning' : 'accent';
-        ed({ budgetLine: line, noBudget: line === '', chatOff: Boolean(budget.refusal), budgetUsed: used, budgetTotal: total, budgetTone: tone });
-    } catch { /* the line stays as it was */ }
+/** Listens to the agent's events again: the stream opens with the conversation so far, which the editor folds in afresh */
+function listen() {
+    if (events) events.close();
+    unfolded = [];
+    events = new EventSource(base + '/events');
+    events.onmessage = (message) => { try { hear(JSON.parse(message.data)); } catch { /* not an event */ } };
+    events.onerror = () => { if (events.readyState === EventSource.CLOSED) ed({ chatSaid: T['chat.disconnected'] }); };
 }
-void loadBudget();
+changeListeners.push((change) => {
+    if (change.path === '$.data.talk.chatHeld') {
+        const folded = change.value && typeof change.value.seq === 'number' ? change.value.seq : 0;
+        unfolded = unfolded.filter((event) => event.seq > folded);
+        return;
+    }
+    if (change.path === '$.data.chat.model' && typeof change.value === 'string' && change.value !== '') { try { localStorage.setItem('magnetic.model', change.value); } catch { /* storage may be blocked */ } return; }
+    if (change.path === '$.data.chat.keepOpen') scheduleDrawerClose();
+});
 
-async function post(path, body) {
-    const response = await fetch(base + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    if (response.ok) return undefined;
-    try { return (await response.json()).message || T['chat.requestRefused']; } catch { return T['chat.requestRefused']; }
-}
-
-// The model of the next request
+// The model of the next request, as last chosen in this browser
 let model = '';
 try { model = localStorage.getItem('magnetic.model') || ''; } catch { /* storage may be blocked */ }
 if (!MODELS.some((item) => item.id === model)) model = MODELS.length > 0 ? MODELS[0].id : '';
 
-async function sendRequest(text) {
-    const value = String(text || '').trim();
-    if (value === '' || running) return;
-    // What the next request shows the agent: what the view shown is about (the views)
-    const context = magneticShell.contextOf ? magneticShell.contextOf() : [];
-    const focus = magneticShell.focus.slice();
-    // The Locale view tells which language the person translates into
-    const translating = magneticShell.translatingOf ? magneticShell.translatingOf() : '';
-    const refused = await post('/turns', { text: value, context, ...(model && MODELS.length > 1 && { model }), ...(focus.length > 0 && { focus }), ...(translating && { translating }) });
-    if (refused !== undefined) { status(refused); void loadBudget(); return; }
-    ed({ blank: false, notBlank: true, hintHidden: true });
-    magneticShell.focus.length = 0;
-    showFocus();
-}
+/** Sends a request to the agent as if typed in the chat bar (the editor's logic sends it) */
+function sendRequest(text) { ed({ chatSent: String(text || '') }, true); }
 
-/**
- * What the next request is about, as removable chips: each by the name it was given (a node as its component and key),
- * else its path. A path has dots, so each chip is keyed by a short id of its own, kept while the path is in the list
- */
-const focusLabels = new Map();
-const focusIds = new Map();
-let focusCount = 0;
-function showFocus() {
-    const paths = magneticShell.focus;
-    for (const path of [...focusIds.keys()]) if (!paths.includes(path)) focusIds.delete(path);
-    const items = {};
-    for (const path of paths) {
-        if (!focusIds.has(path)) focusIds.set(path, 'f' + (++focusCount));
-        items[focusIds.get(path)] = { text: focusLabels.get(path) || path };
-    }
-    ed({ focusItems: items, noFocus: paths.length === 0 });
-}
-
-/** Takes one thing out of what the next request is about, by the id of its chip */
-function removeFocus(id) {
-    const path = [...focusIds].find(([, chip]) => chip === id)?.[0];
-    const index = path === undefined ? -1 : magneticShell.focus.indexOf(path);
-    if (index >= 0) magneticShell.focus.splice(index, 1);
-    showFocus();
+/** Points the next request at a path as well, by the name it was given; the last five are kept */
+function addFocus(path, label) {
+    const focus = (Array.isArray(editorState.chatFocus) ? editorState.chatFocus : []).filter((entry) => entry && typeof entry.path === 'string');
+    if (focus.some((entry) => entry.path === path)) return;
+    ed({ chatFocus: [...focus, { path, label: label || '' }].slice(-5) });
 }
 
 /**
@@ -825,17 +700,9 @@ heardListeners.push((name, payload) => {
         // The persona this device uses: '-' is the base settings. The page's own write of the menu is heard too, and changes nothing
         case 'persona': if (typeof value === 'string' && value !== personaNow) void choose({ persona: value === '-' ? '' : value }); return;
         case 'language': if (typeof value === 'string' && value !== document.documentElement.lang) { editorState.lookLanguage = value; void choose({ language: value }); } return;
-        case 'chat.send': void sendRequest(value); return;
         case 'chatToggle': showChat(!chatOpen); return;
         case 'chatClose': showChat(false); return;
-        case 'keepOpen': ed({ keepOpen: Boolean(value) }); scheduleDrawerClose(); return;
-        case 'model': if (typeof value === 'string') { model = value; try { localStorage.setItem('magnetic.model', model); } catch { /* storage may be blocked */ } } return;
-        case 'stop': void post('/stop', {}); return;
-        case 'continue': void sendRequest(T['chat.continueRequest']); return;
-        case 'idea1': case 'idea2': case 'idea3': void sendRequest(T['shell.' + name]); return;
         case 'hintClose': hintClosed = true; ed({ hintHidden: true }); return;
-        case 'focusClear': magneticShell.focus.length = 0; showFocus(); return;
-        case 'focusRemove': if (typeof value === 'string') removeFocus(value); return;
         case 'tab': if (typeof value === 'string') editorState.tab = value; return;
         case 'library': showLibraryPanel(!libraryOpen); return;
         case 'libraryClose': showLibraryPanel(false); return;
@@ -844,8 +711,7 @@ heardListeners.push((name, payload) => {
 
 /**
  * What the sheets' logic asks of the page (magnetic's SHEETS_LOGIC, shellGo), which only a window can do: copy a link, open
- * a page of the origin in a new tab, leave for another, or ask the agent what a row of the Connections or Shared data
- * panel asks
+ * a page of the origin in a new tab, or leave for another (a row asking the agent is the chat's logic)
  */
 let shellGoAt = 0;
 changeListeners.push((change) => {
@@ -857,7 +723,6 @@ changeListeners.push((change) => {
         case 'copy': navigator.clipboard.writeText(go.value).then(() => ed({ shareStatus: T['share.copied'] }), () => ed({ shareStatus: go.value })); return;
         case 'open': if (go.value.startsWith('/')) window.open(go.value, '_blank', 'noopener'); return;
         case 'leave': if (go.value.startsWith('/')) location.assign(go.value); return;
-        case 'ask': void sendRequest(go.value); return;
     }
 });
 
@@ -1350,13 +1215,9 @@ const magneticShell = {
     setTool,
     onTool: (listener) => toolListeners.push(listener),
     editing,
-    focus: [],
     /** Points the next request at a path; the State tab opens the chat to ask, a node added to the chat leaves it as it is */
     ask(path, label, open = true) {
-        if (label) focusLabels.set(path, label);
-        if (!magneticShell.focus.includes(path)) magneticShell.focus.push(path);
-        magneticShell.focus.splice(0, Math.max(0, magneticShell.focus.length - 5));
-        showFocus();
+        addFocus(path, label);
         if (open) showChat(true);
     },
     /** The app has screens (false) or none (true): screens.js says */
@@ -1444,8 +1305,6 @@ const magneticShell = {
         if (on) { showLibraryPanel(false); openSide(sidePanel, false); }
         showWidth();
     },
-    /** What the next request tells the agent about, by the view shown: set by the views */
-    contextOf: null,
     /** Shows a view by its name (statenet, as the inspector's Open Statenet asks): set by the views */
     showView: null,
     /** Shows the Logic view with a unit open at the side, by its id (rules.addBookPressed, as the inspector's Open in Logic asks): set by the views */
@@ -1532,16 +1391,6 @@ function follow(record, at, change) {
 
 // ---- The view selector ---------------------------------------------------------------------------------------------
 
-function contextOf() {
-    if (view === 'theme') return ['theme'];
-    if (view === 'components') return ['layout'];
-    if (view === 'statenet') return ['data'];
-    if (view === 'logic') return ['logic'];
-    if (view === 'locale') return ['locale'];
-    // Boxes shows the layout as laid out: the agent is told the Layout context for it
-    return ['screens', ...new Set(LAYERS.filter((name) => layers[name]).map((name) => (name === 'boxes' ? 'layout' : name)))];
-}
-shell.contextOf = contextOf;
 shell.showView = (name) => setView(name);
 /** The Logic view, with a unit open at the side: the side panel reads the logic and opens it */
 shell.openUnit = (id) => { setView('logic'); void askUnit({ go: 'open', unit: id }); };
@@ -1797,16 +1646,14 @@ function componentsChanged(event) {
 new MutationObserver(() => { if (view === 'components') void readComponents(); }).observe(document.body, { attributes: true, attributeFilter: ['data-revision'] });
 
 /*
- * The Locale view (magnetic's locale.mjs) keeps in the editor the language translated into, which the agent is told
- * with the view's context, the languages it holds unsaved, which the inspector's Translations offer a field in too,
+ * The Locale view (magnetic's locale.mjs) keeps in the editor the language translated into, which the chat's logic tells
+ * the agent with the view's context, the languages it holds unsaved, which the inspector's Translations offer a field in too,
  * and what it asks: Show on the board shows the board's live app in the language chosen (held by the shell, not saved)
  * with the Screens view, and Open the run page opens the app's own page in it in a new tab
  */
-let translating = '';
 let languagesHeld = [];
 const localeAsk = { go: '', locale: '', at: 0 };
 editor.onChange((change) => {
-    if (change.path === '$.data.canvas.translating') { translating = typeof change.value === 'string' ? change.value : ''; return; }
     if (change.path === '$.data.canvas.languagesHeld') { languagesHeld = Array.isArray(change.value) ? change.value.filter((code) => typeof code === 'string') : []; return; }
     const at = localeAsk.at;
     if (follow(localeAsk, '$.data.canvas.localeAsk', change) && localeAsk.at !== at && localeAsk.locale) localeAsked(localeAsk.go, localeAsk.locale);
@@ -1815,7 +1662,6 @@ function localeAsked(go, code) {
     if (go === 'board') { shell.showIn({ locale: code }); setView('screens'); return; }
     if (go === 'run') window.open(new URL('/apps/' + encodeURIComponent(appId) + '?locale=' + encodeURIComponent(code), location.href).href, '_blank', 'noopener');
 }
-shell.translatingOf = () => (view === 'locale' && translating) || '';
 shell.languagesHeld = () => languagesHeld.slice();
 // The board's language, which Show the app in starts at
 const boardShown = (code) => editor.set({ boardLocale: code || '' });
@@ -1862,7 +1708,7 @@ SHORT.addEventListener('change', showWidth);
 
 /** Everything the editor shows, written again after it (re)loads */
 function showAll() {
-    const blank = document.body.dataset.blank === 'true' && messages.length === 0;
+    const blank = document.body.dataset.blank === 'true';
     ed({
         size,
         frame,
@@ -1875,11 +1721,8 @@ function showAll() {
         noModels: MODELS.length < 2 || PHONE.matches
     });
     showTool();
-    showMessages();
-    showCalls();
-    showFocus();
-    setRunning(running);
     showChat(chatOpen);
+    listen();
     showWidth();
     drawShownIn();
     if (editing()) { applyOpen(address.open); watchStage(); }

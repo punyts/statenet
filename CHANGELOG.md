@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **The editor's chat is its own logic.** The shell script no longer folds the agent's events, sends requests,
+  keeps what the next request is about or reads the agent use: it hands each event it hears, numbered, to
+  `$.data.talk.chatInbox` and lets go of those the editor folded in, listens again each time an editor mounts, keeps
+  the activity drawer's timer and the model chosen in this browser, and `magneticShell.ask` and `request` write the
+  editor's `chatFocus` and `chatSent`. `contextOf` and `translatingOf` are gone; the hearing loses the chat's ten
+  entries; `$.data.talk.` reaches the editor's logic. Test in magnetic `test/systemSeed.test.ts` (the fields and
+  hearing match the seed's editor).
 - **The editor's sheets are its own logic.** The Share, Mounts and feedback sheets and the Connections and Shared data
   panels no longer load or send from the shell script: the shell opens and closes the sheets for the address, and
   carries out what the sheets' logic hands it in `$.data.sheets.shellGo` (copy a link, open a page in a new tab, leave

@@ -38,11 +38,6 @@ export const EDITOR_HEARING: Hearing = {
     'home.press': { name: 'home' },
     'share.press': { name: 'share' },
     'zoomReset.press': { name: 'zoomReset' },
-    'focusRemove.remove': { name: 'focusRemove' },
-    'model.change': { name: 'model' },
-    'keepOpen.change': { name: 'keepOpen' },
-    'stop.press': { name: 'stop' },
-    'continue.press': { name: 'continue' },
     'crumb.select': { name: 'crumb' },
     'screenColumns.change': { name: 'screenColumns' },
     'screenNamesBelow.change': { name: 'screenNamesBelow' },
@@ -90,9 +85,6 @@ export const EDITOR_HEARING: Hearing = {
     'layerLogicMenu.press': { name: 'layerLogic' },
     'layerBoxesMenu.press': { name: 'layerBoxes' },
     'libraryTop.press': { name: 'library' },
-    'idea1.press': { name: 'idea1' },
-    'idea2.press': { name: 'idea2' },
-    'idea3.press': { name: 'idea3' },
     'turn.press': { name: 'turn' },
     'open.press': { name: 'open' },
     'feedback.press': { name: 'feedback' },
@@ -100,9 +92,7 @@ export const EDITOR_HEARING: Hearing = {
     'zoomOut.press': { name: 'zoomOut' },
     'zoomIn.press': { name: 'zoomIn' },
     'zoomFit.press': { name: 'zoomFit' },
-    'focusClear.press': { name: 'focusClear' },
     'chatToggle.press': { name: 'chatToggle' },
-    'request.send': { name: 'chat.send' },
     'chatClose.press': { name: 'chatClose' },
     'hintClose.press': { name: 'hintClose' },
     'previewBack.press': { name: 'previewBack' },
@@ -228,6 +218,17 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
             'mountAddWrite', 'mountRemoveWrite', 'mountOrderWrite', 'feedbackWrite'].map((field) => ({ op: 'set', field, type: 'object', default: {} })),
         // What only the page can do, which the shell carries out: copy a link, open a page in a new tab, leave for another, ask the agent
         { op: 'set', field: 'shellGo', type: 'object', default: { go: '', value: '', at: 0 } }
+    ],
+    // The chat's logic (magnetic's CHAT_LOGIC): the agent's events the page heard, the conversation they fold into, a
+    // request sent and what the editor held then, a press, the last line said of a request, what the next request is
+    // about and the chip removed from it, the chat's words, and the agent's routes (a turn, stop, the agent use)
+    talk: [
+        { op: 'set', field: 'chatInbox', type: 'array', default: [] },
+        ...['chatHeld', 'chatNext', 'chatAsk'].map((field) => ({ op: 'set', field, type: 'any' })),
+        ...texts('chatSent', 'chatPress', 'chatSaid', 'chatFocusOut'),
+        ...['chatFocus', 'chatFocusNext'].map((field) => ({ op: 'set', field, type: 'array', default: [] })),
+        { op: 'set', field: 'chatWords', type: 'object', default: {} },
+        ...['turnsWrite', 'stopWrite', 'budgetRead'].map((field) => ({ op: 'set', field, type: 'object', default: {} }))
     ],
     // The canvas: the view it shows (Screens, Statenet, Theme, Logic, Locale), the frame's device and size, the zoom, and
     // the language the board shows the app in while it is not the default (the line over the board and its way back)
