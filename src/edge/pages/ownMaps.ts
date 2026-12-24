@@ -75,23 +75,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         '$.data.sharedPanel.cannotManageData': [
             'sharedManage.hidden'
         ],
-        '$.data.inspector.noCrumbs': [
-            'crumb.hidden',
-            'crumbLine.hidden'
-        ],
-        '$.data.inspector.noSelection': [
-            'nameInline.hidden',
-            'layoutPart.hidden',
-            'namePart.hidden',
-            'styleProps.hidden',
-            'eventsPart.hidden'
-        ],
-        '$.data.inspector.hasSelection': [
-            'selectHint.hidden'
-        ],
-        '$.data.inspect.styleNoteHidden': [
-            'styleNotePart.hidden'
-        ],
         '$.data.code.noCodeStatus': [
             'codeStatusPart.hidden'
         ],

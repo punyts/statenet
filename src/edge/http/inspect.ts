@@ -1,18 +1,19 @@
 import { SCRIPT_TEXTS } from './text.js';
 import { LIBRARY_RANK_JS } from './libraryRank.js';
 import { MAX_NODE_OPERATIONS } from '../inspector/constants.js';
-import { CRUMBS_JS } from './crumbs.js';
 import { HISTORY_JS } from './history.js';
 import { localeRefusal } from '../locale/localeRefusal.js';
 
 /**
  * `/assets/inspect.js`: the editor's inspector, after `/assets/host.js` and `/assets/shell.js`.
  *
- * The inspector's tabs are part of the editor app (`magneticShell.editor`): this script writes what they show into the
+ * The inspector's tabs are part of the editor app (`magneticShell.editor`). What is selected and what the tabs show of
+ * it is the editor's logic (`INSPECT_READ_LOGIC`, docs/design/editor-all-stateui.md 6i): this script hands it each
+ * document of the live app (`inspectLive`), asks for a part (`inspectPath`), and writes the rest the tabs show into the
  * editor's data (its records, such as `$.data.inspector`, and the lists `components` and `partData`, the selected part's
  * links to state that the Data tab shows), fills its `propertyFields` panel with
  * a field per property, and acts on what it hears from the editor. The board draws the selection, the hover and where a
- * part lands over the live app (`magneticScreens.markSelected`, `magneticScreens.placing`: its card's inspect drawing
+ * part lands over the live app (`magneticScreens.placing`: its card's inspect drawing
  * over the live app's boxes and drop zones, docs/design/editor-all-stateui.md 4d).
  * Every change goes to the server as one checked
  * `ui_nodes_write` (`POST /edit/<id>/nodes`) at the revision the page holds (`magneticShell.revision`), one write at a
@@ -77,7 +78,7 @@ import { localeRefusal } from '../locale/localeRefusal.js';
  * - State: `$.data` as a tree, what shows, reads and writes each path (a part whose component writes a property linked
  *   to it, such as a field's value, and the logic units), and the changes as they happen.
  */
-export const INSPECT_JS = String.raw`${SCRIPT_TEXTS}${LIBRARY_RANK_JS}${HISTORY_JS}${CRUMBS_JS}${localeRefusal.toString()}
+export const INSPECT_JS = String.raw`${SCRIPT_TEXTS}${LIBRARY_RANK_JS}${HISTORY_JS}${localeRefusal.toString()}
 const appId = document.body.dataset.appId;
 const base = '/edit/' + encodeURIComponent(appId);
 const shell = window.magneticShell;
@@ -94,7 +95,6 @@ const TEXT_SAVE_MS = 600;
 /** How long the selected part's links wait after a change of state before they are shown again */
 const PART_DATA_MS = 150;
 
-let selected = null;
 let placing = null;
 /** Bumped by each start and stop of placing, so a late read for an earlier one is dropped */
 let placingRun = 0;
@@ -103,7 +103,6 @@ let placingRun = 0;
  * theme, a logic module or a dataset the screen has no part for, the gaps between the screens' cards for a screen
  */
 let zones = null;
-let crumbPaths = [];
 /** A name logic, links and on targets find a part by */
 const NAME = /^[A-Za-z_][A-Za-z0-9_-]*$/;
 /** True while a computed value is written and read again: a second change waits, or it would be built from what the part was */
@@ -221,14 +220,15 @@ async function sendNodes(operations, undo, heard) {
     try {
         const added = reads ? reads.draw(operations) : undefined;
         drawn = Boolean(added);
+        if (drawn) feedLive();
         if (added && heard) heard(added);
         response = await shell.send('nodes', { operations, ...(undo ? { undo } : {}) });
     } catch (error) {
-        if (drawn) reads.undraw();
+        if (drawn) { reads.undraw(); feedLive(); }
         throw error;
     }
     const body = await response.json().catch(() => ({}));
-    if (!response.ok && drawn) reads.undraw();
+    if (!response.ok && drawn) { reads.undraw(); feedLive(); }
     if (response.status === 409) {
         // The app changed elsewhere: what is shown is read again, the field written included (what was typed was not
         // written); the write effects empty Undo and Redo
@@ -536,34 +536,6 @@ shell.onTool((tool) => {
     if (tool === 'use') closeInspector();
 });
 
-/** The words of the breadcrumb (crumbsOf) */
-const CRUMB_WORDS = { app: T['inspect.app'], row: T['inspect.slotRow'], empty: T['inspect.slotEmpty'], cell: T['inspect.slotCell'] };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /** One write of logic units after the page's writes before it; the part is read again, and the form closes, once it is made */
 async function writeUnits(units) {
     const node = selected;
@@ -658,18 +630,37 @@ async function sendLocale(code, writes, drop, step) {
 /** A field for a setting of a layout or a placement (a FieldSpec of stateui-app), heard by its id (onRaised) */
 
 
-function showProperties(info, again) {
-    // The trail to the part's parent: the heading below it names the part itself
-    const crumbs = crumbsOf(info.path, CRUMB_WORDS, labelFor).slice(0, -1);
-    crumbPaths = crumbs.map((crumb) => crumb.path);
-    const items = Object.fromEntries(crumbs.map((crumb, index) => ['c' + index, { _label: crumb.label }]));
-    const summary = info.component && info.component.summary ? '. ' + info.component.summary : '';
-    editor.set({ crumbs: items, crumb: '', noCrumbs: crumbs.length === 0, noSelection: false, hasSelection: true, heading: info.settings.component + summary, propertiesLanguages: languagesShown(), styleTokens: (info.component && info.component.tokens) || [], styleNoteHidden: Boolean(info.component && info.component.tokens && info.component.tokens.length > 0), styleTheme: info.settings.theme || {}, nodeScope: selected && selected.path === info.path ? selected.scope : null });
-    // The part read starts the sections' computes; again, also when it reads as before
-    editor.set({ nodeInfo: info }, again);
-    followLive(info);
+/**
+ * The part selected, as the editor's logic reads it (INSPECT_READ_LOGIC, docs/design/editor-all-stateui.md 6i): its path,
+ * node, what it may name and its tag; null with none. The script follows it for the writes it still makes of the part
+ */
+let selected = null;
+function selectionChanged() {
+    const path = editor.state.inspectSelected;
+    const info = editor.state.nodeInfo;
+    const next = typeof path === 'string' && path !== '' && info && info.path === path ? { path, info, scope: editor.state.nodeScope, label: info.settings.component + ' · ' + lastKey(path) } : null;
+    const was = selected ? selected.path : '';
+    selected = next;
+    if (!next) actionQueue.length = 0;
+    if (!next || next.path !== was) followLive(next ? next.info : null);
     // The Data tab, once opened, shows the part's links as the document now has them: a write may have changed them
-    if (stateInfo) void loadState();
+    if (stateInfo) void loadState(); else showPartData();
+}
+/** Asks the editor's logic for a part; an empty path lets the selection go */
+function select(path) { editor.set({ inspectPath: typeof path === 'string' ? path : '' }); }
+function unselect() { select(''); }
+/**
+ * The selected part is read again by the logic with each document the live app gets. again has it read once more as it
+ * is: a write not made leaves the part as it was while its fields show what was typed or chosen
+ */
+function reread(redraw, inWrite, again) {
+    if (again) editor.set({ inspectAgain: Date.now() });
+    return Promise.resolve();
+}
+/** Hands what the live app shows, its document and part revision, to the editor's logic */
+function feedLive() {
+    const snapshot = host && host.snapshot ? host.snapshot() : undefined;
+    editor.set({ inspectLive: snapshot ? { document: snapshot.document, ...(typeof snapshot.part === 'number' && { part: snapshot.part }) } : null });
 }
 
 /** The languages the properties section draws translations in besides the app's: those the Locale view holds unsaved and the one the board shows */
@@ -685,6 +676,7 @@ let stopLive = () => undefined;
 function followLive(info) {
     stopLive();
     stopLive = () => undefined;
+    if (!info) { editor.set({ liveState: {} }); return; }
     const liveNode = host && host.liveNode;
     const properties = info && info.component && info.component.properties ? info.component.properties : {};
     const names = Object.keys(properties).filter((name) => properties[name] && Array.isArray(properties[name].writtenOn));
@@ -695,111 +687,10 @@ function followLive(info) {
     stopLive = liveNode.follow(path, names, read);
 }
 
-function clearProperties() {
-    stopLive();
-    stopLive = () => undefined;
-    editor.set({ liveState: {}, styleTokens: [], styleTheme: {}, styleNoteHidden: true });
-    crumbPaths = [];
-    actionQueue.length = 0;
-    editor.set({ crumbs: {}, crumb: '', noCrumbs: true, noSelection: true, hasSelection: false, heading: T['inspect.pressS'], nodeInfo: null, nodeScope: null });
-    showPartData();
-}
-
-/**
- * A node and what it may name, read together, once the page's writes sent so far are done: a read that started before
- * a write of the page would show the part as it was before it. inWrite is true for a read a write makes itself (after
- * a refusal), which does not wait for the write it is part of. The page's revision moves on to the one both were read at
- */
-async function readNode(path, inWrite) {
-    if (!inWrite) await shell.written();
-    const [info, scope] = await Promise.all([readHeld('node', path), readHeld('scope', path)]);
-    shell.revised(Math.min(info.revision, scope.revision));
-    return { info, scope };
-}
-
-/**
- * Reads the selected part and what it may name again, after a refusal or a write that changed more than a setting.
- * redraw draws its fields again; an open name field keeps what was typed. A part that is gone is let go of. With no
- * part to read, the app's revision alone is read (the screens answer it), so the next write is not refused again.
- * inWrite is true when a write of the page reads again itself (readNode)
- */
 /** The properties section's fields show what the part holds, the text typed in them let go of (its write was not made) */
 function dropTyped() {
     const at = editor.pathOf('props');
     if (at) editor.command(at, 'drop');
-}
-
-/**
- * Reads the selected part again; with redraw its sections are drawn from it, and with again also when it reads as
- * before (a write not made leaves the part as it was, while its fields show what was typed or chosen). A read
- * answered after a later one was asked for is dropped: it holds the part as it was before a write since made
- */
-let readsAsked = 0;
-async function reread(redraw, inWrite, again) {
-    const node = selected;
-    const asked = ++readsAsked;
-    let read;
-    try {
-        if (!node) throw new Error('nothing selected');
-        read = await readNode(node.path, inWrite);
-    } catch {
-        if (node && selected === node) unselect();
-        await shell.readRevision();
-        return;
-    }
-    if (selected !== node || asked !== readsAsked) return;
-    node.info = read.info;
-    node.scope = read.scope;
-    if (redraw) showProperties(node.info, again);
-}
-
-/**
- * Selects a part. Given the paths a click went through, innermost first, it selects the first the document holds: a
- * part a component draws itself, such as a list's record view, is not one, so a click on it selects the list. It reads
- * after the page's writes on their way, unless drawn says the part is in the document the live app draws already (a
- * dropped node, selected before the server answers)
- */
-async function select(pathOrPaths, drawn) {
-    const paths = Array.isArray(pathOrPaths) ? pathOrPaths : [pathOrPaths];
-    let read;
-    let path;
-    try {
-        if (!drawn) await shell.written();
-        // Each path alone first (a part the document does not hold answers 404); what it may name only for the one found
-        let found;
-        for (const each of paths) {
-            try {
-                found = await readHeld('node', each);
-                path = each;
-                break;
-            } catch (error) {
-                if (error.status !== 404 || each === paths[paths.length - 1]) throw error;
-            }
-        }
-        const scope = await readHeld('scope', path);
-        shell.revised(Math.min(found.revision, scope.revision));
-        read = { info: found, scope };
-    } catch (error) {
-        says(error.message, true);
-        return;
-    }
-    const info = read.info;
-    selected = { path, info, scope: read.scope, rect: null, label: info.settings.component + ' · ' + lastKey(path) };
-    showProperties(info);
-    markOnBoard();
-    shell.showInspector(true);
-    showTab('properties');
-}
-
-/** Tells the board which part is selected, which it outlines on the live card */
-function markOnBoard() {
-    if (window.magneticScreens && window.magneticScreens.markSelected) window.magneticScreens.markSelected(selected ? { path: selected.path, tag: selected.label } : null);
-}
-
-function unselect() {
-    selected = null;
-    markOnBoard();
-    clearProperties();
 }
 
 async function removeSelected() {
@@ -1160,10 +1051,6 @@ async function onSection(change) {
         await out;
         return;
     }
-    if (change.path === '$.data.inspect.goTo' && typeof change.value === 'string' && change.value !== '') {
-        editor.set({ goTo: '' });
-        void select(change.value);
-    }
 }
 
 /**
@@ -1245,11 +1132,6 @@ function onRaised(report) {
 /** What the script hears of the editor's own nodes (EDITOR_HEARING) */
 function onHeard(name, payload) {
     switch (name) {
-        case 'crumb': {
-            const index = Number(String(valueOf(payload)).replace(/^c/, ''));
-            if (crumbPaths[index]) void select(crumbPaths[index]);
-            return;
-        }
         // Move: the selected part is placed again, in a drop zone of the live card (its own place and what it holds have none)
         case 'search': search = String(valueOf(payload) ?? ''); showLibrary(); return;
         case 'category': category = String(valueOf(payload) ?? 'all'); showLibrary(); return;
@@ -1286,7 +1168,6 @@ function historyChanged(change) {
     const count = change.path === HISTORY_AT ? (change.value && change.value.replayed) : change.path === HISTORY_AT + '.replayed' ? change.value : undefined;
     if (typeof count !== 'number' || count === replayed) return;
     replayed = count;
-    void reread(true);
     shell.editorChanged();
     shell.appChanged();
 }
@@ -1340,21 +1221,17 @@ document.addEventListener('keydown', (event) => {
     if (!host || !shell) return;
     editor.onRaised(onRaised);
     editor.onChange((change) => {
-        if (change.path.startsWith('$.data.inspect.')) void onSection(change);
-        // the inspector closed, or another side panel opened in its place, lets the selection go, as its close does
-        else if (change.path === '$.data.rail.sidePanel' && change.value !== 'inspector' && selected) unselect();
+        if (change.path === '$.data.inspect.inspectSelected' || change.path === '$.data.inspect.nodeInfo' || change.path === '$.data.inspect.nodeScope') selectionChanged();
+        else if (change.path.startsWith('$.data.inspect.')) void onSection(change);
         else if (change.path.startsWith(HISTORY_AT)) historyChanged(change);
     });
     editor.onHeard(onHeard);
-    // Any other write of the page (a property, the Screens panel, a view) moves the revision on and empties Undo and Redo.
-    // A revision the page read (a view's load, a list read again) instead of getting as its own write's answer means
-    // the app may have changed elsewhere: the selected part is read again, so a setting built from what it shows
-    // (a layout, a rename) is not built from what the part was
+    // The live app's documents go to the editor's logic, which reads the selected part from them
+    addEventListener('stateui:document', feedLive);
+    feedLive();
+    editor.set({ propertiesLanguages: languagesShown() });
     // The board shown in another language: the selected part's Translations put that one first
     if (shell.onShownIn) shell.onShownIn(() => editor.set({ propertiesLanguages: languagesShown() }));
-    shell.onRevision((next, read) => {
-        if (read && selected && selected.info.revision !== next) void reread(true);
-    });
     // The part an inspector-made rule is about, selected from the Logic view
     shell.inspectPart = (path) => { void select(path); };
     /** A part removed from its container by the Layout layer; the part selected goes with it when it is in it */
@@ -1366,7 +1243,7 @@ document.addEventListener('keydown', (event) => {
     /** A + of the Layout layer: the library opens aimed at the container, and the component pressed goes at its end */
     shell.placeInto = (path, key, layout, accepts) => aimAt(path, key, layout, accepts);
     // The editor writes again what it shows each time it (re)loads
-    editor.onReady(() => { showLibrary(); if (selected) showProperties(selected.info); else clearProperties(); });
+    editor.onReady(() => { showLibrary(); feedLive(); });
     try {
         const listed = await getJson('/components');
         layouts = listed.layouts || {};

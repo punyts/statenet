@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **The inspector's selection is out of the page.** Breaking. `/assets/inspect.js` no longer reads the selected part
+  or draws its breadcrumb, heading and mark: the editor's logic does. The script hands it each document of the live
+  app (`inspectLive`), also after a write it draws ahead of the server, asks for a part by `inspectPath`, stamps
+  `inspectAgain` after a refusal, and follows the selection for the writes it still makes. `crumbs.ts`,
+  `magneticScreens.markSelected`, the `crumb` hearing, the selection's own maps and five `inspect.*` texts are gone.
+  Test: magnetic's `test/systemSeed.test.ts` (the editor's own map and records match).
+
 - **The screens board is out of the page.** Breaking. `/assets/screens.js` no longer draws or changes the board:
   the board page's own logic does. The script reads the screens, the frame, the areas, the address and the
   inspector's marks into the editor's fields, moves the address, the zoom control and the live app as the board asks,

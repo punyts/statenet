@@ -35,7 +35,6 @@ export const EDITOR_KEYS = { stage: 'stage', propertyFields: 'propertyFields' } 
  * node's id is mostly that name; the narrow rail's copies of the wide rail's buttons end in `Top`
  */
 export const EDITOR_HEARING: Hearing = {
-    'crumb.select': { name: 'crumb' },
     'category.change': { name: 'category' },
     'views.change': { name: 'view' },
     'viewMenu.change': { name: 'view' },
@@ -101,8 +100,10 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     ],
     // The inspector: what it is doing, the selection's breadcrumb and heading, the open tab, and the state path chosen
     inspector: [
-        ...texts('inspectorStatus', 'heading', 'crumb'),
+        ...texts('inspectorStatus', 'heading'),
         { op: 'set', field: 'crumbs', type: 'object', default: {} },
+        { op: 'set', field: 'crumbPressed', type: 'any' },
+        { op: 'set', field: 'crumbAsk', type: 'any' },
         { op: 'set', field: 'tab', type: 'string', default: 'properties' },
         ...flags('noSelection', 'noCrumbs', 'hasSelection')
     ],
@@ -294,6 +295,11 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     inspect: [
         { op: 'set', field: 'nodeInfo', type: 'any' },
         { op: 'set', field: 'nodeScope', type: 'any' },
+        ...texts('inspectPath', 'inspectSelected'),
+        { op: 'set', field: 'inspectLive', type: 'any' },
+        { op: 'set', field: 'inspectSource', type: 'object', default: {} },
+        { op: 'set', field: 'inspectLibrary', type: 'object', default: {} },
+        { op: 'set', field: 'inspectAgain', type: 'number', default: 0 },
         { op: 'set', field: 'goTo', type: 'string', default: '' },
         { op: 'set', field: 'nameIntent', type: 'any' },
         { op: 'set', field: 'nameWrite', type: 'any' },

@@ -12,7 +12,8 @@ import { SCREENS_APP, SCREENS_KEYS } from '../screens/ScreensPage.js';
  * - **In:** the screens listed from the document the live view holds (`boardList`, read again with every new document),
  *   the frame's size (`boardFrame`), what the editor's panels leave free and where a card fits (`boardArea`,
  *   `boardInset`), the address at the start and on Back and Forward (`boardAddress`), whether the editor shows
- *   (`boardEditing`), and what the inspector asks of the live card (`boardMark`, `boardDropping`, `boardPan`).
+ *   (`boardEditing`), and what the inspector asks of the live card (`boardDropping`, `boardPan`); the editor's logic writes the part
+ *   selected (`boardMark`).
  * - **Out:** the address the board asks for (`boardGo`), its zoom on the editor's zoom control (`boardZoom`), the live
  *   app sent to the screen worked on (`screenName`), the inspector's presses on the live card (`boardRelay`), the hand
  *   letting presses through the inspector's shield (`boardHand`, `data-hand`), and the editor's zoom running the canvas.
@@ -184,7 +185,6 @@ window.magneticScreens = {
     cards,
     panBy: (dx, dy) => { if (Number.isFinite(dx) && Number.isFinite(dy)) editor.set({ boardPan: stamp({ dx, dy }) }); },
     settle: () => undefined,
-    markSelected: (selection) => editor.set({ boardMark: selection && typeof selection.path === 'string' ? { path: selection.path, tag: String(selection.tag || '') } : null }),
     placing: (what) => editor.set({ boardDropping: what && (what.kind === 'part' || what.kind === 'records') ? { kind: what.kind, ...(typeof what.move === 'string' ? { move: what.move } : {}) } : null })
 };
 
