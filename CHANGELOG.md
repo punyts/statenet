@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **The screens board is out of the page.** Breaking. `/assets/screens.js` no longer draws or changes the board:
+  the board page's own logic does. The script reads the screens, the frame, the areas, the address and the
+  inspector's marks into the editor's fields, moves the address, the zoom control and the live app as the board asks,
+  and relays the inspector's presses on the live card. `SCREENS_HEARING` is empty, the board's own map and the
+  Screens panel's hearing are removed, and the unused `screens.*` texts are gone. Test:
+  magnetic `test/systemSeed.test.ts`, statenet-server `src/screens/ScreensPage.test.ts`.
+
 - **Code mode is out of the page.** `/assets/code.js` and `src/edge/http/code.ts` are removed, with the Code
   pane's hearing and texts: the editor's logic lists, reads and writes the parts. The board's Code switch writes the
   editor's `codeMode` and reads it back. Breaking. Covered by magnetic's `test/systemSeed.test.ts`.

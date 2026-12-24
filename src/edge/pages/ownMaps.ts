@@ -63,15 +63,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         '$.data.blocks.blockAimed': [
             'blockLayer.hidden'
         ],
-        '$.data.screensPanel.isHome': [
-            'screenHome.hidden'
-        ],
-        '$.data.screensPanel.notHome': [
-            'isHomePart.hidden'
-        ],
-        '$.data.screensPanel.noScreensStatus': [
-            'screensStatusPart.hidden'
-        ],
         '$.data.connectionsPanel.noConnectionsStatus': [
             'connectionsStatusPart.hidden'
         ],
@@ -155,71 +146,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         ],
         '$.data.panes.codeHidden': [
             'codePane.hidden'
-        ]
-    },
-    'magnetic-screens': {
-        '$.data.screens.view.x': [
-            'canvas.x'
-        ],
-        '$.data.screens.view.y': [
-            'canvas.y'
-        ],
-        '$.data.screens.view.zoom': [
-            'canvas.zoom'
-        ],
-        '$.data.screens.inset': [
-            'canvas.inset'
-        ],
-        '$.data.screens.hand': [
-            'canvas.hand'
-        ],
-        '$.data.screens.lanes': [
-            'board.columns'
-        ],
-        '$.data.screens.tiles': [
-            'board.records'
-        ],
-        '$.data.screens.names': [
-            'board.movable'
-        ],
-        '$.data.screens.menu.open': [
-            'screenMenu.open'
-        ],
-        '$.data.screens.menu.label': [
-            'screenMenu._title'
-        ],
-        '$.data.screens.menu.confirming': [
-            'actionsPart.hidden'
-        ],
-        '$.data.screens.menu.workOn': [
-            'menuWorkOn._title'
-        ],
-        '$.data.screens.menu.title': [
-            'menuTitle.value'
-        ],
-        '$.data.screens.menu.name': [
-            'menuName.value'
-        ],
-        '$.data.screens.menu.noEarlier': [
-            'menuEarlier.hidden'
-        ],
-        '$.data.screens.menu.noLater': [
-            'menuLater.hidden'
-        ],
-        '$.data.screens.menu.noHome': [
-            'menuHome.hidden'
-        ],
-        '$.data.screens.menu.notConfirming': [
-            'confirmPart.hidden'
-        ],
-        '$.data.screens.menu.question': [
-            'questionPart._text'
-        ],
-        '$.data.screens.menu.status': [
-            'statusPart._text'
-        ],
-        '$.data.screens.menu.noStatus': [
-            'statusPart.hidden'
         ]
     },
     'magnetic-theme': {

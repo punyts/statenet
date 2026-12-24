@@ -36,21 +36,11 @@ export const EDITOR_KEYS = { stage: 'stage', propertyFields: 'propertyFields' } 
  */
 export const EDITOR_HEARING: Hearing = {
     'crumb.select': { name: 'crumb' },
-    'screenColumns.change': { name: 'screenColumns' },
-    'screenNamesBelow.change': { name: 'screenNamesBelow' },
-    'screenGo.press': { name: 'screenGo', from: 'row.name' },
     'category.change': { name: 'category' },
     'views.change': { name: 'view' },
     'viewMenu.change': { name: 'view' },
     'previewBack.press': { name: 'previewBack' },
     'blockLayer.change': { name: 'blockLayer' },
-    'screenNew.change': { name: 'screenNew' },
-    'screenRenameText.change': { name: 'screenRenameText' },
-    'screenAdd.press': { name: 'screenAdd' },
-    'screenRename.press': { name: 'screenRename' },
-    'screenCopy.press': { name: 'screenCopy' },
-    'screenHome.press': { name: 'screenHome' },
-    'screenDelete.press': { name: 'screenDelete' },
     'search.input': { name: 'search' },
     'search.change': { name: 'search' },
     'libraryCard.press': { name: 'place', from: 'row.name' },
@@ -88,7 +78,7 @@ const flags = (...fields: string[]): Operation[] => fields.map((field) => ({ op:
  * across the namespaces, so the page script names a field alone and `EDITOR_FIELDS` says where it is
  */
 /** What the editor keeps in this browser (its WINDOW_LOGIC): the frame per app, the layers, the agent's model, the screens' mode per app */
-const KEPT = ['frame', 'layers', 'model', 'mode'];
+const KEPT = ['frame', 'layers', 'model', 'mode', 'board'];
 const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     // The app worked on and the window it is edited in: its name and workspace, a notice over everything, and whether
     // the window is narrow (below 760px) and the app blank
@@ -262,7 +252,17 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     ],
     // The Screens panel: the screen worked on, the names typed, what the last change said, and how many screens the
     // canvas lays side by side before it starts a new row
-    screensPanel: [...texts('screenName', 'screenRename', 'screenNew', 'screensStatus'), { op: 'set', field: 'screenColumns', type: 'number', default: 5 }, { op: 'set', field: 'screenNamesBelow', type: 'number', default: 0.4 }, ...flags('isHome', 'notHome', 'noScreensStatus')],
+    screensPanel: [
+        ...texts('screenName', 'screenRename', 'screenNew', 'screensStatus', 'screenPress', 'screenGoTo', 'boardPick'),
+        { op: 'set', field: 'screenColumns', type: 'number', default: 5 },
+        { op: 'set', field: 'screenNamesBelow', type: 'number', default: 0.4 },
+        ...flags('isHome', 'notHome', 'noScreensStatus', 'screenNamesChosen', 'boardHand'),
+        { op: 'set', field: 'boardEditing', type: 'boolean', default: true },
+        ...['boardList', 'boardFrame', 'boardArea', 'boardInset', 'boardAddress', 'boardAsk', 'boardPan', 'boardPlaces'].map((field) => ({ op: 'set' as const, field, type: 'object' as const, default: {} })),
+        ...['boardMark', 'boardDropping', 'boardGo', 'boardRelay', 'boardCodeAsk'].map((field) => ({ op: 'set' as const, field, type: 'any' as const })),
+        { op: 'set', field: 'boardZoom', type: 'number', default: 1 },
+        { op: 'set', field: 'boardClearNew', type: 'number', default: 0 }
+    ],
     // The Connections panel: what it says of the workspace's connections, and whether the person may manage them
     connectionsPanel: [...texts('connectionsStatus'), ...flags('noConnectionsStatus', 'cannotManage')],
     // The Blocks modal (docs/design/magnetic-editor-blocks.md): whether it is open, the layer shown (components,
