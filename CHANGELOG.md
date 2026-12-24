@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **The editor's frame and choices are its own logic.** The shell script no longer chooses the frame's size, turns
+  it, draws the tools and layers, opens and closes the chat, the agent's activity and the blank app's hint, or writes the
+  Appearance sheet's choices: it keeps the frame and the layers in this browser and tells the board, carries out the
+  zoom the editor asks (`$.data.choices.zoomGo`), tells the editor the look in use, whether the app has screens and
+  whether a view other than Screens shows, and applies the answer of a settings write (`lookGo`) through
+  `window.magneticSettings.written`, which settings.js now offers beside `write`. The hearing loses 34 entries; the chat,
+  drawer and hint panes are fields of the editor's data. Test in magnetic `test/systemSeed.test.ts`.
 - **The editor's chat is its own logic.** The shell script no longer folds the agent's events, sends requests,
   keeps what the next request is about or reads the agent use: it hands each event it hears, numbered, to
   `$.data.talk.chatInbox` and lets go of those the editor folded in, listens again each time an editor mounts, keeps

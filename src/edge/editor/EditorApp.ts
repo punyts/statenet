@@ -37,23 +37,14 @@ export const EDITOR_KEYS = { stage: 'stage', propertyFields: 'propertyFields' } 
 export const EDITOR_HEARING: Hearing = {
     'home.press': { name: 'home' },
     'share.press': { name: 'share' },
-    'zoomReset.press': { name: 'zoomReset' },
     'crumb.select': { name: 'crumb' },
     'screenColumns.change': { name: 'screenColumns' },
     'screenNamesBelow.change': { name: 'screenNamesBelow' },
     'screenGo.press': { name: 'screenGo', from: 'row.name' },
     'category.change': { name: 'category' },
     'tab.change': { name: 'tab' },
-    'mode.change': { name: 'mode' },
-    'motion.change': { name: 'motion' },
-    'persona.change': { name: 'persona' },
     'mounts.press': { name: 'mounts' },
     'mountsClose.press': { name: 'mountsClose' },
-    'language.change': { name: 'language' },
-    'size.change': { name: 'size' },
-    'sizeTop.change': { name: 'size' },
-    'frame.change': { name: 'frame' },
-    'frameTop.change': { name: 'frame' },
     'views.change': { name: 'view' },
     'codePreview.press': { name: 'codeMode', send: 'preview' },
     'codePart.change': { name: 'codePart' },
@@ -65,36 +56,11 @@ export const EDITOR_HEARING: Hearing = {
     'codeEditor.input': { name: 'codeInput' },
     'codeEditor.pathChange': { name: 'codeCursor' },
     'viewMenu.change': { name: 'view' },
-    'toolUse.press': { name: 'tool', send: 'use' },
-    'toolMove.press': { name: 'tool', send: 'move' },
-    'toolSelect.press': { name: 'tool', send: 'select' },
-    'layerLayout.press': { name: 'layerLayout' },
-    'layerData.press': { name: 'layerData' },
-    'layerLogic.press': { name: 'layerLogic' },
-    'layerBoxes.press': { name: 'layerBoxes' },
     'library.press': { name: 'library' },
-    'toolUseTop.press': { name: 'tool', send: 'use' },
-    'toolMoveTop.press': { name: 'tool', send: 'move' },
-    'toolSelectTop.press': { name: 'tool', send: 'select' },
-    'layerLayoutTop.press': { name: 'layerLayout' },
-    'layerDataTop.press': { name: 'layerData' },
-    'layerLogicTop.press': { name: 'layerLogic' },
-    'layerBoxesTop.press': { name: 'layerBoxes' },
-    'layerLayoutMenu.press': { name: 'layerLayout' },
-    'layerDataMenu.press': { name: 'layerData' },
-    'layerLogicMenu.press': { name: 'layerLogic' },
-    'layerBoxesMenu.press': { name: 'layerBoxes' },
     'libraryTop.press': { name: 'library' },
-    'turn.press': { name: 'turn' },
     'open.press': { name: 'open' },
     'feedback.press': { name: 'feedback' },
     'prefs.press': { name: 'prefs' },
-    'zoomOut.press': { name: 'zoomOut' },
-    'zoomIn.press': { name: 'zoomIn' },
-    'zoomFit.press': { name: 'zoomFit' },
-    'chatToggle.press': { name: 'chatToggle' },
-    'chatClose.press': { name: 'chatClose' },
-    'hintClose.press': { name: 'hintClose' },
     'previewBack.press': { name: 'previewBack' },
     // The Blocks modal's own close (its button, Escape, the backdrop): the page keeps its flag in step
     'libraryPane.close': { name: 'libraryClose' },
@@ -131,7 +97,7 @@ const HIDDEN_AT_FIRST = [
  * script still names them by the flag it sets (`chatHidden`), and writes the pane's `hidden` by its `@id`
  */
 export const EDITOR_PANES: Readonly<Record<string, string>> = Object.fromEntries(
-    ['chat', 'prefs', 'hint', 'drawer', 'narrow', 'statenet', 'theme', 'components', 'logic', 'locale', 'wide', 'board', 'code'].map((name) => [`${name}Hidden`, `${name}Pane`])
+    ['prefs', 'narrow', 'statenet', 'theme', 'components', 'logic', 'locale', 'wide', 'board', 'code'].map((name) => [`${name}Hidden`, `${name}Pane`])
 );
 
 type Operation = Record<string, unknown>;
@@ -229,6 +195,22 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         ...['chatFocus', 'chatFocusNext'].map((field) => ({ op: 'set', field, type: 'array', default: [] })),
         { op: 'set', field: 'chatWords', type: 'object', default: {} },
         ...['turnsWrite', 'stopWrite', 'budgetRead'].map((field) => ({ op: 'set', field, type: 'object', default: {} }))
+    ],
+    // The frame's logic (FRAME_LOGIC): the frame turned and the size it takes, a press of the zoom and the zoom it asks of
+    // the board, the tool in use (placing too), a layer's press, the chat, the agent's activity and the blank app's hint
+    // shown or closed, what the page tells (whether the app has screens, a view other than Screens), the look in use, the
+    // write of the person's settings and its answer the page applies, and the frame's words
+    choices: [
+        { op: 'set', field: 'turned', type: 'boolean', default: false },
+        ...texts('frameNext', 'framePress', 'layerPress'),
+        { op: 'set', field: 'toolNow', type: 'string', default: 'use' },
+        { op: 'set', field: 'zoomGo', type: 'object', default: { kind: '', at: 0 } },
+        ...['hintClosed', 'noScreens', 'appView'].map((field) => ({ op: 'set', field, type: 'boolean', default: false })),
+        ...['chatHidden', 'drawerHidden', 'hintHidden'].map((field) => ({ op: 'set', field, type: 'boolean', default: true })),
+        { op: 'set', field: 'lookApplied', type: 'object', default: {} },
+        { op: 'set', field: 'personaApplied', type: 'string', default: '-' },
+        { op: 'set', field: 'lookGo', type: 'object', default: { change: {}, look: {}, at: 0 } },
+        ...['settingsWrite', 'frameWords'].map((field) => ({ op: 'set', field, type: 'object', default: {} }))
     ],
     // The canvas: the view it shows (Screens, Statenet, Theme, Logic, Locale), the frame's device and size, the zoom, and
     // the language the board shows the app in while it is not the default (the line over the board and its way back)

@@ -301,10 +301,11 @@ function ed(fields, again) {
 }
 /**
  * The records whose writes the editor's logic reacts to: the inspector's sections, the Themes panel, which side panel
- * shows, whether the side page shows, the sheets (shown, they read their routes) and the chat (the agent's events heard,
- * a request sent, what the next request is about)
+ * shows, whether the side page shows, the sheets (shown, they read their routes), the chat (the agent's events heard,
+ * a request sent, what the next request is about) and the frame (its size, the tool, the layers, whether the app is
+ * blank or has screens, the look in use)
  */
-const LOGIC_AT = ['$.data.inspect.', '$.data.themesPanel.', '$.data.rail.sidePanel', '$.data.canvas.sideHidden', '$.data.sheets.', '$.data.talk.'];
+const LOGIC_AT = ['$.data.inspect.', '$.data.themesPanel.', '$.data.rail.sidePanel', '$.data.canvas.sideHidden', '$.data.sheets.', '$.data.talk.', '$.data.choices.', '$.data.rail.layers', '$.data.canvas.size', '$.data.canvas.frame', '$.data.app.blank'];
 /**
  * Writes paths of the editor's data, with the path data of icons by name that the data names (the Blocks cards'); with
  * logic, as the app's own writes, which its logic reacts to
@@ -417,12 +418,10 @@ holder.addEventListener('stateui:raised', (event) => {
 /*
  * The chat is the editor's own logic (magnetic's CHAT_LOGIC): the page hands it the agent's events it hears, each
  * numbered and with the time it was heard (chatInbox), and lets go of those it has folded in (chatHeld). The page keeps
- * what only it can do: the stream, the activity drawer's timer, the app read again after a turn and the model chosen
- * kept in this browser
+ * what only it can do: the stream, the app read again after a turn and the model chosen kept in this browser
  */
 let heardSeq = 0;
 let unfolded = [];
-let running = false;
 let events = null;
 function time() { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
 function hear(event) {
@@ -430,11 +429,7 @@ function hear(event) {
     heardSeq += 1;
     unfolded.push({ ...event, seq: heardSeq, time: time() });
     ed({ chatInbox: unfolded.slice() });
-    switch (event.type) {
-        case 'state': running = event.running === true; if (running) showDrawer(true); break;
-        case 'person': running = true; showDrawer(true); break;
-        case 'done': running = false; scheduleDrawerClose(); editorChanged(); break;
-    }
+    if (event.type === 'done') editorChanged();
 }
 /** Listens to the agent's events again: the stream opens with the conversation so far, which the editor folds in afresh */
 function listen() {
@@ -450,8 +445,7 @@ changeListeners.push((change) => {
         unfolded = unfolded.filter((event) => event.seq > folded);
         return;
     }
-    if (change.path === '$.data.chat.model' && typeof change.value === 'string' && change.value !== '') { try { localStorage.setItem('magnetic.model', change.value); } catch { /* storage may be blocked */ } return; }
-    if (change.path === '$.data.chat.keepOpen') scheduleDrawerClose();
+    if (change.path === '$.data.chat.model' && typeof change.value === 'string' && change.value !== '') { try { localStorage.setItem('magnetic.model', change.value); } catch { /* storage may be blocked */ } }
 });
 
 // The model of the next request, as last chosen in this browser
@@ -599,51 +593,15 @@ addEventListener('popstate', () => {
     for (const listener of addressListeners) listener(address, was);
 });
 
-// The chat opens above the chat bar and closes with its button; the agent's activity shows in it while the agent works
-// and a moment after, unless kept open
-const CLOSE_AFTER_MS = 4000;
-let chatOpen = false;
-let drawerTimer = null;
-/** The person closed the blank app's hint: it stays closed until the page loads again */
-let hintClosed = false;
-/**
- * The blank app's hint shows over the frame of a blank app with screens, while the chat is closed, in the Screens view,
- * until closed. It also goes while something is placed, so the drop zones under it show
- */
-function hintHidden() { return hintClosed || chatOpen || !editorState.blank || noScreens || appView || tool === 'place'; }
+// The chat, the agent's activity and the blank app's hint open and close by the editor's logic (magnetic's FRAME_LOGIC)
+function showChat(open) { ed({ chatHidden: !open }); }
 /** Something was put on the app (inspect.js): it is no longer blank, and the hint goes */
-function appChanged() { if (editorState.blank) ed({ blank: false, notBlank: true, hintHidden: true }); }
-function showChat(open) {
-    chatOpen = open;
-    ed({ chatHidden: !open, hintHidden: hintHidden() });
-}
-function showDrawer(open) {
-    clearTimeout(drawerTimer);
-    ed({ drawerHidden: !open });
-    if (open) showChat(true);
-}
-function scheduleDrawerClose() {
-    clearTimeout(drawerTimer);
-    if (running || editorState.keepOpen) return;
-    drawerTimer = setTimeout(() => ed({ drawerHidden: true }), CLOSE_AFTER_MS);
-}
-
-// A choice of appearance or language writes the person's settings (/assets/settings.js): a mode shows at once in the
-// editor and the app, a language loads the page again without the choices sheet open
-async function choose(change) {
-    try {
-        if (change.language !== undefined) go({ open: address.open.filter((name) => name !== 'prefs') });
-        await window.magneticSettings.write(change);
-        ed({ prefsStatus: '' });
-    } catch {
-        ed({ prefsStatus: T['prefs.failed'], ...lookNow() });
-        if (change.persona !== undefined) ed({ persona: personaNow });
-    }
-}
+function appChanged() { if (editorState.blank) ed({ blank: false, notBlank: true }); }
 
 // The person's settings changed (here, on another page or another device): the editor and the app show the new look,
-// and the Appearance sheet the persona this device uses among the person's personas ('-' for the base settings)
-let personaNow = '-';
+// and the Appearance sheet the look in use and the persona this device uses among the person's personas ('-' for the
+// base settings). A choice of another is the editor's logic's to write (magnetic's FRAME_LOGIC); the page applies the
+// answer (lookGo)
 /** The mode the screens show (the Themes panel's): system follows the person's mode, light or dark wins over it */
 // The mode the Themes panel chose for the screens, kept for the app on this device (the editor page's state does not sync)
 const SCREENS_MODE_KEY = 'magnetic.screensMode.' + appId;
@@ -657,17 +615,17 @@ readyListeners.push(() => ed({ themesShownMode: screensMode }));
  */
 function lookNow() {
     const root = document.documentElement;
-    return { lookMode: root.dataset.mode || 'system', lookMotion: root.dataset.motion || 'system', lookLanguage: root.lang || 'en' };
+    return { mode: root.dataset.mode || 'system', motion: root.dataset.motion || 'system', language: root.lang || 'en' };
 }
-readyListeners.push(() => ed(lookNow()));
+readyListeners.push(() => ed({ lookApplied: lookNow() }));
 window.addEventListener('magnetic:settings', (event) => {
     const detail = event.detail;
     if (Array.isArray(detail.personas)) {
         const names = detail.personas.filter((name) => typeof name === 'string');
-        personaNow = typeof detail.persona === 'string' && detail.persona !== '' ? detail.persona : '-';
-        ed({ personas: Object.fromEntries([['-', { _label: T['prefs.basePersona'] }], ...names.map((name) => [name, { _label: name }])]), persona: personaNow, noPersonas: names.length === 0, noPersonaNote: personaNow === '-' });
+        const persona = typeof detail.persona === 'string' && detail.persona !== '' ? detail.persona : '-';
+        ed({ personas: Object.fromEntries([['-', { _label: T['prefs.basePersona'] }], ...names.map((name) => [name, { _label: name }])]), personaApplied: persona, noPersonas: names.length === 0, noPersonaNote: persona === '-' });
     }
-    ed(lookNow());
+    ed({ lookApplied: lookNow() });
     const changed = detail.changed;
     if (Object.keys(changed).length === 0) return;
     if (panel) panel.view(changed);
@@ -675,17 +633,25 @@ window.addEventListener('magnetic:settings', (event) => {
     const { mode, ...rest } = changed;
     host.view(screensMode === 'system' ? changed : rest);
 });
+let lookGoAt = 0;
+changeListeners.push((change) => {
+    // A language chosen loads the page again, without the Appearance sheet open
+    if (change.path === FIELDS.lookLanguage) {
+        if (typeof change.value === 'string' && change.value !== document.documentElement.lang) go({ open: address.open.filter((name) => name !== 'prefs') });
+        return;
+    }
+    if (change.path !== FIELDS.lookGo) return;
+    const answer = change.value;
+    if (!answer || typeof answer !== 'object' || answer.at === lookGoAt || !answer.change || !answer.look) return;
+    lookGoAt = answer.at;
+    window.magneticSettings.written(answer.change, answer.look);
+});
 
 heardListeners.push((name, payload) => {
     const value = valueOf(payload);
     switch (name) {
         case 'home': location.assign('/'); return;
         case 'open': window.open(addressOf({ ...address, editing: false }), '_blank', 'noopener'); return;
-        case 'size': setSize(String(value)); return;
-        case 'frame': setSize(size, String(value)); return;
-        case 'turn': turned = !turned; setSize(size); return;
-        case 'zoomIn': case 'zoomOut': case 'zoomReset': case 'zoomFit': zoom(name); return;
-        case 'tool': if (typeof value === 'string' && value) setTool(value); return;
         case 'share': showSheet('share', editorState.shareHidden !== false); return;
         case 'shareClose': showSheet('share', false); return;
         case 'prefs': ed({ prefsStatus: '' }); showSheet('prefs', editorState.prefsHidden !== false); return;
@@ -694,15 +660,6 @@ heardListeners.push((name, payload) => {
         case 'mountsClose': showSheet('mounts', false); return;
         case 'feedback': showSheet('feedback', editorState.feedbackHidden !== false); return;
         case 'feedbackClose': showSheet('feedback', false); return;
-        // The menus write the appearance record themselves: kept here too, so a choice not saved is written back
-        case 'mode': if (typeof value === 'string' && value !== document.documentElement.dataset.mode) { editorState.lookMode = value; void choose({ mode: value }); } return;
-        case 'motion': if (typeof value === 'string' && value !== (document.documentElement.dataset.motion || 'system')) { editorState.lookMotion = value; void choose({ motion: value }); } return;
-        // The persona this device uses: '-' is the base settings. The page's own write of the menu is heard too, and changes nothing
-        case 'persona': if (typeof value === 'string' && value !== personaNow) void choose({ persona: value === '-' ? '' : value }); return;
-        case 'language': if (typeof value === 'string' && value !== document.documentElement.lang) { editorState.lookLanguage = value; void choose({ language: value }); } return;
-        case 'chatToggle': showChat(!chatOpen); return;
-        case 'chatClose': showChat(false); return;
-        case 'hintClose': hintClosed = true; ed({ hintHidden: true }); return;
         case 'tab': if (typeof value === 'string') editorState.tab = value; return;
         case 'library': showLibraryPanel(!libraryOpen); return;
         case 'libraryClose': showLibraryPanel(false); return;
@@ -729,17 +686,12 @@ changeListeners.push((change) => {
 // The canvas is the screens board's (screens.js), a page the editor places that pans and zooms itself. The page keeps the size the app's
 // screens have on it, kept per app in this browser, and the tools; the zoom control and its keys drive the board, or
 // Statenet while it shows (the views)
-// The common sizes of each device, in CSS pixels, landscape for Desktop and portrait for Tablet and Phone; the first is
-// the device's default. The board fits the frame into the canvas, so a frame keeps its device's shape on any window
-const SIZES = {
-    desktop: ['1280x800', '1366x768', '1440x900', '1536x864', '1920x1080', '2560x1440'],
-    tablet: ['834x1112', '768x1024', '810x1080', '820x1180', '800x1280', '1024x1366'],
-    phone: ['390x844', '360x800', '375x667', '393x852', '412x915', '430x932']
-};
+// The frame's device and size, and whether it is turned, are the editor's logic's (magnetic's FRAME_LOGIC); the page
+// keeps them per app in this browser and tells the board
 const FRAME_KEY = 'magnetic.frame.' + appId;
 let size = 'desktop';
-/** The frame's size among its device's (SIZES), as <width>x<height> before it is turned */
-let frame = SIZES.desktop[0];
+/** The frame's size among its device's common sizes (magnetic's frameShown), as <width>x<height> before it is turned */
+let frame = '1280x800';
 /** The frame is turned: its width and height swap, landscape to portrait or back */
 let turned = false;
 let tool = 'use';
@@ -798,35 +750,32 @@ function zoom(kind) {
 
 /** The frame size, in the frame's pixels: the chosen size of its device, swapped when the frame is turned */
 function frameSize() {
-    const [width, height] = frame.split('x').map(Number);
+    const [width, height] = /^\d+x\d+$/.test(frame) ? frame.split('x').map(Number) : [1280, 800];
     return turned ? [height, width] : [width, height];
 }
 
-/**
- * Chooses the frame's device and its size among the device's common sizes: a size the device does not have (another
- * device's, or none) gives the device's default. The size picker lists the device's sizes
- */
-function setSize(id, dimensions = frame) {
-    size = id in SIZES ? id : 'desktop';
-    frame = SIZES[size].includes(dimensions) ? dimensions : SIZES[size][0];
+/** The frame, the zoom asked and the tool, as the editor's logic settles them */
+let zoomAt = 0;
+changeListeners.push((change) => {
+    if (change.path === FIELDS.zoomGo) {
+        const asked = change.value;
+        if (asked && typeof asked.kind === 'string' && asked.kind !== '' && asked.at !== zoomAt) { zoomAt = asked.at; zoom(asked.kind); }
+        return;
+    }
+    if (change.path === FIELDS.toolNow) {
+        if (typeof change.value === 'string' && change.value !== tool) { tool = change.value; for (const listener of toolListeners) listener(tool); }
+        return;
+    }
+    if (change.path === FIELDS.turned) turned = change.value === true;
+    else if (change.path === FIELDS.size && typeof change.value === 'string') size = change.value;
+    else if (change.path === FIELDS.frame && typeof change.value === 'string') frame = change.value;
+    else return;
     keepFrame();
-    ed({ size, frame, frames: Object.fromEntries(SIZES[size].map((key) => [key, { _label: key.replace('x', ' × ') }])) });
     for (const listener of sizeListeners) listener();
-}
-
-function showTool() {
-    const shownTool = tool === 'place' ? 'select' : tool;
-    const look = (on) => (on ? 'solid' : 'ghost');
-    const tone = (on) => (on ? 'accent' : 'neutral');
-    ed({
-        tool: shownTool,
-        toolLook: { use: look(shownTool === 'use'), move: look(shownTool === 'move'), select: look(shownTool === 'select') },
-        toolTone: { use: tone(shownTool === 'use'), move: tone(shownTool === 'move'), select: tone(shownTool === 'select') }
-    });
-}
+});
 
 const toolListeners = [];
-function setTool(name) { tool = name; showTool(); ed({ hintHidden: hintHidden() }); for (const listener of toolListeners) listener(name); }
+function setTool(name) { tool = name; ed({ toolNow: name }); for (const listener of toolListeners) listener(name); }
 
 /** The editor's keys: pressed on the page, or raised by an app in it that names them (the board's Escape) */
 const TOOL_KEYS = {
@@ -842,7 +791,7 @@ const TOOL_KEYS = {
     c: () => openSide('connections', sidePanel !== 'connections'),
     d: () => openSide('shared', sidePanel !== 'shared'),
     // The Blocks modal first: the page's handling of the key stops the dialog's own cancel
-    escape: () => { if (libraryOpen) { showLibraryPanel(false); return true; } for (const listener of escapeListeners) if (listener()) return true; if (chatOpen) { showChat(false); return true; } return false; }
+    escape: () => { if (libraryOpen) { showLibraryPanel(false); return true; } for (const listener of escapeListeners) if (listener()) return true; if (editorState.chatHidden === false) { showChat(false); return true; } return false; }
 };
 /** What Escape lets go of, in turn: inspect.js adds placing and the selection, screens.js the selected screen */
 const escapeListeners = [];
@@ -1222,9 +1171,8 @@ const magneticShell = {
     },
     /** The app has screens (false) or none (true): screens.js says */
     noScreens(on) {
-        if (noScreens === on) return;
         noScreens = on;
-        ed({ hintHidden: hintHidden() });
+        ed({ noScreens: on });
     },
     /** The editor shows (true) or goes (false): screens.js moves the live app between the board and the window */
     /** screens.js: picks the screen to zoom into from the editor and makes it the one worked on; returns its name */
@@ -1300,7 +1248,7 @@ const magneticShell = {
     /** The Statenet, Theme or Logic view is shown (on) or the Screens view (off): the rail and the library go while one is */
     appView(on) {
         appView = on;
-        ed({ hintHidden: hintHidden() });
+        ed({ appView: on });
         showShownIn();
         if (on) { showLibraryPanel(false); openSide(sidePanel, false); }
         showWidth();
@@ -1400,10 +1348,7 @@ function showSelector() {
         view,
         notScreensView: view !== 'screens',
         // the Components view is a board of its own, which the zoom drives
-        noBoard: PAGE_VIEWS.includes(view) && view !== 'components',
-        layers: { ...layers },
-        layerLook: Object.fromEntries(LAYERS.map((name) => [name, layers[name] ? 'solid' : 'ghost'])),
-        layerTone: Object.fromEntries(LAYERS.map((name) => [name, layers[name] ? 'accent' : 'neutral']))
+        noBoard: PAGE_VIEWS.includes(view) && view !== 'components'
     });
     // The chat bar shows what the view sends the agent: the view, and in Screens each layer that is on
     const chips = [{ key: 'view', text: T['shell.view.' + view] }];
@@ -1442,18 +1387,15 @@ editor.onHeard((name, payload) => {
     const value = payload && typeof payload === 'object' && 'value' in payload ? payload.value : payload;
     // The selector echoes a view set from here: only a different view is a change
     if (name === 'view' && typeof value === 'string') { if (value !== view) setView(value); return; }
-    const layer = /^layer(Layout|Data|Logic|Boxes)$/.exec(name);
-    if (layer) {
-        // One layer at a time: the one on turns off, another switches to it
-        const key = layer[1].toLowerCase();
-        const on = !layers[key];
-        for (const name of LAYERS) layers[name] = false;
-        layers[key] = on;
-        store(LAYERS_KEY, layers);
-        showSelector();
-        if (shell.overlayChanged) shell.overlayChanged();
-        if (window.magneticScreens) window.magneticScreens.settle();
-    }
+});
+// The layers on the screen tiles are the editor's logic's (one at a time, magnetic's FRAME_LOGIC): kept in this browser and
+// drawn on the board
+editor.onChange((change) => {
+    if (!follow(layers, '$.data.rail.layers', change)) return;
+    store(LAYERS_KEY, layers);
+    showSelector();
+    if (shell.overlayChanged) shell.overlayChanged();
+    if (window.magneticScreens) window.magneticScreens.settle();
 });
 shell.onEscape(() => { if (view !== 'screens' && !sideHidden) { closeSide(); return true; } return false; });
 
@@ -1677,7 +1619,7 @@ shell.appCovered = () => layersShown();
 /** The layers shown, which the screens board reads */
 shell.layers = () => (view === 'screens' ? { ...layers } : {});
 
-editor.onReady(() => showSelector());
+editor.onReady(() => { editor.set({ layers: { ...layers } }); showSelector(); });
 takeNetPage();
 takeViewPages();
 setTimeout(() => setView(view), 0);
@@ -1712,16 +1654,16 @@ function showAll() {
     ed({
         size,
         frame,
-        frames: Object.fromEntries(SIZES[size].map((key) => [key, { _label: key.replace('x', ' × ') }])),
+        turned,
+        toolNow: tool,
         blank,
         notBlank: !blank,
-        hintHidden: hintClosed || !blank || chatOpen || noScreens || appView,
+        noScreens,
+        appView,
         models: Object.fromEntries(MODELS.map((item) => [item.id, { _label: item.label }])),
         model,
         noModels: MODELS.length < 2 || PHONE.matches
     });
-    showTool();
-    showChat(chatOpen);
     listen();
     showWidth();
     drawShownIn();
@@ -1732,8 +1674,9 @@ function showAll() {
     let kept = null;
     try { kept = JSON.parse(localStorage.getItem(FRAME_KEY) || 'null'); } catch { /* storage may be blocked */ }
     turned = Boolean(kept && kept.turned === true);
-    setSize((kept && kept.size) || (innerWidth < 760 ? 'phone' : 'desktop'), kept && typeof kept.frame === 'string' ? kept.frame : undefined);
-    showTool();
+    size = (kept && kept.size) || (innerWidth < 760 ? 'phone' : 'desktop');
+    // The editor's logic settles a frame its device does not have on the device's default
+    frame = kept && typeof kept.frame === 'string' ? kept.frame : size === 'phone' ? '390x844' : '1280x800';
 })();
 
 // The running app's page loads no editor: Ctrl+Shift+- loads the editor's page

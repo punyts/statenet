@@ -204,17 +204,8 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         '$.data.app.noNotice': [
             'noticePart.hidden'
         ],
-        '$.data.panes.chatHidden': [
-            'chatPane.hidden'
-        ],
         '$.data.panes.prefsHidden': [
             'prefsPane.hidden'
-        ],
-        '$.data.panes.hintHidden': [
-            'hintPane.hidden'
-        ],
-        '$.data.panes.drawerHidden': [
-            'drawerPane.hidden'
         ],
         '$.data.panes.narrowHidden': [
             'narrowPane.hidden'
