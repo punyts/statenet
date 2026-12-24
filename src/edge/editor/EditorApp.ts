@@ -44,36 +44,17 @@ export const EDITOR_HEARING: Hearing = {
     'stop.press': { name: 'stop' },
     'continue.press': { name: 'continue' },
     'crumb.select': { name: 'crumb' },
-    'connectionAsk.press': { name: 'connectionAsk', from: 'row.id' },
-    'sharedAsk.press': { name: 'sharedAsk', from: 'row.id' },
     'screenColumns.change': { name: 'screenColumns' },
     'screenNamesBelow.change': { name: 'screenNamesBelow' },
     'screenGo.press': { name: 'screenGo', from: 'row.name' },
     'category.change': { name: 'category' },
     'tab.change': { name: 'tab' },
-    'orgOpen.change': { name: 'orgOpen' },
-    'teamDefaults.change': { name: 'teamDefaults' },
-    'shareRight.change': { name: 'shareRight' },
-    'shareMake.press': { name: 'shareMake' },
-    'linkCopy.press': { name: 'linkCopy', from: 'row.id' },
-    'linkRevoke.press': { name: 'linkRevoke', from: 'row.id' },
     'mode.change': { name: 'mode' },
     'motion.change': { name: 'motion' },
     'persona.change': { name: 'persona' },
     'mounts.press': { name: 'mounts' },
     'mountsClose.press': { name: 'mountsClose' },
-    'mountUp.press': { name: 'mountUp', from: 'row.id' },
-    'mountDown.press': { name: 'mountDown', from: 'row.id' },
-    'mountRemove.press': { name: 'mountRemove', from: 'row.id' },
-    'mountAdd.press': { name: 'mountAdd', from: 'row.id' },
-    'branchPerson.change': { name: 'branchPerson' },
-    'branchPath.change': { name: 'branchPath', from: 'value.value' },
-    'branchRight.change': { name: 'branchRight' },
-    'branchShare.press': { name: 'branchShare' },
-    'branchRevoke.press': { name: 'branchRevoke', from: 'row.id' },
     'language.change': { name: 'language' },
-    'feedbackKind.change': { name: 'feedbackKind' },
-    'feedbackText.change': { name: 'feedbackText' },
     'size.change': { name: 'size' },
     'sizeTop.change': { name: 'size' },
     'frame.change': { name: 'frame' },
@@ -125,8 +106,6 @@ export const EDITOR_HEARING: Hearing = {
     'chatClose.press': { name: 'chatClose' },
     'hintClose.press': { name: 'hintClose' },
     'previewBack.press': { name: 'previewBack' },
-    'connectionsManage.press': { name: 'connectionsManage' },
-    'sharedManage.press': { name: 'sharedManage' },
     // The Blocks modal's own close (its button, Escape, the backdrop): the page keeps its flag in step
     'libraryPane.close': { name: 'libraryClose' },
     'blockLayer.change': { name: 'blockLayer' },
@@ -146,7 +125,6 @@ export const EDITOR_HEARING: Hearing = {
     'shareClose.press': { name: 'shareClose' },
     'prefsClose.press': { name: 'prefsClose' },
     'feedbackClose.press': { name: 'feedbackClose' },
-    'feedbackSend.press': { name: 'feedbackSend' },
     'placingCancel.press': { name: 'placingCancel' }
 };
 
@@ -163,7 +141,7 @@ const HIDDEN_AT_FIRST = [
  * script still names them by the flag it sets (`chatHidden`), and writes the pane's `hidden` by its `@id`
  */
 export const EDITOR_PANES: Readonly<Record<string, string>> = Object.fromEntries(
-    ['chat', 'share', 'prefs', 'mounts', 'hint', 'drawer', 'narrow', 'feedback', 'side', 'statenet', 'theme', 'components', 'logic', 'locale', 'wide', 'board', 'code'].map((name) => [`${name}Hidden`, `${name}Pane`])
+    ['chat', 'prefs', 'hint', 'drawer', 'narrow', 'statenet', 'theme', 'components', 'logic', 'locale', 'wide', 'board', 'code'].map((name) => [`${name}Hidden`, `${name}Pane`])
 );
 
 type Operation = Record<string, unknown>;
@@ -234,6 +212,23 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     mounting: [...texts('mountsStatus')],
     // The feedback sheet: what is being written, and what sending it said
     feedback: [...texts('feedbackText', 'feedbackStatus'), { op: 'set', field: 'feedbackKind', type: 'string', default: 'bug' }],
+    // The sheets' logic (magnetic's SHEETS_LOGIC): whether each sheet shows, its words, what a press asked and the question
+    // a revoke asks first, each route's read and write (request, status, value, error), the lists shown and where the editor goes
+    sheets: [
+        ...['shareHidden', 'mountsHidden', 'feedbackHidden'].map((field) => ({ op: 'set', field, type: 'boolean', default: true })),
+        ...texts('sheetsPress', 'sheetsRow', 'sheetsQuestion', 'branchFirst', 'connectionsManageUrl', 'sharedManageUrl'),
+        { op: 'set', field: 'sheetsWords', type: 'object', default: {} },
+        { op: 'set', field: 'sheetsAct', type: 'any' },
+        { op: 'set', field: 'sheetsConfirmed', type: 'number', default: 0 },
+        { op: 'set', field: 'sheetsAsked', type: 'object', default: {} },
+        { op: 'set', field: 'sheetsAnswered', type: 'any' },
+        { op: 'set', field: 'mountOrder', type: 'array', default: [] },
+        ...['branchesShown', 'mountsShown'].map((field) => ({ op: 'set', field, type: 'any' })),
+        ...['shareRead', 'branchesRead', 'mountsRead', 'connectionsRead', 'sharedRead', 'shareMakeWrite', 'orgOpenWrite', 'linkRevokeWrite', 'branchShareWrite', 'branchRevokeWrite',
+            'mountAddWrite', 'mountRemoveWrite', 'mountOrderWrite', 'feedbackWrite'].map((field) => ({ op: 'set', field, type: 'object', default: {} })),
+        // What only the page can do, which the shell carries out: copy a link, open a page in a new tab, leave for another, ask the agent
+        { op: 'set', field: 'shellGo', type: 'object', default: { go: '', value: '', at: 0 } }
+    ],
     // The canvas: the view it shows (Screens, Statenet, Theme, Logic, Locale), the frame's device and size, the zoom, and
     // the language the board shows the app in while it is not the default (the line over the board and its way back)
     canvas: [
@@ -249,17 +244,19 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         ...texts('themeOpen', 'themeChosen', 'boardLocale', 'translating'),
         { op: 'set', field: 'languagesHeld', type: 'array', default: [] },
         { op: 'set', field: 'localeAsk', type: 'object', default: { go: '', locale: '', at: 0 } },
-        // The Logic view's unit open at the side, what the editor said of it, and what the view asks (open a unit or a new one)
+        // The Logic view's unit open at the side, and what the view asks (open a unit or a new one)
         ...texts('logicChosen'),
-        { op: 'set', field: 'logicSays', type: 'object', default: { status: '', refusal: '', at: 0 } },
         { op: 'set', field: 'logicAsk', type: 'object', default: { go: '', unit: '', group: '', name: '', at: 0 } },
-        // Statenet's page: the card the side shows, what was said of a change there, the parts made this visit, a stamp
-        // to read the tree again and what the panels cover; back from it, where its view is and what it asks
+        // Statenet's page: the card the side shows, the parts made this visit, a stamp to read the tree again and what
+        // the panels cover; back from it, where its view is and what it asks
         ...texts('statenetSide'),
-        { op: 'set', field: 'statenetSays', type: 'object', default: { status: '', refusal: '', at: 0 } },
         { op: 'set', field: 'statenetMade', type: 'array', default: [] },
         { op: 'set', field: 'statenetAgain', type: 'number', default: 0 },
         { op: 'set', field: 'statenetInset', type: 'object', default: { top: 0, right: 0, bottom: 0, left: 0 } },
+        // The side page (magnetic-side): whether it shows, the unit the Logic view asks it to open, and where it asks the editor to go
+        { op: 'set', field: 'sideHidden', type: 'boolean', default: true },
+        { op: 'set', field: 'sideUnitAsk', type: 'object', default: { go: '', unit: '', group: '', name: '', scope: {}, at: 0 } },
+        { op: 'set', field: 'sideGo', type: 'object', default: { to: '', at: 0 } },
         { op: 'set', field: 'statenetLook', type: 'object', default: { x: 0, y: 0, zoom: 1 } },
         { op: 'set', field: 'statenetAsk', type: 'object', default: { go: '', id: '', at: 0 } }
     ],
@@ -344,6 +341,9 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'styleTokens', type: 'array', default: [] },
         { op: 'set', field: 'styleTheme', type: 'object', default: {} },
         { op: 'set', field: 'styleNoteHidden', type: 'boolean', default: true },
+        // What the properties section's compute gives the inspectors, and the name section's values
+        { op: 'set', field: 'propertiesView', type: 'object', default: { hidden: true, shapes: {}, groups: {}, values: {}, hide: [], choices: {}, replace: {} } },
+        { op: 'set', field: 'nameValues', type: 'object', default: { name: '' } },
         // Make component (docs/design/make-component.md): its form open, the name it was asked with, its request effect's holder
         { op: 'set', field: 'makeOpen', type: 'boolean', default: false },
         { op: 'set', field: 'makeGo', type: 'string', default: '' },

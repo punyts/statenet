@@ -207,14 +207,8 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         '$.data.panes.chatHidden': [
             'chatPane.hidden'
         ],
-        '$.data.panes.shareHidden': [
-            'sharePane.hidden'
-        ],
         '$.data.panes.prefsHidden': [
             'prefsPane.hidden'
-        ],
-        '$.data.panes.mountsHidden': [
-            'mountsPane.hidden'
         ],
         '$.data.panes.hintHidden': [
             'hintPane.hidden'
@@ -224,9 +218,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         ],
         '$.data.panes.narrowHidden': [
             'narrowPane.hidden'
-        ],
-        '$.data.panes.feedbackHidden': [
-            'feedbackPane.hidden'
         ],
         '$.data.panes.statenetHidden': [
             'statenetPane.hidden'

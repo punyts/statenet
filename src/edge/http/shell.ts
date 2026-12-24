@@ -114,10 +114,11 @@ export function shellPage(options: ShellPageOptions): string {
 
 /**
  * What the editor is handed when it mounts, by field (`EDITOR_FIELDS`), written as changes its logic hears: the app it
- * edits, the app's name and its workspace's. Its pages get them from it (their embeddedApps' inputs)
+ * edits, the app's name and its workspace's, and whether it runs the org's team defaults. Its pages get them from it (their
+ * embeddedApps' inputs)
  */
-function editorData(options: ShellPageOptions, t: ReturnType<typeof textsOf>): Record<string, string> {
-    return { appId: options.appId, appName: options.name, workspaceName: options.workspace ?? t['shell.ownWorkspace'], themesApp: options.appId };
+function editorData(options: ShellPageOptions, t: ReturnType<typeof textsOf>): Record<string, string | boolean> {
+    return { appId: options.appId, appName: options.name, workspaceName: options.workspace ?? t['shell.ownWorkspace'], themesApp: options.appId, teamDefaults: options.defaults === true };
 }
 
 /** The board of apps of the app's workspace, with the app's tile selected: where zooming out of the editor goes */
@@ -299,8 +300,11 @@ function ed(fields, again) {
     write(writes.filter((each) => !reacts(each)));
     if (sections.length > 0) write(sections, undefined, true);
 }
-/** The records whose writes the editor's logic reacts to: the inspector's sections, the Themes panel and which side panel shows */
-const LOGIC_AT = ['$.data.inspect.', '$.data.themesPanel.', '$.data.rail.sidePanel'];
+/**
+ * The records whose writes the editor's logic reacts to: the inspector's sections, the Themes panel, which side panel
+ * shows, whether the side page shows, and the sheets (shown, they read their routes)
+ */
+const LOGIC_AT = ['$.data.inspect.', '$.data.themesPanel.', '$.data.rail.sidePanel', '$.data.canvas.sideHidden', '$.data.sheets.'];
 /**
  * Writes paths of the editor's data, with the path data of icons by name that the data names (the Blocks cards'); with
  * logic, as the app's own writes, which its logic reacts to
@@ -582,7 +586,6 @@ function showFocus() {
     ed({ focusItems: items, noFocus: paths.length === 0 });
 }
 
-
 /** Takes one thing out of what the next request is about, by the id of its chip */
 function removeFocus(id) {
     const path = [...focusIds].find(([, chip]) => chip === id)?.[0];
@@ -591,57 +594,6 @@ function removeFocus(id) {
     showFocus();
 }
 
-// Share: the links of this app, each with Copy and Revoke
-let grants = [];
-let shareRight = 'use';
-const RIGHTS = { use: T['share.use'], view: T['share.view'], remix: T['share.remix'] };
-function shareSays(text) { ed({ shareStatus: text || '' }); }
-function showLinks() {
-    list('links', grants.map((grant) => {
-        const opened = grant.members === 1 ? T['share.openedOne'] : fill(T['share.opened'], { count: grant.members });
-        return { id: grant.id, title: RIGHTS[grant.right] || grant.right, note: grant.revoked ? fill(T['share.revokedLine'], { opened }) : opened + ' · ' + grant.url, url: grant.url, revoked: Boolean(grant.revoked) };
-    }));
-}
-async function loadLinks() {
-    try {
-        const response = await fetch(base + '/share');
-        if (!response.ok) throw new Error('refused');
-        const body = await response.json();
-        grants = body.grants || [];
-        // An app in an org: whether everyone in the org may open and use it, and whether the editor runs its team defaults
-        ed({ notInOrg: !body.org, orgOpen: Boolean(body.org && body.org.open), teamDefaults: document.body.dataset.run === 'defaults' });
-        showLinks();
-    } catch { shareSays(T['share.loadFailed']); }
-}
-/**
- * The Share sheet's branch shares (docs/design/instance-layers-and-history.md, "Mounts"): a branch of the person's own
- * state of the app, shared with a person of the app's org, who mounts it; the shares now, each revoked on its row
- */
-let branchPerson = '';
-let branchPath = '$.screens.home';
-let branchRight = 'read';
-function showBranches(body) {
-    const people = Array.isArray(body.people) ? body.people : [];
-    if (!people.some((person) => person.id === branchPerson)) branchPerson = people.length > 0 ? people[0].id : '';
-    ed({ branchPeople: Object.fromEntries(people.map((person) => [person.id, { _label: person.name || person.id }])), branchPerson, noBranchPeople: people.length === 0, hasBranchPeople: people.length > 0 });
-    list('branches', (Array.isArray(body.branches) ? body.branches : []).map((share) => ({ id: share.id, title: share.personName || T['mounts.someone'], note: share.path + ' · ' + (share.write ? T['mounts.write'] : T['mounts.read']) })));
-}
-async function loadBranches() {
-    try {
-        const response = await fetch(base + '/branches');
-        if (!response.ok) throw new Error('refused');
-        showBranches(await response.json());
-    } catch { shareSays(T['branch.loadFailed']); }
-}
-async function branchChange(path, body, said) {
-    try {
-        const response = await fetch(base + '/branches' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-        const answer = await response.json().catch(() => ({}));
-        if (!response.ok) { shareSays(answer.message || T['chat.requestRefused']); return; }
-        showBranches(answer);
-        shareSays(said);
-    } catch { shareSays(T['chat.requestRefused']); }
-}
 /**
  * The Blocks modal (docs/design/magnetic-editor-blocks.md): the components and the library's screens, themes, data and
  * logic, opened by the rail's button or A over the editor. The button is soft while it shows. inspect.js fills it
@@ -649,16 +601,14 @@ async function branchChange(path, body, said) {
 let libraryOpen = false;
 /**
  * The side panel beside the rail (Screens, Connections, Shared data, Themes, the inspector): the editor page's own sidePanel, which its
- * buttons, closes and rules keep, one open at a time (magnetic's SIDE_LOGIC). The page script follows it for the address,
- * the lists it fetches and the room the frame has, and asks for one from a key or the address
+ * buttons, closes and rules keep, one open at a time (magnetic's SIDE_LOGIC; the editor's logic reads the lists, SHEETS_LOGIC).
+ * The page script follows it for the address and the room the frame has, and asks for one from a key or the address
  */
 let sidePanel = '';
 function sideChanged(name) {
     if (name === sidePanel) return;
     const before = openStart();
     sidePanel = name;
-    if (name === 'connections') void loadConnections();
-    if (name === 'shared') void loadShared();
     openEnd(before);
 }
 function openSide(name, open) {
@@ -672,59 +622,9 @@ function showLibraryPanel(open) {
     ed({ libraryOpen: open, libraryLook: open ? 'soft' : 'ghost', libraryTone: open ? 'accent' : 'neutral' });
 }
 /**
- * The Connections panel's list: the outside APIs the app's workspace has and their endpoints, from GET
- * /edit/<id>/connections (never a key or secret). Pressing an endpoint asks the agent to show what it answers in the
- * app; Manage opens the Connections page of the workspace, for those who manage it
+ * The Share, choices, mounts and feedback sheets open under their buttons, one at a time. What the Share, Mounts and
+ * feedback sheets show and send is the editor's own logic (magnetic's SHEETS_LOGIC): a sheet shown reads its routes
  */
-let connectionsManage = null;
-const endpointsById = new Map();
-async function loadConnections() {
-    let answer = null;
-    try {
-        const response = await fetch(base + '/connections');
-        if (response.ok) answer = await response.json();
-    } catch { /* offline: the panel keeps what it had */ }
-    if (!answer) return;
-    connectionsManage = typeof answer.manage === 'string' ? answer.manage : null;
-    endpointsById.clear();
-    const rows = [];
-    for (const connection of Array.isArray(answer.connections) ? answer.connections : []) {
-        for (const endpoint of connection.endpoints) {
-            const id = connection.name + '_' + endpoint.name;
-            endpointsById.set(id, { connection: connection.name, endpoint: endpoint.name });
-            const params = endpoint.params.length > 0 ? ' · ' + endpoint.params.join(', ') : '';
-            rows.push({ id, title: connection.name + ' · ' + endpoint.name, subtitle: endpoint.method + ' ' + connection.host + endpoint.path + params });
-        }
-    }
-    list('connections', rows);
-    const status = answer.off ? T['connectionsPanel.off'] : (answer.connections || []).length === 0 ? T['connectionsPanel.none'] : '';
-    ed({ connectionsStatus: status, noConnectionsStatus: status === '', cannotManage: connectionsManage === null });
-}
-/** The Shared data panel's list: the datasets other owners shared with the app's workspace, from GET /edit/<id>/shared-data */
-let sharedManage = null;
-const sharedById = new Map();
-async function loadShared() {
-    let answer = null;
-    try {
-        const response = await fetch(base + '/shared-data');
-        if (response.ok) answer = await response.json();
-    } catch { /* offline: the panel keeps what it had */ }
-    if (!answer) return;
-    sharedManage = typeof answer.manage === 'string' ? answer.manage : null;
-    sharedById.clear();
-    const rows = [];
-    for (const [index, shared] of (Array.isArray(answer.datasets) ? answer.datasets : []).entries()) {
-        const id = 'shared' + index;
-        sharedById.set(id, { dataset: shared.dataset, name: shared.ownerName });
-        const fields = shared.fields.length > 0 ? ' · ' + shared.fields.join(', ') : '';
-        rows.push({ id, title: shared.dataset, subtitle: fill(T['sharedPanel.by'], { name: shared.ownerName }) + fields });
-    }
-    list('shared', rows);
-    const status = rows.length === 0 ? T['sharedPanel.none'] : '';
-    ed({ sharedStatus: status, noSharedStatus: status === '', cannotManageData: sharedManage === null });
-}
-
-/** The Share, choices, mounts and feedback sheets open under their buttons, one at a time */
 let sheet = null;
 function showSheet(name, open) {
     const before = openStart();
@@ -733,59 +633,11 @@ function showSheet(name, open) {
     openEnd(before);
 }
 
-/**
- * The Mounts sheet (docs/design/instance-layers-and-history.md, "Mounts"): what the person's own state of the app is
- * laid over, lowest first, and the shares of it they may mount. The person's state and the mounts move up and down
- * among themselves; the layers under them stay where they are
- */
-let movable = [];
-const LAYER_TITLES = { definition: 'mounts.definition', defaults: 'mounts.defaults', settings: 'mounts.settings', own: 'mounts.own' };
-const LAYER_NOTES = { definition: 'mounts.definitionNote', defaults: 'mounts.defaultsNote', settings: 'mounts.settingsNote', own: 'mounts.ownNote' };
-function showMounts(body) {
-    const layers = Array.isArray(body.layers) ? body.layers : [];
-    movable = layers.filter((layer) => layer.kind === 'own' || layer.kind === 'mount').map((layer) => layer.id);
-    list('mounts', layers.map((layer) => {
-        const at = movable.indexOf(layer.id);
-        const mount = layer.kind === 'mount';
-        const right = layer.ended ? T['mounts.ended'] : layer.write ? T['mounts.write'] : T['mounts.read'];
-        return {
-            id: layer.id,
-            title: mount ? fill(T['mounts.from'], { name: layer.ownerName || T['mounts.someone'] }) : T[LAYER_TITLES[layer.kind]],
-            note: mount ? layer.path + ' · ' + right : LAYER_NOTES[layer.kind] ? T[LAYER_NOTES[layer.kind]] : '',
-            noUp: at <= 0,
-            noDown: at < 0 || at === movable.length - 1,
-            noRemove: !mount
-        };
-    }));
-    list('mountable', (Array.isArray(body.mountable) ? body.mountable : []).map((share) => ({
-        id: share.grant,
-        title: fill(T['mounts.from'], { name: share.ownerName || T['mounts.someone'] }),
-        note: share.path + ' · ' + (share.write ? T['mounts.write'] : T['mounts.read'])
-    })));
-}
-async function loadMounts() {
-    try {
-        const response = await fetch(base + '/mounts');
-        if (!response.ok) throw new Error('refused');
-        showMounts(await response.json());
-    } catch { ed({ mountsStatus: T['mounts.loadFailed'] }); }
-}
-async function mountChange(path, body, said) {
-    try {
-        const response = await fetch(base + '/mounts' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-        const answer = await response.json().catch(() => ({}));
-        if (!response.ok) { ed({ mountsStatus: answer.message || T['chat.requestRefused'] }); return; }
-        showMounts(answer);
-        ed({ mountsStatus: said });
-    } catch { ed({ mountsStatus: T['chat.requestRefused'] }); }
-}
 /** Opens or closes a sheet or a panel the address names, as its button would */
 function openNamed(name, open) {
     switch (name) {
-        case 'share': showSheet('share', open); if (open) { shareSays(''); void loadLinks(); void loadBranches(); } return;
+        case 'share': case 'mounts': case 'feedback': showSheet(name, open); return;
         case 'prefs': ed({ prefsStatus: '' }); showSheet('prefs', open); return;
-        case 'mounts': ed({ mountsStatus: '' }); showSheet('mounts', open); if (open) void loadMounts(); return;
-        case 'feedback': ed({ feedbackStatus: '' }); showSheet('feedback', open); return;
         case 'screens': case 'connections': case 'shared': case 'themes': openSide(name, open); return;
     }
 }
@@ -871,24 +723,6 @@ addEventListener('popstate', () => {
     if (editing()) applyOpen(address.open);
     for (const listener of addressListeners) listener(address, was);
 });
-
-// Feedback from the bug button: what kind and what was typed, sent to the server with where it was sent from
-let feedbackKind = 'bug';
-let feedbackText = '';
-let feedbackSending = false;
-async function sendFeedback() {
-    const text = feedbackText.trim();
-    if (text === '') { ed({ feedbackStatus: T['feedback.empty'] }); return; }
-    if (feedbackSending) return;
-    feedbackSending = true;
-    ed({ feedbackStatus: T['feedback.sending'] });
-    try {
-        const refused = await post('/feedback', { kind: feedbackKind, text, context: { size: size + ' ' + frameSize().join('×'), language: document.documentElement.lang } });
-        if (refused !== undefined) { ed({ feedbackStatus: refused }); return; }
-        feedbackText = '';
-        ed({ feedbackText: '', feedbackStatus: T['feedback.thanks'] });
-    } catch { ed({ feedbackStatus: T['feedback.failed'] }); } finally { feedbackSending = false; }
-}
 
 // The chat opens above the chat bar and closes with its button; the agent's activity shows in it while the agent works
 // and a moment after, unless kept open
@@ -977,65 +811,14 @@ heardListeners.push((name, payload) => {
         case 'turn': turned = !turned; setSize(size); return;
         case 'zoomIn': case 'zoomOut': case 'zoomReset': case 'zoomFit': zoom(name); return;
         case 'tool': if (typeof value === 'string' && value) setTool(value); return;
-        case 'share': if (editorState.shareHidden === false) { showSheet('share', false); return; } showSheet('share', true); shareSays(''); void loadLinks(); void loadBranches(); return;
+        case 'share': showSheet('share', editorState.shareHidden !== false); return;
         case 'shareClose': showSheet('share', false); return;
-        case 'shareRight': if (typeof value === 'string') shareRight = value; return;
-        case 'shareMake': void (async () => {
-            const refused = await post('/share', { right: shareRight });
-            if (refused !== undefined) { shareSays(refused); return; }
-            shareSays(T['share.made']);
-            await loadLinks();
-        })(); return;
-        case 'orgOpen': void (async () => {
-            const open = Boolean(value);
-            const refused = await post('/share/org', { open });
-            if (refused !== undefined) { shareSays(refused); ed({ orgOpen: !open }); return; }
-            ed({ orgOpen: open });
-            shareSays(open ? T['share.orgOpened'] : T['share.orgClosed']);
-        })(); return;
-        // The org's team defaults (docs/design/instance-layers-and-history.md): the editor opens again over them, or back over the test run.
-        // The page's own write of the switch on opening is heard too, and changes nothing
-        case 'teamDefaults': if (Boolean(value) !== (document.body.dataset.run === 'defaults')) location.assign(base + (value ? '?defaults=1' : '')); return;
-        case 'linkCopy': {
-            const grant = grants.find((item) => item.id === value);
-            if (grant) navigator.clipboard.writeText(grant.url).then(() => shareSays(T['share.copied']), () => shareSays(grant.url));
-            return;
-        }
-        case 'linkRevoke': void (async () => {
-            if (!confirm(T['share.revokeConfirm'])) return;
-            const refused = await post('/share/' + encodeURIComponent(String(value)) + '/revoke', {});
-            if (refused !== undefined) { shareSays(refused); return; }
-            shareSays(T['share.revokedDone']);
-            await loadLinks();
-        })(); return;
-        // The menus write the sharing record themselves: kept here too, so what the page writes next is compared with it
-        case 'branchPerson': if (typeof value === 'string') { branchPerson = value; editorState.branchPerson = value; } return;
-        case 'branchPath': branchPath = typeof value === 'string' ? value : ''; editorState.branchPath = branchPath; return;
-        case 'branchRight': if (value === 'read' || value === 'write') { branchRight = value; editorState.branchRight = value; } return;
-        case 'branchShare': void branchChange('', { person: branchPerson, path: branchPath, right: branchRight }, T['branch.shared']); return;
-        case 'branchRevoke': if (confirm(T['branch.revokeConfirm'])) void branchChange('/' + encodeURIComponent(String(value)) + '/revoke', {}, T['branch.revoked']); return;
         case 'prefs': ed({ prefsStatus: '' }); showSheet('prefs', editorState.prefsHidden !== false); return;
         case 'prefsClose': showSheet('prefs', false); return;
-        case 'mounts': { const open = editorState.mountsHidden !== false; ed({ mountsStatus: '' }); showSheet('mounts', open); if (open) void loadMounts(); return; }
+        case 'mounts': showSheet('mounts', editorState.mountsHidden !== false); return;
         case 'mountsClose': showSheet('mounts', false); return;
-        case 'mountAdd': void mountChange('', { grant: String(value) }, T['mounts.added']); return;
-        case 'mountRemove': void mountChange('/' + encodeURIComponent(String(value)) + '/remove', {}, T['mounts.removed']); return;
-        case 'mountUp': case 'mountDown': {
-            const at = movable.indexOf(String(value));
-            const to = name === 'mountUp' ? at - 1 : at + 1;
-            if (at < 0 || to < 0 || to >= movable.length) return;
-            const keys = movable.slice();
-            keys[at] = movable[to];
-            keys[to] = movable[at];
-            void mountChange('/order', { keys }, T['mounts.moved']);
-            return;
-        }
-        case 'feedback': ed({ feedbackStatus: '' }); showSheet('feedback', editorState.feedbackHidden !== false); return;
+        case 'feedback': showSheet('feedback', editorState.feedbackHidden !== false); return;
         case 'feedbackClose': showSheet('feedback', false); return;
-        case 'feedbackKind': if (typeof value === 'string') { feedbackKind = value; ed({ feedbackKind: value }); } return;
-        // Kept in the editor's data too, so clearing it after sending clears the field
-        case 'feedbackText': feedbackText = String(value || ''); ed({ feedbackText }); return;
-        case 'feedbackSend': void sendFeedback(); return;
         // The menus write the appearance record themselves: kept here too, so a choice not saved is written back
         case 'mode': if (typeof value === 'string' && value !== document.documentElement.dataset.mode) { editorState.lookMode = value; void choose({ mode: value }); } return;
         case 'motion': if (typeof value === 'string' && value !== (document.documentElement.dataset.motion || 'system')) { editorState.lookMotion = value; void choose({ motion: value }); } return;
@@ -1056,18 +839,25 @@ heardListeners.push((name, payload) => {
         case 'tab': if (typeof value === 'string') editorState.tab = value; return;
         case 'library': showLibraryPanel(!libraryOpen); return;
         case 'libraryClose': showLibraryPanel(false); return;
-        case 'connectionsManage': if (connectionsManage) window.open(connectionsManage, '_blank', 'noopener'); return;
-        case 'connectionAsk': {
-            const chosen = typeof value === 'string' ? endpointsById.get(value) : undefined;
-            if (chosen) void sendRequest(fill(T['connectionsPanel.askText'], chosen));
-            return;
-        }
-        case 'sharedManage': if (sharedManage) window.open(sharedManage, '_blank', 'noopener'); return;
-        case 'sharedAsk': {
-            const chosen = typeof value === 'string' ? sharedById.get(value) : undefined;
-            if (chosen) void sendRequest(fill(T['sharedPanel.askText'], chosen));
-            return;
-        }
+    }
+});
+
+/**
+ * What the sheets' logic asks of the page (magnetic's SHEETS_LOGIC, shellGo), which only a window can do: copy a link, open
+ * a page of the origin in a new tab, leave for another, or ask the agent what a row of the Connections or Shared data
+ * panel asks
+ */
+let shellGoAt = 0;
+changeListeners.push((change) => {
+    if (change.path !== '$.data.sheets.shellGo') return;
+    const go = change.value;
+    if (!go || typeof go !== 'object' || typeof go.value !== 'string' || go.value === '' || go.at === shellGoAt) return;
+    shellGoAt = go.at;
+    switch (go.go) {
+        case 'copy': navigator.clipboard.writeText(go.value).then(() => ed({ shareStatus: T['share.copied'] }), () => ed({ shareStatus: go.value })); return;
+        case 'open': if (go.value.startsWith('/')) window.open(go.value, '_blank', 'noopener'); return;
+        case 'leave': if (go.value.startsWith('/')) location.assign(go.value); return;
+        case 'ask': void sendRequest(go.value); return;
     }
 });
 

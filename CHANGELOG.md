@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **The editor's sheets are its own logic.** The Share, Mounts and feedback sheets and the Connections and Shared data
+  panels no longer load or send from the shell script: the shell opens and closes the sheets for the address, and
+  carries out what the sheets' logic hands it in `$.data.sheets.shellGo` (copy a link, open a page in a new tab, leave
+  for the team defaults, ask the agent). The editor's data carries `teamDefaults`; writes to `$.data.sheets` and
+  `$.data.canvas.sideHidden` reach the editor's logic (the side page hid only through its own logic before). The sheets'
+  panes left the editor's own map. Test: magnetic's `test/systemSeed.test.ts`.
+- **Fix: the editor's fields and hearing match the seed's editor again.** `EditorApp.ts` had drifted from magnetic's
+  editor: the shell wrote `sideHidden` where no rule heard it, so Escape left the side page open, and threw on
+  `sideUnitAsk`, so the Logic view could not open a unit at the side. The records, panes and hearing now match it.
+  Test: magnetic's `test/systemSeed.test.ts` ("should give the editor's page script the fields and hearing the seed's
+  editor was built with").
+
 - **`views.ts` is gone: the side panel reads, shows and writes through its own logic.** The side's editors, the
   logic unit forms and the page script's writes to the panel moved to magnetic's side page and stateui-components'
   side functions. What only the page can do (the view selector and layers, the editor's zoom over a page's canvas,
