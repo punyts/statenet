@@ -52,10 +52,8 @@ export function themeFacetChoices(): readonly ThemeFacetChoice[] {
         });
 }
 
-/** What the page script hears of the Theme view: only Back, to Statenet; the page reads and writes through its own logic */
-export const THEME_HEARING: Hearing = {
-    'back.press': { name: 'back' }
-};
+/** What the page script hears of the Theme view: nothing; Back is the page's output `goBack`, and the page reads and writes through its own logic */
+export const THEME_HEARING: Hearing = {};
 
 /** The Theme view's contract with `views.ts` */
 export const THEME: PageContract = contractOf(THEME_APP, 'Theme', hearingIds(THEME_HEARING));

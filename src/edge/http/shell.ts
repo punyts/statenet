@@ -7,10 +7,10 @@ import { SIDE_APP } from '../side/SidePage.js';
 import { STATENET_APP } from '../statenet/StatenetPage.js';
 import { ZOOM_CSS } from './zoom.js';
 import { EDITOR, EDITOR_FIELDS, EDITOR_HEARING } from '../editor/EditorApp.js';
-import { COMPONENTS, COMPONENTS_APP, COMPONENTS_HEARING } from '../components/ComponentsPage.js';
-import { LOCALE, LOCALE_APP, LOCALE_HEARING } from '../locale/LocalePage.js';
-import { LOGIC, LOGIC_APP, LOGIC_HEARING } from '../logic/LogicPage.js';
-import { THEME, THEME_APP, THEME_HEARING } from '../theme/ThemePage.js';
+import { COMPONENTS_APP } from '../components/ComponentsPage.js';
+import { LOCALE_APP } from '../locale/LocalePage.js';
+import { LOGIC_APP } from '../logic/LogicPage.js';
+import { THEME_APP } from '../theme/ThemePage.js';
 import { HEARING_JS, hearingJs } from './raised.js';
 import { SCRIPT_TEXTS, textBlock, textsOf } from './text.js';
 
@@ -230,8 +230,8 @@ const changeListeners = [];
 const raisedListeners = [];
 const readyListeners = [];
 const editorState = {};
-/** The app has no screens: the board's Add a screen tile is then the way on, so the blank app's hint goes */
-let noScreens = false;
+/** A view other than Screens shows (the editor's logic says): the line of the board's language goes */
+let appView = false;
 
 /** The fields that are a node's own state (a pane's hidden, a button's look), each with where it goes by id (src/pages/own.ts) */
 const OWN = ${JSON.stringify(EDITOR.own)};
@@ -464,94 +464,18 @@ changeListeners.push((change) => {
 });
 
 
-// The canvas is the screens board's (screens.js), a page the editor places that pans and zooms itself. The page keeps the size the app's
-// screens have on it, kept per app in this browser, and the tools; the zoom control and its keys drive the board, or
-// Statenet while it shows (the views)
-// The frame's device and size, and whether it is turned, are the editor's logic's (magnetic's FRAME_LOGIC); the page
-// tells the board (the logic keeps them per app in this browser)
-let size = 'desktop';
-/** The frame's size among its device's common sizes (magnetic's frameShown), as <width>x<height> before it is turned */
-let frame = '1280x800';
-/** The frame is turned: its width and height swap, landscape to portrait or back */
-let turned = false;
+// The tool in use is the editor's logic's (magnetic's FRAME_LOGIC); the inspector follows it
 let tool = 'use';
-/** What the zoom control and its keys drive: the board (base, screens.js), or Statenet while it shows (driver, the views); each { zoomIn, zoomOut, zoomReset, fit } */
-let baseDriver = null;
-let driver = null;
-/** The board's zoom, shown again when Statenet hands the zoom back */
-let baseZoom = 1;
 
-// Where the frame can show without the floating panels covering it: right of the rail, below the corners, above the
-// chat bar and the zoom, and left of the inspector when it is open and tall. Without overlays it leaves out the panels
-// that open over the canvas (the inspector and the library or screens list beside the rail): the stage area
-function freeArea(overlays = true) {
-    const box = (key) => panels.get(key);
-    // The rail down the left, or below 760px the one along the top
-    const rail = box('railTop') || box('rail');
-    const upright = Boolean(rail) && rail.height > rail.width;
-    const corner = box('nameCorner');
-    const bar = box('chatBar');
-    const zoomBox = box('zoom');
-    // The panel beside the rail, when it shows down the side rather than as a sheet across the bottom
-    const library = overlays && ['screens', 'connections', 'shared', 'inspector'].includes(sidePanel) ? box(sidePanel) : null;
-    const left = library && library.height > innerHeight / 2 && library.x < innerWidth / 2 ? library.x + library.width + 24 : upright ? rail.x + rail.width + 24 : 24;
-    const top = Math.max(corner ? corner.y + corner.height : 0, rail && !upright ? rail.y + rail.height : 0) + 32;
-    const right = innerWidth - 24;
-    const bottom = Math.min(bar ? bar.y : innerHeight, zoomBox ? zoomBox.y : innerHeight) - 24;
-    return { left, top, width: Math.max(1, right - left), height: Math.max(1, bottom - top) };
-}
-
-const sizeListeners = [];
-/** Who is told when the free area changes (the editor's panels moved), and when the editor shows or goes */
-const areaListeners = [];
-/** The stage area: what the editor's fixed panels leave of the canvas, which the panels that open over it do not change */
-function stageArea() { return freeArea(false); }
-
-let lastArea = '';
-let lastStage = '';
-function areaChanged() {
-    const area = JSON.stringify(freeArea());
-    const stage = JSON.stringify(stageArea());
-    if (area === lastArea && stage === lastStage) return;
-    lastArea = area;
-    lastStage = stage;
-    for (const listener of areaListeners) listener();
-}
-
-/** Zooms the board, or what drives the zoom in its place */
-function zoom(kind) {
-    const to = driver || baseDriver;
-    if (to) to[kind === 'zoomFit' ? 'fit' : kind]();
-}
-
-/** The frame size, in the frame's pixels: the chosen size of its device, swapped when the frame is turned */
-function frameSize() {
-    const [width, height] = /^\d+x\d+$/.test(frame) ? frame.split('x').map(Number) : [1280, 800];
-    return turned ? [height, width] : [width, height];
-}
-
-/** The frame, the zoom asked and the tool, as the editor's logic settles them */
-let zoomAt = 0;
+/** The tool, as the editor's logic settles it, and whether a view other than Screens shows */
 changeListeners.push((change) => {
-    if (change.path === FIELDS.zoomGo) {
-        const asked = change.value;
-        if (asked && typeof asked.kind === 'string' && asked.kind !== '' && asked.at !== zoomAt) { zoomAt = asked.at; zoom(asked.kind); }
-        return;
-    }
+    if (change.path === FIELDS.appView) { appView = change.value === true; showShownIn(); return; }
     // The icons the Blocks' cards name that the core set lacks (BLOCKS_LOGIC): the runtime's icons, which logic does not write
     if (change.path === FIELDS.blocksIcons) {
         if (change.value && typeof change.value === 'object' && Object.keys(change.value).length > 0) write([{ path: FIELDS.blocksIcons, value: change.value }], change.value);
         return;
     }
-    if (change.path === FIELDS.toolNow) {
-        if (typeof change.value === 'string' && change.value !== tool) { tool = change.value; for (const listener of toolListeners) listener(tool); }
-        return;
-    }
-    if (change.path === FIELDS.turned) turned = change.value === true;
-    else if (change.path === FIELDS.size && typeof change.value === 'string') size = change.value;
-    else if (change.path === FIELDS.frame && typeof change.value === 'string') frame = change.value;
-    else return;
-    for (const listener of sizeListeners) listener();
+    if (change.path === FIELDS.toolNow && typeof change.value === 'string' && change.value !== tool) { tool = change.value; for (const listener of toolListeners) listener(tool); }
 });
 
 const toolListeners = [];
@@ -577,33 +501,6 @@ document.addEventListener('keydown', (event) => {
     event.preventDefault();
     zoomOut();
 });
-
-// Where the editor's floating panels are (each child of the stage, as the editor says now and whenever they move), so
-// the canvas knows what of the window they cover
-const panels = new Map();
-function placePanels(nodes) {
-    panels.clear();
-    for (const node of nodes || []) {
-        const key = node.path.slice(node.path.lastIndexOf('.') + 1);
-        if (node.rect.width < 1 || node.rect.height < 1) continue;
-        panels.set(key, node.rect);
-    }
-    if (panels.size > 0) areaChanged();
-}
-function watchStage() {
-    const stage = pathOfKey('stage');
-    if (!stage || !panel) return;
-    const children = [];
-    for (const screen of Object.values(editorDocument.screens || {})) {
-        const visit = (node, at) => {
-            if (!node || typeof node !== 'object') return;
-            if (at === stage) { for (const name of Object.keys(node.children || {})) children.push(stage + '.children.' + name); return; }
-            for (const [name, child] of Object.entries(node.children || {})) visit(child, at + '.children.' + name);
-        };
-        visit(screen.root, '$.screens.' + Object.keys(editorDocument.screens).find((name) => editorDocument.screens[name] === screen));
-    }
-    panel.watch(children, placePanels);
-}
 
 // The editor shows and hides by zooming (Ctrl+Shift+= and Ctrl+Shift+-), from the page or, through the runtime, from
 // the app or the editor
@@ -918,35 +815,6 @@ const magneticShell = {
         addFocus(path, label);
         if (open) showChat(true);
     },
-    /** The app has screens (false) or none (true): screens.js says */
-    noScreens(on) {
-        noScreens = on;
-        ed({ noScreens: on });
-    },
-    /** The editor shows (true) or goes (false): screens.js moves the live app between the board and the window */
-    canvas: {
-        /** The size of the app's screens, in their own pixels */
-        size: frameSize,
-        onSize: (listener) => sizeListeners.push(listener),
-        /** Where the board shows without the editor's panels covering it, in window pixels: { left, top, width, height } */
-        freeArea,
-        /** Where the board fits: the free area without the panels that open over the canvas, so they cover the app rather than shrink it */
-        stageArea,
-        /** Calls back when the free area changes: the editor's panels showed, moved or went */
-        onArea: (listener) => areaListeners.push(listener),
-        /** The board's zoom (screens.js): { zoomIn, zoomOut, zoomReset, fit }, what the zoom control drives when nothing else does */
-        base(next) { baseDriver = next; },
-        /**
-         * Hands the zoom control and its keys to Statenet (the views): { zoomIn, zoomOut, zoomReset, fit }, or null to give
-         * them back to the board
-         */
-        drive(next) { driver = next; if (!driver) ed({ zoom: Math.round(baseZoom * 100) + '%' }); },
-        /** Shows a zoom (1 is 100%) on the zoom control: the board's (from 'base'), or Statenet's while it drives */
-        showZoom(value, from) {
-            if (from === 'base') baseZoom = value;
-            if ((from === 'base') === !driver) ed({ zoom: Math.round(value * 100) + '%' });
-        }
-    },
     editorChanged,
     appChanged,
     /**
@@ -980,21 +848,10 @@ const magneticShell = {
     onShownIn: (listener) => shownInListeners.push(listener),
     /** The languages the Locale view holds, added and not yet saved with a first translation: set by the views */
     languagesHeld: null,
-    /** The Statenet, Theme or Logic view is shown (on) or the Screens view (off): the rail and the library go while one is */
-    appView(on) {
-        appView = on;
-        ed({ appView: on });
-        showShownIn();
-        showWidth();
-    },
     /** Shows a view by its name (statenet, as the inspector's Open Statenet asks): set by the views */
     showView: null,
     /** Shows the Logic view with a unit open at the side, by its id (rules.addBookPressed, as the inspector's Open in Logic asks): set by the views */
     openUnit: null,
-    /** Shows what the view sends the agent, as fixed chips before the focus, each a key and a text (the views) */
-    showContext(chips) {
-        ed({ contextItems: Object.fromEntries(chips.map((chip) => [chip.key, { text: chip.text }])) });
-    },
     editor: {
         set: ed,
         list,
@@ -1014,52 +871,17 @@ const magneticShell = {
 window.magneticShell = magneticShell;
 
 /**
- * The editor's views (docs/design/magnetic-show-views.md): the view selector, the Screens view's layers and the glue
- * between the editor and the pages it places. Every view is a page of Magnetic's with its own logic: Screens, Statenet,
- * Theme, Components, Logic and Locale on the stage, and the side panel beside them (docs/design/editor-all-stateui.md).
- * The view shown is kept per app in this browser. This glue runs what only the page can: the editor's zoom over a
- * page's canvas, what the side panel covers of Statenet's canvas, the app scope the side's unit forms choose places
- * from, the board's language, and where the side panel and the Locale view ask the editor to go
+ * The editor's views (docs/design/magnetic-show-views.md) are the editor's logic (magnetic's CANVAS_LOGIC): the view
+ * shown, kept per app in this browser, the pages on the stage, the zoom, Back and where the side panel and the Locale
+ * view ask to go. This glue keeps what still needs the live app until the editor holds it (docs/design/editor-all-stateui.md,
+ * 6p): the app scope the side's unit forms choose places from, the board's language, and drawing the editor again
+ * after a write of Statenet or the Components view lands while the editor edits itself
  */
 (function views() {
 const shell = window.magneticShell;
 const editor = shell.editor;
-const VIEWS = ['screens', 'statenet', 'theme', 'components', 'logic', 'locale'];
-/** The views shown by a page of Magnetic's in the area the panels leave, each with its own state and its table of what it hears */
-const PAGE_VIEWS = ['theme', 'components', 'logic', 'locale'];
-const PAGE_OWN = { theme: ${JSON.stringify(THEME.own)}, components: ${JSON.stringify(COMPONENTS.own)}, logic: ${JSON.stringify(LOGIC.own)}, locale: ${JSON.stringify(LOCALE.own)} };
-${hearingJs('themeHearing', THEME_HEARING)}${hearingJs('componentsHearing', COMPONENTS_HEARING)}${hearingJs('logicHearing', LOGIC_HEARING)}${hearingJs('localeHearing', LOCALE_HEARING)}const PAGE_HEARING = { theme: themeHearing, components: componentsHearing, logic: logicHearing, locale: localeHearing };
-const LAYERS = ['layout', 'data', 'logic', 'boxes'];
-const VIEW_KEY = 'magnetic.editorView.' + appId;
-/** The editor's canvas pages, by view: each a live embeddedApp first on its stage, shown by its hidden flag */
-const PAGE_APPS = { screens: ${JSON.stringify(SCREENS_APP)}, statenet: ${JSON.stringify(STATENET_APP)}, theme: ${JSON.stringify(THEME_APP)}, components: ${JSON.stringify(COMPONENTS_APP)}, logic: ${JSON.stringify(LOGIC_APP)}, locale: ${JSON.stringify(LOCALE_APP)} };
-const PAGE_HIDDEN = { screens: 'boardHidden', statenet: 'statenetHidden', theme: 'themeHidden', components: 'componentsHidden', logic: 'logicHidden', locale: 'localeHidden' };
-
-function stored(key, fallback) { try { const value = localStorage.getItem(key); return value === null ? fallback : JSON.parse(value); } catch { return fallback; } }
-function store(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage may be blocked */ } }
-/** True once a page has arrived, false when the editor has not mounted it in time */
-function arrived(ready) { return Promise.race([ready.then(() => true), new Promise((resolve) => setTimeout(() => resolve(false), 10000))]); }
-
-let view = VIEWS.includes(stored(VIEW_KEY, 'screens')) ? stored(VIEW_KEY, 'screens') : 'screens';
-const layers = { layout: false, data: false, logic: false, boxes: false };
-
-/** The state path of the node a key names in a document, as the shell finds the editor's stage */
-function keyPath(doc, key) {
-    const visit = (node, at) => {
-        if (!node || typeof node !== 'object') return null;
-        for (const [name, child] of Object.entries(node.children || {})) {
-            if (name === key) return at + '.children.' + name;
-            const found = visit(child, at + '.children.' + name);
-            if (found) return found;
-        }
-        return null;
-    };
-    for (const [name, screen] of Object.entries(doc.screens || {})) {
-        const found = visit(screen.root, '$.screens.' + name);
-        if (found) return found;
-    }
-    return null;
-}
+let view = 'screens';
+let sideHidden = true;
 /** A field of the editor's canvas record, whole or one of its fields, as each change gives it: the record kept here follows */
 function follow(record, at, change) {
     if (change.path === at) { if (change.value && typeof change.value === 'object') Object.assign(record, change.value); return true; }
@@ -1067,295 +889,47 @@ function follow(record, at, change) {
     record[change.path.slice(at.length + 1)] = change.value;
     return true;
 }
-
-// ---- The view selector ---------------------------------------------------------------------------------------------
-
-shell.showView = (name) => setView(name);
+/** A view shown, by its name (the inspector's Open Statenet) */
+shell.showView = (name) => editor.set({ view: name });
 /** The Logic view, with a unit open at the side: the side panel reads the logic and opens it */
-shell.openUnit = (id) => { setView('logic'); void askUnit({ go: 'open', unit: id }); };
-
-function showSelector() {
-    editor.set({
-        view,
-        notScreensView: view !== 'screens',
-        // the Components view is a board of its own, which the zoom drives
-        noBoard: PAGE_VIEWS.includes(view) && view !== 'components'
-    });
-    // The chat bar shows what the view sends the agent: the view, and in Screens each layer that is on
-    const chips = [{ key: 'view', text: T['shell.view.' + view] }];
-    if (view === 'screens') for (const name of LAYERS) if (layers[name]) chips.push({ key: name, text: T['shell.layer.' + name] });
-    shell.showContext(chips);
-}
-
-/** Shows a view; led when a card of Statenet led there, so the page offers the way back */
-function setView(name, led) {
-    if (!VIEWS.includes(name)) return;
-    fromGraph = Boolean(led && view === 'statenet' && PAGE_VIEWS.includes(name));
-    shell.canvas.drive(null);
-    if (!PAGE_VIEWS.includes(name)) page = null;
-    view = name;
-    store(VIEW_KEY, view);
-    document.body.dataset.view = view;
-    editor.set(Object.fromEntries(VIEWS.map((each) => [PAGE_HIDDEN[each], each !== view])));
-    showSelector();
-    shell.appView(view !== 'screens');
-    closeSide();
-    if (view === 'screens') return;
-    shell.setTool('use');
-    shell.showInspector(false);
-    editor.set({ noBack: !fromGraph });
-    pageWrite({ noBack: !fromGraph });
-    void load();
-}
-
-function load() {
-    if (view === 'statenet') return enterGraph();
-    if (view === 'components') return readComponents();
-    return Promise.resolve();
-}
-
-editor.onHeard((name, payload) => {
-    const value = payload && typeof payload === 'object' && 'value' in payload ? payload.value : payload;
-    // The selector echoes a view set from here: only a different view is a change
-    if (name === 'view' && typeof value === 'string') { if (value !== view) setView(value); return; }
-});
-// The layers on the screen tiles are the editor's logic's (one at a time, magnetic's FRAME_LOGIC, kept in this browser by
-// its WINDOW_LOGIC): drawn on the board
-editor.onChange((change) => {
-    if (!follow(layers, '$.data.rail.layers', change)) return;
-    showSelector();
-    if (shell.overlayChanged) shell.overlayChanged();
-    if (window.magneticScreens) window.magneticScreens.settle();
-});
-shell.onEscape(() => { if (view !== 'screens' && !sideHidden) { closeSide(); return true; } return false; });
-
-// ---- The side panel: a page of Magnetic's --------------------------------------------------------------------------
-
-/*
- * The side panel is Magnetic's page magnetic-side, which the editor places beside the stage, shows by sideHidden and
- * binds through its embeddedApp (magnetic's side.mjs): it opens what Statenet and the Logic view ask, reads, shows and
- * writes through its own logic and hides itself. This glue hides it when the view changes, measures what it covers of
- * Statenet's canvas, hands it the app scope with a unit the Logic view asks for, and goes where it asks (sideGo)
- */
-let sideHidden = true;
-let sideElement = null;
-shell.page(${JSON.stringify(SIDE_APP)}, {
-    mounted: (panel, element) => { sideElement = element; },
-    disposed: () => { sideElement = null; }
-});
-function closeSide() { if (!sideHidden) editor.set({ sideHidden: true }); }
+shell.openUnit = (id) => { editor.set({ view: 'logic' }); void askUnit({ go: 'open', unit: id }); };
+shell.onEscape(() => { if (view !== 'screens' && !sideHidden) { editor.set({ sideHidden: true }); return true; } return false; });
 /** A unit the Logic view or the inspector asks the side to open, with the app scope its forms choose places from */
 async function askUnit(ask) {
     let scope = {};
     try { scope = (window.magneticReads && (await window.magneticReads.scope())) || {}; } catch { /* the forms still offer a typed path */ }
     editor.set({ sideUnitAsk: { go: '', unit: '', group: '', name: '', ...ask, scope, at: Date.now() } });
 }
-/** A screen shown in the Screens view */
-function showScreen(name) {
-    setView('screens');
-    if (window.magneticScreens) window.magneticScreens.choose(name);
-}
-const sideGo = { to: '', at: 0 };
-function sideWent() {
-    const go = sideGo;
-    if (go.to === 'screen') showScreen(go.name);
-    else if (go.to === 'theme') { editor.set({ themeOpen: '' }); editor.set({ themeOpen: go.name || '' }); setView('theme', true); }
-    else if (go.to === 'logic') setView('logic', true);
-    else if (go.to === 'app') location.href = '/edit/' + encodeURIComponent(go.id);
-    else if (go.to === 'connections') location.href = '/settings/connections';
-    else if (go.to === 'url' && typeof go.url === 'string') window.open(go.url, '_blank', 'noopener');
-    else if (go.to === 'inspect' && typeof go.path === 'string') {
-        closeSide();
-        if (go.screen) showScreen(go.screen); else setView('screens');
-        if (shell.inspectPart) shell.inspectPart(go.path);
-    }
-}
 const logicAsk = { go: '', unit: '', group: '', name: '', at: 0 };
+const localeAsk = { go: '', locale: '', at: 0 };
+let languagesHeld = [];
 editor.onChange((change) => {
-    if (change.path === '$.data.canvas.sideHidden') { sideHidden = change.value !== false; if (view === 'statenet') editor.set({ statenetInset: insetOf() }); return; }
+    if (change.path === '$.data.canvas.view') { if (typeof change.value === 'string') view = change.value; return; }
+    if (change.path === '$.data.canvas.sideHidden') { sideHidden = change.value !== false; return; }
+    // Statenet or the Components view wrote: the editor shows the change when it edits itself
     if (change.path === '$.data.canvas.statenetAgain') { shell.editorChanged(); return; }
-    const goAt = sideGo.at;
-    if (follow(sideGo, '$.data.canvas.sideGo', change)) { if (sideGo.at !== goAt && sideGo.to) sideWent(); return; }
+    if (change.path.startsWith('$.data.canvas.componentsWritten')) {
+        const state = change.value && typeof change.value === 'object' ? change.value.state : change.value;
+        if (state === 'ready') shell.editorChanged();
+        return;
+    }
+    if (change.path === '$.data.canvas.languagesHeld') { languagesHeld = Array.isArray(change.value) ? change.value.filter((code) => typeof code === 'string') : []; return; }
     // The Logic view asks the side to open a unit or a new one
     const askAt = logicAsk.at;
-    if (follow(logicAsk, '$.data.canvas.logicAsk', change) && logicAsk.at !== askAt && logicAsk.go) {
-        void askUnit({ go: logicAsk.go, unit: logicAsk.unit || '', group: logicAsk.group || '', name: logicAsk.name || '' });
+    if (follow(logicAsk, '$.data.canvas.logicAsk', change)) {
+        if (logicAsk.at !== askAt && logicAsk.go) void askUnit({ go: logicAsk.go, unit: logicAsk.unit || '', group: logicAsk.group || '', name: logicAsk.name || '' });
+        return;
     }
-});
-
-// ---- Statenet ------------------------------------------------------------------------------------------------------
-
-/*
- * Statenet is Magnetic's page magnetic-statenet, which the editor places on its stage. It reads the owner's tree, draws
- * it and asks the side panel to open a card through its own logic; the editor's zoom runs the commands of its canvas
- * (the node keyed canvas) here, and it hears what the editor's panels and the side panel cover (statenetInset)
- */
-let net = null;
-function netCommand(command, value) {
-    if (net && net.canvas) net.panel.command(net.canvas, command, value);
-}
-/** What covers the canvas, in pixels from each edge: the editor's panels, and the side panel when it is open */
-function insetOf() {
-    const free = shell.canvas.freeArea();
-    const inset = { top: free.top, left: free.left, right: Math.max(0, innerWidth - free.left - free.width), bottom: Math.max(0, innerHeight - free.top - free.height) };
-    const over = !sideHidden && sideElement ? sideElement.getBoundingClientRect() : undefined;
-    if (over && over.width > 0) {
-        // Where the editor places it: across the window (a sheet along the bottom), or at one side. A person's copy of
-        // the editor may place it at the left
-        if (over.width >= innerWidth * 0.9) inset.bottom = Math.max(inset.bottom, innerHeight - over.top);
-        else if (over.left + over.width / 2 > innerWidth / 2) inset.right = Math.max(inset.right, innerWidth - over.left);
-        else inset.left = Math.max(inset.left, over.right);
-    }
-    return inset;
-}
-addEventListener('resize', () => { if (view === 'statenet') editor.set({ statenetInset: insetOf() }); });
-const takeNetPage = () => shell.page(PAGE_APPS.statenet, {
-    mounted: (panel, element, doc) => { net = { panel, element, canvas: doc ? keyPath(doc, 'canvas') : null }; },
-    disposed: () => { net = null; }
-});
-/** The editor's zoom runs the page's canvas */
-function enterGraph() {
-    shell.canvas.drive({ zoomIn: () => netCommand('zoomIn'), zoomOut: () => netCommand('zoomOut'), zoomReset: () => netCommand('zoomReset'), fit: () => netCommand('fit') });
-    editor.set({ statenetInset: insetOf() });
-    return Promise.resolve();
-}
-editor.onChange((change) => {
-    if (change.path === '$.data.canvas.statenetLook.zoom' && typeof change.value === 'number' && view === 'statenet') shell.canvas.showZoom(change.value);
-});
-
-// ---- Theme, Components, Logic and Locale: pages of Magnetic's on the editor's stage --------------------------------
-
-/*
- * The editor places every page in the area its panels leave and shows it while its view does (PAGE_VIEWS); each reads
- * and writes through its own logic. This glue writes whether a page offers the way back to Statenet (noBack), hears
- * Back, and tells the Components view its app and a stamp to read again
- */
-/** The pages mounted, by view: { panel, element, canvas } */
-const viewPages = {};
-const viewArrived = {};
-const viewReady = {};
-/** The page of the view shown: its view, its panel and its element; null while none of PAGE_VIEWS shows */
-let page = null;
-/** Whether a card of Statenet led to the view shown, so the page offers the way back */
-let fromGraph = false;
-
-/** The page's data, below $.data.<view>; logic says the page's own logic hears the writes */
-function pageWrite(fields, logic) {
-    if (!page) return;
-    for (const [name, value] of Object.entries(fields)) PAGE_HEARING[page.view].keep('$.data.' + page.view + '.' + name, value);
-    page.panel.write(ownWrites(PAGE_OWN[page.view], Object.entries(fields).map(([name, value]) => ({ path: '$.data.' + page.view + '.' + name, value }))), logic ? { logic: true } : undefined);
-}
-function viewHeard(event) {
-    if (!page) return;
-    const heard = PAGE_HEARING[page.view].heard(event.detail);
-    if (heard && heard.name === 'back') setView('statenet');
-}
-for (const name of PAGE_VIEWS) viewReady[name] = new Promise((resolve) => { viewArrived[name] = resolve; });
-// A page mounted again while its view shows has nothing in it: the view is read and drawn again
-const takeViewPages = () => PAGE_VIEWS.forEach((name) => {
-    shell.page(PAGE_APPS[name], {
-        mounted: (panel, element, doc) => {
-            viewPages[name] = { panel, element, canvas: doc ? keyPath(doc, 'canvas') : null };
-            element.addEventListener('stateui:raised', viewHeard);
-            if (name === 'components') element.addEventListener('stateui:change', componentsChanged);
-            viewArrived[name]();
-            if (view !== name) return;
-            page = { view: name, panel, element };
-            pageWrite({ noBack: !fromGraph });
-            void load();
-        },
-        disposed: () => {
-            const gone = viewPages[name];
-            if (gone) { gone.element.removeEventListener('stateui:raised', viewHeard); gone.element.removeEventListener('stateui:change', componentsChanged); }
-            delete viewPages[name];
-            if (page && page.view === name) page = null;
-            viewReady[name] = new Promise((resolve) => { viewArrived[name] = resolve; });
-        }
-    });
-});
-/** The view's page, mounted: the glue writes to it from now on; true once it is there */
-async function enterPage(name) {
-    if (!viewPages[name] && !(await arrived(viewReady[name]))) return false;
-    if (view !== name || !viewPages[name]) return false;
-    if (!page || page.view !== name) {
-        page = { view: name, ...viewPages[name] };
-        pageWrite({ noBack: !fromGraph });
-    }
-    return true;
-}
-
-// The theme the Theme view shows, which the Code pane opens
-let chosenTheme = null;
-editor.onChange((change) => {
-    if (change.path === '$.data.canvas.themeChosen') chosenTheme = typeof change.value === 'string' && change.value !== '' ? change.value : null;
-});
-
-/*
- * The Components view (docs/design/components-view.md): its app and a new stamp when the view shows or the app moves
- * on, and the editor draws the screens again once a write lands, since the screens that use a component change with
- * it. The editor's zoom runs the commands of the page's canvas while the view shows, and shows the page's zoom
- */
-async function readComponents() {
-    shell.canvas.drive({ zoomIn: () => componentsCommand('zoomIn'), zoomOut: () => componentsCommand('zoomOut'), zoomReset: () => componentsCommand('zoomReset'), fit: () => componentsCommand('fit') });
-    if (!(await enterPage('components')) || view !== 'components') return;
-    pageWrite({ app: appId, stale: Date.now() }, true);
-}
-function componentsCommand(command) {
-    const shown = viewPages.components;
-    if (shown && shown.canvas) shown.panel.command(shown.canvas, command);
-}
-function componentsChanged(event) {
-    const change = event.detail;
-    // The canvas zoomed: the editor's zoom says how far
-    if (change && view === 'components' && typeof change.path === 'string' && change.path.startsWith('$.data.components.view')) {
-        const zoom = change.path.endsWith('.zoom') ? change.value : change.value && typeof change.value === 'object' ? change.value.zoom : undefined;
-        if (typeof zoom === 'number') shell.canvas.showZoom(zoom);
-    }
-    if (!change || change.path !== '$.data.components.write.status' && change.path !== '$.data.components.write.status.state') return;
-    const state = change.value && typeof change.value === 'object' ? change.value.state : change.value;
-    if (state === 'ready') shell.editorChanged();
-}
-new MutationObserver(() => { if (view === 'components') void readComponents(); }).observe(document.body, { attributes: true, attributeFilter: ['data-revision'] });
-
-/*
- * The Locale view (magnetic's locale.mjs) keeps in the editor the language translated into, which the chat's logic tells
- * the agent with the view's context, the languages it holds unsaved, which the inspector's Translations offer a field in too,
- * and what it asks: Show on the board shows the board's live app in the language chosen (held by the shell, not saved)
- * with the Screens view, and Open the run page opens the app's own page in it in a new tab
- */
-let languagesHeld = [];
-const localeAsk = { go: '', locale: '', at: 0 };
-editor.onChange((change) => {
-    if (change.path === '$.data.canvas.languagesHeld') { languagesHeld = Array.isArray(change.value) ? change.value.filter((code) => typeof code === 'string') : []; return; }
+    // Show on the board: the board's live app in the language chosen (the view goes to Screens by the editor's logic)
     const at = localeAsk.at;
-    if (follow(localeAsk, '$.data.canvas.localeAsk', change) && localeAsk.at !== at && localeAsk.locale) localeAsked(localeAsk.go, localeAsk.locale);
+    if (follow(localeAsk, '$.data.canvas.localeAsk', change) && localeAsk.at !== at && localeAsk.go === 'board' && localeAsk.locale) shell.showIn({ locale: localeAsk.locale });
 });
-function localeAsked(go, code) {
-    if (go === 'board') { shell.showIn({ locale: code }); setView('screens'); return; }
-    if (go === 'run') window.open(new URL('/apps/' + encodeURIComponent(appId) + '?locale=' + encodeURIComponent(code), location.href).href, '_blank', 'noopener');
-}
 shell.languagesHeld = () => languagesHeld.slice();
 // The board's language, which Show the app in starts at
 const boardShown = (code) => editor.set({ boardLocale: code || '' });
 shell.onShownIn(boardShown);
 boardShown(shell.previewLocale());
-
-// ---- The layers on the screen cards ------------------------------------------------------------------------------
-// The Layout, Data and Logic x-rays and the Boxes layer are the screens board's own StateUI over the live card (its app
-// node's xray and measure); the board reads which is on here
-function layersShown() { return view === 'screens' && LAYERS.some((name) => layers[name] && name !== 'boxes'); }
-/** Whether an x-ray covers the app (Layout, Data or Logic): the inspector then draws no boxes over it */
-shell.appCovered = () => layersShown();
-/** The layers shown, which the screens board reads */
-shell.layers = () => (view === 'screens' ? { ...layers } : {});
-
-editor.onReady(() => { editor.set({ layers: { ...layers } }); showSelector(); });
-takeNetPage();
-takeViewPages();
-setTimeout(() => setView(view), 0);
-window.magneticViews = { setView, view: () => view, theme: () => chosenTheme };
 })();
-
 
 // Without the editor, a hint says once in this browser how to open it
 const hint = document.getElementById('hint');
@@ -1365,19 +939,6 @@ let hinted = false;
 try { hinted = localStorage.getItem('magnetic.hinted') === '1'; localStorage.setItem('magnetic.hinted', '1'); } catch { /* storage may be blocked */ }
 if (!editing() && !hinted) { hint.hidden = false; setTimeout(hideHint, 5000); }
 
-// Below 760px the rail runs along the top instead of down the left, as the old editor's did
-const NARROW = window.matchMedia('(max-width: 759.98px)');
-// Below 480px the chat bar has no room for the model beside the request, so the model menu goes (the last one chosen stays)
-const PHONE = window.matchMedia('(max-width: 479.98px)');
-// Below this height the wide rail has no room for its layers beside its tools, so they fold into a menu
-const SHORT = window.matchMedia('(max-height: 749.98px)');
-// The rail shows in the Screens view only: the other views (the views) have their tools in their sheet
-let appView = false;
-function showWidth() { ed({ narrowHidden: !NARROW.matches, wideHidden: NARROW.matches || appView, isNarrow: NARROW.matches, isShort: SHORT.matches, notShort: !SHORT.matches, noModels: MODELS.length < 2 || PHONE.matches }); }
-NARROW.addEventListener('change', showWidth);
-PHONE.addEventListener('change', showWidth);
-SHORT.addEventListener('change', showWidth);
-
 /** Everything the editor shows, written again after it (re)loads */
 function showAll() {
     const blank = document.body.dataset.blank === 'true';
@@ -1385,14 +946,9 @@ function showAll() {
         toolNow: tool,
         blank,
         notBlank: !blank,
-        noScreens,
-        appView,
-        models: Object.fromEntries(MODELS.map((item) => [item.id, { _label: item.label }])),
-        noModels: MODELS.length < 2 || PHONE.matches
+        models: Object.fromEntries(MODELS.map((item) => [item.id, { _label: item.label }]))
     });
-    showWidth();
     drawShownIn();
-    if (editing()) watchStage();
 }
 
 // The running app's page loads no editor: Ctrl+Shift+- loads the editor's page

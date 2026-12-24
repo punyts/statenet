@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **The editor's canvas and views leave the page script.** The free area, the frame, the zoom drivers, the view
+  switch, the window's media queries, Statenet's inset and the views' Back are the editor's logic;
+  `magneticShell.canvas`, `noScreens`, `appView`, `showContext` and `window.magneticViews` are gone, and
+  `screens.js` no longer hands the board its areas, frame or zoom. The panes' flags and the own-map entries of the
+  flags the logic now writes by id are gone, and the Theme, Logic and Locale views hear nothing. The editor's data
+  gains `viewLed`, `viewBack`, `componentsLook`, `componentsWritten` and the view kept. Breaking. Covered by the
+  seed's build and the route tests.
+
 - **The editor's address leaves the page script.** The address, Back and Forward, what it opens and the zoom
   chords in the editor are the editor's logic; `magneticShell.address` and `onZoomIn` are gone, and `screens.js` no
   longer carries the board's address. The editor's data gains `boardUrl` and `pageLanguage`. The running app's

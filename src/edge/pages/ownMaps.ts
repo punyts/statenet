@@ -5,28 +5,6 @@
  */
 export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> = {
     'magnetic-editor': {
-        '$.data.app.isNarrow': [
-            'workspacePart.hidden',
-            'views.hidden'
-        ],
-        '$.data.app.isShort': [
-            'railLayersLabelPart.hidden',
-            'railLayersPart.hidden'
-        ],
-        '$.data.app.notShort': [
-            'layersMenuPart.hidden'
-        ],
-        '$.data.canvas.notScreensView': [
-            'toolsPart.hidden',
-            'linePart.hidden',
-            'railTopLayersLabelPart.hidden',
-            'railTopLayersPart.hidden',
-            'sizeTop.hidden',
-            'frameTop.hidden'
-        ],
-        '$.data.canvas.noBoard': [
-            'zoomPart.hidden'
-        ],
         '$.data.chat.hasMessages': [
             'emptyPart.hidden'
         ],
@@ -56,9 +34,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         ],
         '$.data.chat.budgetTone': [
             'triggerPart.tone'
-        ],
-        '$.data.chat.noModels': [
-            'model.hidden'
         ],
         '$.data.blocks.blockAimed': [
             'blockLayer.hidden'
@@ -102,48 +77,9 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         ],
         '$.data.app.noNotice': [
             'noticePart.hidden'
-        ],
-        '$.data.panes.narrowHidden': [
-            'narrowPane.hidden'
-        ],
-        '$.data.panes.statenetHidden': [
-            'statenetPane.hidden'
-        ],
-        '$.data.panes.themeHidden': [
-            'themePane.hidden'
-        ],
-        '$.data.panes.componentsHidden': [
-            'componentsPane.hidden'
-        ],
-        '$.data.panes.logicHidden': [
-            'logicPane.hidden'
-        ],
-        '$.data.panes.localeHidden': [
-            'localePane.hidden'
-        ],
-        '$.data.panes.wideHidden': [
-            'widePane.hidden'
-        ],
-        '$.data.panes.boardHidden': [
-            'boardPane.hidden'
-        ],
-        '$.data.panes.codeHidden': [
-            'codePane.hidden'
         ]
     },
-    'magnetic-theme': {
-        '$.data.theme.noBack': [
-            'back.hidden'
-        ]
-    },
-    'magnetic-logic': {
-        '$.data.logic.noBack': [
-            'back.hidden'
-        ]
-    },
-    'magnetic-locale': {
-        '$.data.locale.noBack': [
-            'back.hidden'
-        ]
-    }
+    'magnetic-theme': {},
+    'magnetic-logic': {},
+    'magnetic-locale': {}
 };

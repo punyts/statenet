@@ -1,4 +1,4 @@
-import { SCREENS_APP, SCREENS_KEYS } from '../screens/ScreensPage.js';
+import { SCREENS_APP } from '../screens/ScreensPage.js';
 
 /**
  * `/assets/screens.js`: what the screens board still needs of the window, after `/assets/shell.js` and
@@ -10,13 +10,11 @@ import { SCREENS_APP, SCREENS_KEYS } from '../screens/ScreensPage.js';
  * read or do itself yet, through the editor's fields:
  *
  * - **In:** the screens listed from the document the live view holds (`boardList`, read again with every new document),
- *   the frame's size (`boardFrame`), what the editor's panels leave free and where a card fits (`boardArea`,
- *   `boardInset`), whether the editor shows
- *   (`boardEditing`), and what the inspector asks of the live card (`boardDropping`, `boardPan`); the editor's logic writes the part
- *   selected (`boardMark`).
- * - **Out:** its zoom on the editor's zoom control (`boardZoom`), the live
- *   app sent to the screen worked on (`screenName`), the inspector's presses on the live card (`boardRelay`), the hand
- *   letting presses through the inspector's shield (`boardHand`, `data-hand`), and the editor's zoom running the canvas.
+ *   whether the editor shows (`boardEditing`), and what the inspector asks of the live card (`boardDropping`,
+ *   `boardPan`). The editor's logic writes the part selected (`boardMark`), the frame (`boardFrame`), what the
+ *   editor's panels leave free (`boardArea`, `boardInset`) and the zoom asked (`zoomGo`), which the board runs itself.
+ * - **Out:** the live app sent to the screen worked on (`screenName`), the inspector's presses on the live card
+ *   (`boardRelay`) and the hand letting presses through the inspector's shield (`boardHand`, `data-hand`).
  * - **Without the editor** the live app fills the window, attached in `#alone`.
  * - `window.magneticScreens` answers the inspector and the tests: the live app's element, the cards' elements (by the
  *   places the board reckons, `boardPlaces`), and the screen worked on.
@@ -26,11 +24,9 @@ const host = window.stateuiHost;
 const editor = shell ? shell.editor : null;
 const appId = document.body.dataset.appId;
 const SCREENS_APP = ${JSON.stringify(SCREENS_APP)};
-const CANVAS_KEY = ${JSON.stringify(SCREENS_KEYS.canvas)};
 const alone = document.getElementById('alone');
-/** The board page's element and panel while it is mounted, and the state path of its canvas */
+/** The board page's element while it is mounted */
 let holder = null;
-let page = null;
 let revision = document.body.dataset.revision || '';
 /** The live app in the window, without the editor */
 let aloneApp = null;
@@ -53,40 +49,6 @@ async function load() {
         shell.revised(answer.revision, true);
         editor.set({ boardList: { screens: Array.isArray(answer.screens) ? answer.screens : [], start: typeof answer.start === 'string' ? answer.start : null, revision: answer.revision } });
     } catch { /* offline: the board keeps what it had */ }
-}
-
-/** What the editor's panels cover of the canvas, and where a card fits */
-function areas() {
-    const free = shell.canvas.freeArea();
-    editor.set({
-        boardArea: { free, stage: shell.canvas.stageArea(), page: { width: innerWidth, height: innerHeight } },
-        boardInset: { top: free.top, left: free.left, right: Math.max(0, innerWidth - free.left - free.width), bottom: Math.max(0, innerHeight - free.top - free.height) }
-    });
-}
-function frame() {
-    const [width, height] = shell.canvas.size();
-    editor.set({ boardFrame: { frame: width + 'x' + height, turned: false } });
-}
-
-/** The state path of the node a key names in a document */
-function keyPath(doc, key) {
-    const visit = (node, at) => {
-        if (!node || typeof node !== 'object') return null;
-        for (const [name, child] of Object.entries(node.children || {})) {
-            if (name === key) return at + '.children.' + name;
-            const found = visit(child, at + '.children.' + name);
-            if (found) return found;
-        }
-        return null;
-    };
-    for (const [name, screen] of Object.entries(doc.screens || {})) {
-        const found = visit(screen.root, '$.screens.' + name);
-        if (found) return found;
-    }
-    return null;
-}
-function pageCommand(command) {
-    if (page && page.canvas) page.panel.command(page.canvas, command);
 }
 
 /** The live app in the window without the editor, or on its card with it */
@@ -181,27 +143,18 @@ window.magneticScreens = {
     current,
     liveApp,
     cards,
-    panBy: (dx, dy) => { if (Number.isFinite(dx) && Number.isFinite(dy)) editor.set({ boardPan: stamp({ dx, dy }) }); },
-    settle: () => undefined
+    panBy: (dx, dy) => { if (Number.isFinite(dx) && Number.isFinite(dy)) editor.set({ boardPan: stamp({ dx, dy }) }); }
 };
 
 if (shell && editor && host) {
-    frame();
-    areas();
     shell.page(SCREENS_APP, {
-        mounted: (panel, element, doc) => { holder = element; page = { panel, canvas: doc ? keyPath(doc, CANVAS_KEY) : null }; },
-        disposed: () => { holder = null; page = null; }
+        mounted: (panel, element) => { holder = element; },
+        disposed: () => { holder = null; }
     });
-    shell.canvas.base({ zoomIn: () => pageCommand('zoomIn'), zoomOut: () => pageCommand('zoomOut'), zoomReset: () => pageCommand('zoomReset'), fit: () => editor.set({ boardAsk: stamp({ ask: 'fit' }) }) });
-    shell.canvas.onSize(frame);
-    shell.canvas.onArea(areas);
-    addEventListener('resize', areas);
     editor.onChange((change) => {
         const value = change.value;
         switch (change.path) {
-            case '$.data.screensPanel.boardZoom': if (typeof value === 'number') shell.canvas.showZoom(value, 'base'); return;
             case '$.data.screensPanel.screenName': if (value && shell.editing() && routeScreen() !== value && host.navigate) host.navigate(value); return;
-            case '$.data.choices.noScreens': shell.noScreens(value === true); return;
             case '$.data.screensPanel.boardRelay': relayed(value); return;
             case '$.data.screensPanel.boardHand': if (holder) holder.toggleAttribute('data-hand', value === true); return;
         }

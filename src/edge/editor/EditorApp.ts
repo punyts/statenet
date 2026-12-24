@@ -48,15 +48,6 @@ const HIDDEN_AT_FIRST = [
     'noPersonas', 'noPersonaNote', 'noBranchPeople', 'hasBranchPeople', 'noCodeStatus', 'notPlacing', 'notShort'
 ];
 
-/**
- * The editor's panes, each shown and hidden by its own `hidden` (docs/design/state-definitions-and-instances.md, the
- * editor's record): whether a panel is open is the panel's state, kept in the person's instance, not data. The page
- * script still names them by the flag it sets (`chatHidden`), and writes the pane's `hidden` by its `@id`
- */
-export const EDITOR_PANES: Readonly<Record<string, string>> = Object.fromEntries(
-    ['narrow', 'statenet', 'theme', 'components', 'logic', 'locale', 'wide', 'board', 'code'].map((name) => [`${name}Hidden`, `${name}Pane`])
-);
-
 type Operation = Record<string, unknown>;
 
 const texts = (...fields: string[]): Operation[] => fields.map((field) => ({ op: 'set', field, type: 'string', default: '' }));
@@ -69,7 +60,7 @@ const flags = (...fields: string[]): Operation[] => fields.map((field) => ({ op:
  * across the namespaces, so the page script names a field alone and `EDITOR_FIELDS` says where it is
  */
 /** What the editor keeps in this browser (its WINDOW_LOGIC): the frame per app, the layers, the agent's model, the screens' mode per app */
-const KEPT = ['frame', 'layers', 'model', 'mode', 'board'];
+const KEPT = ['frame', 'layers', 'model', 'mode', 'board', 'view'];
 const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     // The app worked on and the window it is edited in: its name and workspace, a notice over everything, and whether
     // the window is narrow (below 760px) and the app blank
@@ -164,7 +155,7 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'turned', type: 'boolean', default: false },
         ...texts('frameNext', 'framePress', 'layerPress'),
         { op: 'set', field: 'toolNow', type: 'string', default: 'use' },
-        { op: 'set', field: 'zoomGo', type: 'object', default: { kind: '', at: 0 } },
+        { op: 'set', field: 'zoomGo', type: 'object', default: { kind: '', view: '', at: 0 } },
         ...['hintClosed', 'noScreens', 'appView'].map((field) => ({ op: 'set', field, type: 'boolean', default: false })),
         ...['chatHidden', 'drawerHidden', 'hintHidden'].map((field) => ({ op: 'set', field, type: 'boolean', default: true })),
         { op: 'set', field: 'lookApplied', type: 'object', default: {} },
@@ -214,6 +205,10 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'sideHidden', type: 'boolean', default: true },
         { op: 'set', field: 'sideUnitAsk', type: 'object', default: { go: '', unit: '', group: '', name: '', scope: {}, at: 0 } },
         { op: 'set', field: 'sideGo', type: 'object', default: { to: '', at: 0 } },
+        ...texts('viewLed'),
+        { op: 'set', field: 'viewBack', type: 'number', default: 0 },
+        { op: 'set', field: 'componentsLook', type: 'object', default: { x: 0, y: 0, zoom: 1 } },
+        { op: 'set', field: 'componentsWritten', type: 'any' },
         { op: 'set', field: 'statenetLook', type: 'object', default: { x: 0, y: 0, zoom: 1 } },
         { op: 'set', field: 'statenetAsk', type: 'object', default: { go: '', id: '', at: 0 } }
     ],
@@ -363,9 +358,8 @@ const modelOf = (namespace: string): string => `magnetic-editor-${namespace.repl
 
 /**
  * Where each field the page script names is: a field of the editor's data to its data path (`status` to
- * `$.data.chat.status`), made from the models, and each pane's flag (`chatHidden`) to a path under `$.data.panes`, which
- * is no data: a pane's flag is the pane's own `hidden`, and `EDITOR.own` takes a write there to the pane by its id. The
- * script (src/http/shell.ts, `ed`) keeps the field names and writes each at its path here
+ * `$.data.chat.status`), made from the models. The script (src/http/shell.ts, `ed`) keeps the field names and writes each at
+ * its path here
  */
 export const EDITOR_FIELDS: Readonly<Record<string, string>> = (() => {
     const paths: Record<string, string> = {};
@@ -374,7 +368,6 @@ export const EDITOR_FIELDS: Readonly<Record<string, string>> = (() => {
         paths[field] = path;
     };
     for (const [namespace, operations] of Object.entries(RECORDS)) for (const operation of operations) add(String(operation['field']), `$.data.${namespace}.${String(operation['field'])}`);
-    for (const flag of Object.keys(EDITOR_PANES)) add(flag, `$.data.panes.${flag}`);
     return paths;
 })();
 
@@ -387,7 +380,7 @@ export const EDITOR_MODELS: readonly string[] = [
 /** The most screens the canvas lays side by side in a row: the board's settings take 1 to this */
 export const SCREEN_COLUMNS_MOST = 10;
 
-/** The editor's contract with `shell.ts`: its panes' flags go to the panes by id, as its other own state does */
+/** The editor's contract with `shell.ts` */
 export const EDITOR: PageContract = contractOf(EDITOR_APP, 'The editor', ['request', 'home'], [EDITOR_KEYS.stage, EDITOR_KEYS.propertyFields]);
 
 /**

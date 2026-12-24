@@ -15,10 +15,8 @@ export const LOGIC_GROUPS: readonly string[] = Object.keys(UNIT_GROUPS);
 /** Where a unit runs: the lanes, in the order they show */
 export const LANES = ['server', 'browser'] as const;
 
-/** What the page script hears of the Logic view: only Back, to Statenet; the page reads and writes through its own logic */
-export const LOGIC_HEARING: Hearing = {
-    'back.press': { name: 'back' }
-};
+/** What the page script hears of the Logic view: nothing; Back is the page's output `goBack`, and the page reads and writes through its own logic */
+export const LOGIC_HEARING: Hearing = {};
 
 /** The Logic view's contract with `views.ts` */
 export const LOGIC: PageContract = contractOf(LOGIC_APP, 'Logic', hearingIds(LOGIC_HEARING));
