@@ -9,81 +9,9 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
             'workspacePart.hidden',
             'views.hidden'
         ],
-        '$.data.rail.toolLook.use': [
-            'toolUse.variant',
-            'toolUseTop.variant'
-        ],
-        '$.data.rail.toolTone.use': [
-            'toolUse.tone',
-            'toolUseTop.tone'
-        ],
-        '$.data.rail.toolLook.move': [
-            'toolMove.variant',
-            'toolMoveTop.variant'
-        ],
-        '$.data.rail.toolTone.move': [
-            'toolMove.tone',
-            'toolMoveTop.tone'
-        ],
-        '$.data.rail.toolLook.select': [
-            'toolSelect.variant',
-            'toolSelectTop.variant'
-        ],
-        '$.data.rail.toolTone.select': [
-            'toolSelect.tone',
-            'toolSelectTop.tone'
-        ],
-        '$.data.rail.libraryLook': [
-            'library.variant',
-            'libraryTop.variant'
-        ],
-        '$.data.rail.libraryTone': [
-            'library.tone',
-            'libraryTop.tone'
-        ],
         '$.data.app.isShort': [
             'railLayersLabelPart.hidden',
             'railLayersPart.hidden'
-        ],
-        '$.data.rail.layerLook.layout': [
-            'layerLayout.variant',
-            'layerLayoutMenu.variant',
-            'layerLayoutTop.variant'
-        ],
-        '$.data.rail.layerTone.layout': [
-            'layerLayout.tone',
-            'layerLayoutMenu.tone',
-            'layerLayoutTop.tone'
-        ],
-        '$.data.rail.layerLook.data': [
-            'layerData.variant',
-            'layerDataMenu.variant',
-            'layerDataTop.variant'
-        ],
-        '$.data.rail.layerTone.data': [
-            'layerData.tone',
-            'layerDataMenu.tone',
-            'layerDataTop.tone'
-        ],
-        '$.data.rail.layerLook.logic': [
-            'layerLogic.variant',
-            'layerLogicMenu.variant',
-            'layerLogicTop.variant'
-        ],
-        '$.data.rail.layerTone.logic': [
-            'layerLogic.tone',
-            'layerLogicMenu.tone',
-            'layerLogicTop.tone'
-        ],
-        '$.data.rail.layerLook.boxes': [
-            'layerBoxes.variant',
-            'layerBoxesMenu.variant',
-            'layerBoxesTop.variant'
-        ],
-        '$.data.rail.layerTone.boxes': [
-            'layerBoxes.tone',
-            'layerBoxesMenu.tone',
-            'layerBoxesTop.tone'
         ],
         '$.data.app.notShort': [
             'layersMenuPart.hidden'
@@ -131,9 +59,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         ],
         '$.data.chat.noModels': [
             'model.hidden'
-        ],
-        '$.data.blocks.libraryOpen': [
-            'libraryPane.open'
         ],
         '$.data.blocks.blockAimed': [
             'blockLayer.hidden'
@@ -203,9 +128,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         ],
         '$.data.app.noNotice': [
             'noticePart.hidden'
-        ],
-        '$.data.panes.prefsHidden': [
-            'prefsPane.hidden'
         ],
         '$.data.panes.narrowHidden': [
             'narrowPane.hidden'

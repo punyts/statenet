@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **The editor's keys and what is open are its own logic.** The shell script no longer opens and closes the sheets,
+  the Blocks modal or a side panel from a key or the address, nor carries out the editor's keys: it hands the editor a
+  key it hears (`$.data.place.keyHeard`) and what the address asks to open (`openAsked`), keeps what the editor says is
+  open (`openNow`) in the address and history, and lets go of placing, the selection or the chat when Escape comes back
+  to it (`escapeAt`). Zooming between the editor, the running app and the board stays in the page, which the running
+  app's page loads without an editor. The tool, layer and Blocks buttons and the Blocks modal are no longer own state of
+  the page. The hearing loses 12 entries. Test in magnetic `test/systemSeed.test.ts`.
 - **The editor's frame and choices are its own logic.** The shell script no longer chooses the frame's size, turns
   it, draws the tools and layers, opens and closes the chat, the agent's activity and the blank app's hint, or writes the
   Appearance sheet's choices: it keeps the frame and the layers in this browser and tells the board, carries out the

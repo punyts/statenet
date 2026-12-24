@@ -279,7 +279,7 @@ const FIELD_AT = new Map(Object.entries(FIELDS).map(([name, path]) => [path, nam
 /**
  * Writes fields of the editor, each by its name alone, at its path in FIELDS; the same value written again changes
  * nothing, unless again (a section's input the logic is to run on once more). A field that is a node's own state
- * (chatHidden, noSelection, libraryLook) is written to that node by its id,
+ * (noSelection, isNarrow) is written to that node by its id,
  * the others to their namespace of the editor's data ($.data.chat, $.data.inspector, ...). A name the editor does not
  * have is a mistake in this script
  */
@@ -303,9 +303,10 @@ function ed(fields, again) {
  * The records whose writes the editor's logic reacts to: the inspector's sections, the Themes panel, which side panel
  * shows, whether the side page shows, the sheets (shown, they read their routes), the chat (the agent's events heard,
  * a request sent, what the next request is about) and the frame (its size, the tool, the layers, whether the app is
- * blank or has screens, the look in use)
+ * blank or has screens, the look in use), the keys and what is open (a key heard, what the address asks to open, the
+ * Blocks modal shown)
  */
-const LOGIC_AT = ['$.data.inspect.', '$.data.themesPanel.', '$.data.rail.sidePanel', '$.data.canvas.sideHidden', '$.data.sheets.', '$.data.talk.', '$.data.choices.', '$.data.rail.layers', '$.data.canvas.size', '$.data.canvas.frame', '$.data.app.blank'];
+const LOGIC_AT = ['$.data.inspect.', '$.data.themesPanel.', '$.data.rail.sidePanel', '$.data.canvas.sideHidden', '$.data.sheets.', '$.data.talk.', '$.data.choices.', '$.data.rail.layers', '$.data.canvas.size', '$.data.canvas.frame', '$.data.app.blank', '$.data.place.', '$.data.blocks.libraryOpen'];
 /**
  * Writes paths of the editor's data, with the path data of icons by name that the data names (the Blocks cards'); with
  * logic, as the app's own writes, which its logic reacts to
@@ -467,50 +468,18 @@ function addFocus(path, label) {
  * The Blocks modal (docs/design/magnetic-editor-blocks.md): the components and the library's screens, themes, data and
  * logic, opened by the rail's button or A over the editor. The button is soft while it shows. inspect.js fills it
  */
-let libraryOpen = false;
 /**
  * The side panel beside the rail (Screens, Connections, Shared data, Themes, the inspector): the editor page's own sidePanel, which its
  * buttons, closes and rules keep, one open at a time (magnetic's SIDE_LOGIC; the editor's logic reads the lists, SHEETS_LOGIC).
  * The page script follows it for the address and the room the frame has, and asks for one from a key or the address
  */
 let sidePanel = '';
-function sideChanged(name) {
-    if (name === sidePanel) return;
-    const before = openStart();
-    sidePanel = name;
-    openEnd(before);
-}
+function sideChanged(name) { sidePanel = name; }
 function openSide(name, open) {
     const next = open ? name : sidePanel === name ? '' : sidePanel;
     ed({ sidePanel: next });
     sideChanged(next);
 }
-function showLibraryPanel(open) {
-    if (libraryOpen === open) return;
-    libraryOpen = open;
-    ed({ libraryOpen: open, libraryLook: open ? 'soft' : 'ghost', libraryTone: open ? 'accent' : 'neutral' });
-}
-/**
- * The Share, choices, mounts and feedback sheets open under their buttons, one at a time. What the Share, Mounts and
- * feedback sheets show and send is the editor's own logic (magnetic's SHEETS_LOGIC): a sheet shown reads its routes
- */
-let sheet = null;
-function showSheet(name, open) {
-    const before = openStart();
-    sheet = open ? name : sheet === name ? null : sheet;
-    ed({ shareHidden: name === 'share' ? !open : true, prefsHidden: name === 'prefs' ? !open : true, mountsHidden: name === 'mounts' ? !open : true, feedbackHidden: name === 'feedback' ? !open : true });
-    openEnd(before);
-}
-
-/** Opens or closes a sheet or a panel the address names, as its button would */
-function openNamed(name, open) {
-    switch (name) {
-        case 'share': case 'mounts': case 'feedback': showSheet(name, open); return;
-        case 'prefs': ed({ prefsStatus: '' }); showSheet('prefs', open); return;
-        case 'screens': case 'connections': case 'shared': case 'themes': openSide(name, open); return;
-    }
-}
-
 /*
  * Where the person is, in the address (docs/design/magnetic-zoom.md, "Where you are is in the URL"), so Back, Forward,
  * a reload and a shared link go there:
@@ -519,7 +488,9 @@ function openNamed(name, open) {
  *   chosen pushes an entry, the board following the view replaces it (screens.js);
  * - the board's view in the editor: #x,y,zoom while it is the person's own and not the board's fit, replaced as it rests;
  * - what is open in the editor: ?open= with the panel beside the rail (screens, connections, shared) and the sheet
- *   (share, prefs, mounts, feedback). Opening one pushes an entry; closing it right after goes back to the entry before it.
+ *   (share, prefs, mounts, feedback), as the editor's logic names it (magnetic's PLACE_LOGIC, openNow), and opened by
+ *   it when the address asks (openAsked). Opening one pushes an entry; closing it right after goes back to the entry
+ *   before it.
  * The library, the inspector and the views are not in it: the library is a layout kept in this browser, the
  * inspector follows the selection, and a view is kept per app.
  */
@@ -555,19 +526,22 @@ function go(change, how = {}) {
     else history.replaceState(history.state, '', url);
 }
 const SIDE_NAMES = ['screens', 'connections', 'shared', 'themes'];
-/** What is open now, as the address names it */
-function openNow() {
-    return OPEN_NAMES.filter((name) => (SIDE_NAMES.includes(name) ? sidePanel === name : sheet === name));
+const SHEET_NAMES = ['share', 'prefs', 'mounts', 'feedback'];
+/** Asks the editor's logic to open what the address names, and to close the rest */
+let openSeq = 0;
+function askOpen(names) {
+    openSeq += 1;
+    ed({ openAsked: { side: names.find((name) => SIDE_NAMES.includes(name)) || '', ...Object.fromEntries(SHEET_NAMES.map((name) => [name, names.includes(name)])), at: openSeq } });
 }
-/** A panel or sheet opening closes others: only the outermost change is remembered, once, and none made from the address */
-let openDepth = 0;
-let applying = false;
-function openStart() { openDepth += 1; return openNow(); }
-function openEnd(before) {
-    openDepth -= 1;
-    if (openDepth > 0 || applying) return;
-    const after = openNow();
-    if (after.join() === before.join()) return;
+/** What is open, as the editor's logic names it: kept in the address, and remembered when the person opened it */
+let openShown = [];
+changeListeners.push((change) => {
+    if (change.path !== FIELDS.openNow) return;
+    const before = openShown;
+    const after = typeof change.value === 'string' && change.value !== '' ? change.value.split(',') : [];
+    openShown = after;
+    // What the address asked for is already the address
+    if (!editing() || after.join() === before.join() || after.join() === address.open.join()) return;
     const opened = after.find((name) => !before.includes(name));
     if (opened) { go({ open: after }, { push: true, state: { opened, before: location.pathname + location.search + location.hash } }); return; }
     // Closing what the last entry opened, with nothing else changed since, goes back to the entry before it
@@ -578,18 +552,11 @@ function openEnd(before) {
         return;
     }
     go({ open: after });
-}
-/** Opens and closes what the address names, without remembering it again */
-function applyOpen(names) {
-    applying = true;
-    try {
-        for (const name of OPEN_NAMES) if (names.includes(name) !== openNow().includes(name)) openNamed(name, names.includes(name));
-    } finally { applying = false; }
-}
+});
 addEventListener('popstate', () => {
     const was = address;
     address = addressNow();
-    if (editing()) applyOpen(address.open);
+    if (editing()) askOpen(address.open);
     for (const listener of addressListeners) listener(address, was);
 });
 
@@ -652,17 +619,6 @@ heardListeners.push((name, payload) => {
     switch (name) {
         case 'home': location.assign('/'); return;
         case 'open': window.open(addressOf({ ...address, editing: false }), '_blank', 'noopener'); return;
-        case 'share': showSheet('share', editorState.shareHidden !== false); return;
-        case 'shareClose': showSheet('share', false); return;
-        case 'prefs': ed({ prefsStatus: '' }); showSheet('prefs', editorState.prefsHidden !== false); return;
-        case 'prefsClose': showSheet('prefs', false); return;
-        case 'mounts': showSheet('mounts', editorState.mountsHidden !== false); return;
-        case 'mountsClose': showSheet('mounts', false); return;
-        case 'feedback': showSheet('feedback', editorState.feedbackHidden !== false); return;
-        case 'feedbackClose': showSheet('feedback', false); return;
-        case 'tab': if (typeof value === 'string') editorState.tab = value; return;
-        case 'library': showLibraryPanel(!libraryOpen); return;
-        case 'libraryClose': showLibraryPanel(false); return;
     }
 });
 
@@ -777,22 +733,21 @@ changeListeners.push((change) => {
 const toolListeners = [];
 function setTool(name) { tool = name; ed({ toolNow: name }); for (const listener of toolListeners) listener(name); }
 
-/** The editor's keys: pressed on the page, or raised by an app in it that names them (the board's Escape) */
-const TOOL_KEYS = {
-    v: () => setTool('use'),
-    h: () => setTool('move'),
-    s: () => setTool('select'),
-    '=': () => zoom('zoomIn'),
-    '-': () => zoom('zoomOut'),
-    '0': () => zoom('zoomReset'),
-    '1': () => zoom('zoomFit'),
-    a: () => showLibraryPanel(!libraryOpen),
-    p: () => openSide('screens', sidePanel !== 'screens'),
-    c: () => openSide('connections', sidePanel !== 'connections'),
-    d: () => openSide('shared', sidePanel !== 'shared'),
-    // The Blocks modal first: the page's handling of the key stops the dialog's own cancel
-    escape: () => { if (libraryOpen) { showLibraryPanel(false); return true; } for (const listener of escapeListeners) if (listener()) return true; if (editorState.chatHidden === false) { showChat(false); return true; } return false; }
-};
+/**
+ * The editor's keys, pressed on the page while the person is not typing or named by an app in it (the board's Escape):
+ * what each does is the editor's logic's (magnetic's PLACE_LOGIC). Escape closes the Blocks modal there, else comes back
+ * (escapeAt) for what the page still holds, in turn, and closes the chat when none of it took the key
+ */
+const EDITOR_KEYS = ['v', 'h', 's', '=', '-', '0', '1', 'a', 'p', 'c', 'd', 'escape'];
+let keySeq = 0;
+function heardKey(key) { keySeq += 1; ed({ keyHeard: { key, at: keySeq } }); }
+let escapeAt = 0;
+changeListeners.push((change) => {
+    if (change.path !== FIELDS.escapeAt || typeof change.value !== 'number' || change.value === escapeAt) return;
+    escapeAt = change.value;
+    for (const listener of escapeListeners) if (listener()) return;
+    showChat(false);
+});
 /** What Escape lets go of, in turn: inspect.js adds placing and the selection, screens.js the selected screen */
 const escapeListeners = [];
 
@@ -804,8 +759,8 @@ document.addEventListener('keydown', (event) => {
     if (level) { event.preventDefault(); if (level === 'in') zoomIn(); else zoomOut(); return; }
     if (!editing() || event.ctrlKey || event.metaKey || event.altKey || typing(event)) return;
     // Escape on the page is inspect.js's
-    const run = event.key === 'Escape' ? undefined : TOOL_KEYS[event.key.toLowerCase()] || (event.key === '+' ? TOOL_KEYS['='] : undefined);
-    if (run) { event.preventDefault(); run(); }
+    const key = event.key === '+' ? '=' : event.key.toLowerCase();
+    if (key !== 'escape' && EDITOR_KEYS.includes(key)) { event.preventDefault(); heardKey(key); }
 });
 
 // Where the editor's floating panels are (each child of the stage, as the editor says now and whenever they move), so
@@ -868,7 +823,7 @@ addEventListener('stateui:key', (event) => {
     const key = event.detail && event.detail.key;
     if (key === ${JSON.stringify(ZOOM_KEYS.in)}) zoomIn();
     else if (key === ${JSON.stringify(ZOOM_KEYS.out)}) zoomOut();
-    else if (editing() && TOOL_KEYS[key]) TOOL_KEYS[key]();
+    else if (editing() && EDITOR_KEYS.includes(key)) heardKey(key);
 });
 
 // Editing the editor itself: each change shows in the editor around it, a moment after it is saved
@@ -1221,7 +1176,7 @@ const magneticShell = {
     /** Sends a request to the agent as if typed in the chat bar: the Blocks modal asks for a library screen or module */
     request: (text) => sendRequest(text),
     /** Shows or hides the Blocks modal */
-    showBlocks: (open) => showLibraryPanel(open),
+    showBlocks: (open) => ed({ libraryOpen: open }),
     revised,
     readRevision,
     onRevision: (listener) => revisionListeners.push(listener),
@@ -1230,8 +1185,8 @@ const magneticShell = {
     stepHistory,
     written,
     onEscape: (listener) => escapeListeners.push(listener),
-    /** Lets go of the first thing Escape lets go of; true when there was one */
-    escape: () => TOOL_KEYS.escape(),
+    /** Escape pressed on the page: the editor's logic lets go of the first thing it lets go of (true: the key is taken) */
+    escape: () => { heardKey('escape'); return true; },
     showInspector: (open) => openSide('inspector', open),
     /**
      * Shows the board's live app in a language (the Locale view's Show on the board): { locale }. Held by the live view,
@@ -1250,7 +1205,6 @@ const magneticShell = {
         appView = on;
         ed({ appView: on });
         showShownIn();
-        if (on) { showLibraryPanel(false); openSide(sidePanel, false); }
         showWidth();
     },
     /** Shows a view by its name (statenet, as the inspector's Open Statenet asks): set by the views */
@@ -1667,7 +1621,7 @@ function showAll() {
     listen();
     showWidth();
     drawShownIn();
-    if (editing()) { applyOpen(address.open); watchStage(); }
+    if (editing()) { askOpen(address.open); watchStage(); }
 }
 
 (function startCanvas() {

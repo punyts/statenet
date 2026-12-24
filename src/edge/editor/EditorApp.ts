@@ -36,15 +36,11 @@ export const EDITOR_KEYS = { stage: 'stage', propertyFields: 'propertyFields' } 
  */
 export const EDITOR_HEARING: Hearing = {
     'home.press': { name: 'home' },
-    'share.press': { name: 'share' },
     'crumb.select': { name: 'crumb' },
     'screenColumns.change': { name: 'screenColumns' },
     'screenNamesBelow.change': { name: 'screenNamesBelow' },
     'screenGo.press': { name: 'screenGo', from: 'row.name' },
     'category.change': { name: 'category' },
-    'tab.change': { name: 'tab' },
-    'mounts.press': { name: 'mounts' },
-    'mountsClose.press': { name: 'mountsClose' },
     'views.change': { name: 'view' },
     'codePreview.press': { name: 'codeMode', send: 'preview' },
     'codePart.change': { name: 'codePart' },
@@ -56,14 +52,8 @@ export const EDITOR_HEARING: Hearing = {
     'codeEditor.input': { name: 'codeInput' },
     'codeEditor.pathChange': { name: 'codeCursor' },
     'viewMenu.change': { name: 'view' },
-    'library.press': { name: 'library' },
-    'libraryTop.press': { name: 'library' },
     'open.press': { name: 'open' },
-    'feedback.press': { name: 'feedback' },
-    'prefs.press': { name: 'prefs' },
     'previewBack.press': { name: 'previewBack' },
-    // The Blocks modal's own close (its button, Escape, the backdrop): the page keeps its flag in step
-    'libraryPane.close': { name: 'libraryClose' },
     'blockLayer.change': { name: 'blockLayer' },
     'screenNew.change': { name: 'screenNew' },
     'screenRenameText.change': { name: 'screenRenameText' },
@@ -78,9 +68,6 @@ export const EDITOR_HEARING: Hearing = {
     'libraryCard.dragStart': { name: 'grab', from: 'row.name' },
     'libraryCard.dragEnd': { name: 'dragEnd' },
     'inspectorClose.press': { name: 'inspectorClose' },
-    'shareClose.press': { name: 'shareClose' },
-    'prefsClose.press': { name: 'prefsClose' },
-    'feedbackClose.press': { name: 'feedbackClose' },
     'placingCancel.press': { name: 'placingCancel' }
 };
 
@@ -97,7 +84,7 @@ const HIDDEN_AT_FIRST = [
  * script still names them by the flag it sets (`chatHidden`), and writes the pane's `hidden` by its `@id`
  */
 export const EDITOR_PANES: Readonly<Record<string, string>> = Object.fromEntries(
-    ['prefs', 'narrow', 'statenet', 'theme', 'components', 'logic', 'locale', 'wide', 'board', 'code'].map((name) => [`${name}Hidden`, `${name}Pane`])
+    ['narrow', 'statenet', 'theme', 'components', 'logic', 'locale', 'wide', 'board', 'code'].map((name) => [`${name}Hidden`, `${name}Pane`])
 );
 
 type Operation = Record<string, unknown>;
@@ -171,7 +158,7 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     // The sheets' logic (magnetic's SHEETS_LOGIC): whether each sheet shows, its words, what a press asked and the question
     // a revoke asks first, each route's read and write (request, status, value, error), the lists shown and where the editor goes
     sheets: [
-        ...['shareHidden', 'mountsHidden', 'feedbackHidden'].map((field) => ({ op: 'set', field, type: 'boolean', default: true })),
+        ...['shareHidden', 'prefsHidden', 'mountsHidden', 'feedbackHidden'].map((field) => ({ op: 'set', field, type: 'boolean', default: true })),
         ...texts('sheetsPress', 'sheetsRow', 'sheetsQuestion', 'branchFirst', 'connectionsManageUrl', 'sharedManageUrl'),
         { op: 'set', field: 'sheetsWords', type: 'object', default: {} },
         { op: 'set', field: 'sheetsAct', type: 'any' },
@@ -211,6 +198,14 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'personaApplied', type: 'string', default: '-' },
         { op: 'set', field: 'lookGo', type: 'object', default: { change: {}, look: {}, at: 0 } },
         ...['settingsWrite', 'frameWords'].map((field) => ({ op: 'set', field, type: 'object', default: {} }))
+    ],
+    // The address's and the keys' logic (PLACE_LOGIC): a key the page heard, a sheet's button pressed, what is open as the
+    // address names it, what the address asked to open (Back, Forward, a link), and Escape passed on to the page
+    place: [
+        { op: 'set', field: 'keyHeard', type: 'object', default: { key: '', at: 0 } },
+        ...texts('sheetAsk', 'openNow'),
+        { op: 'set', field: 'openAsked', type: 'object', default: { side: '', at: 0 } },
+        { op: 'set', field: 'escapeAt', type: 'number', default: 0 }
     ],
     // The canvas: the view it shows (Screens, Statenet, Theme, Logic, Locale), the frame's device and size, the zoom, and
     // the language the board shows the app in while it is not the default (the line over the board and its way back)
@@ -260,16 +255,8 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     rail: [
         { op: 'set', field: 'tool', type: 'string', default: 'use' },
         { op: 'set', field: 'layers', type: 'object', default: { layout: false, data: false, logic: false, boxes: false } },
-        { op: 'set', field: 'toolLook', type: 'object', default: { use: 'solid', move: 'ghost', select: 'ghost' } },
-        { op: 'set', field: 'toolTone', type: 'object', default: { use: 'accent', move: 'neutral', select: 'neutral' } },
-        { op: 'set', field: 'layerLook', type: 'object', default: { layout: 'ghost', data: 'ghost', logic: 'ghost', boxes: 'ghost' } },
-        { op: 'set', field: 'layerTone', type: 'object', default: { layout: 'neutral', data: 'neutral', logic: 'neutral', boxes: 'neutral' } },
         { op: 'set', field: 'sidePanel', type: 'string', default: '' },
-        { op: 'set', field: 'sidePanelAsk', type: 'string', default: '' },
-        ...['library'].flatMap((panel) => [
-            { op: 'set', field: `${panel}Look`, type: 'string', default: 'ghost' },
-            { op: 'set', field: `${panel}Tone`, type: 'string', default: 'neutral' }
-        ])
+        { op: 'set', field: 'sidePanelAsk', type: 'string', default: '' }
     ],
     // The Screens panel: the screen worked on, the names typed, what the last change said, and how many screens the
     // canvas lays side by side before it starts a new row
