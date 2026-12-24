@@ -288,7 +288,10 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'nodesWrite', type: 'object', default: {} },
         { op: 'set', field: 'screensWrite', type: 'object', default: {} },
         { op: 'set', field: 'viewsWrite', type: 'object', default: {} },
-        { op: 'set', field: 'logicWrite', type: 'object', default: {} }
+        { op: 'set', field: 'logicWrite', type: 'object', default: {} },
+        // The inspector's writes (INSPECT_WRITES_LOGIC, 6j): a part's nodes, and its logic units and translations
+        { op: 'set', field: 'inspectWrite', type: 'object', default: {} },
+        { op: 'set', field: 'inspectViewsWrite', type: 'object', default: {} }
     ],
     // The inspector's sections (stage 4c): the node read and its scope, a part to select, and per section the intent
     // the person gave and the write made of it; what a section shows is its nodes' own state
@@ -300,6 +303,10 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'inspectSource', type: 'object', default: {} },
         { op: 'set', field: 'inspectLibrary', type: 'object', default: {} },
         { op: 'set', field: 'inspectAgain', type: 'number', default: 0 },
+        // The inspector's writes (INSPECT_WRITES_LOGIC, 6j): a person's ask, what the writes hold between runs and the
+        // next of it, and what they ask of the editor: what is said, a part read again, a part, view, unit or tab to
+        // show, what a section holds; and the property inspectors' events heard
+        ...['inspectAsk', 'writesHeld', 'writesNext', 'writesSaid', 'writesAgain', 'writesSelect', 'writesView', 'writesUnit', 'writesTab', 'writesKeep', 'propsChange', 'propsLink', 'styleChange'].map((field) => ({ op: 'set', field, type: 'any' })),
         { op: 'set', field: 'goTo', type: 'string', default: '' },
         { op: 'set', field: 'nameIntent', type: 'any' },
         { op: 'set', field: 'nameWrite', type: 'any' },

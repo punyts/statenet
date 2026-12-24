@@ -2,7 +2,6 @@ import { SCRIPT_TEXTS } from './text.js';
 import { LIBRARY_RANK_JS } from './libraryRank.js';
 import { MAX_NODE_OPERATIONS } from '../inspector/constants.js';
 import { HISTORY_JS } from './history.js';
-import { localeRefusal } from '../locale/localeRefusal.js';
 
 /**
  * `/assets/inspect.js`: the editor's inspector, after `/assets/host.js` and `/assets/shell.js`.
@@ -15,10 +14,11 @@ import { localeRefusal } from '../locale/localeRefusal.js';
  * a field per property, and acts on what it hears from the editor. The board draws the selection, the hover and where a
  * part lands over the live app (`magneticScreens.placing`: its card's inspect drawing
  * over the live app's boxes and drop zones, docs/design/editor-all-stateui.md 4d).
- * Every change goes to the server as one checked
- * `ui_nodes_write` (`POST /edit/<id>/nodes`) at the revision the page holds (`magneticShell.revision`), one write at a
- * time with the page's other writes of the app (`magneticShell.send`, the editor's write effects), and the app follows through its sync, as it does for the agent. A write refused because the app is at another
- * revision now (the agent or another window wrote it) reads the part again and says so in the person's words.
+ * What a person changes of the selected part is the editor's logic too (`INSPECT_WRITES_LOGIC`, 6j): its writes go
+ * through the editor's write effects one at a time, each with its Undo step, and say a refusal in the person's words;
+ * this script draws each node write in the live app before the server answers. Placing a part still writes from here
+ * (`magneticShell.send`, the editor's write effects) until 6k. The app follows through its sync, as it does for the
+ * agent.
  *
  * - Select (S): hover outlines a node, a click selects it; the breadcrumb selects a parent; Escape lets go.
  * - Properties: first the part's State (its component's `state` properties as the live app holds them, followed while
@@ -39,11 +39,11 @@ import { localeRefusal } from '../locale/localeRefusal.js';
  *   opens a field with Save and Cancel and rewrites the links and `on` targets of the part's own tree in the same
  *   write. A part a rule names is not renamed here. What the part's events do (each a list of actions as sentences, the units its
  *   state triggers, Save a record) is the editor's own events section (stateui-app `eventsSection.ts`), whose writes
- *   onSection sends: a node write, then the logic units through `POST /edit/<id>/views/logic`, and what the section
+ *   the editor's logic sends: a node write, then the logic units through `POST /edit/<id>/views/logic`, and what the section
  *   holds while the person works (`eventsHeld`) kept once the write is made. A link's Screen is a choice of the screens its params fit; a refused
  *   choice shows the screen the link holds again. The last name or action written can be taken back with Undo, at
  *   the top: one step, dropped by any other write of the page. A list's or a table's Data section is the editor's
- *   own composition (stateui-app `dataSection.ts`), whose writes onSection sends. A row or a cell is a slot
+ *   own composition (stateui-app `dataSection.ts`), whose writes the editor's logic sends. A row or a cell is a slot
  *   node: the breadcrumb names it ("Row", "Cell of title") and it cannot be deleted or moved. A node
  *   that lays out parts has a Layout section (its type, then that type's settings, from stateui-app's `LAYOUTS`), and
  *   a node inside a layout has a Placement section (the fields its parent's layout gives a child). Changing the type
@@ -78,7 +78,7 @@ import { localeRefusal } from '../locale/localeRefusal.js';
  * - State: `$.data` as a tree, what shows, reads and writes each path (a part whose component writes a property linked
  *   to it, such as a field's value, and the logic units), and the changes as they happen.
  */
-export const INSPECT_JS = String.raw`${SCRIPT_TEXTS}${LIBRARY_RANK_JS}${HISTORY_JS}${localeRefusal.toString()}
+export const INSPECT_JS = String.raw`${SCRIPT_TEXTS}${LIBRARY_RANK_JS}${HISTORY_JS}
 const appId = document.body.dataset.appId;
 const base = '/edit/' + encodeURIComponent(appId);
 const shell = window.magneticShell;
@@ -105,10 +105,6 @@ let placingRun = 0;
 let zones = null;
 /** A name logic, links and on targets find a part by */
 const NAME = /^[A-Za-z_][A-Za-z0-9_-]*$/;
-/** True while a computed value is written and read again: a second change waits, or it would be built from what the part was */
-let savingActions = false;
-/** The changes made while one is written, in order: each runs from the part as read again once the one before ends */
-const actionQueue = [];
 let library = [];
 /** stateui-app's layouts, by type: each with its settings and the placement fields of a child */
 let layouts = {};
@@ -127,12 +123,6 @@ let categories = [];
 /** The app's state and what uses each path, read when the Data tab opens and kept up with each change of state */
 let stateInfo = null;
 let partDataTimer = null;
-const saveTimers = new Map();
-/** The property saves waiting out the typing delay, by the path they write: flushPropertySaves sends them at once */
-const propertySaves = new Map();
-const languageNames = (() => { try { return new Intl.DisplayNames([document.documentElement.lang || 'en'], { type: 'language' }); } catch { return null; } })();
-/** A language's name in the editor's language, or its code where the browser has none */
-function languageName(code) { try { return (languageNames && languageNames.of(code)) || code; } catch { return code; } }
 
 function says(message) {
     editor.set({ inspectorStatus: message || '' });
@@ -536,99 +526,6 @@ shell.onTool((tool) => {
     if (tool === 'use') closeInspector();
 });
 
-/** One write of logic units after the page's writes before it; the part is read again, and the form closes, once it is made */
-async function writeUnits(units) {
-    const node = selected;
-    const answer = await sendUnits(units);
-    if (!answer) return false;
-    if (node && selected === node) await reread(true);
-    return true;
-}
-
-/** The code of the error the last refused write of logic units was refused with */
-let unitsRefused = null;
-
-/** Logic units written; undo makes the write a step of Undo (history.ts) */
-async function sendUnits(units, undo) {
-    says(T['inspect.saving']);
-    unitsRefused = null;
-    const response = await shell.send('views', { what: 'logic', units, ...(undo ? { undo } : {}) });
-    const body = await response.json().catch(() => ({}));
-    if (response.status === 409) {
-        await reread(true, true);
-        says(T['views.changedElsewhere']);
-        return undefined;
-    }
-    if (!response.ok) {
-        const first = Array.isArray(body.errors) ? body.errors.find((error) => error.severity !== 'warning') || body.errors[0] : undefined;
-        unitsRefused = first ? first.code : null;
-        const words = first && first.code === 'SUI-LOGIC-PATH' ? T['inspect.refused.rule'] : first && first.code === 'SUI-LOGIC-EXPRESSION' ? T['inspect.expressionInvalid'] : null;
-        says(words || (first && first.message) || body.message || T['inspect.changeRefused'], true);
-        await reread(false, true);
-        return undefined;
-    }
-    shell.revised(body.appRevision);
-    says(T['inspect.saved']);
-    shell.editorChanged();
-    shell.appChanged();
-    setTimeout(() => { if (editor.state.inspectorStatus === T['inspect.saved']) says(''); }, 1500);
-    return body;
-}
-
-
-
-
-
-
-
-
-
-
-/**
- * Translations of one language written through the Locale view's route at the page's revision: true when they were.
- * A conflict reads the part again; a refusal says why, in words for a text that is gone or a linked one, and draws the
- * fields again; both call drop first, when given, so the fields show what the app holds. When the server is not
- * reached, the text stays as typed and the status says it was not saved. step is what the write does to Undo
- * (a step, history.ts)
- */
-async function sendLocale(code, writes, drop, step) {
-    says(T['inspect.saving']);
-    let response;
-    let body;
-    try {
-        response = await shell.send('views', { what: 'locale', language: code, writes, ...(step ? { undo: undoOf(appId, step.what, step.back) } : {}) });
-        body = await response.json().catch(() => ({}));
-    } catch {
-        says(T['inspect.translationNotSaved'], true);
-        return false;
-    }
-    if (response.status === 409) {
-        // The person's own write was not made: the fields show what the app holds, not the text typed
-        if (drop) drop();
-        // Again: the part may read as before, and its fields still hold the text typed
-        await reread(true, true, true);
-        says(T['views.changedElsewhere']);
-        return false;
-    }
-    if (!response.ok) {
-        const errors = Array.isArray(body.errors) ? body.errors : [];
-        const refused = localeRefusal(errors);
-        const first = errors.find((error) => error && error.severity !== 'warning');
-        says(refused ? fill(T[refused.key], { path: refused.path || writes[0].path, name: languageName(code) }) : (first && first.message) || body.message || T['inspect.changeRefused'], true);
-        if (drop) drop();
-        await reread(true, true, true);
-        return false;
-    }
-    shell.revised(body.appRevision);
-    says(T['inspect.saved']);
-    shell.editorChanged();
-    shell.appChanged();
-    setTimeout(() => { if (editor.state.inspectorStatus === T['inspect.saved']) says(''); }, 1500);
-    return true;
-}
-
-/** A field for a setting of a layout or a placement (a FieldSpec of stateui-app), heard by its id (onRaised) */
-
 
 /**
  * The part selected, as the editor's logic reads it (INSPECT_READ_LOGIC, docs/design/editor-all-stateui.md 6i): its path,
@@ -641,7 +538,6 @@ function selectionChanged() {
     const next = typeof path === 'string' && path !== '' && info && info.path === path ? { path, info, scope: editor.state.nodeScope, label: info.settings.component + ' · ' + lastKey(path) } : null;
     const was = selected ? selected.path : '';
     selected = next;
-    if (!next) actionQueue.length = 0;
     if (!next || next.path !== was) followLive(next ? next.info : null);
     // The Data tab, once opened, shows the part's links as the document now has them: a write may have changed them
     if (stateInfo) void loadState(); else showPartData();
@@ -693,26 +589,6 @@ function dropTyped() {
     if (at) editor.command(at, 'drop');
 }
 
-async function removeSelected() {
-    if (!selected || parentOf(selected.path) === null) return;
-    const path = selected.path;
-    if (await writeNodes([{ op: 'remove', path }])) unselect();
-}
-
-async function nudge(step) {
-    if (!selected) return;
-    const parent = parentOf(selected.path);
-    if (parent === null) return;
-    const answer = await host.inspect({ paths: [parent] });
-    const node = answer && answer.nodes[0];
-    if (!node) return;
-    const keys = node.children.map((child) => lastKey(child.path));
-    const from = keys.indexOf(lastKey(selected.path));
-    const to = from + step;
-    if (from < 0 || to < 0 || to >= keys.length) return;
-    if (await writeNodes([{ op: 'move', path: selected.path, ...(step < 0 ? { before: keys[to] } : { after: keys[to] }) }]));
-}
-
 function valueOf(payload) {
     if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
         if ('value' in payload) return payload.value;
@@ -721,63 +597,6 @@ function valueOf(payload) {
         if ('selected' in payload) return payload.selected;
     }
     return payload;
-}
-
-// A field also reports its value when it is first written into the inspector: only a different value is saved
-function currentValue(name) {
-    const settings = selected.info.settings;
-    if (name in settings) return settings[name];
-    const shape = selected.info.component && selected.info.component.properties[name];
-    return shape ? shape.default : undefined;
-}
-
-/** Saves the selected part's theme, its own values for its component's tokens; an empty one is taken out */
-async function saveTheme(theme) {
-    if (!selected) return;
-    const node = selected;
-    const empty = Object.keys(theme).length === 0;
-    if (JSON.stringify(theme) === JSON.stringify(node.info.settings.theme || {})) return;
-    if (empty && node.info.settings.theme === undefined) return;
-    const path = node.path + '.theme';
-    if (await writeNodes([empty ? { op: 'remove', path } : { op: 'set', path, value: theme }])) {
-        const settings = { ...node.info.settings };
-        if (empty) delete settings.theme;
-        else settings.theme = theme;
-        node.info.settings = settings;
-        if (selected === node) editor.set({ styleTheme: theme, nodeInfo: { ...node.info, settings } });
-    } else if (selected === node) {
-        editor.set({ styleTheme: node.info.settings.theme || {} });
-    }
-}
-
-function saveProperty(name, value, wait) {
-    if (!selected) return;
-    const path = selected.path + '.' + name;
-    clearTimeout(saveTimers.get(path));
-    propertySaves.delete(path);
-    if (value === undefined || JSON.stringify(value) === JSON.stringify(currentValue(name)) || ((value === '' || value === null) && currentValue(name) === undefined)) return;
-    const node = selected;
-    const run = async () => {
-        saveTimers.delete(path);
-        propertySaves.delete(path);
-        if (await writeNodes([{ op: 'set', path, value }])) {
-            node.info.settings[name] = value;
-            if (selected === node) editor.set({ nodeInfo: { ...node.info, settings: { ...node.info.settings } } });
-        } else if (selected === node) {
-            // Refused: the field shows again what the part holds, not what was typed or chosen
-            editor.set({ nodeInfo: { ...node.info } });
-        }
-    };
-    propertySaves.set(path, run);
-    saveTimers.set(path, setTimeout(run, wait));
-}
-
-/** Sends at once the property saves still waiting out the typing delay, so a change made next does not lose them */
-function flushPropertySaves() {
-    for (const [path, run] of [...propertySaves]) {
-        clearTimeout(saveTimers.get(path));
-        void run();
-    }
 }
 
 /**
@@ -1031,88 +850,50 @@ addEventListener('stateui:change', (event) => {
 });
 
 /**
- * The inspector's sections (compositions of the editor, docs/design/editor-all-stateui.md 4c) write what a person did
- * as data: a section's write (<section>Write: what, operations, back) is sent as the page's own node writes are, with
- * its Undo step, and the part read again; a problem (problem, values) is said. goTo selects a part. Each is emptied
- * once taken, with the section's intent. Until 4d moves Undo into state
-
+ * The inspector's writes are the editor's logic (INSPECT_WRITES_LOGIC, docs/design/editor-all-stateui.md 6j). Until 6m
+ * the page carries out what they ask of it: each node write drawn in the live app at once (reads.draw), before the
+ * server answers, and taken back when it is refused; a view or a logic unit to open; the app changed
  */
-const SECTION_WRITE = /^\$\.data\.inspect\.(\w+)Write$/;
-/** The section write being sent: the next waits for it, so writes reach the app in the order they were made */
-let sectionOut = Promise.resolve();
-async function onSection(change) {
-    const at = SECTION_WRITE.exec(change.path);
-    if (at && change.value && typeof change.value === 'object') {
-        const section = at[1];
-        const written = change.value;
-        editor.set({ [section + 'Intent']: null, [section + 'Write']: null });
-        const out = sectionOut.then(() => sendSection(section, written));
-        sectionOut = out.catch(() => undefined);
-        await out;
-        return;
+const INSPECT_WRITES_AT = '$.data.writes.';
+const INSPECT_HOLDER = /^\$\.data\.writes\.(inspectWrite|inspectViewsWrite)(?:\.(request|status)(\.state)?)?$/;
+let drawnWrite = null;
+function onWrites(change) {
+    const at = INSPECT_HOLDER.exec(change.path);
+    if (!at) return;
+    const [, holder, part, state] = at;
+    const value = change.value;
+    const whole = part === undefined && value && typeof value === 'object' ? value : {};
+    const request = part === 'request' ? value : part === undefined ? whole.request : undefined;
+    const status = part === 'status' ? (state ? { state: value } : value) : part === undefined ? whole.status : undefined;
+    if (holder === 'inspectWrite' && (part === 'request' || (part === undefined && 'request' in whole))) {
+        if (!request || !Array.isArray(request.operations) || !reads) drawnWrite = null;
+        else if (request.at !== drawnWrite) {
+            drawnWrite = reads.draw(request.operations) ? request.at : null;
+            if (drawnWrite !== null) feedLive();
+        }
     }
+    if (!status || (status.state !== 'ready' && status.state !== 'error')) return;
+    if (holder === 'inspectWrite') {
+        if (status.state === 'error' && drawnWrite !== null) { reads.undraw(); feedLive(); }
+        drawnWrite = null;
+    }
+    if (status.state === 'ready') {
+        shell.editorChanged();
+        shell.appChanged();
+    }
+}
+function onWritesAsk(change) {
+    if (change.path.endsWith('.writesView') && change.value && typeof change.value.view === 'string' && shell.showView) shell.showView(change.value.view);
+    if (change.path.endsWith('.writesUnit') && change.value && typeof change.value.unit === 'string' && shell.openUnit) shell.openUnit(change.value.unit);
 }
 
 /**
- * A link chooser opened on a property the part's events write (a field's Value) is drawn with the values its events
- * write, on the Events tab: the inspector shows that tab, as Show data in… and Change showed Properties
- */
-function showChooser(section, held) {
-    const name = section === 'properties' && held && held.linking && typeof held.linking.name === 'string' ? held.linking.name : null;
-    const shape = name !== null && selected && selected.info && selected.info.component && selected.info.component.properties ? selected.info.component.properties[name] : null;
-    // Once, as the chooser opens: its later steps leave the tab as it is
-    if (shape && Array.isArray(shape.writtenOn) && held.linking.group == null && editor.state.tab !== 'events') showTab('events');
-}
-
-/** Sends one section write of onSection; an events write has the part read again as soon as it is drawn in the live app */
-async function sendSection(section, written) {
-    if (typeof written.problem === 'string') { says(fill(T['inspect.' + written.problem], written.values || {}), true); return; }
-    // A part to select (a list's row) or a view to show, in place of a write
-    if (typeof written.select === 'string') { void select(written.select); return; }
-    if (typeof written.view === 'string') { if (written.held !== undefined) editor.set({ [section + 'Held']: written.held }); if (shell.showView) shell.showView(written.view); return; }
-    if (typeof written.unit === 'string') { if (shell.openUnit) shell.openUnit(written.unit); return; }
-    const operations = Array.isArray(written.operations) ? written.operations : [];
-    const units = Array.isArray(written.units) ? written.units : [];
-    // What the section holds is kept once its write is made: at once with none, and not after a refusal
-    const keep = () => { if (written.held !== undefined) editor.set({ [section + 'Held']: written.held }); };
-    const locale = written.locale && typeof written.locale.language === 'string' && Array.isArray(written.locale.writes) ? written.locale : null;
-    if (operations.length === 0 && units.length === 0 && !locale) { keep(); showChooser(section, written.held); return; }
-    if (!selected) return;
-    const node = selected;
-    const what = fill(T['inspect.' + written.what] || written.what, written.values || {});
-    // A translation: one write of the Locale view's route, which Undo takes back to what the text held
-    if (locale) {
-        if (!(await sendLocale(locale.language, locale.writes, dropTyped, translationStep(what, locale.language, locale.writes[0], locale.held)))) return;
-        keep();
-        if (selected === node) await reread(true);
-        return;
-    }
-    const back = Array.isArray(written.back) ? written.back : [];
-    const way = Array.isArray(written.undo) ? { what, back: written.undo } : back.length > 0 ? { what, operations: back } : undefined;
-    if (operations.length > 0) {
-        const sent = writeNodes(operations, way);
-        // Drawn in the live app at once: an action added next is computed from the actions as written
-        if (section === 'events' && selected === node) void reread(true, true);
-        if (!(await sent)) return;
-    }
-    if (units.length > 0 && !(await sendUnits(units))) { if (selected === node) await reread(true); return; }
-    keep();
-    if (selected === node) await reread(true);
-}
-
-/**
- * The property inspectors' events: a property's value changed (typed text once typing paused), its link button
- * pressed, a group opened or closed, a value its events write changed in the running app, its style changed
+ * The Events tab's values changed: they change the running app only. A property's value, its style and its Link button
+ * are the editor's logic (INSPECT_WRITES_LOGIC)
  */
 function onInspector(event, value) {
     if (!value || typeof value !== 'object') return;
-    if (event === 'change' && typeof value.name === 'string') { void saveProperty(value.name, value.value, 0); return; }
-    // A field of the Style tab gives the node's new theme
-    if (event === 'style' && value.theme && typeof value.theme === 'object') { void saveTheme(value.theme); return; }
-    // A value of the Events tab changes the running app only
-    if (event === 'state' && typeof value.name === 'string' && selected && host && host.liveNode) { host.liveNode.set(selected.path, value.name, value.value); return; }
-    // A field's Link button opens the properties section's chooser on it
-    if (event === 'link' && typeof value.name === 'string') editor.set({ propertiesIntent: { link: value.name } });
+    if (event === 'state' && typeof value.name === 'string' && selected && host && host.liveNode) host.liveNode.set(selected.path, value.name, value.value);
 }
 
 /** A press of a button this script draws into the editor, by its id */
@@ -1191,30 +972,13 @@ function letGo() {
     return false;
 }
 shell.onEscape(letGo);
+// The editor's keys (Undo, Redo, Delete, Alt+Arrow) are its logic, heard by the shell; Escape on the page is this
+// script's: it closes an open Link chooser also from its From or Field, which hold the focus while it is open
 document.addEventListener('keydown', (event) => {
-    if (!shell.editing()) return;
-    // Ctrl+Z takes the last setting write back and Ctrl+Shift+Z makes it again, while no text field has the focus
-    if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'z' && !typing(event)) {
-        event.preventDefault();
-        shell.stepHistory(event.shiftKey ? 'redo' : 'undo');
-        return;
-    }
-    if (event.ctrlKey || event.metaKey) return;
-    // Escape closes an open Link chooser also from its From or Field, which hold the focus while it is open
-    if (event.key === 'Escape' && closeLink()) { event.preventDefault(); return; }
+    if (!shell.editing() || event.ctrlKey || event.metaKey || event.altKey || event.key !== 'Escape') return;
+    if (closeLink()) { event.preventDefault(); return; }
     if (typing(event)) return;
-    if (event.key === 'Escape') {
-        if (shell.escape()) event.preventDefault();
-        return;
-    }
-    if (!selected) return;
-    if (event.altKey && /^Arrow(Up|Left|Down|Right)$/.test(event.key)) {
-        event.preventDefault();
-        void nudge(event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? -1 : 1);
-    } else if (!event.altKey && (event.key === 'Delete' || event.key === 'Backspace')) {
-        event.preventDefault();
-        void removeSelected();
-    }
+    if (shell.escape()) event.preventDefault();
 });
 
 (async function start() {
@@ -1222,8 +986,9 @@ document.addEventListener('keydown', (event) => {
     editor.onRaised(onRaised);
     editor.onChange((change) => {
         if (change.path === '$.data.inspect.inspectSelected' || change.path === '$.data.inspect.nodeInfo' || change.path === '$.data.inspect.nodeScope') selectionChanged();
-        else if (change.path.startsWith('$.data.inspect.')) void onSection(change);
         else if (change.path.startsWith(HISTORY_AT)) historyChanged(change);
+        else if (change.path.startsWith(INSPECT_WRITES_AT + 'inspect')) onWrites(change);
+        else if (change.path === '$.data.inspect.writesView' || change.path === '$.data.inspect.writesUnit') onWritesAsk(change);
     });
     editor.onHeard(onHeard);
     // The live app's documents go to the editor's logic, which reads the selected part from them
@@ -1235,11 +1000,7 @@ document.addEventListener('keydown', (event) => {
     // The part an inspector-made rule is about, selected from the Logic view
     shell.inspectPart = (path) => { void select(path); };
     /** A part removed from its container by the Layout layer; the part selected goes with it when it is in it */
-    shell.removePart = async (path) => {
-        if (parentOf(path) === null) return;
-        const held = selected && (selected.path === path || selected.path.startsWith(path + '.'));
-        if ((await writeNodes([{ op: 'remove', path }])) && held) unselect();
-    };
+    shell.removePart = (path) => { editor.set({ inspectAsk: { kind: 'remove', path, at: Date.now() } }); };
     /** A + of the Layout layer: the library opens aimed at the container, and the component pressed goes at its end */
     shell.placeInto = (path, key, layout, accepts) => aimAt(path, key, layout, accepts);
     // The editor writes again what it shows each time it (re)loads

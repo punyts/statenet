@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **The inspector's writes are out of the page.** Breaking. `/assets/inspect.js` no longer saves a property or the
+  theme, removes or moves a part, or sends a section's node, logic or translation writes: the editor's logic does. The
+  script draws each of those node writes in the live app before the server answers, takes it back when it is refused,
+  opens a view or a logic unit a section asks for, and tells the shell the app changed; the placing writes stay until
+  6k. The Layout layer's remove is an ask of the logic. `/assets/shell.js` hears Ctrl+Z, Ctrl+Shift+Z, Delete and
+  Alt+Arrow as the editor's keys (`undo`, `redo`, `delete`, `moveUp`, `moveDown`); Delete and Alt+Arrow take the
+  key only while a part is selected. `EditorApp` mirrors the new fields. `localeRefusal` and ten texts the inspector
+  no longer says are removed. Test: `src/edge/http/history.test.ts`.
+
 - **The inspector's selection is out of the page.** Breaking. `/assets/inspect.js` no longer reads the selected part
   or draws its breadcrumb, heading and mark: the editor's logic does. The script hands it each document of the live
   app (`inspectLive`), also after a write it draws ahead of the server, asks for a part by `inspectPath`, stamps

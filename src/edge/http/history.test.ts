@@ -1,5 +1,6 @@
 import { HISTORY_JS, effectWrite, linkBack, overlayPath, translationStep, undoOf, unitStep } from './history.js';
 import { INSPECT_JS } from './inspect.js';
+import { SHELL_JS } from './shell.js';
 
 describe('effectWrite and undoOf', () => {
     it('should send a node write, logic units and translations through their write effects, with the app', () => {
@@ -102,9 +103,9 @@ describe('HISTORY_JS', () => {
         expect(INSPECT_JS).toContain(HISTORY_JS);
     });
 
-    it('should send the steps in the undo field of the writes', () => {
+    it('should send the steps in the undo field of the writes, and hear Undo and Redo as the editor\'s keys', () => {
         // Act and Assert
         expect(INSPECT_JS).toContain("shell.send('nodes', { operations, ...(undo ? { undo } : {}) })");
-        expect(INSPECT_JS).toContain("shell.stepHistory(event.shiftKey ? 'redo' : 'undo')");
+        expect(SHELL_JS).toContain("heardKey(event.shiftKey ? 'redo' : 'undo')");
     });
 });

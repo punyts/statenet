@@ -717,7 +717,18 @@ function typing(event) { const target = event.composedPath()[0]; return target i
 document.addEventListener('keydown', (event) => {
     const level = zoomChord(event);
     if (level) { event.preventDefault(); if (level === 'in') zoomIn(); else zoomOut(); return; }
-    if (!editing() || event.ctrlKey || event.metaKey || event.altKey || typing(event)) return;
+    if (!editing() || typing(event)) return;
+    // Ctrl+Z takes the last write of the editor back and Ctrl+Shift+Z makes it again
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'z') { event.preventDefault(); heardKey(event.shiftKey ? 'redo' : 'undo'); return; }
+    if (event.ctrlKey || event.metaKey) return;
+    // Alt+Arrow moves the selected part before or after its sibling, Delete removes it: the browser's own (Alt+Left is
+    // Back) only while no part is selected
+    const selected = typeof editorState.inspectSelected === 'string' && editorState.inspectSelected !== '';
+    if (event.altKey) {
+        if (selected && /^Arrow(Up|Left|Down|Right)$/.test(event.key)) { event.preventDefault(); heardKey(event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? 'moveUp' : 'moveDown'); }
+        return;
+    }
+    if (event.key === 'Delete' || event.key === 'Backspace') { if (selected) { event.preventDefault(); heardKey('delete'); } return; }
     // Escape on the page is inspect.js's
     const key = event.key === '+' ? '=' : event.key.toLowerCase();
     if (key !== 'escape' && EDITOR_KEYS.includes(key)) { event.preventDefault(); heardKey(key); }
