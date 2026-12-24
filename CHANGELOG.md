@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **The editor's keys are out of the page.** Breaking. `/assets/shell.js` no longer hears the editor's keys (V, H, S,
+  =, -, 0, 1, A, P, C, D, Undo, Redo, Delete, Alt+Arrow, Escape) or writes `keyHeard`, and `magneticShell.escape` is
+  gone; the screens board no longer forwards Escape (`keys`). The editor binds them itself. The zoom chords stay, and
+  `inspect.js` keeps only an Escape typed in the open Link chooser. Covered by magnetic's `test/systemSeed.test.ts`.
 - **The agent's events are out of the page.** Breaking. `/assets/shell.js` no longer opens an `EventSource` on
   `/edit/<id>/events` or hands the editor its events (`talk.chatInbox` is gone): the editor's logic reads them as a
   streaming read. The page reads the app again when the conversation's count of turns done moves on. The

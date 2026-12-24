@@ -178,7 +178,8 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     // what is kept in this browser (each read and each write a browser effect's holder)
     place: [
         { op: 'set', field: 'keyHeard', type: 'object', default: { key: '', at: 0 } },
-        ...texts('sheetAsk', 'openNow', 'screenAt', 'modelKeptShown'),
+        { op: 'set', field: 'keyEscape', type: 'object', default: { key: '', typing: false } },
+        ...texts('keyPress', 'sheetAsk', 'openNow', 'screenAt', 'modelKeptShown'),
         { op: 'set', field: 'openAsked', type: 'object', default: { side: '', at: 0 } },
         { op: 'set', field: 'escapeAt', type: 'number', default: 0 },
         { op: 'set', field: 'appOpen', type: 'boolean', default: false },

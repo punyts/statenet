@@ -178,7 +178,7 @@ const READY_MS = 10000;
  */
 const PLACED_PAGES = {
     [${JSON.stringify(SIDE_APP)}]: { url: '/assets/side.json', title: T['views.side'] },
-    [${JSON.stringify(SCREENS_APP)}]: { url: '/assets/screens.json', title: T['screens.board'], keys: ['escape'] },
+    [${JSON.stringify(SCREENS_APP)}]: { url: '/assets/screens.json', title: T['screens.board'] },
     [${JSON.stringify(STATENET_APP)}]: { url: '/assets/statenet.json', title: T['shell.view.statenet'] },
     [${JSON.stringify(THEME_APP)}]: { url: '/assets/theme.json', title: T['shell.view.theme'] },
     [${JSON.stringify(COMPONENTS_APP)}]: { url: '/assets/components.json', title: T['shell.view.components'] },
@@ -643,13 +643,9 @@ const toolListeners = [];
 function setTool(name) { tool = name; ed({ toolNow: name }); for (const listener of toolListeners) listener(name); }
 
 /**
- * The editor's keys, pressed on the page while the person is not typing or named by an app in it (the board's Escape):
- * what each does is the editor's logic's (magnetic's PLACE_LOGIC). Escape closes the Blocks modal there, else comes back
- * (escapeAt) for what the page still holds, in turn, and closes the chat when none of it took the key
+ * The editor's keys are its own key bindings (magnetic's KEY_ON and PLACE_LOGIC). Escape closes the Blocks modal there,
+ * else comes back (escapeAt) for what the page still holds, in turn, and closes the chat when none of it took the key
  */
-const EDITOR_KEYS = ['v', 'h', 's', '=', '-', '0', '1', 'a', 'p', 'c', 'd', 'escape'];
-let keySeq = 0;
-function heardKey(key) { keySeq += 1; ed({ keyHeard: { key, at: keySeq } }); }
 let escapeAt = 0;
 changeListeners.push((change) => {
     if (change.path !== FIELDS.escapeAt || typeof change.value !== 'number' || change.value === escapeAt) return;
@@ -660,27 +656,9 @@ changeListeners.push((change) => {
 /** What Escape lets go of, in turn: inspect.js adds placing and the selection, screens.js the selected screen */
 const escapeListeners = [];
 
-/** The person is typing: the key's own target, inside any app's shadow DOM, is a field */
-function typing(event) { const target = event.composedPath()[0]; return target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)); }
-
 document.addEventListener('keydown', (event) => {
     const level = zoomChord(event);
-    if (level) { event.preventDefault(); if (level === 'in') zoomIn(); else zoomOut(); return; }
-    if (!editing() || typing(event)) return;
-    // Ctrl+Z takes the last write of the editor back and Ctrl+Shift+Z makes it again
-    if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'z') { event.preventDefault(); heardKey(event.shiftKey ? 'redo' : 'undo'); return; }
-    if (event.ctrlKey || event.metaKey) return;
-    // Alt+Arrow moves the selected part before or after its sibling, Delete removes it: the browser's own (Alt+Left is
-    // Back) only while no part is selected
-    const selected = typeof editorState.inspectSelected === 'string' && editorState.inspectSelected !== '';
-    if (event.altKey) {
-        if (selected && /^Arrow(Up|Left|Down|Right)$/.test(event.key)) { event.preventDefault(); heardKey(event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? 'moveUp' : 'moveDown'); }
-        return;
-    }
-    if (event.key === 'Delete' || event.key === 'Backspace') { if (selected) { event.preventDefault(); heardKey('delete'); } return; }
-    // Escape on the page is inspect.js's
-    const key = event.key === '+' ? '=' : event.key.toLowerCase();
-    if (key !== 'escape' && EDITOR_KEYS.includes(key)) { event.preventDefault(); heardKey(key); }
+    if (level) { event.preventDefault(); if (level === 'in') zoomIn(); else zoomOut(); }
 });
 
 // Where the editor's floating panels are (each child of the stage, as the editor says now and whenever they move), so
@@ -738,12 +716,11 @@ function zoomOut() {
 }
 
 
-// A chord an app in the page names comes as stateui:key: the live app's zoom chords (data-host-keys), the board's Escape
+// A chord an app in the page names comes as stateui:key: the live app's zoom chords (data-host-keys)
 addEventListener('stateui:key', (event) => {
     const key = event.detail && event.detail.key;
     if (key === ${JSON.stringify(ZOOM_KEYS.in)}) zoomIn();
     else if (key === ${JSON.stringify(ZOOM_KEYS.out)}) zoomOut();
-    else if (editing() && EDITOR_KEYS.includes(key)) heardKey(key);
 });
 
 // Editing the editor itself: each change shows in the editor around it, a moment after it is saved
@@ -1092,8 +1069,6 @@ const magneticShell = {
     stepHistory,
     written,
     onEscape: (listener) => escapeListeners.push(listener),
-    /** Escape pressed on the page: the editor's logic lets go of the first thing it lets go of (true: the key is taken) */
-    escape: () => { heardKey('escape'); return true; },
     showInspector: (open) => openSide('inspector', open),
     /**
      * Shows the board's live app in a language (the Locale view's Show on the board): { locale }. Held by the live view,

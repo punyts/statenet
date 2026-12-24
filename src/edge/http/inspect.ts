@@ -375,13 +375,11 @@ function letGo() {
     return false;
 }
 shell.onEscape(letGo);
-// The editor's keys (Undo, Redo, Delete, Alt+Arrow) are its logic, heard by the shell; Escape on the page is this
-// script's: it closes an open Link chooser also from its From or Field, which hold the focus while it is open
+// The editor's keys are its key bindings; Escape typed in the open Link chooser's From or Field, which hold the focus
+// while it is open, closes it (the binding leaves an Escape typed in a field to the field)
 document.addEventListener('keydown', (event) => {
-    if (!shell.editing() || event.ctrlKey || event.metaKey || event.altKey || event.key !== 'Escape') return;
-    if (closeLink()) { event.preventDefault(); return; }
-    if (typing(event)) return;
-    if (shell.escape()) event.preventDefault();
+    if (!shell.editing() || event.ctrlKey || event.metaKey || event.altKey || event.key !== 'Escape' || !typing(event)) return;
+    if (closeLink()) event.preventDefault();
 });
 
 (async function start() {
