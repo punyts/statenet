@@ -83,7 +83,6 @@ import type { PageAppDocument } from '../pages/SeedPages.js';
 import type { PageContract } from '../pages/contracts.js';
 import { APP_PAGE_CSS, APP_PAGE_JS, appPage } from '../http/appPage.js';
 import type { AppPageLive } from '../http/appPage.js';
-import { SETTINGS_JS } from '../http/settingsScript.js';
 import { run } from '../stateui/run.js';
 import type { HomeCard, HomeData } from '../home/HomeApp.js';
 import type { Identity, Profile, User } from '../accounts/identity.js';
@@ -749,6 +748,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const authorityAt = async (address: string): Promise<Authority | undefined> => ((await ownerNode.claim(address)) ? ownerNode.authorityOf(address) : undefined);
     nodeAuthority = authorityAt;
     const personSettings = new PersonSettingsStore(authorityAt);
+    /** The settings streams open on this edge, by person: each one's end, so a switch of persona ends them all */
+    const settingsStreams = new Map<string, Set<() => void>>();
     /**
      * The node's write tokens (docs/design/statenet-write-token.md): a device of a signed-in person takes the authority
      * of a path it may write, on a socket of the server's own origin (`TOKEN_PATH`), and gives it back as one batch to
@@ -1645,7 +1646,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const newest = (a: { readonly updatedAt: Date }, b: { readonly updatedAt: Date }): number => b.updatedAt.getTime() - a.updatedAt.getTime();
         const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
         const sendBoard = async (title: string, data: Record<string, unknown>): Promise<void> =>
-            sendAppPage(request, response, appPage({ look, title, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await seedPages.document(APPS_PAGE, { blueprint: wantsDefault(request) }), data, zoom: true, settings: true, ...(await pageEdit(request, APPS_PAGE)) }));
+            sendAppPage(request, response, appPage({ look, title, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await seedPages.document(APPS_PAGE, { blueprint: wantsDefault(request) }), data, zoom: true, ...(await pageEdit(request, APPS_PAGE)) }));
         if (which === undefined) {
             const orgWords = orgTextsOf(look.language);
             const roleWords = (role: string): string => orgWords[`orgs.role.${role}` as keyof typeof orgWords] ?? role;
@@ -1751,7 +1752,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         sendAppPage(
             request,
             response,
-            appPage({ look, title: fill(t['home.pageTitle'], { brand: settings.current.name }), runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await homeDocument(request, services, user.id), data: homeData(data, look, await keptTab(services.instancesOf(user.id), HOME_APP_ID)), settings: true, edit: '/home' })
+            appPage({ look, title: fill(t['home.pageTitle'], { brand: settings.current.name }), runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await homeDocument(request, services, user.id), data: homeData(data, look, await keptTab(services.instancesOf(user.id), HOME_APP_ID)), edit: '/home' })
         );
     }
 
@@ -2049,10 +2050,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             sendAsset(response, 'text/css', ZOOM_CSS);
             return true;
         }
-        if (method === 'GET' && path === '/assets/settings.js') {
-            sendAsset(response, 'text/javascript', SETTINGS_JS);
-            return true;
-        }
         if (method === 'GET' && path === '/assets/app-page.js') {
             sendAsset(response, 'text/javascript', APP_PAGE_JS);
             return true;
@@ -2155,11 +2152,15 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                 })
             });
             response.end(JSON.stringify({ ...look, persona: persona ?? '', personas: Object.keys(settings.personas) }));
+            // The persona is this device's cookie: the person's open streams end, and each page opens its stream again
+            // with the cookie it has now (another tab of this browser hears the switch; another device's is unchanged)
+            if (asked !== undefined) for (const end of [...(settingsStreams.get(who.user.id) ?? [])]) end();
             return true;
         }
         if (method === 'GET' && path === '/settings/person/events') {
             // The settings in use on this device while a page is open: each change of them, from this page or another
-            // page or device of the person, as the page's look and language (/assets/settings.js applies them)
+            // page or device of the person, as the page's look and language (each page's logic applies them); it ends when
+            // a page of the person switches the persona, and the page opens it again
             const who = await signedIn(request);
             if (who === undefined) throw new HttpError(401, 'Sign in first', 'unauthorized');
             const persona = personaOf(request);
@@ -2180,9 +2181,17 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             // the settings now, so a page that opens the stream again (another tab switched the persona) is in step
             send(await personSettings.read(owners.of(who.user.id)));
             const beat = setInterval(() => response.write(': beat\n\n'), 25_000);
+            const streams = settingsStreams.get(who.user.id) ?? new Set<() => void>();
+            const end = (): void => {
+                response.end();
+            };
+            streams.add(end);
+            settingsStreams.set(who.user.id, streams);
             response.on('close', () => {
                 clearInterval(beat);
                 stop();
+                streams.delete(end);
+                if (streams.size === 0) settingsStreams.delete(who.user.id);
             });
             return true;
         }
@@ -2295,7 +2304,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         };
         const brand = settings.current.name;
         const address = new URL(request.url ?? '/', 'http://localhost');
-        const page = { look, title: `${app.name} · ${brand}`, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, live, settings: true, zoom: true, whole: true };
+        const page = { look, title: `${app.name} · ${brand}`, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, live, zoom: true, whole: true };
         if (!editing) {
             const screen = /\/screens\/([a-z][a-z0-9-]*)$/.exec(address.pathname)?.[1] ?? '';
             const data = { '$.data.run.appName': app.name, '$.data.run.screen': screen, '$.data.run.query': address.search, '$.data.run.appId': app.id };

@@ -26,11 +26,6 @@ export interface AppPageOptions {
      */
     readonly whole?: boolean;
     /**
-     * A page of a signed-in person: it hears their settings while it is open (`/assets/settings.js`), and its app's
-     * nodes `settingsMode`, `settingsMotion`, `settingsLanguage` and `settingsPersona` write them
-     */
-    readonly settings?: boolean;
-    /**
      * Where a `POST` opens this page's app in the editor, answering `{ id }` or `{ next }`: the person's own copy (`/home`), or for an
      * admin the draft of one of Magnetic's pages (`/admin/pages/<name>/edit`). With it, Ctrl+Shift+- (Cmd on a Mac)
      * zooms out to the editor, as it does from any app
@@ -107,7 +102,6 @@ export function appPage(options: AppPageOptions): string {
         block('page-app-pages', options.pages ?? {}),
         `<script src="/assets/page/${escapeHtml(options.pageBundle)}.js"></script>`,
         '<script type="module" src="/assets/host.js"></script>',
-        ...(options.settings === true ? ['<script type="module" src="/assets/settings.js"></script>'] : []),
         '<script type="module" src="/assets/app-page.js"></script>',
         '</body>',
         '</html>',
@@ -130,12 +124,8 @@ body.view.whole[data-status]::after { top: 0.9rem; right: auto; left: 50%; trans
 
 /**
  * `/assets/app-page.js`, after the host script: mounts the app, may leave the page, and writes the server's data. It
- * hands the host the pages the app places by name (`page-app-pages`) before the app mounts. On a page with the
- * person's settings (`/assets/settings.js`), the app hears the settings in use as `message.settings` (`mode`,
- * `motion`, `language`, `persona`, '-' for the base settings, and `personas` when the page was told them), once it is
- * ready and after each change, and with `refused: true` when a change it asked for was not saved; a change of a
- * settings menu (`settingsMode`, `settingsMotion`, `settingsLanguage`, `settingsPersona`) writes them, and a new
- * mode or motion is shown in the app and in the live app beside it. `window.stateuiPageApp` is the app's panel
+ * hands the host the pages the app places by name (`page-app-pages`) before the app mounts. The person's settings are
+ * the app's own to hear and write (docs/design/person-settings.md). `window.stateuiPageApp` is the app's panel
  * (`stateuiHost.mount`), which tests read
  */
 export const APP_PAGE_JS = String.raw`const read = (id) => JSON.parse(document.getElementById(id).textContent);
@@ -143,7 +133,6 @@ const app = read('page-app-document');
 const data = read('page-app-data');
 const pages = read('page-app-pages');
 const holder = document.getElementById('page-app');
-const root = document.documentElement;
 if (Object.keys(pages).length > 0) {
     window.stateuiHost.pages({
         open(name) {
@@ -157,33 +146,9 @@ if (Object.keys(pages).length > 0) {
 }
 const panel = window.stateuiHost.mount(holder, { ...app, inPage: true, window: true }, document.title);
 window.stateuiPageApp = panel;
-/** The settings in use, as the app hears them: the persona and personas as the settings stream last told them */
-const settings = { persona: '-' };
-function settingsHeard(refused) {
-    panel.event('message.settings', { mode: root.dataset.mode || 'system', motion: root.dataset.motion || 'system', language: root.lang || 'en', ...settings, ...(refused && { refused: true }), at: Date.now() });
-}
 holder.addEventListener('stateui:ready', () => {
     panel.write(Object.entries(data).map(([path, value]) => ({ path, value })), { logic: true });
-    settingsHeard(false);
 }, { once: true });
-const SETTINGS = { settingsMode: 'mode', settingsMotion: 'motion', settingsLanguage: 'language', settingsPersona: 'persona' };
-holder.addEventListener('stateui:raised', (event) => {
-    const report = event.detail || {};
-    const key = SETTINGS[report.id];
-    if (key === undefined || report.event !== 'change' || window.magneticSettings === undefined) return;
-    const value = report.value !== null && typeof report.value === 'object' ? report.value.value : report.value;
-    if (typeof value !== 'string') return;
-    // A menu linked to the look or language in use raises a change when the page sets it (a persona, another page):
-    // that is no choice of the person's, so only a value other than the one in use is written
-    const root = document.documentElement;
-    const inUse = key === 'language' ? root.lang : key === 'persona' ? settings.persona : root.dataset[key] || 'system';
-    if (value === inUse) return;
-    // A choice that is not saved is taken back: the app shows the look the page has, and hears it was refused
-    window.magneticSettings.write({ [key]: key === 'persona' && value === '-' ? '' : value }).catch(() => {
-        panel.view({ mode: root.dataset.mode || 'system', motion: root.dataset.motion || 'system' });
-        settingsHeard(true);
-    });
-});
 // Ctrl+Shift+- (Cmd on a Mac) zooms out from the page to its app in the editor, as from any app, where the page names
 // how (data-edit): asked for once, then the editor opens on the app
 let editing = false;
@@ -199,18 +164,6 @@ window.addEventListener('keydown', (event) => {
         .then((body) => { location.assign(typeof body.next === 'string' ? body.next : '/edit/' + encodeURIComponent(body.id)); })
         .catch(() => { editing = false; });
 }, true);
-window.addEventListener('magnetic:settings', (event) => {
-    const detail = event.detail;
-    if (Array.isArray(detail.personas)) settings.personas = detail.personas.filter((name) => typeof name === 'string');
-    if (typeof detail.persona === 'string') settings.persona = detail.persona === '' ? '-' : detail.persona;
-    const changed = detail.changed;
-    if (Object.keys(changed).length > 0) {
-        panel.view(changed);
-        // the live app beside the app shows it too, but for a mode the app chose for its screens, which the host keeps
-        window.stateuiHost.view(changed);
-    }
-    settingsHeard(false);
-});
 `;
 
 /** What a page made by `appPage` carries, read back from its HTML: its app, the data it writes and the pages it places (tests) */

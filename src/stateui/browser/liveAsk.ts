@@ -29,7 +29,7 @@ export interface LiveStore {
 /** What `liveAsk` needs of the live app: the page's `LiveView` */
 export interface LiveTarget {
     navigate(screen: string): void;
-    view(change: { readonly locale?: string; readonly mode?: string; readonly theme?: string }): void;
+    view(change: { readonly locale?: string; readonly mode?: string; readonly motion?: string; readonly theme?: string }): void;
     draw(document: JsonRecord): void;
     undraw(): void;
     snapshot(): { document: JsonRecord; data: JsonRecord } | undefined;
@@ -43,6 +43,17 @@ export interface LiveFollows {
     stop: () => void;
 }
 
+/**
+ * The look the live app is shown in: the person's settings in use (`mode`, `motion`, as the page was served and as an
+ * app with the window tells them since, `settings`), and a mode an app with the window chose for the live app's screens
+ * (`pinned`), which holds against the settings
+ */
+export interface LiveLook {
+    mode: string;
+    motion: string;
+    pinned?: string;
+}
+
 /** How long a follow of the live app's data waits after a change before it sends the data again */
 export const LIVE_DATA_MS = 150;
 
@@ -52,9 +63,11 @@ const isText = (value: unknown): value is string => typeof value === 'string' &&
  * Answers a `live` browser effect of an app with the window (an editor beside the live app), and asks of the live app:
  *
  * - `navigate`: the screen to show; answers true.
- * - `view`: `{ locale?, theme?, mode? }`, as the page's `stateuiHost.view` (the view's own, nothing synced); a mode
- *   other than `system` holds against the person's settings until `system` gives the screens the page's mode again
- *   (`pinned`); answers true.
+ * - `view`: `{ locale?, theme?, mode? }`, the view's own (nothing synced); a mode other than `system` holds against
+ *   the person's settings until `system` gives the screens the settings' mode again (`pinned`); answers true.
+ * - `settings`: `{ mode?, motion? }`, the person's settings in use as the app heard them (docs/design/person-settings.md):
+ *   kept on the page (`data-mode`, `data-motion`) and shown in the live app, a mode only while no mode is pinned;
+ *   answers true.
  * - `draw`: a node write's operations, drawn in the live app ahead of the server (`drawnDocument`); answers
  *   `{ added }`, the node paths its adds made, or null when the write is not one the page can draw. `undraw: true` shows
  *   the server's document again; answers true.
@@ -63,9 +76,11 @@ const isText = (value: unknown): value is string => typeof value === 'string' &&
  *   `message.liveData` (`{ data }`) now and after each change. Each `follow` replaces the last; `follow: null` stops.
  * - `set`: `{ path, name, value }` sets a value of a node in the running app only, as a press in it would; answers true.
  *
- * Anything else is refused
+ * A page with no live app answers only `settings`, kept on the page. Anything else is refused
  */
-export function liveAsk(live: LiveTarget, asked: Record<string, unknown>, raise: (name: string, payload: Json) => void, follows: LiveFollows, pin: { mode?: string }): Json {
+export function liveAsk(live: LiveTarget | undefined, asked: Record<string, unknown>, raise: (name: string, payload: Json) => void, follows: LiveFollows, look: LiveLook): Json {
+    if (isRecord(asked['settings'])) return settingsAsk(live, asked['settings'], look);
+    if (live === undefined) throw new Error('no live app');
     if (isText(asked['navigate'])) {
         live.navigate(asked['navigate']);
         return true;
@@ -76,9 +91,9 @@ export function liveAsk(live: LiveTarget, asked: Record<string, unknown>, raise:
         if (isText(view['locale'])) change.locale = view['locale'];
         if (isText(view['theme'])) change.theme = view['theme'];
         if (isText(view['mode'])) {
-            if (view['mode'] === 'system') delete pin.mode;
-            else pin.mode = view['mode'];
-            change.mode = view['mode'] === 'system' ? document.documentElement.dataset['mode'] || 'system' : view['mode'];
+            if (view['mode'] === 'system') delete look.pinned;
+            else look.pinned = view['mode'];
+            change.mode = view['mode'] === 'system' ? look.mode : view['mode'];
         }
         live.view(change);
         return true;
@@ -147,4 +162,19 @@ export function followLive(live: LiveTarget, raise: (name: string, payload: Json
         });
     }
     follows.stop = () => stops.forEach((stop) => stop());
+}
+
+/** The person's settings in use, kept on the page and shown in the live app (a mode only while none is pinned) */
+function settingsAsk(live: LiveTarget | undefined, settings: Record<string, unknown>, look: LiveLook): Json {
+    const change: { mode?: string; motion?: string } = {};
+    for (const kind of ['mode', 'motion'] as const) {
+        const value = settings[kind];
+        if (!isText(value) || value === look[kind]) continue;
+        look[kind] = value;
+        document.documentElement.dataset[kind] = value;
+        document.body.dataset[kind] = value;
+        if (kind === 'motion' || look.pinned === undefined) change[kind] = value;
+    }
+    if (Object.keys(change).length > 0) live?.view(change);
+    return true;
 }

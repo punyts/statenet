@@ -54,21 +54,12 @@
  * - `inspect({ at: { x, y } } | { paths })` asks the app frame about its nodes (the `inspect` message of the runtime)
  *   and resolves with its `inspected` answer, or undefined when the frame does not answer within `INSPECT_TIMEOUT_MS`.
  * - `navigate(screen, params?)` moves the app frame to a screen, as `?screen=` does (once it is ready, if it is not yet).
- * - `view({ locale?, mode?, motion?, theme? })` shows the live app in another language, as the server's `locale` message does: a `locale`
- *   message to the runtime once it is ready, else the language of its next load. A mode or motion is the person's
- *   settings (docs/design/person-settings.md): applied as a view-only overlay, and skipped in an instance whose person
- *   chose that kind inside the app (`$.theme.active.<kind>` in the synced instance), which wins there. A `theme` shows the app in
- *   another of its `appThemes` (an editor's choice of the theme its screens show). It is the view's own: nothing is synced
- *   (the runtime writes an overlay with origin `locale`), and later loads keep it. Text that is not a language code
- *   (`isLanguageCode`) is ignored. A code the app and the library lack is refused by the runtime with
- *   `SUI-LOCALE-UNKNOWN`: the view keeps the language it shows (a refused load shows the app's own), and the error is
- *   the view's choice, so it is not reported as the app's.
  * - `draw(document)` shows a document drawn ahead of the server's (an editor's write before it is confirmed) and
  *   `undraw()` the server's again, for a write refused; the server's next document replaces a drawn one.
  * - `snapshot()` is a copy of what the app frame shows: the document and its icons and revision, the app part's
  *   revision it was assembled from (`part`, absent while the page shows the copy it kept from before), the synced
  *   `data` and `route`, and `locale`, the language the view shows the app in when it shows another than the app's
- *   own (`view({ locale })`, `?locale=`, `data-locale`), absent after the runtime refused it (undefined before the
+ *   own (the `live` ask's `view`, `?locale=`, `data-locale`), absent after the runtime refused it (undefined before the
  *   server sent a document). An editor draws its other screens with it, each
  *   a panel of its own (`mount`), and keeps their data in step from `stateui:change`.
  * - `mount(element, { document, icons?, keys?, inPage? })` puts a second runtime frame in `element` (with `inPage`, in
@@ -97,7 +88,7 @@
  * (`stateuiPage.mountApp`, `mount`) is raised `message.live` with what the live view shows (`LiveShown`: the
  * document, its revision and part's revision, the base, the language, the screen and whether a write is drawn) each
  * time that changes, and its `live` browser effect asks the live view (`liveAsk`): navigate, view (a mode the editor
- * pins wins over the person's settings until it lets go), draw a node write (answered `{ added }`, or null for one it
+ * pins wins over the person's settings until it lets go; the person's settings as the app heard them), draw a node write (answered `{ added }`, or null for one it
  * cannot draw), undraw, follow a node's values and the data (raised `message.liveNode` and `message.liveData`, the
  * data at most every `LIVE_DATA_MS`), and set a value in the running app only.
  *
@@ -117,7 +108,7 @@ import { MAX_WRITES, SEGMENT, copy, deepEqual, diffComplete, expandComposed, isJ
 import type { Json, JsonRecord, PathWrite } from './documentUpdate.js';
 import { createSettleGate } from './settleGate.js';
 import { followLive, liveAsk } from './liveAsk.js';
-import type { LiveFollows, LiveShown } from './liveAsk.js';
+import type { LiveFollows, LiveLook, LiveShown } from './liveAsk.js';
 import { mediaPieces, pathsSource, windowPieces } from './mediaWindow.js';
 import type { MediaWindowOutcome } from './mediaWindow.js';
 import { BOUND_ACCESS, BOUND_DECIDE, BOUND_REQUESTS, newRequests, requestEntries } from './requestsView.js';
@@ -1982,7 +1973,7 @@ function attachPage(
 export function installHostApi(live: LiveView | undefined): void {
     let pages: SitePages | undefined;
     /** A mode an app with the window chose for the live app's screens (`live` view), which the page's settings leave */
-    const pin: { mode?: string } = {};
+    const look: LiveLook = { mode: document.body.dataset['mode'] || 'system', motion: document.body.dataset['motion'] || 'system' };
     const panelOf = (element: HTMLElement, app: PanelApp, title: string): Panel => {
         const runtimeUrl = document.body.dataset['runtimeUrl'] ?? '';
         // An app with the window beside the live app in the page hears it (`message.live`) and asks of it (`live`)
@@ -1990,7 +1981,8 @@ export function installHostApi(live: LiveView | undefined): void {
         const follows: LiveFollows = { data: false, stop: () => undefined };
         let view: PageView | undefined = undefined;
         const raise = (name: string, payload: Json): void => view?.event(name, payload);
-        const ask = beside === undefined ? undefined : (request: Record<string, Json>): Promise<Json> => Promise.resolve().then(() => liveAsk(beside, request, raise, follows, pin));
+        // An app with the window asks the page for the person's settings even with no live app beside it
+        const ask = app.window !== true ? undefined : (request: Record<string, Json>): Promise<Json> => Promise.resolve().then(() => liveAsk(beside, request, raise, follows, look));
         view = new PageView(element, runtimeUrl, new URL(runtimeUrl, window.location.href).origin, app, title, apps, ask);
         const stopLive = beside?.onLive((shown) => raise('message.live', shown as unknown as Json));
         // A new mount of the live app has a new store: what is followed is followed there
@@ -2027,12 +2019,6 @@ export function installHostApi(live: LiveView | undefined): void {
     (window as unknown as { stateuiHost: unknown }).stateuiHost = {
         inspect: (query: { at: { x: number; y: number } } | { paths: string[] }) => (live === undefined ? Promise.resolve(undefined) : live.inspect(query)),
         navigate: (screen: string, params?: Json) => live?.navigate(screen, params),
-        // A mode an app with the window chose for the live app's screens holds against the person's settings
-        view: (change: { locale?: string; mode?: string; motion?: string }) => {
-            const kept = { ...change };
-            if (pin.mode !== undefined) delete kept.mode;
-            live?.view(kept);
-        },
         snapshot: () => live?.snapshot(),
         /**
          * A node's own state as the live app in the page holds it, for an editor's State group: `read` its values by

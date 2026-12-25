@@ -4,6 +4,14 @@
 
 - **Every palette of the theme org gives each colour a readable text.** The palettes' tones and categorical colours carry `text`, readable at 4.5:1 on their soft fill and the page in both modes, and the demo theme is rebuilt. The guide's theme colours name `text` and when to set it. Tests: stateui-mcp `test/showcase.test.ts`, `test/toolSet.test.ts`.
 - **The theme org's presentations and palettes as tried on new apps.** The editorial, nativeForm, stage and Cupertino presentations underline their fields instead of hiding them; no presentation sets a shared elevation (editorial and minimal set flat cards), so classic, editorial, minimal, playful and stage are 2.0.0. The shadcn, zinc, Fluent and Cupertino palettes give their neutral tone a `base` apart from its `soft`, so a soft neutral chip shows its text. The guide's presentation text names `underline` and says elevation is set per component. Tests: stateui-mcp `test/themes.test.ts`, `test/showcase.test.ts`.
+- **The settings script is gone; each page hears and writes the person's settings itself.** Breaking.
+  `settingsScript.ts` (`/assets/settings.js`), `appPage`'s `settings` option, `app-page.js`'s `message.settings` and menu
+  writes, and `stateuiHost.view` are removed. The `live` browser effect takes `settings: { mode, motion }`, the
+  person's settings in use: shown in the live app unless an app pinned a mode, and kept as the page's `data-mode` and
+  `data-motion` (`stateui/browser/liveAsk.ts`). A persona switch (`POST /settings/person` with `persona`) ends every
+  settings stream of the person on this edge, so each page opens its stream again with its browser's cookie; this
+  replaces the `BroadcastChannel`. Tests: `src/edge/http/pageScripts.test.ts`; statenet-server `agentRoutes.test.ts`.
+
 - **`@punyts/statenet/stateui` exports `partContent` and `partHash`.** So a migration hashes a rewritten release as
   the tools do, without importing stateui-app. Test: `stateui-pg/src/migrations/propertyRenames.test.ts`.
 - **`ui_tree` shows what the theme gives each node.** `themed: true` (not with `rendered`) puts each node's unset look

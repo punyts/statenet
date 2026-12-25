@@ -13,8 +13,8 @@ export const EDITOR_APP = 'magnetic-editor';
 /**
  * The editor as a StateUI app (docs/design/editor-all-stateui.md): panels floating over the canvas, mounted in its page
  * as every page of Magnetic's is (`appPage`), with the app it edits running beside it (`live`). Its logic does all it
- * does; the page writes what the server knows into its data once (`EDITOR_INPUTS`), and the person's settings reach it
- * as `message.settings`. Two parts are found by their key wherever they are: `stage`, the full-window area whose
+ * does; the page writes what the server knows into its data once (`EDITOR_INPUTS`),, and it hears and writes the person's
+ * settings itself. Two parts are found by their key wherever they are: `stage`, the full-window area whose
  * children float, and `propertyFields`, the inspector's properties
  */
 export const EDITOR_KEYS = { stage: 'stage', propertyFields: 'propertyFields' } as const;
