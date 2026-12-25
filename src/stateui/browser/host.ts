@@ -1669,6 +1669,10 @@ interface Panel {
     watch(paths: string[], listener: (nodes: { path: string; rect: JsonRecord }[], floating: JsonRecord[]) => void): void;
     view(change: { locale?: string; mode?: string; motion?: string }): void;
     frame(): HTMLElement;
+    /** Raises an app event in the panel's app (`message.<name>`), as the runtime's `event` message does */
+    event(name: string, payload: Json): void;
+    /** A copy of a value of the panel's state, for a panel in the page (`inPage`); undefined in a frame or before it is mounted */
+    read(path: string): Json | undefined;
     dispose(): void;
 }
 
@@ -1804,6 +1808,12 @@ class PageView {
     /** Raises an app event in the panel's app: a `message.<name>` the page sends in */
     event(name: string, payload: Json): void {
         this.later({ type: 'event', name, payload });
+    }
+
+    /** A copy of a value of the app's state, for an app in the page; undefined in a frame */
+    read(path: string): Json | undefined {
+        const value = this.runtime?.app()?.store?.get(path as never) as Json | undefined;
+        return value === undefined ? undefined : copy(value);
     }
 
     /** Switches the frame's language, or its mode or motion (`system` follows the device) */
@@ -1988,6 +1998,12 @@ export function installHostApi(live: LiveView | undefined): void {
             if (beside !== undefined && (follows.node !== undefined || follows.data)) followLive(beside, raise, follows);
         };
         if (beside !== undefined) window.addEventListener('stateui:ready', remount);
+        // An app with the window hears the chords the page takes from the live app (`data-host-keys`) as `message.hostKey`
+        const hostKey = (event: Event): void => {
+            const key = (event as CustomEvent<{ key?: unknown }>).detail?.key;
+            if (typeof key === 'string') raise('message.hostKey', { key });
+        };
+        if (app.window === true) window.addEventListener('stateui:key', hostKey);
         const shown = view;
         return {
             write: (writes, options) => shown.write(writes, options),
@@ -1996,7 +2012,10 @@ export function installHostApi(live: LiveView | undefined): void {
             watch: (paths, listener) => shown.watch(paths, listener),
             view: (change) => shown.view(change),
             frame: () => shown.frameElement(),
+            event: (name, payload) => shown.event(name, payload),
+            read: (path) => shown.read(path),
             dispose: () => {
+                window.removeEventListener('stateui:key', hostKey);
                 stopLive?.();
                 follows.stop();
                 window.removeEventListener('stateui:ready', remount);

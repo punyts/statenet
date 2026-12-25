@@ -38,11 +38,8 @@ import { APPS_PAGE, appsBoard } from '../apps/AppsBoard.js';
 import type { AppTile } from '../apps/AppsBoard.js';
 import { seedSettings, Settings, SETTINGS_DATASET, SETTINGS_MODEL, SETTINGS_RECORD } from '../settings/Settings.js';
 import type { SendSeedPage } from '../settings/SettingsPages.js';
-import { SHELL_CSS, SHELL_JS, shellPage } from '../http/shell.js';
 import { HOME_MODELS, HOME_PAGE, homeData, isTabKey, keepTab, keptTab } from '../home/HomeApp.js';
 import { fill, textsOf } from '../http/text.js';
-import { INSPECT_JS } from '../http/inspect.js';
-import { SCREENS_JS } from '../http/screens.js';
 import type { Mailer } from '../mail/Mailer.js';
 import { connectionFacts, paramsOf } from '../connections/facts.js';
 import type { GuardOptions } from '../connections/guard.js';
@@ -67,7 +64,7 @@ import type { ScopeParts } from '@punyts/stateui-app/document';
 import type { Shapes } from '@punyts/stateui-app/document';
 import { COMPONENT_CATEGORIES, DEMO_WORKSPACE_ID, ICONS_WORKSPACE_ID, IMAGES_WORKSPACE_ID, isMadeAppId, LIBRARY_WORKSPACE_ID, UNIVERSAL_WORKSPACE_ID, THEMES_WORKSPACE_ID, MAX_NODE_OPERATIONS, PAGES_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, SYSTEM_USER_ID } from '../inspector/constants.js';
 import { appLanguages, isLanguageCode, LAYOUTS, libraryFromCatalog, matchLanguage } from '@punyts/stateui-app/core';
-import { EDITOR, EDITOR_APP, EDITOR_MODELS, EditorApps } from '../editor/EditorApp.js';
+import { EDITOR, EDITOR_APP, EDITOR_INPUTS, EDITOR_MODELS, EditorApps, ZOOM_KEYS } from '../editor/EditorApp.js';
 import { isBlankApp, STARTER_APP_LAYOUT, starterScreen } from '../editor/StarterScreen.js';
 import { SeedPages } from '../pages/SeedPages.js';
 import { PersonPages } from '../pages/PersonPages.js';
@@ -85,6 +82,7 @@ import { SIDE } from '../side/SidePage.js';
 import type { PageAppDocument } from '../pages/SeedPages.js';
 import type { PageContract } from '../pages/contracts.js';
 import { APP_PAGE_CSS, APP_PAGE_JS, appPage } from '../http/appPage.js';
+import type { AppPageLive } from '../http/appPage.js';
 import { SETTINGS_JS } from '../http/settingsScript.js';
 import { run } from '../stateui/run.js';
 import type { HomeCard, HomeData } from '../home/HomeApp.js';
@@ -151,6 +149,8 @@ const FOCUS_PATH = /^\$\.(data|app|screens)(\.[A-Za-z0-9_-]{1,64}){0,16}$/;
 const MAX_FOCUS = 5;
 /** The id Your apps' kept tab is under: the seed's, so the tab stays when a person copies the page */
 const HOME_APP_ID = starterId(`apps/${HOME_PAGE}`);
+/** Magnetic's page an app the person may edit runs in, without the editor (magnetic's `scripts/system/run.mjs`) */
+const RUN_PAGE = 'magnetic-run';
 /** Magnetic's pages of the system seed that admins edit, by app name, as the admin's Pages list calls them */
 const SEEDED_PAGES: readonly SeededPage[] = [
     { name: 'magnetic-signin', title: 'Sign in' },
@@ -160,6 +160,7 @@ const SEEDED_PAGES: readonly SeededPage[] = [
     { name: APPS_PAGE, title: 'The apps boards' },
     { name: 'magnetic-privacy', title: 'Privacy' },
     { name: 'magnetic-busy', title: 'Busy, try again' },
+    { name: RUN_PAGE, title: 'The running app' },
     { name: ERROR_PAGE, title: 'Not found, refused or failed' },
     { name: 'magnetic-billing', title: 'Agent use' },
     { name: 'magnetic-connections', title: 'Connections' },
@@ -172,7 +173,7 @@ const SEEDED_PAGES: readonly SeededPage[] = [
     { name: 'magnetic-shared', title: 'Shared by me' },
     ...[EDITOR, SCREENS, STATENET, THEME, COMPONENTS, LOGIC, LOCALE, SIDE].map((contract) => ({ name: contract.name, title: contract.title, contract }))
 ];
-/** The editor's pages that `views.ts` and `screens.ts` mount, by the path each is served at to a signed-in person */
+/** The editor's pages that its canvas and side place by name, by the path each is served at to a signed-in person */
 const EDITOR_PAGES: ReadonlyMap<string, PageContract> = new Map([
     ['/assets/screens.json', SCREENS],
     ['/assets/statenet.json', STATENET],
@@ -182,6 +183,16 @@ const EDITOR_PAGES: ReadonlyMap<string, PageContract> = new Map([
     ['/assets/locale.json', LOCALE],
     ['/assets/side.json', SIDE]
 ]);
+/** What the editor's page calls each page it places, by the text's key */
+const PAGE_TITLES: Readonly<Record<string, keyof ReturnType<typeof textsOf>>> = {
+    [SIDE.name]: 'views.side',
+    [SCREENS.name]: 'screens.board',
+    [STATENET.name]: 'shell.view.statenet',
+    [THEME.name]: 'shell.view.theme',
+    [COMPONENTS.name]: 'shell.view.components',
+    [LOGIC.name]: 'shell.view.logic',
+    [LOCALE.name]: 'shell.view.locale'
+};
 
 /** An app part, as the views find it */
 type AppPart = NonNullable<Awaited<ReturnType<StateUiServices['instanceViews']['find']>>>;
@@ -1615,12 +1626,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         response.end(html);
     }
 
-    /** Sends the page of an app the person may edit, with or without the editor: the app and its screens run in the page */
-    function sendShellPage(request: IncomingMessage, response: ServerResponse, html: string): void {
-        response.writeHead(200, { ...COMMON_HEADERS, 'Referrer-Policy': 'same-origin', 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': APP_PAGE_CSP, 'Cache-Control': 'no-store' });
-        response.end(html);
-    }
-
     /**
      * The levels of boards (docs/design/magnetic-zoom.md). `GET /orgs`: the person's own space and each org they are
      * in (stage 4). `GET /orgs/<org>` and `GET /orgs/me`: the apps of a workspace the person may open (stage 3). Their
@@ -2036,10 +2041,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             await homeRoute(request, response, who.user);
             return true;
         }
-        if (method === 'GET' && path === '/assets/shell.css') {
-            sendAsset(response, 'text/css', SHELL_CSS);
-            return true;
-        }
         if (method === 'GET' && path === '/assets/app-page.css') {
             sendAsset(response, 'text/css', APP_PAGE_CSS);
             return true;
@@ -2056,14 +2057,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             sendAsset(response, 'text/javascript', APP_PAGE_JS);
             return true;
         }
-        if (method === 'GET' && path === '/assets/shell.js') {
-            sendAsset(response, 'text/javascript', SHELL_JS);
-            return true;
-        }
-        if (method === 'GET' && path === '/assets/screens.js') {
-            sendAsset(response, 'text/javascript', SCREENS_JS);
-            return true;
-        }
         if (method === 'GET' && path === '/assets/editor-library.json') {
             if (request.headers['if-none-match'] === libraryFile.tag) {
                 response.writeHead(304, { ...COMMON_HEADERS, ETag: libraryFile.tag, 'Cache-Control': 'no-cache' });
@@ -2072,10 +2065,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             }
             response.writeHead(200, { ...COMMON_HEADERS, 'Content-Type': 'application/json; charset=utf-8', 'Content-Encoding': 'gzip', ETag: libraryFile.tag, 'Cache-Control': 'no-cache', Vary: 'Accept-Encoding' });
             response.end(libraryFile.gzip);
-            return true;
-        }
-        if (method === 'GET' && path === '/assets/inspect.js') {
-            sendAsset(response, 'text/javascript', INSPECT_JS);
             return true;
         }
         const editorPage = method === 'GET' ? EDITOR_PAGES.get(path) : undefined;
@@ -2087,23 +2076,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             } catch (error) {
                 options.report.info('A published page of the editor did not load', { page: editorPage.name, error: error instanceof Error ? error.message : String(error) });
                 sendJson(response, 200, await seedPages.document(editorPage.name, { blueprint: true }));
-            }
-            return true;
-        }
-        if (method === 'GET' && path === '/assets/editor.json') {
-            const who = await signedIn(request);
-            if (who === undefined) throw new HttpError(401, 'Sign in first', 'unauthorized');
-            // Magnetic's own: what an admin published (`default`), or the seed's (`code`), the last to fall back to
-            const which = url.searchParams.get('editor');
-            if (which === 'default' || which === 'code') {
-                sendJson(response, 200, { ...(await seedPages.document(EDITOR_APP, { blueprint: which === 'code' })), fallback: true });
-                return true;
-            }
-            try {
-                sendJson(response, 200, await editors.document(await workspaces.get(who.user.id), who.user.id));
-            } catch (error) {
-                options.report.info('A person\'s editor did not load', { error: error instanceof Error ? error.message : String(error) });
-                sendJson(response, 200, { ...(await seedPages.document(EDITOR_APP)), fallback: true });
             }
             return true;
         }
@@ -2279,8 +2251,13 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         return false;
     }
 
-    /** The page of an app, with the editor hidden (`editing` false) or shown */
-    async function appShellPage(
+    /**
+     * The page of an app the person may edit: the editor (`editing`), which syncs with the test run's instance or the
+     * org's team defaults, or the running app (Magnetic's page `magnetic-run`), which syncs with the person's own. The
+     * app runs beside the page's app (`live`), whose logic shows it, hears it and asks of it; the zoom chords it takes
+     * from the app come to that logic as `message.hostKey`
+     */
+    async function livePage(
         request: IncomingMessage,
         services: StateUiServices,
         app: NonNullable<Awaited<ReturnType<StateUiServices['instanceViews']['find']>>>,
@@ -2297,7 +2274,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         /** The editor's "Team defaults" mode of an org's app: the page runs the org's defaults (docs/design/instance-layers-and-history.md) */
         defaults = false
     ): Promise<string> {
-        // The run page speaks the person's language when the app holds it, else the one their browser asks for of
+        // The running app speaks the person's language when the app holds it, else the one their browser asks for of
         // those the app holds; the editor keeps the person's language
         const languages = appLanguages(app.body);
         const locale = editing || languages.includes(look.language) ? undefined : matchLanguage(request.headers['accept-language'], languages);
@@ -2306,25 +2283,61 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const streams = services.mediaEdge;
         const reader = org === undefined ? undefined : { subject: await owners.nameOf(person) };
         const grant = await pathTokens.issue(services.instanceViews.owner, streams.addressOf(app.id, instancePerson), reader);
-        return shellPage({
-            look,
-            ...(locale !== undefined && { locale }),
+        const live: AppPageLive = {
             appId: app.id,
-            name: app.name,
-            brand: settings.current.name,
-            runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`,
-            pageBundle,
-            ...(chunk3d !== undefined && { chunk3d: chunk3d.hash }),
             namespace: defaults ? services.instanceViews.defaultsNamespace(app) : editing ? services.instanceViews.namespace(app) : services.instanceViews.namespace(app, person),
-            ...(defaults && { defaults: true }),
-            models: models.map((id) => agent.models.find((model) => model.id === id) ?? { id, label: id }),
-            editing,
-            blank: isBlankApp(app.body),
-            ...(workspace !== undefined && { workspace }),
-            ...(org !== undefined && { org }),
+            ...(editing && { run: defaults ? 'defaults' : 'test' }),
             paths: streams.pathsOf(app.id, instancePerson),
-            grant
-        });
+            grant,
+            ...(chunk3d !== undefined && { chunk3d: chunk3d.hash }),
+            ...(locale !== undefined && { locale }),
+            hostKeys: [ZOOM_KEYS.in, ZOOM_KEYS.out]
+        };
+        const brand = settings.current.name;
+        const address = new URL(request.url ?? '/', 'http://localhost');
+        const page = { look, title: `${app.name} · ${brand}`, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, live, settings: true, zoom: true, whole: true };
+        if (!editing) {
+            const screen = /\/screens\/([a-z][a-z0-9-]*)$/.exec(address.pathname)?.[1] ?? '';
+            const data = { '$.data.run.appName': app.name, '$.data.run.screen': screen, '$.data.run.query': address.search, '$.data.run.appId': app.id };
+            return appPage({ ...page, app: await seedPages.document(RUN_PAGE, { blueprint: wantsDefault(request) }), data });
+        }
+        // The person's own editor, else Magnetic's, with a notice; `?editor=default` asks for what an admin published,
+        // `?editor=code` for the seed's
+        const t = textsOf(look.language);
+        const which = address.searchParams.get('editor');
+        let editor: { readonly id?: string; readonly document: Record<string, unknown>; readonly icons: Record<string, string> };
+        let fallback = which === 'default' || which === 'code';
+        if (fallback) editor = await seedPages.document(EDITOR_APP, { blueprint: which === 'code' });
+        else {
+            try {
+                editor = await editors.document(await workspaces.get(person), person);
+            } catch (error) {
+                options.report.info('A person\'s editor did not load', { error: error instanceof Error ? error.message : String(error) });
+                editor = await seedPages.document(EDITOR_APP);
+                fallback = true;
+            }
+        }
+        const blank = isBlankApp(app.body);
+        const personas = Object.keys((await settingsOf(person)).personas);
+        const data = {
+            [EDITOR_INPUTS.appId]: app.id,
+            [EDITOR_INPUTS.appName]: app.name,
+            [EDITOR_INPUTS.workspaceName]: workspace ?? t['shell.ownWorkspace'],
+            [EDITOR_INPUTS.boardUrl]: `/orgs/${org === undefined ? 'me' : encodeURIComponent(org)}?app=${encodeURIComponent(app.id)}`,
+            [EDITOR_INPUTS.pageLanguage]: look.language,
+            [EDITOR_INPUTS.editorId]: editor.id ?? '',
+            [EDITOR_INPUTS.notice]: fallback ? fill(t['editor.fallback'], { brand }) : '',
+            [EDITOR_INPUTS.noNotice]: !fallback,
+            [EDITOR_INPUTS.blank]: blank,
+            [EDITOR_INPUTS.notBlank]: !blank,
+            [EDITOR_INPUTS.themesApp]: app.id,
+            [EDITOR_INPUTS.teamDefaults]: defaults,
+            [EDITOR_INPUTS.models]: Object.fromEntries(models.map((id) => [id, { _label: agent.models.find((model) => model.id === id)?.label ?? id }])),
+            [EDITOR_INPUTS.personas]: Object.fromEntries([['-', { _label: t['prefs.basePersona'] }], ...personas.map((name) => [name, { _label: name }])]),
+            [EDITOR_INPUTS.noPersonas]: personas.length === 0
+        };
+        const pages = Object.fromEntries([...EDITOR_PAGES].map(([url, contract]) => [contract.name, { url, title: t[PAGE_TITLES[contract.name] ?? 'editor.title'] }]));
+        return appPage({ ...page, app: { document: editor.document, icons: editor.icons }, data, pages });
     }
 
     /** `GET /apps/<appId>` of an app the person owns: the app, with the editor a key chord away. False for any other */
@@ -2335,7 +2348,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         // An org app the person may only use or view is served as any shared app is, by the tenant
         if (place === undefined || !allows(place.permission, 'edit')) return false;
         const { services, app } = place;
-        sendShellPage(request, response, await appShellPage(request, services, app, false, await lookOf(request, who.user.id), who.user.id, await modelsFor(place.orgId), await workspaceNameOf(place), place.orgId));
+        sendAppPage(request, response, await livePage(request, services, app, false, await lookOf(request, who.user.id), who.user.id, await modelsFor(place.orgId), await workspaceNameOf(place), place.orgId));
         return true;
     }
 
@@ -2362,7 +2375,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         if (what === undefined && method === 'GET') {
             // An org's app opens over the org's team defaults when asked (`?defaults=1`)
             const defaults = place.orgId !== undefined && defaultsRun(request);
-            sendShellPage(request, response, await appShellPage(request, services, app, true, await lookOf(request, who.user.id), who.user.id, await modelsFor(place.orgId), await workspaceNameOf(place), place.orgId, defaults));
+            sendAppPage(request, response, await livePage(request, services, app, true, await lookOf(request, who.user.id), who.user.id, await modelsFor(place.orgId), await workspaceNameOf(place), place.orgId, defaults));
             return;
         }
         if (what === '/events' && method === 'GET') {

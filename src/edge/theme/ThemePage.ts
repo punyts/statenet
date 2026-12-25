@@ -1,13 +1,11 @@
 import { contractOf } from '../pages/contracts.js';
 import type { PageContract } from '../pages/contracts.js';
-import { hearingIds } from '../http/raised.js';
 import { FACET_KINDS } from '@punyts/stateui-app/core';
 import type { FacetKind } from '@punyts/stateui-app/core';
 
 /** The facet kinds the Theme page picks: every kind but material, which restyles 3D scenes and is set with ui_theme_write */
 export const PAGE_FACET_KINDS: readonly FacetKind[] = FACET_KINDS.filter((kind) => kind !== 'material');
 import { DEFAULT_PRESET, themeOrgPresets } from '../../stateui/infrastructure/ThemeOrgPresets.js';
-import type { Hearing } from '../http/raised.js';
 
 /** The app name of the Theme view's page, in every workspace that has it */
 export const THEME_APP = 'magnetic-theme';
@@ -52,8 +50,5 @@ export function themeFacetChoices(): readonly ThemeFacetChoice[] {
         });
 }
 
-/** What the page script hears of the Theme view: nothing; Back is the page's output `goBack`, and the page reads and writes through its own logic */
-export const THEME_HEARING: Hearing = {};
-
-/** The Theme view's contract with `views.ts` */
-export const THEME: PageContract = contractOf(THEME_APP, 'Theme', hearingIds(THEME_HEARING));
+/** The Theme view's contract: what a published copy keeps */
+export const THEME: PageContract = contractOf(THEME_APP, 'Theme', []);

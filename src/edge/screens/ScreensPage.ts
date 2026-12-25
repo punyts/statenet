@@ -1,7 +1,5 @@
 import { contractOf } from '../pages/contracts.js';
 import type { PageContract } from '../pages/contracts.js';
-import { hearingIds } from '../http/raised.js';
-import type { Hearing } from '../http/raised.js';
 
 /** The app name of the screens board's page, in every workspace that has it */
 export const SCREENS_APP = 'magnetic-screens';
@@ -12,8 +10,5 @@ export const SCREENS_APP = 'magnetic-screens';
  */
 export const SCREENS_KEYS = { canvas: 'canvas' } as const;
 
-/** What the page script hears of the screens board: nothing; the page folds what its nodes raise in its own logic */
-export const SCREENS_HEARING: Hearing = {};
-
-/** The screens board's contract with `screens.ts` */
-export const SCREENS: PageContract = contractOf(SCREENS_APP, 'Screens', hearingIds(SCREENS_HEARING), [SCREENS_KEYS.canvas]);
+/** The screens board's contract: what a published copy keeps */
+export const SCREENS: PageContract = contractOf(SCREENS_APP, 'Screens', [], [SCREENS_KEYS.canvas]);

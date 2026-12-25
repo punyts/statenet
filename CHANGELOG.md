@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **The editor's shell removed.** Breaking. `/edit/<id>` and `/apps/<id>` are `appPage` pages: the editor
+  document (the person's own, else Magnetic's with a notice) or the product's `magnetic-run` page, with the app beside
+  it. `AppPageOptions` gains `live` (the app's id, namespace, run, stream paths, grant, 3D chunk, language and the
+  chords it hands on), `pages` (the pages it places, by name) and `whole`; `appPageOf` reads a page back. The page
+  raises `message.settings` when the person's settings change or a write of them is refused, and the host
+  `message.hostKey` for a chord the live app took; a panel gains `read(path)` and `event(name, payload)`.
+  `EDITOR_INPUTS` names where the server writes what it knows into the editor, `ZOOM_KEYS` the chords.
+  `shell.ts`, `screens.ts`, `inspect.ts`, `raised.ts`, `history.ts`, `pages/own.ts`, `ownMaps.ts`, the pages'
+  `*_HEARING` tables, `EDITOR_FIELDS`, `PAGE_OWN` and `/assets/{shell.css,shell.js,screens.js,inspect.js,editor.json}`
+  are gone. Tests: `src/edge/http/pageScripts.test.ts`; statenet-server's `agentRoutes`, `inspectRoutes`,
+  `sitePages` and `statenet` tests.
+
 - **The live app leaves the page script.** The host raises `message.live` (what the live view shows) to
   the apps it mounts and answers their `live` effect (`liveAsk`: navigate, view, draw a node write ahead, undraw,
   follow a node and the data, set a value in the running app); a mode the editor pins wins over the person's

@@ -10,6 +10,7 @@ export * from './auth/secrets.js';
 export * from './billing/Stripe.js';
 export * from './connections/guard.js';
 export * from './http/cookies.js';
+export { appPageOf } from './http/appPage.js';
 export * from './http/localTls.js';
 export * from './http/reporting.js';
 export * from './mail/Mailer.js';

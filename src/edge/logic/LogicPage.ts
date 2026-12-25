@@ -1,7 +1,5 @@
 import { contractOf } from '../pages/contracts.js';
 import type { PageContract } from '../pages/contracts.js';
-import { hearingIds } from '../http/raised.js';
-import type { Hearing } from '../http/raised.js';
 
 /** The app name of the Logic view's page, in every workspace that has it */
 export const LOGIC_APP = 'magnetic-logic';
@@ -15,8 +13,5 @@ export const LOGIC_GROUPS: readonly string[] = Object.keys(UNIT_GROUPS);
 /** Where a unit runs: the lanes, in the order they show */
 export const LANES = ['server', 'browser'] as const;
 
-/** What the page script hears of the Logic view: nothing; Back is the page's output `goBack`, and the page reads and writes through its own logic */
-export const LOGIC_HEARING: Hearing = {};
-
-/** The Logic view's contract with `views.ts` */
-export const LOGIC: PageContract = contractOf(LOGIC_APP, 'Logic', hearingIds(LOGIC_HEARING));
+/** The Logic view's contract: what a published copy keeps */
+export const LOGIC: PageContract = contractOf(LOGIC_APP, 'Logic', []);
