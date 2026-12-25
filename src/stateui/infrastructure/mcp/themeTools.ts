@@ -7,7 +7,7 @@ import type { ThemePresetSummary } from '../../application/ports/ThemePresets.js
 import { FACET_KINDS, isFacetKind } from '@punyts/stateui-app/core';
 import type { FacetKind } from '@punyts/stateui-app/core';
 
-const FACET_WORDS = 'palette (palette, color; mode overlays), typography (font, text), spacing (scale, space, size, density), shape (radius, border, focus, icon and component radii), elevation (elevation; mode overlays), motion (motion; motion overlays), material (material: colour, roughness and metalness of 3D surfaces)';
+const FACET_WORDS = 'palette (palette, color; mode overlays), typography (font, text), spacing (scale, space, size, density), shape (radius, border, focus, icon and component radii), elevation (elevation; mode overlays), motion (motion; motion overlays), material (material: colour, roughness and metalness of 3D surfaces), diagram (diagram), presentation (no tokens: the defaults of the properties a theme sets, such as where field titles sit and how buttons are drawn; set-default writes them)';
 
 /**
  * The presets, described once each: a summary that starts with the preset's own title drops it, and a closing phrase
@@ -59,13 +59,16 @@ const THEME_ITEMS = {
     op: {
         type: 'string',
         required: true,
-        enum: ['set', 'remove', 'add-overlay', 'remove-overlay', 'set-facet', 'remove-facet'],
-        description: 'set writes a token, remove takes one out (the default value applies again), add-overlay creates an empty overlay of a kind, remove-overlay deletes one with its tokens, set-facet names the facet of a kind the theme uses under its own tokens, remove-facet drops it'
+        enum: ['set', 'remove', 'add-overlay', 'remove-overlay', 'set-facet', 'remove-facet', 'set-default', 'remove-default'],
+        description: 'set writes a token, remove takes one out (the default value applies again), add-overlay creates an empty overlay of a kind, remove-overlay deletes one with its tokens, set-facet names the facet of a kind the theme uses under its own tokens, remove-facet drops it, set-default sets the default of a themed property (ui_tokens_list themed lists them) for every component or one, remove-default drops it'
     },
+    property: { type: 'string', description: 'set-default and remove-default: a themed property, such as "titlePosition" or "variant"' },
+    component: { type: 'string', description: 'set-default and remove-default: the component the default is for; left out, every component that has the property' },
+    narrow: { type: 'boolean', description: 'set-default and remove-default: the default while the app is narrower than a phone\'s width, over the others' },
     facet: { type: 'string', enum: [...FACET_KINDS], description: 'set-facet and remove-facet: the kind of facet' },
     name: { type: 'string', description: 'set-facet only: the facet, a theme of yours made with facet' },
     path: { type: 'string', description: 'set and remove: a token path from ui_tokens_list, such as "color.accent.base", or a component token from ui_component_get, such as "image.fill"' },
-    value: { type: 'json', description: 'set only: the value, such as "#204080" or "{palette.blue.600}" for a reference to another token' },
+    value: { type: 'json', description: 'set and set-default: the value, such as "#204080" or "{palette.blue.600}" for a reference to another token' },
     overlay: { type: 'string', description: 'set and remove: the overlay to write in, else the base tokens. add-overlay and remove-overlay: the overlay name' },
     kind: { type: 'string', enum: ['mode', 'brand', 'motion'], description: 'add-overlay only: mode may set color and elevation, brand palette, font.family, radius and icon, motion motion' }
 } as const;
@@ -104,7 +107,7 @@ function toOperation(item: ThemeItem, index: number): ThemeOperation | ToolOutco
     const overlay = item.overlay === undefined ? {} : { overlay: item.overlay };
     switch (item.op) {
         case 'set':
-            return need('path') ?? need('value') ?? forbid(['kind', 'facet', 'name']) ?? { op: 'set', path: item.path!, value: item.value!, ...overlay };
+            return need('path') ?? need('value') ?? forbid(['kind', 'facet', 'name', 'property', 'component', 'narrow']) ?? { op: 'set', path: item.path!, value: item.value!, ...overlay };
         case 'remove':
             return need('path') ?? forbid(['value', 'kind', 'facet', 'name']) ?? { op: 'remove', path: item.path!, ...overlay };
         case 'add-overlay':
@@ -113,6 +116,12 @@ function toOperation(item: ThemeItem, index: number): ThemeOperation | ToolOutco
             return need('facet') ?? need('name') ?? forbid(['path', 'value', 'kind', 'overlay']) ?? { op: 'set-facet', facet: item.facet as FacetKind, name: item.name! };
         case 'remove-facet':
             return need('facet') ?? forbid(['path', 'value', 'kind', 'overlay', 'name']) ?? { op: 'remove-facet', facet: item.facet as FacetKind };
+        case 'set-default':
+        case 'remove-default': {
+            const where = { ...(item.component !== undefined && { component: item.component }), ...(item.narrow === true && { narrow: true }) };
+            if (item.op === 'set-default') return need('property') ?? need('value') ?? forbid(['path', 'kind', 'facet', 'name', 'overlay']) ?? { op: 'set-default', property: item.property!, value: item.value!, ...where };
+            return need('property') ?? forbid(['path', 'value', 'kind', 'facet', 'name', 'overlay']) ?? { op: 'remove-default', property: item.property!, ...where };
+        }
         default:
             return need('overlay') ?? forbid(['path', 'value', 'kind', 'facet', 'name']) ?? { op: 'remove-overlay', overlay: item.overlay! };
     }

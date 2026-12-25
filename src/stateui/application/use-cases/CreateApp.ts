@@ -89,7 +89,7 @@ export class CreatePartApp {
         if (problem !== undefined) return { kind: 'invalid-name', reason: problem };
         const home = input.home === undefined
             ? ({ kind: 'tree', tree: structuredClone(PLACEHOLDER_ROOT) as JsonObject, slots: [] } as const)
-            : treeOf(input.home, await this.patterns.catalog(), `$.screens.${FIRST_SCREEN}`, 'pattern' in input.home ? await patternModels(this.parts, input.data) : undefined);
+            : treeOf(input.home, await this.patterns.catalog(), `$.screens.${FIRST_SCREEN}`, this.validator, 'pattern' in input.home ? await patternModels(this.parts, input.data) : undefined);
         if (home.kind !== 'tree') return home;
         const placeholders: Record<string, JsonObject> = {};
         for (const screen of input.screens ?? []) {

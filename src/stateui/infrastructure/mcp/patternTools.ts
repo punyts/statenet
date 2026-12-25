@@ -20,6 +20,7 @@ const PATTERN_WRITE = defineInput({
         type: 'object',
         description: 'The places an agent fills, by name: { path, description }, path a node path of the tree ("children.form.children"). Kept when left out; none on a create'
     },
+    fixed: { type: 'json', description: 'The tree paths of look values (a variant, a title position) the pattern means as they are ("children.actions.children.delete.variant"). Its other look values are suggestions the app\'s theme overrides. Kept when left out; [] removes them' },
     params: {
         type: 'object',
         description:
@@ -50,7 +51,7 @@ export function createPatternTools(useCases: Pick<UiBuilderUseCases, 'writePatte
             run: async (args) => {
                 const parsed = PATTERN_WRITE.parse(args);
                 if (!parsed.ok) return fail('invalid-argument', parsed.message, { argument: parsed.argument });
-                const { name, expectedRevision, kind, summary, purposes, tree, from, slots, params } = parsed.value;
+                const { name, expectedRevision, kind, summary, purposes, tree, from, slots, params, fixed } = parsed.value;
                 let source: PatternCopySource | undefined;
                 if (from !== undefined) {
                     const read = sourceOf(from as JsonObject);
@@ -66,7 +67,8 @@ export function createPatternTools(useCases: Pick<UiBuilderUseCases, 'writePatte
                     ...(tree !== undefined && { tree: tree as JsonObject }),
                     ...(source !== undefined && { from: source }),
                     ...(slots !== undefined && { slots: slots as JsonObject }),
-                    ...(params !== undefined && { params: params as JsonObject })
+                    ...(params !== undefined && { params: params as JsonObject }),
+                    ...(fixed !== undefined && { fixed: fixed as readonly string[] })
                 });
                 switch (result.kind) {
                     case 'written':

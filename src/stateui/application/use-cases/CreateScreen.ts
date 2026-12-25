@@ -99,7 +99,7 @@ export class CreateScreen {
         const kept = isJsonObject(existing) ? existing : {};
         const models = 'pattern' in input.root ? await patternModels(this.parts, (app.body as { uses?: { data?: JsonObject } }).uses?.data) : undefined;
         const catalog = await this.patterns.catalog();
-        const root = treeOf(input.root, catalog, `$.screens.${input.name}`, models);
+        const root = treeOf(input.root, catalog, `$.screens.${input.name}`, this.validator, models);
         if (root.kind !== 'tree') return root;
         // A placeholder keeps what it holds (title, params, keep) unless the call gives it
         const title = input.title ?? kept['title'];

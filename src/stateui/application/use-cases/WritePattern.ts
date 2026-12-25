@@ -34,6 +34,8 @@ export interface WritePatternInput {
     readonly slots?: JsonObject;
     /** Kept when absent on an update; none when absent on a create */
     readonly params?: JsonObject;
+    /** The paths of look values the tree means as node values; its other look values are suggestions. Kept when absent; an empty list removes them */
+    readonly fixed?: readonly string[];
 }
 
 export type WritePatternResult =
@@ -96,13 +98,15 @@ export class WritePattern {
             tree = copied.tree;
         }
 
+        const fixed = input.fixed ?? (stored as { fixed?: readonly string[] } | undefined)?.fixed;
         const body = {
             kind: input.kind ?? stored?.kind,
             summary: input.summary ?? stored?.summary,
             purposes: input.purposes ?? stored?.purposes,
             tree: tree ?? stored?.tree,
             slots: input.slots ?? stored?.slots ?? {},
-            params: input.params ?? stored?.params ?? {}
+            params: input.params ?? stored?.params ?? {},
+            ...(fixed !== undefined && fixed.length > 0 && { fixed })
         } as unknown as PatternBody;
         const written = await this.writePart.execute({ kind: 'patterns', name: input.name, body, ...(input.expectedRevision !== undefined && { expectedRevision: input.expectedRevision }) });
         switch (written.kind) {

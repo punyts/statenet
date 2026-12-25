@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **The theme tools write and list presentation defaults.** `ui_theme_write` takes `set-default` and
+  `remove-default` (`property`, `value`, `component`, `narrow`); `ui_tokens_list` with `includeThemed` lists each
+  themed property with its values, node-only values and components. Test:
+  `src/stateui/application/use-cases/WriteTheme.test.ts`.
+- **A pattern's look values become suggestions in the screen it starts.** `treeOf` splits the pattern's tree with
+  `UiAppValidator.suggestThemed`, keeping its `fixed` paths; `ui_composed_write` and `ui_pattern_write` take `fixed`.
+  The library seed lists every button's `variant` as fixed. Test: `src/stateui/application/partAppCheck.test.ts`.
 - **A translation change refused part way answers how far it got.** Fix: `POST views/locale` writes one tree at a time;
   a refusal after the first was saved left the page at a revision the app had moved past. It now answers the revision
   reached and the trees saved (`appRevision`, `saved`). `textBlock` and `SCRIPT_TEXTS`, which no page used since the

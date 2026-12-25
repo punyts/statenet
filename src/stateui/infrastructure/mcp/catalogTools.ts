@@ -37,7 +37,8 @@ const ASSETS_SEARCH = defineInput({
 const TOKENS_LIST = defineInput({
     group: { type: 'string', description: 'Only tokens of this top-level group, such as "color", "space", "radius" or "motion"; an unknown group answers with the groups that exist' },
     query: { type: 'string', description: 'Words that must each appear in the token path or description' },
-    includeOverlays: { type: 'boolean', description: 'true: also list the shipped theme overlays by kind with the token groups each kind may touch' }
+    includeOverlays: { type: 'boolean', description: 'true: also list the shipped theme overlays by kind with the token groups each kind may touch' },
+    includeThemed: { type: 'boolean', description: 'true: also list the properties a theme sets with ui_theme_write set-default (themed): each with the values a theme may give, the values only a node may choose (nodeOnly), its components, and shared when one default reaches every component that has it' }
 });
 
 /** The catalog tools: discover the components, assets and theme tokens an application can use */
@@ -134,7 +135,8 @@ export function createCatalogTools(
                 const result = useCases.listTokens.execute({
                     ...(parsed.value.group !== undefined && { group: parsed.value.group }),
                     ...(parsed.value.query !== undefined && { query: parsed.value.query }),
-                    ...(parsed.value.includeOverlays !== undefined && { includeOverlays: parsed.value.includeOverlays })
+                    ...(parsed.value.includeOverlays !== undefined && { includeOverlays: parsed.value.includeOverlays }),
+                    ...(parsed.value.includeThemed !== undefined && { includeThemed: parsed.value.includeThemed })
                 });
                 if (result.kind === 'unknown-group') {
                     return fail('unknown-group', `No token group named "${result.group}"; the groups are ${result.groups.join(', ')}`, {
@@ -146,12 +148,13 @@ export function createCatalogTools(
                 if (parsed.value.group === undefined && parsed.value.query === undefined) {
                     const names: Record<string, string[]> = {};
                     for (const token of result.tokens) (names[token.group] ??= []).push(token.path);
-                    return succeed({ count: result.tokens.length, names, ...(result.overlays !== undefined && { overlays: result.overlays }) });
+                    return succeed({ count: result.tokens.length, names, ...(result.overlays !== undefined && { overlays: result.overlays }), ...(result.themed !== undefined && { themed: result.themed }) });
                 }
                 return succeed({
                     count: result.tokens.length,
                     tokens: result.tokens,
-                    ...(result.overlays !== undefined && { overlays: result.overlays })
+                    ...(result.overlays !== undefined && { overlays: result.overlays }),
+                    ...(result.themed !== undefined && { themed: result.themed })
                 });
             }
         }

@@ -28,6 +28,8 @@ export interface WriteComposedInput {
     readonly tree?: JsonObject;
     /** Kept when absent on an update; none when absent on a create */
     readonly exposes?: readonly ExposedPathInput[];
+    /** The paths of look values the tree means as node values; its other look values are suggestions. Kept when absent; an empty list removes them */
+    readonly fixed?: readonly string[];
     /** Kept when absent; an empty string removes it */
     readonly summary?: string;
     /** Kept when absent; an empty string removes it */
@@ -119,9 +121,11 @@ export class WriteComposed {
         const rig = input.rig ?? kept?.rig;
         const sockets = input.sockets ?? kept?.sockets;
         const app = input.app ?? (stored as { app?: string } | undefined)?.app;
+        const fixed = input.fixed ?? stored?.fixed;
         const body = {
             tree: input.tree ?? stored?.tree,
             exposes: input.exposes ?? stored?.exposes ?? [],
+            ...(fixed !== undefined && fixed.length > 0 && { fixed }),
             ...search,
             ...(rig !== undefined && rig !== '' && { rig }),
             ...(sockets !== undefined && Object.keys(sockets).length > 0 && { sockets }),

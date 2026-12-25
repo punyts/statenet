@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { patternModels, treeOf } from './partAppCheck.js';
 import type { PatternCatalog, PatternEntry } from './ports/PatternCatalog.js';
+import type { JsonObject } from '../domain/JsonValue.js';
 
 const CHECKOUT: PatternEntry = Object.freeze({
     name: 'checkout',
@@ -18,6 +19,9 @@ const CHECKOUT: PatternEntry = Object.freeze({
     })
 }) as unknown as PatternEntry;
 
+/** Splits no look values: the pattern's tree as it is */
+const AS_GIVEN = { suggestThemed: (tree: JsonObject) => tree };
+
 const PATTERNS: PatternCatalog = Object.freeze({
     get: (name: string) => (name === CHECKOUT.name ? CHECKOUT : undefined),
     names: () => [CHECKOUT.name],
@@ -34,7 +38,7 @@ describe('treeOf', () => {
         const node = Object.freeze({ component: 'panel' });
 
         // Act
-        const outcome = treeOf({ node }, PATTERNS, '$.screens.pay');
+        const outcome = treeOf({ node }, PATTERNS, '$.screens.pay', AS_GIVEN);
 
         // Assert
         expect(outcome).toEqual({ kind: 'tree', tree: node, slots: [] });
@@ -42,7 +46,7 @@ describe('treeOf', () => {
 
     it('should copy the tree of a pattern with its defaults and give the slots as node paths in the app', () => {
         // Act
-        const outcome = treeOf({ pattern: 'checkout' }, PATTERNS, '$.screens.pay');
+        const outcome = treeOf({ pattern: 'checkout' }, PATTERNS, '$.screens.pay', AS_GIVEN);
 
         // Assert
         expect(outcome).toEqual({
@@ -55,7 +59,7 @@ describe('treeOf', () => {
 
     it('should write a param value at every path of the param', () => {
         // Act
-        const outcome = treeOf({ pattern: 'checkout', params: { title: 'Pay now' } }, PATTERNS, '$.screens.pay');
+        const outcome = treeOf({ pattern: 'checkout', params: { title: 'Pay now' } }, PATTERNS, '$.screens.pay', AS_GIVEN);
 
         // Assert
         expect(outcome.kind === 'tree' && outcome.tree).toEqual({
@@ -67,7 +71,7 @@ describe('treeOf', () => {
 
     it('should refuse an unknown pattern with the nearest names', () => {
         // Act
-        const unknown = treeOf({ pattern: 'chekout' }, PATTERNS, '$.screens.pay');
+        const unknown = treeOf({ pattern: 'chekout' }, PATTERNS, '$.screens.pay', AS_GIVEN);
 
         // Assert
         expect(unknown).toEqual({ kind: 'unknown-pattern', pattern: 'chekout', nearest: ['checkout'] });
@@ -75,7 +79,7 @@ describe('treeOf', () => {
 
     it('should refuse an unknown param and a value of the wrong type, naming each param', () => {
         // Act
-        const outcome = treeOf({ pattern: 'checkout', params: { title: 3, colour: 'red' } }, PATTERNS, '$.screens.pay');
+        const outcome = treeOf({ pattern: 'checkout', params: { title: 3, colour: 'red' } }, PATTERNS, '$.screens.pay', AS_GIVEN);
 
         // Assert
         expect(outcome.kind).toBe('pattern-params');

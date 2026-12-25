@@ -72,6 +72,11 @@ export interface UiAppValidator {
     /** The contrast of each text token on its surface in each mode of a theme (the shipped modes and its own) */
     themeContrast(theme: UiPartBodies['themes']): readonly ContrastPair[];
     /**
+     * A pattern's tree as an app takes it (docs/design/theme-presentation.md): each look value moved into its node's
+     * `suggested`, chosen below the theme, except at the `fixed` paths
+     */
+    suggestThemed(tree: JsonObject, fixed: readonly string[]): JsonObject;
+    /**
      * The errors and warnings of one part on its own, by the reader of its kind: an app's blueprint and the errors of
      * the assembled app that the app itself holds, a theme's tokens and overlays, a module, a model, a dataset's shape and
      * records against its model, a component's tree, a pattern's shape. `parts` holds what the part names (an app's

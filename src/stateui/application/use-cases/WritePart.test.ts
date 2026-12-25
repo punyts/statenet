@@ -33,6 +33,7 @@ function fakeValidator(): UiAppValidator {
         assembleApp: () => ({}),
         validateLocale: () => [],
         themeContrast: () => [],
+        suggestThemed: (tree) => tree,
         checkProperty: () => ({ kind: 'unknown-component' }),
         validatePart: (kind: PartKind, _name: string, body: unknown) => (kind === 'themes' && 'bad' in ((body as UiPartBodies['themes']).tokens ?? {}) ? [BROKEN] : []),
         appFunctions: () => [],

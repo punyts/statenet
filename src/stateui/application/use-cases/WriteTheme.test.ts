@@ -29,6 +29,7 @@ function fakeValidator(): UiAppValidator {
         assembleApp: () => ({}),
         validateLocale: () => [],
         themeContrast: () => [{ mode: 'light', text: 'color.text.base', surface: 'color.surface.base', ratio: 21, passesAA: true }],
+        suggestThemed: (tree) => tree,
         checkProperty: () => ({ kind: 'unknown-component' }),
         validatePart: (_kind: PartKind) => [],
         appFunctions: () => [],
@@ -63,6 +64,32 @@ async function setUp() {
 }
 
 describe('WriteTheme', () => {
+    it('should write presentation defaults for every component, one component and the narrow width, and drop them again', async () => {
+        // Arrange
+        const { parts, writeTheme } = await setUp();
+        await writeTheme.execute({
+            theme: 'side',
+            facet: 'presentation',
+            operations: [
+                { op: 'set-default', property: 'variant', value: 'soft' },
+                { op: 'set-default', property: 'titlePosition', value: 'left', component: 'textField' },
+                { op: 'set-default', property: 'titlePosition', value: 'top', component: 'textField', narrow: true }
+            ]
+        });
+
+        // Act
+        const result = await writeTheme.execute({ theme: 'side', expectedRevision: 1, operations: [{ op: 'remove-default', property: 'variant' }] });
+
+        // Assert
+        expect(result).toMatchObject({ kind: 'written', revision: 2 });
+        expect((await parts.findByName('themes', 'side'))?.body).toEqual({
+            facet: 'presentation',
+            tokens: {},
+            components: { textField: { titlePosition: 'left' } },
+            narrow: { components: { textField: { titlePosition: 'top' } } }
+        });
+    });
+
     it('should warn and name the app when a token it uses is removed, and still write', async () => {
         // Arrange
         const { parts, writeTheme } = await setUp();

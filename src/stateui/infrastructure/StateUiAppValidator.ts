@@ -7,6 +7,7 @@ import {
     libraryFromCatalog,
     resolveNode,
     screenPath,
+    suggestThemed,
     themeTokenLookup,
     validateAppLocale,
     validateNode
@@ -196,6 +197,10 @@ export class StateUiAppValidator implements UiAppValidator {
 
     themeContrast(theme: UiPartBodies['themes']): readonly ContrastPair[] {
         return themeContrast(theme);
+    }
+
+    suggestThemed(tree: JsonObject, fixed: readonly string[]): JsonObject {
+        return suggestThemed(tree as unknown as Parameters<typeof suggestThemed>[0], this.library, fixed) as unknown as JsonObject;
     }
 
     localeOverlay(document: UiDocument, code: string): JsonObject | undefined {

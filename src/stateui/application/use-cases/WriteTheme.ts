@@ -33,7 +33,13 @@ export type ThemeOperation =
     | { readonly op: 'remove-overlay'; readonly overlay: string }
     /** Names the facet of a kind the theme applies under its own tokens */
     | { readonly op: 'set-facet'; readonly facet: FacetKind; readonly name: string }
-    | { readonly op: 'remove-facet'; readonly facet: FacetKind };
+    | { readonly op: 'remove-facet'; readonly facet: FacetKind }
+    /**
+     * A presentation default (docs/design/theme-presentation.md): a property of every component that declares it, or of one
+     * `component`; `narrow` for the default while the app is narrow
+     */
+    | { readonly op: 'set-default'; readonly property: string; readonly value: JsonValue; readonly component?: string; readonly narrow?: boolean }
+    | { readonly op: 'remove-default'; readonly property: string; readonly component?: string; readonly narrow?: boolean };
 
 /** What a theme write reports beside its revision */
 export interface ThemeReport {
@@ -277,6 +283,13 @@ export class WriteTheme {
                 const { [operation.facet]: _removed, ...rest } = facets;
                 const { facets: _old, ...others } = body;
                 return { body: Object.keys(rest).length > 0 ? { ...others, facets: rest } : others };
+            }
+            case 'set-default':
+            case 'remove-default': {
+                const path = [...(operation.narrow === true ? ['narrow'] : []), ...(operation.component === undefined ? ['shared'] : ['components', operation.component]), operation.property];
+                const result = operation.op === 'set-default' ? setCreatingParents(body, path, operation.value) : removePruning(body, path, 0);
+                if (!result.ok) return { kind: 'invalid-operation', index, error: result.error };
+                return { body: 'tree' in result ? result.tree : result.document };
             }
             case 'remove-overlay': {
                 const { [operation.overlay]: _removed, ...rest } = overlays;

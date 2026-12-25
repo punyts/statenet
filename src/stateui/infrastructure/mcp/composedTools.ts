@@ -18,6 +18,7 @@ const COMPOSED_WRITE = defineInput({
             description: { type: 'string', required: true, description: 'What the path is for, in a phrase' }
         }
     },
+    fixed: { type: 'json', description: 'The tree paths of look values (a variant, a title position) the component means as they are ("children.delete.variant"). Its other look values are suggestions an app\'s theme overrides. Kept when left out; [] removes them' },
     summary: { type: 'string', description: `For the component search: one line, at most ${MAX_SUMMARY_LENGTH} characters. Kept when left out; "" removes it` },
     category: { type: 'string', description: `For the component search: one of ${COMPONENT_CATEGORIES.join(', ')}. Kept when left out; "" removes it` },
     purposes: { type: 'json', description: 'For the component search: 3 to 8 one-line phrases of at most 60 characters, the needs it meets ("show a product price"). Kept when left out; [] removes them' },
@@ -39,12 +40,13 @@ export function createComposedTools(useCases: Pick<UiBuilderUseCases, 'writeComp
             run: async (args) => {
                 const parsed = COMPOSED_WRITE.parse(args);
                 if (!parsed.ok) return fail('invalid-argument', parsed.message, { argument: parsed.argument });
-                const { name, expectedRevision, tree, exposes, summary, category, purposes, rig, sockets, app } = parsed.value;
+                const { name, expectedRevision, tree, exposes, fixed, summary, category, purposes, rig, sockets, app } = parsed.value;
                 const result = await writeComposed.execute({
                     name,
                     ...(expectedRevision !== undefined && { expectedRevision }),
                     ...(tree !== undefined && { tree: tree as JsonObject }),
                     ...(exposes !== undefined && { exposes }),
+                    ...(fixed !== undefined && { fixed: fixed as readonly string[] }),
                     ...(summary !== undefined && { summary }),
                     ...(category !== undefined && { category }),
                     ...(purposes !== undefined && { purposes: purposes as readonly string[] }),
