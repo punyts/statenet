@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **The theme seed holds the theme org's presentation facets.** `seed/5` gains twelve presentation facets and their
+  pack, and the platform themes name theirs (stateui-mcp's `themes:build`).
 - **The theme tools write and list presentation defaults.** `ui_theme_write` takes `set-default` and
   `remove-default` (`property`, `value`, `component`, `narrow`); `ui_tokens_list` with `includeThemed` lists each
   themed property with its values, node-only values and components. Test:
