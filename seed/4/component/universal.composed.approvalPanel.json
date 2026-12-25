@@ -62,8 +62,7 @@
         "_label": "Comment",
         "_placeholder": "Add a comment for the requester",
         "rows": 3,
-        "maxLength": 500,
-        "<-value": "#approvalPanel.children.decision.record.note"
+        "maxLength": 500
       },
       "actions": {
         "component": "toolbar",
@@ -125,11 +124,16 @@
               "required": true,
               "rows": 3,
               "maxLength": 500,
-              "<-value": "#approvalPanel.children.decision.record.note"
+              "<-value": "#approvalPanel.children.comment.value"
             }
           },
           "on": {
             "submitted": [
+              {
+                "command": "set",
+                "target": "#approvalPanel.children.decision.record.note",
+                "from": "#approvalPanel.children.rejectDialog.body.children.note.value"
+              },
               {
                 "command": "request.reject",
                 "from": "#approvalPanel.children.decision.record"
@@ -183,7 +187,7 @@
     },
     {
       "path": "children.decision.record",
-      "description": "What approve and reject act on: { id, note }. Set id to the request's id, or link it with <-record to an object holding id (a pending request at $.runtime.requests.<id> holds one); both comment fields write note into it, and request.reject sends { id, note }"
+      "description": "What approve and reject act on: { id, note }. Set id to the request's id, or link it with <-record to an object holding id (a pending request at $.runtime.requests.<id> holds one); rejecting sets note in it from the reason (which starts as the comment), and request.reject sends { id, note }"
     },
     {
       "path": "children.facts.record",
@@ -218,6 +222,10 @@
       "description": "What rejecting does once the reason is written (the reason is required): by default request.reject with { id, note } from children.decision.record, then closing the dialog; keep the close command when replacing it"
     }
   ],
+  "fixed": [
+    "children.actions.children.reject.variant",
+    "children.rejectDialog.footer.children.cancel.variant"
+  ],
   "summary": "The side panel of a worklist item: the request, its amount, a comment, approve and reject, and the history",
   "category": "data",
   "purposes": [
@@ -227,7 +235,7 @@
     "see who has approved a request so far"
   ],
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:7e41e589334518dee408533d4b68b98b5b310310443817538eb40f6ecd51db63"
+    "version": "3.0.0",
+    "hash": "sha256:4bfab995a35a892cbb8dcc0c27acc69fc7906bcc26bfa1aa6febebf4e727d3c2"
   }
 }

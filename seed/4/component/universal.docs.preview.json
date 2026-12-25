@@ -31,10 +31,159 @@
           }
         }
       }
+    },
+    "report": {
+      "title": "A report as pages of letter paper: a cover, contents, chapters with figures, ref",
+      "root": {
+        "component": "document",
+        "@id": "doc",
+        "<-font": "#fontPick.value",
+        "<-fontSize": "#fontSizePick.value",
+        "<-margins": "#marginsPick.value",
+        "_title": "The title of the report",
+        "_exportName": "Report",
+        "toolbar": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "row",
+            "gap": "sm",
+            "align": "center",
+            "wrap": true
+          },
+          "children": {
+            "font": {
+              "component": "select",
+              "_label": "Typeface",
+              "options": {
+                "theme": {
+                  "_label": "Theme fonts"
+                },
+                "heading": {
+                  "_label": "Heading font"
+                },
+                "body": {
+                  "_label": "Body font"
+                },
+                "code": {
+                  "_label": "Mono"
+                }
+              },
+              "@id": "fontPick",
+              "value": "theme",
+              "suggested": {
+                "size": "sm"
+              }
+            },
+            "fontSize": {
+              "component": "select",
+              "_label": "Text size",
+              "options": {
+                "small": {
+                  "_label": "10 pt"
+                },
+                "medium": {
+                  "_label": "11 pt"
+                },
+                "large": {
+                  "_label": "12 pt"
+                }
+              },
+              "@id": "fontSizePick",
+              "value": "medium",
+              "suggested": {
+                "size": "sm"
+              }
+            },
+            "margins": {
+              "component": "select",
+              "_label": "Margins",
+              "options": {
+                "narrow": {
+                  "_label": "Narrow margins"
+                },
+                "normal": {
+                  "_label": "Normal margins"
+                },
+                "wide": {
+                  "_label": "Wide margins"
+                }
+              },
+              "@id": "marginsPick",
+              "value": "normal",
+              "suggested": {
+                "size": "sm"
+              }
+            },
+            "spacer": {
+              "component": "panel",
+              "placement": {
+                "grow": 1
+              }
+            },
+            "print": {
+              "component": "button",
+              "_title": "Print",
+              "icon": "printer",
+              "on": {
+                "press": {
+                  "command": "print",
+                  "target": "#doc"
+                }
+              },
+              "iconPosition": "only",
+              "suggested": {
+                "size": "sm"
+              }
+            },
+            "export": {
+              "component": "button",
+              "tone": "accent",
+              "_title": "Export to Word",
+              "icon": "download",
+              "<-busy": "#doc.exporting",
+              "on": {
+                "press": {
+                  "command": "export",
+                  "target": "#doc"
+                }
+              },
+              "iconPosition": "only",
+              "suggested": {
+                "size": "sm"
+              }
+            }
+          }
+        },
+        "children": {
+          "cover": {
+            "component": "universal.docs.titlePage",
+            "children": {
+              "title": {
+                "_text": "The title of the report"
+              }
+            }
+          },
+          "contents": {
+            "component": "universal.docs.contentsPage",
+            "children": {
+              "contents": {
+                "<-items": "#doc.outline"
+              }
+            }
+          },
+          "one": {
+            "component": "universal.docs.chapterPage"
+          },
+          "sources": {
+            "component": "universal.docs.referencesPage"
+          }
+        }
+      }
     }
   },
   "@version": {
-    "version": "4.0.0",
-    "hash": "sha256:77239e0b20bd0b0489d74afc171db620ccc535a11d044a9d45880617ca4ab866"
+    "version": "4.1.0",
+    "hash": "sha256:6415632807b98a51e2a4c35d44088283e25d80ee7cd8b8137dd5785a714c8ee9"
   }
 }

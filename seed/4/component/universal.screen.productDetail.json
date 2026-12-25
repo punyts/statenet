@@ -45,13 +45,13 @@
         "children": {
           "picture": {
             "component": "image",
-            "<-src": "$.data.products.0.image",
-            "<-_alt": "$.data.products.0.title",
+            "<-src": "$.data.products.p1.image",
+            "<-_alt": "$.data.products.p1.title",
             "ratio": "4:3"
           },
           "detail": {
             "component": "descriptionList",
-            "<-record": "$.data.products.0",
+            "<-record": "$.data.products.p1",
             "items": {
               "title": {
                 "_term": "Name",
@@ -94,7 +94,7 @@
     },
     "product": {
       "type": "path",
-      "default": "$.data.products.0",
+      "default": "$.data.products.p1",
       "paths": [
         "children.body.children.detail.<-record"
       ],
@@ -102,7 +102,7 @@
     },
     "picture": {
       "type": "path",
-      "default": "$.data.products.0.image",
+      "default": "$.data.products.p1.image",
       "paths": [
         "children.body.children.picture.<-src"
       ],
@@ -110,7 +110,7 @@
     },
     "pictureText": {
       "type": "path",
-      "default": "$.data.products.0.title",
+      "default": "$.data.products.p1.title",
       "paths": [
         "children.body.children.picture.<-_alt"
       ],
@@ -118,7 +118,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:4e1f0d9f09b8f0157c568fab8288bb2d3f32328fa7df5fc020c8e951ee2a4602"
+    "version": "2.1.0",
+    "hash": "sha256:38c4a254c31b041d03cbd70b0e4ae8ef831747808a56fc1ecb2d53132ad6e832"
   }
 }

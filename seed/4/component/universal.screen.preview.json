@@ -11,7 +11,19 @@
     ],
     "data": {
       "products": {
-        "dataset": "business.product.sampleProducts"
+        "dataset": "universal.screen.sampleProducts"
+      },
+      "bag": {
+        "dataset": "universal.screen.sampleBag"
+      },
+      "booking": {
+        "dataset": "universal.screen.sampleBooking"
+      },
+      "signIn": {
+        "dataset": "universal.screen.sampleSignIn"
+      },
+      "sales": {
+        "dataset": "universal.screen.sampleSales"
       },
       "rooms": {
         "dataset": "personal.home.sampleRooms"
@@ -39,6 +51,447 @@
   "screens": {
     "home": {
       "title": "Home",
+      "root": {
+        "component": "panel",
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Checkout"
+          },
+          "steps": {
+            "component": "stepper",
+            "active": "bag",
+            "steps": {
+              "bag": {
+                "_label": "Bag"
+              },
+              "details": {
+                "_label": "Details"
+              },
+              "payment": {
+                "_label": "Payment"
+              }
+            }
+          },
+          "pages": {
+            "component": "tabs",
+            "strip": "hidden",
+            "children": {
+              "bag": {
+                "component": "panel",
+                "placement": {
+                  "_tab": "Bag"
+                },
+                "children": {
+                  "header": {
+                    "component": "toolbar",
+                    "align": "end",
+                    "children": {
+                      "actions": {
+                        "component": "button",
+                        "_title": "Check out",
+                        "on": {
+                          "press": [
+                            {
+                              "command": "complete",
+                              "target": "#steps",
+                              "value": "bag"
+                            },
+                            {
+                              "command": "set",
+                              "target": "#steps.active",
+                              "value": "details"
+                            },
+                            {
+                              "command": "select",
+                              "target": "#pages",
+                              "value": "details"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "lines": {
+                    "component": "recordList",
+                    "<-records": "$.data.bag",
+                    "row": {
+                      "component": "text",
+                      "<-_text": "$row.title"
+                    }
+                  },
+                  "suggestions": {
+                    "component": "panel",
+                    "children": {
+                      "heading": {
+                        "component": "text",
+                        "textRole": "heading",
+                        "_text": "You may also like"
+                      },
+                      "products": {
+                        "component": "recordList",
+                        "<-records": "$.data.products",
+                        "row": {
+                          "component": "text",
+                          "<-_text": "$row.title"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "details": {
+                "component": "form",
+                "placement": {
+                  "_tab": "Details"
+                },
+                "children": {
+                  "name": {
+                    "component": "textField",
+                    "_label": "Full name",
+                    "required": true
+                  },
+                  "email": {
+                    "component": "textField",
+                    "_label": "Email address",
+                    "inputType": "email",
+                    "pattern": "email",
+                    "required": true
+                  },
+                  "address": {
+                    "component": "textareaField",
+                    "_label": "Delivery address",
+                    "required": true
+                  }
+                },
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "back": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Back",
+                      "on": {
+                        "press": [
+                          {
+                            "command": "set",
+                            "target": "#steps.active",
+                            "value": "bag"
+                          },
+                          {
+                            "command": "select",
+                            "target": "#pages",
+                            "value": "bag"
+                          }
+                        ]
+                      }
+                    },
+                    "next": {
+                      "component": "button",
+                      "_title": "Next",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
+                    }
+                  }
+                },
+                "on": {
+                  "submitted": [
+                    {
+                      "command": "complete",
+                      "target": "#steps",
+                      "value": "details"
+                    },
+                    {
+                      "command": "set",
+                      "target": "#steps.active",
+                      "value": "payment"
+                    },
+                    {
+                      "command": "select",
+                      "target": "#pages",
+                      "value": "payment"
+                    }
+                  ]
+                }
+              },
+              "payment": {
+                "component": "form",
+                "placement": {
+                  "_tab": "Payment"
+                },
+                "children": {
+                  "cardName": {
+                    "component": "textField",
+                    "_label": "Name on card",
+                    "required": true
+                  }
+                },
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "back": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Back",
+                      "on": {
+                        "press": [
+                          {
+                            "command": "set",
+                            "target": "#steps.active",
+                            "value": "details"
+                          },
+                          {
+                            "command": "select",
+                            "target": "#pages",
+                            "value": "details"
+                          }
+                        ]
+                      }
+                    },
+                    "place": {
+                      "component": "button",
+                      "_title": "Place order",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
+                    }
+                  }
+                },
+                "on": {
+                  "submitted": {
+                    "command": "complete",
+                    "target": "#steps",
+                    "value": "payment"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "booking": {
+      "title": "Book a stay: steps, room cards with a picture beside each, availability, a guest",
+      "root": {
+        "component": "panel",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Book a stay"
+          },
+          "body": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md"
+            },
+            "children": {
+              "steps": {
+                "component": "stepper",
+                "placement": {
+                  "span": 3
+                },
+                "steps": {
+                  "dates": {
+                    "_label": "Dates"
+                  },
+                  "room": {
+                    "_label": "Room"
+                  },
+                  "details": {
+                    "_label": "Details"
+                  },
+                  "confirm": {
+                    "_label": "Confirm"
+                  }
+                },
+                "active": "dates"
+              },
+              "rooms": {
+                "component": "panel",
+                "placement": {
+                  "span": 3
+                },
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Rooms"
+                  },
+                  "grid": {
+                    "component": "recordGrid",
+                    "<-records": "$.data.rooms",
+                    "columns": 1,
+                    "row": {
+                      "component": "card",
+                      "orientation": "horizontal",
+                      "<-_title": "$row.title",
+                      "media": {
+                        "component": "image",
+                        "<-src": "$row.image",
+                        "<-_alt": "$row.title",
+                        "ratio": "4:3"
+                      },
+                      "children": {
+                        "price": {
+                          "component": "descriptionList",
+                          "<-record": "$row",
+                          "items": {
+                            "price": {
+                              "_term": "Per night",
+                              "field": "price",
+                              "format": "currency",
+                              "currency": "USD"
+                            }
+                          }
+                        },
+                        "description": {
+                          "component": "text",
+                          "<-_text": "$row.description"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "availability": {
+                "component": "card",
+                "placement": {
+                  "span": 2
+                },
+                "_title": "Availability",
+                "children": {
+                  "calendar": {
+                    "component": "calendar",
+                    "<-records": "$.data.availability"
+                  }
+                }
+              },
+              "details": {
+                "component": "form",
+                "children": {
+                  "dates": {
+                    "component": "dateRangeField",
+                    "_label": "Dates",
+                    "required": true,
+                    "<-value": "$.data.booking.current.dates"
+                  },
+                  "name": {
+                    "component": "textField",
+                    "_label": "Full name",
+                    "required": true
+                  },
+                  "email": {
+                    "component": "textField",
+                    "_label": "Email address",
+                    "inputType": "email",
+                    "pattern": "email",
+                    "required": true
+                  },
+                  "phone": {
+                    "component": "textField",
+                    "_label": "Phone number",
+                    "inputType": "tel",
+                    "pattern": "tel",
+                    "required": true
+                  },
+                  "guests": {
+                    "component": "numberField",
+                    "_label": "Guests",
+                    "min": 1,
+                    "required": true,
+                    "<-value": "$.data.booking.current.guests"
+                  }
+                },
+                "actions": {
+                  "component": "button",
+                  "_title": "Book",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              },
+              "summary": {
+                "component": "card",
+                "placement": {
+                  "span": 3
+                },
+                "_title": "Your booking",
+                "children": {
+                  "stay": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.booking.current.dates",
+                    "items": {
+                      "start": {
+                        "_term": "Check in",
+                        "field": "start"
+                      },
+                      "end": {
+                        "_term": "Check out",
+                        "field": "end"
+                      }
+                    }
+                  },
+                  "guestCount": {
+                    "component": "stat",
+                    "_label": "Guests",
+                    "format": "number",
+                    "<-value": "$.data.booking.current.guests"
+                  },
+                  "total": {
+                    "component": "stat",
+                    "_label": "Total",
+                    "format": "currency",
+                    "currency": "USD",
+                    "value": 0
+                  },
+                  "booked": {
+                    "component": "panel",
+                    "children": {
+                      "heading": {
+                        "component": "text",
+                        "textRole": "heading",
+                        "_text": "Booked stays"
+                      },
+                      "list": {
+                        "component": "recordList",
+                        "<-records": "$.data.bookings",
+                        "row": {
+                          "component": "text",
+                          "<-_text": "$row.title"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "bottom-tabs": {
+      "title": "A phone-first app: a short header, the content and a bar of tabs pinned to the b",
       "root": {
         "component": "panel",
         "padding": "none",
@@ -366,6 +819,91 @@
                     "component": "text",
                     "textRole": "heading",
                     "_text": "Log"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "dashboard": {
+      "title": "Three headline figures in cards above a chart of a dataset over time; the grid s",
+      "root": {
+        "component": "panel",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Overview"
+          },
+          "body": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md"
+            },
+            "children": {
+              "first": {
+                "component": "card",
+                "_title": "Revenue",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "This month",
+                    "format": "number",
+                    "value": 0
+                  }
+                }
+              },
+              "second": {
+                "component": "card",
+                "_title": "Orders",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "This month",
+                    "format": "number",
+                    "value": 0
+                  }
+                }
+              },
+              "third": {
+                "component": "card",
+                "_title": "Customers",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Active",
+                    "format": "number",
+                    "value": 0
+                  }
+                }
+              },
+              "trend": {
+                "component": "card",
+                "placement": {
+                  "span": 3
+                },
+                "children": {
+                  "chart": {
+                    "component": "chart",
+                    "type": "line",
+                    "_title": "Amount by month",
+                    "x": "month",
+                    "series": {
+                      "amount": {
+                        "field": "amount",
+                        "_label": "Amount"
+                      }
+                    },
+                    "<-records": "$.data.sales"
                   }
                 }
               }
@@ -916,6 +1454,70 @@
                         }
                       ]
                     }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "product-detail": {
+      "title": "The picture, name, price and description of one product, with a button to add it",
+      "root": {
+        "component": "panel",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "header": {
+            "component": "toolbar",
+            "align": "between",
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Product"
+              },
+              "actions": {
+                "component": "button",
+                "_title": "Add to bag"
+              }
+            }
+          },
+          "body": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "md"
+            },
+            "children": {
+              "picture": {
+                "component": "image",
+                "<-src": "$.data.products.p1.image",
+                "<-_alt": "$.data.products.p1.title",
+                "ratio": "4:3"
+              },
+              "detail": {
+                "component": "descriptionList",
+                "<-record": "$.data.products.p1",
+                "items": {
+                  "title": {
+                    "_term": "Name",
+                    "field": "title"
+                  },
+                  "price": {
+                    "_term": "Price",
+                    "field": "price",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "description": {
+                    "_term": "Description",
+                    "field": "description"
                   }
                 }
               }
@@ -1812,6 +2414,62 @@
         }
       }
     },
+    "sign-in-form": {
+      "title": "A sign-in form with an email address, a password and a sign-in button, in a box ",
+      "root": {
+        "component": "panel",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "lg"
+        },
+        "children": {
+          "box": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "col": 2
+            },
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Sign in"
+              },
+              "form": {
+                "component": "form",
+                "children": {
+                  "email": {
+                    "component": "textField",
+                    "_label": "Email address",
+                    "inputType": "email",
+                    "pattern": "email",
+                    "required": true,
+                    "<-value": "$.data.signIn.current.email"
+                  },
+                  "password": {
+                    "component": "textField",
+                    "_label": "Password",
+                    "inputType": "password",
+                    "required": true
+                  }
+                },
+                "actions": {
+                  "component": "button",
+                  "_title": "Sign in",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "split-hero": {
       "title": "A picture on one half, a big headline, a line of text and the content on the oth",
       "root": {
@@ -2078,7 +2736,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:90831c4be49c49e1c1ec9117b987733089718070c84307989ff461be5a0d57a3"
+    "version": "3.0.0",
+    "hash": "sha256:3d538e5add36089f6f57232a2c8638c976107917de2ef412f244d57415dd6bf4"
   }
 }

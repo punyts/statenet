@@ -14,6 +14,9 @@
   "tree": {
     "component": "document",
     "@id": "doc",
+    "<-font": "#fontPick.value",
+    "<-fontSize": "#fontSizePick.value",
+    "<-margins": "#marginsPick.value",
     "_title": "The title of the report",
     "_exportName": "Report",
     "toolbar": {
@@ -44,7 +47,8 @@
               "_label": "Mono"
             }
           },
-          "<-value": "#doc.font"
+          "@id": "fontPick",
+          "value": "theme"
         },
         "fontSize": {
           "component": "select",
@@ -61,7 +65,8 @@
               "_label": "12 pt"
             }
           },
-          "<-value": "#doc.fontSize"
+          "@id": "fontSizePick",
+          "value": "medium"
         },
         "margins": {
           "component": "select",
@@ -78,7 +83,8 @@
               "_label": "Wide margins"
             }
           },
-          "<-value": "#doc.margins"
+          "@id": "marginsPick",
+          "value": "normal"
         },
         "spacer": {
           "component": "panel",
@@ -159,7 +165,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:75ebd9a5f6d6bb051e5a2ab7f05bd070df693d0ce82dec1aa80aee061b5af7c0"
+    "version": "3.0.0",
+    "hash": "sha256:590000d7a87facd7a5b173039a800226960ba83e70ca49e2762a6c680859279c"
   }
 }
