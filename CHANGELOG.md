@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **The theme org's presentations and palettes as tried on new apps.** The editorial, nativeForm, stage and Cupertino presentations underline their fields instead of hiding them; no presentation sets a shared elevation (editorial and minimal set flat cards), so classic, editorial, minimal, playful and stage are 2.0.0. The shadcn, zinc, Fluent and Cupertino palettes give their neutral tone a `base` apart from its `soft`, so a soft neutral chip shows its text. The guide's presentation text names `underline` and says elevation is set per component. Tests: stateui-mcp `test/themes.test.ts`, `test/showcase.test.ts`.
 - **`@punyts/statenet/stateui` exports `partContent` and `partHash`.** So a migration hashes a rewritten release as
   the tools do, without importing stateui-app. Test: `stateui-pg/src/migrations/propertyRenames.test.ts`.
 - **`ui_tree` shows what the theme gives each node.** `themed: true` (not with `rendered`) puts each node's unset look
