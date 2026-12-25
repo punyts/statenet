@@ -2,8 +2,12 @@
 
 ## Unreleased
 
+- **A translation change refused part way answers how far it got.** Fix: `POST views/locale` writes one tree at a time;
+  a refusal after the first was saved left the page at a revision the app had moved past. It now answers the revision
+  reached and the trees saved (`appRevision`, `saved`). `textBlock` and `SCRIPT_TEXTS`, which no page used since the
+  editor's scripts went, are removed. Breaking. Test: `npm test` (src/edge).
 - **Working values in `ui_logic_write`.** A unit `work.<name>` sets a working value of the logic and the value it
-  starts with (`$.work.<name>`); the host syncs `$.work` with the instance, and the logic guide says `$.data`
+  starts with (`$.work.<name>`); `$.work` never syncs (each side keeps its own), and the logic guide says `$.data`
   holds only data. Test: the logic tools' tests.
 - **The editor's inputs are its data.** Breaking. `EDITOR_INPUTS` names only facts: `noNotice`, `notBlank` and
   `noPersonas` are gone (the editor's rules set them from the notice and the personas), and `EDITOR_MODELS` lists

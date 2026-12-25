@@ -3181,16 +3181,3 @@ export function fill(text: string, values: Record<string, string | number> = {})
     return text.replace(/\{(\w+)\}/g, (mark, name: string) => (values[name] === undefined ? mark : String(values[name])));
 }
 
-/**
- * The texts a page's scripts read, as a JSON script block (`#magnetic-text`), never run. `<` is escaped so no text can
- * close the block. `{brand}` is the service's name (a setting), filled here
- */
-export function textBlock(language: Language, brand: string): string {
-    const texts = Object.fromEntries(Object.entries(ALL[language]).map(([key, text]) => [key, text.replaceAll('{brand}', brand)]));
-    return `<script type="application/json" id="magnetic-text">${JSON.stringify(texts).replace(/</g, '\\u003c')}</script>`;
-}
-
-/** What a page's script starts with to read the texts: `T` holds them, `fill` fills their marks */
-export const SCRIPT_TEXTS = String.raw`const T = JSON.parse(document.getElementById('magnetic-text').textContent);
-function fill(text, values) { return text.replace(/\{(\w+)\}/g, (mark, name) => (values && values[name] !== undefined ? String(values[name]) : mark)); }
-`;

@@ -141,7 +141,8 @@ class Refused extends Error {
  * - `GET locale`: the app's texts, each with its translations by language and the components' own, the count of linked
  *   texts, and the translations whose text is gone (`localeInfo`). `POST locale` (at the app's revision, answering
  *   `appRevision`): translations set or removed, a language removed, the translations whose text is gone
- *   removed, or the app's default language set (`changeLocale`).
+ *   removed, or the app's default language set (`changeLocale`); refused after some trees were saved, it answers the
+ *   revision they reached and the trees saved (`appRevision`, `saved`).
  * - `GET kept?view=statenet` and `POST kept`: where the person left the view of this app (`EditorViews`).
  * - `GET code`: the parts the Code pane lists; `GET code?kind=&name=`: one part's JSON, revision and Expanded;
  *   `POST code`: a part written as edited, through the tool that writes it (docs/design/magnetic-code-mode.md).
@@ -740,6 +741,15 @@ export function viewRoutes(context: ViewRouteContext) {
         return at;
     }
 
+    /**
+     * A refusal of a write that came after others of the same change were saved: it answers the revision those reached
+     * (`appRevision`) and the trees saved (`saved`), so the page goes on from there rather than from the one it sent
+     */
+    function partSaved(error: unknown, revision: number, at: number, saved: readonly string[]): unknown {
+        if (!(error instanceof Refused) || at === revision) return error;
+        return new Refused(error.status, error.message, error.errors, { ...error.why, appRevision: at, saved: [...new Set(saved)] });
+    }
+
     /** The warnings of a translation write the view shows: what is left untranslated it counts itself */
     function shownWarnings(written: JsonRecord): unknown[] {
         const warnings = Array.isArray(written['warnings']) ? written['warnings'] : [];
@@ -772,7 +782,15 @@ export function viewRoutes(context: ViewRouteContext) {
                 groups.set(key, group);
             }
             let at = revision;
-            for (const group of groups.values()) at = await removeChained(place, at, group.tree, group.language, group.paths);
+            const saved: string[] = [];
+            try {
+                for (const group of groups.values()) {
+                    at = await removeChained(place, at, group.tree, group.language, group.paths);
+                    saved.push(group.tree);
+                }
+            } catch (error) {
+                throw partSaved(error, revision, at, saved);
+            }
             return { appRevision: at, removed: stale.length };
         }
         if (body['default'] !== undefined) {
@@ -792,9 +810,15 @@ export function viewRoutes(context: ViewRouteContext) {
             const trees = overlaysIn(appBody, language);
             if (trees.length === 0) throw new Refused(404, 'The app has no translations in that language.');
             let at = revision;
-            for (const { tree, overlay } of trees) {
-                const paths = overlayPaths(overlay, ['root']);
-                if (paths.length > 0) at = await removeChained(place, at, tree, language, paths);
+            const saved: string[] = [];
+            try {
+                for (const { tree, overlay } of trees) {
+                    const paths = overlayPaths(overlay, ['root']);
+                    if (paths.length > 0) at = await removeChained(place, at, tree, language, paths);
+                    saved.push(tree);
+                }
+            } catch (error) {
+                throw partSaved(error, revision, at, saved);
             }
             return { appRevision: at };
         }
@@ -814,10 +838,16 @@ export function viewRoutes(context: ViewRouteContext) {
         }
         let at = revision;
         const warnings: unknown[] = [];
-        for (const [tree, operations] of trees) {
-            const written = await call(place.services, 'ui_locale_write', { app: app.name, screen: tree, language, expectedRevision: at, operations });
-            at = written['revision'] as number;
-            warnings.push(...shownWarnings(written));
+        const saved: string[] = [];
+        try {
+            for (const [tree, operations] of trees) {
+                const written = await call(place.services, 'ui_locale_write', { app: app.name, screen: tree, language, expectedRevision: at, operations });
+                at = written['revision'] as number;
+                warnings.push(...shownWarnings(written));
+                saved.push(tree);
+            }
+        } catch (error) {
+            throw partSaved(error, revision, at, saved);
         }
         return { appRevision: at, warnings: warnings as JsonRecord[] };
     }
