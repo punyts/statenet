@@ -387,8 +387,9 @@ function syncedData(document: JsonRecord, data: unknown): JsonRecord {
 function toSyncedChange(path: string, op: ChangeOp, value: Json | undefined, instance: boolean): { path: string; op: ChangeOp; value?: Json } | undefined {
     const segments = path.split('.');
     const branch = segments[1];
-    // `raised`: the events the nodes raised (`@punyts/stateui-app`'s dom/on/raised.ts), which server logic triggers on
-    const branches = instance ? ['data', 'app', 'screens', 'route', 'theme', 'raised'] : ['data', 'app', 'raised'];
+    // `raised`: the events the nodes raised (`@punyts/stateui-app`'s dom/on/raised.ts), which server logic triggers on;
+    // `work`: the logic's working values, which server logic reads too
+    const branches = instance ? ['data', 'app', 'screens', 'route', 'theme', 'raised', 'work'] : ['data', 'app', 'raised', 'work'];
     if (segments[0] !== '$' || branch === undefined || !branches.includes(branch) || !segments.every((segment) => SEGMENT.test(segment))) return undefined;
     if (branch === 'theme') {
         // Only the active names, one string per kind (and theme), as the instance keeps them

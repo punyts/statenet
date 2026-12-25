@@ -19,11 +19,12 @@ export const EDITOR_APP = 'magnetic-editor';
  */
 export const EDITOR_KEYS = { stage: 'stage', propertyFields: 'propertyFields' } as const;
 
-/** The namespaces of the editor's data, a record each at `$.data.<namespace>` with a model of its own (magnetic's `RECORDS`) */
-const NAMESPACES = [
-    'app', 'chat', 'inspector', 'sharing', 'appearance', 'mounting', 'feedback', 'sheets', 'talk', 'choices', 'place', 'canvas', 'code', 'rail', 'screensPanel',
-    'connectionsPanel', 'blocks', 'writes', 'inspect', 'sharedPanel', 'themesPanel'
-] as const;
+/**
+ * The namespaces of the editor's data, a record each at `$.data.<namespace>` with a model of its own: only the facts the
+ * page writes (magnetic's `EDITOR_DATA`). The editor's settings are its nodes' own and its logic's working values are
+ * `$.work`
+ */
+const NAMESPACES = ['app', 'chat', 'sharing', 'appearance', 'themesPanel'] as const;
 
 /** The model of a namespace of the editor's data */
 const modelOf = (namespace: string): string => `magnetic-editor-${namespace.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;
@@ -37,14 +38,11 @@ export const EDITOR_INPUTS = {
     pageLanguage: '$.data.app.pageLanguage',
     editorId: '$.data.app.editorId',
     notice: '$.data.app.notice',
-    noNotice: '$.data.app.noNotice',
     blank: '$.data.app.blank',
-    notBlank: '$.data.app.notBlank',
     themesApp: '$.data.themesPanel.themesApp',
     teamDefaults: '$.data.sharing.teamDefaults',
     models: '$.data.chat.models',
-    personas: '$.data.appearance.personas',
-    noPersonas: '$.data.appearance.noPersonas'
+    personas: '$.data.appearance.personas'
 } as const;
 
 /** The zoom chords the page takes from the live app (`data-host-keys`), which the editor's logic hears as its keys */

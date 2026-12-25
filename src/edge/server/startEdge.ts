@@ -2327,14 +2327,11 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             [EDITOR_INPUTS.pageLanguage]: look.language,
             [EDITOR_INPUTS.editorId]: editor.id ?? '',
             [EDITOR_INPUTS.notice]: fallback ? fill(t['editor.fallback'], { brand }) : '',
-            [EDITOR_INPUTS.noNotice]: !fallback,
             [EDITOR_INPUTS.blank]: blank,
-            [EDITOR_INPUTS.notBlank]: !blank,
             [EDITOR_INPUTS.themesApp]: app.id,
             [EDITOR_INPUTS.teamDefaults]: defaults,
             [EDITOR_INPUTS.models]: Object.fromEntries(models.map((id) => [id, { _label: agent.models.find((model) => model.id === id)?.label ?? id }])),
-            [EDITOR_INPUTS.personas]: Object.fromEntries([['-', { _label: t['prefs.basePersona'] }], ...personas.map((name) => [name, { _label: name }])]),
-            [EDITOR_INPUTS.noPersonas]: personas.length === 0
+            [EDITOR_INPUTS.personas]: Object.fromEntries([['-', { _label: t['prefs.basePersona'] }], ...personas.map((name) => [name, { _label: name }])])
         };
         const pages = Object.fromEntries([...EDITOR_PAGES].map(([url, contract]) => [contract.name, { url, title: t[PAGE_TITLES[contract.name] ?? 'editor.title'] }]));
         return appPage({ ...page, app: { document: editor.document, icons: editor.icons }, data, pages });

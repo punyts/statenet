@@ -15,8 +15,8 @@ import type { MissingPart } from '../partAppCheck.js';
 import type { UiAppValidator } from '../ports/UiAppValidator.js';
 import type { AppWarning, WritePart } from './WritePart.js';
 
-/** The groups of a logic document that hold units by name */
-export const LOGIC_GROUPS = ['machines', 'rules', 'tables', 'computes', 'effects'] as const;
+/** The groups of a logic document that hold units by name, and `work`, its working values by name with their starting values */
+export const LOGIC_GROUPS = ['work', 'machines', 'rules', 'tables', 'computes', 'effects'] as const;
 export type LogicGroup = (typeof LOGIC_GROUPS)[number];
 
 /** A unit of a group set (added or replaced whole) or removed */
@@ -97,7 +97,8 @@ function applyOperations(logic: JsonObject, operations: readonly LogicOperation[
 
 /** The places of the units the write leaves set (whose last operation is a set), in the order they were first written */
 function writtenUnits(order: readonly LogicUnitPlace[], operations: readonly LogicOperation[]): WrittenUnit[] {
-    const kinds: Record<LogicGroup, LogicUnitPlace['kind']> = { machines: 'machine', rules: 'rule', tables: 'table', computes: 'compute', effects: 'effect' };
+    // A working value is no unit: it has no place in the run order
+    const kinds: Partial<Record<LogicGroup, LogicUnitPlace['kind']>> = { machines: 'machine', rules: 'rule', tables: 'table', computes: 'compute', effects: 'effect' };
     const last = new Map<string, LogicOperation>();
     for (const operation of operations) last.set(`${operation.group}.${operation.name}`, operation);
     const units: WrittenUnit[] = [];

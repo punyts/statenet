@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Working values in `ui_logic_write`.** A unit `work.<name>` sets a working value of the logic and the value it
+  starts with (`$.work.<name>`); the host syncs `$.work` with the instance, and the logic guide says `$.data`
+  holds only data. Test: the logic tools' tests.
+- **The editor's inputs are its data.** Breaking. `EDITOR_INPUTS` names only facts: `noNotice`, `notBlank` and
+  `noPersonas` are gone (the editor's rules set them from the notice and the personas), and `EDITOR_MODELS` lists
+  the editor's five remaining models. Tests: statenet-server's `agentRoutes`, `inspectRoutes`, `statenet`.
 - **The editor's shell removed.** Breaking. `/edit/<id>` and `/apps/<id>` are `appPage` pages: the editor
   document (the person's own, else Magnetic's with a notice) or the product's `magnetic-run` page, with the app beside
   it. `AppPageOptions` gains `live` (the app's id, namespace, run, stream paths, grant, 3D chunk, language and the

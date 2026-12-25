@@ -6,12 +6,12 @@ import type { JsonObject } from '../../domain/JsonValue.js';
 import { WRITES, defineInput, fail, succeed, withGuides } from './toolKit.js';
 import type { ParsedArguments, ToolOutcome, UiToolDefinition } from './toolKit.js';
 
-const UNIT = /^(machines|rules|tables|computes|effects)\.([A-Za-z_][A-Za-z0-9_-]*)$/;
+const UNIT = /^(work|machines|rules|tables|computes|effects)\.([A-Za-z_][A-Za-z0-9_-]*)$/;
 
 const LOGIC_ITEMS = {
     op: { type: 'string', required: true, enum: ['set', 'remove'], description: 'set adds a unit or replaces it whole; remove takes it out' },
-    unit: { type: 'string', required: true, description: 'The unit: "machines.<name>", "rules.<name>", "tables.<name>", "computes.<name>" or "effects.<name>"' },
-    value: { type: 'json', description: 'set only: the whole machine, rule, table, compute unit or effect' }
+    unit: { type: 'string', required: true, description: 'The unit: "machines.<name>", "rules.<name>", "tables.<name>", "computes.<name>" or "effects.<name>", or "work.<name>", a working value ($.work.<name>: what the logic keeps while it works, neither data nor a setting)' },
+    value: { type: 'json', description: 'set only: the whole machine, rule, table, compute unit or effect, or the value a working value starts with' }
 } as const;
 
 const LOGIC_WRITE = defineInput({
@@ -37,7 +37,7 @@ type LogicItem = ParsedArguments<typeof LOGIC_ITEMS>;
 function toOperation(item: LogicItem, index: number): LogicOperation | ToolOutcome {
     const match = UNIT.exec(item.unit);
     if (match === null) {
-        return fail('invalid-argument', `operations[${index}].unit must be "machines.<name>", "rules.<name>", "tables.<name>", "computes.<name>" or "effects.<name>"; got "${item.unit}"`, {
+        return fail('invalid-argument', `operations[${index}].unit must be "machines.<name>", "rules.<name>", "tables.<name>", "computes.<name>", "effects.<name>" or "work.<name>"; got "${item.unit}"`, {
             argument: `operations[${index}].unit`,
             allowed: LOGIC_GROUPS
         });
@@ -53,7 +53,7 @@ function toOperation(item: LogicItem, index: number): LogicOperation | ToolOutco
 }
 
 const DESCRIPTION = [
-    'Build time: write machines, rules, tables, computes and effects by name, set whole or removed, in an app\'s own logic (app) or a logic module (module).',
+    'Build time: write machines, rules, tables, computes and effects by name, set whole or removed, in an app\'s own logic (app) or a logic module (module); work.<name> sets a working value and the value it starts with.',
     'Triggers: "when" is a state path ("$.data.bag.{id}.qty"; * and {name} match one segment) or the "result" of a save-data or delete-data command, narrowed by "is", "was" (the value the change replaced, $previous) and "if" (an expression).',
     'Commands ("do"): set, merge, copy, toggle, increment, reset, save-data, delete-data, pull-data, query, notify, navigate, reject; a rule whose only command is reject is a guard.',
     'Machines: { state, initial, transitions: [{ from?, when, do?, to? }] }. Tables: { inputs, outputs, rows } write values only: an input is a path, or { path | value, values | breaks }; a row gives conditions for those inputs and values for the outputs, the first matching row wins, and every combination needs a row (a last row with no conditions is the default). rows: { from } takes the rows from a data map.',
