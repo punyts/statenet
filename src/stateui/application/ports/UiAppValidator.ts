@@ -33,6 +33,16 @@ export type AppFunction =
     | { readonly path: string; readonly missing: true };
 
 /** Checks documents against the component library. Errors and warnings share one list; see `isValid` */
+/** A themed property a node leaves unset: the value it shows and where that comes from (ancestor, narrow, theme, suggested, default) */
+export interface ThemedValue {
+    readonly name: string;
+    readonly value: JsonValue | undefined;
+    readonly from: string;
+}
+
+/** The themed values of a resolved node, given the resolved nodes above it, nearest first */
+export type ThemedReader = (node: JsonObject, ancestors: readonly JsonObject[]) => readonly ThemedValue[];
+
 export interface UiAppValidator {
     /**
      * The node at a document path merged with its component defaults, or `undefined` when there is none.
@@ -44,6 +54,11 @@ export interface UiAppValidator {
      * `locales[code]`, as a sparse tree that mirrors `app`. `undefined` when the language has no overlay at all
      */
     localeOverlay(document: UiDocument, code: string): JsonObject | undefined;
+    /**
+     * Reads the themed values of the nodes of an assembled app (docs/design/theme-presentation.md) under its theme
+     * `theme` (the instance's choice; the document's own or first theme when it names none), at full width
+     */
+    themedReader(document: UiDocument, theme?: string): ThemedReader;
     /**
      * Checks `value` against the shape of `property` on `component` (a root component name). Errors carry state
      * paths below `nodeStatePath`, the state path of the node. An icon name is checked against the icon set, after the

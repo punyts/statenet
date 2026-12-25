@@ -38,7 +38,7 @@ const TOKENS_LIST = defineInput({
     group: { type: 'string', description: 'Only tokens of this top-level group, such as "color", "space", "radius" or "motion"; an unknown group answers with the groups that exist' },
     query: { type: 'string', description: 'Words that must each appear in the token path or description' },
     includeOverlays: { type: 'boolean', description: 'true: also list the shipped theme overlays by kind with the token groups each kind may touch' },
-    includeThemed: { type: 'boolean', description: 'true: also list the properties a theme sets with ui_theme_write set-default (themed): each with the values a theme may give, the values only a node may choose (nodeOnly), its components, and shared when one default reaches every component that has it' }
+    includeThemed: { type: 'boolean', description: 'true: also list the properties a theme sets with ui_theme_write set-default (themed): each with the values a theme may give, the values only a node may choose (nodeOnly), and its components; one default without a component reaches every component that has the property' }
 });
 
 /** The catalog tools: discover the components, assets and theme tokens an application can use */

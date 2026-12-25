@@ -4,11 +4,13 @@
     "kind": "themes",
     "createdAt": "2026-11-06T00:00:00.000Z"
   },
-  "summary": "Classic: outlined fields with titles above, striped and divided tables and lists, solid-edged chips and numbered steps, for business, finance and government apps",
+  "summary": "Classic: outlined fields with titles above and starred required ones, actions at the end, striped and divided tables and lists, solid-edged chips and numbered steps and events, for business, finance and government apps",
   "tokens": {},
   "shared": {
     "corners": "rounded",
-    "elevation": "raised"
+    "elevation": "raised",
+    "requiredMark": "asterisk",
+    "actionAlign": "end"
   },
   "components": {
     "form": {
@@ -82,7 +84,8 @@
       "variant": "outline"
     },
     "table": {
-      "striped": true
+      "striped": true,
+      "headerStyle": "sunken"
     },
     "list": {
       "divided": true
@@ -94,12 +97,31 @@
       "edge": "solid"
     },
     "stepper": {
+      "markers": "numbers",
+      "labelPlacement": "below"
+    },
+    "timeline": {
       "markers": "numbers"
+    },
+    "card": {
+      "dividers": true
+    },
+    "modal": {
+      "divided": true
+    },
+    "heading": {
+      "numberStyle": "muted"
+    },
+    "descriptionList": {
+      "divided": true
+    },
+    "board": {
+      "columnStyle": "outline"
     }
   },
   "facet": "presentation",
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:30b489cb57dbb28094fb2fa150dc89197fe64415824259285935c055127e8c9c"
+    "version": "1.2.0",
+    "hash": "sha256:c14581194ca0e3eac201e6e5f4852732509c29171c86edc4834810ce75ca3785"
   }
 }

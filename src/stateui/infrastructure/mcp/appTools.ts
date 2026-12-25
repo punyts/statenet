@@ -29,6 +29,11 @@ const TREE = defineInput({
     path: { type: 'string', description: 'The node to start at, such as "$.app.children.main" or "$.screens.home.children.form"; without it the app root' },
     depth: { type: 'integer', minimum: 0, description: 'How many levels to show below path; deeper nodes are counted on the line of their ancestor' },
     paths: { type: 'boolean', description: 'false: leave the state path off each line, for a shorter tree. Default true' },
+    themed: {
+        type: 'boolean',
+        description:
+            'true: end each node\'s line with the themed values it leaves unset, what it shows and where that comes from: ancestor, theme, suggested (a library part) or default. With the structure only'
+    },
     rendered: {
         type: 'boolean',
         description:
@@ -85,18 +90,18 @@ export function createAppTools(
         {
             name: 'ui_tree',
             description:
-                'Run time: show the instance of an app as a nested list, one line per node, two spaces per level: the app node, then each screen under its name, each node with its path ($.screens.home.children.form); screen draws only that screen. Default: key (component) and path per node, bullets alternating - and *; [slot] marks a node held by a slot property (a footer, a row template), and a row template draws once per record. content: true shows what the user sees instead: component, key, text, links, hidden or closed marks and record counts (no data values). logic: true adds the logic after the tree: each machine with its current state in the instance, then the rules, guards and tables, the units of a logic module named with the module as prefix (cart:totals). rendered: true lists what the headless page draws, with the paths ui_interact and ui_screenshot need: each row and card (...board.cols.k_open.body.main.slots.0) and each interactive drawing shape (...rows.<recordKey> for a drawRepeat copy); a node with no box is (hidden), its subtree counted. path starts at a node, depth limits the levels, paths: false leaves the paths off. Capped at 400 lines. Returns { app, revision, text, lineCount, cutLines, nodeCount?, screens? }.',
+                'Run time: show the instance of an app as a nested list, one line per node, two spaces per level: the app node, then each screen under its name, each node with its path ($.screens.home.children.form); screen draws only that screen. Default: key (component) and path per node, bullets alternating - and *; [slot] marks a node held by a slot property (a footer, a row template), and a row template draws once per record. content: true shows what the user sees instead: component, key, text, links, hidden or closed marks and record counts (no data values). logic: true adds the logic after the tree: each machine with its current state in the instance, then the rules, guards and tables, the units of a logic module named with the module as prefix (cart:totals). rendered: true lists what the headless page draws, with the paths ui_interact and ui_screenshot need: each row and card (...board.cols.k_open.body.main.slots.0) and each interactive drawing shape (...rows.<recordKey> for a drawRepeat copy); a node with no box is (hidden), its subtree counted. path starts at a node, depth limits the levels, paths: false leaves the paths off. themed: true shows the values the theme chooses for each node: [titlePosition="left" theme]. Capped at 400 lines. Returns { app, revision, text, lineCount, cutLines, nodeCount?, screens? }.',
             inputSchema: TREE.schema,
             annotations: READ_ONLY,
             run: async (args) => {
                 const parsed = TREE.parse(args);
                 if (!parsed.ok) return invalidArgument(parsed);
-                const { screen, content, logic, path, depth, paths, rendered } = parsed.value;
+                const { screen, content, logic, path, depth, paths, rendered, themed } = parsed.value;
                 const target = await resolve(parsed.value);
                 if (!isRunTarget(target)) return target;
                 if (screen !== undefined && !target.screens.includes(screen)) return unknownScreen(screen, target.screens);
                 if (rendered === true) {
-                    if (content === true || logic === true) return fail('invalid-argument', 'rendered lists what the page draws; leave content and logic out', { argument: 'rendered' });
+                    if (content === true || logic === true || themed === true) return fail('invalid-argument', 'rendered lists what the page draws; leave content, logic and themed out', { argument: 'rendered' });
                     if (browser === undefined) return fail('browser-unavailable', 'This server has no headless browser, so it cannot list what the page draws');
                     // Without a path: everything the page draws, the app node and the screen it shows (the one asked for is opened first)
                     const under = path === undefined ? '$' : statePath(runtimeNodePath(path, screen));
@@ -124,6 +129,7 @@ export function createAppTools(
                     ...at,
                     ...(screen !== undefined && { screen }),
                     ...(content !== undefined && { content }),
+                    ...(themed !== undefined && { themed }),
                     ...(logic !== undefined && { logic })
                 });
                 const name = { app: target.app };

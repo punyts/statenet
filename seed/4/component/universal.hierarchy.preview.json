@@ -70,7 +70,6 @@
               },
               "detail": {
                 "component": "panel",
-                "bordered": true,
                 "placement": {
                   "span": 2
                 },
@@ -94,6 +93,9 @@
                       }
                     }
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               }
             }
@@ -116,12 +118,14 @@
             "_label": "Organization chart",
             "<-nodes": "$.data.nodes",
             "parentField": "parent",
-            "edgeStyle": "bus",
             "card": {
               "component": "card",
               "padding": "sm",
               "<-_title": "$row.label",
               "<-_subtitle": "$row.kind"
+            },
+            "suggested": {
+              "edgeStyle": "bus"
             }
           }
         }
@@ -210,7 +214,7 @@
             },
             "actions": {
               "component": "toolbar",
-              "align": "end",
+              "justify": "end",
               "children": {
                 "cancel": {
                   "component": "button",
@@ -235,7 +239,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:1f354e448e6ebf3ea261786d1e581cf1e2be8d9d84680ea432bda8ad85376d69"
+    "version": "4.0.0",
+    "hash": "sha256:fe521613ddde00c967e9a2f7479c07bb48693645ed08550165ae00d6f827d075"
   }
 }

@@ -20,14 +20,14 @@ export interface ListTokensInput {
 
 /**
  * A property a theme's presentation may set (docs/design/theme-presentation.md): the values it may give, the values only
- * a node may choose, the components that have it, and whether `shared` reaches it (a shared articulation property)
+ * a node may choose, and the components that have it; a
+ * default in `shared` reaches all of them
  */
 export interface ThemedProperty {
     readonly property: string;
     readonly values: readonly JsonValue[];
     readonly nodeOnly?: readonly JsonValue[];
     readonly components: readonly string[];
-    readonly shared: boolean;
 }
 
 export type ListTokensResult =
@@ -72,24 +72,22 @@ export class ListTokens {
 
     /** The themed properties of the catalog's components, by name in the order first met */
     private themed(): ThemedProperty[] {
-        const found = new Map<string, { values: JsonValue[]; nodeOnly: JsonValue[]; components: string[]; shared: boolean }>();
+        const found = new Map<string, { values: JsonValue[]; nodeOnly: JsonValue[]; components: string[] }>();
         for (const summary of this.catalog.list()) {
             const entry = this.catalog.get(summary.name);
             if (entry === undefined || entry.tier === 'composed') continue;
             const properties = isJsonObject(entry.shape['properties']) ? entry.shape['properties'] : {};
-            const shared = Array.isArray(entry.shape['shared']) ? (entry.shape['shared'] as JsonValue[]) : [];
             for (const [name, property] of Object.entries(properties)) {
                 if (!isJsonObject(property) || property['themed'] !== true) continue;
-                const held = found.get(name) ?? { values: [], nodeOnly: [], components: [], shared: false };
+                const held = found.get(name) ?? { values: [], nodeOnly: [], components: [] };
                 const values = Array.isArray(property['values']) ? property['values'] : [true, false];
                 const nodeOnly = Array.isArray(property['nodeOnly']) ? property['nodeOnly'] : [];
                 for (const value of values) if (!nodeOnly.includes(value) && !held.values.includes(value)) held.values.push(value);
                 for (const value of nodeOnly) if (!held.nodeOnly.includes(value)) held.nodeOnly.push(value);
                 held.components.push(summary.name);
-                if (shared.includes(name)) held.shared = true;
                 found.set(name, held);
             }
         }
-        return [...found].map(([property, held]) => ({ property, values: held.values, ...(held.nodeOnly.length > 0 && { nodeOnly: held.nodeOnly }), components: held.components, shared: held.shared }));
+        return [...found].map(([property, held]) => ({ property, values: held.values, ...(held.nodeOnly.length > 0 && { nodeOnly: held.nodeOnly }), components: held.components }));
     }
 }

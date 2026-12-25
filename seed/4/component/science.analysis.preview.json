@@ -58,7 +58,6 @@
             "children": {
               "settings": {
                 "component": "panel",
-                "bordered": true,
                 "children": {
                   "heading": {
                     "component": "text",
@@ -115,11 +114,13 @@
                       }
                     }
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               },
               "chart": {
                 "component": "panel",
-                "bordered": true,
                 "placement": {
                   "span": 2
                 },
@@ -133,7 +134,6 @@
                     "component": "chart",
                     "type": "bar",
                     "x": "group",
-                    "legend": "bottom",
                     "fractionDigits": 1,
                     "<-records": "$.data.results",
                     "series": {
@@ -149,8 +149,14 @@
                         "field": "upper",
                         "_label": "Upper"
                       }
+                    },
+                    "suggested": {
+                      "legend": "bottom"
                     }
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               }
             }
@@ -175,7 +181,6 @@
           },
           "intro": {
             "component": "panel",
-            "bordered": true,
             "children": {
               "heading": {
                 "component": "text",
@@ -186,11 +191,13 @@
                 "component": "text",
                 "<-_text": "$.data.notebooks.growth.cells.intro.text"
               }
+            },
+            "suggested": {
+              "variant": "outline"
             }
           },
           "query": {
             "component": "panel",
-            "bordered": true,
             "children": {
               "heading": {
                 "component": "text",
@@ -203,11 +210,13 @@
                 "wrap": true,
                 "code": "results where analysis = treatment"
               }
+            },
+            "suggested": {
+              "variant": "outline"
             }
           },
           "chart": {
             "component": "panel",
-            "bordered": true,
             "children": {
               "heading": {
                 "component": "text",
@@ -228,6 +237,9 @@
                   }
                 }
               }
+            },
+            "suggested": {
+              "variant": "outline"
             }
           }
         }
@@ -235,7 +247,7 @@
     }
   },
   "@version": {
-    "version": "3.0.0",
-    "hash": "sha256:88c550116a260368291172f23220700bf71c6563abccc7a13674a22f7772d7fc"
+    "version": "5.0.0",
+    "hash": "sha256:abe772e61c9530b590dd549baf2a2cdfd8edeb73e6d8914c12f6e20dd6ba26b1"
   }
 }

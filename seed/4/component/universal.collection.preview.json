@@ -41,7 +41,7 @@
           },
           "tools": {
             "component": "toolbar",
-            "align": "end",
+            "justify": "end",
             "overflow": "wrap",
             "children": {
               "search": {
@@ -150,16 +150,17 @@
                   "span": 1
                 },
                 "selectable": "single",
-                "divided": true,
                 "<-items": "$.data.records",
                 "row": {
                   "component": "text",
                   "<-_text": "$row.title"
+                },
+                "suggested": {
+                  "divided": true
                 }
               },
               "view": {
                 "component": "panel",
-                "bordered": true,
                 "placement": {
                   "span": 2
                 },
@@ -192,6 +193,9 @@
                       }
                     }
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               }
             }
@@ -237,7 +241,7 @@
             },
             "actions": {
               "component": "toolbar",
-              "align": "end",
+              "justify": "end",
               "children": {
                 "cancel": {
                   "component": "button",
@@ -338,7 +342,6 @@
             "children": {
               "import": {
                 "component": "panel",
-                "bordered": true,
                 "children": {
                   "heading": {
                     "component": "text",
@@ -361,11 +364,13 @@
                     "muted": true,
                     "_text": "The first row of a CSV file names the fields. Records that do not fit the model are listed before anything is written."
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               },
               "export": {
                 "component": "panel",
-                "bordered": true,
                 "children": {
                   "heading": {
                     "component": "text",
@@ -395,6 +400,9 @@
                       }
                     }
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               }
             }
@@ -477,7 +485,7 @@
     }
   },
   "@version": {
-    "version": "3.0.0",
-    "hash": "sha256:c0109e69023c443406d091fbe83a0d787f7ed58d03c14f2ecbcefbcdfff030fc"
+    "version": "5.0.0",
+    "hash": "sha256:d9dd35d9d9934bf1db4871784bebaea37d28a89f26660fbf72ea9964151b174f"
   }
 }

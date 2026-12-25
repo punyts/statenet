@@ -29,6 +29,7 @@ function appUsing(theme: string): UiPartBodies['apps'] {
 function fakeValidator(): UiAppValidator {
     return {
         resolveNode: () => undefined,
+        themedReader: () => () => [],
         localeOverlay: () => undefined,
         assembleApp: () => ({}),
         validateLocale: () => [],

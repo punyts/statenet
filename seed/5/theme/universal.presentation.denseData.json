@@ -4,11 +4,13 @@
     "kind": "themes",
     "createdAt": "2026-11-06T00:00:00.000Z"
   },
-  "summary": "Dense data: compact rows, striped tables, titles beside small fields and the chart legend at the side, for admin tools, ledgers and dashboards full of numbers",
+  "summary": "Dense data: compact rows, striped tables, titles beside small fields with help in tips, the chart legend at the side, for admin tools, ledgers and dashboards full of numbers",
   "tokens": {},
   "shared": {
     "density": "compact",
-    "size": "sm"
+    "size": "sm",
+    "helpPosition": "tip",
+    "requiredMark": "asterisk"
   },
   "components": {
     "form": {
@@ -43,7 +45,8 @@
     },
     "numberField": {
       "titlePosition": "left",
-      "variant": "outline"
+      "variant": "outline",
+      "stepperLayout": "end"
     },
     "pinField": {
       "titlePosition": "left"
@@ -82,7 +85,8 @@
       "variant": "outline"
     },
     "table": {
-      "striped": true
+      "striped": true,
+      "headerStyle": "sunken"
     },
     "list": {
       "divided": true
@@ -92,6 +96,25 @@
     },
     "toastRegion": {
       "position": "bottomEnd"
+    },
+    "descriptionList": {
+      "divided": true,
+      "termAlign": "end"
+    },
+    "meter": {
+      "valuePosition": "end"
+    },
+    "progress": {
+      "valuePosition": "end"
+    },
+    "calendar": {
+      "eventStyle": "bar"
+    },
+    "pagination": {
+      "stepLabels": "icon"
+    },
+    "card": {
+      "headerActions": "inline"
     }
   },
   "narrow": {
@@ -157,7 +180,7 @@
   },
   "facet": "presentation",
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:64eaa53b7b5314a1b1236efdff287bf286b5616da60f836f3e2fb925121402db"
+    "version": "1.2.0",
+    "hash": "sha256:95ae7e3632de0638e6b2c026b6ec6633149fb3510d209efe8a9864d1a9c17686"
   }
 }

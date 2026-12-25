@@ -25,6 +25,7 @@ const PRESET = deepFreeze({ name: 'calm', tokens: { color: { accent: { base: '#3
 function fakeValidator(): UiAppValidator {
     return {
         resolveNode: () => undefined,
+        themedReader: () => () => [],
         localeOverlay: () => undefined,
         assembleApp: () => ({}),
         validateLocale: () => [],

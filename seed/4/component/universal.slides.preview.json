@@ -100,7 +100,6 @@
                     },
                     "look": {
                       "component": "panel",
-                      "bordered": true,
                       "padding": "md",
                       "layout": {
                         "type": "column",
@@ -204,7 +203,7 @@
                             },
                             "pick": {
                               "component": "segmented",
-                              "iconOnly": true,
+                              "iconPosition": "only",
                               "_label": "Accent",
                               "@id": "accentPick",
                               "value": "theme",
@@ -240,6 +239,9 @@
                             }
                           }
                         }
+                      },
+                      "suggested": {
+                        "variant": "outline"
                       }
                     }
                   }
@@ -278,7 +280,6 @@
                       "component": "slideView",
                       "fit": "box",
                       "preview": true,
-                      "bordered": true,
                       "<-slide": "#deck.precedingSlide",
                       "aspect": "16:9",
                       "<-accent": "#accentPick.value",
@@ -288,7 +289,8 @@
                       "_label": "Previous slide",
                       "_empty": "Start of the presentation",
                       "suggested": {
-                        "elevation": "flat"
+                        "elevation": "flat",
+                        "variant": "outline"
                       }
                     }
                   }
@@ -314,7 +316,6 @@
                       "component": "slideView",
                       "fit": "box",
                       "preview": true,
-                      "bordered": true,
                       "<-slide": "#deck.followingSlide",
                       "aspect": "16:9",
                       "<-accent": "#accentPick.value",
@@ -324,7 +325,8 @@
                       "_label": "Next slide",
                       "_empty": "End of the presentation",
                       "suggested": {
-                        "elevation": "flat"
+                        "elevation": "flat",
+                        "variant": "outline"
                       }
                     }
                   }
@@ -410,7 +412,7 @@
                 },
                 "view": {
                   "component": "segmented",
-                  "iconOnly": true,
+                  "iconPosition": "only",
                   "_label": "View",
                   "<-value": "#deck.view",
                   "options": {
@@ -481,7 +483,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:58a0bcc3cbd5c440aa2985c0d9b2d934bcd1253ac37bcaf7fb8cc6f55e0a44df"
+    "version": "2.0.0",
+    "hash": "sha256:bb87fb1d18c50e1d5532f897192ac3b70844d98f2a3258b378c557ff231ef004"
   }
 }

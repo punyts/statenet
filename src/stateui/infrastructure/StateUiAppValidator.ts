@@ -5,8 +5,10 @@ import {
     extractLinks,
     functionPaths,
     libraryFromCatalog,
+    nodeThemedChoices,
     resolveNode,
     screenPath,
+    startPresentation,
     suggestThemed,
     themeTokenLookup,
     validateAppLocale,
@@ -23,7 +25,7 @@ import type {
     Node,
     PartSource
 } from '@punyts/stateui-app/core';
-import type { AppFunction, ContrastPair, PropertyCheck, UiAppValidator, UiPartError } from '../application/ports/UiAppValidator.js';
+import type { AppFunction, ContrastPair, PropertyCheck, ThemedReader, UiAppValidator, UiPartError } from '../application/ports/UiAppValidator.js';
 import { checkDocumentLimits } from '../domain/limits.js';
 import { isBlockingError } from '../domain/UiBuildError.js';
 import { isJsonObject } from '../domain/JsonValue.js';
@@ -112,6 +114,11 @@ export class StateUiAppValidator implements UiAppValidator {
         });
         const unknown = result.errors.some((error) => error.code === UNKNOWN_COMPONENT && error.statePath === statePath);
         return unknown ? undefined : (this.withoutRuntime(result.node as unknown as JsonValue) as JsonObject);
+    }
+
+    themedReader(document: UiDocument, theme?: string): ThemedReader {
+        const presentation = startPresentation(document as unknown as Parameters<typeof startPresentation>[0], theme);
+        return (node, ancestors) => nodeThemedChoices(this.library, node, ancestors, presentation);
     }
 
     private checkContext(): PartCheckContext {

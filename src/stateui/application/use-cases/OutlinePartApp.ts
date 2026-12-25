@@ -23,6 +23,8 @@ export interface OutlinePartAppInput {
     readonly content?: boolean;
     /** True: the logic follows, with each machine's current state in the instance */
     readonly logic?: boolean;
+    /** True: each node's line ends with the themed values it leaves unset and where each comes from (the structure only) */
+    readonly themed?: boolean;
     /** For the structure: false leaves the state paths off. Default true */
     readonly paths?: boolean;
 }
@@ -61,7 +63,7 @@ function objectAt(value: JsonValue | undefined, key: string): JsonObject | undef
 export class OutlinePartApp {
     constructor(
         private readonly states: Pick<InstanceStates, 'shape' | 'state'>,
-        private readonly validator: Pick<UiAppValidator, 'resolveNode'>,
+        private readonly validator: Pick<UiAppValidator, 'resolveNode' | 'themedReader'>,
         private readonly report: UseCaseReport
     ) {}
 
@@ -101,7 +103,15 @@ export class OutlinePartApp {
 
         if (input.content !== true) {
             const screens: TreeScreen[] = resolved.map(({ name, node }) => ({ name, root: node, path: `$.screens.${name}` }));
-            const tree = formatTree({ root, rootKey: at[at.length - 1] as string, rootPath: statePath, depth, paths: input.paths !== false, screens, trailer });
+            const instanceTheme = this.stateAt(state, '$.theme.active.theme');
+            const themed = input.themed === true ? this.validator.themedReader(document, typeof instanceTheme === 'string' ? instanceTheme : undefined) : undefined;
+            // A tree started below the root reads the nodes above it, so a form's defaults reach its fields
+            const rootAbove = themed === undefined ? [] : segments.map((_, index) => segments.slice(0, index)).reverse().flatMap((prefix) => {
+                if (prefix.length === 0) return [];
+                const above = this.validator.resolveNode(document, prefix);
+                return above !== undefined && isNodeValue(above) ? [above] : [];
+            });
+            const tree = formatTree({ root, rootAbove, rootKey: at[at.length - 1] as string, rootPath: statePath, depth, paths: input.paths !== false, screens, trailer, ...(themed !== undefined && { themed }) });
             return { kind: 'outline', text: tree.text, lineCount: tree.lineCount, cutLines: tree.cutLines, nodeCount: tree.nodeCount, screens: shown };
         }
         const liveScreens = objectAt(state, 'screens');

@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **`@punyts/statenet/stateui` exports `partContent` and `partHash`.** So a migration hashes a rewritten release as
+  the tools do, without importing stateui-app. Test: `stateui-pg/src/migrations/propertyRenames.test.ts`.
+- **`ui_tree` shows what the theme gives each node.** `themed: true` (not with `rendered`) puts each node's unset look
+  properties on its line with their value and source, under the instance's active theme and the nodes above a tree started below the root, leaving out shape defaults;
+  `UiAppValidator.themedReader`
+  reads them. Test: `src/stateui/application/outline/formatTree.test.ts`.
+- **`ui_tokens_list includeThemed` drops `shared`.** Breaking. Every themed property may take a shared default, so the
+  flag said nothing.
+- **The Theme view's read carries a presentation's settings.** `themeLayerParts` adds each resolved presentation's
+  look properties to `values` as `presentation.<component>.<property>`.
+- **The guide's `presentation` topic names the new settings and `ui_tree themed`.**
+- **The theme and library seeds follow the new themed properties.**
 - **The guide's theme step chooses a presentation.** Step 2 ends by choosing how the theme draws components, by the
   app's subject; the new topic `presentation` names the theme org's facets and the kind of app each suits, how to name
   one on a theme (`ui_theme_create` facets, or `ui_version` link then `set-facet`), `set-default` for a setting of the

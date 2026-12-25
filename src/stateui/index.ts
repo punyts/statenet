@@ -184,3 +184,5 @@ export * from './infrastructure/sync/InstanceStart.js';
 export * from './infrastructure/sync/PeerShares.js';
 export * from './infrastructure/sync/PeerMeeting.js';
 export * from './infrastructure/sync/dataWrites.js';
+/** A part release's content and hash, for a migration that rewrites stored bodies */
+export { partContent, partHash } from '@punyts/stateui-app/core';

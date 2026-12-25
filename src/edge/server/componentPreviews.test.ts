@@ -9,7 +9,7 @@ const LIBRARY = {
     rect: { tier: 'shape', shape: {} }
 } as unknown as ComponentLibrary;
 const SHAPES = {
-    panel: { properties: { bordered: { type: 'boolean', default: false, description: 'A border' }, padding: { type: 'string', values: ['md', 'none'], default: 'md' }, count: { type: 'number', runtime: true }, content: { type: 'node' } } },
+    panel: { properties: { dashed: { type: 'boolean', default: false, description: 'A dashed border' }, padding: { type: 'string', values: ['md', 'none'], default: 'md' }, count: { type: 'number', runtime: true }, content: { type: 'node' } } },
     text: { properties: { _text: { type: 'string', default: '' } } }
 };
 const OWN: Record<string, Record<string, unknown>> = {
@@ -21,7 +21,7 @@ const OWN: Record<string, Record<string, unknown>> = {
 const sources = (): PreviewSources => ({
     library: LIBRARY,
     shapes: SHAPES,
-    examples: async () => ({ panel: { component: 'panel', bordered: true, on: { press: [] }, '<-hidden': '$.data.x', children: { t: { component: 'text', _text: '{{ $.data.name }}' } } } }),
+    examples: async () => ({ panel: { component: 'panel', dashed: true, on: { press: [] }, '<-hidden': '$.data.x', children: { t: { component: 'text', _text: '{{ $.data.name }}' } } } }),
     own: async (name) => OWN[name],
     universal: async (name) => (name === 'universal.frame' ? { tree: { component: 'panel', padding: 'none' } } : undefined)
 });
@@ -72,7 +72,7 @@ describe('componentPreviews', () => {
 
         // Assert
         expect(Object.keys(previews)).toEqual(['panel', 'price-card', 'universal.frame']);
-        expect(previews['panel']).toMatchObject({ component: 'panel', bordered: true, children: { t: { component: 'text', _text: '' } } });
+        expect(previews['panel']).toMatchObject({ component: 'panel', dashed: true, children: { t: { component: 'text', _text: '' } } });
         expect(JSON.stringify(previews['panel'])).not.toContain('<-');
         expect(JSON.stringify(previews['price-card'])).toContain('9 €');
         expect(JSON.stringify(previews['price-card'])).not.toContain('price-label');
@@ -89,7 +89,7 @@ describe('componentPreviews', () => {
         const card = await componentSettings('price-card', previews['price-card'], all);
 
         // Assert
-        expect(Object.values(panel).map((setting) => [setting.path, setting.kind, setting.value])).toEqual([['bordered', 'boolean', true], ['padding', 'choice', 'md']]);
+        expect(Object.values(panel).map((setting) => [setting.path, setting.kind, setting.value])).toEqual([['dashed', 'boolean', true], ['padding', 'choice', 'md']]);
         expect(panel['s1']).toMatchObject({ options: { md: { _label: 'md' }, none: { _label: 'none' } }, notChoice: false, notBoolean: true });
         expect(Object.values(card).map((setting) => [setting.path, setting.kind, setting.label])).toEqual([['children.label.children.amount._text', 'text', 'Text']]);
     });

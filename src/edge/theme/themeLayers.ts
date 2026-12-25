@@ -47,7 +47,7 @@ const drawn = (path: string): boolean => CARD_PATHS.some((prefix) => path === pr
  * One theme or facet as the Theme view's layers draw it: its name and title, its kind (`theme`, or the kind of facet),
  * whether it is the workspace's or the theme org's, the facets it names (a theme) or the themes that name it (a facet),
  * the apps that use it (a theme), the material names it sets (a material facet), and its values in light at the paths
- * the cards draw, with references followed, and its colours and shadows in dark (`dark`, the colour and elevation paths only)
+ * the cards draw (a presentation's look properties as `presentation.<component>.<property>`), with references followed, and its colours and shadows in dark (`dark`, the colour and elevation paths only)
  */
 export interface ThemeLayerPart {
     readonly name: string;
@@ -69,13 +69,28 @@ function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+/**
+ * The look properties a resolved presentation sets, as `presentation.<component>.<property>` (`shared` for one that
+ * reaches every component), in its order; the narrow defaults are left out
+ */
+function presentationValues(presentation: unknown): Record<string, unknown> {
+    if (!isRecord(presentation)) return {};
+    const out: Record<string, unknown> = {};
+    const add = (component: string, values: unknown): void => {
+        if (isRecord(values)) for (const [property, value] of Object.entries(values)) out[`presentation.${component}.${property}`] = value;
+    };
+    add('shared', presentation['shared']);
+    if (isRecord(presentation['components'])) for (const [component, values] of Object.entries(presentation['components'])) add(component, values);
+    return out;
+}
+
 /** A part's values in light at the drawn paths, and its colours in dark, with the facets it names applied */
 function lightValues(name: string, body: FacetedTheme, all: Readonly<Record<string, FacetedTheme>>): { values: Record<string, unknown>; dark: Record<string, unknown> } {
     const resolved = resolveTheme(name, body, all, '$');
     const { tokens } = themeTokensOf(body as unknown as ThemeBody, {}, resolved.theme as unknown as ThemeBody);
     const shown = tokens.filter((token) => drawn(token.path));
     return {
-        values: Object.fromEntries(shown.map((token) => [token.path, token.values['light']])),
+        values: { ...Object.fromEntries(shown.map((token) => [token.path, token.values['light']])), ...presentationValues((resolved.theme as { presentation?: unknown }).presentation) },
         dark: Object.fromEntries(shown.filter((token) => token.path.startsWith('color.') || token.path.startsWith('elevation.')).map((token) => [token.path, token.values['dark'] ?? token.values['light']]))
     };
 }

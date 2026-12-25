@@ -55,7 +55,6 @@
             "children": {
               "about": {
                 "component": "panel",
-                "bordered": true,
                 "children": {
                   "heading": {
                     "component": "text",
@@ -115,6 +114,9 @@
                       }
                     }
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               },
               "tabs": {
@@ -206,7 +208,6 @@
             "children": {
               "form": {
                 "component": "panel",
-                "bordered": true,
                 "placement": {
                   "span": 2
                 },
@@ -282,11 +283,13 @@
                       }
                     }
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               },
               "recent": {
                 "component": "panel",
-                "bordered": true,
                 "children": {
                   "heading": {
                     "component": "text",
@@ -295,14 +298,19 @@
                   },
                   "list": {
                     "component": "list",
-                    "divided": true,
                     "<-items": "$.data.dailyLogs",
                     "row": {
                       "component": "text",
                       "<-_text": "$row.date",
                       "truncate": 1
+                    },
+                    "suggested": {
+                      "divided": true
                     }
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               }
             }
@@ -312,7 +320,7 @@
     }
   },
   "@version": {
-    "version": "3.0.0",
-    "hash": "sha256:5e744e8ebee82f964fd56812df19c6ddb2c7ef4f8709bc49ac5d7d9d9d5154b3"
+    "version": "5.0.0",
+    "hash": "sha256:531b22dd792fbaf8349a0d1954ebef5c79dee4226f645617679f90e7df00a908"
   }
 }

@@ -50,7 +50,7 @@
           },
           "tools": {
             "component": "toolbar",
-            "align": "end",
+            "justify": "end",
             "children": {
               "zoomOut": {
                 "component": "button",
@@ -128,12 +128,14 @@
             "_label": "Owner tree",
             "<-nodes": "$.data.treeNodes",
             "parentField": "parent",
-            "edgeStyle": "bus",
             "card": {
               "component": "card",
               "padding": "sm",
               "<-_title": "$row.label",
               "<-_subtitle": "$row.version"
+            },
+            "suggested": {
+              "edgeStyle": "bus"
             }
           }
         }
@@ -165,7 +167,6 @@
             "children": {
               "tree": {
                 "component": "panel",
-                "bordered": true,
                 "children": {
                   "heading": {
                     "component": "text",
@@ -184,11 +185,13 @@
                       "o1"
                     ]
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               },
               "entry": {
                 "component": "panel",
-                "bordered": true,
                 "placement": {
                   "span": 2
                 },
@@ -215,7 +218,7 @@
                     },
                     "actions": {
                       "component": "toolbar",
-                      "align": "end",
+                      "justify": "end",
                       "children": {
                         "cancel": {
                           "component": "button",
@@ -235,6 +238,9 @@
                       }
                     }
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               }
             }
@@ -268,7 +274,6 @@
             "children": {
               "form": {
                 "component": "panel",
-                "bordered": true,
                 "placement": {
                   "span": 2
                 },
@@ -329,7 +334,7 @@
                     },
                     "actions": {
                       "component": "toolbar",
-                      "align": "end",
+                      "justify": "end",
                       "children": {
                         "cancel": {
                           "component": "button",
@@ -349,11 +354,13 @@
                       }
                     }
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               },
               "trace": {
                 "component": "panel",
-                "bordered": true,
                 "children": {
                   "heading": {
                     "component": "text",
@@ -377,6 +384,9 @@
                       }
                     }
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               }
             }
@@ -396,7 +406,7 @@
           },
           "tools": {
             "component": "toolbar",
-            "align": "end",
+            "justify": "end",
             "overflow": "wrap",
             "children": {
               "search": {
@@ -471,7 +481,7 @@
     }
   },
   "@version": {
-    "version": "3.0.0",
-    "hash": "sha256:4941e9fbfe245cbc234a8e44e76f26b8cc9b8570765ddb2926e1ac2597eb0687"
+    "version": "5.0.0",
+    "hash": "sha256:c10aa72cb07367f6e217bb27c19d86c2fad623d31a31387fec0ee1803b7e04d4"
   }
 }

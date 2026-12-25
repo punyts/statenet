@@ -76,7 +76,6 @@
             "children": {
               "sources": {
                 "component": "panel",
-                "bordered": true,
                 "children": {
                   "heading": {
                     "component": "text",
@@ -105,11 +104,13 @@
                       }
                     }
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               },
               "steps": {
                 "component": "panel",
-                "bordered": true,
                 "children": {
                   "heading": {
                     "component": "text",
@@ -118,13 +119,18 @@
                   },
                   "list": {
                     "component": "list",
-                    "divided": true,
                     "<-items": "$.data.activities",
                     "row": {
                       "component": "text",
                       "<-_text": "$row.name"
+                    },
+                    "suggested": {
+                      "divided": true
                     }
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               }
             }
@@ -144,7 +150,7 @@
           },
           "tools": {
             "component": "toolbar",
-            "align": "end",
+            "justify": "end",
             "overflow": "wrap",
             "children": {
               "search": {
@@ -189,7 +195,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:b70cf53fe42f7f64c61cdea34a226a54ab368b1514788376fb4065880fa10338"
+    "version": "4.0.0",
+    "hash": "sha256:9d138e58da4b0f67ee5fc887e7eb9c4d528d4ac5f617cc323640f012542d5dc8"
   }
 }

@@ -38,7 +38,7 @@
           },
           "tools": {
             "component": "toolbar",
-            "align": "end",
+            "justify": "end",
             "overflow": "wrap",
             "children": {
               "search": {
@@ -114,7 +114,6 @@
               },
               "details": {
                 "component": "panel",
-                "bordered": true,
                 "placement": {
                   "span": 2
                 },
@@ -146,6 +145,9 @@
                       }
                     }
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               }
             }
@@ -168,12 +170,14 @@
             "_label": "Organization chart",
             "<-nodes": "$.data.parties",
             "parentField": "parent",
-            "edgeStyle": "bus",
             "card": {
               "component": "card",
               "padding": "sm",
               "<-_title": "$row.displayName",
               "<-_subtitle": "$row.jobTitle"
+            },
+            "suggested": {
+              "edgeStyle": "bus"
             }
           }
         }
@@ -219,7 +223,6 @@
             "children": {
               "left": {
                 "component": "panel",
-                "bordered": true,
                 "children": {
                   "heading": {
                     "component": "text",
@@ -244,11 +247,13 @@
                       }
                     }
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               },
               "right": {
                 "component": "panel",
-                "bordered": true,
                 "children": {
                   "heading": {
                     "component": "text",
@@ -273,13 +278,16 @@
                       }
                     }
                   }
+                },
+                "suggested": {
+                  "variant": "outline"
                 }
               }
             }
           },
           "actions": {
             "component": "toolbar",
-            "align": "end",
+            "justify": "end",
             "children": {
               "back": {
                 "component": "button",
@@ -298,7 +306,7 @@
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:f67c8b64e349153aa4ece2cb4a2a9affe543199f83fa906ab4291ce6bb3dcffc"
+    "version": "4.0.0",
+    "hash": "sha256:6a44502fe4f38d8a96ff19ae08daf794bdc47b1fe6dcb764c23302f9bd3c1b4f"
   }
 }
