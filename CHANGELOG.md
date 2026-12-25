@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **The guide's theme step chooses a presentation.** Step 2 ends by choosing how the theme draws components, by the
+  app's subject; the new topic `presentation` names the theme org's facets and the kind of app each suits, how to name
+  one on a theme (`ui_theme_create` facets, or `ui_version` link then `set-facet`), `set-default` for a setting of the
+  app's own, and to leave themed properties off nodes. Test: stateui-mcp's `src/infrastructure/mcp/instructions.test.ts`.
 - **The theme seed holds the theme org's presentation facets.** `seed/5` gains twelve presentation facets and their
   pack, and the platform themes name theirs (stateui-mcp's `themes:build`).
 - **The theme tools write and list presentation defaults.** `ui_theme_write` takes `set-default` and
