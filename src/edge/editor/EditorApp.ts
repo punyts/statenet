@@ -37,7 +37,6 @@ export const EDITOR_KEYS = { stage: 'stage', propertyFields: 'propertyFields' } 
 export const EDITOR_HEARING: Hearing = {
     'views.change': { name: 'view' },
     'viewMenu.change': { name: 'view' },
-    'previewBack.press': { name: 'previewBack' },
     'inspectorClose.press': { name: 'inspectorClose' }
 };
 
@@ -61,6 +60,8 @@ const flags = (...fields: string[]): Operation[] => fields.map((field) => ({ op:
  */
 /** What the editor keeps in this browser (its WINDOW_LOGIC): the frame per app, the layers, the agent's model, the screens' mode per app */
 const KEPT = ['frame', 'layers', 'model', 'mode', 'board', 'view'];
+/** What the editor asks of the live app, each a `live` browser effect's holder */
+const LIVE_ASKS = ['liveNavigate', 'liveLocale', 'liveTheme', 'liveMode', 'liveDraw', 'liveUndraw', 'liveFollow', 'liveSet'];
 const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     // The app worked on and the window it is edited in: its name and workspace, a notice over everything, and whether
     // the window is narrow (below 760px) and the app blank
@@ -144,6 +145,7 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         ...['chatHeld', 'chatNext', 'chatAsk'].map((field) => ({ op: 'set', field, type: 'any' })),
         ...texts('chatSent', 'chatPress', 'chatSaid', 'chatFocusOut'),
         ...['chatFocus', 'chatFocusNext'].map((field) => ({ op: 'set', field, type: 'array', default: [] })),
+        { op: 'set', field: 'chatFocusAdd', type: 'any' },
         { op: 'set', field: 'chatWords', type: 'object', default: {} },
         ...['agentEvents', 'turnsWrite', 'stopWrite', 'budgetRead'].map((field) => ({ op: 'set', field, type: 'object', default: {} }))
     ],
@@ -210,7 +212,14 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'componentsLook', type: 'object', default: { x: 0, y: 0, zoom: 1 } },
         { op: 'set', field: 'componentsWritten', type: 'any' },
         { op: 'set', field: 'statenetLook', type: 'object', default: { x: 0, y: 0, zoom: 1 } },
-        { op: 'set', field: 'statenetAsk', type: 'object', default: { go: '', id: '', at: 0 } }
+        { op: 'set', field: 'statenetAsk', type: 'object', default: { go: '', id: '', at: 0 } },
+        // The live app (magnetic's LIVE_LOGIC, 6p): what the editor reads of it and asks of it, and the stamp that has the
+        // editor drawn again when it edits itself (`editorWritten`)
+        ...['liveNode', 'liveData', 'liveRevision', 'liveFollowAsk', 'liveSetAsk', 'liveUnitAsking', 'liveUnitAsked'].map((field) => ({ op: 'set', field, type: 'any' })),
+        ...['liveLetGo', 'previewBackPressed'].map((field) => ({ op: 'set', field, type: 'boolean', default: false })),
+        ...LIVE_ASKS.map((name) => ({ op: 'set', field: name, type: 'object', default: {} })),
+        { op: 'set', field: 'editorWritten', type: 'number', default: 0 },
+        { op: 'set', field: 'turnsSeen', type: 'number', default: -1 }
     ],
     // Code mode (docs/design/magnetic-code-mode.md): Preview or Code, the part shown ("<kind>:<name>") among the app's
     // parts, Stored or Expanded, the text, the path at the cursor, the problems of the last refused write, and what the

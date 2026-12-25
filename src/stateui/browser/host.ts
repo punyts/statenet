@@ -93,6 +93,14 @@
  *   is called when the `embeddedApp` lets it go; the reports of its nodes with an `@id` reach the `embeddedApp`
  *   and `stateui:raised` on the element. It refuses every other app.
  *
+ * The live app is also an app's own to read and ask (docs/design/editor-all-stateui.md, 6p): an app the page mounts
+ * (`stateuiPage.mountApp`, `mount`) is raised `message.live` with what the live view shows (`LiveShown`: the
+ * document, its revision and part's revision, the base, the language, the screen and whether a write is drawn) each
+ * time that changes, and its `live` browser effect asks the live view (`liveAsk`): navigate, view (a mode the editor
+ * pins wins over the person's settings until it lets go), draw a node write (answered `{ added }`, or null for one it
+ * cannot draw), undraw, follow a node's values and the data (raised `message.liveNode` and `message.liveData`, the
+ * data at most every `LIVE_DATA_MS`), and set a value in the running app only.
+ *
  * A page with no `data-app-id` has no app of its own: it only mounts panels.
  *
  * Each document the server sends is heard on `window` as `stateui:document` with `{ revision, part }`.
@@ -108,6 +116,8 @@ import { forgetListed } from './forgetListed.js';
 import { MAX_WRITES, SEGMENT, copy, deepEqual, diffComplete, expandComposed, isJson, isRecord, planDocumentUpdate } from './documentUpdate.js';
 import type { Json, JsonRecord, PathWrite } from './documentUpdate.js';
 import { createSettleGate } from './settleGate.js';
+import { followLive, liveAsk } from './liveAsk.js';
+import type { LiveFollows, LiveShown } from './liveAsk.js';
 import { mediaPieces, pathsSource, windowPieces } from './mediaWindow.js';
 import type { MediaWindowOutcome } from './mediaWindow.js';
 import { BOUND_ACCESS, BOUND_DECIDE, BOUND_REQUESTS, newRequests, requestEntries } from './requestsView.js';
@@ -567,6 +577,8 @@ export class LiveView {
     private app: AppMessage | undefined;
     /** The server's document while the frame shows one drawn ahead of it (`draw`), which `undraw` shows again */
     private drawnOver: AppMessage | undefined;
+    /** Who hears what the live app shows (`onLive`): the apps with the window beside it */
+    private readonly liveListeners = new Set<(shown: LiveShown) => void>();
     private sentDocument: JsonRecord | undefined;
     /** The synced state as the sync client shows it; undefined until it has one */
     private synced: ViewState | undefined;
@@ -807,6 +819,7 @@ export class LiveView {
                 this.localeBefore = this.locale;
                 this.locale = message.locale;
                 if (this.ready) this.post({ type: 'locale', locale: message.locale });
+                this.liveChanged();
                 break;
             case 'theme':
                 if (message.kind === 'mode') this.mode = message.name;
@@ -940,6 +953,7 @@ export class LiveView {
     private onApp(app: AppMessage): void {
         const previous = this.app;
         this.app = app;
+        this.liveChanged();
         for (const listener of [...this.documentListeners]) listener(app.document as Json);
         this.client?.setPaths(markedPaths(app.document));
         this.ensureFrame();
@@ -1188,7 +1202,10 @@ export class LiveView {
      */
     private onRuntimeErrors(errors: readonly unknown[]): void {
         const appErrors = errors.filter((error) => !(isRecord(error) && error['code'] === LOCALE_UNKNOWN));
-        if (appErrors.length < errors.length) this.locale = this.ready ? this.localeBefore : undefined;
+        if (appErrors.length < errors.length) {
+            this.locale = this.ready ? this.localeBefore : undefined;
+            this.liveChanged();
+        }
         if (appErrors.length > 0) this.report({ type: 'errors', errors: appErrors, revision: this.revision, load: this.load });
     }
 
@@ -1248,6 +1265,41 @@ export class LiveView {
         this.onApp(before);
     }
 
+    /**
+     * Hears what the live app shows (`LiveShown`): now when there is a document, and with each document (the server's,
+     * one drawn ahead, the server's again), language and screen after. Returns the stop
+     */
+    onLive(listener: (shown: LiveShown) => void): () => void {
+        this.liveListeners.add(listener);
+        const shown = this.liveShown();
+        if (shown !== undefined) listener(shown);
+        return () => this.liveListeners.delete(listener);
+    }
+
+    private liveChanged(): void {
+        if (this.liveListeners.size === 0) return;
+        const shown = this.liveShown();
+        if (shown === undefined) return;
+        for (const listener of [...this.liveListeners]) listener(shown);
+    }
+
+    private liveShown(): LiveShown | undefined {
+        const app = this.app;
+        if (app === undefined) return undefined;
+        const route = (this.synced ?? this.shown).route;
+        const screen = this.runtime?.app()?.visibleScreen() ?? (isRecord(route) && typeof route['screen'] === 'string' ? route['screen'] : null);
+        const base = typeof app.document['locale'] === 'string' && app.document['locale'] !== '' ? app.document['locale'] : 'en';
+        return {
+            document: copy(app.document),
+            revision: app.revision,
+            ...(typeof app.part === 'number' && { part: app.part }),
+            base,
+            ...(this.locale !== undefined && this.locale !== base && { locale: this.locale }),
+            screen,
+            drawn: this.drawnOver !== undefined
+        };
+    }
+
     snapshot(): { document: JsonRecord; icons?: Record<string, string>; revision: number; part?: number; data: JsonRecord; route?: Json; locale?: string } | undefined {
         const app = this.app;
         if (app === undefined) return undefined;
@@ -1274,6 +1326,7 @@ export class LiveView {
         this.setStatus('ready');
         if (this.frame !== undefined) this.frame.style.visibility = '';
         this.watchRoute();
+        this.liveChanged();
         if (this.surface === 'page') {
             for (const waiter of this.mountWaiters.splice(0)) waiter();
             // Each mount has a store of its own: a page whose previews follow the live app opens them again
@@ -1362,6 +1415,7 @@ export class LiveView {
             if (screen === undefined || screen === shown) return;
             shown = screen;
             request.onNavigate(screen);
+            this.liveChanged();
         };
         store.on(ROUTE_PATHS, moved);
         this.routeWatch = () => store.off(ROUTE_PATHS, moved);
@@ -1650,7 +1704,8 @@ class PageView {
         private readonly runtimeOrigin: string,
         app: PanelApp,
         title: string,
-        apps: AppHost
+        apps: AppHost,
+        live?: (request: Record<string, Json>) => Promise<Json>
     ) {
         const page = app.inPage === true ? stateuiPage() : undefined;
         if (page !== undefined) {
@@ -1665,7 +1720,7 @@ class PageView {
             element.append(holder);
             this.holder = holder;
             this.frame = undefined;
-            const runtime = page.createRuntime({ host: holder, nonce: this.nonce, post: (message) => { const copy = structuredClone(message); queueMicrotask(() => this.receive(copy)); }, apps, ...(app.window === true && { window: true }) });
+            const runtime = page.createRuntime({ host: holder, nonce: this.nonce, post: (message) => { const copy = structuredClone(message); queueMicrotask(() => this.receive(copy)); }, apps, ...(app.window === true && { window: true }), ...(app.window === true && live !== undefined && { live }) });
             this.runtime = runtime;
             this.keys = (event) => runtime.key(event);
             if ((app.keys ?? []).length > 0) window.addEventListener('keydown', this.keys, true);
@@ -1744,6 +1799,11 @@ class PageView {
     watch(paths: string[], listener: (nodes: { path: string; rect: JsonRecord }[], floating: JsonRecord[]) => void): void {
         this.watcher = listener;
         this.later({ type: 'watch', paths });
+    }
+
+    /** Raises an app event in the panel's app: a `message.<name>` the page sends in */
+    event(name: string, payload: Json): void {
+        this.later({ type: 'event', name, payload });
     }
 
     /** Switches the frame's language, or its mode or motion (`system` follows the device) */
@@ -1911,24 +1971,49 @@ function attachPage(
 /** `window.stateuiHost`: what an editor laid over the page uses */
 export function installHostApi(live: LiveView | undefined): void {
     let pages: SitePages | undefined;
+    /** A mode an app with the window chose for the live app's screens (`live` view), which the page's settings leave */
+    const pin: { mode?: string } = {};
     const panelOf = (element: HTMLElement, app: PanelApp, title: string): Panel => {
         const runtimeUrl = document.body.dataset['runtimeUrl'] ?? '';
-        const view = new PageView(element, runtimeUrl, new URL(runtimeUrl, window.location.href).origin, app, title, apps);
+        // An app with the window beside the live app in the page hears it (`message.live`) and asks of it (`live`)
+        const beside = app.window === true && live !== undefined && live.surface === 'page' ? live : undefined;
+        const follows: LiveFollows = { data: false, stop: () => undefined };
+        let view: PageView | undefined = undefined;
+        const raise = (name: string, payload: Json): void => view?.event(name, payload);
+        const ask = beside === undefined ? undefined : (request: Record<string, Json>): Promise<Json> => Promise.resolve().then(() => liveAsk(beside, request, raise, follows, pin));
+        view = new PageView(element, runtimeUrl, new URL(runtimeUrl, window.location.href).origin, app, title, apps, ask);
+        const stopLive = beside?.onLive((shown) => raise('message.live', shown as unknown as Json));
+        // A new mount of the live app has a new store: what is followed is followed there
+        const remount = (): void => {
+            if (beside !== undefined && (follows.node !== undefined || follows.data)) followLive(beside, raise, follows);
+        };
+        if (beside !== undefined) window.addEventListener('stateui:ready', remount);
+        const shown = view;
         return {
-            write: (writes, options) => view.write(writes, options),
-            command: (target, command, value) => view.command(target, command, value),
-            inspect: (query) => view.inspect(query),
-            watch: (paths, listener) => view.watch(paths, listener),
-            view: (change) => view.view(change),
-            frame: () => view.frameElement(),
-            dispose: () => view.dispose()
+            write: (writes, options) => shown.write(writes, options),
+            command: (target, command, value) => shown.command(target, command, value),
+            inspect: (query) => shown.inspect(query),
+            watch: (paths, listener) => shown.watch(paths, listener),
+            view: (change) => shown.view(change),
+            frame: () => shown.frameElement(),
+            dispose: () => {
+                stopLive?.();
+                follows.stop();
+                window.removeEventListener('stateui:ready', remount);
+                shown.dispose();
+            }
         };
     };
     const apps = appHost(live, () => pages, panelOf);
     (window as unknown as { stateuiHost: unknown }).stateuiHost = {
         inspect: (query: { at: { x: number; y: number } } | { paths: string[] }) => (live === undefined ? Promise.resolve(undefined) : live.inspect(query)),
         navigate: (screen: string, params?: Json) => live?.navigate(screen, params),
-        view: (change: { locale?: string; mode?: string; motion?: string }) => live?.view(change),
+        // A mode an app with the window chose for the live app's screens holds against the person's settings
+        view: (change: { locale?: string; mode?: string; motion?: string }) => {
+            const kept = { ...change };
+            if (pin.mode !== undefined) delete kept.mode;
+            live?.view(kept);
+        },
         snapshot: () => live?.snapshot(),
         /**
          * A node's own state as the live app in the page holds it, for an editor's State group: `read` its values by

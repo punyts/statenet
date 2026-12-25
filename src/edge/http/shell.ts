@@ -100,7 +100,6 @@ export function shellPage(options: ShellPageOptions): string {
         textBlock(options.look.language, options.brand),
         `<script src="/assets/page/${escapeHtml(options.pageBundle)}.js"></script>`,
         '<script type="module" src="/assets/host.js"></script>',
-        '<script type="module" src="/assets/reads.js"></script>',
         '<script type="module" src="/assets/settings.js"></script>',
         '<script type="module" src="/assets/shell.js"></script>',
         '<script type="module" src="/assets/inspect.js"></script>',
@@ -230,8 +229,6 @@ const changeListeners = [];
 const raisedListeners = [];
 const readyListeners = [];
 const editorState = {};
-/** A view other than Screens shows (the editor's logic says): the line of the board's language goes */
-let appView = false;
 
 /** The fields that are a node's own state (a pane's hidden, a button's look), each with where it goes by id (src/pages/own.ts) */
 const OWN = ${JSON.stringify(EDITOR.own)};
@@ -342,9 +339,6 @@ async function mountEditor(which) {
     const response = await fetch('/assets/editor.json' + (which === 'own' ? '' : '?editor=' + which));
     if (!response.ok) throw new Error('The editor could not load');
     const editor = await response.json();
-    // The writes out are lost with the panel whose logic sent them: each fails as a dropped connection does
-    for (const waiter of writeWaiters.splice(0)) { clearTimeout(waiter.timer); wroteBack(); waiter.reject(new TypeError('The editor reloaded')); }
-    for (const name of Object.keys(writesMirror)) delete writesMirror[name];
     editorDocument = editor.document;
     editorId = editor.id;
     holder.replaceChildren();
@@ -363,9 +357,6 @@ async function mountEditor(which) {
             for (const name of Object.keys(pendingIcons)) delete pendingIcons[name];
             if (queued.length > 0) panel.write(queued, icons);
             if (editor.fallback) ed({ notice: T['editor.fallback'], noNotice: false });
-            // The editor's write effects send the revision the page holds
-            if (appRevision !== null) ed({ heldRevision: appRevision });
-            for (const resolve of readyWaiters.splice(0)) resolve();
             for (const listener of readyListeners) listener();
             resolve();
         };
@@ -379,28 +370,6 @@ holder.addEventListener('stateui:raised', (event) => {
     if (!heard) return;
     for (const listener of heardListeners) listener(heard.name, heard.payload);
 });
-
-/*
- * The chat is the editor's own logic (magnetic's CHAT_LOGIC), which reads the agent's events itself. The page keeps the
- * app read again once a turn ends (the conversation's count of turns done, chatHeld.done, moving on)
- */
-let turnsDone;
-changeListeners.push((change) => {
-    if (change.path !== '$.data.talk.chatHeld') return;
-    const done = change.value && typeof change.value.done === 'number' ? change.value.done : 0;
-    if (turnsDone !== undefined && done > turnsDone) editorChanged();
-    turnsDone = done;
-});
-
-/** Sends a request to the agent as if typed in the chat bar (the editor's logic sends it) */
-function sendRequest(text) { ed({ chatSent: String(text || '') }, true); }
-
-/** Points the next request at a path as well, by the name it was given; the last five are kept */
-function addFocus(path, label) {
-    const focus = (Array.isArray(editorState.chatFocus) ? editorState.chatFocus : []).filter((entry) => entry && typeof entry.path === 'string');
-    if (focus.some((entry) => entry.path === path)) return;
-    ed({ chatFocus: [...focus, { path, label: label || '' }].slice(-5) });
-}
 
 /**
  * The Blocks modal (docs/design/magnetic-editor-blocks.md): the components and the library's screens, themes, data and
@@ -418,18 +387,11 @@ function openSide(name, open) {
     ed({ sidePanel: next });
     sideChanged(next);
 }
-// The chat, the agent's activity and the blank app's hint open and close by the editor's logic (magnetic's FRAME_LOGIC)
-function showChat(open) { ed({ chatHidden: !open }); }
-/** Something was put on the app (inspect.js): it is no longer blank, and the hint goes */
-function appChanged() { if (editorState.blank) ed({ blank: false, notBlank: true }); }
 
 // The person's settings changed (here, on another page or another device): the editor and the app show the new look,
 // and the Appearance sheet the look in use and the persona this device uses among the person's personas ('-' for the
 // base settings). A choice of another is the editor's logic's to write (magnetic's FRAME_LOGIC); the page applies the
 // answer (lookGo)
-/** The mode the screens show (the Themes panel's): system follows the person's mode, light or dark wins over it */
-// The mode the Themes panel chose for the screens, which the editor's logic keeps for the app in this browser (WINDOW_LOGIC)
-let screensMode = 'system';
 /**
  * The look in use, which the Appearance sheet's menus show (the appearance record): the editor's own $.theme.active
  * and $.locale are not set while a setting is the system's, and the editor runs in the app's language
@@ -450,9 +412,8 @@ window.addEventListener('magnetic:settings', (event) => {
     const changed = detail.changed;
     if (Object.keys(changed).length === 0) return;
     if (panel) panel.view(changed);
-    // a mode the Themes panel chose for the screens wins over the person's there
-    const { mode, ...rest } = changed;
-    host.view(screensMode === 'system' ? changed : rest);
+    // a mode the Themes panel chose for the screens wins over the person's there (the host keeps it)
+    host.view(changed);
 });
 let lookGoAt = 0;
 changeListeners.push((change) => {
@@ -469,7 +430,6 @@ let tool = 'use';
 
 /** The tool, as the editor's logic settles it, and whether a view other than Screens shows */
 changeListeners.push((change) => {
-    if (change.path === FIELDS.appView) { appView = change.value === true; showShownIn(); return; }
     // The icons the Blocks' cards name that the core set lacks (BLOCKS_LOGIC): the runtime's icons, which logic does not write
     if (change.path === FIELDS.blocksIcons) {
         if (change.value && typeof change.value === 'object' && Object.keys(change.value).length > 0) write([{ path: FIELDS.blocksIcons, value: change.value }], change.value);
@@ -537,263 +497,19 @@ function editorChanged() {
     reloadTimer = setTimeout(() => void mountEditor('own').then(showAll), 800);
 }
 
-// The app's revision as this page last read or wrote it: one for all the page's writers (the inspector, the Screens
-// panel, the views), so a change of one is not a conflict for the next. Each sets it from the answer of its write and
-// from what it draws from, and sends it with its next write; a write by the agent or another window is then a conflict.
-// A revision only moves on: an answer that was read before a write of the page and arrives after it does not put the
-// page back. read says the page read the revision (a view's load, a list read again after a conflict) instead of
-// getting it as the answer of its own write: what another script drew at the revision before may be stale, and its
-// listener reads that again
-let appRevision = null;
-const revisionListeners = [];
-// A revision read while a write of the page is out is held until its answer: the write's own revision, read before
-// its answer came back, is then not taken for a change made elsewhere
-let heldRead = null;
-/** The revision held moves on (never back), in the editor's state too, where the write effects send it from */
-function revised(next, read) {
-    if (typeof next !== 'number' || (appRevision !== null && next <= appRevision)) return;
-    if (read === true && writesOut > 0 && appRevision !== null) { heldRead = heldRead === null ? next : Math.max(heldRead, next); return; }
-    appRevision = next;
-    ed({ heldRevision: next });
-    for (const listener of revisionListeners) listener(next, read === true);
-}
-// The app's revision comes with each document the live view gets over its sync (stateui:document, the app part's
-// revision the document was assembled from): the page asks the server for none
-let documentWaiters = [];
-addEventListener('stateui:document', (event) => {
-    const part = event.detail ? event.detail.part : undefined;
-    if (typeof part !== 'number') return;
-    revised(part, true);
-    const waiting = documentWaiters;
-    documentWaiters = [];
-    for (const resolve of waiting) resolve();
-});
-/** How long a read of the revision waits for the live view's next document before it answers with the one it has */
-const REVISION_WAIT_MS = 5000;
-/**
- * The app's revision, newer than the one the page holds when there is one: the part revision of the document the live
- * view shows or one heard while a write was out, else of the next document it gets (a refused write's newer revision
- * is on its way over the sync). The one the page then holds, null when none came
- */
-async function readRevision() {
-    const held = appRevision;
-    const newest = () => {
-        const shown = host && host.snapshot ? host.snapshot() : undefined;
-        const part = shown && typeof shown.part === 'number' ? shown.part : null;
-        return [part, heldRead].reduce((most, each) => (each !== null && (most === null || each > most) ? each : most), null);
-    };
-    const take = () => {
-        const next = newest();
-        if (next === null || (appRevision !== null && next <= appRevision)) return false;
-        appRevision = next;
-        ed({ heldRevision: next });
-        for (const listener of revisionListeners) listener(next, true);
-        return true;
-    };
-    if (take() || (appRevision !== null && appRevision !== held)) return appRevision;
-    await new Promise((resolve) => {
-        const timer = setTimeout(resolve, REVISION_WAIT_MS);
-        documentWaiters.push(() => { clearTimeout(timer); resolve(); });
-    });
-    take();
-    return appRevision;
-}
-// The page's writes of the app are the editor's document write effects (docs/design/editor-all-stateui.md, stage 3):
-// nodesWrite, screensWrite and viewsWrite, sent one at a time in the order asked, each at the revision the one before
-// it left. send(kind, fields) writes the request in the editor's state once the writes before it answered, and answers
-// once the effect has
-const WRITES_AT = '$.data.writes.';
-let writesSent = 0;
-let writesOut = 0;
-let writeWaiters = [];
-let writesDone = [];
-const writesMirror = {};
-/** The value at a path of what the editor's logic wrote of its writes, kept from its changes */
-function mirrored(path) {
-    let current = writesMirror;
-    for (const step of path.slice(WRITES_AT.length).split('.')) {
-        if (!current || typeof current !== 'object') return undefined;
-        current = current[step];
-    }
-    return current;
-}
-function mirror(path, op, value) {
-    const steps = path.slice(WRITES_AT.length).split('.');
-    let current = writesMirror;
-    for (const step of steps.slice(0, -1)) {
-        if (!current[step] || typeof current[step] !== 'object') current[step] = {};
-        current = current[step];
-    }
-    const last = steps[steps.length - 1];
-    if (op === 'delete' || value === undefined) delete current[last];
-    else if (op === 'merge' && current[last] && typeof current[last] === 'object') Object.assign(current[last], value);
-    else current[last] = value;
-}
-function wroteBack() {
-    writesOut -= 1;
-    if (writesOut > 0) return;
-    const held = heldRead;
-    heldRead = null;
-    if (held !== null) revised(held, true);
-    const done = writesDone;
-    writesDone = [];
-    for (const resolve of done) resolve();
-}
 holder.addEventListener('stateui:change', (event) => {
     const change = event.detail;
-    if (change && typeof change.path === 'string') {
-        // A field the app wrote (a section's intent, set by its on commands) is no longer what the page last wrote there
-        const field = FIELD_AT.get(change.path);
-        if (field !== undefined) editorState[field] = change.op === 'delete' ? undefined : change.value;
-        for (const listener of changeListeners) listener(change);
-    }
-    if (!change || typeof change.path !== 'string' || !change.path.startsWith(WRITES_AT)) return;
-    mirror(change.path, change.op, change.value);
-    const moved = mirrored(WRITES_AT + 'heldRevision');
-    if (typeof moved === 'number' && (appRevision === null || moved > appRevision)) {
-        appRevision = moved;
-        editorState.heldRevision = moved;
-        for (const listener of revisionListeners) listener(moved, false);
-    }
-    const first = writeWaiters[0];
-    if (!first) return;
-    const status = mirrored(first.holder + '.status');
-    if (!status || typeof status !== 'object') return;
-    if (first.token === undefined) {
-        if (status.state === 'loading' && status.token !== first.before) { first.token = status.token; clearTimeout(first.timer); }
-        return;
-    }
-    if (status.token !== first.token || (status.state !== 'ready' && status.state !== 'error')) return;
-    writeWaiters.shift();
-    wroteBack();
-    startNext();
-    if (status.state === 'ready') {
-        const value = mirrored(first.holder + '.value');
-        first.resolve({ ok: true, status: 200, json: () => Promise.resolve(value === undefined ? {} : value) });
-        return;
-    }
-    const error = mirrored(first.holder + '.error') || {};
-    // A write the server never answered fails as fetch does, with a TypeError
-    if (typeof error.status !== 'number') { first.reject(new TypeError(error.reason || 'The write was not answered')); return; }
-    first.resolve({ ok: false, status: error.status, json: () => Promise.resolve(error.value && typeof error.value === 'object' ? error.value : { message: error.reason }) });
+    if (!change || typeof change.path !== 'string') return;
+    // A field the app wrote (a section's intent, set by its on commands) is no longer what the page last wrote there
+    const field = FIELD_AT.get(change.path);
+    if (field !== undefined) editorState[field] = change.op === 'delete' ? undefined : change.value;
+    for (const listener of changeListeners) listener(change);
 });
-/** How long the first write waiting may take to leave before it is taken for one the editor's logic never sent */
-const WRITE_START_MS = 10000;
-/**
- * Writes the request of the first write waiting, which must leave soon: one that does not fails as a dropped connection
- * does, and the next is first. A request path holds one request, so each is written once the one before it answered
- */
-function startNext() {
-    const first = writeWaiters[0];
-    if (!first || first.token !== undefined || first.timer !== undefined) return;
-    first.before = (mirrored(first.holder + '.status') || {}).token;
-    panel.write([{ path: first.holder + '.request', value: first.request }], { logic: true });
-    first.timer = setTimeout(() => {
-        if (writeWaiters[0] !== first || first.token !== undefined) return;
-        writeWaiters.shift();
-        wroteBack();
-        first.reject(new TypeError('The write was not sent'));
-        startNext();
-    }, WRITE_START_MS);
-}
-/** The editor's panel, once it is ready: a write effect runs in its logic */
-function panelReady() {
-    return panel && ready ? Promise.resolve() : new Promise((resolve) => readyWaiters.push(resolve));
-}
-const readyWaiters = [];
-/**
- * Sends one write of the app (kind nodes, screens or views; a views write names its view's route in what) with the
- * revision held when it leaves: a response's ok, status and json(), as fetch gives them
- */
-async function send(kind, fields) {
-    writesOut += 1;
-    try {
-        if (appRevision === null) await readRevision();
-        await panelReady();
-    } catch (error) {
-        wroteBack();
-        throw error;
-    }
-    writesSent += 1;
-    const holder = WRITES_AT + kind + 'Write';
-    return new Promise((resolve, reject) => {
-        writeWaiters.push({ holder, request: { app: appId, ...fields, sent: writesSent }, before: undefined, token: undefined, timer: undefined, resolve, reject });
-        startNext();
-    });
-}
-/** Undo or Redo of the write effects' history: the next step's writes go back (or forward again) in the editor's logic */
-function stepHistory(direction) {
-    if (!panel) return;
-    panel.write([{ path: WRITES_AT + 'history.run', value: direction }], { logic: true });
-}
-/** Done when the writes sent so far have their answers */
-function written() {
-    return writesOut === 0 ? Promise.resolve() : new Promise((resolve) => writesDone.push(resolve));
-}
-// The page holds a revision from the start, so its first write is never sent without one
-if (document.body.classList.contains('editing')) void readRevision();
 
-// The language the board shows the app in, and the app's default. The live app's language is the live view's own
-// (stateuiHost.view, ?locale=, else the page's data-locale: the person's language), which nothing syncs and nothing
-// saves. It is read from the live view after each load of the app (its snapshot's locale, absent when the runtime
-// refused it), so it follows a load that changed the app's default or removed the language shown. The line in the chat
-// bar says it while it is not the app's default, in the Screens view, with Back to the default
-let previewLocale = null;
-let previewBase = 'en';
-/** Who hears the board's language change (the inspector, whose Translations put that language first) */
-const shownInListeners = [];
-const languageNames = (() => { try { return new Intl.DisplayNames([document.documentElement.lang || 'en'], { type: 'language' }); } catch { return null; } })();
-function languageName(code) { try { return (languageNames && languageNames.of(code)) || code; } catch { return code; } }
-/** previewLocale and previewBase from what the live view shows now, and the line drawn from them */
-function readShownIn() {
-    const shown = host && host.snapshot ? host.snapshot() : undefined;
-    if (!shown) return;
-    const base = shown.document && typeof shown.document.locale === 'string' && shown.document.locale ? shown.document.locale : 'en';
-    const was = previewLocale;
-    previewBase = base;
-    previewLocale = typeof shown.locale === 'string' && shown.locale !== base ? shown.locale : null;
-    drawShownIn();
-    if (previewLocale !== was) for (const listener of shownInListeners) listener(previewLocale);
-}
-function drawShownIn() {
-    if (previewLocale !== null) ed({ shownIn: fill(T['shell.shownIn'], { language: languageName(previewLocale) }), backToDefault: fill(T['shell.backToDefault'], { language: languageName(previewBase) }) });
-    showShownIn();
-}
-function showShownIn() { ed({ noShownIn: previewLocale === null || appView }); }
-/**
- * Shows the board's live app in a language: the shell's choice from now on, so a ?locale= the page was opened with
- * leaves the address (a reload shows the app's default again)
- */
-function showIn(change) {
-    if (!change || typeof change.locale !== 'string' || !host || !host.view) return;
-    const query = new URLSearchParams(location.search);
-    if (query.has('locale')) {
-        query.delete('locale');
-        const search = query.toString().replace(/%2C/g, ',');
-        history.replaceState(history.state, '', location.pathname + (search ? '?' + search : '') + location.hash);
-    }
-    host.view({ locale: change.locale });
-    readShownIn();
-}
-/**
- * The Themes panel is the editor page's own (magnetic's editor.mjs, THEMES_LOGIC): opened, the other panels beside the
- * rail close; the theme its choice names is the one the screens show, the live view's own (view({ theme }))
- */
+// The side panel open, which the frame's room follows; a write of the app while the editor edits itself draws it again
 changeListeners.push((change) => {
-    // A page of the canvas kept a revision of its own write in the editor (its embeddedApp's outputs)
-    if (change.path === FIELDS.heldRevision && typeof change.value === 'number') revised(change.value);
     if (change.path === FIELDS.sidePanel && typeof change.value === 'string') sideChanged(change.value);
-    if (change.path === FIELDS.themesShownName && typeof change.value === 'string' && change.value !== '' && host && host.view) host.view({ theme: change.value });
-    // The mode the screens show, apart from the editor's: system gives them the person's mode again
-    if (change.path === FIELDS.themesShownMode && typeof change.value === 'string' && change.value !== '' && host && host.view) {
-        screensMode = change.value;
-        host.view({ mode: screensMode === 'system' ? document.documentElement.dataset.mode || 'system' : screensMode });
-    }
-});
-// Each load of the live app (the first, and one a change of the app's document needs) says again what it shows
-window.addEventListener('stateui:ready', readShownIn);
-heardListeners.push((name) => {
-    if (name === 'previewBack') showIn({ locale: previewBase });
+    if (change.path === FIELDS.editorWritten && typeof change.value === 'number' && change.value > 0) editorChanged();
 });
 
 // What /assets/inspect.js uses of the editor: the tools, the editor and the paths the next turn is about
@@ -810,48 +526,8 @@ const magneticShell = {
     setTool,
     onTool: (listener) => toolListeners.push(listener),
     editing,
-    /** Points the next request at a path; the State tab opens the chat to ask, a node added to the chat leaves it as it is */
-    ask(path, label, open = true) {
-        addFocus(path, label);
-        if (open) showChat(true);
-    },
-    editorChanged,
-    appChanged,
-    /**
-     * The app's revision the page holds, or null before it read one. revised(next, read) moves it on (never back);
-     * onRevision(listener(next, read)) hears it move; readRevision() reads it from the server. send(kind, fields) makes one
-     * write of the app through the editor's write effects (nodes, screens or views), after the ones before it, at the
-     * revision held then, and answers as fetch does; written() is done when those sent so far are
-     */
-    revision: () => appRevision,
-    /** Sends a request to the agent as if typed in the chat bar: the Blocks modal asks for a library screen or module */
-    request: (text) => sendRequest(text),
-    /** Shows or hides the Blocks modal */
-    revised,
-    readRevision,
-    onRevision: (listener) => revisionListeners.push(listener),
-    send,
-    /** Undo (undo) or Redo (redo) of the write effects' history */
-    stepHistory,
-    written,
     onEscape: (listener) => escapeListeners.push(listener),
     showInspector: (open) => openSide('inspector', open),
-    /**
-     * Shows the board's live app in a language (the Locale view's Show on the board): { locale }. Held by the live view,
-     * not saved and not kept across a reload; while it is not the app's default a line in the chat bar says it, with
-     * the way back to the default
-     */
-    showIn,
-    /** The language the board shows the app in when it is not the app's default; else null */
-    previewLocale: () => previewLocale,
-    /** Hears the board's language change: listener(previewLocale) */
-    onShownIn: (listener) => shownInListeners.push(listener),
-    /** The languages the Locale view holds, added and not yet saved with a first translation: set by the views */
-    languagesHeld: null,
-    /** Shows a view by its name (statenet, as the inspector's Open Statenet asks): set by the views */
-    showView: null,
-    /** Shows the Logic view with a unit open at the side, by its id (rules.addBookPressed, as the inspector's Open in Logic asks): set by the views */
-    openUnit: null,
     editor: {
         set: ed,
         list,
@@ -870,65 +546,19 @@ const magneticShell = {
 };
 window.magneticShell = magneticShell;
 
-/**
- * The editor's views (docs/design/magnetic-show-views.md) are the editor's logic (magnetic's CANVAS_LOGIC): the view
- * shown, kept per app in this browser, the pages on the stage, the zoom, Back and where the side panel and the Locale
- * view ask to go. This glue keeps what still needs the live app until the editor holds it (docs/design/editor-all-stateui.md,
- * 6p): the app scope the side's unit forms choose places from, the board's language, and drawing the editor again
- * after a write of Statenet or the Components view lands while the editor edits itself
+/*
+ * The editor's views (docs/design/magnetic-show-views.md) are the editor's logic (magnetic's CANVAS_LOGIC). Escape in a
+ * view other than Screens closes its side, until the keys go with the shell (6q)
  */
 (function views() {
-const shell = window.magneticShell;
-const editor = shell.editor;
+const editor = window.magneticShell.editor;
 let view = 'screens';
 let sideHidden = true;
-/** A field of the editor's canvas record, whole or one of its fields, as each change gives it: the record kept here follows */
-function follow(record, at, change) {
-    if (change.path === at) { if (change.value && typeof change.value === 'object') Object.assign(record, change.value); return true; }
-    if (!change.path.startsWith(at + '.')) return false;
-    record[change.path.slice(at.length + 1)] = change.value;
-    return true;
-}
-/** A view shown, by its name (the inspector's Open Statenet) */
-shell.showView = (name) => editor.set({ view: name });
-/** The Logic view, with a unit open at the side: the side panel reads the logic and opens it */
-shell.openUnit = (id) => { editor.set({ view: 'logic' }); void askUnit({ go: 'open', unit: id }); };
-shell.onEscape(() => { if (view !== 'screens' && !sideHidden) { editor.set({ sideHidden: true }); return true; } return false; });
-/** A unit the Logic view or the inspector asks the side to open, with the app scope its forms choose places from */
-async function askUnit(ask) {
-    let scope = {};
-    try { scope = (window.magneticReads && (await window.magneticReads.scope())) || {}; } catch { /* the forms still offer a typed path */ }
-    editor.set({ sideUnitAsk: { go: '', unit: '', group: '', name: '', ...ask, scope, at: Date.now() } });
-}
-const logicAsk = { go: '', unit: '', group: '', name: '', at: 0 };
-const localeAsk = { go: '', locale: '', at: 0 };
-let languagesHeld = [];
+window.magneticShell.onEscape(() => { if (view !== 'screens' && !sideHidden) { editor.set({ sideHidden: true }); return true; } return false; });
 editor.onChange((change) => {
-    if (change.path === '$.data.canvas.view') { if (typeof change.value === 'string') view = change.value; return; }
-    if (change.path === '$.data.canvas.sideHidden') { sideHidden = change.value !== false; return; }
-    // Statenet or the Components view wrote: the editor shows the change when it edits itself
-    if (change.path === '$.data.canvas.statenetAgain') { shell.editorChanged(); return; }
-    if (change.path.startsWith('$.data.canvas.componentsWritten')) {
-        const state = change.value && typeof change.value === 'object' ? change.value.state : change.value;
-        if (state === 'ready') shell.editorChanged();
-        return;
-    }
-    if (change.path === '$.data.canvas.languagesHeld') { languagesHeld = Array.isArray(change.value) ? change.value.filter((code) => typeof code === 'string') : []; return; }
-    // The Logic view asks the side to open a unit or a new one
-    const askAt = logicAsk.at;
-    if (follow(logicAsk, '$.data.canvas.logicAsk', change)) {
-        if (logicAsk.at !== askAt && logicAsk.go) void askUnit({ go: logicAsk.go, unit: logicAsk.unit || '', group: logicAsk.group || '', name: logicAsk.name || '' });
-        return;
-    }
-    // Show on the board: the board's live app in the language chosen (the view goes to Screens by the editor's logic)
-    const at = localeAsk.at;
-    if (follow(localeAsk, '$.data.canvas.localeAsk', change) && localeAsk.at !== at && localeAsk.go === 'board' && localeAsk.locale) shell.showIn({ locale: localeAsk.locale });
+    if (change.path === '$.data.canvas.view' && typeof change.value === 'string') view = change.value;
+    if (change.path === '$.data.canvas.sideHidden') sideHidden = change.value !== false;
 });
-shell.languagesHeld = () => languagesHeld.slice();
-// The board's language, which Show the app in starts at
-const boardShown = (code) => editor.set({ boardLocale: code || '' });
-shell.onShownIn(boardShown);
-boardShown(shell.previewLocale());
 })();
 
 // Without the editor, a hint says once in this browser how to open it
@@ -948,7 +578,6 @@ function showAll() {
         notBlank: !blank,
         models: Object.fromEntries(MODELS.map((item) => [item.id, { _label: item.label }]))
     });
-    drawShownIn();
 }
 
 // The running app's page loads no editor: Ctrl+Shift+- loads the editor's page

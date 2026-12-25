@@ -12,12 +12,3 @@ export function loadHostScript(): Buffer {
     return readFileSync(path);
 }
 
-/**
- * The compiled editor reads of the edge (`/assets/reads.js`): `src/edge/browser/editorReads.ts` with the inspector's read
- * helpers, bundled by `scripts/build-host.mjs`
- */
-export function loadReadsScript(): Buffer {
-    const path = join(packageRoot(), 'dist', 'edge', 'browser', 'reads.js');
-    if (!existsSync(path)) throw new Error('The editor reads script of @punyts/statenet is not built. Run "npm run build" in statenet first');
-    return readFileSync(path);
-}

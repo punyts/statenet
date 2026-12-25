@@ -1,6 +1,6 @@
-import { applyNodeOperation, treePath, TREE_ROOT } from '../../stateui/domain/nodeOperations.js';
-import type { NodeOperation, TreeTarget } from '../../stateui/domain/nodeOperations.js';
-import type { JsonObject } from '../../stateui/domain/JsonValue.js';
+import { applyNodeOperation, treePath, TREE_ROOT } from '../domain/nodeOperations.js';
+import type { NodeOperation, TreeTarget } from '../domain/nodeOperations.js';
+import type { JsonObject } from '../domain/JsonValue.js';
 import { treeOf } from '@punyts/stateui-app/document';
 
 type JsonRecord = Record<string, unknown>;

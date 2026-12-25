@@ -9,12 +9,12 @@ import { SCREENS_APP } from '../screens/ScreensPage.js';
  * screens writes, the view kept on the server, the address (with the editor's address logic). This script only carries what the page cannot
  * read or do itself yet, through the editor's fields:
  *
- * - **In:** the screens listed from the document the live view holds (`boardList`, read again with every new document),
- *   whether the editor shows (`boardEditing`), and what the inspector asks of the live card (`boardDropping`,
- *   `boardPan`). The editor's logic writes the part selected (`boardMark`), the frame (`boardFrame`), what the
+ * - **In:** whether the editor shows (`boardEditing`), and what the inspector asks of the live card
+ *   (`boardDropping`, `boardPan`). The editor's logic lists the screens from the document the live app shows
+ *   (`boardList`, its `LIVE_LOGIC`) and sends the live app to the screen worked on. The editor's logic writes the part selected (`boardMark`), the frame (`boardFrame`), what the
  *   editor's panels leave free (`boardArea`, `boardInset`) and the zoom asked (`zoomGo`), which the board runs itself.
- * - **Out:** the live app sent to the screen worked on (`screenName`), the inspector's presses on the live card
- *   (`boardRelay`) and the hand letting presses through the inspector's shield (`boardHand`, `data-hand`).
+ * - **Out:** the hand letting presses through the inspector's shield (`boardHand`, `data-hand`). The inspector's
+ *   presses on the live card (`boardRelay`) are the editor's logic's.
  * - **Without the editor** the live app fills the window, attached in `#alone`.
  * - `window.magneticScreens` answers the inspector and the tests: the live app's element, the cards' elements (by the
  *   places the board reckons, `boardPlaces`), and the screen worked on.
@@ -27,7 +27,6 @@ const SCREENS_APP = ${JSON.stringify(SCREENS_APP)};
 const alone = document.getElementById('alone');
 /** The board page's element while it is mounted */
 let holder = null;
-let revision = document.body.dataset.revision || '';
 /** The live app in the window, without the editor */
 let aloneApp = null;
 
@@ -35,21 +34,6 @@ function state() { return editor ? editor.state : {}; }
 function current() { return state().screenName || null; }
 function stamp(value) { return { ...value, at: Date.now() }; }
 
-function routeScreen() {
-    const snapshot = host && host.snapshot ? host.snapshot() : undefined;
-    const route = snapshot && snapshot.route;
-    return route && typeof route.screen === 'string' ? route.screen : null;
-}
-
-/** The screens from the document the live view holds (/assets/reads.js), and the app's revision it was read at */
-async function load() {
-    try {
-        const answer = await window.magneticReads.screens();
-        if (!answer) return;
-        shell.revised(answer.revision, true);
-        editor.set({ boardList: { screens: Array.isArray(answer.screens) ? answer.screens : [], start: typeof answer.start === 'string' ? answer.start : null, revision: answer.revision } });
-    } catch { /* offline: the board keeps what it had */ }
-}
 
 /** The live app in the window without the editor, or on its card with it */
 function placeLive(editing) {
@@ -68,18 +52,6 @@ function placeLive(editing) {
             onNavigate: (screen) => editor.set({ boardAsk: stamp({ ask: 'go', value: screen }) })
         });
     }, () => undefined);
-}
-
-/** A press of the inspector's on the live card, which the inspector does until it is the editor's logic (6i) */
-function relayed(relay) {
-    if (!relay || typeof relay !== 'object') return;
-    const value = relay.value;
-    switch (relay.kind) {
-        case 'box': if (typeof value === 'string' && shell.inspectPart) shell.inspectPart(value); return;
-        case 'xrayRemove': if (typeof value === 'string' && shell.removePart) shell.removePart(value); return;
-        case 'xrayUnit': if (typeof value === 'string' && value !== '' && shell.openUnit) shell.openUnit(value); return;
-        case 'xrayAsk': if (typeof value === 'string' && shell.ask) shell.ask(value, value); return;
-    }
 }
 
 /** Every element matching a selector below a root, through the shadow roots */
@@ -152,20 +124,8 @@ if (shell && editor && host) {
         disposed: () => { holder = null; }
     });
     editor.onChange((change) => {
-        const value = change.value;
-        switch (change.path) {
-            case '$.data.screensPanel.screenName': if (value && shell.editing() && routeScreen() !== value && host.navigate) host.navigate(value); return;
-            case '$.data.screensPanel.boardRelay': relayed(value); return;
-            case '$.data.screensPanel.boardHand': if (holder) holder.toggleAttribute('data-hand', value === true); return;
-        }
+        if (change.path === '$.data.screensPanel.boardHand' && holder) holder.toggleAttribute('data-hand', change.value === true);
     });
-    // A new document: the list again, and the live app sent to the screen worked on once its document holds it
-    new MutationObserver(() => {
-        const next = document.body.dataset.revision || '';
-        if (next === revision) return;
-        revision = next;
-        void load().then(() => { const name = current(); if (shell.editing() && name && routeScreen() !== name && host.navigate) host.navigate(name); });
-    }).observe(document.body, { attributes: true, attributeFilter: ['data-revision'] });
-    void load().then(() => placeLive(shell.editing()));
+    placeLive(shell.editing());
 }
 `;

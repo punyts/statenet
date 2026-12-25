@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **The live app leaves the page script.** The host raises `message.live` (what the live view shows) to
+  the apps it mounts and answers their `live` effect (`liveAsk`: navigate, view, draw a node write ahead, undraw,
+  follow a node and the data, set a value in the running app); a mode the editor pins wins over the person's
+  settings. The document and revision reads, the write queue, the language shown, the State and Data tabs, the
+  inspector's write drawing and the unit asks are the editor's logic. Breaking: `window.magneticReads`,
+  `/assets/reads.js` (`editorReads.ts`) and the shell's `send`, `revision`, `request`, `showIn`,
+  `previewLocale`, `openUnit` and `showView` are gone; `drawWrite` moved to `src/stateui/browser/`. Covered by
+  `src/stateui/browser/liveAsk.test.ts` and `drawWrite.test.ts`.
 - **The editor's canvas and views leave the page script.** The free area, the frame, the zoom drivers, the view
   switch, the window's media queries, Statenet's inset and the views' Back are the editor's logic;
   `magneticShell.canvas`, `noScreens`, `appView`, `showContext` and `window.magneticViews` are gone, and
