@@ -287,8 +287,23 @@ export function builtInFunctionsLine(): string {
 }
 
 /**
+ * The paths of functions too many to list one by one, by the component or host that brings them: a group of one by its
+ * path, a larger one as `<prefix>.*` with how many it holds
+ */
+function grouped(paths: readonly string[]): string {
+    const groups = new Map<string, string[]>();
+    for (const path of paths) {
+        const at = path.lastIndexOf('.');
+        const prefix = at < 0 ? path : path.slice(0, at);
+        groups.set(prefix, [...(groups.get(prefix) ?? []), path]);
+    }
+    const named = [...groups].map(([prefix, members]) => (members.length === 1 ? members[0] : `${prefix}.* (${members.length})`));
+    return `and ${paths.length} more: ${named.join(', ')}`;
+}
+
+/**
  * The built-in functions, then the operator's, each with its description as many as fit under the cap, then the paths of
- * the rest, or how many more there are when their paths do not fit either
+ * the rest, or the rest by the component that brings them when their paths do not fit either
  */
 function functionsText({ functions = [] }: GuideContext): string {
     const intro = `${FUNCTIONS_INTRO}\n\n${builtInFunctionsLine()}`;
@@ -302,7 +317,7 @@ function functionsText({ functions = [] }: GuideContext): string {
         const after = index + 1 < functions.length ? also(index + 1).length + 1 : 0;
         if (length + line.length + 1 + after > MAX_TOPIC_CHARS) {
             const rest = also(index);
-            lines.push(length + rest.length <= MAX_TOPIC_CHARS ? rest : `and ${functions.length - index} more`);
+            lines.push(length + rest.length <= MAX_TOPIC_CHARS ? rest : grouped(functions.slice(index).map((more) => more.path)));
             break;
         }
         lines.push(line);
