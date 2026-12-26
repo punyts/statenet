@@ -1646,6 +1646,8 @@ interface PanelApp {
      * in this browser. In the page only; any other panel has none of these
      */
     readonly window?: boolean;
+    /** The page's name, with `window`: the values it keeps in this browser are its own, apart from other pages' */
+    readonly kept?: string;
 }
 
 /** The panel `stateuiHost.mount` returns, and a site page's provider is handed */
@@ -1715,7 +1717,7 @@ class PageView {
             element.append(holder);
             this.holder = holder;
             this.frame = undefined;
-            const runtime = page.createRuntime({ host: holder, nonce: this.nonce, post: (message) => { const copy = structuredClone(message); queueMicrotask(() => this.receive(copy)); }, apps, ...(app.window === true && { window: true }), ...(app.window === true && live !== undefined && { live }) });
+            const runtime = page.createRuntime({ host: holder, nonce: this.nonce, post: (message) => { const copy = structuredClone(message); queueMicrotask(() => this.receive(copy)); }, apps, ...(app.window === true && { window: true }), ...(app.window === true && live !== undefined && { live }), ...(app.window === true && app.kept !== undefined && { kept: app.kept }) });
             this.runtime = runtime;
             this.keys = (event) => runtime.key(event);
             if ((app.keys ?? []).length > 0) window.addEventListener('keydown', this.keys, true);

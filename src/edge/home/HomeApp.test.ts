@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { appPage } from '../http/appPage.js';
 import type { PersonDataset, UiInstanceRepository } from '../../stateui/index.js';
-import { homeData, homeOfPage, keepTab, keptTab } from './HomeApp.js';
+import { HOME_PAGE, homeData, homeOfPage, keepTab, keptTab } from './HomeApp.js';
 
 /** A person's instances in memory: only the person bindings' records */
 function memoryInstances(): UiInstanceRepository {
@@ -51,7 +51,7 @@ describe('Your apps', () => {
     it('should show nothing waiting to a person with no requests, and read the lists back from the page', () => {
         // Arrange
         const data = homeData({ apps: [{ id: 'app-one', name: 'Mine', note: '', own: true, answered: true }] }, { mode: 'system', language: 'en' });
-        const html = appPage({ look: { mode: 'system', language: 'en' }, title: 'Your apps', runtimeUrl: 'http://127.0.0.1:1/runtime/x.html', pageBundle: 'x', app: { document: {}, icons: {} }, data });
+        const html = appPage({ look: { mode: 'system', language: 'en' }, title: 'Your apps', page: HOME_PAGE, runtimeUrl: 'http://127.0.0.1:1/runtime/x.html', pageBundle: 'x', app: { document: {}, icons: {} }, data });
 
         // Act
         const read = homeOfPage(html);

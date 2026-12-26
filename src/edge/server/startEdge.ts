@@ -618,6 +618,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             title: fill(t['signin.title'], { brand: settings.current.name }),
             runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`,
             pageBundle,
+            page: 'magnetic-signin',
             app: await seedPages.document('magnetic-signin', { blueprint: wantsDefault(request) }),
             ...(await pageEdit(request, 'magnetic-signin')),
             data: {
@@ -642,6 +643,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             title,
             runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`,
             pageBundle,
+            page: 'magnetic-link',
             app: await seedPages.document('magnetic-link', { blueprint: wantsDefault(request) }),
             ...(await pageEdit(request, 'magnetic-link')),
             data: { '$.data.link': { title, message, remixToken: remix ?? '' } }
@@ -950,7 +952,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     /** Sends a page of the system seed in the person's look, with its data, on its screen `start` when given */
     const sendSeedPage: SendSeedPage = async (request, response, look, name, title, data, status, start) => {
         const app = await seedPages.document(name, { blueprint: wantsDefault(request) });
-        sendAppPage(request, response, appPage({ look, title, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: start === undefined ? app : { ...app, document: { ...app.document, start } }, data, ...(await pageEdit(request, name)) }), status);
+        sendAppPage(request, response, appPage({ look, title, page: name, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: start === undefined ? app : { ...app, document: { ...app.document, start } }, data, ...(await pageEdit(request, name)) }), status);
     };
     /** Each person's editor, made from Magnetic's version and kept when they change it */
     const editors = new EditorApps(toolsOf, stamps, () => seedPages, exclusive);
@@ -1646,7 +1648,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const newest = (a: { readonly updatedAt: Date }, b: { readonly updatedAt: Date }): number => b.updatedAt.getTime() - a.updatedAt.getTime();
         const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
         const sendBoard = async (title: string, data: Record<string, unknown>): Promise<void> =>
-            sendAppPage(request, response, appPage({ look, title, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await seedPages.document(APPS_PAGE, { blueprint: wantsDefault(request) }), data, zoom: true, ...(await pageEdit(request, APPS_PAGE)) }));
+            sendAppPage(request, response, appPage({ look, title, page: APPS_PAGE, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await seedPages.document(APPS_PAGE, { blueprint: wantsDefault(request) }), data, zoom: true, ...(await pageEdit(request, APPS_PAGE)) }));
         if (which === undefined) {
             const orgWords = orgTextsOf(look.language);
             const roleWords = (role: string): string => orgWords[`orgs.role.${role}` as keyof typeof orgWords] ?? role;
@@ -1752,7 +1754,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         sendAppPage(
             request,
             response,
-            appPage({ look, title: fill(t['home.pageTitle'], { brand: settings.current.name }), runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await homeDocument(request, services, user.id), data: homeData(data, look, await keptTab(services.instancesOf(user.id), HOME_APP_ID)), edit: '/home' })
+            appPage({ look, title: fill(t['home.pageTitle'], { brand: settings.current.name }), page: HOME_PAGE, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await homeDocument(request, services, user.id), data: homeData(data, look, await keptTab(services.instancesOf(user.id), HOME_APP_ID)), edit: '/home' })
         );
     }
 
@@ -1844,7 +1846,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             const name = settings.current.name;
             const look: PageLook = { language: 'en', mode: 'system' };
             const data = { '$.data.privacy': { name, values: { brand: name, operator: privacy.operator, email: privacy.email } } };
-            sendAppPage(request, response, appPage({ look, title: `Privacy - ${name}`, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await seedPages.document('magnetic-privacy', { blueprint: wantsDefault(request) }), data, ...(await pageEdit(request, 'magnetic-privacy')) }));
+            sendAppPage(request, response, appPage({ look, title: `Privacy - ${name}`, page: 'magnetic-privacy', runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await seedPages.document('magnetic-privacy', { blueprint: wantsDefault(request) }), data, ...(await pageEdit(request, 'magnetic-privacy')) }));
             return true;
         }
         if (method === 'GET' && path === '/signin') {
@@ -2308,7 +2310,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         if (!editing) {
             const screen = /\/screens\/([a-z][a-z0-9-]*)$/.exec(address.pathname)?.[1] ?? '';
             const data = { '$.data.run.appName': app.name, '$.data.run.screen': screen, '$.data.run.query': address.search, '$.data.run.appId': app.id };
-            return appPage({ ...page, app: await seedPages.document(RUN_PAGE, { blueprint: wantsDefault(request) }), data });
+            return appPage({ ...page, page: RUN_PAGE, app: await seedPages.document(RUN_PAGE, { blueprint: wantsDefault(request) }), data });
         }
         // The person's own editor, else Magnetic's, with a notice; `?editor=default` asks for what an admin published,
         // `?editor=code` for the seed's
@@ -2343,7 +2345,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             [EDITOR_INPUTS.personas]: Object.fromEntries([['-', { _label: t['prefs.basePersona'] }], ...personas.map((name) => [name, { _label: name }])])
         };
         const pages = Object.fromEntries([...EDITOR_PAGES].map(([url, contract]) => [contract.name, { url, title: t[PAGE_TITLES[contract.name] ?? 'editor.title'] }]));
-        return appPage({ ...page, app: { document: editor.document, icons: editor.icons }, data, pages });
+        return appPage({ ...page, page: EDITOR_APP, app: { document: editor.document, icons: editor.icons }, data, pages });
     }
 
     /** `GET /apps/<appId>` of an app the person owns: the app, with the editor a key chord away. False for any other */
@@ -2828,7 +2830,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                 }
                 const data = { '$.data.busy': { again: safeNext(request.url), phase: 'waiting' } };
                 response.setHeader('Retry-After', '3');
-                sendAppPage(request, response, appPage({ look, title: `${BUSY_TITLES[look.language] ?? BUSY_TITLES.en} · Magnetic`, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app, data }), 503);
+                sendAppPage(request, response, appPage({ look, title: `${BUSY_TITLES[look.language] ?? BUSY_TITLES.en} · Magnetic`, page: 'magnetic-busy', runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app, data }), 503);
                 return true;
             }
         },
@@ -2839,7 +2841,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             const look: PageLook = { language: languageOf(request.headers['accept-language']), mode: 'system' };
             const app = await seedPages.document(ERROR_PAGE, { blueprint: wantsDefault(request) });
             const title = `${ERROR_TITLES[kind][look.language] ?? ERROR_TITLES[kind].en} · Magnetic`;
-            sendAppPage(request, response, appPage({ look, title, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app, data: errorPageData(kind, safeNext(request.url)), ...(await pageEdit(request, ERROR_PAGE)) }), status);
+            sendAppPage(request, response, appPage({ look, title, page: ERROR_PAGE, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app, data: errorPageData(kind, safeNext(request.url)), ...(await pageEdit(request, ERROR_PAGE)) }), status);
             return true;
         },
         socketMessagesPerSecond: options.socketMessagesPerSecond ?? DEFAULT_SOCKET_MESSAGES_PER_SECOND,

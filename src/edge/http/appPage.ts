@@ -7,6 +7,8 @@ import type { PageLook } from './pages.js';
 export interface AppPageOptions {
     readonly look: PageLook;
     readonly title: string;
+    /** The page's name (`data-page`): the values its app keeps in the browser are kept under it, apart from other pages' */
+    readonly page: string;
     /** The runtime page, on the runtime origin, which the host script is given */
     readonly runtimeUrl: string;
     /** The hash of the page bundle (`/assets/page/<hash>.js`), which runs the app in the page */
@@ -95,7 +97,7 @@ export function appPage(options: AppPageOptions): string {
         '<link rel="stylesheet" href="/assets/app-page.css">',
         ...(options.zoom === true ? ['<link rel="stylesheet" href="/assets/zoom.css">'] : []),
         '</head>',
-        `<body class="view app-page${options.whole === true ? ' whole' : ''}" data-runtime-url="${escapeHtml(options.runtimeUrl)}" data-surface="page" data-mode="${options.look.mode}" data-motion="${options.look.motion ?? 'system'}" data-locale="${escapeHtml(live?.locale ?? options.look.language)}"${options.edit === undefined ? '' : ` data-edit="${escapeHtml(options.edit)}"`}${attributes}>`,
+        `<body class="view app-page${options.whole === true ? ' whole' : ''}" data-runtime-url="${escapeHtml(options.runtimeUrl)}" data-surface="page" data-mode="${options.look.mode}" data-motion="${options.look.motion ?? 'system'}" data-locale="${escapeHtml(live?.locale ?? options.look.language)}" data-page="${escapeHtml(options.page)}"${options.edit === undefined ? '' : ` data-edit="${escapeHtml(options.edit)}"`}${attributes}>`,
         '<div class="page-app" id="page-app"></div>',
         block('page-app-document', options.app),
         block('page-app-data', options.data),
@@ -144,7 +146,7 @@ if (Object.keys(pages).length > 0) {
         }
     });
 }
-const panel = window.stateuiHost.mount(holder, { ...app, inPage: true, window: true }, document.title);
+const panel = window.stateuiHost.mount(holder, { ...app, inPage: true, window: true, kept: document.body.dataset.page }, document.title);
 window.stateuiPageApp = panel;
 holder.addEventListener('stateui:ready', () => {
     panel.write(Object.entries(data).map(([path, value]) => ({ path, value })), { logic: true });
