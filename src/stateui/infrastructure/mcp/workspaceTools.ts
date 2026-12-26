@@ -21,6 +21,7 @@ import { createNodeTools } from './nodeTools.js';
 import { createPartAppTools } from './partAppTools.js';
 import { createPartTools } from './partTools.js';
 import { createPatternTools } from './patternTools.js';
+import { MatchedArrangements } from './matchedArrangements.js';
 import { createRunTools } from './runTools.js';
 import { createStateTools } from './stateTools.js';
 import { createThemeTools } from './themeTools.js';
@@ -57,11 +58,12 @@ export interface WorkspaceToolDependencies {
  */
 export function createWorkspaceTools(dependencies: WorkspaceToolDependencies): readonly UiToolDefinition[] {
     const { useCases, hub, liveViews, calls, effects, authorities, instanceViews, browser } = dependencies;
+    const matched = new MatchedArrangements();
     return [
-        ...createCatalogTools(useCases),
-        ...createAppTools(useCases, browser, instanceViews),
+        ...createCatalogTools(useCases, matched),
+        ...createAppTools(useCases, browser, instanceViews, matched),
         ...createPartTools(useCases, liveViews),
-        ...createPartAppTools(useCases),
+        ...createPartAppTools(useCases, matched),
         ...createNodeTools(useCases),
         ...createThemeTools(useCases, dependencies.presets ?? []),
         ...createModelTools(useCases),

@@ -2,6 +2,7 @@ import { ARCHETYPES } from '@punyts/stateui-app/core';
 import type { Archetype } from '@punyts/stateui-app/core';
 import type { UiBuilderUseCases } from '../../config/createUiBuilder.js';
 import type { MissingPart, TreeChoice } from '../../application/partAppCheck.js';
+import type { MatchedArrangements } from './matchedArrangements.js';
 import type { CreatePartApp, CreatePartAppResult, ScreenPlaceholder } from '../../application/use-cases/CreateApp.js';
 import type { ScreenEntry } from '../../application/use-cases/ConfigureApp.js';
 import type { CreateScreenResult } from '../../application/use-cases/CreateScreen.js';
@@ -18,7 +19,7 @@ export const USES_TEXT =
 
 /** What the descriptions teach about a node tree or a pattern */
 const TREE_TEXT =
-    'a node tree ({ component, ...properties, children }) or { pattern, params?, arrangement? }: a library or owner screen pattern from ui_patterns_search, copied once with the params you give (each one left out takes its default) as ordinary nodes, laid out as the arrangement you name (ui_patterns_search lists them; the first when left out)';
+    'a node tree ({ component, ...properties, children }) or { pattern, params?, arrangement? }: a library or owner screen pattern from ui_patterns_search, copied once with the params you give (each one left out takes its default) as ordinary nodes, laid out as the arrangement you name (ui_patterns_search lists them; left out, the one the latest search matched to its need, else the first)';
 
 /** The app node's properties `ui_app_create` takes */
 export const APP_ARGUMENT = {
@@ -82,7 +83,7 @@ const SCREEN = defineInput({
     },
     pattern: { type: 'string', description: 'A library screen pattern to start from. Give pattern or root' },
     patternParams: { type: 'object', description: 'With pattern: the values of the pattern\'s params' },
-    arrangement: { type: 'string', description: 'With pattern: the arrangement to lay it out as, one ui_patterns_search lists under it; the first when left out' },
+    arrangement: { type: 'string', description: 'With pattern: the arrangement to lay it out as, one ui_patterns_search lists under it; left out, the one the latest search matched to its need, else the first' },
     root: { type: 'object', description: 'The screen\'s root node tree ({ component, ...properties, children }). Give pattern or root' }
 });
 
@@ -175,7 +176,7 @@ export interface PartAppCreateArguments {
 }
 
 /** `ui_app_create`: an app of parts */
-export async function runPartAppCreate(createPartApp: CreatePartApp, args: PartAppCreateArguments): Promise<ToolOutcome> {
+export async function runPartAppCreate(createPartApp: CreatePartApp, args: PartAppCreateArguments, matched: MatchedArrangements): Promise<ToolOutcome> {
     const { themes } = args;
     if (themes !== undefined && (!Array.isArray(themes) || !themes.every((theme) => typeof theme === 'string'))) {
         return fail('invalid-argument', 'themes must be a list of theme names', { argument: 'themes' });
@@ -187,8 +188,10 @@ export async function runPartAppCreate(createPartApp: CreatePartApp, args: PartA
     if (screens !== undefined && !(Array.isArray(screens) && screens.every(isPlaceholderEntry))) {
         return fail('invalid-argument', 'screens must be a list of { name, title?, params? }', { argument: 'screens' });
     }
-    const home = args.home === undefined ? undefined : treeChoice(args.home, 'home');
-    if (home !== undefined && 'isError' in home) return home;
+    const given = args.home === undefined ? undefined : treeChoice(args.home, 'home');
+    if (given !== undefined && 'isError' in given) return given;
+    const followed = given === undefined ? undefined : matched.follow(given);
+    const home = followed?.choice;
     const result = await createPartApp.execute({
         name: args.name,
         ...(home !== undefined && { home }),
@@ -201,7 +204,7 @@ export async function runPartAppCreate(createPartApp: CreatePartApp, args: PartA
         ...(screens !== undefined && { screens: screens as ScreenPlaceholder[] })
     });
     if (result.kind === 'created') {
-        return succeed({ name: result.name, id: result.id, revision: result.revision, start: 'home', slots: result.slots, warnings: withGuides(result.warnings) });
+        return succeed({ name: result.name, id: result.id, revision: result.revision, start: 'home', slots: result.slots, warnings: withGuides(result.warnings), ...(followed?.matched !== undefined && { arrangement: followed.matched }) });
     }
     return sharedOutcome(result, 'home', 'created');
 }
@@ -219,7 +222,7 @@ function isScreenEntry(value: unknown): value is ScreenEntry {
 }
 
 /** `ui_app_configure` and `ui_screen_create`, when the server has parts */
-export function createPartAppTools(useCases: Pick<UiBuilderUseCases, 'configureApp' | 'createScreen'>): readonly UiToolDefinition[] {
+export function createPartAppTools(useCases: Pick<UiBuilderUseCases, 'configureApp' | 'createScreen'>, matched: MatchedArrangements): readonly UiToolDefinition[] {
     const { configureApp, createScreen } = useCases;
     if (configureApp === undefined || createScreen === undefined) return [];
     return [
@@ -266,7 +269,7 @@ export function createPartAppTools(useCases: Pick<UiBuilderUseCases, 'configureA
         {
             name: 'ui_screen_create',
             description:
-                'Build time: add a screen to an app (the first becomes its start), or fill a placeholder ui_app_create made (keeping its title and params unless given): a title, typed params and a root, a node tree (root) or a screen pattern from ui_patterns_search (pattern, patternParams and arrangement; a field, fields or codes param left out takes those of the model its dataset param binds in uses.data, any other its default), copied once as ordinary nodes. The screen is the whole view while shown, so it places its own header and menu; a navigate command targets it by name with the params as value. It writes the app: expectedRevision and the returned revision are the app\'s, and the app is checked as a whole first. Returns { app, name, revision, slots, warnings, patterns? }: slots are the places of the pattern to fill, each { name, path, description } with the node path for ui_nodes_write (none for a root); patterns, for a root with at most one child, names screen patterns that match the screen and could build it at once.',
+                'Build time: add a screen to an app (the first becomes its start), or fill a placeholder ui_app_create made (keeping its title and params unless given): a title, typed params and a root, a node tree (root) or a screen pattern from ui_patterns_search (pattern, patternParams and arrangement; a field, fields or codes param left out takes those of the model its dataset param binds in uses.data, any other its default), copied once as ordinary nodes. The screen is the whole view while shown, so it places its own header and menu; a navigate command targets it by name with the params as value. It writes the app: expectedRevision and the returned revision are the app\'s, and the app is checked as a whole first. Returns { app, name, revision, slots, warnings, arrangement?, patterns? }: arrangement names the one a pattern without one took from the latest ui_patterns_search, which matched it to the need; slots are the places of the pattern to fill, each { name, path, description } with the node path for ui_nodes_write (none for a root); patterns, for a root with at most one child, names screen patterns that match the screen and could build it at once.',
             inputSchema: SCREEN.schema,
             annotations: WRITES,
             run: async (args) => {
@@ -281,8 +284,9 @@ export function createPartAppTools(useCases: Pick<UiBuilderUseCases, 'configureA
                 if (root !== undefined && typeof root['component'] !== 'string') {
                     return fail('invalid-argument', 'root must be a node tree with a "component"', { argument: 'root' });
                 }
-                const choice: TreeChoice =
-                    root !== undefined ? { node: root } : { pattern: pattern as string, ...(patternParams !== undefined && { params: patternParams }), ...(arrangement !== undefined && { arrangement }) };
+                const { choice, matched: followed } = matched.follow(
+                    root !== undefined ? { node: root } : { pattern: pattern as string, ...(patternParams !== undefined && { params: patternParams }), ...(arrangement !== undefined && { arrangement }) }
+                );
                 const result = await createScreen.execute({
                     app,
                     name,
@@ -291,7 +295,17 @@ export function createPartAppTools(useCases: Pick<UiBuilderUseCases, 'configureA
                     ...(title !== undefined && { title }),
                     ...(params !== undefined && { params })
                 });
-                if (result.kind === 'created') return succeed({ app, name, revision: result.revision, slots: result.slots, warnings: withGuides(result.warnings), ...(result.patterns.length > 0 && { patterns: result.patterns }) });
+                if (result.kind === 'created') {
+                    return succeed({
+                        app,
+                        name,
+                        revision: result.revision,
+                        slots: result.slots,
+                        warnings: withGuides(result.warnings),
+                        ...(followed !== undefined && { arrangement: followed }),
+                        ...(result.patterns.length > 0 && { patterns: result.patterns })
+                    });
+                }
                 return sharedOutcome(result, pattern !== undefined ? 'pattern' : 'root', 'created');
             }
         }

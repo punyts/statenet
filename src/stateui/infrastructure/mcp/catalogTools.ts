@@ -6,6 +6,7 @@ import { DEFAULT_ASSET_LIMIT, MAX_ASSET_LIMIT } from '../../application/use-case
 import { DEFAULT_SEARCH_LIMIT, MAX_SEARCH_LIMIT } from '../StateUiComponentCatalog.js';
 import { ARCHETYPE_SEARCH_TEXT, READ_ONLY, defineInput, fail, succeed } from './toolKit.js';
 import type { UiToolDefinition } from './toolKit.js';
+import type { MatchedArrangements } from './matchedArrangements.js';
 
 const COMPONENTS_SEARCH = defineInput({
     need: { type: 'string', required: true, allowEmpty: true, description: 'What the component is for, in plain words, such as "pick a date range" or "show totals by month"' },
@@ -41,9 +42,13 @@ const TOKENS_LIST = defineInput({
     includeThemed: { type: 'boolean', description: 'true: also list the properties a theme sets with ui_theme_write set-default (themed): each with the values a theme may give, the values only a node may choose (nodeOnly), and its components; one default without a component reaches every component that has the property' }
 });
 
-/** The catalog tools: discover the components, assets and theme tokens an application can use */
+/**
+ * The catalog tools: discover the components, assets and theme tokens an application can use. A pattern search notes
+ * the arrangements it matched in `matched`, which the create tools follow
+ */
 export function createCatalogTools(
-    useCases: Pick<UiBuilderUseCases, 'searchComponents' | 'searchPatterns' | 'getComponent' | 'searchAssets' | 'listTokens'>
+    useCases: Pick<UiBuilderUseCases, 'searchComponents' | 'searchPatterns' | 'getComponent' | 'searchAssets' | 'listTokens'>,
+    matched: MatchedArrangements
 ): readonly UiToolDefinition[] {
     return [
         {
@@ -72,7 +77,7 @@ export function createCatalogTools(
         {
             name: 'ui_patterns_search',
             description:
-                'Find a ready screen for a need, described in plain words ("online store product page", "sign in"), your own patterns (ui_pattern_write) and the library ones, best first: name, kind, from (the address and version of a library pattern; absent for your own), summary, the purpose phrases that matched, its slots (where your content goes), its params (a title and the dataset paths, with defaults), the components it uses and its arrangements (name to summary: the layouts it offers, the first by default; arrangement names the one the need matched). Start a screen from the one that fits, in the arrangement your plan asks for (ui_app_create home or ui_screen_create pattern and arrangement), then fill its slots. Shell screens (universal.screen.bottomTabs, feed, homeTiles, threePane, canvasWorkspace, chatFirst, lanes, magazine, controlRoom, splitHero, stepByStep, topNavigation, sideNavigation, marketing) bring the frame of a screen, its header and menu: search by what the app is for and where it is used. The result is never empty: weak: true means nothing fitted well, and a need that matches nothing lists the patterns. On a server with embeddings, byMeaning: true marks a pattern found by what the need means rather than by its words.',
+                'Find a ready screen for a need, described in plain words ("online store product page", "sign in"), your own patterns (ui_pattern_write) and the library ones, best first: name, kind, from (the address and version of a library pattern; absent for your own), summary, the purpose phrases that matched, its slots (where your content goes), its params (a title and the dataset paths, with defaults), the components it uses and its arrangements (name to summary: the layouts it offers, the first by default; arrangement names the one the need matched, which a create of the pattern without an arrangement then takes). Start a screen from the one that fits (ui_app_create home or ui_screen_create pattern, and arrangement to choose another layout than the one matched), then fill its slots. Shell screens (universal.screen.bottomTabs, feed, homeTiles, threePane, canvasWorkspace, chatFirst, lanes, magazine, controlRoom, splitHero, stepByStep, topNavigation, sideNavigation, marketing) bring the frame of a screen, its header and menu: search by what the app is for and where it is used. The result is never empty: weak: true means nothing fitted well, and a need that matches nothing lists the patterns. On a server with embeddings, byMeaning: true marks a pattern found by what the need means rather than by its words.',
             inputSchema: PATTERNS_SEARCH.schema,
             annotations: READ_ONLY,
             run: async (args) => {
@@ -84,6 +89,7 @@ export function createCatalogTools(
                 if (outcome.kind === 'invalid-argument') {
                     return fail('invalid-argument', `Unknown ${outcome.argument}; use one of: ${outcome.allowed.join(', ')}`, { argument: outcome.argument, allowed: outcome.allowed });
                 }
+                matched.note(outcome.result);
                 return succeed(outcome.result);
             }
         },

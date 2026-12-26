@@ -7,6 +7,7 @@ import { CREATES, READ_ONLY, defineInput, fail, runtimeNodePath, statePath, succ
 import type { ToolOutcome, UiToolDefinition } from './toolKit.js';
 import { isRunTarget, RUN_APP_FIELDS, runName, runTargets } from './runTarget.js';
 import type { RunTargetDependencies } from './runTarget.js';
+import type { MatchedArrangements } from './matchedArrangements.js';
 
 const APP_CREATE = defineInput({
     name: {
@@ -56,20 +57,22 @@ export function createAppTools(
     /** The headless page, for ui_tree with rendered: true; absent, that answers browser-unavailable */
     browser: Pick<PreviewBrowser, 'rendered' | 'open'> | undefined,
     /** The views of app parts */
-    instanceViews: RunTargetDependencies['instanceViews']
+    instanceViews: RunTargetDependencies['instanceViews'],
+    /** The arrangements the latest pattern search matched, which a home pattern without one takes */
+    matched: MatchedArrangements
 ): readonly UiToolDefinition[] {
     const resolve = runTargets({ useCases, instanceViews });
     return [
         {
             name: 'ui_app_create',
             description:
-                `Build time: create an app of the owner's parts, with a title, the parts it uses, the app node (app: its layout, toasts and app events; the title becomes its _title, the document title) and the first screen, home (its start screen; home: a node tree or a screen pattern from ui_patterns_search). screens makes the plan's other screens as placeholders, so menus can navigate to them at once; ui_screen_create fills each placeholder or adds a screen. themes, data and logic are the parts of uses (ui_app_configure sets uses whole, external included). The app is checked as a whole first: a part that does not exist comes back with the nearest names, an error with its part and path, and nothing is created. Returns { name, id, revision, start, slots, warnings }: slots are the home pattern's places to fill, each { name, path, description } with the node path for ui_nodes_write (none for a node tree).`,
+                `Build time: create an app of the owner's parts, with a title, the parts it uses, the app node (app: its layout, toasts and app events; the title becomes its _title, the document title) and the first screen, home (its start screen; home: a node tree or a screen pattern from ui_patterns_search). screens makes the plan's other screens as placeholders, so menus can navigate to them at once; ui_screen_create fills each placeholder or adds a screen. themes, data and logic are the parts of uses (ui_app_configure sets uses whole, external included). The app is checked as a whole first: a part that does not exist comes back with the nearest names, an error with its part and path, and nothing is created. Returns { name, id, revision, start, slots, warnings, arrangement? }: arrangement names the one a home pattern without one took from the latest ui_patterns_search, which matched it to the need; slots are the home pattern's places to fill, each { name, path, description } with the node path for ui_nodes_write (none for a node tree).`,
             inputSchema: APP_CREATE.schema,
             annotations: CREATES,
             run: async (args) => {
                 const parsed = APP_CREATE.parse(args);
                 if (!parsed.ok) return invalidArgument(parsed);
-                return runPartAppCreate(useCases.createPartApp, parsed.value);
+                return runPartAppCreate(useCases.createPartApp, parsed.value, matched);
             }
         },
         {
