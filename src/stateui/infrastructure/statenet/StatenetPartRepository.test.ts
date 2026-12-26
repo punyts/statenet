@@ -45,6 +45,22 @@ describe('StatenetPartRepository', () => {
         await expect(written).rejects.toBeInstanceOf(PartsUnavailableError);
     });
 
+    it('should read a model again before refusing records its fields as read before do not take, as after another server changed it', async () => {
+        // Arrange: the models here hear no part change, as a server before another server's notice comes
+        const made = parts();
+        await made.parts.create({ kind: 'models', name: 'product', body: MODEL });
+        await made.parts.create({ kind: 'data', name: 'products', body: { model: 'product', records: { p1: { title: 'Lamp' } } } as UiPartBodies['data'] });
+        await made.parts.write('models', 'product', { fields: { title: { type: 'string' }, short: { type: 'string' } } } as UiPartBodies['models'], 1);
+
+        // Act
+        const written = await made.parts.write('data', 'products', { model: 'product', records: { p1: { title: 'Lamp', short: 'L' } } } as UiPartBodies['data'], 1);
+        const refused = await made.parts.write('data', 'products', { model: 'product', records: { p1: { title: 'Lamp', long: 'Lamp' } } } as UiPartBodies['data'], 2);
+
+        // Assert
+        expect(written).toEqual({ kind: 'written', revision: 2 });
+        expect(refused).toMatchObject({ kind: 'invalid' });
+    });
+
     it("should refuse a write to the part index and to a part's @part header", async () => {
         // Arrange
         const made = parts();

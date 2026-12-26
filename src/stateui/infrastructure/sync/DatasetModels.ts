@@ -251,6 +251,17 @@ export class DatasetModels {
         return recordsReason(fields, dataset, '$', () => records as JsonValue, [{ path: '$', op: 'set', value: records as ServerWrite['value'] }]);
     }
 
+    /**
+     * Reads a model from the stored parts again, for a write its fields as read before refuse: another server may have
+     * changed it, and that server's notice of the change may not have come yet. The datasets of that model are checked
+     * with what is read
+     */
+    async refresh(model: string): Promise<void> {
+        this.models.delete(model);
+        const fields = await this.readModel(model);
+        for (const entry of this.entries.values()) if (entry.ready && entry.model === model) entry.fields = fields;
+    }
+
     /** Drops a model read for a step that did not land */
     forget(model: string): void {
         this.models.delete(model);

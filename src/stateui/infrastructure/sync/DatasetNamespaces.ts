@@ -174,7 +174,12 @@ export class DatasetNamespaces {
                         return { result: 'reject', reason: MODEL_NOT_READ };
                     }
                     const reason = recordsReason(model, name, RECORDS_PATH, (path) => get(path) as JsonValue | undefined, [write as ServerWrite]);
-                    return reason === undefined ? undefined : { result: 'reject', reason };
+                    if (reason === undefined) return undefined;
+                    // the model as read before may be one another server just changed: it is read again, so a write tried
+                    // again is checked with the stored one
+                    const cached = prepared === 'unread' ? models?.modelOf(name) : undefined;
+                    if (cached !== undefined) void models?.refresh(cached).catch(() => undefined);
+                    return { result: 'reject', reason };
                 });
                 const created = this.options.created;
                 if (created !== undefined) {

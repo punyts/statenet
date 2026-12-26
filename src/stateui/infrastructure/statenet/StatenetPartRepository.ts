@@ -89,6 +89,8 @@ export interface ModelReads {
     prepare(model: string, body?: unknown): Promise<void>;
     /** Drops a model taken from a step that did not land */
     forget(model: string): void;
+    /** Reads a model from the stored parts again, for records its fields as read before refuse */
+    refresh(model: string): Promise<void>;
     /** Why a dataset's body leaves its records invalid against its model, read by `prepare` */
     recordsProblem(dataset: string, body: unknown): string | undefined;
 }
@@ -391,16 +393,18 @@ export class StatenetPartRepository implements UiPartRepository {
     /**
      * Reads each model the datasets of a step name before the step is ordered, taking a model the step itself writes
      * from its body; answers what drops those taken from the step, for a step that does not land, and the first dataset
-     * whose records the models refuse
+     * whose records the models refuse. A model read before that refuses the records is read again first: another
+     * server may have changed it a moment ago (`DatasetModels.refresh`)
      */
     private async prepareModels(parts: readonly Written[]): Promise<{ readonly forget: () => void; readonly problem?: string }> {
         const models = this.options.models;
         if (models === undefined) return { forget: () => undefined };
         const written = new Map(parts.filter((part) => part.kind === 'models').map((part) => [part.name, part.body]));
-        const named = new Set(parts.filter((part) => part.kind === 'data').flatMap((part) => {
-            const model = typeof part.body === 'object' && part.body !== null ? (part.body as { model?: unknown }).model : undefined;
-            return typeof model === 'string' ? [model] : [];
-        }));
+        const modelOf = (body: unknown): string | undefined => {
+            const model = typeof body === 'object' && body !== null ? (body as { model?: unknown }).model : undefined;
+            return typeof model === 'string' ? model : undefined;
+        };
+        const named = new Set(parts.filter((part) => part.kind === 'data').flatMap((part) => modelOf(part.body) ?? []));
         const taken: string[] = [];
         for (const model of named) {
             if (written.has(model)) {
@@ -414,7 +418,13 @@ export class StatenetPartRepository implements UiPartRepository {
             for (const model of taken) models.forget(model);
         };
         for (const part of parts) {
-            const problem = part.kind === 'data' ? models.recordsProblem(part.name, part.body) : undefined;
+            if (part.kind !== 'data') continue;
+            let problem = models.recordsProblem(part.name, part.body);
+            const model = modelOf(part.body);
+            if (problem !== undefined && model !== undefined && !written.has(model)) {
+                await models.refresh(model);
+                problem = models.recordsProblem(part.name, part.body);
+            }
             if (problem !== undefined) return { forget, problem };
         }
         return { forget };
