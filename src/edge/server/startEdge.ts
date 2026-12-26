@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { APP_PAGE_CSP, COMMON_HEADERS, copyAppParts, HttpError, installStarters, isNetworkRequest, loadChunk3d, loadHostScript, loadRuntimeBundle, MemoryGrantKeys, PathTokens, requestHostName, startHttpServer } from '../../stateui/index.js';
 import { buildServerInstructions, createAgentTools, createKits, createStateUiServices, StateUiComponentCatalog, toComponentView } from '../../stateui/index.js';
-import { editorLibrary, editorSourceParts } from '@punyts/stateui-app/document';
+import { codeModelsOf, editorCodeFor, editorLibrary, editorSourceParts } from '@punyts/stateui-app/document';
 import { appNamespace, defaultsPersonOf, starterId } from '../../stateui/index.js';
 import type { GrantKeys, HttpTenant, NetworkListener, PreviewBrowser, TenantAnswer, UiToolDefinition } from '../../stateui/index.js';
 import type { StateUiServices } from '../../stateui/index.js';
@@ -2586,13 +2586,21 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     async function inspectRoute(request: IncomingMessage, response: ServerResponse, method: string, services: StateUiServices, app: AppPart, what: string): Promise<void> {
         const tools = toolsOf(services);
         const url = new URL(request.url ?? '/', 'http://localhost');
-        // The app's source for the editor's reads in the page (its `inspectSource` read): the part's revision and body, and the
-        // parts its bindings name, each dataset as its model only; the page computes the rest from the document it holds
+        // The app's source for the editor's reads in the page (its `inspectSource` read): the part's revision and body, the
+        // parts its bindings name, each dataset as its model only, and the parts the Code pane shows; the page computes the
+        // rest from the document it holds
         if (what === '/source' && method === 'GET') {
             // An editor opened: the owner's usage index, which the first write waits for (a second with hundreds of
             // parts), is built now, while the person looks
             void services.parts.usage().catch(() => undefined);
-            sendJson(response, 200, { revision: app.revision, body: app.body, parts: editorSourceParts(await scopePartsOf(services, app)) });
+            const parts = editorSourceParts(await scopePartsOf(services, app));
+            const body = app.body as unknown as Record<string, unknown>;
+            // The themes, modules and models the Code pane shows, each at its revision (editor-all-stateui.md 6x)
+            const code = await editorCodeFor(body, codeModelsOf({ revision: app.revision, body, parts }), async (kind, name) => {
+                const found = await services.parts.findByName(kind, name);
+                return found === undefined ? undefined : { revision: found.revision, body: found.body };
+            });
+            sendJson(response, 200, { revision: app.revision, body: app.body, parts, code });
             return;
         }
         if (what === '/nodes' && method === 'POST') {

@@ -9,14 +9,15 @@ import { isKeptView, keptPlaceOf } from '../editor/EditorViews.js';
 import type { EditorViews } from '../editor/EditorViews.js';
 import { LOGIC_GROUPS as GROUPS } from '../logic/LogicPage.js';
 import { THEME_DEFAULT_PRESET, themeFacetChoices, themePresetChoices } from '../theme/ThemePage.js';
-import { screenInfoOf, unitFailures, unitsOf } from '@punyts/stateui-app/document';
+import { CODE_KINDS, screenCode, unitFailures } from '@punyts/stateui-app/document';
+import type { CodeKind } from '@punyts/stateui-app/document';
 import { ownerTreeOf } from '../inspector/viewInfo.js';
 import type { GraphConnection, PartHeaderView, StatenetInput, ThemeBody } from '../inspector/viewInfo.js';
 import { heldContent, logicDataProblems, scopePartsFor } from '@punyts/stateui-app/document';
 import type { Shapes } from '@punyts/stateui-app/document';
 import { DEFAULT_LOCALE, isLanguageCode } from '@punyts/stateui-app/core';
 import { APP_TREE, localeInfo, overlayPaths } from '@punyts/stateui-app/document';
-import { FACET_KINDS, facetOfPath, isFacetKind, namedFacets, resolveModel, resolveTheme } from '@punyts/stateui-app/core';
+import { FACET_KINDS, facetOfPath, isFacetKind, namedFacets, resolveTheme } from '@punyts/stateui-app/core';
 import type { FacetedTheme } from '@punyts/stateui-app/core';
 import { componentPreviews, componentSettings, previewNames } from './componentPreviews.js';
 import type { PreviewSources } from './componentPreviews.js';
@@ -133,18 +134,19 @@ class Refused extends Error {
  *   paths the Theme view's cards draw (`themeLayerParts`). `POST theme`: a change to the app's themes or a theme's tokens.
  * - `GET components`: the owner's components, each with the apps and components that use it. `POST components`: one
  *   created, its details or tree written, or deleted, at its own revision (docs/design/components-view.md).
- * - `GET logic` and `POST logic`: the app's units with where each runs; one unit set or removed.
+ * - `GET logic`: the test run's last failure of each unit, the connections and the functions a compute or an effect
+ *   may run; the units, handlers and screens are the page's (`logicInfo`, editor-all-stateui.md 6x). `POST logic`: one
+ *   unit set or removed.
  *   A `POST add`, `POST theme` or `POST logic` that writes the app (a part put to use in it, a theme taken into or
  *   out of use, a unit of its own) takes `revision`, the app's revision the change was made at (400 without one, 409
  *   when the app is at another), and answers `appRevision`, the one the change left. A change that leaves the app as
  *   it is (a theme's tokens, a module's unit, a new model) answers none.
- * - `GET locale`: the app's texts, each with its translations by language and the components' own, the count of linked
- *   texts, and the translations whose text is gone (`localeInfo`). `POST locale` (at the app's revision, answering
+ * - The Locale view reads the app's texts in the page (`localeInfo`). `POST locale` (at the app's revision, answering
  *   `appRevision`): translations set or removed, a language removed, the translations whose text is gone
  *   removed, or the app's default language set (`changeLocale`); refused after some trees were saved, it answers the
  *   revision they reached and the trees saved (`appRevision`, `saved`).
  * - `GET kept?view=statenet` and `POST kept`: where the person left the view of this app (`EditorViews`).
- * - `GET code`: the parts the Code pane lists; `GET code?kind=&name=`: one part's JSON, revision and Expanded;
+ * - The Code pane lists the parts and reads one in the page (`codeParts`, `codePart`, from the source's `code`);
  *   `POST code`: a part written as edited, through the tool that writes it (docs/design/magnetic-code-mode.md).
  */
 export function viewRoutes(context: ViewRouteContext) {
@@ -668,47 +670,21 @@ export function viewRoutes(context: ViewRouteContext) {
         }
     }
 
+    /**
+     * What the Logic view and the side panel read of the server; the units, handlers and screens are the page's, from
+     * the live app's document and the app's source (`logicInfo`): the app's revision, the test run's last failure of each
+     * unit (logic that never ran has no trace), the workspace's connections and the functions a compute or an effect may run
+     */
     async function logic(place: ViewPlace): Promise<JsonRecord> {
         const app = await appNow(place);
-        const document = await documentOf(place);
-        const own = isRecord((app.body as unknown as JsonRecord)['logic']) ? ((app.body as unknown as JsonRecord)['logic'] as JsonRecord) : {};
-        const assembled = isRecord(document['logic']) ? document['logic'] : {};
-        // The test run's last failure of each unit, so the view shows it on the card: logic that never ran has no trace
         const trace = await call(place.services, 'ui_logic_trace', { app: app.name, limit: 25 }).catch(() => ({}) as JsonRecord);
         const failures = unitFailures(trace['runs']);
-        const units = unitsOf(document).map((unit) => {
-            const records = assembled[unit.group];
-            const failed = failures[`${unit.kind}:${unit.name}`];
-            return {
-                ...unit,
-                value: isRecord(records) ? (records[unit.name] ?? null) : null,
-                own: isRecord(own[unit.group]) && unit.name in (own[unit.group] as JsonRecord),
-                ...(failed !== undefined && { failed })
-            };
-        });
-        // Units the run order leaves out (an invalid one is not run) are still the app's to edit
-        for (const [group, records] of Object.entries(own)) {
-            if (!isRecord(records)) continue;
-            for (const [name, value] of Object.entries(records)) {
-                if (units.some((unit) => unit.group === group && unit.name === name)) continue;
-                units.push({ kind: group.replace(/s$/, ''), group, name, reads: [], writes: [], runs: isRecord(value) && value['runs'] === 'browser' ? 'browser' : 'server', value: value as JsonRecord, own: true });
-            }
-        }
-        const screens = isRecord(document['screens']) ? Object.keys(document['screens']) : [];
-        const handlers = screens.flatMap((screen) => (screenInfoOf(document, screen, context.shapes)?.handlers ?? []).map((handler) => ({ screen, ...handler })));
         const connections = (await context.connections.list(place.workspaceId)).map((connection) => ({ name: connection.name, endpoints: connection.endpoints.map((endpoint) => endpoint.name) }));
         // The functions a compute or an effect may run, for the forms' choice lists: path, kind, summary and schemas, never code
         const functions = place.services.functions
             .filter((entry) => entry.kind === 'compute' || entry.kind === 'effect')
             .map((entry) => ({ path: entry.path, kind: entry.kind, summary: entry.summary, runs: [...entry.runs], inputs: entry.inputs, outputs: entry.outputs }));
-        return { revision: app.revision, units, handlers, screens, connections, functions };
-    }
-
-    /** The Locale view's read: the app's texts and translations at the app's revision */
-    async function locale(place: ViewPlace): Promise<JsonRecord> {
-        const app = await appNow(place);
-        const document = await documentOf(place);
-        return { revision: app.revision, ...localeInfo(document, app.body as unknown as JsonRecord, context.locale) };
+        return { revision: app.revision, failures, connections, functions };
     }
 
     /** The overlays of one language by tree, in the app part's body: the app node's `locales` and each screen's own */
@@ -875,56 +851,11 @@ export function viewRoutes(context: ViewRouteContext) {
         return operations;
     }
 
-    /** The kinds of part the Code pane shows: the app's screens, its app node and own logic, and the modules, themes and models it uses */
-    type CodeKind = 'screen' | 'app' | 'appLogic' | 'module' | 'theme' | 'model';
-    const CODE_KINDS: readonly CodeKind[] = ['screen', 'app', 'appLogic', 'module', 'theme', 'model'];
     const PART_KIND: Partial<Record<CodeKind, string>> = { module: 'logic', theme: 'themes', model: 'models' };
-
-    /** The models the app's data bindings use, by a model named or a dataset's */
-    async function modelsOf(place: ViewPlace, app: AppPart): Promise<string[]> {
-        const data = usesOf(app)['data'];
-        const bindings = isRecord(data) ? Object.values(data).filter(isRecord) : [];
-        const names = new Set<string>();
-        for (const use of bindings) {
-            if (typeof use['model'] === 'string') names.add(use['model']);
-            else if (typeof use['dataset'] === 'string') {
-                const model = (await bodyOf(place, 'data', use['dataset']))['model'];
-                if (typeof model === 'string') names.add(model);
-            }
-        }
-        return [...names];
-    }
-
-    /** `GET views/code`: the parts the Code pane lists, with the app's revision */
-    async function codeParts(place: ViewPlace): Promise<JsonRecord> {
-        const app = await appNow(place);
-        const body = app.body as unknown as JsonRecord;
-        const screens = isRecord(body['screens']) ? Object.keys(body['screens']) : [];
-        const logic = usesOf(app)['logic'];
-        const modules = isRecord(logic) ? Object.keys(logic) : [];
-        return {
-            revision: app.revision,
-            parts: [
-                ...screens.map((name) => ({ kind: 'screen', name })),
-                ...(isRecord(body['app']) ? [{ kind: 'app', name: 'app' }] : []),
-                { kind: 'appLogic', name: 'logic' },
-                ...modules.map((name) => ({ kind: 'module', name })),
-                ...themesOf(app).map((name) => ({ kind: 'theme', name })),
-                ...(await modelsOf(place, app)).map((name) => ({ kind: 'model', name }))
-            ]
-        };
-    }
 
     function codeKindOf(kind: unknown): CodeKind {
         if (!CODE_KINDS.includes(kind as CodeKind)) throw new Refused(400, `kind is one of ${CODE_KINDS.join(', ')}.`);
         return kind as CodeKind;
-    }
-
-    /** A screen as the Code pane shows it: its title, params and root, without its translations (the Locale view's) */
-    function screenCode(screen: unknown): JsonRecord {
-        if (!isRecord(screen)) return {};
-        const { locales: _locales, ...rest } = screen;
-        return rest;
     }
 
     /** The part's stored JSON and its revision: the app's for what is part of the app, the part's own otherwise */
@@ -942,58 +873,6 @@ export function viewRoutes(context: ViewRouteContext) {
         if (found === undefined) throw new Refused(404, 'No such part.');
         const { '@part': _part, '@version': _version, ...rest } = found.body as unknown as JsonRecord;
         return { revision: found.revision, body: rest };
-    }
-
-    /** What the app runs of a part, from the assembled app: the Code pane's read-only Expanded */
-    async function expandedCode(place: ViewPlace, kind: CodeKind, name: string): Promise<JsonRecord | null> {
-        if (kind === 'model') return expandedModel(place, name);
-        const document = await documentOf(place);
-        const withComposed = (tree: unknown, shown: JsonRecord): JsonRecord => {
-            const composed = isRecord(document['composed']) ? document['composed'] : {};
-            const used = Object.fromEntries([...componentsOf(tree)].filter((component) => Object.hasOwn(composed, component)).map((component) => [component, composed[component]]));
-            return Object.keys(used).length > 0 ? { ...shown, composed: used } : shown;
-        };
-        switch (kind) {
-            case 'screen': {
-                const screen = isRecord(document['screens']) ? document['screens'][name] : undefined;
-                return isRecord(screen) ? withComposed(screen['root'], screenCode(screen)) : null;
-            }
-            case 'app':
-                return isRecord(document['app']) ? withComposed(document['app'], document['app']) : null;
-            case 'theme': {
-                const theme = isRecord(document['appThemes']) ? document['appThemes'][name] : undefined;
-                if (!isRecord(theme)) return null;
-                const { '@part': _part, '@version': _version, ...rest } = theme;
-                return rest;
-            }
-            default:
-                return isRecord(document['logic']) ? document['logic'] : {};
-        }
-    }
-
-    /** A model with every base along its `extends` chain applied, or null when the chain does not resolve */
-    async function expandedModel(place: ViewPlace, name: string): Promise<JsonRecord | null> {
-        const models: Record<string, JsonRecord> = {};
-        for (let current: string | undefined = name; current !== undefined && !Object.hasOwn(models, current) && Object.keys(models).length < 16; ) {
-            const found = await place.services.parts.findByName('models' as never, current);
-            if (found === undefined) break;
-            const body = found.body as unknown as JsonRecord;
-            models[current] = body;
-            current = typeof body['extends'] === 'string' ? body['extends'] : undefined;
-        }
-        const first = models[name];
-        if (first === undefined) return null;
-        const resolved = resolveModel(first as never, (target) => models[target] as never);
-        if (resolved.model === undefined) return null;
-        const { '@part': _part, '@version': _version, ...rest } = resolved.model as unknown as JsonRecord;
-        return rest;
-    }
-
-    /** `GET views/code?kind=&name=`: one part's stored JSON, revision and Expanded */
-    async function codePart(place: ViewPlace, kindParam: string, name: string): Promise<JsonRecord> {
-        const kind = codeKindOf(kindParam);
-        const stored = await storedCode(place, kind, name);
-        return { kind, name, revision: stored.revision, body: stored.body, expanded: await expandedCode(place, kind, name) };
     }
 
     /** The state path prefixes a tool's errors of this part start with */
@@ -1324,11 +1203,6 @@ export function viewRoutes(context: ViewRouteContext) {
                 case 'POST theme':
                     answer = await changeTheme(place, await body());
                     break;
-                case 'GET code': {
-                    const kind = url.searchParams.get('kind');
-                    answer = kind === null ? await codeParts(place) : await codePart(place, kind, url.searchParams.get('name') ?? '');
-                    break;
-                }
                 case 'POST code': {
                     const read = await context.readCode(request);
                     answer = await changeCode(place, isRecord(read) ? read : {});
@@ -1358,9 +1232,6 @@ export function viewRoutes(context: ViewRouteContext) {
                     break;
                 case 'GET logic':
                     answer = await logic(place);
-                    break;
-                case 'GET locale':
-                    answer = await locale(place);
                     break;
                 case 'POST locale':
                     answer = await changeLocale(place, await body());
