@@ -19,10 +19,21 @@
       "gap": "md"
     },
     "children": {
-      "heading": {
-        "component": "text",
-        "textRole": "heading",
-        "_text": "Map"
+      "header": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "align": "center",
+          "gap": "md"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Map"
+          }
+        }
       },
       "body": {
         "component": "panel",
@@ -64,7 +75,7 @@
       "type": "string",
       "default": "Map",
       "paths": [
-        "children.heading._text"
+        "children.header.children.heading._text"
       ],
       "description": "The heading of the screen"
     },
@@ -111,10 +122,26 @@
         "children.body.children.map.zoom"
       ],
       "description": "The zoom the map opens at"
+    },
+    "header": {
+      "type": "choice",
+      "default": "plain",
+      "paths": [],
+      "description": "How the screen opens: plain, its heading on the page; band, the heading on a raised strip; display, the heading in the large display type",
+      "options": {
+        "plain": {},
+        "band": {
+          "children.header.elevation": "raised",
+          "children.header.padding": "md"
+        },
+        "display": {
+          "children.header.children.heading.textRole": "display"
+        }
+      }
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:0be1e486a567bbaec12e5cebd043b6252956e2b5c03aad9e7fb607583eb3d03d"
+    "version": "3.0.0",
+    "hash": "sha256:d0dbc4c5c257f6dafa497633753096c1595433e9c0c3d1d75c5f2913bf8c3695"
   }
 }

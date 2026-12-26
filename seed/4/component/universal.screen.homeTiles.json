@@ -96,8 +96,51 @@
       "description": "One line under the title about what the app does"
     }
   },
+  "arrangements": {
+    "three-a-row": {
+      "summary": "Three tiles a row",
+      "purposes": [
+        "three tiles in each row",
+        "a home screen of tiles",
+        "pick a section from tiles"
+      ],
+      "writes": {}
+    },
+    "two-a-row": {
+      "summary": "Two large tiles a row",
+      "purposes": [
+        "large tiles two at a time",
+        "a few big choices",
+        "kiosk with big buttons"
+      ],
+      "writes": {
+        "children.tiles.layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "lg",
+          "collapseBelow": "sm"
+        }
+      }
+    },
+    "four-a-row": {
+      "summary": "Four small tiles a row",
+      "purposes": [
+        "many small tiles",
+        "a dense launcher of sections",
+        "four tiles in each row"
+      ],
+      "writes": {
+        "children.tiles.layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "sm",
+          "collapseBelow": "md"
+        }
+      }
+    }
+  },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:eee2180fdc3c4f60149833fa335aa3c898ef16336c3b77c55ad7437141e36829"
+    "version": "2.1.0",
+    "hash": "sha256:d0295ff65e5581fe66dd38ac87adefa139d91089960afe24a92b7a7c0d6785a6"
   }
 }

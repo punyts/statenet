@@ -15,10 +15,21 @@
   "tree": {
     "component": "panel",
     "children": {
-      "heading": {
-        "component": "text",
-        "textRole": "heading",
-        "_text": "Totals"
+      "header": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "align": "center",
+          "gap": "md"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Totals"
+          }
+        }
       },
       "figures": {
         "component": "panel",
@@ -78,7 +89,7 @@
       "type": "string",
       "default": "Totals",
       "paths": [
-        "children.heading._text"
+        "children.header.children.heading._text"
       ],
       "description": "The heading of the screen"
     },
@@ -135,10 +146,59 @@
         "children.table.columns"
       ],
       "description": "The fields of the table"
+    },
+    "header": {
+      "type": "choice",
+      "default": "plain",
+      "paths": [],
+      "description": "How the screen opens: plain, its heading on the page; band, the heading on a raised strip; display, the heading in the large display type",
+      "options": {
+        "plain": {},
+        "band": {
+          "children.header.elevation": "raised",
+          "children.header.padding": "md"
+        },
+        "display": {
+          "children.header.children.heading.textRole": "display"
+        }
+      }
+    }
+  },
+  "arrangements": {
+    "figures-chart-table": {
+      "summary": "The figures, then the chart, then the table, each across the width",
+      "purposes": [
+        "totals then chart then table",
+        "stacked report of figures and records",
+        "figures over a full width chart"
+      ],
+      "writes": {}
+    },
+    "chart-beside-table": {
+      "summary": "The figures across the top, the chart and the table side by side under them",
+      "purposes": [
+        "chart and table side by side under totals",
+        "compare a chart with its rows",
+        "two column report under figures"
+      ],
+      "writes": {
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children.header.placement": {
+          "span": 2
+        },
+        "children.figures.placement": {
+          "span": 2
+        }
+      }
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:2e9b470b1a8f735616f76aca37ba4aee45b73388ad21394af6b2142b8c3e8735"
+    "version": "3.0.0",
+    "hash": "sha256:134b15bcc7cf8338645b6521b83414b1233e73ba221e04e4942dbef5655cc16b"
   }
 }

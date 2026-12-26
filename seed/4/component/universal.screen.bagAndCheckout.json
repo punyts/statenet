@@ -14,10 +14,21 @@
   "tree": {
     "component": "panel",
     "children": {
-      "heading": {
-        "component": "text",
-        "textRole": "heading",
-        "_text": "Checkout"
+      "header": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "align": "center",
+          "gap": "md"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Checkout"
+          }
+        }
       },
       "steps": {
         "component": "stepper",
@@ -258,7 +269,7 @@
       "type": "string",
       "default": "Checkout",
       "paths": [
-        "children.heading._text"
+        "children.header.children.heading._text"
       ],
       "description": "The heading of the checkout"
     },
@@ -277,6 +288,22 @@
         "children.pages.children.bag.children.suggestions.children.products.<-records"
       ],
       "description": "The dataset of products suggested below the bag: records with id and title"
+    },
+    "header": {
+      "type": "choice",
+      "default": "plain",
+      "paths": [],
+      "description": "How the screen opens: plain, its heading on the page; band, the heading on a raised strip; display, the heading in the large display type",
+      "options": {
+        "plain": {},
+        "band": {
+          "children.header.elevation": "raised",
+          "children.header.padding": "md"
+        },
+        "display": {
+          "children.header.children.heading.textRole": "display"
+        }
+      }
     }
   },
   "fixed": [
@@ -284,7 +311,7 @@
     "children.pages.children.payment.actions.children.back.variant"
   ],
   "@version": {
-    "version": "3.0.0",
-    "hash": "sha256:7d13c983582856fa9b12606febc899941163ffc286bae3c165b367637585afae"
+    "version": "4.0.0",
+    "hash": "sha256:0e8b31db5e2d01597355b2f43c91e38ba788aed26148b372fe0935ccc1461015"
   }
 }

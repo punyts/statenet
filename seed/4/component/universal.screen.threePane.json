@@ -109,8 +109,47 @@
       "description": "The name of the app in the header"
     }
   },
+  "arrangements": {
+    "list-medium": {
+      "summary": "The menu, a list of medium width and the reader",
+      "purposes": [
+        "mail style three panes",
+        "folders list and reader",
+        "inbox with a reader"
+      ],
+      "writes": {}
+    },
+    "list-narrow": {
+      "summary": "The menu, a narrow list and a wide reader",
+      "purposes": [
+        "reading first with a slim list",
+        "wide reader pane",
+        "compact message list"
+      ],
+      "writes": {
+        "children.body.children.list.placement": {
+          "basis": "15rem",
+          "shrink": 0
+        }
+      }
+    },
+    "list-wide": {
+      "summary": "The menu, a wide list and a narrower reader",
+      "purposes": [
+        "list first with a smaller reader",
+        "wide list of items to scan",
+        "triage many items at once"
+      ],
+      "writes": {
+        "children.body.children.list.placement": {
+          "basis": "30rem",
+          "shrink": 0
+        }
+      }
+    }
+  },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:92a77ada13d07cddd7b60ac1b57da34e20f763ae3a393fb82fa75f5f732333af"
+    "version": "2.1.0",
+    "hash": "sha256:b7501278a677f72d59caec4cf7d09155549eee9552fe547fb027c043e38212e7"
   }
 }

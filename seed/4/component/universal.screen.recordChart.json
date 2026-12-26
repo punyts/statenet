@@ -19,10 +19,21 @@
       "gap": "md"
     },
     "children": {
-      "heading": {
-        "component": "text",
-        "textRole": "heading",
-        "_text": "Chart"
+      "header": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "align": "center",
+          "gap": "md"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Chart"
+          }
+        }
       },
       "body": {
         "component": "panel",
@@ -82,7 +93,7 @@
       "type": "string",
       "default": "Chart",
       "paths": [
-        "children.heading._text"
+        "children.header.children.heading._text"
       ],
       "description": "The heading of the screen"
     },
@@ -147,10 +158,68 @@
         "children.body.children.table.children.table.columns"
       ],
       "description": "The fields of the table"
+    },
+    "header": {
+      "type": "choice",
+      "default": "plain",
+      "paths": [],
+      "description": "How the screen opens: plain, its heading on the page; band, the heading on a raised strip; display, the heading in the large display type",
+      "options": {
+        "plain": {},
+        "band": {
+          "children.header.elevation": "raised",
+          "children.header.padding": "md"
+        },
+        "display": {
+          "children.header.children.heading.textRole": "display"
+        }
+      }
+    }
+  },
+  "arrangements": {
+    "chart-beside-table": {
+      "summary": "The chart wide beside a narrow table of the records",
+      "purposes": [
+        "chart wide with a table beside it",
+        "records charted with their rows aside",
+        "side by side chart and list"
+      ],
+      "writes": {}
+    },
+    "chart-over-table": {
+      "summary": "The chart across the width over the table",
+      "purposes": [
+        "chart above a table",
+        "full width chart then the rows",
+        "stacked chart and records"
+      ],
+      "writes": {
+        "children.body.layout": {
+          "type": "column",
+          "gap": "lg"
+        },
+        "children.body.children.chart.placement": {}
+      }
+    },
+    "chart-only": {
+      "summary": "The chart alone across the width, no table",
+      "purposes": [
+        "just a large chart",
+        "chart without a table",
+        "one big graph of a dataset"
+      ],
+      "writes": {
+        "children.body.layout": {
+          "type": "column",
+          "gap": "lg"
+        },
+        "children.body.children.chart.placement": {},
+        "children.body.children.table": null
+      }
     }
   },
   "@version": {
-    "version": "3.0.0",
-    "hash": "sha256:bd228dc7043a0a43503fd3e503e33108ad4276f1e3a570f62bdb5a2818135bf2"
+    "version": "4.0.0",
+    "hash": "sha256:4e5e3cf435508ca76bc29f85d433210759a40fa1582ec042f76555752314ee30"
   }
 }

@@ -18,10 +18,21 @@
       "gap": "md"
     },
     "children": {
-      "heading": {
-        "component": "text",
-        "textRole": "heading",
-        "_text": "Settings"
+      "header": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "align": "center",
+          "gap": "md"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Settings"
+          }
+        }
       },
       "body": {
         "component": "panel",
@@ -248,13 +259,29 @@
       "type": "string",
       "default": "Settings",
       "paths": [
-        "children.heading._text"
+        "children.header.children.heading._text"
       ],
       "description": "The heading of the settings screen"
+    },
+    "header": {
+      "type": "choice",
+      "default": "plain",
+      "paths": [],
+      "description": "How the screen opens: plain, its heading on the page; band, the heading on a raised strip; display, the heading in the large display type",
+      "options": {
+        "plain": {},
+        "band": {
+          "children.header.elevation": "raised",
+          "children.header.padding": "md"
+        },
+        "display": {
+          "children.header.children.heading.textRole": "display"
+        }
+      }
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:6bc17720b7eb5e9c0642c7eeb25489a26e7ba101e045dacd149e146ba37c0c05"
+    "version": "3.0.0",
+    "hash": "sha256:bbf002a6258da842f5404e1ce30395ad25653436335bc04e60f92511587f832e"
   }
 }

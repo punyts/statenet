@@ -15,10 +15,21 @@
   "tree": {
     "component": "panel",
     "children": {
-      "heading": {
-        "component": "text",
-        "textRole": "heading",
-        "_text": "Board"
+      "header": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "align": "center",
+          "gap": "md"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Board"
+          }
+        }
       },
       "board": {
         "component": "board",
@@ -49,7 +60,7 @@
       "type": "string",
       "default": "Board",
       "paths": [
-        "children.heading._text"
+        "children.header.children.heading._text"
       ],
       "description": "The heading of the screen"
     },
@@ -109,10 +120,26 @@
         "children.board.card.<-_subtitle"
       ],
       "description": "The field under each card's title"
+    },
+    "header": {
+      "type": "choice",
+      "default": "plain",
+      "paths": [],
+      "description": "How the screen opens: plain, its heading on the page; band, the heading on a raised strip; display, the heading in the large display type",
+      "options": {
+        "plain": {},
+        "band": {
+          "children.header.elevation": "raised",
+          "children.header.padding": "md"
+        },
+        "display": {
+          "children.header.children.heading.textRole": "display"
+        }
+      }
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:efd06916edd73b65cbb76b8ed7cbfafdacaca13eeda8451ba49c1776c067ded1"
+    "version": "3.0.0",
+    "hash": "sha256:5e2c24f5d9c67f5b2f39aa2fa5742bf7f938f0751e09ec55fe66634c82454988"
   }
 }

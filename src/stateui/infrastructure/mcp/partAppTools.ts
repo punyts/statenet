@@ -18,7 +18,7 @@ export const USES_TEXT =
 
 /** What the descriptions teach about a node tree or a pattern */
 const TREE_TEXT =
-    'a node tree ({ component, ...properties, children }) or { pattern, params? }: a library or owner screen pattern from ui_patterns_search, copied once with the params you give (each one left out takes its default) as ordinary nodes';
+    'a node tree ({ component, ...properties, children }) or { pattern, params?, arrangement? }: a library or owner screen pattern from ui_patterns_search, copied once with the params you give (each one left out takes its default) as ordinary nodes, laid out as the arrangement you name (ui_patterns_search lists them; the first when left out)';
 
 /** The app node's properties `ui_app_create` takes */
 export const APP_ARGUMENT = {
@@ -82,6 +82,7 @@ const SCREEN = defineInput({
     },
     pattern: { type: 'string', description: 'A library screen pattern to start from. Give pattern or root' },
     patternParams: { type: 'object', description: 'With pattern: the values of the pattern\'s params' },
+    arrangement: { type: 'string', description: 'With pattern: the arrangement to lay it out as, one ui_patterns_search lists under it; the first when left out' },
     root: { type: 'object', description: 'The screen\'s root node tree ({ component, ...properties, children }). Give pattern or root' }
 });
 
@@ -92,10 +93,11 @@ function invalidArgument(parsed: { argument: string; message: string }): ToolOut
 /** A screen root argument (`home`) as the use case takes it, or the error for one that is neither a pattern nor a node */
 export function treeChoice(value: JsonObject, argument: string): TreeChoice | ToolOutcome {
     if (Object.hasOwn(value, 'pattern')) {
-        const { pattern, params } = value;
+        const { pattern, params, arrangement } = value;
         if (typeof pattern !== 'string') return fail('invalid-argument', `${argument}.pattern must be a pattern name`, { argument: `${argument}.pattern` });
         if (params !== undefined && !isJsonObject(params)) return fail('invalid-argument', `${argument}.params must be an object`, { argument: `${argument}.params` });
-        return { pattern, ...(params !== undefined && { params }) };
+        if (arrangement !== undefined && typeof arrangement !== 'string') return fail('invalid-argument', `${argument}.arrangement must be an arrangement name`, { argument: `${argument}.arrangement` });
+        return { pattern, ...(params !== undefined && { params }), ...(arrangement !== undefined && { arrangement }) };
     }
     if (typeof value['component'] !== 'string') {
         return fail('invalid-argument', `${argument} must be a node tree with a "component" or { pattern, params? }`, { argument });
@@ -141,7 +143,8 @@ function sharedOutcome(result: Exclude<CreatePartAppResult | CreateScreenResult,
             });
         }
         case 'pattern-params': {
-            const params = argument === 'home' ? 'home.params' : 'patternParams';
+            const arranged = result.problems.some((problem) => problem.param === 'arrangement');
+            const params = argument === 'home' ? (arranged ? 'home.arrangement' : 'home.params') : arranged ? 'arrangement' : 'patternParams';
             return fail('invalid-argument', `${result.problems.map((problem) => problem.message).join('; ')}; nothing was ${what}`, {
                 argument: params,
                 params: result.problems.map((problem) => problem.param)
@@ -263,22 +266,23 @@ export function createPartAppTools(useCases: Pick<UiBuilderUseCases, 'configureA
         {
             name: 'ui_screen_create',
             description:
-                'Build time: add a screen to an app (the first becomes its start), or fill a placeholder ui_app_create made (keeping its title and params unless given): a title, typed params and a root, a node tree (root) or a screen pattern from ui_patterns_search (pattern, patternParams; a field, fields or codes param left out takes those of the model its dataset param binds in uses.data, any other its default), copied once as ordinary nodes. The screen is the whole view while shown, so it places its own header and menu; a navigate command targets it by name with the params as value. It writes the app: expectedRevision and the returned revision are the app\'s, and the app is checked as a whole first. Returns { app, name, revision, slots, warnings, patterns? }: slots are the places of the pattern to fill, each { name, path, description } with the node path for ui_nodes_write (none for a root); patterns, for a root with at most one child, names screen patterns that match the screen and could build it at once.',
+                'Build time: add a screen to an app (the first becomes its start), or fill a placeholder ui_app_create made (keeping its title and params unless given): a title, typed params and a root, a node tree (root) or a screen pattern from ui_patterns_search (pattern, patternParams and arrangement; a field, fields or codes param left out takes those of the model its dataset param binds in uses.data, any other its default), copied once as ordinary nodes. The screen is the whole view while shown, so it places its own header and menu; a navigate command targets it by name with the params as value. It writes the app: expectedRevision and the returned revision are the app\'s, and the app is checked as a whole first. Returns { app, name, revision, slots, warnings, patterns? }: slots are the places of the pattern to fill, each { name, path, description } with the node path for ui_nodes_write (none for a root); patterns, for a root with at most one child, names screen patterns that match the screen and could build it at once.',
             inputSchema: SCREEN.schema,
             annotations: WRITES,
             run: async (args) => {
                 const parsed = SCREEN.parse(args);
                 if (!parsed.ok) return invalidArgument(parsed);
-                const { app, name, expectedRevision, title, params, pattern, patternParams, root } = parsed.value;
+                const { app, name, expectedRevision, title, params, pattern, patternParams, arrangement, root } = parsed.value;
                 if ((pattern === undefined) === (root === undefined)) {
                     return fail('invalid-argument', 'Give pattern or root, not both', { argument: pattern === undefined ? 'root' : 'pattern' });
                 }
                 if (patternParams !== undefined && pattern === undefined) return fail('invalid-argument', 'patternParams go with pattern', { argument: 'patternParams' });
+                if (arrangement !== undefined && pattern === undefined) return fail('invalid-argument', 'arrangement goes with pattern', { argument: 'arrangement' });
                 if (root !== undefined && typeof root['component'] !== 'string') {
                     return fail('invalid-argument', 'root must be a node tree with a "component"', { argument: 'root' });
                 }
                 const choice: TreeChoice =
-                    root !== undefined ? { node: root } : { pattern: pattern as string, ...(patternParams !== undefined && { params: patternParams }) };
+                    root !== undefined ? { node: root } : { pattern: pattern as string, ...(patternParams !== undefined && { params: patternParams }), ...(arrangement !== undefined && { arrangement }) };
                 const result = await createScreen.execute({
                     app,
                     name,

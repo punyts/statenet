@@ -126,8 +126,41 @@
       "description": "The name of the site in the header"
     }
   },
+  "arrangements": {
+    "lead-beside": {
+      "summary": "The lead story in two thirds beside two smaller ones, three stories a row",
+      "purposes": [
+        "lead story beside side stories",
+        "classic front page",
+        "big story with a sidebar"
+      ],
+      "writes": {}
+    },
+    "lead-over": {
+      "summary": "The lead story across the width over the side stories, four stories a row",
+      "purposes": [
+        "lead story across the top",
+        "banner story then a grid",
+        "front page with a wide lead"
+      ],
+      "writes": {
+        "children.feature.layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "lg",
+          "collapseBelow": "md"
+        },
+        "children.stories.layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        }
+      }
+    }
+  },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:900218a13c9bee5fd53602d11b313cde920b049e154afac727edb03c6a89a588"
+    "version": "2.1.0",
+    "hash": "sha256:6fcb30e510eb2e04df1f0c33e81442d6ac35e5730aefad7c02c7c71b03a482c9"
   }
 }

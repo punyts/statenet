@@ -15,10 +15,21 @@
   "tree": {
     "component": "panel",
     "children": {
-      "heading": {
-        "component": "text",
-        "textRole": "heading",
-        "_text": "Calendar"
+      "header": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "align": "center",
+          "gap": "md"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Calendar"
+          }
+        }
       },
       "calendar": {
         "component": "calendar",
@@ -36,7 +47,7 @@
       "type": "string",
       "default": "Calendar",
       "paths": [
-        "children.heading._text"
+        "children.header.children.heading._text"
       ],
       "description": "The heading of the screen"
     },
@@ -85,10 +96,26 @@
         "children.calendar.view"
       ],
       "description": "The view the calendar opens on: day, week or month"
+    },
+    "header": {
+      "type": "choice",
+      "default": "plain",
+      "paths": [],
+      "description": "How the screen opens: plain, its heading on the page; band, the heading on a raised strip; display, the heading in the large display type",
+      "options": {
+        "plain": {},
+        "band": {
+          "children.header.elevation": "raised",
+          "children.header.padding": "md"
+        },
+        "display": {
+          "children.header.children.heading.textRole": "display"
+        }
+      }
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:35fc1fc417a6c56a4bfd3e0423b9511e1748722483b5c313719fc073fde7ff10"
+    "version": "3.0.0",
+    "hash": "sha256:85007843af9f59e67dae0293872e41afb9edc78d5c6d5dab25e969836b2ebb6b"
   }
 }

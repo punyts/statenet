@@ -26,6 +26,8 @@ export interface PatternParamView {
     readonly default?: JsonValue;
     readonly required?: boolean;
     readonly description: string;
+    /** A `choice` param: the names of its options */
+    readonly options?: readonly string[];
 }
 
 /** One pattern a search returned */
@@ -45,6 +47,10 @@ export interface PatternSearchHit {
     readonly components: readonly string[];
     /** A library pattern: its address at its version; absent for the owner's own (`ui_pattern_write`, or taken) */
     readonly from?: string;
+    /** The pattern's arrangements in order, name to summary; the first is laid out when none is named */
+    readonly arrangements?: Readonly<Record<string, string>>;
+    /** The arrangement whose purposes the need matched, when one did */
+    readonly arrangement?: string;
 }
 
 /**

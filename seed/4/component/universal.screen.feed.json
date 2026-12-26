@@ -96,8 +96,46 @@
       "description": "The name of the app in the header"
     }
   },
+  "arrangements": {
+    "narrow": {
+      "summary": "One column of at most 42rem",
+      "purposes": [
+        "narrow reading column",
+        "a calm feed in the middle",
+        "short lines easy to read"
+      ],
+      "writes": {}
+    },
+    "wide": {
+      "summary": "One column of at most 60rem",
+      "purposes": [
+        "wide feed column",
+        "feed with room for pictures",
+        "broad stream of entries"
+      ],
+      "writes": {
+        "children.column.placement": {
+          "grow": 1,
+          "maxWidth": "60rem"
+        }
+      }
+    },
+    "full": {
+      "summary": "The column across the whole width",
+      "purposes": [
+        "feed across the full width",
+        "edge to edge stream",
+        "entries using all the room"
+      ],
+      "writes": {
+        "children.column.placement": {
+          "grow": 1
+        }
+      }
+    }
+  },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:27e6ffa0c05a246419bf23ff66279be79e1b9135978fe19f1e6a3f46f7914f6e"
+    "version": "2.1.0",
+    "hash": "sha256:3b6b1c73b5af3dd76c1e2b2a7389e5a070860606d9aafc0d0f733551458e08ca"
   }
 }

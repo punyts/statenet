@@ -21,10 +21,14 @@ const PATTERN_WRITE = defineInput({
         description: 'The places an agent fills, by name: { path, description }, path a node path of the tree ("children.form.children"). Kept when left out; none on a create'
     },
     fixed: { type: 'json', description: 'The tree paths of look values (a variant, a title position) the pattern means as they are ("children.actions.children.delete.variant"). Its other look values are suggestions the app\'s theme overrides. Kept when left out; [] removes them' },
+    arrangements: {
+        type: 'object',
+        description: 'Named layouts of the tree, two or more, the first applied by default: { summary, purposes, writes }, writes a tree path to the layout or placement it replaces ("children.body.layout") or null at a node it leaves out; never a placement order, col or row, nor a region layout. Kept when left out; {} removes them'
+    },
     params: {
         type: 'object',
         description:
-            'The values a create may set, by name: { type, default?, required?, paths, description }, type string, number, boolean or path (a state path such as "$.data.products"), paths the tree paths the value is written to. A field, fields or codes param names fields of the model its path param (of) binds and is filled from that model when left out: pick (label, text, date, end, code, number, parent) chooses a field, rows the paths written as $row.<field>, count how many fields, each the entry written per field or code with {field}, {label}, {code} and "{options}". Kept when left out; none on a create'
+            'The values a create may set, by name: { type, default?, required?, paths, description }, type string, number, boolean or path (a state path such as "$.data.products"), or choice (options: name to the values it writes, tree path to value; paths []), paths the tree paths the value is written to. A field, fields or codes param names fields of the model its path param (of) binds and is filled from that model when left out: pick (label, text, date, end, code, number, parent) chooses a field, rows the paths written as $row.<field>, count how many fields, each the entry written per field or code with {field}, {label}, {code} and "{options}". Kept when left out; none on a create'
     }
 });
 
@@ -51,7 +55,7 @@ export function createPatternTools(useCases: Pick<UiBuilderUseCases, 'writePatte
             run: async (args) => {
                 const parsed = PATTERN_WRITE.parse(args);
                 if (!parsed.ok) return fail('invalid-argument', parsed.message, { argument: parsed.argument });
-                const { name, expectedRevision, kind, summary, purposes, tree, from, slots, params, fixed } = parsed.value;
+                const { name, expectedRevision, kind, summary, purposes, tree, from, slots, params, fixed, arrangements } = parsed.value;
                 let source: PatternCopySource | undefined;
                 if (from !== undefined) {
                     const read = sourceOf(from as JsonObject);
@@ -68,7 +72,8 @@ export function createPatternTools(useCases: Pick<UiBuilderUseCases, 'writePatte
                     ...(source !== undefined && { from: source }),
                     ...(slots !== undefined && { slots: slots as JsonObject }),
                     ...(params !== undefined && { params: params as JsonObject }),
-                    ...(fixed !== undefined && { fixed: fixed as readonly string[] })
+                    ...(fixed !== undefined && { fixed: fixed as readonly string[] }),
+                    ...(arrangements !== undefined && { arrangements: arrangements as JsonObject })
                 });
                 switch (result.kind) {
                     case 'written':

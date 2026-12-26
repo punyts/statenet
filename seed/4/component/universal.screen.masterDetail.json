@@ -19,10 +19,21 @@
       "gap": "md"
     },
     "children": {
-      "heading": {
-        "component": "text",
-        "textRole": "heading",
-        "_text": "Records"
+      "header": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "align": "center",
+          "gap": "md"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Records"
+          }
+        }
       },
       "body": {
         "component": "panel",
@@ -159,7 +170,7 @@
       "type": "string",
       "default": "Records",
       "paths": [
-        "children.heading._text"
+        "children.header.children.heading._text"
       ],
       "description": "The heading of the screen"
     },
@@ -170,13 +181,75 @@
         "children.body.children.list.<-items"
       ],
       "description": "The dataset listed: records with title and description"
+    },
+    "header": {
+      "type": "choice",
+      "default": "plain",
+      "paths": [],
+      "description": "How the screen opens: plain, its heading on the page; band, the heading on a raised strip; display, the heading in the large display type",
+      "options": {
+        "plain": {},
+        "band": {
+          "children.header.elevation": "raised",
+          "children.header.padding": "md"
+        },
+        "display": {
+          "children.header.children.heading.textRole": "display"
+        }
+      }
+    }
+  },
+  "arrangements": {
+    "list-beside": {
+      "summary": "The list in a third of the width beside the details",
+      "purposes": [
+        "list on the left with details on the right",
+        "pick a record from a side list",
+        "classic list and detail"
+      ],
+      "writes": {}
+    },
+    "list-narrow": {
+      "summary": "A narrow list beside wide details",
+      "purposes": [
+        "slim list with a wide detail view",
+        "details get most of the room",
+        "narrow index beside a record"
+      ],
+      "writes": {
+        "children.body.layout": {
+          "type": "grid",
+          "cols": 4,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children.body.children.detail.placement": {
+          "span": 3
+        }
+      }
+    },
+    "list-over": {
+      "summary": "The list across the width over the details",
+      "purposes": [
+        "list above the details",
+        "stacked list then record",
+        "records listed on top"
+      ],
+      "writes": {
+        "children.body.layout": {
+          "type": "column",
+          "gap": "lg"
+        },
+        "children.body.children.list.placement": {},
+        "children.body.children.detail.placement": {}
+      }
     }
   },
   "fixed": [
     "children.body.children.detail.children.header.children.actions.variant"
   ],
   "@version": {
-    "version": "3.0.0",
-    "hash": "sha256:6b8db621723ed1f87674b1d8d04212cc5be9b27b8a84f30cfe819a0d64bebf94"
+    "version": "4.0.0",
+    "hash": "sha256:6c39ddba38f26a9ba58bbb346810664ecec1424576e45a85acd992a8532bec22"
   }
 }

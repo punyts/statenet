@@ -15,10 +15,21 @@
   "tree": {
     "component": "panel",
     "children": {
-      "heading": {
-        "component": "text",
-        "textRole": "heading",
-        "_text": "Records"
+      "header": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "align": "center",
+          "gap": "md"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Records"
+          }
+        }
       },
       "tools": {
         "component": "toolbar",
@@ -70,7 +81,7 @@
       "type": "string",
       "default": "Records",
       "paths": [
-        "children.heading._text"
+        "children.header.children.heading._text"
       ],
       "description": "The heading of the screen"
     },
@@ -100,10 +111,26 @@
         "children.table.columns"
       ],
       "description": "The fields shown as columns, in order"
+    },
+    "header": {
+      "type": "choice",
+      "default": "plain",
+      "paths": [],
+      "description": "How the screen opens: plain, its heading on the page; band, the heading on a raised strip; display, the heading in the large display type",
+      "options": {
+        "plain": {},
+        "band": {
+          "children.header.elevation": "raised",
+          "children.header.padding": "md"
+        },
+        "display": {
+          "children.header.children.heading.textRole": "display"
+        }
+      }
     }
   },
   "@version": {
-    "version": "3.0.0",
-    "hash": "sha256:03662f71304bff49636b679e61f5b75643015477f94084bb1e72ab500a27978d"
+    "version": "4.0.0",
+    "hash": "sha256:f39d73d2fa951f07943ae1952f1a64b352c97cafc4fc9b99207ef1974fc5788a"
   }
 }

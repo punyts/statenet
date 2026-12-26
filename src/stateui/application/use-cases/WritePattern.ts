@@ -36,6 +36,8 @@ export interface WritePatternInput {
     readonly params?: JsonObject;
     /** The paths of look values the tree means as node values; its other look values are suggestions. Kept when absent; an empty list removes them */
     readonly fixed?: readonly string[];
+    /** The named layouts of the tree (docs/design/varied-screens.md). Kept when absent; an empty object removes them */
+    readonly arrangements?: JsonObject;
 }
 
 export type WritePatternResult =
@@ -99,6 +101,7 @@ export class WritePattern {
         }
 
         const fixed = input.fixed ?? (stored as { fixed?: readonly string[] } | undefined)?.fixed;
+        const arrangements = input.arrangements ?? (stored as { arrangements?: JsonObject } | undefined)?.arrangements;
         const body = {
             kind: input.kind ?? stored?.kind,
             summary: input.summary ?? stored?.summary,
@@ -106,6 +109,7 @@ export class WritePattern {
             tree: tree ?? stored?.tree,
             slots: input.slots ?? stored?.slots ?? {},
             params: input.params ?? stored?.params ?? {},
+            ...(arrangements !== undefined && Object.keys(arrangements).length > 0 && { arrangements }),
             ...(fixed !== undefined && fixed.length > 0 && { fixed })
         } as unknown as PatternBody;
         const written = await this.writePart.execute({ kind: 'patterns', name: input.name, body, ...(input.expectedRevision !== undefined && { expectedRevision: input.expectedRevision }) });

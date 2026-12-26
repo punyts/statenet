@@ -19,10 +19,21 @@
       "gap": "md"
     },
     "children": {
-      "heading": {
-        "component": "text",
-        "textRole": "heading",
-        "_text": "Tree"
+      "header": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "align": "center",
+          "gap": "md"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Tree"
+          }
+        }
       },
       "body": {
         "component": "panel",
@@ -75,7 +86,7 @@
       "type": "string",
       "default": "Tree",
       "paths": [
-        "children.heading._text"
+        "children.header.children.heading._text"
       ],
       "description": "The heading of the screen"
     },
@@ -134,10 +145,26 @@
         "children.body.children.detail.children.terms.items"
       ],
       "description": "The fields described"
+    },
+    "header": {
+      "type": "choice",
+      "default": "plain",
+      "paths": [],
+      "description": "How the screen opens: plain, its heading on the page; band, the heading on a raised strip; display, the heading in the large display type",
+      "options": {
+        "plain": {},
+        "band": {
+          "children.header.elevation": "raised",
+          "children.header.padding": "md"
+        },
+        "display": {
+          "children.header.children.heading.textRole": "display"
+        }
+      }
     }
   },
   "@version": {
-    "version": "3.0.0",
-    "hash": "sha256:6fd348c6fac4a61ce97e9353b5bbb3f51d2cc815350426112bcfe63788b520b9"
+    "version": "4.0.0",
+    "hash": "sha256:ee1442cb1c992938829e892d6db34abd6ac105feb53cb71ff83be9cc0618b515"
   }
 }

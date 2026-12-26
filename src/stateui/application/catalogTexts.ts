@@ -17,5 +17,5 @@ export function componentTexts(components: readonly ComponentSummary[]): Catalog
 
 /** The library's patterns as they are embedded, in the order given; the owner's own are left out */
 export function patternTexts(patterns: readonly PatternEntry[]): CatalogText[] {
-    return patterns.filter((pattern) => pattern.from !== undefined).map((pattern) => ({ name: pattern.name, text: textOf(pattern.name, pattern.summary, pattern.purposes) }));
+    return patterns.filter((pattern) => pattern.from !== undefined).map((pattern) => ({ name: pattern.name, text: textOf(pattern.name, [pattern.summary, ...Object.values(pattern.arrangements ?? {}).map((arrangement) => arrangement.summary)].join(' Or: '), [...pattern.purposes, ...Object.values(pattern.arrangements ?? {}).flatMap((arrangement) => arrangement.purposes)]) }));
 }

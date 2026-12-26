@@ -17,15 +17,41 @@ function nameWords(name: string): string[] {
     return name.split(/[.-]/).flatMap((segment) => segment.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase().split(' '));
 }
 
+/** A pattern's purposes and those of its arrangements */
+function allPurposes(pattern: PatternEntry): string[] {
+    return [...pattern.purposes, ...Object.values(pattern.arrangements ?? {}).flatMap((arrangement) => arrangement.purposes)];
+}
+
+/** The words of a phrase of three letters or more, lowercased */
+function wordsOf(text: string): Set<string> {
+    return new Set(text.toLowerCase().split(/[^a-z0-9]+/).filter((word) => word.length > 2));
+}
+
 /**
- * The four search fields of a pattern, for the engine of `ui_components_search`: purposes (weight 3), the words of
+ * The arrangement whose matched purpose phrase shares the most words with the need; none when no arrangement's phrase
+ * matched, and the first of a tie
+ */
+function matchedArrangement(pattern: PatternEntry, matched: readonly string[], need: string): string | undefined {
+    const needWords = wordsOf(need);
+    let best: { name: string; shared: number } | undefined;
+    for (const [name, arrangement] of Object.entries(pattern.arrangements ?? {})) {
+        for (const phrase of arrangement.purposes.filter((purpose) => matched.includes(purpose))) {
+            const shared = [...wordsOf(phrase)].filter((word) => needWords.has(word)).length;
+            if (best === undefined || shared > best.shared) best = { name, shared };
+        }
+    }
+    return best?.name;
+}
+
+/**
+ * The four search fields of a pattern, for the engine of `ui_components_search`: purposes with its arrangements' (weight 3), the words of
  * its name (2), summary (1), and the names of its slots and params (0.5)
  */
 function searchEntry(pattern: PatternEntry): SearchEntry {
     return {
         id: pattern.name,
         fields: {
-            purposes: pattern.purposes,
+            purposes: allPurposes(pattern),
             name: nameWords(pattern.name),
             summary: pattern.summary === '' ? [] : [pattern.summary],
             properties: [...Object.keys(pattern.slots), ...Object.keys(pattern.params)]
@@ -38,11 +64,13 @@ function paramView(param: PatternEntry['params'][string]): PatternParamView {
         type: param.type,
         ...(param.default === undefined ? {} : { default: param.default }),
         ...(param.required === true ? { required: true } : {}),
-        description: param.description
+        description: param.description,
+        ...(param.options !== undefined ? { options: Object.keys(param.options) } : {})
     };
 }
 
-function toHit(pattern: PatternEntry, matched: readonly string[]): PatternSearchHit {
+function toHit(pattern: PatternEntry, matched: readonly string[], need = ''): PatternSearchHit {
+    const arrangement = matchedArrangement(pattern, matched, need);
     return {
         name: pattern.name,
         kind: pattern.kind,
@@ -51,7 +79,9 @@ function toHit(pattern: PatternEntry, matched: readonly string[]): PatternSearch
         slots: Object.fromEntries(Object.entries(pattern.slots).map(([name, slot]) => [name, slot.description])),
         params: Object.fromEntries(Object.entries(pattern.params).map(([name, param]) => [name, paramView(param)])),
         components: [...(pattern.components ?? [])],
-        ...(pattern.from !== undefined && { from: pattern.from })
+        ...(pattern.from !== undefined && { from: pattern.from }),
+        ...(pattern.arrangements !== undefined && { arrangements: Object.fromEntries(Object.entries(pattern.arrangements).map(([name, arranged]) => [name, arranged.summary])) }),
+        ...(arrangement !== undefined && { arrangement })
     };
 }
 
@@ -108,9 +138,9 @@ export class StateUiPatternCatalog implements PatternCatalog {
         const hits = this.index().search(query.need, limit);
         // Never empty: a need with no match lists the patterns
         if (hits.length === 0) return { results: [...this.patterns.values()].slice(0, limit).map((pattern) => toHit(pattern, [])), weak: true };
-        const results = hits.map((hit) => toHit(this.patterns.get(hit.id) as PatternEntry, hit.matched));
+        const results = hits.map((hit) => toHit(this.patterns.get(hit.id) as PatternEntry, hit.matched, query.need));
         const best = results[0] as PatternSearchHit;
-        const purposes = (this.patterns.get(best.name) as PatternEntry).purposes;
+        const purposes = allPurposes(this.patterns.get(best.name) as PatternEntry);
         return { results, weak: !best.matched.some((phrase) => purposes.includes(phrase)) };
     }
 

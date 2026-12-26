@@ -19,10 +19,21 @@
       "gap": "md"
     },
     "children": {
-      "heading": {
-        "component": "text",
-        "textRole": "heading",
-        "_text": "Overview"
+      "header": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "align": "center",
+          "gap": "md"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "heading",
+            "_text": "Overview"
+          }
+        }
       },
       "body": {
         "component": "panel",
@@ -109,7 +120,7 @@
       "type": "string",
       "default": "Overview",
       "paths": [
-        "children.heading._text"
+        "children.header.children.heading._text"
       ],
       "description": "The heading of the dashboard"
     },
@@ -136,10 +147,79 @@
         "children.body.children.trend.children.chart.series.amount.field"
       ],
       "description": "The number field of each record the chart draws"
+    },
+    "header": {
+      "type": "choice",
+      "default": "plain",
+      "paths": [],
+      "description": "How the screen opens: plain, its heading on the page; band, the heading on a raised strip; display, the heading in the large display type",
+      "options": {
+        "plain": {},
+        "band": {
+          "children.header.elevation": "raised",
+          "children.header.padding": "md"
+        },
+        "display": {
+          "children.header.children.heading.textRole": "display"
+        }
+      }
+    }
+  },
+  "arrangements": {
+    "cards-over-chart": {
+      "summary": "Three figures in a row over the chart, which spans them",
+      "purposes": [
+        "figures in a row above a chart",
+        "equal key figures over a trend",
+        "balanced dashboard of cards"
+      ],
+      "writes": {}
+    },
+    "hero-figure": {
+      "summary": "The first figure across the width, the others in a pair under it, then the chart",
+      "purposes": [
+        "dashboard led by one big number",
+        "one headline figure first",
+        "a main figure with smaller ones under it"
+      ],
+      "writes": {
+        "children.body.layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children.body.children.first.placement": {
+          "span": 2
+        },
+        "children.body.children.trend.placement": {
+          "span": 2
+        }
+      }
+    },
+    "figure-strip": {
+      "summary": "A tight strip of figures over a tall chart",
+      "purposes": [
+        "dense strip of small figures",
+        "chart first dashboard with compact totals",
+        "tall trend with a row of numbers"
+      ],
+      "writes": {
+        "children.body.layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "sm",
+          "gap": "sm"
+        },
+        "children.body.children.trend.placement": {
+          "span": 3,
+          "height": "26rem"
+        }
+      }
     }
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:922f239ea9725c8e5193e9dd10abca45503c2ebde8661b5a1d85f1df6fe9e132"
+    "version": "3.0.0",
+    "hash": "sha256:a3f358c0f50f123422fbc0b0fc17e83f288792b6bb009a88a6984fee9c0834ae"
   }
 }

@@ -62,7 +62,7 @@ export async function checkPartApp(parts: UiPartRepository, validator: UiAppVali
 }
 
 /** A screen root: a library or owner screen pattern with its params, or a node tree */
-export type TreeChoice = { readonly pattern: string; readonly params?: JsonObject } | { readonly node: JsonObject };
+export type TreeChoice = { readonly pattern: string; readonly params?: JsonObject; readonly arrangement?: string } | { readonly node: JsonObject };
 
 /** A slot of a copied pattern: where in the new screen the agent fills it, and what goes there */
 export interface PatternSlot {
@@ -88,7 +88,7 @@ export type TreeOutcome =
 
 /**
  * The tree a choice gives: the node as given, or a copy of the pattern's tree with each param value (or its default)
- * written at its paths. The copy is ordinary nodes: nothing refers to the pattern afterwards. `base` is the node path
+ * written at its paths, arranged by the named arrangement or the pattern's first. The copy is ordinary nodes: nothing refers to the pattern afterwards. `base` is the node path
  * of the screen in the app (`$.screens.<name>`), which the slot paths start from. The pattern's look values become
  * suggestions below the theme (`suggest`), except its `fixed` paths; a param value written over them is the app's
  */
@@ -97,7 +97,7 @@ export function treeOf(choice: TreeChoice, patterns: PatternCatalog, base: strin
     const found = patterns.get(choice.pattern);
     if (found === undefined) return { kind: 'unknown-pattern', pattern: choice.pattern, nearest: nearestNames(choice.pattern, patterns.names()) };
     const pattern = { ...found, tree: suggest.suggestThemed(found.tree as unknown as JsonObject, found.fixed ?? []) as unknown as typeof found.tree };
-    const applied = applyPattern(pattern, (choice.params ?? {}) as Parameters<typeof applyPattern>[1], models);
+    const applied = applyPattern(pattern, (choice.params ?? {}) as Parameters<typeof applyPattern>[1], models, choice.arrangement);
     if (applied.tree === undefined || applied.errors.length > 0) {
         return {
             kind: 'pattern-params',
