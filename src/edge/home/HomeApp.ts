@@ -119,8 +119,8 @@ function byId(cards: readonly HomeCard[]): Record<string, HomeCard> {
 
 /**
  * What the page writes into Your apps once it is ready, by state path (src/http/appPage.ts): the lists of cards and the
- * person's record, whose `tabNow` lets the page's logic tell a choice from the server's own write; `tab` is the one the
- * person last showed (`keptTab`). The look and language are not data: the page loads the app in them (`$.theme.active`,
+ * person's record, whose `opensOn` is the tab the person last showed (`keptTab`): the page's logic shows it and keeps a
+ * new choice. The look and language are not data: the page loads the app in them (`$.theme.active`,
  * `$.locale`), and its Profile tab's menus write the person's settings (`/assets/app-page.js`)
  */
 export function homeData(data: HomeData, look: PageLook, tab: string = FIRST_TAB): Record<string, unknown> {
@@ -133,8 +133,7 @@ export function homeData(data: HomeData, look: PageLook, tab: string = FIRST_TAB
         '$.data.orgs': byId(data.orgs ?? []),
         '$.data.invites': byId(data.invites ?? []),
         '$.data.home': {
-            tab,
-            tabNow: tab,
+            opensOn: tab,
             requestsLine: requests === 0 ? '' : fill(textsOf(look.language)['home.requestsWaiting'], { count: String(requests) }),
             admin: data.admin === true,
             name: data.person?.name ?? '',

@@ -204,7 +204,7 @@ export function orgPageData(view: OrgPageView): OrgPageData {
         ...head(org.name, fill(t['orgs.yourRole'], { role: t[`orgs.role.${role}`] }), view.notice, view.error),
         id: org.id,
         slug: org.slug,
-        section: view.section ?? 'people',
+        opensOn: view.section ?? 'people',
         exportHref: `/orgs/${org.id}/export`,
         // Whether SCIM added the person: then the org's directory, not the person, ends their membership
         scimMember: me?.scim === true,

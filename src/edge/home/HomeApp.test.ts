@@ -74,7 +74,7 @@ describe('Your apps', () => {
 
         // Assert
         expect(before).toBe('apps');
-        expect(data['$.data.home']).toMatchObject({ tab: 'usage', tabNow: 'usage' });
+        expect(data['$.data.home']).toMatchObject({ opensOn: 'usage' });
         expect(await keptTab(instances, '00000000-0000-4000-8000-000000000002')).toBe('apps');
     });
 });

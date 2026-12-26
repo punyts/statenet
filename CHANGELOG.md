@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **The page writers send the tab a page opens on as `opensOn`.** Breaking. `homeData` writes `opensOn` instead of
+  `tab` and `tabNow`; `OrgApp` and `AdminApp` write `opensOn` instead of `section`. Test: `src/edge/home/HomeApp.test.ts`.
 - **The page writers send facts, not flags.** Breaking. `OrgApp`, `HomeApp`, `BillingApp`, `ConnectionsApp` and
   `DataApp` no longer write `no*`/`has*` flags; the org page gets `ssoAvailable`, `scimOn` and `scimMember` instead
   of `hasSso`, `noSso`, `noScim` and `noLeave`. Test: `src/edge/home/HomeApp.test.ts`.

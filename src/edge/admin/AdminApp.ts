@@ -108,7 +108,7 @@ export function adminData(data: AdminPageData): Record<string, unknown> {
         '$.data.people': peopleRecords(data.people),
         '$.data.pages': pageRecords(data.pages, data.publishers),
         '$.data.admin': {
-            section: data.section,
+            opensOn: data.section,
             notice: data.notice ?? '',
             error: data.error ?? '',
             people: String(overview.people),
