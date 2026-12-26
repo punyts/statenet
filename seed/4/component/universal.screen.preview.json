@@ -1801,17 +1801,17 @@
                   "component": "descriptionList",
                   "<-record": "$row",
                   "items": {
-                    "title": {
-                      "_term": "Title",
-                      "field": "title"
-                    },
-                    "description": {
-                      "_term": "Description",
-                      "field": "description"
-                    },
                     "status": {
                       "_term": "Status",
                       "field": "status"
+                    },
+                    "amount": {
+                      "_term": "Amount",
+                      "field": "amount"
+                    },
+                    "updated": {
+                      "_term": "Updated",
+                      "field": "updated"
                     }
                   }
                 }
@@ -2212,11 +2212,6 @@
             "stackBelow": "sm",
             "<-items": "$.data.records",
             "columns": {
-              "title": {
-                "_title": "Title",
-                "field": "title",
-                "sortable": true
-              },
               "description": {
                 "_title": "Description",
                 "field": "description",
@@ -2225,11 +2220,6 @@
               "status": {
                 "_title": "Status",
                 "field": "status",
-                "sortable": true
-              },
-              "amount": {
-                "_title": "Amount",
-                "field": "amount",
                 "sortable": true
               },
               "updated": {
@@ -2368,6 +2358,8 @@
             "children": {
               "menu": {
                 "component": "nav",
+                "collapseBelow": "md",
+                "active": "general",
                 "children": {
                   "general": {
                     "component": "menuItem",
@@ -2438,8 +2430,7 @@
                       ]
                     }
                   }
-                },
-                "collapseBelow": "md"
+                }
               },
               "sections": {
                 "component": "panel",
@@ -2958,7 +2949,7 @@
     }
   },
   "@version": {
-    "version": "7.0.0",
-    "hash": "sha256:a2e1b2581929f5a76decc0dc058b8e207d10a7ccb5403d30abae2ba5e7d30646"
+    "version": "8.1.0",
+    "hash": "sha256:d5f87f76caa880151e69c755aefafce632d85b487b943454a307ec6a90173537"
   }
 }

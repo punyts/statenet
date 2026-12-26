@@ -121,6 +121,23 @@
       ],
       "description": "The record shown, a record of a dataset bound in uses.data"
     },
+    "key": {
+      "type": "fields",
+      "of": "record",
+      "count": 4,
+      "default": [
+        "name"
+      ],
+      "each": {
+        "_term": "{label}",
+        "field": "{field}",
+        "options": "{options}"
+      },
+      "paths": [
+        "children.key.children.terms.items"
+      ],
+      "description": "The key fields in the band over the record, in order (the key-band arrangement); the fields described then start after them"
+    },
     "terms": {
       "type": "fields",
       "of": "record",
@@ -137,23 +154,6 @@
         "children.body.children.record.children.terms.items"
       ],
       "description": "The fields described, in order"
-    },
-    "key": {
-      "type": "fields",
-      "of": "record",
-      "count": 4,
-      "default": [
-        "name"
-      ],
-      "each": {
-        "_term": "{label}",
-        "field": "{field}",
-        "options": "{options}"
-      },
-      "paths": [
-        "children.key.children.terms.items"
-      ],
-      "description": "The key fields in the band over the record, in order (the key-band arrangement)"
     },
     "header": {
       "type": "choice",
@@ -229,7 +229,7 @@
     }
   },
   "@version": {
-    "version": "4.1.0",
-    "hash": "sha256:d88a9d3d4010e65e06de567c09b1c41a3d4d410c4d1120fbfaf1816dfe5e27ff"
+    "version": "4.2.0",
+    "hash": "sha256:1843167cf365f86be46a4b4cb996924450423e9c5891a15c4937f885d5c82f42"
   }
 }
