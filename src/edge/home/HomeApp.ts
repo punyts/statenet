@@ -141,7 +141,6 @@ export function homeData(data: HomeData, look: PageLook, tab: string = FIRST_TAB
             email: data.person?.email ?? '',
             persona: data.persona === undefined || data.persona === '' ? BASE_PERSONA : data.persona,
             personas: Object.fromEntries([[BASE_PERSONA, { _label: textsOf(look.language)['prefs.basePersona'] }], ...personas.map((name) => [name, { _label: name }])]),
-            noPersonas: personas.length === 0,
             personaSets: Object.fromEntries(Object.entries(sets).map(([name, set]) => [name, personaCard(name, set, look.language)])),
             usageLine: usage.line,
             usageToday: usage.today,

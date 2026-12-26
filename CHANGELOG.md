@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **The page writers send facts, not flags.** Breaking. `OrgApp`, `HomeApp`, `BillingApp`, `ConnectionsApp` and
+  `DataApp` no longer write `no*`/`has*` flags; the org page gets `ssoAvailable`, `scimOn` and `scimMember` instead
+  of `hasSso`, `noSso`, `noScim` and `noLeave`. Test: `src/edge/home/HomeApp.test.ts`.
 - **Every palette of the theme org gives each colour a readable text.** The palettes' tones and categorical colours carry `text`, readable at 4.5:1 on their soft fill and the page in both modes, and the demo theme is rebuilt. The guide's theme colours name `text` and when to set it. Tests: stateui-mcp `test/showcase.test.ts`, `test/toolSet.test.ts`.
 - **The theme org's presentations and palettes as tried on new apps.** The editorial, nativeForm, stage and Cupertino presentations underline their fields instead of hiding them; no presentation sets a shared elevation (editorial and minimal set flat cards), so classic, editorial, minimal, playful and stage are 2.0.0. The shadcn, zinc, Fluent and Cupertino palettes give their neutral tone a `base` apart from its `soft`, so a soft neutral chip shows its text. The guide's presentation text names `underline` and says elevation is set per component. Tests: stateui-mcp `test/themes.test.ts`, `test/showcase.test.ts`.
 - **The settings script is gone; each page hears and writes the person's settings itself.** Breaking.

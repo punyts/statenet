@@ -117,9 +117,9 @@ function keyed<T>(prefix: string, list: readonly T[], record: (item: T) => Recor
 /** Choices of a select: `{ id, name }` records */
 const options = (prefix: string, list: ReadonlyArray<readonly [string, string]>): Record<string, Record<string, unknown>> => keyed(prefix, list, ([id, name]) => ({ id, name }));
 
-/** The fields every page's data has: its title, the line under it, its notice and error, and whether each shows */
+/** The fields every page's data has: its title, the line under it, its notice and error ('' for none: the page hides it) */
 function head(title: string, under: string | undefined, notice?: string, error?: string): Record<string, unknown> {
-    return { title, under: under ?? '', noUnder: under === undefined, notice: notice ?? '', noNotice: notice === undefined, error: error ?? '', noError: error === undefined };
+    return { title, under: under ?? '', notice: notice ?? '', error: error ?? '' };
 }
 
 /** `GET /settings/orgs`: the person's orgs, and making one */
@@ -206,17 +206,9 @@ export function orgPageData(view: OrgPageView): OrgPageData {
         slug: org.slug,
         section: view.section ?? 'people',
         exportHref: `/orgs/${org.id}/export`,
-        // An invite's link and a SCIM token show only on the answer that made them
-        noInvited: true,
-        noScimToken: true,
-        noLeave: me?.scim === true,
+        // Whether SCIM added the person: then the org's directory, not the person, ends their membership
+        scimMember: me?.scim === true,
         notBuilder: view.ownApps === undefined,
-        noOwnApps: (view.ownApps ?? []).length === 0,
-        noAppUsers: Object.keys(appUsers).length === 0,
-        noRoleForm: changeable.length === 0,
-        noGroupForm: editableGroups.length === 0,
-        noManaged: managed.length === 0,
-        noInviteGroups: editableGroups.length === 0,
         inviteRole: 'member',
         ...(changeable[0] !== undefined && { rolePerson: changeable[0].userId, roleValue: changeable[0].role }),
         ...(editableGroups[0] !== undefined && { groupPick: editableGroups[0].id }),
@@ -280,9 +272,8 @@ function enterpriseFields(t: OrgTexts, view: OrgPageView, enterprise: Enterprise
         retentionDays: policy.retentionDays === undefined ? '' : String(policy.retentionDays),
         // Only an owner's policies carry Require SSO; an admin's leave it as it is
         ownerSso: owner ? '1' : '',
-        noScim: !enterprise.scim.on,
-        hasSso: enterprise.sso.available,
-        noSso: !enterprise.sso.available,
+        scimOn: enterprise.scim.on,
+        ssoAvailable: enterprise.sso.available,
         redirectUri: enterprise.sso.redirectUri,
         ssoLine: sso?.enabled === true ? t['orgs.ssoOn'] : t['orgs.ssoOff'],
         issuer: sso?.issuer ?? '',
@@ -291,13 +282,10 @@ function enterpriseFields(t: OrgTexts, view: OrgPageView, enterprise: Enterprise
         entityId: enterprise.saml.entityId,
         samlLine: saml?.enabled === true ? t['orgs.ssoOn'] : t['orgs.ssoOff'],
         samlStatus: saml === undefined ? '' : [fill(t['orgs.samlProvider'], { entityId: saml.entityId }), saml.fetchedAt === undefined ? '' : fill(t['orgs.samlFetched'], { at: saml.fetchedAt.slice(0, 16).replace('T', ' ') })].filter((part) => part !== '').join(' '),
-        noSamlStatus: saml === undefined,
         samlError: saml?.fetchError === undefined ? '' : fill(t['orgs.samlFetchError'], { error: saml.fetchError }),
-        noSamlError: saml?.fetchError === undefined,
         metadataUrl: saml?.metadataUrl ?? '',
         emailAttribute: saml?.emailAttribute ?? '',
         samlEnabled: saml?.enabled === true,
-        noMetadataKeep: saml === undefined,
         scimLine: scim === undefined ? t['orgs.scimOff'] : t['orgs.ssoOn'],
         scimIsOn: scim !== undefined,
         scimIsOff: scim === undefined,
@@ -370,8 +358,7 @@ export function supportData(view: { readonly look: PageLook; readonly org: Org; 
                 backHref: `/settings/orgs/${view.org.id}`,
                 used: fill(t['orgs.lastUsed'], { date: dateOf(view.look, support.updatedAt, true) }),
                 instance: JSON.stringify(support.instance, null, 2),
-                data: none ? '' : JSON.stringify(support.data, null, 2),
-                noData: !none
+                data: none ? '' : JSON.stringify(support.data, null, 2)
             }
         }
     };

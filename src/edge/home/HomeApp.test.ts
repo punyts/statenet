@@ -39,7 +39,7 @@ describe('Your apps', () => {
         expect(Object.keys(data['$.data.apps'] as object)).toEqual(['app-two', 'app-one']);
         expect(data['$.data.orgs']).toEqual({});
         expect(data['$.data.invites']).toEqual({ 'invite-one': { id: 'invite-one', name: 'Join Acme', note: 'As builder' } });
-        expect(data['$.data.home']).toMatchObject({ admin: true, persona: 'work', personas: { '-': { _label: 'Die Grundeinstellungen' }, work: { _label: 'work' }, home: { _label: 'home' } }, noPersonas: false, name: 'Bob', totalCents: 1, usageTone: 'warning' });
+        expect(data['$.data.home']).toMatchObject({ admin: true, persona: 'work', personas: { '-': { _label: 'Die Grundeinstellungen' }, work: { _label: 'work' }, home: { _label: 'home' } }, name: 'Bob', totalCents: 1, usageTone: 'warning' });
         expect((data['$.data.home'] as { personaSets: object }).personaSets).toEqual({
             work: { id: 'work', name: 'work', note: 'Darstellung: Dunkel · Bewegung: Reduziert · Deutsch', mode: 'dark', motion: 'reduced', language: 'de' },
             home: { id: 'home', name: 'home', note: 'Legt noch nichts fest: Es gelten die Grundeinstellungen.', mode: '-', motion: '-', language: '-' }

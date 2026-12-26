@@ -117,8 +117,7 @@ export function billingData(view: BillingView): Record<string, unknown> {
             unavailable: view.topUps.length === 0,
             added: usd(view.bought),
             used: usd(view.spent),
-            left: usd(left),
-            hasPacks: packs.length > 0
+            left: usd(left)
         }
     };
 }

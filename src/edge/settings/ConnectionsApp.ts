@@ -126,13 +126,11 @@ export function connectionsData(view: ConnectionsView): Record<string, unknown> 
                 name: opened.name,
                 baseUrl: opened.baseUrl,
                 authLine: authLine(t, opened),
-                hasSecret: secretField !== undefined,
                 secretField: secretField ?? '',
                 secretLabel: secretField === 'clientSecret' ? t['connections.clientSecret'] : t['connections.key'],
                 secretPlaceholder: secretSet ? t['connections.secretIsSet'] : t['connections.secretNotSet'],
                 canConnect: opened.auth.kind === 'oauth-code',
                 connectLabel: opened.connected ? t['connections.connectAgain'] : t['connections.connect'],
-                noEndpoints: opened.endpoints.length === 0,
                 endpoint: opened.endpoints[0]?.name ?? '',
                 deleteBox: fill(t['connections.deleteBox'], { name: opened.name }),
                 ...editFields(opened)

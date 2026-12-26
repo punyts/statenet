@@ -127,7 +127,6 @@ export function dataData(view: DataView): Record<string, unknown> {
             unavailable: !view.canShare,
             noneLine: view.datasets.length === 0 ? fill(t['data.none'], { workspace: here }) : '',
             theirsLine: view.sharedWithUs.length === 0 ? fill(t['data.theirsNone'], { workspace: here }) : '',
-            hasTheirs: view.sharedWithUs.length > 0,
             opened: opened !== undefined,
             canShare: view.canShare && opened !== undefined,
             ...(opened !== undefined && {
