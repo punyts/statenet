@@ -39,52 +39,60 @@
         "component": "panel",
         "padding": "none",
         "layout": {
-          "type": "grid",
-          "cols": 3,
-          "collapseBelow": "md"
+          "type": "column",
+          "gap": "md"
         },
         "children": {
-          "first": {
-            "component": "card",
-            "_title": "Revenue",
+          "figures": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
             "children": {
-              "stat": {
-                "component": "stat",
-                "_label": "This month",
-                "format": "number",
-                "value": 0
-              }
-            }
-          },
-          "second": {
-            "component": "card",
-            "_title": "Orders",
-            "children": {
-              "stat": {
-                "component": "stat",
-                "_label": "This month",
-                "format": "number",
-                "value": 0
-              }
-            }
-          },
-          "third": {
-            "component": "card",
-            "_title": "Customers",
-            "children": {
-              "stat": {
-                "component": "stat",
-                "_label": "Active",
-                "format": "number",
-                "value": 0
+              "first": {
+                "component": "card",
+                "_title": "Revenue",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "This month",
+                    "format": "number",
+                    "value": 0
+                  }
+                }
+              },
+              "second": {
+                "component": "card",
+                "_title": "Orders",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "This month",
+                    "format": "number",
+                    "value": 0
+                  }
+                }
+              },
+              "third": {
+                "component": "card",
+                "_title": "Customers",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Active",
+                    "format": "number",
+                    "value": 0
+                  }
+                }
               }
             }
           },
           "trend": {
             "component": "card",
-            "placement": {
-              "span": 3
-            },
             "children": {
               "chart": {
                 "component": "chart",
@@ -107,7 +115,7 @@
   },
   "slots": {
     "figures": {
-      "path": "children.body.children",
+      "path": "children.body.children.figures.children",
       "description": "The cards of the grid: link each stat value with <-value, or add a card for another figure"
     },
     "chart": {
@@ -183,16 +191,13 @@
         "a main figure with smaller ones under it"
       ],
       "writes": {
-        "children.body.layout": {
+        "children.body.children.figures.layout": {
           "type": "grid",
           "cols": 2,
           "collapseBelow": "md",
           "gap": "md"
         },
-        "children.body.children.first.placement": {
-          "span": 2
-        },
-        "children.body.children.trend.placement": {
+        "children.body.children.figures.children.first.placement": {
           "span": 2
         }
       }
@@ -206,20 +211,50 @@
       ],
       "writes": {
         "children.body.layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children.body.children.figures.layout": {
           "type": "grid",
           "cols": 3,
           "collapseBelow": "sm",
           "gap": "sm"
         },
         "children.body.children.trend.placement": {
-          "span": 3,
           "height": "26rem"
+        }
+      }
+    },
+    "figures-beside-chart": {
+      "summary": "The figures stacked in a narrow rail beside a wide chart",
+      "purposes": [
+        "figures in a side rail next to the chart",
+        "chart beside a column of totals",
+        "wide trend with numbers at its side"
+      ],
+      "writes": {
+        "children.body.layout": {
+          "type": "row",
+          "collapseBelow": "md",
+          "gap": "md",
+          "align": "start"
+        },
+        "children.body.children.figures.layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children.body.children.figures.placement": {
+          "basis": "16rem",
+          "shrink": 0
+        },
+        "children.body.children.trend.placement": {
+          "grow": 1
         }
       }
     }
   },
   "@version": {
-    "version": "3.0.0",
-    "hash": "sha256:a3f358c0f50f123422fbc0b0fc17e83f288792b6bb009a88a6984fee9c0834ae"
+    "version": "4.0.0",
+    "hash": "sha256:10dbe8d595902faa5e005ba85051f0d714b7a464caa7bc54edd3c0fae30d3259"
   }
 }

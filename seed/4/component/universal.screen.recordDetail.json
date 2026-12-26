@@ -35,6 +35,24 @@
           }
         }
       },
+      "key": {
+        "component": "panel",
+        "elevation": "raised",
+        "padding": "md",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "columns": 4,
+            "<-record": "$.data.records.r1",
+            "items": {
+              "name": {
+                "_term": "Name",
+                "field": "name"
+              }
+            }
+          }
+        }
+      },
       "body": {
         "component": "panel",
         "padding": "none",
@@ -98,7 +116,8 @@
       "type": "path",
       "default": "$.data.records.r1",
       "paths": [
-        "children.body.children.record.children.terms.<-record"
+        "children.body.children.record.children.terms.<-record",
+        "children.key.children.terms.<-record"
       ],
       "description": "The record shown, a record of a dataset bound in uses.data"
     },
@@ -118,6 +137,23 @@
         "children.body.children.record.children.terms.items"
       ],
       "description": "The fields described, in order"
+    },
+    "key": {
+      "type": "fields",
+      "of": "record",
+      "count": 4,
+      "default": [
+        "name"
+      ],
+      "each": {
+        "_term": "{label}",
+        "field": "{field}",
+        "options": "{options}"
+      },
+      "paths": [
+        "children.key.children.terms.items"
+      ],
+      "description": "The key fields in the band over the record, in order (the key-band arrangement)"
     },
     "header": {
       "type": "choice",
@@ -144,7 +180,9 @@
         "details and a side list of links",
         "a record with a related column"
       ],
-      "writes": {}
+      "writes": {
+        "children.key": null
+      }
     },
     "stacked": {
       "summary": "The fields across the width, the related records under them",
@@ -154,6 +192,7 @@
         "details over related records"
       ],
       "writes": {
+        "children.key": null,
         "children.body.layout": {
           "type": "column",
           "gap": "lg"
@@ -169,6 +208,7 @@
         "balanced record and related"
       ],
       "writes": {
+        "children.key": null,
         "children.body.layout": {
           "type": "grid",
           "cols": 2,
@@ -177,10 +217,19 @@
         },
         "children.body.children.record.placement": {}
       }
+    },
+    "key-band": {
+      "summary": "A raised band of the key fields across the top, the fields and related records under it",
+      "purposes": [
+        "key facts in a band over the record",
+        "record summary strip at the top",
+        "headline fields then the details"
+      ],
+      "writes": {}
     }
   },
   "@version": {
-    "version": "4.0.0",
-    "hash": "sha256:b571790c7262c08f5e4d85a32876b5280cca7e32ec3717d0b919661f6330c399"
+    "version": "4.1.0",
+    "hash": "sha256:d88a9d3d4010e65e06de567c09b1c41a3d4d410c4d1120fbfaf1816dfe5e27ff"
   }
 }

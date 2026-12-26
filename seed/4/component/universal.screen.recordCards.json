@@ -15,37 +15,47 @@
   "tree": {
     "component": "panel",
     "children": {
-      "header": {
+      "top": {
         "component": "panel",
         "padding": "none",
         "layout": {
-          "type": "row",
-          "align": "center",
+          "type": "column",
           "gap": "md"
         },
         "children": {
-          "heading": {
-            "component": "text",
-            "textRole": "heading",
-            "_text": "Records"
-          }
-        }
-      },
-      "tools": {
-        "component": "toolbar",
-        "justify": "end",
-        "overflow": "wrap",
-        "children": {
-          "search": {
-            "component": "searchBox",
-            "@id": "cardsSearch",
-            "_label": "Search",
-            "_placeholder": "Search"
+          "header": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "align": "center",
+              "gap": "md"
+            },
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Records"
+              }
+            }
           },
-          "add": {
-            "component": "button",
-            "icon": "plus",
-            "_title": "Add"
+          "tools": {
+            "component": "toolbar",
+            "justify": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "cardsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add"
+              }
+            }
           }
         }
       },
@@ -80,7 +90,7 @@
   },
   "slots": {
     "actions": {
-      "path": "children.tools.children",
+      "path": "children.top.children.tools.children",
       "description": "Controls above the records, such as filters or more buttons"
     }
   },
@@ -89,7 +99,7 @@
       "type": "string",
       "default": "Records",
       "paths": [
-        "children.header.children.heading._text"
+        "children.top.children.header.children.heading._text"
       ],
       "description": "The heading of the screen"
     },
@@ -148,11 +158,11 @@
       "options": {
         "plain": {},
         "band": {
-          "children.header.elevation": "raised",
-          "children.header.padding": "md"
+          "children.top.children.header.elevation": "raised",
+          "children.top.children.header.padding": "md"
         },
         "display": {
-          "children.header.children.heading.textRole": "display"
+          "children.top.children.header.children.heading.textRole": "display"
         }
       }
     },
@@ -172,8 +182,38 @@
       "description": "How many cards a row holds: fit (as many as the width allows), pairs (two) or rows (one card a row, for long text)"
     }
   },
+  "arrangements": {
+    "title-over-tools": {
+      "summary": "The heading on its own line, the search and buttons under it",
+      "purposes": [
+        "heading above the cards toolbar",
+        "cards with a roomy heading",
+        "title then search for cards"
+      ],
+      "writes": {}
+    },
+    "title-in-toolbar": {
+      "summary": "The heading and the search and buttons in one row",
+      "purposes": [
+        "compact card list header row",
+        "title beside the search for a gallery",
+        "one line of heading and tools over the cards"
+      ],
+      "writes": {
+        "children.top.layout": {
+          "type": "row",
+          "align": "center",
+          "gap": "md",
+          "collapseBelow": "sm"
+        },
+        "children.top.children.header.placement": {
+          "grow": 1
+        }
+      }
+    }
+  },
   "@version": {
-    "version": "4.1.0",
-    "hash": "sha256:b088030cf58c118985497a36d649f67305cd280af2c8d4a088b92d3e6cf8d85f"
+    "version": "5.0.0",
+    "hash": "sha256:350292f6abf2db5dd1d4f08a2b0628f3eb0678cdbbe8a494e2a444124df0f40c"
   }
 }

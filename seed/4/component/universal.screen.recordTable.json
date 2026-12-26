@@ -15,37 +15,47 @@
   "tree": {
     "component": "panel",
     "children": {
-      "header": {
+      "top": {
         "component": "panel",
         "padding": "none",
         "layout": {
-          "type": "row",
-          "align": "center",
+          "type": "column",
           "gap": "md"
         },
         "children": {
-          "heading": {
-            "component": "text",
-            "textRole": "heading",
-            "_text": "Records"
-          }
-        }
-      },
-      "tools": {
-        "component": "toolbar",
-        "justify": "end",
-        "overflow": "wrap",
-        "children": {
-          "search": {
-            "component": "searchBox",
-            "@id": "recordsSearch",
-            "_label": "Search",
-            "_placeholder": "Search"
+          "header": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "align": "center",
+              "gap": "md"
+            },
+            "children": {
+              "heading": {
+                "component": "text",
+                "textRole": "heading",
+                "_text": "Records"
+              }
+            }
           },
-          "add": {
-            "component": "button",
-            "icon": "plus",
-            "_title": "Add"
+          "tools": {
+            "component": "toolbar",
+            "justify": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "recordsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add"
+              }
+            }
           }
         }
       },
@@ -72,7 +82,7 @@
   },
   "slots": {
     "actions": {
-      "path": "children.tools.children",
+      "path": "children.top.children.tools.children",
       "description": "Controls above the records, such as filters or more buttons"
     }
   },
@@ -81,7 +91,7 @@
       "type": "string",
       "default": "Records",
       "paths": [
-        "children.header.children.heading._text"
+        "children.top.children.header.children.heading._text"
       ],
       "description": "The heading of the screen"
     },
@@ -120,17 +130,47 @@
       "options": {
         "plain": {},
         "band": {
-          "children.header.elevation": "raised",
-          "children.header.padding": "md"
+          "children.top.children.header.elevation": "raised",
+          "children.top.children.header.padding": "md"
         },
         "display": {
-          "children.header.children.heading.textRole": "display"
+          "children.top.children.header.children.heading.textRole": "display"
+        }
+      }
+    }
+  },
+  "arrangements": {
+    "title-over-tools": {
+      "summary": "The heading on its own line, the search and buttons under it",
+      "purposes": [
+        "heading above the table toolbar",
+        "table with a roomy heading",
+        "title then search for rows"
+      ],
+      "writes": {}
+    },
+    "title-in-toolbar": {
+      "summary": "The heading and the search and buttons in one row",
+      "purposes": [
+        "compact table header row",
+        "title beside the search for a register",
+        "one line of heading and tools over the table"
+      ],
+      "writes": {
+        "children.top.layout": {
+          "type": "row",
+          "align": "center",
+          "gap": "md",
+          "collapseBelow": "sm"
+        },
+        "children.top.children.header.placement": {
+          "grow": 1
         }
       }
     }
   },
   "@version": {
-    "version": "4.0.0",
-    "hash": "sha256:f39d73d2fa951f07943ae1952f1a64b352c97cafc4fc9b99207ef1974fc5788a"
+    "version": "5.0.0",
+    "hash": "sha256:845e785d3927d580017c884ab139ca524a0cd3e305cbfb6c9f9c274eb95555fa"
   }
 }

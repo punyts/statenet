@@ -892,52 +892,60 @@
             "component": "panel",
             "padding": "none",
             "layout": {
-              "type": "grid",
-              "cols": 3,
-              "collapseBelow": "md"
+              "type": "column",
+              "gap": "md"
             },
             "children": {
-              "first": {
-                "component": "card",
-                "_title": "Revenue",
+              "figures": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "grid",
+                  "cols": 3,
+                  "collapseBelow": "md",
+                  "gap": "md"
+                },
                 "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "This month",
-                    "format": "number",
-                    "value": 0
-                  }
-                }
-              },
-              "second": {
-                "component": "card",
-                "_title": "Orders",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "This month",
-                    "format": "number",
-                    "value": 0
-                  }
-                }
-              },
-              "third": {
-                "component": "card",
-                "_title": "Customers",
-                "children": {
-                  "stat": {
-                    "component": "stat",
-                    "_label": "Active",
-                    "format": "number",
-                    "value": 0
+                  "first": {
+                    "component": "card",
+                    "_title": "Revenue",
+                    "children": {
+                      "stat": {
+                        "component": "stat",
+                        "_label": "This month",
+                        "format": "number",
+                        "value": 0
+                      }
+                    }
+                  },
+                  "second": {
+                    "component": "card",
+                    "_title": "Orders",
+                    "children": {
+                      "stat": {
+                        "component": "stat",
+                        "_label": "This month",
+                        "format": "number",
+                        "value": 0
+                      }
+                    }
+                  },
+                  "third": {
+                    "component": "card",
+                    "_title": "Customers",
+                    "children": {
+                      "stat": {
+                        "component": "stat",
+                        "_label": "Active",
+                        "format": "number",
+                        "value": 0
+                      }
+                    }
                   }
                 }
               },
               "trend": {
                 "component": "card",
-                "placement": {
-                  "span": 3
-                },
                 "children": {
                   "chart": {
                     "component": "chart",
@@ -1731,37 +1739,47 @@
       "root": {
         "component": "panel",
         "children": {
-          "header": {
+          "top": {
             "component": "panel",
             "padding": "none",
             "layout": {
-              "type": "row",
-              "align": "center",
+              "type": "column",
               "gap": "md"
             },
             "children": {
-              "heading": {
-                "component": "text",
-                "textRole": "heading",
-                "_text": "Records"
-              }
-            }
-          },
-          "tools": {
-            "component": "toolbar",
-            "justify": "end",
-            "overflow": "wrap",
-            "children": {
-              "search": {
-                "component": "searchBox",
-                "@id": "cardsSearch",
-                "_label": "Search",
-                "_placeholder": "Search"
+              "header": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "row",
+                  "align": "center",
+                  "gap": "md"
+                },
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Records"
+                  }
+                }
               },
-              "add": {
-                "component": "button",
-                "icon": "plus",
-                "_title": "Add"
+              "tools": {
+                "component": "toolbar",
+                "justify": "end",
+                "overflow": "wrap",
+                "children": {
+                  "search": {
+                    "component": "searchBox",
+                    "@id": "cardsSearch",
+                    "_label": "Search",
+                    "_placeholder": "Search"
+                  },
+                  "add": {
+                    "component": "button",
+                    "icon": "plus",
+                    "_title": "Add"
+                  }
+                }
               }
             }
           },
@@ -2053,37 +2071,47 @@
       "root": {
         "component": "panel",
         "children": {
-          "header": {
+          "top": {
             "component": "panel",
             "padding": "none",
             "layout": {
-              "type": "row",
-              "align": "center",
+              "type": "column",
               "gap": "md"
             },
             "children": {
-              "heading": {
-                "component": "text",
-                "textRole": "heading",
-                "_text": "Records"
-              }
-            }
-          },
-          "tools": {
-            "component": "toolbar",
-            "justify": "end",
-            "overflow": "wrap",
-            "children": {
-              "search": {
-                "component": "searchBox",
-                "@id": "recordsSearch",
-                "_label": "Search",
-                "_placeholder": "Search"
+              "header": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "row",
+                  "align": "center",
+                  "gap": "md"
+                },
+                "children": {
+                  "heading": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "_text": "Records"
+                  }
+                }
               },
-              "add": {
-                "component": "button",
-                "icon": "plus",
-                "_title": "Add"
+              "tools": {
+                "component": "toolbar",
+                "justify": "end",
+                "overflow": "wrap",
+                "children": {
+                  "search": {
+                    "component": "searchBox",
+                    "@id": "recordsSearch",
+                    "_label": "Search",
+                    "_placeholder": "Search"
+                  },
+                  "add": {
+                    "component": "button",
+                    "icon": "plus",
+                    "_title": "Add"
+                  }
+                }
               }
             }
           },
@@ -2930,7 +2958,7 @@
     }
   },
   "@version": {
-    "version": "6.0.0",
-    "hash": "sha256:ce23c775f11912b223c1d002694746e05e6f4979c6eaa012dfbbde8216faac25"
+    "version": "7.0.0",
+    "hash": "sha256:a2e1b2581929f5a76decc0dc058b8e207d10a7ccb5403d30abae2ba5e7d30646"
   }
 }

@@ -28,16 +28,18 @@ function wordsOf(text: string): Set<string> {
 }
 
 /**
- * The arrangement whose matched purpose phrase shares the most words with the need; none when no arrangement's phrase
- * matched, and the first of a tie
+ * The arrangement whose matched purpose phrase shares the most words with the need, of a tie the phrase with the fewest
+ * words the need lacks, and then the first; none when no arrangement's phrase matched
  */
 function matchedArrangement(pattern: PatternEntry, matched: readonly string[], need: string): string | undefined {
     const needWords = wordsOf(need);
-    let best: { name: string; shared: number } | undefined;
+    let best: { name: string; shared: number; extra: number } | undefined;
     for (const [name, arrangement] of Object.entries(pattern.arrangements ?? {})) {
         for (const phrase of arrangement.purposes.filter((purpose) => matched.includes(purpose))) {
-            const shared = [...wordsOf(phrase)].filter((word) => needWords.has(word)).length;
-            if (best === undefined || shared > best.shared) best = { name, shared };
+            const words = [...wordsOf(phrase)];
+            const shared = words.filter((word) => needWords.has(word)).length;
+            const extra = words.length - shared;
+            if (best === undefined || shared > best.shared || shared === best.shared && extra < best.extra) best = { name, shared, extra };
         }
     }
     return best?.name;
