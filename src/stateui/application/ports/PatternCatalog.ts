@@ -49,6 +49,8 @@ export interface PatternSearchHit {
     readonly from?: string;
     /** The pattern's arrangements in order, name to summary; the first is laid out when none is named */
     readonly arrangements?: Readonly<Record<string, string>>;
+    /** A shell's content and menu slots: `ui_app_create` frame takes it, to frame every screen (docs/design/framed-screens.md) */
+    readonly frame?: { readonly content: string; readonly menu?: string };
     /** The arrangement whose purposes the need matched, when one did */
     readonly arrangement?: string;
 }

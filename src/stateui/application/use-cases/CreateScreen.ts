@@ -15,6 +15,8 @@ import type { MissingPart, PatternSlot, TreeChoice, TreeOutcome } from '../partA
 import type { PartPatterns } from '../partPatterns.js';
 import type { PatternCatalog } from '../ports/PatternCatalog.js';
 import type { UiAppValidator } from '../ports/UiAppValidator.js';
+import { frameOf, framedBase, framedRoot, valueAt } from '../screenFrames.js';
+import type { FramedMenu } from '../screenFrames.js';
 
 export interface CreateScreenInput {
     readonly app: string;
@@ -25,12 +27,19 @@ export interface CreateScreenInput {
     /** Typed params by name (`{ type, required? }`), which a `navigate` to the screen passes */
     readonly params?: JsonObject;
     readonly root: TreeChoice;
+    /**
+     * The frame the screen goes in (docs/design/framed-screens.md): left out, the frame of the app's start screen when
+     * it has one; a frame component's name; false for none
+     */
+    readonly frame?: string | false;
 }
 
 export type CreateScreenResult =
     /** `slots`: the slots of the screen pattern, empty for a node tree */
     /** `patterns`: for a bare root, the screen patterns whose purpose matched the screen's name or title, to start from instead */
-    | { readonly kind: 'created'; readonly revision: number; readonly warnings: readonly UiBuildError[]; readonly slots: readonly PatternSlot[]; readonly patterns: readonly PatternHint[] }
+    | { readonly kind: 'created'; readonly revision: number; readonly warnings: readonly UiBuildError[]; readonly slots: readonly PatternSlot[]; readonly patterns: readonly PatternHint[]; readonly frame?: string; readonly menu?: FramedMenu }
+    /** `frame` names a component that does not frame screens; `frames` are the owner's that do */
+    | { readonly kind: 'not-a-frame'; readonly frame: string; readonly frames: readonly string[] }
     /** The app does not exist; `nearest` are app names */
     | { readonly kind: 'not-found'; readonly nearest: readonly string[] }
     | { readonly kind: 'conflict'; readonly currentRevision: number }
@@ -54,11 +63,17 @@ function isBare(root: JsonObject): boolean {
     return !isJsonObject(children) || Object.keys(children).length <= 1;
 }
 
-/** A screen made as a placeholder (`ui_app_create` screens): its root is still a bare panel and it has no locales */
+/** A screen made as a placeholder (`ui_app_create` screens): its root is still a bare panel, or a bare frame, and it has no locales */
 function isPlaceholder(screen: unknown): boolean {
     if (!isJsonObject(screen) || screen['locales'] !== undefined) return false;
     const root = screen['root'];
-    return isJsonObject(root) && Object.keys(root).length === 1 && root['component'] === PLACEHOLDER_ROOT.component;
+    return isJsonObject(root) && Object.keys(root).length === 1 && typeof root['component'] === 'string';
+}
+
+/** The component a screen's root places */
+function rootComponent(screen: unknown): string | undefined {
+    const root = isJsonObject(screen) ? screen['root'] : undefined;
+    return isJsonObject(root) && typeof root['component'] === 'string' ? root['component'] : undefined;
 }
 
 /** The screen patterns whose purpose phrases matched the need; none for a weak search */
@@ -87,6 +102,31 @@ export class CreateScreen {
         return result;
     }
 
+    /**
+     * The frame a new screen goes in: the one named, or else the one the start screen places (or the placeholder being
+     * filled), when it is an owner component that frames screens; none for `frame: false` or a root that places a
+     * component itself the frame
+     */
+    private async frameFor(app: JsonObject, input: CreateScreenInput, existing: unknown): Promise<{ name: string; at: { content: string; menu?: string }; menu?: FramedMenu } | Extract<CreateScreenResult, { kind: 'not-a-frame' }> | undefined> {
+        if (input.frame === false) return undefined;
+        const screens = isJsonObject(app['screens']) ? app['screens'] : {};
+        const start = typeof app['start'] === 'string' ? screens[app['start']] : undefined;
+        const name = input.frame ?? rootComponent(existing) ?? rootComponent(start);
+        if (name === undefined) return undefined;
+        const part = await this.parts.findByName('components', name);
+        const at = frameOf(part?.body);
+        if (at === undefined) {
+            if (input.frame === undefined) return undefined;
+            const frames: string[] = [];
+            for (const summary of await this.parts.list('components')) if (frameOf((await this.parts.findByName('components', summary.name))?.body) !== undefined) frames.push(summary.name);
+            return { kind: 'not-a-frame', frame: name, frames };
+        }
+        if ('node' in input.root && input.root.node['component'] === name) return undefined;
+        const items = at.menu === undefined || part === undefined ? undefined : valueAt(part.body.tree as unknown as JsonObject, at.menu);
+        const listed = isJsonObject(items) && Object.values(items).some((item) => isJsonObject(item) && item['screen'] === input.name);
+        return { name, at, ...(at.menu !== undefined && { menu: { listed, component: name, path: at.menu } }) };
+    }
+
     private async create(input: CreateScreenInput): Promise<CreateScreenResult> {
         const problem = screenNameProblem(input.name);
         if (problem !== undefined) return { kind: 'invalid-name', reason: problem };
@@ -97,10 +137,13 @@ export class CreateScreen {
         const existing = hasScreen(app.body, input.name) ? (app.body.screens as unknown as JsonObject)[input.name] : undefined;
         if (existing !== undefined && !isPlaceholder(existing)) return { kind: 'duplicate-name' };
         const kept = isJsonObject(existing) ? existing : {};
+        const framing = await this.frameFor(app.body as unknown as JsonObject, input, existing);
+        if (framing !== undefined && 'kind' in framing) return framing;
         const models = 'pattern' in input.root ? await patternModels(this.parts, (app.body as { uses?: { data?: JsonObject } }).uses?.data) : undefined;
         const catalog = await this.patterns.catalog();
-        const root = treeOf(input.root, catalog, `$.screens.${input.name}`, this.validator, models);
+        const root = treeOf(input.root, catalog, framing === undefined ? `$.screens.${input.name}` : framedBase(input.name, framing.at), this.validator, models);
         if (root.kind !== 'tree') return root;
+        const tree = framing === undefined ? root.tree : framedRoot(framing.name, framing.at, root.tree);
         // A placeholder keeps what it holds (title, params, keep) unless the call gives it
         const title = input.title ?? kept['title'];
         const params = input.params ?? kept['params'];
@@ -108,7 +151,7 @@ export class CreateScreen {
             ...kept,
             ...(title !== undefined && { title }),
             ...(params !== undefined && { params }),
-            root: root.tree
+            root: tree
         };
         // The first screen of an app with none is its start
         const body = { ...app.body, screens: { ...app.body.screens, [input.name]: screen }, start: app.body.start ?? input.name } as unknown as UiPartBodies['apps'];
@@ -117,7 +160,15 @@ export class CreateScreen {
         const written = await this.parts.write('apps', input.app, body, input.expectedRevision);
         switch (written.kind) {
             case 'written':
-                return { kind: 'created', revision: written.revision, warnings: check.warnings, slots: root.slots, patterns: 'node' in input.root && isBare(root.tree) ? hints(catalog, input.title ?? input.name) : [] };
+                return {
+                    kind: 'created',
+                    revision: written.revision,
+                    warnings: check.warnings,
+                    slots: root.slots,
+                    patterns: 'node' in input.root && isBare(root.tree) ? hints(catalog, input.title ?? input.name) : [],
+                    ...(framing !== undefined && { frame: framing.name }),
+                    ...(framing?.menu !== undefined && { menu: framing.menu })
+                };
             case 'conflict':
                 return written;
             case 'not-found':

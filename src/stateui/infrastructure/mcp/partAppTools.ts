@@ -30,7 +30,13 @@ export const APP_ARGUMENT = {
 
 export const HOME_ARGUMENT = {
     type: 'object',
-    description: `The root of the first screen, home: ${TREE_TEXT}. A shell screen pattern (ui_patterns_search lists them) brings a header and a menu; an app has no frame, so a header or menu shared by screens is placed in each (best one ui_composed_write component). A bare panel when left out`
+    description: `The root of the first screen, home: ${TREE_TEXT}. With frame, it is home's content inside the frame, so a content pattern, not a shell. A bare panel (or the bare frame) when left out`
+} as const;
+
+export const FRAME_ARGUMENT = {
+    type: 'object',
+    description:
+        'A shell that frames every screen: { pattern, params?, arrangement? }, a shell pattern whose ui_patterns_search hit has frame (a header, menu or tabs around a content slot). It is copied once into the component <app>-frame, its menu listing home and each screen of screens, and home and every placeholder are placed in it, so each screen fills only its content. Change the frame (its title, actions, footer) with ui_composed_write; leave it out for an app whose screens differ in their whole layout'
 } as const;
 
 /** The `ui_app_create` arguments of an app of parts, beside `name` */
@@ -44,11 +50,12 @@ export const PART_APP_FIELDS = {
     },
     logic: { type: 'object', description: 'uses.logic: each owner logic module by name with { params: { ... } }, values for the params it declares; every data name a module needs must be bound under data' },
     app: APP_ARGUMENT,
+    frame: FRAME_ARGUMENT,
     home: HOME_ARGUMENT,
     screens: {
         type: 'json',
-        schema: { type: 'array', items: { type: 'object', properties: { name: { type: 'string' }, title: { type: 'string' }, params: { type: 'object' } }, required: ['name'] }, maxItems: 50 },
-        description: 'The other screens of the plan as placeholders, each { name, title?, params? } with a bare panel root, so a menu or link can navigate to them now; ui_screen_create fills each one (pattern or root)'
+        schema: { type: 'array', items: { type: 'object', properties: { name: { type: 'string' }, title: { type: 'string' }, params: { type: 'object' }, menu: { type: 'boolean' } }, required: ['name'] }, maxItems: 50 },
+        description: 'The other screens of the plan as placeholders, each { name, title?, params?, menu? } with a bare panel root (in a framed app, the bare frame), so a menu or link can navigate to them now; ui_screen_create fills each one (pattern or root). With frame, each is an item of the frame\'s menu, unless menu: false (a checkout or a confirmation reached by a button)'
     }
 } as const;
 
@@ -84,7 +91,12 @@ const SCREEN = defineInput({
     pattern: { type: 'string', description: 'A library screen pattern to start from. Give pattern or root' },
     patternParams: { type: 'object', description: 'With pattern: the values of the pattern\'s params' },
     arrangement: { type: 'string', description: 'With pattern: the arrangement to lay it out as, one ui_patterns_search lists under it; left out, the one the latest search matched to its need, else the first' },
-    root: { type: 'object', description: 'The screen\'s root node tree ({ component, ...properties, children }). Give pattern or root' }
+    root: { type: 'object', description: 'The screen\'s root node tree ({ component, ...properties, children }). Give pattern or root' },
+    frame: {
+        type: 'json',
+        schema: { type: ['string', 'boolean'] },
+        description: 'In a framed app the screen goes in the frame of the start screen, and pattern or root is its content. false makes a screen without the frame (a sign-in, a full-screen checkout); a name picks another frame component'
+    }
 });
 
 function invalidArgument(parsed: { argument: string; message: string }): ToolOutcome {
@@ -151,6 +163,11 @@ function sharedOutcome(result: Exclude<CreatePartAppResult | CreateScreenResult,
                 params: result.problems.map((problem) => problem.param)
             });
         }
+        case 'not-a-frame': {
+            const named = 'pattern' in result ? result.pattern : result.frame;
+            const frames = result.frames.length > 0 ? `; those that do: ${result.frames.join(', ')}` : '';
+            return fail('invalid-argument', `"${named}" does not frame screens${frames}; nothing was ${what}`, { argument: 'frame', frames: result.frames });
+        }
         case 'not-found':
             return fail('not-found', `No app with this name${result.nearest.length > 0 ? `; nearest: ${result.nearest.join(', ')}` : '; ui_list lists the apps'}`, {
                 argument: 'app',
@@ -172,6 +189,7 @@ export interface PartAppCreateArguments {
     readonly logic?: JsonObject;
     readonly app?: JsonObject;
     readonly home?: JsonObject;
+    readonly frame?: JsonObject;
     readonly screens?: unknown;
 }
 
@@ -192,7 +210,15 @@ export async function runPartAppCreate(createPartApp: CreatePartApp, args: PartA
     if (given !== undefined && 'isError' in given) return given;
     const followed = given === undefined ? undefined : matched.follow(given);
     const home = followed?.choice;
+    let frame: { pattern: string; params?: JsonObject; arrangement?: string } | undefined;
+    if (args.frame !== undefined) {
+        const choice = treeChoice(args.frame, 'frame');
+        if ('isError' in choice) return choice;
+        if (!('pattern' in choice)) return fail('invalid-argument', 'frame must be { pattern, params?, arrangement? }, a shell pattern', { argument: 'frame' });
+        frame = choice;
+    }
     const result = await createPartApp.execute({
+        ...(frame !== undefined && { frame }),
         name: args.name,
         ...(home !== undefined && { home }),
         ...(args.app !== undefined && { app: args.app }),
@@ -204,7 +230,7 @@ export async function runPartAppCreate(createPartApp: CreatePartApp, args: PartA
         ...(screens !== undefined && { screens: screens as ScreenPlaceholder[] })
     });
     if (result.kind === 'created') {
-        return succeed({ name: result.name, id: result.id, revision: result.revision, start: 'home', slots: result.slots, warnings: withGuides(result.warnings), ...(followed?.matched !== undefined && { arrangement: followed.matched }) });
+        return succeed({ name: result.name, id: result.id, revision: result.revision, start: 'home', slots: result.slots, warnings: withGuides(result.warnings), ...(followed?.matched !== undefined && { arrangement: followed.matched }), ...(result.frame !== undefined && { frame: result.frame }) });
     }
     return sharedOutcome(result, 'home', 'created');
 }
@@ -212,7 +238,8 @@ export async function runPartAppCreate(createPartApp: CreatePartApp, args: PartA
 function isPlaceholderEntry(value: unknown): boolean {
     if (!isScreenEntry(value)) return false;
     const params = (value as unknown as Record<string, unknown>)['params'];
-    return params === undefined || (typeof params === 'object' && params !== null && !Array.isArray(params));
+    const menu = (value as unknown as Record<string, unknown>)['menu'];
+    return (params === undefined || (typeof params === 'object' && params !== null && !Array.isArray(params))) && (menu === undefined || typeof menu === 'boolean');
 }
 
 function isScreenEntry(value: unknown): value is ScreenEntry {
@@ -269,13 +296,14 @@ export function createPartAppTools(useCases: Pick<UiBuilderUseCases, 'configureA
         {
             name: 'ui_screen_create',
             description:
-                'Build time: add a screen to an app (the first becomes its start), or fill a placeholder ui_app_create made (keeping its title and params unless given): a title, typed params and a root, a node tree (root) or a screen pattern from ui_patterns_search (pattern, patternParams and arrangement; a field, fields or codes param left out takes those of the model its dataset param binds in uses.data, any other its default), copied once as ordinary nodes. The screen is the whole view while shown, so it places its own header and menu; a navigate command targets it by name with the params as value. It writes the app: expectedRevision and the returned revision are the app\'s, and the app is checked as a whole first. Returns { app, name, revision, slots, warnings, arrangement?, patterns? }: arrangement names the one a pattern without one took from the latest ui_patterns_search, which matched it to the need; slots are the places of the pattern to fill, each { name, path, description } with the node path for ui_nodes_write (none for a root); patterns, for a root with at most one child, names screen patterns that match the screen and could build it at once.',
+                'Build time: add a screen to an app (the first becomes its start), or fill a placeholder ui_app_create made (keeping its title and params unless given): a title, typed params and a root, a node tree (root) or a screen pattern from ui_patterns_search (pattern, patternParams and arrangement; a field, fields or codes param left out takes those of the model its dataset param binds in uses.data, any other its default), copied once as ordinary nodes. In an app whose start screen is framed (ui_app_create frame), the screen goes in that frame and pattern or root is its content, so it is framed with no header or menu of its own; frame: false leaves it out. Otherwise the screen is the whole view while shown and places its own header and menu; a navigate command targets it by name with the params as value. It writes the app: expectedRevision and the returned revision are the app\'s, and the app is checked as a whole first. Returns { app, name, revision, slots, warnings, arrangement?, patterns?, frame?, menu? }: frame names the frame the screen went in, and menu says whether its menu lists the screen ({ listed, component, path }: add an item { component: "menuItem", _label, screen } at path of that component with ui_composed_write to list it); arrangement names the one a pattern without one took from the latest ui_patterns_search, which matched it to the need; slots are the places of the pattern to fill, each { name, path, description } with the node path for ui_nodes_write (none for a root); patterns, for a root with at most one child, names screen patterns that match the screen and could build it at once.',
             inputSchema: SCREEN.schema,
             annotations: WRITES,
             run: async (args) => {
                 const parsed = SCREEN.parse(args);
                 if (!parsed.ok) return invalidArgument(parsed);
-                const { app, name, expectedRevision, title, params, pattern, patternParams, arrangement, root } = parsed.value;
+                const { app, name, expectedRevision, title, params, pattern, patternParams, arrangement, root, frame } = parsed.value;
+                if (frame !== undefined && frame !== false && typeof frame !== 'string') return fail('invalid-argument', 'frame is false or the name of a frame component', { argument: 'frame' });
                 if ((pattern === undefined) === (root === undefined)) {
                     return fail('invalid-argument', 'Give pattern or root, not both', { argument: pattern === undefined ? 'root' : 'pattern' });
                 }
@@ -292,6 +320,7 @@ export function createPartAppTools(useCases: Pick<UiBuilderUseCases, 'configureA
                     name,
                     expectedRevision,
                     root: choice,
+                    ...(frame !== undefined && { frame: frame as string | false }),
                     ...(title !== undefined && { title }),
                     ...(params !== undefined && { params })
                 });
@@ -303,7 +332,9 @@ export function createPartAppTools(useCases: Pick<UiBuilderUseCases, 'configureA
                         slots: result.slots,
                         warnings: withGuides(result.warnings),
                         ...(followed !== undefined && { arrangement: followed }),
-                        ...(result.patterns.length > 0 && { patterns: result.patterns })
+                        ...(result.patterns.length > 0 && { patterns: result.patterns }),
+                        ...(result.frame !== undefined && { frame: result.frame }),
+                        ...(result.menu !== undefined && { menu: result.menu })
                     });
                 }
                 return sharedOutcome(result, pattern !== undefined ? 'pattern' : 'root', 'created');

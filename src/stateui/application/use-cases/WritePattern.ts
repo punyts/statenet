@@ -38,6 +38,8 @@ export interface WritePatternInput {
     readonly fixed?: readonly string[];
     /** The named layouts of the tree (docs/design/varied-screens.md). Kept when absent; an empty object removes them */
     readonly arrangements?: JsonObject;
+    /** A shell's content and menu slots, which make it a frame (docs/design/framed-screens.md). Kept when absent; an empty object removes it */
+    readonly frame?: JsonObject;
 }
 
 export type WritePatternResult =
@@ -102,6 +104,7 @@ export class WritePattern {
 
         const fixed = input.fixed ?? (stored as { fixed?: readonly string[] } | undefined)?.fixed;
         const arrangements = input.arrangements ?? (stored as { arrangements?: JsonObject } | undefined)?.arrangements;
+        const frame = input.frame ?? (stored as { frame?: JsonObject } | undefined)?.frame;
         const body = {
             kind: input.kind ?? stored?.kind,
             summary: input.summary ?? stored?.summary,
@@ -110,7 +113,8 @@ export class WritePattern {
             slots: input.slots ?? stored?.slots ?? {},
             params: input.params ?? stored?.params ?? {},
             ...(arrangements !== undefined && Object.keys(arrangements).length > 0 && { arrangements }),
-            ...(fixed !== undefined && fixed.length > 0 && { fixed })
+            ...(fixed !== undefined && fixed.length > 0 && { fixed }),
+            ...(frame !== undefined && Object.keys(frame).length > 0 && { frame })
         } as unknown as PatternBody;
         const written = await this.writePart.execute({ kind: 'patterns', name: input.name, body, ...(input.expectedRevision !== undefined && { expectedRevision: input.expectedRevision }) });
         switch (written.kind) {

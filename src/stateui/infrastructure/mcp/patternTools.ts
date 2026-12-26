@@ -25,6 +25,10 @@ const PATTERN_WRITE = defineInput({
         type: 'object',
         description: 'Named layouts of the tree, two or more, the first applied by default: { summary, purposes, writes }, writes a tree path to the layout or placement it replaces ("children.body.layout") or null at a node it leaves out; never a placement order, col or row, nor a region layout. Kept when left out; {} removes them'
     },
+    frame: {
+        type: 'object',
+        description: 'A shell only: { content, menu? }, the slot a screen\'s content goes in and the slot of the menu of screens, which makes it a frame ui_app_create places around every screen. Kept when left out; {} removes it'
+    },
     params: {
         type: 'object',
         description:
@@ -55,7 +59,7 @@ export function createPatternTools(useCases: Pick<UiBuilderUseCases, 'writePatte
             run: async (args) => {
                 const parsed = PATTERN_WRITE.parse(args);
                 if (!parsed.ok) return fail('invalid-argument', parsed.message, { argument: parsed.argument });
-                const { name, expectedRevision, kind, summary, purposes, tree, from, slots, params, fixed, arrangements } = parsed.value;
+                const { name, expectedRevision, kind, summary, purposes, tree, from, slots, params, fixed, arrangements, frame } = parsed.value;
                 let source: PatternCopySource | undefined;
                 if (from !== undefined) {
                     const read = sourceOf(from as JsonObject);
@@ -73,7 +77,8 @@ export function createPatternTools(useCases: Pick<UiBuilderUseCases, 'writePatte
                     ...(slots !== undefined && { slots: slots as JsonObject }),
                     ...(params !== undefined && { params: params as JsonObject }),
                     ...(fixed !== undefined && { fixed: fixed as readonly string[] }),
-                    ...(arrangements !== undefined && { arrangements: arrangements as JsonObject })
+                    ...(arrangements !== undefined && { arrangements: arrangements as JsonObject }),
+                    ...(frame !== undefined && { frame: frame as JsonObject })
                 });
                 switch (result.kind) {
                     case 'written':

@@ -122,10 +122,13 @@ export class WriteComposed {
         const sockets = input.sockets ?? kept?.sockets;
         const app = input.app ?? (stored as { app?: string } | undefined)?.app;
         const fixed = input.fixed ?? stored?.fixed;
+        // A frame (docs/design/framed-screens.md) is made by ui_app_create and kept by every write
+        const frame = (stored as { frame?: unknown } | undefined)?.frame;
         const body = {
             tree: input.tree ?? stored?.tree,
             exposes: input.exposes ?? stored?.exposes ?? [],
             ...(fixed !== undefined && fixed.length > 0 && { fixed }),
+            ...(frame !== undefined && { frame }),
             ...search,
             ...(rig !== undefined && rig !== '' && { rig }),
             ...(sockets !== undefined && Object.keys(sockets).length > 0 && { sockets }),

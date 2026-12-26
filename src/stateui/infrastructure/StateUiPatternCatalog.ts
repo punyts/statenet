@@ -82,6 +82,7 @@ function toHit(pattern: PatternEntry, matched: readonly string[], need = ''): Pa
         params: Object.fromEntries(Object.entries(pattern.params).map(([name, param]) => [name, paramView(param)])),
         components: [...(pattern.components ?? [])],
         ...(pattern.from !== undefined && { from: pattern.from }),
+        ...(pattern.frame !== undefined && { frame: pattern.frame }),
         ...(pattern.arrangements !== undefined && { arrangements: Object.fromEntries(Object.entries(pattern.arrangements).map(([name, arranged]) => [name, arranged.summary])) }),
         ...(arrangement !== undefined && { arrangement })
     };

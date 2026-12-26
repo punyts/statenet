@@ -10,6 +10,8 @@ import { checkPartApp, patternModels, treeOf } from '../partAppCheck.js';
 import type { MissingPart, PatternSlot, TreeChoice, TreeOutcome } from '../partAppCheck.js';
 import type { PartPatterns } from '../partPatterns.js';
 import type { UiAppValidator } from '../ports/UiAppValidator.js';
+import { frameName, frameSlots, framedBase, framedRoot, menuItems, withPendingPart, writeAtPath } from '../screenFrames.js';
+import type { FrameSlot } from '../screenFrames.js';
 
 /** The screen a new app of parts starts with, so that `start` names a screen; `ui_screen_create` adds the rest */
 export const FIRST_SCREEN = 'home';
@@ -39,12 +41,19 @@ export interface CreatePartAppInput {
      * fills. A navigate to one of them is valid from the start
      */
     readonly screens?: readonly ScreenPlaceholder[];
+    /**
+     * A shell pattern that frames every screen (docs/design/framed-screens.md): copied once into the owner component
+     * `<app>-frame`, its menu listing the screens, home and every placeholder placed in it
+     */
+    readonly frame?: { readonly pattern: string; readonly params?: JsonObject; readonly arrangement?: string };
 }
 
 export interface ScreenPlaceholder {
     readonly name: string;
     readonly title?: string;
     readonly params?: JsonObject;
+    /** False leaves the screen out of the frame's menu, for a screen reached by a button */
+    readonly menu?: boolean;
 }
 
 export type CreatePartAppResult =
@@ -56,7 +65,11 @@ export type CreatePartAppResult =
           readonly revision: number;
           readonly warnings: readonly UiBuildError[];
           readonly slots: readonly PatternSlot[];
+          /** The frame component made, with the shell's slots other than the content as paths in its tree */
+          readonly frame?: { readonly name: string; readonly slots: readonly FrameSlot[] };
       }
+    /** The frame pattern is not a shell that frames screens; `frames` names those that do */
+    | { readonly kind: 'not-a-frame'; readonly pattern: string; readonly frames: readonly string[] }
     | { readonly kind: 'missing-parts'; readonly missing: readonly MissingPart[] }
     | { readonly kind: 'invalid'; readonly errors: readonly UiBuildError[] }
     | { readonly kind: 'invalid-name'; readonly reason: string }
@@ -66,8 +79,9 @@ export type CreatePartAppResult =
 /**
  * Creates an app of parts: its title, the `uses` it is given, the app node (`{ component: "app" }` with the title as
  * `_title` and the given `layout`, `toasts` or `on`) and a first screen `home` that is its `start` (a node tree, or a
- * library or owner screen pattern). An app is its screens: there is no frame around them, so a shared header or menu is
- * a node (or a composed component) each screen places. The app is checked as a whole first (`checkPartApp`); nothing
+ * library or owner screen pattern). An app is its screens, with no shell around them at run time; given `frame`, a
+ * shell pattern is copied once into the owner component `<app>-frame`, which home and each placeholder place with their
+ * content at its content path (docs/design/framed-screens.md). The app is checked as a whole first (`checkPartApp`); nothing
  * is stored on a missing part or a blocking error
  */
 export class CreatePartApp {
@@ -87,10 +101,28 @@ export class CreatePartApp {
     private async create(input: CreatePartAppInput): Promise<CreatePartAppResult> {
         const problem = partNameProblem(input.name);
         if (problem !== undefined) return { kind: 'invalid-name', reason: problem };
+        const catalog = await this.patterns.catalog();
+        const models = (input.home !== undefined && 'pattern' in input.home) || input.frame !== undefined ? await patternModels(this.parts, input.data) : undefined;
+        let frame: { name: string; content: string; menu?: string; tree: JsonObject; slots: FrameSlot[] } | undefined;
+        if (input.frame !== undefined) {
+            const shell = catalog.get(input.frame.pattern);
+            const at = shell?.frame;
+            if (shell !== undefined && at === undefined) {
+                return { kind: 'not-a-frame', pattern: input.frame.pattern, frames: catalog.names().filter((name) => catalog.get(name)?.frame !== undefined) };
+            }
+            const copied = treeOf(input.frame, catalog, '$', this.validator, models);
+            if (copied.kind !== 'tree') return copied;
+            const shellSlots = shell?.slots ?? {};
+            const content = shellSlots[at?.content ?? '']?.path ?? '';
+            const menu = at?.menu === undefined ? undefined : shellSlots[at.menu]?.path;
+            frame = { name: frameName(input.name), content, ...(menu !== undefined && { menu }), tree: copied.tree, slots: frameSlots(copied.slots, '$', at?.content ?? '') };
+        }
+        const homeBase = frame === undefined ? `$.screens.${FIRST_SCREEN}` : framedBase(FIRST_SCREEN, frame);
         const home = input.home === undefined
             ? ({ kind: 'tree', tree: structuredClone(PLACEHOLDER_ROOT) as JsonObject, slots: [] } as const)
-            : treeOf(input.home, await this.patterns.catalog(), `$.screens.${FIRST_SCREEN}`, this.validator, 'pattern' in input.home ? await patternModels(this.parts, input.data) : undefined);
+            : treeOf(input.home, catalog, homeBase, this.validator, 'pattern' in input.home ? models : undefined);
         if (home.kind !== 'tree') return home;
+        const placeholderRoot = (): JsonObject => (frame === undefined ? structuredClone(PLACEHOLDER_ROOT) as JsonObject : { component: frame.name });
         const placeholders: Record<string, JsonObject> = {};
         for (const screen of input.screens ?? []) {
             const reason = screenNameProblem(screen.name) ?? (screen.name === APP_TREE ? `"${APP_TREE}" names the app node, so no screen takes it` : undefined);
@@ -99,7 +131,7 @@ export class CreatePartApp {
             placeholders[screen.name] = {
                 ...(screen.title !== undefined && { title: screen.title }),
                 ...(screen.params !== undefined && { params: screen.params }),
-                root: structuredClone(PLACEHOLDER_ROOT) as JsonObject
+                root: placeholderRoot()
             };
         }
         const app = {
@@ -118,13 +150,49 @@ export class CreatePartApp {
             ...(Object.keys(uses).length > 0 && { uses }),
             start: FIRST_SCREEN,
             app,
-            screens: { [FIRST_SCREEN]: { title: FIRST_SCREEN_TITLE, root: home.tree }, ...placeholders }
+            screens: {
+                [FIRST_SCREEN]: { title: FIRST_SCREEN_TITLE, root: frame === undefined ? home.tree : input.home === undefined ? placeholderRoot() : framedRoot(frame.name, frame, home.tree) },
+                ...placeholders
+            }
         } as unknown as UiPartBodies['apps'];
-        const check = await checkPartApp(this.parts, this.validator, input.name, body);
+        if (frame === undefined) {
+            const check = await checkPartApp(this.parts, this.validator, input.name, body);
+            if (check.kind !== 'checked') return check;
+            const created = await this.parts.create({ kind: 'apps', name: input.name, body });
+            if (created.kind === 'invalid') return { kind: 'invalid-name', reason: created.reason };
+            if (created.kind === 'duplicate-name') return created;
+            return { kind: 'created', name: input.name, id: created.part.id, revision: created.part.revision, warnings: check.warnings, slots: home.slots };
+        }
+        if (frame.menu !== undefined) {
+            const listed = [{ name: FIRST_SCREEN, title: FIRST_SCREEN_TITLE }, ...(input.screens ?? []).filter((screen) => screen.menu !== false)];
+            writeAtPath(frame.tree, frame.menu, menuItems(listed));
+        }
+        const frameBody = {
+            tree: frame.tree,
+            exposes: [],
+            frame: { content: frame.content, ...(frame.menu !== undefined && { menu: frame.menu }) },
+            app: input.name
+        } as unknown as UiPartBodies['components'];
+        if ((await this.parts.findByName('components', frame.name)) !== undefined) {
+            return { kind: 'invalid-name', reason: `The frame component "${frame.name}" exists already; name the app otherwise` };
+        }
+        const check = await checkPartApp(withPendingPart(this.parts, 'components', frame.name, frameBody), this.validator, input.name, body);
         if (check.kind !== 'checked') return check;
-        const created = await this.parts.create({ kind: 'apps', name: input.name, body });
+        const created = await this.parts.createAll([
+            { kind: 'components', name: frame.name, body: frameBody },
+            { kind: 'apps', name: input.name, body }
+        ]);
         if (created.kind === 'invalid') return { kind: 'invalid-name', reason: created.reason };
-        if (created.kind === 'duplicate-name') return created;
-        return { kind: 'created', name: input.name, id: created.part.id, revision: created.part.revision, warnings: check.warnings, slots: home.slots };
+        if (created.kind === 'duplicate-name') return { kind: 'duplicate-name' };
+        const createdApp = created.parts.find((part) => part.kind === 'apps');
+        return {
+            kind: 'created',
+            name: input.name,
+            id: createdApp?.id ?? '',
+            revision: createdApp?.revision ?? 1,
+            warnings: check.warnings,
+            slots: home.slots,
+            frame: { name: frame.name, slots: frame.slots }
+        };
     }
 }
