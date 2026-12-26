@@ -135,7 +135,7 @@ export function dataData(view: DataView): Record<string, unknown> {
                 rights: opened.setting.rights,
                 days: opened.setting.requestDays,
                 isOrg: view.groups !== undefined,
-                noRightsLine: opened.rights.length === 0 ? fill(t['data.noRights'], { dataset: opened.name }) : '',
+                noRightsLine: fill(t['data.noRights'], { dataset: opened.name }),
                 waitingLine: waiting === 0 ? '' : `${fill(t['data.waiting'], { count: String(waiting) })} ${fill(t['data.waitingDrop'], { count: String(waiting) })}`
             })
         }

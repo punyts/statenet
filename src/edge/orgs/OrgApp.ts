@@ -208,7 +208,8 @@ export function orgPageData(view: OrgPageView): OrgPageData {
         exportHref: `/orgs/${org.id}/export`,
         // Whether SCIM added the person: then the org's directory, not the person, ends their membership
         scimMember: me?.scim === true,
-        notBuilder: view.ownApps === undefined,
+        // Whether the person builds apps here: then the apps they own can move into the org
+        builder: view.ownApps !== undefined,
         inviteRole: 'member',
         ...(changeable[0] !== undefined && { rolePerson: changeable[0].userId, roleValue: changeable[0].role }),
         ...(editableGroups[0] !== undefined && { groupPick: editableGroups[0].id }),
@@ -287,8 +288,6 @@ function enterpriseFields(t: OrgTexts, view: OrgPageView, enterprise: Enterprise
         emailAttribute: saml?.emailAttribute ?? '',
         samlEnabled: saml?.enabled === true,
         scimLine: scim === undefined ? t['orgs.scimOff'] : t['orgs.ssoOn'],
-        scimIsOn: scim !== undefined,
-        scimIsOff: scim === undefined,
         scimBaseUrl: enterprise.scim.baseUrl,
         scimCounts:
             scim === undefined

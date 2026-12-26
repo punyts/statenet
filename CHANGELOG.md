@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **`OrgApp` writes `builder`; the data page's no-rights line is always its text.** Breaking. `OrgApp` writes
+  `builder` instead of `notBuilder` and no longer writes `scimIsOn` or `scimIsOff`; `DataApp` writes `noRightsLine`
+  whether or not the dataset has rights, which the page's logic shows while it has none. Test: `src/edge`.
 - **The page writers send the tab a page opens on as `opensOn`.** Breaking. `homeData` writes `opensOn` instead of
   `tab` and `tabNow`; `OrgApp` and `AdminApp` write `opensOn` instead of `section`. Test: `src/edge/home/HomeApp.test.ts`.
 - **The page writers send facts, not flags.** Breaking. `OrgApp`, `HomeApp`, `BillingApp`, `ConnectionsApp` and
