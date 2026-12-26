@@ -19,6 +19,26 @@
       "collapseBelow": "lg"
     },
     "children": {
+      "intro": {
+        "component": "panel",
+        "padding": "lg",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "display",
+            "_text": "Welcome back"
+          },
+          "note": {
+            "component": "text",
+            "textRole": "body",
+            "_text": "Sign in to pick up where you left off."
+          }
+        }
+      },
       "box": {
         "component": "panel",
         "variant": "outline",
@@ -90,10 +110,76 @@
         "children.box.children.form.children.email.<-value"
       ],
       "description": "Where the email address is read from and written to"
+    },
+    "welcome": {
+      "type": "string",
+      "default": "Welcome back",
+      "paths": [
+        "children.intro.children.heading._text"
+      ],
+      "description": "The welcome beside or over the form, when the arrangement shows one"
+    },
+    "note": {
+      "type": "string",
+      "default": "Sign in to pick up where you left off.",
+      "paths": [
+        "children.intro.children.note._text"
+      ],
+      "description": "The line under the welcome"
+    }
+  },
+  "arrangements": {
+    "centred-card": {
+      "summary": "The form alone in a box centred on the screen",
+      "purposes": [
+        "plain sign-in box in the middle",
+        "sign in with nothing else on the screen",
+        "small centred login form"
+      ],
+      "writes": {
+        "children.intro": null
+      }
+    },
+    "split-with-welcome": {
+      "summary": "A large welcome on one half of the screen and the form on the other",
+      "purposes": [
+        "sign-in page with a welcome beside the form",
+        "split screen login with a big greeting",
+        "branded sign in with a message"
+      ],
+      "writes": {
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children.box.placement": {}
+      }
+    },
+    "welcome-over": {
+      "summary": "The welcome across the top and the form under it, in one narrow column",
+      "purposes": [
+        "welcome message above the login form",
+        "friendly sign in with a greeting on top",
+        "sign in with a short introduction first"
+      ],
+      "writes": {
+        "layout": {
+          "type": "column",
+          "gap": "lg"
+        },
+        "children.intro.placement": {
+          "maxWidth": "32rem"
+        },
+        "children.box.placement": {
+          "maxWidth": "32rem"
+        }
+      }
     }
   },
   "@version": {
-    "version": "3.0.0",
-    "hash": "sha256:8a2ef2679f714182f0b9105319bdf1b3d18eef36912e016bafcc0d4f929cef61"
+    "version": "4.0.0",
+    "hash": "sha256:8190367a63fd476345e3f910920349b97ce86daffd81aef4261ab4eb7f391156"
   }
 }

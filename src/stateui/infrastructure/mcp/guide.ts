@@ -67,7 +67,7 @@ function sectionsText({ index, presets }: GuideContext): string {
         [
             '6. Sections: for each part a pattern does not cover, ui_components_search with the need in plain words ("pick a date range", "show totals by month"), ui_component_get for the component you choose, then ui_nodes_write into a slot, one section per call (a call over about 2,000 characters can be cut off); give children as a list ([{ "@key", component, ... }]) to keep their order. ui_composed_write makes a reusable component, ui_locale_write another language (texts not in English: ui_app_configure locale first), ui_assets_write an icon, shape or image the orgs do not have.',
             '7. Logic: ui_logic_write for the machines, rules and tables of the app or of a logic module.',
-            '8. Check: ui_validate, then ui_preview, ui_screenshot with fullPage: true and again with width: 375 (a phone), and ui_interact to try what the user will do. Two screens of one app on one pattern and arrangement should be meant to look alike.'
+            '8. Check: ui_validate, then ui_preview, ui_screenshot with fullPage: true and again with width: 375 (a phone), and ui_interact to try what the user will do. ui_validate warns of two screens laid out alike (SUI-LAYOUT-ALIKE): keep them only if they are meant to look alike.'
         ].join('\n'),
         'The live view: once the app exists, call ui_preview and open its url in a browser for the user if you can, so they watch every write land.',
         'A weak search result means nothing fitted well: say the need another way, narrow a component search with a category from the index below, or build from components.',

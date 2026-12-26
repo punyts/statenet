@@ -280,8 +280,44 @@
       }
     }
   },
+  "arrangements": {
+    "side-sections": {
+      "summary": "A menu of the sections beside them",
+      "purposes": [
+        "settings with a side menu of sections",
+        "many groups of preferences",
+        "account settings with navigation"
+      ],
+      "writes": {
+        "children.body.layout": {
+          "type": "row",
+          "collapseBelow": "md",
+          "gap": "lg",
+          "align": "start"
+        }
+      }
+    },
+    "one-page": {
+      "summary": "Every section in one column with its heading, and no menu",
+      "purposes": [
+        "a few settings on one page",
+        "short preferences page without a menu",
+        "simple settings to scroll through"
+      ],
+      "writes": {
+        "children.body.children.menu": null,
+        "children.body.layout": {
+          "type": "column",
+          "gap": "lg"
+        },
+        "children.body.children.sections.placement": {
+          "maxWidth": "48rem"
+        }
+      }
+    }
+  },
   "@version": {
-    "version": "3.0.0",
-    "hash": "sha256:bbf002a6258da842f5404e1ce30395ad25653436335bc04e60f92511587f832e"
+    "version": "3.1.0",
+    "hash": "sha256:e77660aa7c3bcc3ea17b77ad6a72e64550fc3ea1c5e9734168c8dd5c0cdd59d9"
   }
 }

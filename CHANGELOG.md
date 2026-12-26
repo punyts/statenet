@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **The guide names the warning for screens laid out alike.** Step 8 says `ui_validate` warns of two screens laid out alike (`SUI-LAYOUT-ALIKE`), to keep only when they are meant to look alike. The library seed adds arrangements to sign-in (`centred-card`, `split-with-welcome`, `welcome-over`) and settings (`side-sections`, `one-page`), and a `cards` choice (`fit`, `pairs`, `rows`) to the card grids.
 - **Screens start from a pattern's arrangement.** `ui_screen_create` takes `arrangement` and `ui_app_create`'s `home` takes `arrangement`, laid out by `treeOf`; an arrangement the pattern lacks is refused on that argument. `ui_patterns_search` finds a pattern by its arrangements' purposes too, lists each hit's `arrangements` (name to summary), names the one the need matched (`arrangement`), and shows a `choice` param's `options`. `ui_pattern_write` takes `arrangements` and `choice` params. The guide's plan step decides what each screen puts first and gives the most room, step 5 picks the arrangement, and step 8 asks that two screens on one pattern and arrangement be meant alike. The library and theme seeds hold the arrangements, the header choice and the presentations' section framing (docs/design/varied-screens.md). Tests: stateui-mcp `StateUiPatternCatalog.test.ts`, `patternCreate.test.ts`.
 - **`OrgApp` writes `builder`; the data page's no-rights line is always its text.** Breaking. `OrgApp` writes
   `builder` instead of `notBuilder` and no longer writes `scimIsOn` or `scimIsOff`; `DataApp` writes `noRightsLine`
