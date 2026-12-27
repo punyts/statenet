@@ -68,13 +68,14 @@ function themeErrors(name: string, body: UiPartBodies['themes'], parts: PartSour
         .map(({ part: _part, ...error }) => error);
 }
 
-function componentErrors(name: string, body: UiPartBodies['components'], parts: PartSource, context: PartCheckContext): UiBuildError[] {
+/** A component in a probe app; one that belongs to an app is probed with that app's bindings, so it may link its data */
+function componentErrors(name: string, body: UiPartBodies['components'], parts: PartSource, context: PartCheckContext, uses: AppBlueprint['uses'] | undefined): UiBuildError[] {
     const version = versionProblems(body as unknown as LibraryJsonObject, 'components');
     if (version.length > 0) return version;
     if (!isNode(body.tree)) return [shapeError('components', name, '$.tree', 'must be a node with a "component" name')];
     if (!Array.isArray(body.exposes)) return [shapeError('components', name, '$.exposes', 'must be a list of { path, description }')];
     const components = { ...parts.components, [name]: body };
-    return probeErrors('components', name, undefined, { component: name } as Node, { ...parts, components }, context);
+    return probeErrors('components', name, uses, { component: name } as Node, { ...parts, components }, context);
 }
 
 /**
@@ -234,7 +235,8 @@ function patternErrors(name: string, body: UiPartBodies['patterns'], parts: Part
  * records are checked against its model, each error at `$.records.{key}`; a pattern as the library build checks one; a
  * bundle by its reader (the parts it names are the write's check)
  */
-export function partErrors<K extends PartKind>(kind: K, name: string, body: UiPartBodies[K], parts: PartSource, context: PartCheckContext): UiBuildError[] {
+/** `uses`: the bindings of the app a component belongs to, bound in its probe */
+export function partErrors<K extends PartKind>(kind: K, name: string, body: UiPartBodies[K], parts: PartSource, context: PartCheckContext, uses?: AppBlueprint['uses']): UiBuildError[] {
     switch (kind) {
         case 'apps':
             return appErrors(name, body as UiPartBodies['apps'], parts, context);
@@ -251,7 +253,7 @@ export function partErrors<K extends PartKind>(kind: K, name: string, body: UiPa
         case 'data':
             return datasetErrors(name, body as UiPartBodies['data'], parts);
         case 'components':
-            return componentErrors(name, body as UiPartBodies['components'], parts, context);
+            return componentErrors(name, body as UiPartBodies['components'], parts, context, uses);
         case 'bundles':
             // whether the owner has the parts it names is checked by the write, which lists every kind
             return readBundle(body as unknown as LibraryJsonValue).errors;

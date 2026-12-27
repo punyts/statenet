@@ -148,8 +148,8 @@ export class StateUiAppValidator implements UiAppValidator {
         return JSON.parse(JSON.stringify(assembleApp(blueprint, parts, { library: this.library }).document)) as UiDocument;
     }
 
-    validatePart<K extends PartKind>(kind: K, name: string, body: UiPartBodies[K], parts: PartSource): readonly UiBuildError[] {
-        return partErrors(kind, name, body, parts, this.checkContext());
+    validatePart<K extends PartKind>(kind: K, name: string, body: UiPartBodies[K], parts: PartSource, uses?: AppBlueprint['uses']): readonly UiBuildError[] {
+        return partErrors(kind, name, body, parts, this.checkContext(), uses);
     }
 
     /** `SUI-LOCALE-MISSING` warnings (and the errors of an overlay) for each language the app or a screen of the assembled app declares in `locales` */

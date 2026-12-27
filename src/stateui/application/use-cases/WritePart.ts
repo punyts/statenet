@@ -110,8 +110,10 @@ export class WritePart {
         }
         // an extension's check looks for a lens from it to its base, which its body cannot name
         const lenses = kind === 'models' && (body as UiPartBodies['models']).extends !== undefined ? (await this.parts.list('lenses')).map((lens) => ({ kind: 'lenses' as const, name: lens.name })) : [];
-        const own = await loadPartSource(this.parts, [...partReferences(kind, body), ...lenses], kind === 'apps' || kind === 'components' || kind === 'patterns' || kind === 'assets' ? body : undefined, scopeOf(kind, name, body));
-        const errors = [...this.validator.validatePart(kind, name, body, own), ...(kind === 'bundles' ? await this.bundleErrors(body as UiPartBodies['bundles']) : [])];
+        // A component that belongs to an app is checked with that app's bindings and the parts they name, so it may link its data
+        const owning = await this.owningApp(kind, body);
+        const own = await loadPartSource(this.parts, [...partReferences(kind, body), ...lenses, ...(owning === undefined ? [] : partReferences('apps', owning))], kind === 'apps' || kind === 'components' || kind === 'patterns' || kind === 'assets' ? body : undefined, scopeOf(kind, name, body));
+        const errors = [...this.validator.validatePart(kind, name, body, own, owning?.uses), ...(kind === 'bundles' ? await this.bundleErrors(body as UiPartBodies['bundles']) : [])];
         if (!isValid(errors)) {
             this.report.info('Part write', { kind, name, outcome: 'invalid', errorCount: errors.filter(isBlockingError).length });
             return { kind: 'invalid', errors };
@@ -173,6 +175,12 @@ export class WritePart {
         }
         const result = await this.parts.write(input.kind, input.name, input.body, input.expectedRevision);
         return result.kind === 'invalid' ? { kind: 'invalid', errors: [partWriteError(result.reason)] } : result;
+    }
+
+    /** The body of the app a component belongs to (its `app`), when the owner has it */
+    private async owningApp(kind: PartKind, body: unknown): Promise<UiPartBodies['apps'] | undefined> {
+        const app = kind === 'components' ? (body as { app?: unknown }).app : undefined;
+        return typeof app === 'string' ? (await this.parts.findByName('apps', app))?.body : undefined;
     }
 
     /**

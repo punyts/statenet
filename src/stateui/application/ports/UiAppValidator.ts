@@ -95,7 +95,8 @@ export interface UiAppValidator {
      * The errors and warnings of one part on its own, by the reader of its kind: an app's blueprint and the errors of
      * the assembled app that the app itself holds, a theme's tokens and overlays, a module, a model, a dataset's shape and
      * records against its model, a component's tree, a pattern's shape. `parts` holds what the part names (an app's
-     * parts, a component's nested components, a dataset's model)
+     * parts, a component's nested components, a dataset's model). `uses` are the bindings of the app a component belongs
+     * to (its `app`): the component is checked with them bound, so it may link that app's data, as a frame's header does
      */
-    validatePart<K extends PartKind>(kind: K, name: string, body: UiPartBodies[K], parts: PartSource): readonly UiBuildError[];
+    validatePart<K extends PartKind>(kind: K, name: string, body: UiPartBodies[K], parts: PartSource, uses?: AppBlueprint['uses']): readonly UiBuildError[];
 }
