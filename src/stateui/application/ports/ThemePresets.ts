@@ -10,6 +10,8 @@ export interface ThemePresetEntry extends ThemePart {
     readonly address: string;
     /** What the theme looks like, for the tool text; not copied into the theme */
     readonly summary: string;
+    /** The address of the presentation facet the theme names, which a copy links and names as its own presentation */
+    readonly presentation?: string;
 }
 
 /** A preset as the tool text names it */

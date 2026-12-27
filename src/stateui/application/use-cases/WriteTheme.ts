@@ -145,8 +145,16 @@ export class CreateTheme {
         } else {
             const preset = this.presets.preset(input.preset);
             if (preset === undefined) return { kind: 'unknown-preset', preset: input.preset };
-            const { name: _name, summary: _summary, address: _address, ...part } = structuredClone(preset);
+            const { name: _name, summary: _summary, address: _address, presentation, ...part } = structuredClone(preset);
             body = part as ThemeBody;
+            if (presentation !== undefined) {
+                // A preset that names a presentation keeps it: the copy links the facet, as a theme made from facets does
+                if ((await this.parts.findByName('themes', input.name)) !== undefined) return { kind: 'duplicate-name' };
+                if (this.take === undefined) return { kind: 'facet-not-taken', facet: 'presentation', reason: 'This owner reads no theme org' };
+                const taken = await this.take.execute({ take: 'link', from: presentation, kind: 'themes' });
+                if (taken.kind !== 'taken') return { kind: 'facet-not-taken', facet: 'presentation', reason: 'reason' in taken ? taken.reason : taken.kind };
+                body = { ...body, facets: { presentation: taken.parts[0]?.name ?? presentation } } as ThemeBody;
+            }
         }
         const written = await this.writePart.execute({ kind: 'themes', name: input.name, body });
         switch (written.kind) {

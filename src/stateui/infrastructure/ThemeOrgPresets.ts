@@ -20,7 +20,7 @@ function isObject(value: unknown): value is JsonObject {
  * The theme org's themes as presets, read once from its seed (`seed/5/theme/<name>.json`): a seed owner always holds its
  * seed, so the seed is what the org has, whether or not this server installed it. A preset's name is the last segment
  * of the theme's name, which is unique in the org. A preset is its theme with its facets applied, so a copy has every
- * token; the org's facets are no presets
+ * token, and the address of its presentation facet, which a copy links; the org's facets are no presets
  */
 export class ThemeOrgPresets implements ThemePresets {
     private readonly byName: ReadonlyMap<string, ThemePresetEntry>;
@@ -59,7 +59,9 @@ export class ThemeOrgPresets implements ThemePresets {
             const theme = resolveTheme(partName, state as FacetedTheme, byPart, '$').theme;
             const overlays = theme.overlays as ThemePart['overlays'] | undefined;
             const name = partName.split('.').at(-1) as string;
-            entries.push({ name, address: `${THEMES_ADDRESS_OWNER}.theme.${partName}`, summary, tokens: theme.tokens, ...(overlays !== undefined && { overlays }) });
+            const named = isObject(state['facets']) ? state['facets']['presentation'] : undefined;
+            const presentation = typeof named === 'string' ? `${THEMES_ADDRESS_OWNER}.theme.${named}` : undefined;
+            entries.push({ name, address: `${THEMES_ADDRESS_OWNER}.theme.${partName}`, summary, tokens: theme.tokens, ...(overlays !== undefined && { overlays }), ...(presentation !== undefined && { presentation }) });
         }
         const rank = (entry: ThemePresetEntry): number => {
             if (entry.name === DEFAULT_PRESET) return -1;

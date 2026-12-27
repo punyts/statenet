@@ -164,6 +164,27 @@ describe('CreateTheme', () => {
         expect((await parts.findByName('themes', 'calm-shop'))?.body).toEqual({ tokens: { color: { accent: { base: '#305070' } } } });
     });
 
+    it('should keep the presentation a preset names, linking its facet into the copy', async () => {
+        // Arrange
+        let next = 0;
+        const parts = new IndexedUiPartRepository(new InMemoryUiPartRepository({ newId: () => `id-${++next}` }));
+        const report = Object.freeze({ info: vi.fn() });
+        const validator = fakeValidator();
+        const writePart = new WritePart(parts, parts, validator, report);
+        const native = { ...PRESET, name: 'native', presentation: 'themes.theme.universal.presentation.cupertino' };
+        const presets: ThemePresets = { preset: (name) => (name === 'native' ? (native as never) : undefined), presets: () => [], facets: () => [] };
+        const take = { execute: vi.fn(async () => ({ kind: 'taken', parts: [{ kind: 'themes', name: 'universal.presentation.cupertino' }] })) };
+        const createTheme = new CreateTheme(parts, writePart, validator, presets, report, take as never);
+
+        // Act
+        const created = await createTheme.execute({ name: 'habits', preset: 'native' });
+
+        // Assert
+        expect(created).toMatchObject({ kind: 'created', revision: 1 });
+        expect(take.execute).toHaveBeenCalledWith({ take: 'link', from: 'themes.theme.universal.presentation.cupertino', kind: 'themes' });
+        expect((await parts.findByName('themes', 'habits'))?.body).toEqual({ tokens: PRESET.tokens, facets: { presentation: 'universal.presentation.cupertino' } });
+    });
+
     it('should refuse a bad name, a missing source, an unknown preset and a taken name', async () => {
         // Arrange
         const { createTheme } = await setUp();

@@ -16,6 +16,15 @@ describe('ThemeOrgPresets', () => {
         expect(presets.every((preset) => preset.summary.includes(':'))).toBe(true);
     });
 
+    it('should give a platform preset the address of its presentation facet, and a theme without one none', () => {
+        // Act
+        const presets = ThemeOrgPresets.fromSeed();
+
+        // Assert
+        expect(presets.preset('cupertino')?.presentation).toBe('themes.theme.universal.presentation.cupertino');
+        expect(presets.preset('zinc')?.presentation).toBeUndefined();
+    });
+
     it('should give a preset its tokens and overlays, and none for a folder that is not there', async () => {
         // Arrange
         const dir = await mkdtemp(join(tmpdir(), 'theme-org-'));
