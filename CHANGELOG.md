@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **The presentation topic lists each presentation's card looks.** It names the seven card looks, the two each presentation offers and when each suits, and says the presentation's own look is one choice of three. The theme seed gains the 24 card-look presentations and `universal.presentation.bundle` names them. Test: the guide tests (`npm test`).
 - **The material and cupertino presentations are rebuilt** with the stateui-mcp fixes (`seed/5/theme`).
 - **The agent chooses a presentation by the theme's mood.** The guide's presentation topic gives each presentation a mood beside its subjects and names the new looks, and build step 2 says to choose by mood, so two apps of one subject with different moods get different presentations. The theme org's 12 presentations are rebuilt with them (`seed/5/theme`).
 - **`ui_component_get` takes a library part's dotted name, and `ui_model_write` shows a validators example.** A name such as `universal.composed.confirmDialog`, which no component has, is looked up by its last segment; the `validators` description shows `oneOf` as the list itself, which agents gave as `{ values }`. The library seed's booking and chat-first slot texts name the component. Test: stateui-mcp `patternCreate.test.ts` ("should give an owner component by its name or a dotted name ending in it…").
