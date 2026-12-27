@@ -40,6 +40,11 @@ export interface PeerLinks {
     peer(nodeId: string): NodePeer | undefined;
     /** The nodes linked now */
     linked(): string[];
+    /**
+     * Closes the links to the peers the directory no longer names, or names at another endpoint: what waits on them (a
+     * claim queued while the link was down) is answered with nothing at once, rather than when its wait runs out
+     */
+    prune(): void;
     close(): void;
 }
 
@@ -120,6 +125,15 @@ export function createPeerLinks(options: PeerLinksOptions): PeerLinks {
             };
         },
         linked: () => [...links.keys()],
+        prune: () => {
+            const nodes = options.directory().nodes;
+            for (const [nodeId, { endpoint, upstream }] of [...links]) {
+                if (nodes.some((node) => node.id === nodeId && node.role === 'owner' && node.endpoint === endpoint)) continue;
+                report(CATEGORY, 'Node %s drops its link to %s: the directory no longer names it there', [options.nodeId, nodeId]);
+                upstream.close();
+                links.delete(nodeId);
+            }
+        },
         close: () => {
             for (const { upstream } of links.values()) upstream.close();
             links.clear();
@@ -374,7 +388,10 @@ export async function startOwnerMesh(options: OwnerMeshOptions): Promise<OwnerMe
             if (link === undefined) throw new Error(`node ${placement.node} cannot be reached`);
             return link.open(address, connection, access);
         },
-        directoryChanged: () => mesh.directoryChanged(),
+        directoryChanged: () => {
+            peers.prune();
+            mesh.directoryChanged();
+        },
         close: async () => {
             report(CATEGORY, 'Owner node %s stops, owning %s namespaces', [options.nodeId, node.owned().length]);
             relay.close();

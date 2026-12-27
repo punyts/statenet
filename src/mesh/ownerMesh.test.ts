@@ -49,7 +49,7 @@ function hostOver(storage: ReturnType<typeof createMemoryEpochStorage>) {
 }
 
 /** Two or three owner nodes over one ownership store and storage, linked as the directory names them */
-async function cluster(ids: readonly string[], leaseMs = 10_000) {
+async function cluster(ids: readonly string[], leaseMs = 10_000, writeTimeoutMs = 2_000) {
     const ownership: OwnershipStore = createMemoryOwnershipStore();
     const storage = createMemoryEpochStorage();
     const endpoints = new Map<string, string>();
@@ -67,7 +67,7 @@ async function cluster(ids: readonly string[], leaseMs = 10_000) {
             host,
             directory,
             leaseMs,
-            writeTimeoutMs: 2_000
+            writeTimeoutMs
         });
         endpoints.set(id, mesh.url);
         nodes.set(id, Object.assign(mesh, { emits }));
@@ -218,5 +218,29 @@ describe('owner nodes over the mesh', () => {
         // Assert
         expect(outcome).toMatchObject({ result: 'applied', epoch: 2 });
         expect((await nodes('b').node.authorityOf(ADDRESS))?.get('$.data')).toEqual({ before: 1, after: 2 });
+    });
+
+    it('should answer a claim waiting on the link to a node that stopped as soon as the directory drops it, and take the namespace once free', async () => {
+        // Arrange: a owns the namespace, b's link to it is open (a write forwarded), and a stops while the directory
+        // still names it, so b's claim waits on the link trying to connect again; the answer's own wait is far longer than the test
+        const { nodes, endpoints } = await cluster(['a', 'b'], 300, 60_000);
+        await nodes('a').node.write(ADDRESS, change('$.data.before', 1));
+        expect(await nodes('b').node.write(ADDRESS, change('$.data.via', 2))).toMatchObject({ result: 'applied' });
+        await (await nodes('a').node.authorityOf(ADDRESS))?.flush();
+        await nodes('a').close();
+        const waiting = nodes('b').node.claim(ADDRESS);
+        await new Promise((resolve) => setTimeout(resolve, 100));
+
+        // Act: the directory stops naming a, and its lease runs out
+        endpoints.delete('a');
+        nodes('b').directoryChanged();
+        const first = await waiting;
+        await new Promise((resolve) => setTimeout(resolve, 350));
+        const second = await nodes('b').node.claim(ADDRESS);
+
+        // Assert
+        expect(first).toBe(false);
+        expect(second).toBe(true);
+        expect((await nodes('b').node.authorityOf(ADDRESS))?.get('$.data')).toEqual({ before: 1, via: 2 });
     });
 });
