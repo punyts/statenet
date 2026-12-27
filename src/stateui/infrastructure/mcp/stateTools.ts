@@ -6,6 +6,9 @@ import { isRunTarget, RUN_APP_FIELDS, runName, runTargets } from './runTarget.js
 import { defineInput, fail, READ_ONLY, statePath, succeed, WRITES } from './toolKit.js';
 import type { ToolImage, ToolImageType, ToolOutcome, UiToolDefinition } from './toolKit.js';
 
+/** The most keys an unknown path's message lists of the closest part */
+const MAX_HELD_KEYS = 12;
+
 const EXPECTED_REVISION = {
     type: 'integer',
     minimum: 1,
@@ -113,7 +116,12 @@ export function createStateTools(dependencies: StateToolDependencies): readonly 
                 const at = read.at;
                 if (at === undefined || !at.found) {
                     const closest = at?.closest ?? '$';
-                    return fail('unknown-path', `Nothing is at ${path}; the closest part that exists is ${closest}`, { ...named, path, closest });
+                    // The keys the closest part holds, so the next read can name one (a record's key, a node's child)
+                    const near = (await useCases.getPartState.execute(target.part, closest)).at?.value;
+                    const keys = near !== null && typeof near === 'object' && !Array.isArray(near) ? Object.keys(near) : [];
+                    const holds = keys.slice(0, MAX_HELD_KEYS);
+                    const listed = holds.length === 0 ? '' : `, which holds ${holds.join(', ')}${keys.length > holds.length ? ` and ${keys.length - holds.length} more` : ''}`;
+                    return fail('unknown-path', `Nothing is at ${path}; the closest part that exists is ${closest}${listed}`, { ...named, path, closest, ...(holds.length > 0 && { holds }) });
                 }
                 const picture = await imageOf(at.value, streams);
                 const body = { ...named, revision: read.revision, source: at.source, path, value: shown(at.value), preview: read.preview };
