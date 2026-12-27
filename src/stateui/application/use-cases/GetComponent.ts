@@ -20,13 +20,16 @@ export class GetComponent {
         private readonly parts: Pick<UiPartRepository, 'list' | 'findByName'>
     ) {}
 
-    async execute(name: string): Promise<GetComponentResult> {
+    async execute(asked: string): Promise<GetComponentResult> {
+        // A library part's full name (`universal.composed.confirmDialog`) names the component by its last segment
+        const short = asked.split('.').at(-1) as string;
+        const name = short !== asked && this.catalog.get(asked) === undefined && (await this.parts.findByName('components', asked)) === undefined ? short : asked;
         const entry = this.catalog.get(name);
         if (entry !== undefined) return { kind: 'found', component: toComponentView(entry) };
         const part = await this.parts.findByName('components', name);
         if (part !== undefined) return { kind: 'found', component: ownerView(part.name, part.body as unknown as Record<string, JsonValue | undefined>) };
         const owned = (await this.parts.list('components')).map((summary) => summary.name);
-        return { kind: 'not-found', name, nearest: nearestNames(name, [...this.catalog.list().map((item) => item.name), ...owned]) };
+        return { kind: 'not-found', name: asked, nearest: nearestNames(name, [...this.catalog.list().map((item) => item.name), ...owned]) };
     }
 }
 

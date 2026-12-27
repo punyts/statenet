@@ -33,7 +33,7 @@ const MODEL_ITEMS = {
     expression: { type: 'string', description: 'set, a composed model\'s field only: an expression over the sources ($.order.price * $.order.quantity)' },
     default: { type: 'json', description: 'set only: the value a record without one takes; it must fit the type and the validators' },
     required: { type: 'boolean', description: 'set only: true when every record must hold a value (unless there is a default)' },
-    validators: { type: 'object', description: `set only: validator name to its options, from the closed set: ${VALIDATOR_NAMES.join(', ')}` },
+    validators: { type: 'object', description: `set only: validator name to its options, from the closed set: ${VALIDATOR_NAMES.join(', ')}; for example { "oneOf": ["open", "closed"], "length": { "max": 80 }, "pattern": "^[A-Z]{3}$" } (oneOf takes the list itself)` },
     embed: { type: 'boolean', description: 'set only, a string field only: true makes the field of each record searchable by meaning on a server with embeddings (the similar call); other servers ignore it' }
 } as const;
 
