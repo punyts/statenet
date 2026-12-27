@@ -30,15 +30,15 @@ export class GetComponent {
     }
 }
 
-/** An owner's composed part as the library's composed components are answered: its tree and exposed paths, with the search fields it has */
+/** An owner's composed part as the library's composed components are answered: its tree and exposed paths, with the search fields it has, the app it belongs to and, for a frame, its content and menu paths */
 function ownerView(name: string, body: Record<string, JsonValue | undefined>): ComponentView {
     const view: Record<string, JsonValue> = { name, tier: 'composed', source: 'owner' };
-    for (const key of ['category', 'summary', 'purposes', 'app'] as const) {
+    for (const key of ['category', 'summary', 'purposes', 'app', 'frame'] as const) {
         const value = body[key];
         if (value !== undefined) view[key] = value;
     }
     view['example'] = { component: name };
-    view['tree'] = body['tree'] ?? {};
+    if (body['tree'] !== undefined) view['tree'] = body['tree'];
     view['exposes'] = body['exposes'] ?? [];
     return view;
 }

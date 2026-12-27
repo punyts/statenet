@@ -71,7 +71,8 @@ export class DeletePart {
         const part = await this.parts.findByName(kind, name);
         if (part === undefined) return { kind: 'not-found', nearest: nearestNames(name, (await this.parts.list(kind)).map((summary) => summary.name)) };
         if (part.revision !== expectedRevision) return { kind: 'conflict', currentRevision: part.revision };
-        const ruling = deleteRule(await this.usage.usage(), { kind, name });
+        const owned = kind === 'apps' ? await this.componentsOf(name) : [];
+        const ruling = deleteRule(await this.usage.usage(), { kind, name }, owned.map((component) => ({ kind: 'components' as const, name: component.name })));
         if (ruling.kind === 'refused') return { kind: 'in-use', reason: ruling.reason, users: ruling.users };
         if (kind === 'apps') return this.deleteApp(part as UiPart<'apps'>, expectedRevision);
         const deleted = await this.parts.delete(kind, name, expectedRevision);
@@ -82,8 +83,8 @@ export class DeletePart {
 
     /**
      * Deletes an app with its instance stopped. The instance is stopped first, while the app is there: one running at
-     * another server is handed over, which starts it from the app. The part is deleted and what the app kept removed
-     * while it stays stopped, so nothing can start it or save its state again
+     * another server is handed over, which starts it from the app. The part is deleted with the components that belong
+     * to it, and what the app kept removed while it stays stopped, so nothing can start it or save its state again
      */
     private async deleteApp(part: UiPart<'apps'>, expectedRevision: number): Promise<DeletePartResult> {
         const cleanup = this.cleanup;
@@ -95,6 +96,8 @@ export class DeletePart {
                 return;
             }
             if (deleted.kind === 'not-found') return;
+            // The components that belong to the app (its frame) belong to no other: nothing could place or write them again
+            for (const component of await this.componentsOf(part.name)) await this.parts.delete('components', component.name, component.revision);
             if (cleanup !== undefined) {
                 for (const instances of cleanup.instances) await instances.reset(part.id);
                 await cleanup.removeApp?.(part.id);
@@ -105,6 +108,16 @@ export class DeletePart {
         if (cleanup?.states === undefined) await remove();
         else await cleanup.states.stop(part, remove);
         return result;
+    }
+
+    /** The owner's components that belong to an app (`app`), such as its frame */
+    private async componentsOf(app: string): Promise<UiPart<'components'>[]> {
+        const owned: UiPart<'components'>[] = [];
+        for (const summary of await this.parts.list('components')) {
+            const component = await this.parts.findByName('components', summary.name);
+            if (component !== undefined && (component.body as { app?: unknown }).app === app) owned.push(component);
+        }
+        return owned;
     }
 
     private async deleteScreen(input: { readonly app: string; readonly name: string; readonly expectedRevision: number }): Promise<DeletePartResult> {

@@ -63,11 +63,11 @@ function isBare(root: JsonObject): boolean {
     return !isJsonObject(children) || Object.keys(children).length <= 1;
 }
 
-/** A screen made as a placeholder (`ui_app_create` screens): its root is still a bare panel, or a bare frame, and it has no locales */
-function isPlaceholder(screen: unknown): boolean {
-    if (!isJsonObject(screen) || screen['locales'] !== undefined) return false;
+/** The component of a root that is only a component placed whole, with no locales on the screen; a placeholder is one of these */
+function bareRootComponent(screen: unknown): string | undefined {
+    if (!isJsonObject(screen) || screen['locales'] !== undefined) return undefined;
     const root = screen['root'];
-    return isJsonObject(root) && Object.keys(root).length === 1 && typeof root['component'] === 'string';
+    return isJsonObject(root) && Object.keys(root).length === 1 && typeof root['component'] === 'string' ? root['component'] : undefined;
 }
 
 /** The component a screen's root places */
@@ -127,6 +127,14 @@ export class CreateScreen {
         return { name, at, ...(at.menu !== undefined && { menu: { listed, component: name, path: at.menu } }) };
     }
 
+    /** A screen made as a placeholder (`ui_app_create` screens): its root is still a bare panel, or a bare frame */
+    private async isPlaceholder(screen: unknown): Promise<boolean> {
+        const component = bareRootComponent(screen);
+        if (component === undefined) return false;
+        if (component === PLACEHOLDER_ROOT.component) return true;
+        return frameOf((await this.parts.findByName('components', component))?.body) !== undefined;
+    }
+
     private async create(input: CreateScreenInput): Promise<CreateScreenResult> {
         const problem = screenNameProblem(input.name);
         if (problem !== undefined) return { kind: 'invalid-name', reason: problem };
@@ -135,7 +143,7 @@ export class CreateScreen {
         if (app === undefined) return { kind: 'not-found', nearest: nearestNames(input.app, (await this.parts.list('apps')).map((summary) => summary.name)) };
         if (app.revision !== input.expectedRevision) return { kind: 'conflict', currentRevision: app.revision };
         const existing = hasScreen(app.body, input.name) ? (app.body.screens as unknown as JsonObject)[input.name] : undefined;
-        if (existing !== undefined && !isPlaceholder(existing)) return { kind: 'duplicate-name' };
+        if (existing !== undefined && !(await this.isPlaceholder(existing))) return { kind: 'duplicate-name' };
         const kept = isJsonObject(existing) ? existing : {};
         const framing = await this.frameFor(app.body as unknown as JsonObject, input, existing);
         if (framing !== undefined && 'kind' in framing) return framing;

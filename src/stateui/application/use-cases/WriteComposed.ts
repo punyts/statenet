@@ -11,6 +11,8 @@ import type { UiPartBodies } from '../../domain/UiPart.js';
 import type { UiPartRepository } from '../ports/UiPartRepository.js';
 import type { UseCaseReport } from '../ports/UseCaseReport.js';
 import type { AppWarning, WritePart } from './WritePart.js';
+import { frameOf, valueAt } from '../screenFrames.js';
+import { isJsonObject } from '../../domain/JsonValue.js';
 
 type ComposedBody = UiPartBodies['components'];
 
@@ -124,8 +126,16 @@ export class WriteComposed {
         const fixed = input.fixed ?? stored?.fixed;
         // A frame (docs/design/framed-screens.md) is made by ui_app_create and kept by every write
         const frame = (stored as { frame?: unknown } | undefined)?.frame;
+        const tree = input.tree ?? stored?.tree;
+        const framed = frameOf(stored);
+        const paths: [string, string][] = framed === undefined ? [] : [['content', framed.content], ...(framed.menu === undefined ? [] : [['menu', framed.menu] as [string, string]])];
+        const lost = tree === undefined ? [] : paths.filter(([, path]) => !isJsonObject(valueAt(tree as unknown as JsonObject, path)));
+        if (lost.length > 0) {
+            const [role, path] = lost[0] as [string, string];
+            return { kind: 'invalid-argument', argument: 'tree', reason: `the tree has no children at ${path}, the frame's ${role}: screens place their content and the menu its items there, so keep that path` };
+        }
         const body = {
-            tree: input.tree ?? stored?.tree,
+            tree,
             exposes: input.exposes ?? stored?.exposes ?? [],
             ...(fixed !== undefined && fixed.length > 0 && { fixed }),
             ...(frame !== undefined && { frame }),

@@ -23,11 +23,12 @@ function listed(refs: readonly PartRef[]): string {
 }
 
 /**
- * Whether a part may be deleted: while nothing uses it. A refusal names every user, so the caller can change them first.
+ * Whether a part may be deleted: while nothing uses it but the parts deleted with it (`goesWith`, an app's own
+ * components). A refusal names every other user, so the caller can change them first.
  * A screen is not ruled here: `DeletePart` deletes it while nothing of its app goes to it (`appWithoutScreen` moves the app's `start`)
  */
-export function deleteRule(index: UsageIndex, target: DeleteTarget): DeleteRuling {
-    const users = index.usedBy(target.kind, target.name);
+export function deleteRule(index: UsageIndex, target: DeleteTarget, goesWith: readonly PartRef[] = []): DeleteRuling {
+    const users = index.usedBy(target.kind, target.name).filter((user) => !goesWith.some((part) => part.kind === user.kind && part.name === user.name));
     if (users.length === 0) return { kind: 'ok' };
     return { kind: 'refused', reason: `The ${PART_KIND_WORDS[target.kind]} "${target.name}" is used by ${listed(users)}: change or delete them first`, users };
 }
