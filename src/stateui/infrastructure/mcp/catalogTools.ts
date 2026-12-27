@@ -96,13 +96,13 @@ export function createCatalogTools(
         {
             name: 'ui_component_get',
             description:
-                'Get what you need to use one component. Its properties, which set behaviour (wrapping, overflow, truncate, named widths): type, description, and default, allowed values, validators and required where they apply; runtime: true is a value the component sets as the app runs, kind: "content" a translatable text, appliesWhen the values of other properties under which it is read (set it only then), writtenOn the events that write it (a drawer\'s open on open and close), written: true a value to link, never set. Then shared and layout settings, slots, events, commands, tokens (what its look reads: sizes, colours, spacing, with type and default, such as image.fill; set them in a node "theme" for that node and its subtree), an example node and its languages. A composed component gives its tree and the paths it exposes instead of properties. An unknown name returns the nearest names.',
+                'Get what you need to use one component. Its properties, which set behaviour (wrapping, overflow, truncate, named widths): type, description, and default, allowed values, validators and required where they apply; runtime: true is a value the component sets as the app runs, kind: "content" a translatable text, appliesWhen the values of other properties under which it is read (set it only then), writtenOn the events that write it (a drawer\'s open on open and close), written: true a value to link, never set. Then shared and layout settings, slots, events, commands, tokens (what its look reads: sizes, colours, spacing, with type and default, such as image.fill; set them in a node "theme" for that node and its subtree), an example node and its languages. A composed component, the library\'s or one of yours, gives its tree and the paths it exposes instead of properties. An unknown name returns the nearest names.',
             inputSchema: COMPONENT_GET.schema,
             annotations: READ_ONLY,
-            run: (args) => {
+            run: async (args) => {
                 const parsed = COMPONENT_GET.parse(args);
                 if (!parsed.ok) return fail('invalid-argument', parsed.message, { argument: parsed.argument });
-                const result = useCases.getComponent.execute(parsed.value.name);
+                const result = await useCases.getComponent.execute(parsed.value.name);
                 if (result.kind === 'found') return succeed(result.component);
                 return fail('unknown-component', `No component named "${result.name}"`, { name: result.name, nearest: result.nearest });
             }

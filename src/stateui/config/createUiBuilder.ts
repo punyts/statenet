@@ -145,7 +145,7 @@ export function createUiBuilderUseCases(ports: UiBuilderPorts, options: UiBuilde
     return reportedUseCases({
         searchComponents: new SearchComponents(catalog, parts, ports.meanings),
         searchPatterns: new SearchPatterns(patterns, ports.meanings),
-        getComponent: new GetComponent(catalog),
+        getComponent: new GetComponent(catalog, parts),
         searchAssets: new SearchAssets(parts, catalog, ports.library?.releases, ports.meanings),
         listTokens: new ListTokens(catalog),
         recordPreviewErrors: new RecordPreviewErrors(previewLog, now, report),

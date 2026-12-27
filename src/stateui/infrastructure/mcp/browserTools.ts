@@ -187,7 +187,7 @@ export function createBrowserTools(dependencies: BrowserToolDependencies): reado
         {
             name: 'ui_interact',
             description:
-                'Run time: act like a user on the running instance of an app in the headless page: the actions of actions.action on nodes and drawing shapes by path. An action on a node behind an open modal fails. Actions run in order and stop at the first failure, which makes the call an error; one whose element was re-rendered meanwhile is tried again. Returns { app, revision, results, errors, raised, cursor }: one result per action, the runtime errors raised meanwhile, and the events of @id nodes the app raised (also in ui_events_read). The actions change the instance\'s state, never the definition.',
+                'Run time: act like a user on the running instance of an app in the headless page: the actions of actions.action on nodes and drawing shapes by path. An action on a node behind an open modal fails. Actions run in order and stop at the first failure, which makes the call an error; one whose element was re-rendered meanwhile is tried again. Returns { app, revision, results, errors, raised, cursor }: one result per action, the runtime errors raised meanwhile, and the events of @id nodes the app raised (also in ui_events_read). The actions change the instance\'s state, never the definition: this is a test run, so a record it saves to a shared dataset (an order, a booking) lands in the run\'s copy of it, read with ui_state_get, and the dataset itself (ui_data_query) keeps its records.',
             inputSchema: INTERACT.schema,
             annotations: WRITES,
             run: async (args) => {

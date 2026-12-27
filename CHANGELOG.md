@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **`ui_component_get` gives the owner's components.** Fix: a component of the owner (a pattern's `confirmDialog`, a frame), which component search lists with `source: owner`, was an unknown component. `GetComponent` reads the owner's `components` part after the library and gives its tree, `exposes`, `app` and `source: owner`; the nearest names include the owner's. Test: stateui-mcp `patternCreate.test.ts` ("should give an owner component by its name, with the app it belongs to").
+- **A refused call lists its blocking errors before its warnings.** `fail` puts the entries that are not warnings first, each kind keeping its order, so the first error of a refused write is the one that refused it. Covered by the tool tests in stateui-mcp.
+- **The guide picks the shell from the app's use.** Step 1: a site visitors browse takes the website shell, a tool used at a desk a top or side menu, a phone app bottom tabs, entries read in turn a feed. Step 4: the frame's arrangement and header choice suit the subject. `ui_interact` and `ui_data_query` say that a test run saves records to its copy of a shared dataset (docs/design/framed-screens.md). Covered by stateui-mcp `toolSet.test.ts` (the instructions' size).
+- **The library seed's top navigation and website shells have arrangements, and settings tabs stay tabs on a phone.** `seed/4` is rebuilt from stateui-mcp's library sources. Test: stateui-mcp `patternCreate.test.ts` (every arrangement and choice of every library pattern).
 - **A node drops its link to a peer the directory stops naming, answering what waits on it.** Fix: a claim queued on the
   link to a server that was stopping waited, unsent, while the link tried a port that was gone, until the 15 s write
   timeout; every later claim of the namespace waited on it, so another server took over a stopped one's instances only

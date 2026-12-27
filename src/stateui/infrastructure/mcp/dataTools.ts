@@ -180,7 +180,7 @@ export function createDataTools(useCases: Pick<UiBuilderUseCases, 'writeData' | 
     if (queryData !== undefined) {
         tools.push({
             name: 'ui_data_query',
-            description: `Build and run time: read records of an owner dataset, filtered, sorted and windowed. filter is an expression over $record and $key ("$record.price > 10"); sort a field name ("-price" for descending) or { by, direction }; window { first, count } (count ${DEFAULT_QUERY_COUNT} by default, at most ${MAX_QUERY_COUNT}). Returns { dataset, revision, records: [{ key, record }], first, total }, where total counts every matching record before the window.`,
+            description: `Build and run time: read records of an owner dataset, filtered, sorted and windowed. filter is an expression over $record and $key ("$record.price > 10"); sort a field name ("-price" for descending) or { by, direction }; window { first, count } (count ${DEFAULT_QUERY_COUNT} by default, at most ${MAX_QUERY_COUNT}). Returns { dataset, revision, records: [{ key, record }], first, total }, where total counts every matching record before the window. What the preview and ui_interact write to a dataset stays in the test run's copy, read with ui_state_get and dropped by ui_state_reset; the dataset read here keeps its records.`,
             inputSchema: DATA_QUERY.schema,
             annotations: READ_ONLY,
             run: async (args) => {

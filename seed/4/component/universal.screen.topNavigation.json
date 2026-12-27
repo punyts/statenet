@@ -96,6 +96,64 @@
         "children.footer.children.note._text"
       ],
       "description": "The name of the app in the header"
+    },
+    "header": {
+      "type": "choice",
+      "default": "plain",
+      "paths": [],
+      "description": "How the header sits: plain, on the page; band, on a raised strip with room around it",
+      "options": {
+        "plain": {},
+        "band": {
+          "children.header.elevation": "raised",
+          "children.header.padding": "md"
+        }
+      }
+    }
+  },
+  "arrangements": {
+    "bar": {
+      "summary": "The name, the menu and the actions spread across one bar",
+      "purposes": [
+        "header bar split in three",
+        "menu in the middle of the header",
+        "even header with name, links and buttons"
+      ],
+      "writes": {}
+    },
+    "brand-led": {
+      "summary": "The name with the menu right after it, the actions at the far end",
+      "purposes": [
+        "menu next to the name",
+        "links led by the brand",
+        "compact header with links on the left"
+      ],
+      "writes": {
+        "children.header.layout": {
+          "type": "row",
+          "align": "center",
+          "gap": "lg",
+          "collapseBelow": "md"
+        },
+        "children.header.children.menu.placement": {
+          "grow": 1
+        }
+      }
+    },
+    "centred": {
+      "summary": "The name centred over a centred menu, the actions under them",
+      "purposes": [
+        "centred header with the name over the links",
+        "shop or studio header centred on the page",
+        "elegant centred masthead"
+      ],
+      "writes": {
+        "children.header.layout": {
+          "type": "column",
+          "align": "center",
+          "gap": "sm"
+        }
+      }
     }
   },
   "frame": {
@@ -103,7 +161,7 @@
     "menu": "menu"
   },
   "@version": {
-    "version": "2.1.0",
-    "hash": "sha256:2e3747932da8ca45a4effbb20c3555acba98a56b8f46016140582462b2d577c6"
+    "version": "2.2.0",
+    "hash": "sha256:3033cb63f1ce1380f91e63b0bb71dcaaea1eb03f9e5cfdc96600116ae726ab0f"
   }
 }

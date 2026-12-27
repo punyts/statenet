@@ -145,6 +145,64 @@
         "children.header.children.title._text"
       ],
       "description": "The name of the site in the header"
+    },
+    "header": {
+      "type": "choice",
+      "default": "plain",
+      "paths": [],
+      "description": "How the header sits: plain, on the page; band, on a raised strip with room around it",
+      "options": {
+        "plain": {},
+        "band": {
+          "children.header.elevation": "raised",
+          "children.header.padding": "md"
+        }
+      }
+    }
+  },
+  "arrangements": {
+    "bar": {
+      "summary": "The name, the menu and the actions spread across one bar",
+      "purposes": [
+        "header bar split in three",
+        "menu in the middle of the header",
+        "even header with name, links and buttons"
+      ],
+      "writes": {}
+    },
+    "brand-led": {
+      "summary": "The name with the menu right after it, the actions at the far end",
+      "purposes": [
+        "menu next to the name",
+        "links led by the brand",
+        "compact header with links on the left"
+      ],
+      "writes": {
+        "children.header.layout": {
+          "type": "row",
+          "align": "center",
+          "gap": "lg",
+          "collapseBelow": "md"
+        },
+        "children.header.children.menu.placement": {
+          "grow": 1
+        }
+      }
+    },
+    "centred": {
+      "summary": "The name centred over a centred menu, the actions under them",
+      "purposes": [
+        "centred header with the name over the links",
+        "shop or studio header centred on the page",
+        "elegant centred masthead"
+      ],
+      "writes": {
+        "children.header.layout": {
+          "type": "column",
+          "align": "center",
+          "gap": "sm"
+        }
+      }
     }
   },
   "frame": {
@@ -152,7 +210,7 @@
     "menu": "menu"
   },
   "@version": {
-    "version": "3.1.0",
-    "hash": "sha256:1341a0a7e6b463e1ee13bdf2cf58ff3e763a5b446fdc2a5f229ea9bd883325ee"
+    "version": "3.2.0",
+    "hash": "sha256:bf29b5143c6827eeebcf6ebc6f3262269ce450cc9e45d1d018f8ca0417ea8102"
   }
 }

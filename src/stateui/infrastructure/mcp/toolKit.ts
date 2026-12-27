@@ -299,13 +299,19 @@ function guidedEntries(details: object): object {
     const record = details as Record<string, unknown>;
     const lists = (['errors', 'warnings'] as const).filter((key) => Array.isArray(record[key]));
     if (lists.length === 0) return details;
-    return { ...details, ...Object.fromEntries(lists.map((key) => [key, withGuides(record[key] as object[])])) };
+    return { ...details, ...Object.fromEntries(lists.map((key) => [key, withGuides(key === 'errors' ? blockingFirst(record[key] as object[]) : (record[key] as object[]))])) };
+}
+
+/** The entries of a refused call with those that block it first, so a warning never hides the cause; each keeps its order */
+function blockingFirst(entries: readonly object[]): object[] {
+    const warning = (entry: object): boolean => (entry as { severity?: unknown }).severity === 'warning';
+    return [...entries.filter((entry) => !warning(entry)), ...entries.filter(warning)];
 }
 
 /**
  * An error result: `error` is a stable code, `message` says what to change, `details` carries the use case own fields.
  * When the guide has a topic for the code the body gains `guide: '<topic>'`, and the entries of `errors` and `warnings`
- * in the details gain theirs (`withGuides`)
+ * in the details gain theirs (`withGuides`); the blocking `errors` come before the warnings among them
  */
 export function fail(code: string, message: string, details: object = {}): ToolOutcome {
     const topic = guideFor(code);
