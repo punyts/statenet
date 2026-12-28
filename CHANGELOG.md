@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **The theme org's palettes are rebuilt.** White text on the mid accents of six light palettes, and zinc's muted chart colours (stateui-mcp `themes:build`). Covered by ThemeOrgPresets.test.ts.
+
 - **The guide has a screen's inputs seeded so it never opens empty.** The data step says to seed what a screen filters or searches by (the dates of a stay, a search, a month) with values that show results: a trial inn opened on "Choose your dates" and no rooms. Fix: the presentation topic ran over its 4,000-character cap with the character guide; its list of what a presentation draws is shorter. Tests: `src/stateui/infrastructure/mcp` tests, stateui-mcp `test/toolSet.test.ts`.
 - **The guide derives an app's look from its character, not its subject.** The plan says in a line who uses the app, the place, its price, its age and how it speaks (from the request, the rest invented to fit), and the palette, type, presentation and card look follow from it; the presentation topic lists each presentation by the character it carries, with places of any subject that have it; `ui_theme_create`'s `preset` says to choose by character, not the subject's usual colour. Two trials had every build of a request choose the same palette and presentation (docs/design/component-looks.md). Test: `src/stateui/infrastructure/mcp` tests.
 - **The theme org's presentations carry the new component looks.** The presentations in `seed/5/theme` set the second and third tiers of component looks (stateui-components); their versions are bumped. Test: the seed tests.
