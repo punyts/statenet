@@ -29,7 +29,7 @@
   "exposes": [
     {
       "path": "children.messages.records",
-      "description": "The messages shown: link it with <-records to an array in $.data of records { id, author, text, time, streaming }; a reply that streams in is one record whose text is rewritten per chunk, with streaming true until it ends (the row shows a typing indicator meanwhile)"
+      "description": "The messages shown: link it with <-records to an array in $.data of records { id, author, text, time, streaming, own }, own true on the reader's own messages so they sit at the end of the line (as bubbles where the theme draws them); a reply that streams in is one record whose text is rewritten per chunk, with streaming true until it ends (the row shows a typing indicator meanwhile)"
     },
     {
       "path": "children.composer.streaming",
@@ -64,7 +64,7 @@
     "build a support chat screen"
   ],
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:c3a67aae476213edef245aab4f394db0065fa03008409876d57cbb84a28f9954"
+    "version": "1.2.0",
+    "hash": "sha256:83371466b97a50452a2e524fd46a95be5d170bf36181842af6b5d883624f4feb"
   }
 }

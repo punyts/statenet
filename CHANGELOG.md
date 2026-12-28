@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **The library's chat view is rebuilt.** Its records description names `own` (stateui-mcp `library:build`). Covered by the library seed check.
+
 - **The presentations that draw bubbles are rebuilt.** material, cupertino, playful and roomy and their card looks set `message.appearance: bubbles`; tide takes white on its accent. Covered by ThemeOrgPresets.test.ts.
 
 - **An asset file over 8 MiB is written in steps.** `writeFileAsset` sends at most 8 MiB of new segments per asset
