@@ -109,6 +109,20 @@ describe('WriteTheme', () => {
         expect((await parts.findByName('themes', 'store'))?.body.tokens).toEqual({});
     });
 
+    it('should name a base token the theme\'s own light overlay also sets as shadowed, and not one written to that overlay', async () => {
+        // Arrange
+        const { writeTheme } = await setUp();
+        await writeTheme.execute({ theme: 'store', expectedRevision: 1, operations: [{ op: 'add-overlay', overlay: 'light', kind: 'mode' }, { op: 'set', path: 'color.accent.base', value: '#C2410C', overlay: 'light' }] });
+
+        // Act
+        const base = await writeTheme.execute({ theme: 'store', expectedRevision: 2, operations: [{ op: 'set', path: 'color.accent.base', value: '#FFD814' }] });
+        const inOverlay = await writeTheme.execute({ theme: 'store', expectedRevision: 3, operations: [{ op: 'set', path: 'color.accent.base', value: '#FFD814', overlay: 'light' }] });
+
+        // Assert
+        expect(base).toMatchObject({ kind: 'written', shadowed: [{ path: 'color.accent.base', overlay: 'light' }] });
+        expect(inOverlay).toMatchObject({ kind: 'written', shadowed: [] });
+    });
+
     it('should add an overlay, set a token in it and remove another overlay in one write', async () => {
         // Arrange
         const { parts, writeTheme } = await setUp();

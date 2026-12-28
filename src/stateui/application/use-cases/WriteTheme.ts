@@ -16,8 +16,8 @@ import type { ContrastPair, UiAppValidator } from '../ports/UiAppValidator.js';
 import { tokenReach } from '../tokenReach.js';
 import type { TokenReach } from '../tokenReach.js';
 import type { AppWarning, WritePart } from './WritePart.js';
-import { FACET_REASONS, isFacetKind, namedFacets, resolveTheme } from '@punyts/stateui-app/core';
-import type { FacetKind, FacetedTheme } from '@punyts/stateui-app/core';
+import { FACET_REASONS, isFacetKind, namedFacets, resolveTheme, shadowedTokens } from '@punyts/stateui-app/core';
+import type { FacetKind, FacetedTheme, ShadowedToken } from '@punyts/stateui-app/core';
 import type { TakeLibraryPart } from './TakeLibraryPart.js';
 
 type ThemeBody = UiPartBodies['themes'];
@@ -50,6 +50,8 @@ export interface ThemeReport {
     readonly contrast: readonly ContrastPair[];
     /** The components each written token reaches */
     readonly reaches: readonly TokenReach[];
+    /** The base tokens written that the theme's own light (or other starting) overlay also sets, so they do not show until written there */
+    readonly shadowed: readonly ShadowedToken[];
 }
 
 export type CreateThemeResult =
@@ -83,8 +85,15 @@ async function resolved(parts: UiPartRepository, body: ThemeBody): Promise<Theme
     return resolveTheme('', body as FacetedTheme, facets, '$').theme as unknown as ThemeBody;
 }
 
-async function report(written: { revision: number; warnings: readonly AppWarning[]; moreApps: number }, body: ThemeBody, parts: UiPartRepository, validator: UiAppValidator, reaches: readonly TokenReach[]): Promise<ThemeReport> {
-    return { revision: written.revision, warnings: written.warnings, moreApps: written.moreApps, contrast: validator.themeContrast(await resolved(parts, body)), reaches };
+async function report(
+    written: { revision: number; warnings: readonly AppWarning[]; moreApps: number },
+    body: ThemeBody,
+    parts: UiPartRepository,
+    validator: UiAppValidator,
+    reaches: readonly TokenReach[],
+    shadowed: readonly ShadowedToken[] = []
+): Promise<ThemeReport> {
+    return { revision: written.revision, warnings: written.warnings, moreApps: written.moreApps, contrast: validator.themeContrast(await resolved(parts, body)), reaches, shadowed };
 }
 
 /** True for a facet given as a theme org address (`themes.theme.universal.palette.nord@^1.0.0`) rather than a part name here */
@@ -238,11 +247,16 @@ export class WriteTheme {
 
         let body = (theme === undefined ? { ...(input.facet !== undefined && { facet: input.facet }), tokens: {} } : structuredClone(theme.body)) as unknown as JsonObject;
         const written: string[] = [];
+        const baseWritten: string[] = [];
+        /** A path the same call also wrote in an overlay is not shadowed: the agent already gave it there */
+        const overlayWritten = new Set<string>();
         for (const [index, operation] of operations.entries()) {
             const applied = this.apply(body, operation, index);
             if ('kind' in applied) return applied;
             body = applied.body;
             if (operation.op === 'set' || operation.op === 'remove') written.push(operation.path);
+            if (operation.op === 'set' && operation.overlay === undefined) baseWritten.push(operation.path);
+            if (operation.op === 'set' && operation.overlay !== undefined) overlayWritten.add(operation.path);
         }
         const next = body as unknown as ThemeBody;
         const stored = await this.writePart.execute({
@@ -253,7 +267,11 @@ export class WriteTheme {
         });
         switch (stored.kind) {
             case 'written':
-                return { kind: 'written', created: theme === undefined, ...(await report(stored, next, this.parts, this.validator, tokenReach(this.catalog, written))) };
+                return {
+                    kind: 'written',
+                    created: theme === undefined,
+                    ...(await report(stored, next, this.parts, this.validator, tokenReach(this.catalog, written), shadowedTokens(next as unknown as Parameters<typeof shadowedTokens>[0], baseWritten.filter((path) => !overlayWritten.has(path)))))
+                };
             case 'conflict':
             case 'invalid':
                 return stored;

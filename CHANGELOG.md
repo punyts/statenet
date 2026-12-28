@@ -9,6 +9,7 @@
   beside the live server (an org grant, an asset load) passes false, so it does not wait on the system owner the
   server holds ("The part is busy on another server"). Covered by statenet-server's `src/server/assets.test.ts`.
 
+- **A theme write reports the base tokens its own overlay hides.** `WriteTheme`'s report and `ui_theme_write`'s answer carry `shadowed` (`{ path, overlay }`) when a base write sets a token the theme's own light, default or full overlay also sets, so the write would not show. The guide adds `hideBelow`/`showBelow` placements and currency placeholder formats. Test: `src/stateui/application/use-cases/WriteTheme.test.ts`.
 - **Orgs grant their library to other workspaces.** `OrgLibrary` (`stores.library`) keeps `libraryGrants.<reader>`
   and the org's `storage` bytes as edge records, audited; only an org owner or the server grants, only the server
   sets bytes. Test: `src/edge/records/stores/orgs/OrgLibrary.test.ts`.

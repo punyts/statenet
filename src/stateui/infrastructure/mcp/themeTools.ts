@@ -134,7 +134,8 @@ function reportBody(name: string, report: ThemeReport): Record<string, unknown> 
         warnings: withGuides(report.warnings),
         ...(report.moreApps > 0 && { moreApps: report.moreApps }),
         contrast: contrastSummary(report.contrast),
-        reaches: report.reaches
+        reaches: report.reaches,
+        ...(report.shadowed.length > 0 && { shadowed: report.shadowed })
     };
 }
 
@@ -148,7 +149,7 @@ function contrastSummary(pairs: ThemeReport['contrast']): Record<string, unknown
 }
 
 const REPORT_TEXT =
-    'contrast { checked, modes, failing }: the count of text tokens checked on their surfaces per mode, and those under WCAG AA 4.5 ({ mode, text, surface, ratio, passesAA }; ratio "unresolved" when a side is not an opaque colour); reaches: per written token, the components whose own tokens (ui_component_get) refer to it, directly or through a semantic token (none for a token styles read directly, such as color.text.base); warnings: the apps using the theme that now have errors';
+    'contrast { checked, modes, failing }: the count of text tokens checked on their surfaces per mode, and those under WCAG AA 4.5 ({ mode, text, surface, ratio, passesAA }; ratio "unresolved" when a side is not an opaque colour); reaches: per written token, the components whose own tokens (ui_component_get) refer to it, directly or through a semantic token (none for a token styles read directly, such as color.text.base); warnings: the apps using the theme that now have errors; shadowed (only when some): base tokens just written that the theme\'s own overlay, such as light, also sets, so they do not show: write them with that overlay';
 
 /** `ui_theme_create` and `ui_theme_write`, when the server has parts */
 export function createThemeTools(useCases: Pick<UiBuilderUseCases, 'createTheme' | 'writeTheme'>, presets: readonly ThemePresetSummary[] = []): readonly UiToolDefinition[] {
