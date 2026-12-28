@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **The presentations that draw bubbles are rebuilt.** material, cupertino, playful and roomy and their card looks set `message.appearance: bubbles`; tide takes white on its accent. Covered by ThemeOrgPresets.test.ts.
+
 - **An asset file over 8 MiB is written in steps.** `writeFileAsset` sends at most 8 MiB of new segments per asset
   write, each step naming the segments earlier steps wrote by reference, so no sync message passes 16 MiB; a 23 MB
   Unity scene failed before. Tested by loading Synty's Dark Fantasy pack; no unit test.
