@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **The theme org's presentations carry the new component looks.** The presentations in `seed/5/theme` set the second and third tiers of component looks (stateui-components); their versions are bumped. Test: the seed tests.
 - **A theme made from a platform preset keeps its presentation.** Fix: `ui_theme_create` with `preset` copied the preset's tokens and overlays but dropped the presentation facet it names, so a theme from `cupertino`, `material` or `fluent` drew every component with its defaults. A preset now carries its presentation's address, and the copy links that facet and names it. Tests: `WriteTheme.test.ts` ("should keep the presentation a preset names, linking its facet into the copy"), `ThemeOrgPresets.test.ts`.
 - **The presentation topic lists each presentation's card looks.** It names the seven card looks, the two each presentation offers and when each suits, and says the presentation's own look is one choice of three. The theme seed gains the 24 card-look presentations and `universal.presentation.bundle` names them. Test: the guide tests (`npm test`).
 - **The material and cupertino presentations are rebuilt** with the stateui-mcp fixes (`seed/5/theme`).
