@@ -46,7 +46,7 @@ function themeCreateInput(presets: readonly ThemePresetSummary[]) {
         preset: {
             type: 'string',
             ...(names.length > 0 && { enum: names }),
-            description: names.length > 0 ? `A theme of the theme org to copy: ${described}. Choose by the mood the plan gave the app, not the subject's usual colour: a plant shop need not be green, nor a bank blue. To follow a theme org theme's updates instead of copying it, link it with ui_version take from its address (themes.theme.universal.<subject>.<name>)` : 'A theme of the theme org to copy; this server has none'
+            description: names.length > 0 ? `A theme of the theme org to copy: ${described}. Choose by the character the plan gave the app (topic presentation), not the subject's usual colour: a plant shop need not be green, nor a bank blue. To follow a theme org theme's updates instead of copying it, link it with ui_version take from its address (themes.theme.universal.<subject>.<name>)` : 'A theme of the theme org to copy; this server has none'
         },
         facets: {
             type: 'json',
