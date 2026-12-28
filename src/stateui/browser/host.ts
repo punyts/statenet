@@ -109,7 +109,7 @@ import type { Json, JsonRecord, PathWrite } from './documentUpdate.js';
 import { createSettleGate } from './settleGate.js';
 import { followLive, liveAsk } from './liveAsk.js';
 import type { LiveFollows, LiveLook, LiveShown } from './liveAsk.js';
-import { mediaPieces, pathsSource, windowPieces } from './mediaWindow.js';
+import { assetRecord, mediaPieces, pathsSource, windowPieces } from './mediaWindow.js';
 import type { MediaWindowOutcome } from './mediaWindow.js';
 import { BOUND_ACCESS, BOUND_DECIDE, BOUND_REQUESTS, newRequests, requestEntries } from './requestsView.js';
 import { renderedReport } from './renderedReport.js';
@@ -1577,12 +1577,14 @@ export class LiveView {
             return { ok: true, writes: [] };
         }
         const recordPath = path.slice(0, -'.segments'.length);
-        const pieces = mediaPieces(stateValueAt(this.shown, recordPath));
+        // An asset's record (a model's or texture's file) is the document's, read from `/assets`; any other is the view's state
+        const asset = assetRecord(this.app?.document['assets'], recordPath);
+        const pieces = mediaPieces(asset === undefined ? stateValueAt(this.shown, recordPath) : asset.record);
         if (pieces === undefined) return { ok: false, code: 'not_found', message: 'No record is at this path' };
         const wanted = windowPieces(pieces, open.from, open.count).filter((piece) => open.filled.get(piece.key) !== piece.hash);
         if (wanted.length === 0) return { ok: true, writes: [] };
         open.filling = true;
-        const outcome = await this.channel.fillWindow(recordPath, wanted);
+        const outcome = await this.channel.fillWindow(recordPath, wanted, asset?.url);
         open.filling = false;
         if (this.windows.get(path) !== open) return outcome;
         if (outcome.ok) {

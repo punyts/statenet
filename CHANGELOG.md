@@ -2,6 +2,38 @@
 
 ## Unreleased
 
+- **An asset file over 8 MiB is written in steps.** `writeFileAsset` sends at most 8 MiB of new segments per asset
+  write, each step naming the segments earlier steps wrote by reference, so no sync message passes 16 MiB; a 23 MB
+  Unity scene failed before. Tested by loading Synty's Dark Fantasy pack; no unit test.
+- **A host task does not install the seed owners.** `startEdge` takes `installSeeds` (default true); a command run
+  beside the live server (an org grant, an asset load) passes false, so it does not wait on the system owner the
+  server holds ("The part is busy on another server"). Covered by statenet-server's `src/server/assets.test.ts`.
+
+- **Orgs grant their library to other workspaces.** `OrgLibrary` (`stores.library`) keeps `libraryGrants.<reader>`
+  and the org's `storage` bytes as edge records, audited; only an org owner or the server grants, only the server
+  sets bytes. Test: `src/edge/records/stores/orgs/OrgLibrary.test.ts`.
+- **The library reads the publishers that grant the workspace.** `LibraryReleases` takes `granted()`, read again at
+  most once a minute (`refresh`); a link to a publisher that no longer grants resolves to nothing. A granted
+  publisher's parts are addressed `<slug>/asset/<name>` and `<slug>/bundle/<name>`. Test:
+  `src/stateui/application/LibraryReleases.test.ts`.
+- **An org's workspace keeps the bytes the server lets it.** `workspaceServices` takes `byteLimit` (cached a minute)
+  for the tier's `limitOf`; `bytes.refreshLimit` reads it again. Covered by statenet-server's `assets.test.ts`.
+- **Model, texture and source files are assets read and uploaded at `/assets`.** `GET|HEAD /assets/<owner>/<name>/<steps>`
+  serves an asset's file as `/paths` serves a record (ranges, 206, 416, an `ETag` of the piece hashes, 304,
+  `nosniff`), to the owner's members and to workspaces its library reaches (a public owner, or a publisher granting
+  one of the viewer's workspaces); a release is `private, max-age=31536000, immutable`, the owner's own current
+  asset `private, no-cache`. `POST /assets/<owner>/<name>?type=model|texture|source&meta=<JSON>` takes a file from a
+  person who manages the owner (`writeFileAsset`: a GLB 2, a PNG or JPEG with its size, or any bytes for a source,
+  split into 1 MiB segments the authority holds); 201, 200 unchanged, 413 past the limit or 100 MiB, 415, 400.
+  Tested by statenet-server's `src/server/assets.test.ts`.
+- **The assembled document names each file asset's owner.** `loadPartSource` fills `PartSource.assetOwners`: a
+  linked asset's library owner, else the repository's `ownerId` (a workspace id, which `/assets` takes). Test:
+  `src/stateui/application/partSource.test.ts`.
+- **The edge serves a market.** `startEdge` takes `market: { make, seed }`: the `EdgeMarket` port is exported, its
+  `MarketLibrary` is `edgeMarketLibrary` (`marketAssetUrl`), `/market` and below go to it, and its seed is
+  installed into the system owner beside the product's. Covered by statenet-server's `assets.test.ts`.
+- **The page reads runtime assets from `/assets`.** A media window on `$.runtime.assets.<name>.<steps>` reads its record from the document's `assets` and fetches `/assets/<owner>/<name>/<steps>` with the same one-range fetch and piece writes as `/paths` (`assetRecord`, `fillPieces`'s `url`). Tests: `src/stateui/browser/mediaWindow.test.ts` (assetRecord).
+- **A model asset references its textures.** `partReferences` adds each texture a model asset names, so they load with it. Covered by the assemble tests in stateui-app.
 - **The theme org's palettes are rebuilt.** White text on the mid accents of six light palettes, and zinc's muted chart colours (stateui-mcp `themes:build`). Covered by ThemeOrgPresets.test.ts.
 
 - **The guide has a screen's inputs seeded so it never opens empty.** The data step says to seed what a screen filters or searches by (the dates of a stay, a search, a month) with values that show results: a trial inn opened on "Choose your dates" and no rooms. Fix: the presentation topic ran over its 4,000-character cap with the character guide; its list of what a presentation draws is shorter. Tests: `src/stateui/infrastructure/mcp` tests, stateui-mcp `test/toolSet.test.ts`.

@@ -199,7 +199,7 @@ export function statenetChannel(options: StatenetChannelOptions): ViewChannel {
         cancelUpload: (requestId) => {
             cancelled.add(requestId);
         },
-        fillWindow: (recordPath, pieces) => fillPieces(RELAY_STREAMS, recordPath, pieces, fetcher),
+        fillWindow: (recordPath, pieces, url) => fillPieces(RELAY_STREAMS, recordPath, pieces, fetcher, url),
         exportFile: (message) => exportRecordsFile(appId, message, fetcher)
     };
 }

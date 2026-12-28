@@ -2,6 +2,7 @@ export { ORGS_LOOKUPS } from './lookups.js';
 export { Orgs } from './Orgs.js';
 export { OrgDomains } from './OrgDomains.js';
 export { OrgPolicies } from './OrgPolicies.js';
+export { OrgLibrary } from './OrgLibrary.js';
 export { OrgSso } from './OrgSso.js';
 export { OrgSaml } from './OrgSaml.js';
 export { SamlSignIn, SAML_PENDING_MINUTES, samlProfileOf } from './SamlSignIn.js';

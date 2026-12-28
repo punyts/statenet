@@ -7,7 +7,7 @@ import type { ConnectionStore } from './connections.js';
 import type { EdgeDirectory } from './directory.js';
 import type { FeedbackStore } from './feedback.js';
 import type { OwnerKeyStore } from './keys.js';
-import type { OrgDomainStore, OrgLifecycleStore, OrgPolicyStore, OrgSamlStore, OrgScimStore, OrgSsoStore, OrgStore, SamlSignInStore, ScimDirectoryStore, SignInRuleStore } from './orgs.js';
+import type { OrgDomainStore, OrgLibraryStore, OrgLifecycleStore, OrgPolicyStore, OrgSamlStore, OrgScimStore, OrgSsoStore, OrgStore, SamlSignInStore, ScimDirectoryStore, SignInRuleStore } from './orgs.js';
 import type { EditorViewStore, PublishedPageStore } from './pages.js';
 import type { PermissionStore } from './permissions.js';
 import type { GrantStore, ShareAnswerStore } from './sharing.js';
@@ -54,6 +54,8 @@ export interface EdgeStores {
     readonly orgs: OrgStore;
     readonly domains: OrgDomainStore;
     readonly policies: OrgPolicyStore;
+    /** Org library grants and storage (docs/design/magnetic-market.md) */
+    readonly library: OrgLibraryStore;
     readonly sso: OrgSsoStore;
     readonly saml: OrgSamlStore;
     readonly samlSignIn: SamlSignInStore;

@@ -326,6 +326,35 @@ export interface OrgStore {
     audit(entry: AuditEntry): Promise<void>;
 }
 
+/** One workspace an org lets read its library (docs/design/magnetic-market.md, "Library grants and the org's storage") */
+export interface LibraryGrant {
+    /** The org whose library it is */
+    readonly publisher: string;
+    /** The workspace that reads it: a person's own or another org's */
+    readonly reader: string;
+    readonly grantedAt: string;
+}
+
+/**
+ * An org's library grants and its storage: which workspaces read the org's library beside the public one, and the
+ * bytes its byte tier may keep when it was given more than the default. Server settings: the server (`SERVER_ACTOR`)
+ * or an owner of the org changes them
+ */
+export interface OrgLibraryStore {
+    /** Lets a workspace read the org's library; granting it again changes nothing */
+    grant(actorId: string | typeof SERVER_ACTOR, orgId: string, readerWorkspaceId: string): Promise<void>;
+    /** Takes a grant back; one that is not there changes nothing */
+    revoke(actorId: string | typeof SERVER_ACTOR, orgId: string, readerWorkspaceId: string): Promise<void>;
+    /** The workspaces the org grants its library */
+    grants(orgId: string): Promise<LibraryGrant[]>;
+    /** The orgs that grant a workspace their library, by org id */
+    publishersFor(readerWorkspaceId: string): Promise<string[]>;
+    /** The bytes the org may keep; undefined for the default */
+    bytes(orgId: string): Promise<number | undefined>;
+    /** Sets the bytes the org may keep; null goes back to the default. Server only */
+    setBytes(actorId: typeof SERVER_ACTOR, orgId: string, bytes: number | null): Promise<void>;
+}
+
 /** The email domains orgs claim, proven by a DNS TXT record */
 export interface OrgDomainStore {
     list(actorId: string, orgId: string): Promise<OrgDomain[]>;

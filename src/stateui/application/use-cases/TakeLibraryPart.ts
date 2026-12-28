@@ -96,6 +96,7 @@ export class TakeLibraryPart {
     async execute(input: TakeLibraryPartInput): Promise<TakeLibraryPartResult> {
         const library = this.library;
         if (library === undefined) return { kind: 'invalid', reason: 'This owner is the library or reads none', argument: 'take' };
+        await library.releases.refresh();
         const target = parseLibraryTarget(input.from, library.releases.owners);
         if (typeof target === 'string') return { kind: 'invalid', reason: target, argument: 'from' };
         const kinds = input.kind === undefined ? target.kinds : target.kinds.filter((kind) => kind === input.kind);

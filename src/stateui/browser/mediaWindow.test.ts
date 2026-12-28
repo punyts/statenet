@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { base64Url, fillPieces, mediaPathUrl, mediaPieces, mediaReadCode, pathsSource, segmentOrder, windowPieces } from './mediaWindow.js';
+import { assetRecord, base64Url, fillPieces, mediaPathUrl, mediaPieces, mediaReadCode, pathsSource, segmentOrder, windowPieces } from './mediaWindow.js';
 import type { FileFetch } from './mediaWindow.js';
 
 const ref = (hash: string, size: number) => ({ '@bytes': hash, size });
@@ -126,5 +126,42 @@ describe('the live view page filling media windows', () => {
         expect(none).toBeUndefined();
         expect(url).toBe('/paths/app/data/clip');
         expect(codes).toEqual(['not_found', 'unauthorized', 'unauthorized', 'internal']);
+    });
+});
+
+describe('assetRecord', () => {
+    const FILE = { type: 'model/gltf-binary', codec: '', size: 4, segments: { s0: { at: 0, bytes: { '@bytes': 'ab12', size: 4 } } } };
+    const ASSETS = {
+        'synty.darkFantasy.wagon': { type: 'model', owner: 'synty', file: FILE, textures: { 'Atlas_01.png': '$.runtime.assets.synty.darkFantasy.atlas01.file' } },
+        'synty.darkFantasy.atlas01': { type: 'texture', file: FILE }
+    };
+
+    it('should map a record under $.runtime.assets to its /assets URL and the document entry that holds it', () => {
+        // Act
+        const found = assetRecord(ASSETS, '$.runtime.assets.synty.darkFantasy.wagon.file');
+
+        // Assert
+        expect(found).toEqual({ url: '/assets/synty/synty.darkFantasy.wagon/file', record: FILE });
+    });
+
+    it('should give nothing for a path outside $.runtime.assets, an asset the document lacks, or one with no owner', () => {
+        // Act and assert
+        expect(assetRecord(ASSETS, '$.data.clip')).toBeUndefined();
+        expect(assetRecord(ASSETS, '$.runtime.assets.synty.other.file')).toBeUndefined();
+        expect(assetRecord(ASSETS, '$.runtime.assets.synty.darkFantasy.atlas01.file')).toBeUndefined();
+    });
+
+    it('should fetch the pieces of an asset from the URL it is given', async () => {
+        // Arrange
+        const found = assetRecord(ASSETS, '$.runtime.assets.synty.darkFantasy.wagon.file');
+        const pieces = windowPieces(mediaPieces(found?.record) ?? [], 's0', 1);
+        const fetcher = vi.fn<FileFetch>(async () => new Response(new Uint8Array([1, 2, 3, 4]), { status: 206 }));
+
+        // Act
+        const outcome = await fillPieces('/paths/app', '$.runtime.assets.synty.darkFantasy.wagon.file', pieces, fetcher, found?.url);
+
+        // Assert
+        expect(fetcher.mock.calls[0]?.[0]).toBe('/assets/synty/synty.darkFantasy.wagon/file');
+        expect(outcome).toEqual({ ok: true, writes: [{ path: '$.runtime.assets.synty.darkFantasy.wagon.file.segments.s0.bytes', value: base64Url(new Uint8Array([1, 2, 3, 4])) }] });
     });
 });

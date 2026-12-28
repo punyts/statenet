@@ -38,6 +38,9 @@ export interface PublicOwner {
     readonly names: readonly string[];
 }
 
+/** How long the list of publishers that grant the reader their library is kept before it is read again */
+const GRANTS_MS = 60_000;
+
 /** How long the list of sold and leased packs is kept before it is read again */
 const PRICED_PACKS_MS = 60_000;
 
@@ -119,7 +122,9 @@ const keyOf = (ref: ReleasedRef): string => `${ref.kind}/${ref.id}/${ref.version
  * The public owners' released parts as another owner reads them (docs/design/statenet-library.md, "Library reading
  * across owners"): only what they released, read from their kept bodies, never written. Bodies are kept in memory once
  * read, since a released version never changes. A part id belongs to one owner, so a release is found by its id. It
- * resolves links: a link to an owner that is not public reads nothing
+ * resolves links: a link to an owner that is not public reads nothing. Beside the public owners it reads the publishers
+ * that grant the reader their library (docs/design/magnetic-market.md, "Library grants and the org's storage"), read
+ * again at most once a minute; a link to a publisher that no longer grants it reads nothing
  */
 export class LibraryReleases implements LinkedReleases {
     private readonly cache = new Map<string, ReleasedBody>();
@@ -128,14 +133,50 @@ export class LibraryReleases implements LinkedReleases {
     /** The owner of each part id read so far */
     private readonly ownerOfId = new Map<string, string>();
 
+    /** The publishers that grant the reader their library, as last read */
+    private grantedOwners: readonly PublicOwner[] = [];
+    private grantedAt: number | undefined;
+    private readingGrants: Promise<void> | undefined;
+
     constructor(
         private readonly releases: ReleasedBodies,
         /** The public owners, in the order a plain name is looked for */
-        readonly owners: readonly PublicOwner[]
+        private readonly publicOwners: readonly PublicOwner[],
+        /** The publishers that grant the reader their library, each named by its address (its org's slug) and number */
+        private readonly granted?: () => Promise<readonly PublicOwner[]>
     ) {}
 
-    resolve(kind: PartKind, link: PartLink): Promise<ReleasedBody | undefined> {
-        return this.owners.some((owner) => owner.id === link.owner) ? this.newestIn(link.owner, kind, link.id, link.range) : Promise.resolve(undefined);
+    /** The owners read: the public owners, then the publishers that grant the reader, as last read (`refresh`) */
+    get owners(): readonly PublicOwner[] {
+        return this.grantedOwners.length === 0 ? this.publicOwners : [...this.publicOwners, ...this.grantedOwners];
+    }
+
+    /** Reads the publishers that grant the reader again when the list is older than a minute; every read calls it */
+    async refresh(): Promise<void> {
+        if (this.granted === undefined || (this.grantedAt !== undefined && this.grantedAt > Date.now() - GRANTS_MS)) return;
+        this.readingGrants ??= this.granted().then(
+            (owners) => {
+                this.grantedOwners = owners.filter((owner) => !this.publicOwners.some((each) => each.id === owner.id));
+                this.grantedAt = Date.now();
+                this.readingGrants = undefined;
+            },
+            (error: unknown) => {
+                this.readingGrants = undefined;
+                throw error;
+            }
+        );
+        await this.readingGrants;
+    }
+
+    /** Whether the reader reads an owner's library: a public owner, or a publisher that grants it */
+    async reads(ownerId: string): Promise<boolean> {
+        await this.refresh();
+        return this.owners.some((owner) => owner.id === ownerId);
+    }
+
+    async resolve(kind: PartKind, link: PartLink): Promise<ReleasedBody | undefined> {
+        await this.refresh();
+        return this.owners.some((owner) => owner.id === link.owner) ? this.newestIn(link.owner, kind, link.id, link.range) : undefined;
     }
 
     /** The newest release of a public part in a range */
@@ -155,6 +196,7 @@ export class LibraryReleases implements LinkedReleases {
      * when given, else in each public owner in order
      */
     async named(kinds: readonly PartKind[], name: string, owner?: string): Promise<ReleasedEntry | undefined> {
+        await this.refresh();
         for (const each of this.owners) {
             if (owner !== undefined && each.id !== owner) continue;
             const entries = await this.releases.entries(each.id, { kinds, name });
@@ -170,6 +212,7 @@ export class LibraryReleases implements LinkedReleases {
 
     /** The newest release of every public part of the kinds, with its body */
     async latest(kinds: readonly PartKind[]): Promise<readonly ReleasedBody[]> {
+        await this.refresh();
         const found: ReleasedBody[] = [];
         for (const owner of this.owners) {
             const newest = new Map<string, ReleasedEntry>();
@@ -236,8 +279,9 @@ export class LibraryReleases implements LinkedReleases {
 
     /** The public owner that holds a part id, from what was read or else by asking each */
     private async ownerOf(kind: PartKind, id: string): Promise<string | undefined> {
+        await this.refresh();
         const known = this.ownerOfId.get(id);
-        if (known !== undefined) return known;
+        if (known !== undefined) return this.owners.some((owner) => owner.id === known) ? known : undefined;
         for (const owner of this.owners) {
             if ((await this.releases.entries(owner.id, { kinds: [kind], id })).length === 0) continue;
             this.ownerOfId.set(id, owner.id);

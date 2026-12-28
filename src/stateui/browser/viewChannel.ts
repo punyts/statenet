@@ -56,7 +56,7 @@ export interface ViewChannel {
     upload(requestId: number, file: UploadInput, onProgress: (loaded: number, total: number) => void): Promise<UploadOutcome>;
     cancelUpload(requestId: number): void;
     /** Fetches the bytes of the referenced pieces of the record at a state path of the view's instance, as the text to write (`mediaWindow.ts`) */
-    fillWindow(recordPath: string, pieces: readonly MediaPiece[]): Promise<MediaWindowOutcome>;
+    fillWindow(recordPath: string, pieces: readonly MediaPiece[], url?: string): Promise<MediaWindowOutcome>;
     /** Has the server build the CSV of a `fileExport` (`source`, `name`, `request`) and saves it */
     exportFile(message: { source: unknown; name: unknown; request: unknown }): Promise<FileExportOutcome>;
 }
@@ -172,7 +172,7 @@ export function directChannel(appId: string, viewId: string, viewKind: string, p
                 request.send(form);
             }),
         cancelUpload: (requestId) => uploads.get(requestId)?.abort(),
-        fillWindow: (recordPath, pieces) => fillPieces(paths, recordPath, pieces, fetcher),
+        fillWindow: (recordPath, pieces, url) => fillPieces(paths, recordPath, pieces, fetcher, url),
         exportFile: (message) => exportRecordsFile(appId, message, fetcher, undefined, run)
     };
 }

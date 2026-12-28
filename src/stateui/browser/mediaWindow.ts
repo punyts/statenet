@@ -6,10 +6,12 @@
  * frame at `<record>.segments.<key>.bytes` in its own `write`; then it answers `mediaWindowed`. While the window is
  * open, segments appended in it are filled the same way. The `paths` of the runtime's `load` name the view's instance
  * on `/paths`. It runs in the page and fetches from the page's own origin (`connect-src 'self'`); the frame never
- * fetches. No imports but the protocol's: `host.ts` bundles it.
+ * fetches. A record under `$.runtime.assets` (a model's or texture's file, docs/design/magnetic-market.md) is read from
+ * the document's `assets` and fetched from `/assets/<owner>/<name>/<steps>` instead (`assetRecord`). No imports but the
+ * protocol's: `host.ts` bundles it.
  */
 
-import { mediaSteps } from '@punyts/stateui-app/protocol';
+import { assetMediaSteps, mediaSteps } from '@punyts/stateui-app/protocol';
 
 /** The failure codes of a window, a subset of the runtime's `TRANSFER_ERROR_CODES` */
 export type MediaWindowCode = 'not_found' | 'unauthorized' | 'offline' | 'too_large' | 'internal';
@@ -59,6 +61,32 @@ export function pathsSource(paths: string | undefined, grant: string | undefined
 export function mediaPathUrl(paths: string, path: unknown): string | undefined {
     const steps = mediaSteps(path);
     return steps === undefined ? undefined : `${paths.replace(/\/+$/, '')}/${steps.join('/')}`;
+}
+
+/** The route the page reads an asset's records from: `/assets/<owner>/<asset name>/<steps inside the asset>` */
+export const ASSETS_ROUTE = '/assets';
+
+/**
+ * The record of an asset at a state path under `$.runtime.assets` and the URL of its bytes: the document's `assets`
+ * entry whose (dotted) name is the longest the path's steps start with, the value at the steps after it, and
+ * `/assets/<owner>/<name>/<steps joined by '/'>` with the entry's `owner`. Undefined for any other path, a path no
+ * entry holds, or an entry that names no owner
+ */
+export function assetRecord(assets: unknown, recordPath: string): { url: string; record: unknown } | undefined {
+    const steps = assetMediaSteps(recordPath);
+    if (steps === undefined || !isRecord(assets)) return undefined;
+    for (let count = steps.length - 1; count > 0; count -= 1) {
+        const name = steps.slice(0, count).join('.');
+        const entry = Object.hasOwn(assets, name) ? assets[name] : undefined;
+        if (!isRecord(entry)) continue;
+        const owner = entry['owner'];
+        if (typeof owner !== 'string' || owner === '') return undefined;
+        let record: unknown = entry;
+        for (const step of steps.slice(count)) record = isRecord(record) && Object.hasOwn(record, step) ? record[step] : undefined;
+        const url = [ASSETS_ROUTE, owner, name, ...steps.slice(count)].map((part, index) => (index === 0 ? part : encodeURIComponent(part))).join('/');
+        return { url, record };
+    }
+    return undefined;
 }
 
 /** The code of a refused read for the HTTP status of the record's URL: 404 `not_found`, 401 and 403 `unauthorized`, anything else `internal` */
@@ -124,11 +152,11 @@ function failed(code: MediaWindowCode, message: string): MediaWindowOutcome {
 /**
  * Fetches the bytes of `pieces` of the record at the state path `recordPath` as one byte range of its `/paths` URL and
  * gives the writes of their text (`<record>.init` or `<record>.segments.<key>.bytes`). A server that answers the whole
- * record (`200`) is sliced the same way. `paths` is the view's instance on `/paths`
+ * record (`200`) is sliced the same way. `paths` is the view's instance on `/paths`; `url`, when given, is where the
+ * record is read instead (an asset's, `assetRecord`)
  */
-export async function fillPieces(paths: string, recordPath: string, pieces: readonly MediaPiece[], fetcher: FileFetch): Promise<MediaWindowOutcome> {
+export async function fillPieces(paths: string, recordPath: string, pieces: readonly MediaPiece[], fetcher: FileFetch, url = mediaPathUrl(paths, recordPath)): Promise<MediaWindowOutcome> {
     if (pieces.length === 0) return { ok: true, writes: [] };
-    const url = mediaPathUrl(paths, recordPath);
     if (url === undefined) return failed('not_found', 'No record is read at this path');
     const start = Math.min(...pieces.map((piece) => piece.offset));
     const end = Math.max(...pieces.map((piece) => piece.offset + piece.size));

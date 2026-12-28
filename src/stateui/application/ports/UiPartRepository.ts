@@ -103,6 +103,8 @@ export type UiPartRenameResult =
  * new bodies of the parts that name it (`rewrites`, which the rename use case computes, O2.5) all together or not at all
  */
 export interface UiPartRepository {
+    /** The workspace id of the owner whose parts these are: the `<owner>` of `/assets/<owner>/…` for its own model and texture assets */
+    readonly ownerId?: string;
     create<K extends PartKind>(input: CreateUiPartInput<K>): Promise<CreateUiPartResult<K>>;
     /** Creates several parts at once, all or none (a copy of an app and the parts it reaches, moved to an org) */
     createAll(inputs: readonly CreateUiPartInput<PartKind>[]): Promise<CreateUiPartsResult>;

@@ -10,7 +10,7 @@ import type { GrantKeys, HttpTenant, NetworkListener, PreviewBrowser, TenantAnsw
 import type { StateUiServices } from '../../stateui/index.js';
 import type { EdgeBackend, EdgeSearch } from './backend.js';
 import type { AccountStore, BudgetStore, ConnectionStore, EdgeStores, GrantStore, OrgDomainStore, OrgPolicyStore, OrgSamlStore, OrgSsoStore, OrgStore, OwnerKeyStore, SessionStore } from '../stores/index.js';
-import type { AppLogicLimits, InstanceNamespaceStore, PartKind, ServicesStorage } from '../../stateui/index.js';
+import type { AppLogicLimits, InstanceNamespaceStore, PartKind, PublicOwner, ServicesStorage } from '../../stateui/index.js';
 import { createAggregate, createLocalNode, installedSeedDirsOf, SEED_OWNERS } from '../../index.js';
 import type { LocalNode, WriteTokenPolicy } from '../../index.js';
 import type { Authority, EpochStorage } from '@punyts/state-sync/authority';
@@ -34,6 +34,8 @@ import { agentRoutes, bearerOf } from '../agent/agentRoutes.js';
 import type { SignInButton } from '../agent/agentRoutes.js';
 import { actingAgent } from '../agent/acting.js';
 import type { AgentWeb, ContextToggle, EdgeAgent, EdgeAgentFactory, TurnWeb } from '../agent/EdgeAgent.js';
+import type { EdgeMarket, EdgeMarketFactory } from '../market/EdgeMarket.js';
+import { edgeMarketLibrary, marketAssetUrl } from '../market/marketLibrary.js';
 import { APPS_PAGE, appsBoard } from '../apps/AppsBoard.js';
 import type { AppTile } from '../apps/AppsBoard.js';
 import { seedSettings, Settings, SETTINGS_DATASET, SETTINGS_MODEL, SETTINGS_RECORD } from '../settings/Settings.js';
@@ -109,6 +111,8 @@ import { createOrgApp, orgRoutes } from './orgRoutes.js';
 import { orgSettingsRoutes } from './orgSettingsRoutes.js';
 import { StateGrants } from '../grants/StateGrants.js';
 import { grantRoutes } from './grantRoutes.js';
+import { assetRoutes } from './assetRoutes.js';
+import type { AssetViewer } from './assetRoutes.js';
 import { mountRoutes } from './mountRoutes.js';
 import type { WorkspacesOptions } from '../workspaces/Workspaces.js';
 
@@ -238,6 +242,13 @@ export interface EdgeAgentOptions {
     readonly budgets?: Omit<BudgetLimits, 'canBuy'>;
 }
 
+export interface EdgeMarketOptions {
+    /** Makes the market (magnetic-market's `magneticMarket`); absent, the server has none and `/market` is not found */
+    readonly make?: EdgeMarketFactory;
+    /** The folder of the market's pages (a seed), installed in the system owner beside the product's seed */
+    readonly seed?: string;
+}
+
 export interface EdgeOptions {
     /** The stores, storage, search and component library the server runs on (magnetic's `pgEdgeBackend`) */
     readonly backend: EdgeBackend;
@@ -268,6 +279,11 @@ export interface EdgeOptions {
      * installed at every start whatever the starter. Magnetic's is `@punyts/magnetic`'s `seed`
      */
     readonly systemSeed: string;
+    /**
+     * Whether this edge installs the seed owners' seeds at start (default true). A host task (`statenet-server org`,
+     * `assets`) runs beside the live server, which holds the seed owners, so it leaves them alone
+     */
+    readonly installSeeds?: boolean;
     /** What a new user's workspace starts with: the component showcase (default) or nothing */
     readonly starter?: 'showcase' | 'none';
     /** The folder of the built runtime bundle; default the one in `@punyts/stateui-app` */
@@ -302,6 +318,8 @@ export interface EdgeOptions {
     /** Allows providers over plain HTTP, for a mock provider in tests. Loopback hosts only */
     readonly allowHttpProviders?: boolean;
     readonly agent?: EdgeAgentOptions;
+    /** The market (docs/design/magnetic-market.md) */
+    readonly market?: EdgeMarketOptions;
     /**
      * The server's secret key, which seals the secrets it keeps for others (an org's own sign-in client secret); at least
      * 16 characters. Without it, orgs cannot set up their own sign-in
@@ -780,6 +798,15 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const viewUrl = (appId: string): string => `${origin}/apps/${appId}`;
     /** The address a person opens for an app, which ui_preview gives: behind a proxy, the public origin */
     const personUrl = (appId: string): string => `${publicOrigin ?? origin}/apps/${appId}`;
+    /** The orgs that grant a workspace their library, as `LibraryReleases` reads them: by slug and number */
+    const grantingPublishers = async (workspaceId: string): Promise<PublicOwner[]> => {
+        const found: PublicOwner[] = [];
+        for (const orgId of await stores.library.publishersFor(workspaceId)) {
+            const org = await orgs.get(orgId);
+            if (org !== undefined) found.push({ id: org.workspaceId, address: org.slug, names: [org.slug, await owners.nameOf(org.workspaceId)] });
+        }
+        return found;
+    };
     const workspaces = new Workspaces(
         {
             open: async (workspaceId) => {
@@ -799,7 +826,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                 };
                 let made: StateUiServices | undefined;
                 // An org's apps lay the org's team defaults under every member's instance (docs/design/instance-layers-and-history.md)
-                const isOrg = (await orgs.byWorkspace(workspaceId)) !== undefined;
+                const org = await orgs.byWorkspace(workspaceId);
+                const isOrg = org !== undefined;
                 const services = createStateUiServices({
                     storage,
                     components: backend.components,
@@ -825,6 +853,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     // Datasets other owners shared with this workspace, read by its apps' `uses.external`
                     ...(sharedData !== undefined && { sharedData: sharedData.forReader(workspaceId) }),
                     ...(isOrg && { teamDefaults: true }),
+                    // The bytes the server gave the org, and the publishers that grant the workspace their library (docs/design/magnetic-market.md)
+                    ...(org !== undefined && { byteLimit: () => stores.library.bytes(org.id) }),
+                    libraryGrants: () => grantingPublishers(workspaceId),
                     // Who may write the workspace's datasets: each binding connects as its person (docs/design/statenet-requests.md, R3b)
                     ...(stateGrants !== undefined && {
                         datasetAccess: stateGrants.datasetAccessFor(workspaceId, (message, fields) => report.info(message, fields)),
@@ -905,10 +936,10 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     };
     // The seed owners hold their seeds (docs/design/statenet-seed.md): installed when they hold nothing, and at each
     // start what changed in a seed replaced (the owner is the seed's own, never a person's)
-    {
+    if (options.installSeeds !== false) {
         // the system seed's owner (owner 1, the product's pages) at every start, whatever the starter
         const seedWorkspaces: ReadonlyArray<readonly [string, string, readonly string[]]> = [
-            [SYSTEM_USER_ID, SEED_OWNERS.system, [options.systemSeed]],
+            [SYSTEM_USER_ID, SEED_OWNERS.system, [options.systemSeed, ...(options.market?.seed !== undefined ? [options.market.seed] : [])]],
             ...((options.starter ?? 'showcase') === 'showcase' ? SEED_WORKSPACES.map(([workspaceId, owner]) => [workspaceId, owner, installedSeedDirsOf(owner)] as const) : [])
         ];
         await exclusive('seed-owners', async () => {
@@ -1179,6 +1210,30 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     };
     const handleOrgRoute = orgRoutes(orgContext);
     const handleScim = scimRoutes({ access, workspaces, closeOrgViews, orgs, scim, directory: scimDirectory, origin: () => publicOrigin ?? origin });
+    /** The viewer of an asset's file: a signed-in person in their own workspace and their orgs', or the agent's browser in its workspace */
+    const assetViewer = async (request: IncomingMessage): Promise<AssetViewer | undefined> => {
+        const who = await signedIn(request);
+        if (who !== undefined) {
+            const user = who.user;
+            return { workspaces: [user.id, ...(await orgs.of(user.id)).map((org) => org.workspaceId)], manages: async () => (await managedWorkspaces(orgs, user)).map((workspace) => workspace.id) };
+        }
+        const workspaceId = agentSessions.workspaceOf(readCookie(request, AGENT_COOKIE));
+        return workspaceId === undefined || !fromThisMachine(request) ? undefined : { workspaces: [workspaceId] };
+    };
+    /** The market, when the server has one: its pages are system pages, its library the workspace's */
+    const market: EdgeMarket | undefined = options.market?.make?.({
+        library: edgeMarketLibrary({ workspaces, orgs }),
+        managed: (user) => managedWorkspaces(orgs, user),
+        signedIn,
+        lookOf,
+        sendSeedPage,
+        sendJson,
+        redirect: (response, location) => redirect(response, location),
+        readForm,
+        assetUrl: marketAssetUrl,
+        report: (message, fields) => options.report.info(message, fields as Record<string, string | number | boolean> | undefined)
+    });
+    const handleAssets = assetRoutes({ workspaces, orgs, library: stores.library, owners, viewer: assetViewer, sendJson, report: { info: (message, fields) => options.report.info(message, fields) } });
     const handleGrants = grantRoutes({ stores, grants: stateGrants, keys, owners, revoked: (revoked) => sharedData?.revoked(revoked), orgs, signedIn, readJson: (request) => readJsonBody(request, MAX_FORM_BYTES), readForm, sendJson, sendSeedPage, wantsJson, redirect: (response, location) => redirect(response, location), lookOf });
     const handleMounts = mountRoutes({ grants: stateGrants, directory: stores.directory, owners, members: (userId, orgId) => orgs.members(userId, orgId), revoked: (revoked) => sharedData?.revoked(revoked), readJson: (request) => readJsonBody(request, MAX_FORM_BYTES), sendJson });
     const handleOrgSettings = orgSettingsRoutes({ ...orgContext, readForm, sendSeedPage, wantsJson, redirect: (response, location) => redirect(response, location), models: () => agentModels });
@@ -1357,6 +1412,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         packOf: async (workspaceId, address) => {
             const releases = (await workspaces.get(workspaceId)).libraryReleases;
             if (releases === undefined) return undefined;
+            await releases.refresh();
             const target = parseLibraryTarget(address, releases.owners);
             if (typeof target === 'string' || !target.kinds.includes('bundles')) return undefined;
             const entry = await releases.named(['bundles'], target.name, target.owner);
@@ -1835,6 +1891,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const secureHere = secure || fromNetwork(request);
         const cookie = (token: string, maxAge: number): string => sessionCookie(token, { maxAge, secure: secureHere });
 
+        if (await handleAssets(request, response, method, path, url.searchParams)) return true;
         if (method === 'GET' && path === '/assets/logo.svg') {
             response.writeHead(200, { ...COMMON_HEADERS, 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=86400' });
             response.end(LOGO_SVG);
@@ -2254,6 +2311,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             sendJson(response, 200, { apps: search === undefined ? [] : await search.apps(who.user.id, query), semantic: search !== undefined });
             return true;
         }
+        if (market !== undefined && (path === '/market' || path.startsWith('/market/')) && (await market.handle(request, response, url))) return true;
         const link = /^\/s\/([A-Za-z0-9_-]{1,64})(\/remix)?$/.exec(path);
         if (link !== null && (method === 'GET' ? link[2] === undefined : method === 'POST' && link[2] !== undefined)) {
             await linkRoute(request, response, method, link[1] as string, link[2] !== undefined);

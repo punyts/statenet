@@ -131,6 +131,9 @@ export function partReferences<K extends PartKind>(kind: K, body: UiPartBodies[K
             refs.add('assets', name);
         }
         refs.add('models', body['model']);
+        // a model asset names the texture assets its GLB's images read (docs/design/magnetic-market.md)
+        const textures = body['textures'];
+        if (body['type'] === 'model' && isRecord(textures)) for (const name of Object.values(textures)) refs.add('assets', name);
     } else if (kind === 'bundles') {
         const parts = isRecord(body) ? body['parts'] : undefined;
         for (const [named, names] of Object.entries(isRecord(parts) ? parts : {})) {

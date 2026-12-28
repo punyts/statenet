@@ -2,6 +2,7 @@ import { MAX_APP_ICONS, type PartRef, type PartSource } from '@punyts/stateui-ap
 import type { PartKind } from '../domain/partName.js';
 import { nearestNames } from '../domain/nearestNames.js';
 import { partReferences } from '../domain/partReferences.js';
+import { partLinkOf } from '../domain/partLink.js';
 import type { UiPartRepository } from './ports/UiPartRepository.js';
 
 /** The key of `PartSource` that holds parts of each kind; apps, patterns and bundles are never in a source */
@@ -15,6 +16,9 @@ const SOURCE_KEYS: Partial<Record<PartKind, keyof PartSource>> = {
     components: 'components',
     assets: 'assets'
 };
+
+/** The asset types whose bytes the page reads from `/assets/<owner>/<name>/…` */
+const FILE_TYPES: readonly string[] = ['model', 'texture', 'source'];
 
 /** A link into where the runtime holds the assembled document's image and clip assets, by dotted name, anywhere in a text (an expression reads one inside its braces) */
 const ASSETS_PATH = /\$\.runtime\.assets\.([A-Za-z][\w.-]*)/g;
@@ -35,6 +39,8 @@ export async function loadPartSource(parts: UiPartRepository, start: readonly Pa
     // The names of each kind, listed once: a name the owner has no part of is known without reading it
     const names = new Map<PartKind, ReadonlySet<string>>();
     const queue = [...start];
+    // the owner whose bytes each model, texture and source asset is: the library owner a link follows, else this owner
+    const assetOwners: Record<string, string> = {};
     for (let ref = queue.shift(); ref !== undefined; ref = queue.shift()) {
         const key = SOURCE_KEYS[ref.kind];
         const id = `${ref.kind}/${ref.name}`;
@@ -54,12 +60,17 @@ export async function loadPartSource(parts: UiPartRepository, start: readonly Pa
             continue;
         }
         (source[key] ??= {})[ref.name] = part.body;
+        if (ref.kind === 'assets' && FILE_TYPES.includes((part.body as { type?: unknown }).type as string)) {
+            const owner = partLinkOf(part.storedLink)?.owner ?? parts.ownerId;
+            if (owner !== undefined) assetOwners[ref.name] = owner;
+        }
         queue.push(...partReferences(ref.kind, part.body));
     }
     if (body !== undefined) {
         const assets = await namedAssets(parts, [body, ...Object.values(source).flatMap((kind) => Object.values(kind))]);
         if (Object.keys(assets).length > 0) source['assets'] = { ...source['assets'], ...assets };
     }
+    if (Object.keys(assetOwners).length > 0) source['assetOwners'] = assetOwners;
     return source as PartSource;
 }
 

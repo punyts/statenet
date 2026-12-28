@@ -52,4 +52,18 @@ describe('loadPartSource', () => {
         expect(find.mock.calls.map(([kind, name]) => `${kind}/${name}`).sort()).toEqual(['components/banner', 'components/card', 'data/stock', 'models/product', 'themes/brand']);
         expect(list.mock.calls.map(([kind]) => kind).sort()).toEqual(['assets', 'components', 'data', 'models', 'themes']);
     });
+
+    it('should name the owner of each model and texture asset it loads, so the page reads their bytes', async () => {
+        // Arrange
+        const parts = new InMemoryUiPartRepository({ ownerId: '5b0e3c1e-8a0f-4f57-9d55-0b7a7a1c2f10' });
+        await parts.create({ kind: 'assets', name: 'wood', body: body<'assets'>({ type: 'texture', file: { type: 'image/png', codec: '', size: 1, segments: {} } }) });
+        await parts.create({ kind: 'assets', name: 'wagon', body: body<'assets'>({ type: 'model', textures: { base: 'wood' }, file: { type: 'model/gltf-binary', codec: '', size: 1, segments: {} } }) });
+
+        // Act
+        const source = await loadPartSource(parts, [{ kind: 'assets', name: 'wagon' }]);
+
+        // Assert
+        expect(Object.keys(source.assets ?? {}).sort()).toEqual(['wagon', 'wood']);
+        expect(source.assetOwners).toEqual({ wagon: '5b0e3c1e-8a0f-4f57-9d55-0b7a7a1c2f10', wood: '5b0e3c1e-8a0f-4f57-9d55-0b7a7a1c2f10' });
+    });
 });

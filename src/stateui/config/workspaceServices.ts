@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { createAuthorityUpstream, createMemoryOwnershipStore, createRelay } from '@punyts/state-sync/authority';
 import type { Access, Authority, EpochStorage, GrantContext, OwnerNode, RequestOptions, Upstream } from '@punyts/state-sync/authority';
 import type { TokenDevice } from '@punyts/state-sync';
-import { ByteTier } from '@punyts/state-sync/authority';
+import { ByteTier, MAX_OWNER_BYTES } from '@punyts/state-sync/authority';
 import type { ByteStore } from '@punyts/state-sync/authority';
 import { createFileByteStore, createFileEpochStorage, createLocalNode, createLocalOwnershipStore, SEED_OWNERS } from '../../index.js';
 import type { LocalNode, Seed, SeedInstall } from '../../index.js';
@@ -191,6 +191,16 @@ export interface WorkspaceServicesOptions {
      * (each owner's bytes stay its own); one over the storage's byte store by default. Its store must be the storage's
      */
     readonly bytes?: ByteTier;
+    /**
+     * The bytes the owner may keep when the server gave it more than `MAX_OWNER_BYTES` (an org's storage,
+     * docs/design/magnetic-market.md); read again at most once a minute. Undefined for the default
+     */
+    readonly byteLimit?: () => Promise<number | undefined>;
+    /**
+     * The publishers that grant the owner their library, read beside the public owners (docs/design/magnetic-market.md,
+     * "Library grants and the org's storage"); read again at most once a minute
+     */
+    readonly libraryGrants?: () => Promise<readonly PublicOwner[]>;
     /** The packs the owner bought or leases (docs/design/packs.md); without it only free packs are taken */
     readonly packLicences?: PackLicences;
     /** The server procedures Full-mode logic `call`s by name, beside the demo seed's (`DEMO_PROCEDURES`); other names wait for the agent */
@@ -265,7 +275,12 @@ export interface WorkspaceServices {
     /** The public owners' releases (the library, the theme org), read by every owner but those two */
     readonly libraryReleases?: LibraryReleases;
     /** The owner's byte values: the tier its authorities keep them in, the media edge that reads and uploads by record path, and the collection */
-    readonly bytes: { readonly tier: ByteTier; readonly owner: string };
+    readonly bytes: {
+        readonly tier: ByteTier;
+        readonly owner: string;
+        /** Reads the owner's limit again when it is older than a minute: a hold that should see a new limit awaits it */
+        readonly refreshLimit: () => Promise<void>;
+    };
     readonly mediaEdge: MediaEdge;
     readonly byteCollection: ByteCollection;
     /**
@@ -327,11 +342,14 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
      * against its model by its authority (docs/design/statenet-requests.md, R3a, R3b)
      */
     // the node's byte tier, shared by every owner of the process when the host gives one: the owner's authorities keep their byte values in it
-    const bytes = { tier: options.bytes ?? new ByteTier(storage.bytes.store), owner: owners.of(ownerId) };
+    const bytesOwner = owners.of(ownerId);
+    const refreshLimit = byteLimitOf(options.byteLimit);
+    const tier = options.bytes ?? new ByteTier(storage.bytes.store, { limitOf: (owner) => (owner === bytesOwner ? refreshLimit.current() : MAX_OWNER_BYTES) });
+    const bytes = { tier, owner: bytesOwner, refreshLimit: refreshLimit.refresh };
     const partNamespaces = new PartNamespaces(storage.namespaces, ownerId, owners, now, storage.releases, bytes);
     // every owner but the public ones reads the library's and the theme org's releases: links resolve to them, and
     // ui_version takes them
-    const libraryReleases = PUBLIC_OWNER_IDS.includes(ownerId) ? undefined : new LibraryReleases(storage.releases, publicOwners(owners));
+    const libraryReleases = PUBLIC_OWNER_IDS.includes(ownerId) ? undefined : new LibraryReleases(storage.releases, publicOwners(owners), options.libraryGrants);
     const models = new DatasetModels({ findByName: (kind, name) => (partStore as StatenetPartRepository).findByName(kind, name) });
     const access = options.datasetAccess;
     const datasetNamespaces = new DatasetNamespaces(storage.namespaces, ownerId, {
@@ -547,6 +565,38 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
                 }
             }
         })
+    };
+}
+
+/**
+ * An owner's byte limit as the tier asks it, synchronously: the last read, or `MAX_OWNER_BYTES`. Each ask past a minute
+ * reads it again in the background; `refresh` waits for that read
+ */
+function byteLimitOf(read: (() => Promise<number | undefined>) | undefined): { readonly current: () => number; readonly refresh: () => Promise<void> } {
+    let limit: number | undefined;
+    let at: number | undefined;
+    let reading: Promise<void> | undefined;
+    const refresh = async (): Promise<void> => {
+        if (read === undefined || (at !== undefined && at > Date.now() - 60_000)) return;
+        reading ??= read().then(
+            (value) => {
+                limit = value;
+                at = Date.now();
+                reading = undefined;
+            },
+            (error: unknown) => {
+                reading = undefined;
+                throw error;
+            }
+        );
+        await reading;
+    };
+    return {
+        current: () => {
+            refresh().catch(() => undefined);
+            return limit ?? MAX_OWNER_BYTES;
+        },
+        refresh
     };
 }
 

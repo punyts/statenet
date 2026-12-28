@@ -1,6 +1,6 @@
 import type { LookupDeclaration } from '../../lookups.js';
 
-/** The lookups of orgs' records: an org by slug, member, domain, invite or group, and its sign-in settings' tokens and replay caches */
+/** The lookups of orgs' records: an org by slug, member, domain, invite or group, the orgs that grant a workspace their library, and its sign-in settings' tokens and replay caches */
 export const ORGS_LOOKUPS: readonly LookupDeclaration[] = [
     { name: 'org-slug', at: ['org'], key: 'slug', unique: true },
     { name: 'org-member', at: ['members', '*'], key: '@', carry: ['role'] },
@@ -12,5 +12,6 @@ export const ORGS_LOOKUPS: readonly LookupDeclaration[] = [
     { name: 'scim-token', at: ['scim'], key: 'tokenHash', unique: true },
     { name: 'scim-email', at: ['scimUsers', '*'], key: 'email', fold: true, when: 'unlinked' },
     { name: 'saml-request', at: ['samlRequests', '*'], key: '@', expires: 'expiresAt', unique: true },
+    { name: 'library-grant', at: ['libraryGrants', '*'], key: 'reader' },
     { name: 'saml-assertion', at: ['samlAssertions', '*'], key: '@', expires: 'expiresAt', unique: true },
 ];

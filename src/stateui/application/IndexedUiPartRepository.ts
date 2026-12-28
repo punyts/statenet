@@ -34,6 +34,10 @@ export class IndexedUiPartRepository implements UiPartRepository {
         private readonly indexed: UiPartRepository = inner
     ) {}
 
+    get ownerId(): string | undefined {
+        return this.inner.ownerId;
+    }
+
     /** The usage index, built from the stored parts at the first call */
     usage(): Promise<UsageIndex> {
         this.building ??= UsageIndex.build(this.indexed).catch((error: unknown) => {

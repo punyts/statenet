@@ -13,6 +13,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export interface InMemoryUiPartRepositoryOptions {
     readonly newId?: () => string;
     readonly now?: () => Date;
+    /** The owner's workspace id, as a stored owner's repository has it */
+    readonly ownerId?: string;
 }
 
 /**
@@ -26,10 +28,12 @@ export class InMemoryUiPartRepository implements UiPartRepository {
     private readonly releases = new Map<string, unknown>();
     private readonly newId: () => string;
     private readonly now: () => Date;
+    readonly ownerId: string | undefined;
 
     constructor(options: InMemoryUiPartRepositoryOptions = {}) {
         this.newId = options.newId ?? randomUUID;
         this.now = options.now ?? (() => new Date());
+        this.ownerId = options.ownerId;
     }
 
     async create<K extends PartKind>(input: CreateUiPartInput<K>): Promise<CreateUiPartResult<K>> {

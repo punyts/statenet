@@ -127,7 +127,7 @@ export class StatenetPartRepository implements UiPartRepository {
     constructor(
         private readonly node: PartNode,
         private readonly namespaces: PartNamespaces,
-        private readonly ownerId: string,
+        readonly ownerId: string,
         private readonly options: StatenetPartRepositoryOptions
     ) {
         this.owners = options.owners ?? OWNER_IDS;

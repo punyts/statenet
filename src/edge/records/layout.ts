@@ -28,6 +28,8 @@ import { SYSTEM_USER_ID } from '../inspector/constants.js';
  * - `invites.<inviteId>`: `InviteRecord` (`open` while neither accepted, declined nor expired)
  * - `domains.<textKey(domain)>`: `{ domain, txtToken, createdAt, verifiedAt? }`
  * - `policy`: the org's policy object, with `updatedAt`, `updatedBy?`
+ * - `libraryGrants.<reader workspace id>`: `{ publisher, reader, grantedAt, grantedBy? }`, a workspace that reads the org's library
+ * - `storage`: `{ bytes, updatedAt }`, the bytes the org's byte tier may keep when the server gave it more than the default
  * - `sso`, `saml`, `scim`: one record each; `samlRequests.<id>`; `scimUsers.<uuid>`: `ScimUserRecord`
  * - `audit.<eventKey()>`: `AuditRecord`, appended only
  *
