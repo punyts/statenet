@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **The logic guide names where a row's events land.** A node in a row template raises at its row's runtime path, `$.raised.runtime.nodes.<repeating node>.slots.<position>.…`, so a trigger takes `*` for the row; the value is `true`, so a rule reads the row from the selection. Before this, a rule on the template's own path never fired and nothing said why. Text only; covered by the guide tests.
+
 - **The library's chat view is rebuilt.** Its records description names `own` (stateui-mcp `library:build`). Covered by the library seed check.
 
 - **The presentations that draw bubbles are rebuilt.** material, cupertino, playful and roomy and their card looks set `message.appearance: bubbles`; tide takes white on its accent. Covered by ThemeOrgPresets.test.ts.
