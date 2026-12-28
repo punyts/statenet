@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **`createS3ByteObjects`, byte contents in an S3 bucket.** A `ByteObjects` over `@aws-sdk/client-s3`: multipart
+  writes in 8 MiB parts, ranged reads, copy, delete and paged listing, under an optional prefix; exported from
+  `./edge`. Test: `src/media/S3ByteObjects.test.ts`.
 
 - **The logic guide names where a row's events land.** A node in a row template raises at its row's runtime path, `$.raised.runtime.nodes.<repeating node>.slots.<position>.…`, so a trigger takes `*` for the row; the value is `true`, so a rule reads the row from the selection. Before this, a rule on the template's own path never fired and nothing said why. Text only; covered by the guide tests.
 

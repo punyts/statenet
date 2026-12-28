@@ -14,6 +14,8 @@ export { appPageOf } from './http/appPage.js';
 export * from './http/localTls.js';
 export * from './http/reporting.js';
 export * from './mail/Mailer.js';
+export { createS3ByteObjects } from '../media/S3ByteObjects.js';
+export type { S3ByteObjectsOptions } from '../media/S3ByteObjects.js';
 export * from './scim/filter.js';
 export * from './scim/patch.js';
 export * from './scim/schemas.js';
