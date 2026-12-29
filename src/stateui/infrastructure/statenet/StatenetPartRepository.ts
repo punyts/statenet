@@ -18,6 +18,8 @@ import type {
     UiPartRewrite,
     UiPartRewritten,
     UiPartSummary,
+    UiPartWriteAllResult,
+    UiPartWriteInput,
     UiPartWriteResult
 } from '../../application/ports/UiPartRepository.js';
 import { isJsonObject } from '../../domain/JsonValue.js';
@@ -262,6 +264,69 @@ export class StatenetPartRepository implements UiPartRepository {
         await this.saved(authority, revision);
         report(STORAGE_CATEGORY, 'Part written', { kind, id: header.id, revision });
         return { kind: 'written', revision };
+    }
+
+    async writeAll(inputs: readonly UiPartWriteInput[]): Promise<UiPartWriteAllResult> {
+        const addresses = new Set<string>();
+        for (const input of inputs) {
+            const problem = partInputProblem(input.kind, input.name, input.body) ?? keyProblem(input.body);
+            if (problem !== undefined) return { kind: 'invalid', reason: problem };
+            const address = this.address(input.kind, input.name);
+            if (addresses.has(address)) return { kind: 'duplicate-name', part: { kind: input.kind, name: input.name } };
+            addresses.add(address);
+        }
+        if (inputs.length === 0) return { kind: 'written', revisions: [] };
+        // one part is one change, whose refusal keeps its reason (a quota); a batch refused loses it
+        if (inputs.length === 1) return this.writeOne(inputs[0] as UiPartWriteInput);
+        const now = this.options.now();
+        const steps: BatchStep[] = [];
+        for (const input of inputs) {
+            const part = { kind: input.kind, name: input.name };
+            const address = this.address(input.kind, input.name);
+            const authority = await this.node.authority(address);
+            const found = partHeaderOf(authority.state());
+            if (input.expectedRevision === undefined) {
+                if (found !== undefined) return { kind: 'duplicate-name', part };
+                const others = inputs.filter((other) => other !== input && other.expectedRevision === undefined && PART_KEYS[other.kind] === PART_KEYS[input.kind]).map((other) => other.name);
+                const nested = await this.nestingProblem(input.kind, input.name, others);
+                if (nested !== undefined) return { kind: 'invalid', reason: nested };
+            } else {
+                if (found === undefined || found.kind !== input.kind) return { kind: 'not-found', part };
+                if (authority.revision() !== input.expectedRevision) return { kind: 'conflict', part, currentRevision: authority.revision() };
+            }
+            const header: PartHeader = found ?? { id: this.options.newId(), kind: input.kind, createdAt: now.toISOString() };
+            steps.push({ address, read: authority.revision(), empty: input.expectedRevision === undefined, state: partState(header, input.body) });
+        }
+        const { forget, problem: invalid } = await this.prepareModels(inputs);
+        if (invalid !== undefined) {
+            forget();
+            return { kind: 'invalid', reason: invalid };
+        }
+        const moved = await this.batch(steps).catch((error: unknown) => {
+            forget();
+            throw error;
+        });
+        if (moved !== undefined) {
+            forget();
+            const input = inputs[steps.findIndex((step) => step.address === moved.address)] as UiPartWriteInput;
+            const part = { kind: input.kind, name: input.name };
+            return input.expectedRevision === undefined ? { kind: 'duplicate-name', part } : { kind: 'conflict', part, currentRevision: moved.revision };
+        }
+        const revisions: number[] = [];
+        for (const step of steps) revisions.push((await this.node.authority(step.address)).revision());
+        report(STORAGE_CATEGORY, 'Parts written together', { count: steps.length });
+        return { kind: 'written', revisions };
+    }
+
+    private async writeOne(input: UiPartWriteInput): Promise<UiPartWriteAllResult> {
+        const part = { kind: input.kind, name: input.name };
+        if (input.expectedRevision === undefined) {
+            const created = await this.create({ kind: input.kind, name: input.name, body: input.body });
+            return created.kind === 'created' ? { kind: 'written', revisions: [created.part.revision] } : created.kind === 'invalid' ? created : { kind: 'duplicate-name', part };
+        }
+        const written = await this.write(input.kind, input.name, input.body, input.expectedRevision);
+        if (written.kind === 'written') return { kind: 'written', revisions: [written.revision] };
+        return written.kind === 'invalid' ? written : written.kind === 'conflict' ? { kind: 'conflict', part, currentRevision: written.currentRevision } : { kind: 'not-found', part };
     }
 
     /**

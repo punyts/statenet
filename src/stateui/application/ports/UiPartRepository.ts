@@ -64,6 +64,24 @@ export type UiPartWriteResult =
     | { readonly kind: 'not-found' }
     | UiPartInvalid;
 
+/** One of several writes made together (`writeAll`): with `expectedRevision` the revision read, without it a part made */
+export interface UiPartWriteInput<K extends PartKind = PartKind> {
+    readonly kind: K;
+    readonly name: string;
+    readonly body: UiPartBodies[K];
+    readonly expectedRevision?: number;
+}
+
+/**
+ * The outcome of several writes made together: all of them, with each part's revision in the order given, or none. The
+ * other kinds name the first part that stopped them
+ */
+export type UiPartWriteAllResult =
+    | { readonly kind: 'written'; readonly revisions: readonly number[] }
+    | { readonly kind: 'conflict'; readonly part: { readonly kind: PartKind; readonly name: string }; readonly currentRevision: number }
+    | { readonly kind: 'duplicate-name' | 'not-found'; readonly part: { readonly kind: PartKind; readonly name: string } }
+    | UiPartInvalid;
+
 export type UiPartDeleteResult =
     | { readonly kind: 'deleted' }
     | { readonly kind: 'conflict'; readonly currentRevision: number }
@@ -118,6 +136,11 @@ export interface UiPartRepository {
     /** The parts of a kind by name, in name order */
     list(kind: PartKind): Promise<readonly UiPartSummary[]>;
     write<K extends PartKind>(kind: K, name: string, body: UiPartBodies[K], expectedRevision: number): Promise<UiPartWriteResult>;
+    /**
+     * Writes several parts at once, all or none, each made or replaced from the revision read: a part store saves them
+     * together, which writing them one by one does not (an asset pack is loaded this way)
+     */
+    writeAll(inputs: readonly UiPartWriteInput[]): Promise<UiPartWriteAllResult>;
     delete(kind: PartKind, name: string, expectedRevision: number): Promise<UiPartDeleteResult>;
     rename(kind: PartKind, from: string, to: string, rewrites?: readonly UiPartRewrite[]): Promise<UiPartRenameResult>;
 }

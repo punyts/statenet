@@ -4,7 +4,7 @@ import { PART_ID_PROBLEM, PART_ID_TAKEN } from '../application/ports/UiPartRepos
 import { isJsonObject } from '../domain/JsonValue.js';
 import { isRevisionCurrent } from '../domain/revision.js';
 import { releasedBodyOf } from '../domain/releasedBody.js';
-import type { CreateUiPartInput, CreateUiPartResult, CreateUiPartsResult, UiPartDeleteResult, UiPartRenameResult, UiPartRepository, UiPartRewrite, UiPartSummary, UiPartWriteResult } from '../application/ports/UiPartRepository.js';
+import type { CreateUiPartInput, CreateUiPartResult, CreateUiPartsResult, UiPartDeleteResult, UiPartRenameResult, UiPartRepository, UiPartRewrite, UiPartSummary, UiPartWriteAllResult, UiPartWriteInput, UiPartWriteResult } from '../application/ports/UiPartRepository.js';
 import type { PartKind } from '../domain/partName.js';
 import type { UiPart, UiPartBodies } from '../domain/UiPart.js';
 
@@ -98,6 +98,34 @@ export class InMemoryUiPartRepository implements UiPartRepository {
         const written = reviseUiPart(part, structuredClone(body), this.now());
         this.keep(written as UiPart);
         return { kind: 'written', revision: written.revision };
+    }
+
+    async writeAll(inputs: readonly UiPartWriteInput[]): Promise<UiPartWriteAllResult> {
+        const names = new Set<string>();
+        for (const input of inputs) {
+            const part = { kind: input.kind, name: input.name };
+            const problem = partInputProblem(input.kind, input.name, input.body);
+            if (problem !== undefined) return { kind: 'invalid', reason: problem };
+            if (names.has(`${input.kind}/${input.name}`)) return { kind: 'duplicate-name', part };
+            names.add(`${input.kind}/${input.name}`);
+            const found = this.byName(input.kind, input.name);
+            if (input.expectedRevision === undefined && found !== undefined) return { kind: 'duplicate-name', part };
+            if (input.expectedRevision !== undefined && found === undefined) return { kind: 'not-found', part };
+            if (input.expectedRevision !== undefined && found !== undefined && !isRevisionCurrent(found.revision, input.expectedRevision)) return { kind: 'conflict', part, currentRevision: found.revision };
+        }
+        const revisions: number[] = [];
+        for (const input of inputs) {
+            if (input.expectedRevision === undefined) {
+                const created = await this.create({ kind: input.kind, name: input.name, body: input.body });
+                if (created.kind !== 'created') return created.kind === 'invalid' ? created : { kind: 'duplicate-name', part: { kind: input.kind, name: input.name } };
+                revisions.push(created.part.revision);
+            } else {
+                const written = await this.write(input.kind, input.name, input.body, input.expectedRevision);
+                if (written.kind !== 'written') return written.kind === 'invalid' ? written : written.kind === 'conflict' ? { ...written, part: { kind: input.kind, name: input.name } } : { kind: 'not-found', part: { kind: input.kind, name: input.name } };
+                revisions.push(written.revision);
+            }
+        }
+        return { kind: 'written', revisions };
     }
 
     async delete(kind: PartKind, name: string, expectedRevision: number): Promise<UiPartDeleteResult> {

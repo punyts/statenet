@@ -3,6 +3,7 @@ import { BYTE_VALUE_MIN, encodeBase64Url } from '@punyts/state-sync';
 import { hashBytes } from '@punyts/state-sync/authority';
 import { detectMedia, MAX_MEDIA_BYTES, readPictureSize, segmentKey, splitOrder, VERSION_KEY } from '@punyts/stateui-app/core';
 import type { MediaParts } from '@punyts/stateui-app/core';
+import { PartsUnavailableError } from '../../stateui/application/ports/UiPartRepository.js';
 import type { StateUiServices } from '../../stateui/index.js';
 
 /** The asset types a file is uploaded to: a GLB model, a PNG or JPEG texture, or an original file kept as sent */
@@ -42,46 +43,131 @@ export function unknownHeaderFields(header: Record<string, unknown>): string[] {
  * `quota`
  */
 export async function writeFileAsset(services: StateUiServices, name: string, type: FileAssetType, bytes: Uint8Array, header: FileAssetHeader): Promise<FileAssetAnswer> {
-    if (bytes.byteLength > MAX_MEDIA_BYTES) return { kind: 'too-large' };
-    if (bytes.byteLength === 0) return { kind: 'unsupported-type' };
-    const detected = detectMedia(bytes)?.type;
-    let parts: MediaParts;
-    if (type === 'model') {
-        if (detected !== GLB_TYPE) return { kind: 'unsupported-type' };
-        parts = splitOrder(bytes, GLB_TYPE);
-    } else if (type === 'texture') {
-        const size = readPictureSize(bytes);
-        if (detected === undefined || !TEXTURE_TYPES.includes(detected) || size === undefined) return { kind: 'unsupported-type' };
-        parts = { ...splitOrder(bytes, detected), width: size.width, height: size.height };
-    } else parts = splitOrder(bytes, detected ?? OCTET_STREAM);
-    // the record as it is stored: a segment past the byte threshold by its reference, a smaller one as its text
-    const stored = recordOf(parts, bytes.byteLength, (segment) => (segment.byteLength > BYTE_VALUE_MIN ? { '@bytes': hashBytes(segment), size: segment.byteLength } : encodeBase64Url(segment)));
-    const current = await services.parts.findByName('assets', name);
-    if (current !== undefined && sameAsset(current.body, { type, ...definedFields(header), file: stored })) return { kind: 'unchanged', asset: { type, ...definedFields(header), file: stored } };
+    return (await writeFileAssets(services, [{ name, type, bytes, header }]))[0] as FileAssetAnswer;
+}
+
+/** One file to write as an asset */
+export interface AssetFile {
+    readonly name: string;
+    readonly type: FileAssetType;
+    readonly bytes: Uint8Array;
+    readonly header: FileAssetHeader;
+}
+
+/** A file checked and split, with the asset as it is stored */
+interface SplitFile {
+    readonly index: number;
+    readonly file: AssetFile;
+    readonly parts: MediaParts;
+    readonly asset: Record<string, unknown>;
+}
+
+/**
+ * Writes several files as assets, each as `writeFileAsset` writes one, answering each in the order given. The files that
+ * changed are written together, as many to one write (`WriteAssets`, one save of the parts) as fit in
+ * `INLINE_FILE_BYTES` of text; a larger file is written alone, in steps. A write that fails answers for all its files
+ */
+export async function writeFileAssets(services: StateUiServices, files: readonly AssetFile[]): Promise<FileAssetAnswer[]> {
+    const answers: FileAssetAnswer[] = [];
+    const changed: SplitFile[] = [];
+    for (const [index, file] of files.entries()) {
+        const checked = splitFile(file);
+        if ('refused' in checked) {
+            answers.push(checked.refused);
+            continue;
+        }
+        const split = checked.parts;
+        const asset = { type: file.type, ...definedFields(file.header), file: recordOf(split, file.bytes.byteLength, ref) };
+        const current = await services.parts.findByName('assets', file.name);
+        answers.push({ kind: current !== undefined && sameAsset(current.body, asset) ? 'unchanged' : 'written', asset });
+        if (answers[index]?.kind === 'written') changed.push({ index, file, parts: split, asset });
+    }
+    if (changed.length === 0) return answers;
     await services.bytes.refreshLimit();
-    // the file's text goes in writes of at most INLINE_FILE_BYTES of new segments each, so every write stays well under
-    // a sync message's 16 MiB: each step is the record of the file so far, naming the segments earlier steps wrote by
-    // reference (the authority lets a write name bytes its namespace already refers to); the last step is the whole file
-    const ref = (segment: Uint8Array): unknown => (segment.byteLength > BYTE_VALUE_MIN ? { '@bytes': hashBytes(segment), size: segment.byteLength } : encodeBase64Url(segment));
-    let written: Awaited<ReturnType<typeof services.useCases.writeAssets.execute>> | undefined;
+    const fail = (group: readonly SplitFile[], answer: FileAssetAnswer): void => {
+        for (const { index } of group) answers[index] = answer;
+    };
+    let group: SplitFile[] = [];
+    let sum = 0;
+    const flush = async (): Promise<void> => {
+        if (group.length === 0) return;
+        const pending = group;
+        group = [];
+        sum = 0;
+        const write = (files: readonly SplitFile[]) => services.useCases.writeAssets.execute({ operations: files.map(({ file, parts }) => ({ op: 'set' as const, name: file.name, asset: { type: file.type, ...definedFields(file.header), file: recordOf(parts, file.bytes.byteLength, encodeBase64Url) } as never })) });
+        const written = await write(pending).catch((error: unknown) => {
+            // a batch the authority refused (a quota) says not why: each file alone does
+            if (pending.length > 1 && error instanceof PartsUnavailableError) return undefined;
+            throw error;
+        });
+        if (written === undefined || (written.kind !== 'written' && pending.length > 1)) {
+            for (const each of pending) {
+                const alone = await write([each]);
+                if (alone.kind !== 'written') fail([each], failure(alone));
+            }
+        } else if (written.kind !== 'written') fail(pending, failure(written));
+    };
+    for (const each of changed) {
+        if (each.file.bytes.byteLength > INLINE_FILE_BYTES) {
+            const answer = await writeInSteps(services, each);
+            if (answer !== undefined) answers[each.index] = answer;
+            continue;
+        }
+        if (sum + each.file.bytes.byteLength > INLINE_FILE_BYTES || group.length >= MAX_FILES_PER_WRITE) await flush();
+        group.push(each);
+        sum += each.file.bytes.byteLength;
+    }
+    await flush();
+    return answers;
+}
+
+/** The most files one write takes: a write of assets takes at most 50 operations */
+const MAX_FILES_PER_WRITE = 50;
+
+/** A segment past the byte threshold by its reference, a smaller one as its text */
+const ref = (segment: Uint8Array): unknown => (segment.byteLength > BYTE_VALUE_MIN ? { '@bytes': hashBytes(segment), size: segment.byteLength } : encodeBase64Url(segment));
+
+/** A file checked by its magic number and split into its order segments, or why it is refused */
+function splitFile(file: AssetFile): { readonly parts: MediaParts } | { readonly refused: FileAssetAnswer } {
+    const { bytes, type } = file;
+    if (bytes.byteLength > MAX_MEDIA_BYTES) return { refused: { kind: 'too-large' } };
+    if (bytes.byteLength === 0) return { refused: { kind: 'unsupported-type' } };
+    const detected = detectMedia(bytes)?.type;
+    if (type === 'model') return detected === GLB_TYPE ? { parts: splitOrder(bytes, GLB_TYPE) } : { refused: { kind: 'unsupported-type' } };
+    if (type === 'texture') {
+        const size = readPictureSize(bytes);
+        if (detected === undefined || !TEXTURE_TYPES.includes(detected) || size === undefined) return { refused: { kind: 'unsupported-type' } };
+        return { parts: { ...splitOrder(bytes, detected), width: size.width, height: size.height } };
+    }
+    return { parts: splitOrder(bytes, detected ?? OCTET_STREAM) };
+}
+
+/**
+ * Writes a large file's text in writes of at most INLINE_FILE_BYTES of new segments each, so every write stays well
+ * under a sync message's 16 MiB: each step is the record of the file so far, naming the segments earlier steps wrote by
+ * reference (the authority lets a write name bytes its namespace already refers to); the last step is the whole file.
+ * Undefined when every step landed
+ */
+async function writeInSteps(services: StateUiServices, split: SplitFile): Promise<FileAssetAnswer | undefined> {
+    const { file, parts } = split;
     for (let from = 0, done = 0; from < parts.segments.length; from = done) {
         let sum = 0;
         for (done = from; done < parts.segments.length && (done === from || sum + (parts.segments[done]?.bytes.byteLength ?? 0) <= INLINE_FILE_BYTES); done++) sum += parts.segments[done]?.bytes.byteLength ?? 0;
         const last = parts.segments[done - 1];
-        const size = done === parts.segments.length ? bytes.byteLength : (last?.at ?? 0) + (last?.bytes.byteLength ?? 0);
+        const size = done === parts.segments.length ? file.bytes.byteLength : (last?.at ?? 0) + (last?.bytes.byteLength ?? 0);
         const step: MediaParts = { ...parts, segments: parts.segments.slice(0, done) };
         const earlier = new Set(parts.segments.slice(0, from).map((segment) => segment.bytes));
-        const file = recordOf(step, size, (segment) => (earlier.has(segment) ? ref(segment) : encodeBase64Url(segment)));
-        const asset: Record<string, unknown> = { type, ...definedFields(header), file };
-        written = await services.useCases.writeAssets.execute({ operations: [{ op: 'set', name, asset: asset as never }] });
-        if (written.kind !== 'written') break;
+        const record = recordOf(step, size, (segment) => (earlier.has(segment) ? ref(segment) : encodeBase64Url(segment)));
+        const written = await services.useCases.writeAssets.execute({ operations: [{ op: 'set', name: file.name, asset: { type: file.type, ...definedFields(file.header), file: record } as never }] });
+        if (written.kind !== 'written') return failure(written);
     }
-    if (written === undefined) return { kind: 'unsupported-type' };
-    if (written.kind === 'written') return { kind: 'written', asset: { type, ...definedFields(header), file: stored } };
+    return undefined;
+}
+
+/** The answer for a write of assets that failed: the authority refuses bytes past the owner's limit */
+function failure(written: Exclude<Awaited<ReturnType<StateUiServices['useCases']['writeAssets']['execute']>>, { kind: 'written' }>): FileAssetAnswer {
     const message = written.kind === 'invalid' ? written.errors.map((error) => error.message).join('; ') : written.error.message;
-    // the authority refuses bytes past the owner's limit
-    if (message.includes('quota')) return { kind: 'quota' };
-    return { kind: 'invalid', message };
+    return message.includes('quota') ? { kind: 'quota' } : { kind: 'invalid', message };
 }
 
 /** Stores the bytes the workspace's tier holds in memory, and tells the collection to sweep what nothing references */

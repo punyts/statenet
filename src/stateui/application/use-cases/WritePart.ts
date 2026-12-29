@@ -62,6 +62,17 @@ export type WritePartResult =
     | { readonly kind: 'not-found' }
     | { readonly kind: 'duplicate-name' };
 
+/** The outcome of several writes made together (`executeAll`): every part written, or none, and the first that stopped them */
+export type WritePartsResult =
+    | { readonly kind: 'written'; readonly results: readonly Extract<WritePartResult, { kind: 'written' }>[] }
+    | { readonly kind: 'refused'; readonly index: number; readonly result: Exclude<WritePartResult, { kind: 'written' }> };
+
+/** A part checked and ready to store, with its own non-blocking warnings */
+interface CheckedPart {
+    readonly input: WritePartInput<PartKind>;
+    readonly errors: readonly UiBuildError[];
+}
+
 /** The app a part is assembled for, as `loadPartSource` scopes components: an app itself, a component's own app (none for an owner's), none for a pattern */
 function scopeOf(kind: PartKind, name: string, body: unknown): string | null | undefined {
     if (kind === 'apps') return name;
@@ -91,6 +102,43 @@ export class WritePart {
     ) {}
 
     async execute<K extends PartKind>(given: WritePartInput<K>): Promise<WritePartResult> {
+        const checked = await this.check(given);
+        if (!('input' in checked)) return checked;
+        const written = await this.store(checked.input);
+        if (written.kind !== 'written') {
+            this.report.info('Part write', { kind: given.kind, name: given.name, outcome: written.kind });
+            return written;
+        }
+        return this.after(checked, written.revision);
+    }
+
+    /**
+     * Writes several parts together, all or none: each is checked as `execute` checks it, against the parts as stored
+     * before any of them (so none may need another of the same call), then they are stored in one step
+     * (`UiPartRepository.writeAll`), and the warnings of each are worked out as `execute` does
+     */
+    async executeAll(given: readonly WritePartInput<PartKind>[]): Promise<WritePartsResult> {
+        const checked: CheckedPart[] = [];
+        for (const [index, each] of given.entries()) {
+            const part = await this.check(each);
+            if (!('input' in part)) return { kind: 'refused', index, result: part as Exclude<WritePartResult, { kind: 'written' }> };
+            checked.push(part);
+        }
+        const stored = await this.parts.writeAll(checked.map(({ input }) => ({ kind: input.kind, name: input.name, body: input.body, ...(input.expectedRevision !== undefined && { expectedRevision: input.expectedRevision }) })));
+        if (stored.kind !== 'written') {
+            const index = stored.kind === 'invalid' ? 0 : Math.max(0, given.findIndex((each) => each.kind === stored.part.kind && each.name === stored.part.name));
+            const result: Exclude<WritePartResult, { kind: 'written' }> =
+                stored.kind === 'invalid' ? { kind: 'invalid', errors: [partWriteError(stored.reason)] } : stored.kind === 'conflict' ? { kind: 'conflict', currentRevision: stored.currentRevision } : { kind: stored.kind };
+            this.report.info('Parts write', { count: given.length, outcome: stored.kind });
+            return { kind: 'refused', index, result };
+        }
+        const results: Extract<WritePartResult, { kind: 'written' }>[] = [];
+        for (const [index, part] of checked.entries()) results.push(await this.after(part, stored.revisions[index] as number));
+        return { kind: 'written', results };
+    }
+
+    /** The input as it is stored, with its own warnings, or why it is refused */
+    private async check<K extends PartKind>(given: WritePartInput<K>): Promise<CheckedPart | Exclude<WritePartResult, { kind: 'written' }>> {
         // a linked part is the library's release: only taking it again (a copy) replaces it
         if (given.expectedRevision !== undefined && (await this.parts.findByName(given.kind, given.name))?.link !== undefined) {
             this.report.info('Part write', { kind: given.kind, name: given.name, outcome: 'linked' });
@@ -118,13 +166,14 @@ export class WritePart {
             this.report.info('Part write', { kind, name, outcome: 'invalid', errorCount: errors.filter(isBlockingError).length });
             return { kind: 'invalid', errors };
         }
+        return { input: input as WritePartInput<PartKind>, errors };
+    }
 
-        const written = await this.store(input);
-        if (written.kind !== 'written') {
-            this.report.info('Part write', { kind, name, outcome: written.kind });
-            return written;
-        }
-
+    /** The apps and datasets a stored part breaks, and its own warnings */
+    private async after(checked: CheckedPart, revision: number): Promise<Extract<WritePartResult, { kind: 'written' }>> {
+        const { input, errors } = checked;
+        const { kind, name, body } = input;
+        const written = { revision };
         const index = await this.usage.usage();
         const broken: AppWarning[] = [];
         for (const app of index.appsUsing(kind, name)) {

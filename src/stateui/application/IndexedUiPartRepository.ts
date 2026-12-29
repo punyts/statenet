@@ -9,6 +9,8 @@ import type {
     UiPartRepository,
     UiPartRewrite,
     UiPartSummary,
+    UiPartWriteAllResult,
+    UiPartWriteInput,
     UiPartWriteResult
 } from './ports/UiPartRepository.js';
 import { UsageIndex } from './UsageIndex.js';
@@ -152,6 +154,16 @@ export class IndexedUiPartRepository implements UiPartRepository {
         if (result.kind === 'written') {
             index.set(kind, name, body);
             this.changed(kind, name);
+        }
+        return result;
+    }
+
+    async writeAll(inputs: readonly UiPartWriteInput[]): Promise<UiPartWriteAllResult> {
+        const index = await this.usage();
+        const result = await this.inner.writeAll(inputs);
+        if (result.kind === 'written') {
+            for (const input of inputs) index.set(input.kind, input.name, input.body);
+            for (const input of inputs) this.changed(input.kind, input.name);
         }
         return result;
     }

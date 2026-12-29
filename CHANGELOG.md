@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- **Parts are written together.** `UiPartRepository.writeAll` writes several parts, made or replaced from the revision
+  read, all or none, under one write token (one save each of their namespaces and of the part index);
+  `WritePart.executeAll` checks each part as `execute` does and stores them with it; `ReleasePart.executeAll`
+  publishes releases of several parts in one write; `WriteAssets` writes each run of sets together. The edge's
+  `writeFileAssets` writes many files as assets in writes of at most 8 MiB of text, and again one at a time when the
+  authority refuses a batch, so a full store still answers `quota`. Tests: `StatenetPartRepository.test.ts`, the
+  statenet-server asset tests.
 - **The colours topic says every colour on a node comes from the theme.** A node's `theme` references tokens; a
   colour the theme lacks, such as a header bar that keeps one colour in every mode, goes into the theme first as a ranked
   colour set alike in the light and dark overlays, and the bar's node points at it. Only artwork keeps literal colours.

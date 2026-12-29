@@ -141,6 +141,32 @@ describe('StatenetPartRepository', () => {
         expect(((await made.parts.findByName('themes', 'morning'))?.body as unknown as Record<string, unknown>)['@version']).toEqual({ version: '1.0.0', revision: 3 });
     });
 
+    it('should write several parts together, made and replaced, and none when one of them moved since it was read', async () => {
+        // Arrange
+        const made = parts();
+        const order = await made.parts.create({ kind: 'models', name: 'order', body: MODEL });
+        const revision = order.kind === 'created' ? order.part.revision : -1;
+        const changed = { ...MODEL, summary: 'changed' } as never;
+
+        // Act
+        const stale = await made.parts.writeAll([
+            { kind: 'models', name: 'price', body: MODEL },
+            { kind: 'models', name: 'order', body: changed, expectedRevision: revision + 5 }
+        ]);
+        const afterStale = (await made.parts.list('models')).map((part) => part.name);
+        const written = await made.parts.writeAll([
+            { kind: 'models', name: 'price', body: MODEL },
+            { kind: 'models', name: 'order', body: changed, expectedRevision: revision }
+        ]);
+
+        // Assert
+        expect(stale).toEqual({ kind: 'conflict', part: { kind: 'models', name: 'order' }, currentRevision: revision });
+        expect(afterStale).toEqual(['order']);
+        expect(written.kind).toBe('written');
+        expect((await made.parts.list('models')).map((part) => part.name)).toEqual(['order', 'price']);
+        expect(((await made.parts.findByName('models', 'order'))?.body as unknown as Record<string, unknown>)['summary']).toBe('changed');
+    });
+
     it('should keep a dotted name at its address and refuse a name that lies inside or around another of its key', async () => {
         // Arrange
         const made = parts();

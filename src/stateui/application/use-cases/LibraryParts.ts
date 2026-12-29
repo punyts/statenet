@@ -170,6 +170,52 @@ export class ReleasePart {
     ) {}
 
     async execute(input: ReleasePartInput): Promise<ReleasePartResult> {
+        const prepared = await this.prepare(input);
+        if (!('body' in prepared)) return prepared;
+        const written = await this.writePart.execute({ kind: input.kind, name: input.name, body: prepared.body, expectedRevision: prepared.revision, release: true });
+        return this.published(input, prepared, written);
+    }
+
+    /**
+     * Publishes releases of several parts together: each is planned as `execute` plans it, and those that changed are
+     * written in one step (`WritePart.executeAll`), all or none; the results are in the order given
+     */
+    async executeAll(inputs: readonly Omit<ReleasePartInput, 'publish'>[]): Promise<readonly ReleasePartResult[]> {
+        const results: Array<ReleasePartResult | undefined> = [];
+        const writes: Array<{ index: number; input: ReleasePartInput; prepared: PreparedRelease }> = [];
+        for (const [index, given] of inputs.entries()) {
+            const input = { ...given, publish: true };
+            const prepared = await this.prepare(input);
+            if ('body' in prepared) writes.push({ index, input, prepared });
+            results.push('body' in prepared ? undefined : prepared);
+        }
+        if (writes.length > 0) {
+            const written = await this.writePart.executeAll(writes.map(({ input, prepared }) => ({ kind: input.kind, name: input.name, body: prepared.body, expectedRevision: prepared.revision, release: true })));
+            for (const [at, { index, input, prepared }] of writes.entries()) {
+                const result: WritePartResult = written.kind === 'written' ? (written.results[at] as WritePartResult) : at === written.index ? written.result : { kind: 'conflict', currentRevision: prepared.revision };
+                results[index] = await this.published(input, prepared, result);
+            }
+        }
+        return results as ReleasePartResult[];
+    }
+
+    /** The result of a release whose write landed or not */
+    private async published(input: ReleasePartInput, prepared: PreparedRelease, written: WritePartResult): Promise<ReleasePartResult> {
+        this.log.info('Release published', { kind: input.kind, bump: prepared.bump, outcome: written.kind });
+        switch (written.kind) {
+            case 'written':
+                return { kind: 'released', ...prepared.outcome, revision: written.revision };
+            case 'conflict':
+                return written;
+            case 'invalid':
+                return { kind: 'invalid-part', errors: written.errors };
+            default:
+                return notFound(this.parts, input.kind, input.name, input.kind);
+        }
+    }
+
+    /** The body to write with the new `@version`, or the result when there is nothing to write */
+    private async prepare(input: ReleasePartInput): Promise<ReleasePartResult | PreparedRelease> {
         const part = await this.parts.findByName(input.kind, input.name);
         if (part === undefined) return notFound(this.parts, input.kind, input.name, input.kind);
         if (input.expectedRevision !== undefined && part.revision !== input.expectedRevision) return { kind: 'conflict', currentRevision: part.revision };
@@ -213,19 +259,16 @@ export class ReleasePart {
             return { kind: 'missing-targets', missing };
         }
         const body = { ...(part.body as unknown as JsonObject), [VERSION_KEY]: plan.next as unknown as JsonValue };
-        const written = await this.writePart.execute({ kind: input.kind, name: input.name, body: body as unknown as UiPartBodies[PartKind], expectedRevision: part.revision, release: true });
-        this.log.info('Release published', { kind: input.kind, bump: plan.bump, outcome: written.kind });
-        switch (written.kind) {
-            case 'written':
-                return { kind: 'released', ...outcome, revision: written.revision };
-            case 'conflict':
-                return written;
-            case 'invalid':
-                return { kind: 'invalid-part', errors: written.errors };
-            default:
-                return notFound(this.parts, input.kind, input.name, input.kind);
-        }
+        return { body: body as unknown as UiPartBodies[PartKind], revision: part.revision, outcome, ...(plan.bump !== undefined && { bump: plan.bump }) };
     }
+}
+
+/** A release ready to write: the body with its new `@version`, the revision it was planned at, and what it reports */
+interface PreparedRelease {
+    readonly body: UiPartBodies[PartKind];
+    readonly revision: number;
+    readonly outcome: Omit<Extract<ReleasePartResult, { kind: 'planned' | 'released' }>, 'kind' | 'revision'>;
+    readonly bump?: string;
 }
 
 export interface PartHit {
