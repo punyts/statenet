@@ -1,4 +1,5 @@
 import { report } from '@punyts/core';
+import type { CoordinationAsk, CoordinationOutcome } from './Coordinator.js';
 import { createServer as createHttpServer } from 'node:http';
 import type { Server as HttpServer } from 'node:http';
 import { createServer as createHttpsServer } from 'node:https';
@@ -47,7 +48,9 @@ export interface MeshServerOptions {
     readonly persistBatch?: (saves: readonly BatchSave[], node: string) => Promise<BatchOutcome>;
     readonly load?: (address: string, node: string) => Promise<LoadOutcome>;
     /** Removes a namespace a node below asks to have removed: an aggregate's own, or a relay's link up to one */
-    readonly remove?: (address: string, epoch: number, node: string) => Promise<RemoveOutcome>;
+    readonly remove?: (address: string, epoch: number | undefined, node: string) => Promise<RemoveOutcome>;
+    /** Answers a node's coordination ask: an aggregate's coordinator, or a relay's link up to one */
+    readonly coordinate?: (ask: CoordinationAsk, node: string) => Promise<CoordinationOutcome>;
     /** Reads the directory again, for a node that says hello and is not listed: it may have registered a moment ago */
     readonly reread?: () => Promise<void>;
     /**

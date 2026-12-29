@@ -11,8 +11,10 @@ import type { StateUiServices } from '../../stateui/index.js';
 import type { EdgeBackend, EdgeSearch } from './backend.js';
 import type { AccountStore, BudgetStore, ConnectionStore, EdgeStores, GrantStore, OrgDomainStore, OrgPolicyStore, OrgSamlStore, OrgSsoStore, OrgStore, OwnerKeyStore, SessionStore } from '../stores/index.js';
 import type { AppLogicLimits, InstanceNamespaceStore, PartKind, PublicOwner, ServicesStorage } from '../../stateui/index.js';
-import { createAggregate, createLocalNode, installedSeedDirsOf, SEED_OWNERS } from '../../index.js';
+import { createAggregate, createCoordinator, createLocalNode, createLocalOwnershipStore, installedSeedDirsOf, SEED_OWNERS } from '../../index.js';
 import type { LocalNode, WriteTokenPolicy } from '../../index.js';
+import type { AggregateRecordStorage } from './backend.js';
+import { patientNode } from '../../node/patientNode.js';
 import type { Authority, EpochStorage } from '@punyts/state-sync/authority';
 import { isReported, report } from '@punyts/core';
 import type { Report } from '@punyts/core';
@@ -687,14 +689,20 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         hosted: (address, epoch) => (edgeNamespaces.holds(address) ? edgeNamespaces.hosted(address, epoch) : settingsNamespaces.hosted(address, epoch)),
         release: (address) => (edgeNamespaces.holds(address) ? edgeNamespaces.release(address) : settingsNamespaces.release(address))
     };
+    /**
+     * Where an aggregate in this process saves (a server without relays): the record, each save held a moment in memory.
+     * Made once, for the aggregate and the epochs its coordinator takes namespaces above
+     */
+    let localStorage: AggregateRecordStorage | undefined;
+    const meshRelays = options.statenet?.relays ?? [];
     /** This server's node of the statenet, when it is one of several on the database */
     const statenet =
         options.statenet === undefined || box === undefined
             ? undefined
             : await startStatenetNode({
                   authority: new StatenetAuthority(backend.node.authorityKeys(box)),
-                  directory: backend.node.directory,
-                  ownership: backend.node.ownership(),
+                  // without relays the server coordinates itself, its aggregate in its process
+                  ...(meshRelays.length === 0 && { coordinator: createCoordinator({ epochOf: async (address) => (localStorage === undefined ? 0 : localStorage.epochOf(address)) }) }),
                   workspaces: {
                       get: async (workspaceId) => opening.get(workspaceId) ?? (workspacesRef as Workspaces).get(workspaceId),
                       peek: (workspaceId) => workspacesRef?.peek(workspaceId),
@@ -716,9 +724,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const localId = `local-${randomUUID().slice(0, 8)}`;
     /** The name part changes saved in this process are announced under, so the other servers on the database hear of them */
     const announceAs = statenet?.nodeId ?? localId;
-    const aggregateLink =
-        statenet?.mesh.uplink ??
-        createAggregate(backend.node.aggregateStorage(announceAs));
+    if (statenet?.mesh.uplink === undefined) localStorage = backend.node.aggregateStorage(announceAs);
+    const aggregateLink = statenet?.mesh.uplink ?? createAggregate(localStorage as AggregateRecordStorage);
     const stateWriter = new StateWriter(namespaceWorkspaces, aggregateLink, statenet?.nodeId);
     /**
      * The node's write tokens (docs/design/statenet-write-token.md): a device of a signed-in person takes the authority
@@ -741,7 +748,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         statenet === undefined
             ? createLocalNode({
                   id: localId,
-                  storage: backend.node.aggregateStorage(announceAs),
+                  storage: localStorage as AggregateRecordStorage,
                   host: namespaceHost(
                       {
                           get: async (workspaceId) => opening.get(workspaceId) ?? (workspacesRef as Workspaces).get(workspaceId),
@@ -753,17 +760,19 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                       undefined,
                       ownNamespaces
                   ),
-                  ownership: backend.node.ownership(),
+                  // one server orders its namespaces in its memory, each above the epoch the record saved it under
+                  ownership: createLocalOwnershipStore(async (address) => (localStorage as AggregateRecordStorage).epochOf(address)),
                   ...(tokenContext !== undefined && { context: tokenContext }),
                   policy: tokenPolicy
               })
             : undefined;
-    /**
-     * The node every workspace's namespaces are ordered by: the mesh's, or the server's own, which asks another server on
-     * the database to let a namespace go when it holds it
-     */
-    const claims = local === undefined ? undefined : await backend.node.localClaims(local.node);
-    const ownerNode = statenet === undefined ? (claims as NonNullable<typeof claims>).node : backend.node.patientNode(statenet.mesh.node);
+    /** The node every workspace's namespaces are ordered by: the mesh's, or the server's own */
+    const ownerNode = statenet === undefined ? (local as LocalNode).node : patientNode(statenet.mesh.node);
+    /** Who orders a namespace now, for the inspector: the mesh's coordinator, or the server's own node */
+    const orderedBy = async (address: string): Promise<{ node: string; epoch: number } | undefined> => {
+        const record = statenet !== undefined ? await statenet.ownership.get(address).catch(() => undefined) : local?.node.owns(address) === true ? { node: local.node.id, epoch: local.node.epochOf(address) ?? 0 } : undefined;
+        return record === undefined ? undefined : { node: record.node, epoch: record.epoch };
+    };
     /** The authority of a namespace this server orders, taken by its owner node; undefined when it cannot be taken */
     const authorityAt = async (address: string): Promise<Authority | undefined> => ((await ownerNode.claim(address)) ? ownerNode.authorityOf(address) : undefined);
     nodeAuthority = authorityAt;
@@ -1295,12 +1304,14 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             const self = owners.of(person);
             const heads = await stores.heads.heads(workspaceId, [`${owner}/`, `${self}/instance/`]);
             // a person's settings are read only by them and their edge (docs/design/person-settings.md)
-            const namespaces = heads.filter((head) => !isSettingsAddress(head.address)).map((head) => ({
-                address: head.address,
-                revision: head.revision,
-                updatedAt: head.updatedAt.toISOString(),
-                ...(head.authority !== undefined && { authority: head.authority })
-            }));
+            const namespaces = await Promise.all(
+                heads
+                    .filter((head) => !isSettingsAddress(head.address))
+                    .map(async (head) => {
+                        const authority = await orderedBy(head.address);
+                        return { address: head.address, revision: head.revision, updatedAt: head.updatedAt.toISOString(), ...(authority !== undefined && { authority }) };
+                    })
+            );
             const tokens = writeTokens.tokens
                 .held()
                 .filter((token) => token.owner === owner)
@@ -2989,13 +3000,16 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             await statenet?.stop();
             await workspaces.close();
             if (local !== undefined) {
-                await claims?.close();
                 await localChanges?.close();
                 await local.stop();
-                // what the server's own node owned is free at once for the next server on the database
-                await stores.heads.releaseLeases(local.node.id).catch(() => undefined);
             }
-            await agentBrowsers?.close();
+            try {
+                // what the aggregate in this process holds in memory reaches the record before the server goes; a
+                // record that will not take it fails the stop
+                await localStorage?.flush();
+            } finally {
+                await agentBrowsers?.close();
+            }
         }
     };
 }

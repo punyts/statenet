@@ -5,9 +5,23 @@
   colour the theme lacks, such as a header bar that keeps one colour in every mode, goes into the theme first as a ranked
   colour set alike in the light and dark overlays, and the bar's node points at it. Only artwork keeps literal colours.
   The topic's index entry names node colours. Covered by `src/stateui/infrastructure/mcp/kits.test.ts`.
-- **`createS3ByteObjects`, byte contents in an S3 bucket.** A `ByteObjects` over `@aws-sdk/client-s3`: multipart
+- **A node keeps an answered save until the aggregate has written it.** `MeshUpstream` sends each save the aggregate
+  answered again on every new link until the aggregate says it holds it no longer (the coordination ask `held`, asked
+  every `RECORDED_CHECK_MS`), instead of for 5 seconds, so two nodes hold a save however long the record refuses
+  writes. `createCoordinator` takes `holds`; `RECORD_WINDOW_MS` is gone. Breaking. Test: `src/mesh/aggregate.test.ts`.
+- **A removal without an epoch is made at the epoch the aggregate holds.** The `remove` message's epoch is optional;
+  the aggregate fills in the epoch it holds the namespace at (held saves included) and answers it
+  (`{ result: 'removed', epoch }`). `StateWriter.remove` and `move` use it instead of the index, which lags a
+  takeover; `NamespaceWorkspaces.epochOf` is gone. Breaking. Test: `src/mesh/aggregate.test.ts`.
+- **Liveness in the mesh.** The directory of nodes and the namespace leases live in the aggregate's memory
+  (`Coordinator`); nodes reach them with the mesh messages `coordinate` and `coordinated`, and Postgres no longer
+  holds them. A stopping server ends its leases before its link up closes (`OwnerMeshOptions.leaving`), so
+  another takes its namespaces at once. A restarted aggregate adopts the leases nodes renew for `recoverMs` before it
+  gives any out. Breaking. Test: statenet-server's `src/server/statenet.test.ts`.
+- **`S3ByteObjects` is `createS3ObjectStore`, with `FileObjectStore` for a folder on the machine.** Breaking.
+- **`createS3ObjectStore`, byte contents in an S3 bucket.** A `ObjectStore` over `@aws-sdk/client-s3`: multipart
   writes in 8 MiB parts, ranged reads, copy, delete and paged listing, under an optional prefix; exported from
-  `./edge`. Test: `src/media/S3ByteObjects.test.ts`.
+  `./edge`. Test: `src/media/S3ObjectStore.test.ts`.
 
 - **The logic guide names where a row's events land.** A node in a row template raises at its row's runtime path, `$.raised.runtime.nodes.<repeating node>.slots.<position>.…`, so a trigger takes `*` for the row; the value is `true`, so a rule reads the row from the selection. Before this, a rule on the template's own path never fired and nothing said why. Text only; covered by the guide tests.
 

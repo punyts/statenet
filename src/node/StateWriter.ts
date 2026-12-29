@@ -1,4 +1,5 @@
 import { isReported, report } from '@punyts/core';
+import { FencedError } from '@punyts/state-sync/authority';
 import type { BatchSave, EpochStorage } from '@punyts/state-sync/authority';
 import { createAggregateStorage } from '../mesh/Aggregate.js';
 import type { AggregateLink } from '../mesh/Aggregate.js';
@@ -31,11 +32,22 @@ export class StateWriter {
 
     constructor(
         private readonly workspaces: NamespaceWorkspaces,
-        link: AggregateLink,
+        private readonly link: AggregateLink,
         /** This server's node id, which the aggregate may check orders the address */
-        node?: string
+        private readonly node?: string
     ) {
         this.through = createAggregateStorage(link, node);
+    }
+
+    /**
+     * Removes a namespace at the epoch the aggregate holds it at now (the index may lag a takeover by a moment), and
+     * answers that epoch
+     */
+    private async removeHeld(address: string): Promise<number> {
+        const outcome = await this.link.remove(address, undefined, this.node);
+        if (outcome.result === 'fenced') throw new FencedError(address, outcome.epoch, outcome.current);
+        if (outcome.result === 'failed') throw new Error(`Removing ${address} at the aggregate failed: ${outcome.reason}`);
+        return outcome.epoch;
     }
 
     /** The stored namespaces of one workspace: its parts, the part index, its datasets and its people's instances */
@@ -69,13 +81,12 @@ export class StateWriter {
         };
     }
 
-    /** Removes these namespaces of a workspace whole, each at the epoch its head holds */
+    /** Removes these namespaces of a workspace whole, each at the epoch the aggregate holds it at */
     async remove(workspaceId: string, addresses: readonly string[]): Promise<void> {
         for (const address of addresses) {
             const started = performance.now();
             await this.workspaces.record(address, workspaceId);
-            const epoch = await this.workspaces.epochOf(address, workspaceId);
-            await this.through.remove(address, epoch);
+            const epoch = await this.removeHeld(address);
             if (isReported(NAMESPACES_CATEGORY)) reportNamespace('removed', address, started, undefined, epoch);
         }
     }
@@ -88,12 +99,15 @@ export class StateWriter {
         if (from === to) return;
         const started = performance.now();
         await this.workspaces.place(address, from);
-        const epoch = await this.workspaces.epochOf(address, from);
         const stored = await this.through.load(address);
-        if (stored !== undefined) await this.through.remove(address, epoch);
+        if (stored === undefined) {
+            await this.workspaces.place(address, to);
+            return;
+        }
+        const epoch = await this.removeHeld(address);
         await this.workspaces.place(address, to);
-        if (stored !== undefined) await this.through.save(address, stored, epoch);
-        report(NAMESPACES_CATEGORY, 'State moved to another workspace', { namespace: address, from, to, ...(stored !== undefined && { revision: stored.revision }), ms: msSince(started) });
+        await this.through.save(address, stored, epoch);
+        report(NAMESPACES_CATEGORY, 'State moved to another workspace', { namespace: address, from, to, revision: stored.revision, ms: msSince(started) });
     }
 }
 

@@ -1,4 +1,5 @@
 import { report } from '@punyts/core';
+import type { Coordinator } from './Coordinator.js';
 import { FencedError, isResave, serialOf } from '@punyts/state-sync/authority';
 import type { BatchSave, EpochStorage, StoredNamespace, Upstream } from '@punyts/state-sync/authority';
 import { verifyNodeCertificate } from './certificates.js';
@@ -12,7 +13,7 @@ import { createRelayTree } from './relayTree.js';
 const CATEGORY = 'statenet.aggregate';
 
 /** An aggregate's storage: namespaces under epochs, and, where it can, removing one whole */
-export type AggregateStorageBackend = EpochStorage & { remove?(address: string, epoch?: number): Promise<void> };
+export type AggregateStorageBackend = EpochStorage & { remove?(address: string, epoch?: number): Promise<void>; epochOf?(address: string): number | Promise<number> };
 
 /**
  * What saves and loads namespaces for a node: an aggregate in the same process, or a node's link up the mesh to one
@@ -27,7 +28,8 @@ export interface AggregateLink {
     persistBatch(saves: readonly BatchSave[], node?: string): Promise<BatchOutcome>;
     load(address: string, node?: string): Promise<LoadOutcome>;
     /** Removes a namespace whole, for the node that holds it under `epoch` */
-    remove(address: string, epoch: number, node?: string): Promise<RemoveOutcome>;
+    /** Without `epoch`, at the epoch the aggregate holds the namespace at now, which the outcome names */
+    remove(address: string, epoch: number | undefined, node?: string): Promise<RemoveOutcome>;
 }
 
 export interface AggregateOptions {
@@ -236,13 +238,15 @@ export function createAggregate(storage: AggregateStorageBackend, options: Aggre
                 release();
             }
         },
-        remove: async (address, epoch, node) => {
-            if (options.mayPersist !== undefined && !(await options.mayPersist(address, node, epoch))) return { result: 'failed', reason: `${node ?? 'this node'} does not order ${address}` };
+        remove: async (address, asked, node) => {
             if (storage.remove === undefined) return { result: 'failed', reason: 'this aggregate\'s storage removes nothing' };
             let lane = lanes.get(address);
             if (lane === undefined) lanes.set(address, (lane = { running: false }));
             // after the saves that came before it, so none of them lands on what was removed
             while (lane.running || lane.next !== undefined) await lane.work;
+            // the epoch it holds now, the saves it holds in memory included: the index may lag a takeover
+            const epoch = asked ?? Math.max(lane.head?.epoch ?? 0, (await storage.epochOf?.(address)) ?? 0);
+            if (options.mayPersist !== undefined && !(await options.mayPersist(address, node, epoch))) return { result: 'failed', reason: `${node ?? 'this node'} does not order ${address}` };
             if (lane.head !== undefined && epoch < lane.head.epoch) return fence(epoch, lane.head.epoch) as RemoveOutcome;
             try {
                 await storage.remove(address, epoch);
@@ -255,7 +259,7 @@ export function createAggregate(storage: AggregateStorageBackend, options: Aggre
             }
             // what landed is gone, and a save from before the removal's epoch stays refused
             lane.head = { revision: 0, serial: 0, epoch: Math.max(epoch, lane.head?.epoch ?? 0) };
-            return { result: 'removed' };
+            return { result: 'removed', epoch };
         },
         load: async (address) => {
             try {
@@ -277,7 +281,7 @@ export function createAggregate(storage: AggregateStorageBackend, options: Aggre
  */
 export function createAggregateStorage(link: AggregateLink, node?: string): EpochStorage & { remove(address: string, epoch?: number): Promise<void>; saveBatch(saves: readonly BatchSave[]): Promise<void> } {
     return {
-        remove: async (address, epoch = 0) => {
+        remove: async (address, epoch) => {
             const outcome = await link.remove(address, epoch, node);
             if (outcome.result === 'fenced') throw new FencedError(address, outcome.epoch, outcome.current);
             if (outcome.result === 'failed') throw new Error(`Removing ${address} at the aggregate failed: ${outcome.reason}`);
@@ -340,6 +344,8 @@ export interface AggregateNodeOptions extends AggregateOptions {
     readonly certify?: MeshServerOptions['certify'];
     /** Lists the relays linked here and below them while they are; without it nothing is listed */
     readonly relays?: RelayListing;
+    /** The statenet's coordinator (ownership and the directory) the nodes reach over their links; without it nothing is coordinated here */
+    readonly coordinator?: Coordinator;
 }
 
 export interface AggregateNode {
@@ -442,6 +448,7 @@ export async function startAggregateNode(options: AggregateNodeOptions): Promise
         persistBatch: (batch, node) => aggregate.persistBatch(batch, node),
         load: (address, node) => aggregate.load(address, node),
         remove: (address, epoch, node) => aggregate.remove(address, epoch, node),
+        ...(options.coordinator !== undefined && { coordinate: (options.coordinator as Coordinator).answer }),
         ...(options.host === undefined ? {} : { host: options.host }),
         port: options.port ?? 0,
         ...(options.tls === undefined ? {} : { tls: options.tls }),

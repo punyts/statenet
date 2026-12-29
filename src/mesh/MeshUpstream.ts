@@ -1,4 +1,5 @@
 import { report } from '@punyts/core';
+import type { CoordinationAsk, CoordinationOutcome } from './Coordinator.js';
 import type { Change } from '@punyts/state-sync';
 import type { Access, AuthorityConnection, BatchSave, AuthoritySession, Handoff, RelayListener, RelaySubscription, StoredNamespace, Upstream, WriteOutcome } from '@punyts/state-sync/authority';
 import WebSocket from 'ws';
@@ -70,6 +71,9 @@ interface Wanted {
     revision?: number;
 }
 
+/** How often a node asks which of the saves the aggregate answered it still holds out of the record */
+export const RECORDED_CHECK_MS = 1_000;
+
 /** A node's upstream over the mesh: subscriptions and writes, kept across reconnects */
 export interface MeshUpstream extends Upstream {
     /** `to`: the node that owns the namespace, when the parent is a relay that passes the subscription on to it */
@@ -107,9 +111,11 @@ export interface MeshUpstream extends Upstream {
     /** Loads a namespace from the aggregate; asked again on the next link when this one drops */
     load(address: string, node?: string): Promise<LoadOutcome>;
     /** Has the aggregate remove a namespace whole, under the epoch this node holds it under; asked again on the next link */
-    remove(address: string, epoch: number, node?: string): Promise<RemoveOutcome>;
+    remove(address: string, epoch: number | undefined, node?: string): Promise<RemoveOutcome>;
     /** Asks the parent for a certificate's next one (this node's, or one a node below asked for); undefined when it gives none */
     certify(certificate: string): Promise<string | undefined>;
+    /** Asks the aggregate that coordinates the statenet (ownership, the directory) for this node or `node` below; asked again on the next link */
+    coordinate(ask: CoordinationAsk, node?: string): Promise<CoordinationOutcome>;
     /**
      * A relay linked below this relay (`via` this one) or below one of its children, passed up toward the aggregate
      * (docs/design/statenet-relay-chains.md), and sent up again each time the link opens again
@@ -183,11 +189,21 @@ export function createMeshUpstream(options: MeshUpstreamOptions): MeshUpstream {
     /** Saves and loads not yet answered: kept across links, like writes */
     const persists = new Map<number, { address: string; stored: StoredNamespace; epoch: number; node?: string; done: (outcome: PersistOutcome) => void }>();
     const loads = new Map<number, { address: string; node?: string; done: (outcome: LoadOutcome) => void }>();
+    /**
+     * The newest save of each namespace the aggregate answered and may still hold in memory, out of the record
+     * (docs/design/statenet-persistence.md, "Decisions"): kept until the aggregate says it holds it no longer (asked every
+     * `RECORDED_CHECK_MS`), so two nodes hold every save however long the record is down. A new link sends these again;
+     * a save that landed already writes nothing
+     */
+    const answered = new Map<string, { stored: StoredNamespace; epoch: number; node?: string }>();
+    let checking = false;
     const batches = new Map<number, { saves: BatchSave[]; node?: string; done: (outcome: BatchOutcome) => void }>();
     const batchMessage = (pid: number, batch: { saves: BatchSave[]; node?: string }): MeshMessage => ({ type: 'persist-batch', pid, saves: batch.saves, ...(batch.node === undefined ? {} : { node: batch.node }) });
     const persistMessage = (pid: number, save: { address: string; stored: StoredNamespace; epoch: number; node?: string }): MeshMessage => ({ type: 'persist', pid, address: save.address, epoch: save.epoch, stored: save.stored, ...(save.node === undefined ? {} : { node: save.node }) });
-    const removals = new Map<number, { address: string; epoch: number; node?: string; done: (outcome: RemoveOutcome) => void }>();
-    const removeMessage = (lid: number, removal: { address: string; epoch: number; node?: string }): MeshMessage => ({ type: 'remove', lid, address: removal.address, epoch: removal.epoch, ...(removal.node === undefined ? {} : { node: removal.node }) });
+    const removals = new Map<number, { address: string; epoch?: number; node?: string; done: (outcome: RemoveOutcome) => void }>();
+    const removeMessage = (lid: number, removal: { address: string; epoch?: number; node?: string }): MeshMessage => ({ type: 'remove', lid, address: removal.address, ...(removal.epoch === undefined ? {} : { epoch: removal.epoch }), ...(removal.node === undefined ? {} : { node: removal.node }) });
+    const coordinations = new Map<number, { ask: CoordinationAsk; node?: string; done: (outcome: CoordinationOutcome) => void }>();
+    const coordinateMessage = (kid: number, asked: { ask: CoordinationAsk; node?: string }): MeshMessage => ({ type: 'coordinate', kid, ask: asked.ask, ...(asked.node === undefined ? {} : { node: asked.node }) });
     const loadMessage = (lid: number, load: { address: string; node?: string }): MeshMessage => ({ type: 'load', lid, address: load.address, ...(load.node === undefined ? {} : { node: load.node }) });
     /** What seals the open link's messages; undefined until its handshake is through */
     let seal: LinkSeal | undefined;
@@ -285,9 +301,18 @@ export function createMeshUpstream(options: MeshUpstreamOptions): MeshUpstream {
         for (const [wid, write] of writes) queue(writeMessage(wid, write));
         for (const tid of tunnels.keys()) openTunnel(tid);
         for (const [pid, save] of persists) queue(persistMessage(pid, save));
+        for (const [address, save] of answered) {
+            if (![...persists.values()].some((waiting) => waiting.address === address)) {
+                const pid = nextCid++;
+                const again = { address, stored: save.stored, epoch: save.epoch, ...(save.node === undefined ? {} : { node: save.node }), done: () => undefined };
+                persists.set(pid, again);
+                queue(persistMessage(pid, again));
+            }
+        }
         for (const [pid, batch] of batches) queue(batchMessage(pid, batch));
         for (const [lid, load] of loads) queue(loadMessage(lid, load));
         for (const [lid, removal] of removals) queue(removeMessage(lid, removal));
+        for (const [kid, asked] of coordinations) queue(coordinateMessage(kid, asked));
         for (const relay of below.walk()) queue({ type: 'relay-linked', certificate: relay.value, via: relay.parent });
         sendAsks();
     };
@@ -351,8 +376,10 @@ export function createMeshUpstream(options: MeshUpstreamOptions): MeshUpstream {
                 return;
             }
             case 'persisted': {
-                const done = persists.get(message.pid)?.done;
+                const save = persists.get(message.pid);
+                const done = save?.done;
                 persists.delete(message.pid);
+                if (save !== undefined && message.outcome.result === 'saved') answered.set(save.address, { stored: save.stored, epoch: save.epoch, ...(save.node === undefined ? {} : { node: save.node }) });
                 done?.(message.outcome);
                 return;
             }
@@ -365,6 +392,12 @@ export function createMeshUpstream(options: MeshUpstreamOptions): MeshUpstream {
             case 'removed': {
                 const done = removals.get(message.lid)?.done;
                 removals.delete(message.lid);
+                done?.(message.outcome);
+                return;
+            }
+            case 'coordinated': {
+                const done = coordinations.get(message.kid)?.done;
+                coordinations.delete(message.kid);
                 done?.(message.outcome);
                 return;
             }
@@ -546,6 +579,32 @@ export function createMeshUpstream(options: MeshUpstreamOptions): MeshUpstream {
 
     connect();
 
+    const coordinate = (ask: CoordinationAsk, node?: string): Promise<CoordinationOutcome> =>
+        new Promise((done) => {
+            if (closed) return done({ ok: false, reason: 'the link is closed' });
+            const kid = nextCid++;
+            const asked = { ask, ...(node === undefined ? {} : { node }), done };
+            coordinations.set(kid, asked);
+            queue(coordinateMessage(kid, asked));
+        });
+
+    /** Lets go of each answered save the aggregate no longer holds out of the record (it wrote it, or a newer epoch took it) */
+    const recordedCheck = setInterval(() => {
+        if (checking || !ready || answered.size === 0) return;
+        checking = true;
+        const asked = new Map(answered);
+        void coordinate({ op: 'held', addresses: [...asked.keys()] })
+            .then((outcome) => {
+                if (!outcome.ok || !Array.isArray(outcome.value)) return;
+                const held = new Set(outcome.value as string[]);
+                for (const [address, save] of asked) if (!held.has(address) && answered.get(address) === save) answered.delete(address);
+            })
+            .finally(() => {
+                checking = false;
+            });
+    }, RECORDED_CHECK_MS);
+    (recordedCheck as { unref?: () => void }).unref?.();
+
     return {
         subscribe: (address, prefix, revision, listener, access, to): RelaySubscription => {
             const sid = nextSid++;
@@ -631,7 +690,7 @@ export function createMeshUpstream(options: MeshUpstreamOptions): MeshUpstream {
             new Promise((done) => {
                 if (closed) return done({ result: 'failed', reason: 'the link is closed' });
                 const lid = nextCid++;
-                const removal = { address, epoch, ...(node === undefined ? {} : { node }), done };
+                const removal = { address, ...(epoch === undefined ? {} : { epoch }), ...(node === undefined ? {} : { node }), done };
                 removals.set(lid, removal);
                 queue(removeMessage(lid, removal));
             }),
@@ -643,6 +702,7 @@ export function createMeshUpstream(options: MeshUpstreamOptions): MeshUpstream {
                 loads.set(lid, load);
                 queue(loadMessage(lid, load));
             }),
+        coordinate,
         close: () => {
             report(CATEGORY, 'Node %s closes its link up', [options.nodeId]);
             closed = true;
@@ -662,8 +722,11 @@ export function createMeshUpstream(options: MeshUpstreamOptions): MeshUpstream {
             loads.clear();
             for (const removal of removals.values()) removal.done({ result: 'failed', reason: 'the link is closed' });
             removals.clear();
+            for (const asked of coordinations.values()) asked.done({ ok: false, reason: 'the link is closed' });
+            coordinations.clear();
             if (timer !== undefined) clearTimeout(timer);
             if (ping !== undefined) clearInterval(ping);
+            clearInterval(recordedCheck);
             socket?.terminate();
             ready = false;
         }

@@ -10,6 +10,7 @@ import { createFileEpochStorage } from '../FileEpochStorage.js';
 import { createAggregate, createAggregateStorage, startAggregateNode } from './Aggregate.js';
 import { generateKeyPair, issueNodeCertificate } from './certificates.js';
 import type { KeyPair, NodeRole } from './certificates.js';
+import { createCoordinator } from './Coordinator.js';
 import { createMeshUpstream } from './MeshUpstream.js';
 import { startRelayNode } from './RelayNode.js';
 
@@ -265,6 +266,26 @@ describe('a batch', () => {
 });
 
 describe('removing a namespace', () => {
+    it('should remove it at the epoch it holds when asked for none, after a save under a newer epoch the asker has not seen', async () => {
+        // Arrange
+        const dataDir = await mkdtemp(join(tmpdir(), 'statenet-remove-held-'));
+        closers.push(() => rm(dataDir, { recursive: true, force: true }));
+        const files = createFileEpochStorage({ dataDir });
+        const aggregate = createAggregate(files);
+        await aggregate.persist(ADDRESS, stored(2), 1);
+        const takenOver = aggregate.persist(ADDRESS, stored(3), 4);
+
+        // Act
+        const removed = await aggregate.remove(ADDRESS, undefined);
+        const stale = await aggregate.persist(ADDRESS, stored(5), 3);
+
+        // Assert
+        expect(await takenOver).toEqual({ result: 'saved', revision: 3 });
+        expect(removed).toEqual({ result: 'removed', epoch: 4 });
+        expect(await files.load(ADDRESS)).toBeUndefined();
+        expect(stale).toEqual({ result: 'fenced', epoch: 3, current: 4 });
+    });
+
     it('should remove it after the saves that came before, refuse an older epoch, and take a save again after', async () => {
         // Arrange
         const dataDir = await mkdtemp(join(tmpdir(), 'statenet-remove-'));
@@ -283,7 +304,7 @@ describe('removing a namespace', () => {
         // Assert
         expect(await saving).toEqual({ result: 'saved', revision: 4 });
         expect(older).toEqual({ result: 'fenced', epoch: 1, current: 2 });
-        expect(removed).toEqual({ result: 'removed' });
+        expect(removed).toEqual({ result: 'removed', epoch: 2 });
         expect(gone).toBeUndefined();
         expect(late).toEqual({ result: 'fenced', epoch: 1, current: 2 });
         expect(again).toEqual({ result: 'saved', revision: 1 });
@@ -402,6 +423,46 @@ describe('a node that saves through an aggregate', () => {
         expect(saved).toEqual([1]);
         expect(aggregate.aggregate.stats().folded).toBe(1);
     });
+
+    it('should keep sending an answered save on each new link while the aggregate holds it out of the record, and let it go once written', async () => {
+        // Arrange: an aggregate that says which saves it still holds, and three relays for the node to move between
+        const holding = new Set<string>([ADDRESS]);
+        const coordinator = createCoordinator({ epochOf: async () => 0, holds: (address) => holding.has(address) });
+        const aggregateKeys = generateKeyPair();
+        const aggregate = await startAggregateNode({ nodeId: 'aggregate-1', keys: aggregateKeys, certificate: certificateFor('aggregate-1', 'aggregate', aggregateKeys), authorityPublicKey: authority.publicKey, storage: createMemoryEpochStorage(), coordinator });
+        const relays = await Promise.all(['relay-1', 'relay-2', 'relay-3'].map((id) => {
+            const keys = generateKeyPair();
+            return startRelayNode({ nodeId: id, keys, certificate: certificateFor(id, 'relay', keys), authorityPublicKey: authority.publicKey, parents: [aggregate.url], checkGrants: false, upstream: { renewWithinMs: 0, followDirectory: false } });
+        }));
+        const nodeKeys = generateKeyPair();
+        const node = createMeshUpstream({ nodeId: 'node-1', role: 'owner', keys: nodeKeys, certificate: certificateFor('node-1', 'owner', nodeKeys), authorityPublicKey: authority.publicKey, parents: relays.map((relay) => relay.meshUrl), followDirectory: false, renewWithinMs: 0, backoff: () => 20 });
+        closers.push(() => node.close(), ...relays.map((relay) => () => relay.close()), () => aggregate.close());
+        const saves: string[] = [];
+        setCategories(['statenet.*']);
+        addListener((_timestamp, _category, message) => {
+            if (message.startsWith(`Node aggregate-1 saved ${ADDRESS} for node-1`)) saves.push(message);
+        }, ['statenet.mesh.serving']);
+        try {
+            await vi.waitFor(() => expect(node.linked() && relays.every((relay) => relay.upstream.linked())).toBe(true));
+            await node.persist(ADDRESS, stored(1), 1);
+
+            // Act: the link drops while the aggregate holds the save, and again after it wrote it
+            await relays[0]!.close();
+            await vi.waitFor(() => expect(saves).toHaveLength(2));
+            holding.delete(ADDRESS);
+            await new Promise((resolve) => setTimeout(resolve, 2_500));
+            const parent = node.parent();
+            await relays.find((relay) => relay.meshUrl === parent)!.close();
+            await vi.waitFor(() => expect(node.parent()).not.toBe(parent));
+            await new Promise((resolve) => setTimeout(resolve, 200));
+
+            // Assert
+            expect(saves).toHaveLength(2);
+        } finally {
+            setCategories(['info', 'error', 'stack']);
+            clearListeners();
+        }
+    }, 15_000);
 
     it('should answer a save still waiting when its link is closed', async () => {
         // Arrange: a relay with nothing above it, so what it passes up is never answered

@@ -1,4 +1,5 @@
 import { decodeCbor, DEFAULT_SYNC_LIMITS, encodeCbor } from '@punyts/state-sync';
+import type { CoordinationAsk, CoordinationOutcome } from './Coordinator.js';
 import type { CborValue, Change } from '@punyts/state-sync';
 import type { Access, BatchSave, GrantKey, RelayBatch, RelayWelcome, StoredNamespace, WriteOutcome } from '@punyts/state-sync/authority';
 import type { NodeRole } from './certificates.js';
@@ -30,7 +31,7 @@ export type PersistOutcome = { result: 'saved'; revision: number } | { result: '
 export type BatchOutcome = { result: 'saved' } | { result: 'fenced'; address: string; epoch: number; current: number } | { result: 'failed'; reason: string };
 
 /** An aggregate's answer to a removal: the namespace is gone, a newer epoch holds it, or it failed */
-export type RemoveOutcome = { result: 'removed' } | { result: 'fenced'; epoch: number; current: number } | { result: 'failed'; reason: string };
+export type RemoveOutcome = { result: 'removed'; epoch: number } | { result: 'fenced'; epoch: number; current: number } | { result: 'failed'; reason: string };
 
 /** An aggregate's answer to a load: the stored namespace (none when nothing is stored), or why not */
 export type LoadOutcome = { ok: true; stored?: StoredNamespace } | { ok: false; reason: string };
@@ -79,9 +80,18 @@ export type MeshMessage =
     | { type: 'persisted-batch'; pid: number; outcome: BatchOutcome }
     | { type: 'load'; lid: number; address: string; node?: string }
     | { type: 'loaded'; lid: number; outcome: LoadOutcome }
-    /** A node has its namespace removed whole (a reset, a deleted app), under the epoch it holds it under */
-    | { type: 'remove'; lid: number; address: string; epoch: number; node?: string }
+    /**
+     * A node has its namespace removed whole (a reset, a deleted app), under the epoch it holds it under; without one, at
+     * the epoch the aggregate holds it at (an org's removal or move, by a node that does not order it)
+     */
+    | { type: 'remove'; lid: number; address: string; epoch?: number; node?: string }
     | { type: 'removed'; lid: number; outcome: RemoveOutcome }
+    /**
+     * A node asks the aggregate that coordinates the statenet (docs/design/statenet-persistence.md): ownership and the
+     * directory. Relays pass it up naming the node, and pass the answer back
+     */
+    | { type: 'coordinate'; kid: number; ask: CoordinationAsk; node?: string }
+    | { type: 'coordinated'; kid: number; outcome: CoordinationOutcome }
     /** A node asks for a certificate's next one (its own, or one a node below it asked for); none when it is refused */
     | { type: 'certify'; rid: number; certificate: string }
     | { type: 'certified'; rid: number; certificate?: string }

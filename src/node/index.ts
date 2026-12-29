@@ -9,3 +9,4 @@ export type { StateChanges, WorkspaceNamespaces } from './StateWriter.js';
 export { meshWriteTokens, OFFLINE_LEASE_MS, ONLINE_LEASE_MS, TOKEN_PATH, writeTokenHost } from './WriteTokenHost.js';
 export type { MeshTokensOptions, WriteTokenHost, WriteTokenHostOptions } from './WriteTokenHost.js';
 export type { AuthorityKeys, DirectoryNode, NamespaceWorkspaces, NodeDirectory, OwnerRow, OwnerStore, PartChangeFeed, PartNotice } from './stores.js';
+export { patientNode, PATIENT_CATEGORY } from './patientNode.js';

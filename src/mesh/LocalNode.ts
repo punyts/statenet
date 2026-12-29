@@ -15,8 +15,10 @@ import type { WriteTokenPolicy, WriteTokens } from './WriteTokens.js';
  * above the newest its storage saved it under, so a restarted node is never fenced by its own earlier saves. It does not
  * keep two processes apart; one process orders a data folder
  */
-export function createLocalOwnershipStore(epochOf: (address: string) => Promise<number>, now: () => number = Date.now): OwnershipStore {
+export function createLocalOwnershipStore(epochOf: (address: string) => Promise<number>, now: () => number = Date.now, adopting: () => boolean = () => false): OwnershipStore {
     const records = new Map<string, OwnershipRecord>();
+    /** The leases taken over from their holders' renewals while `adopting`, which a renewal at a higher epoch replaces */
+    const adopted = new Set<string>();
     return {
         get: async (address) => records.get(address),
         take: async (address, node, leaseMs, fromEpoch) => {
@@ -30,6 +32,12 @@ export function createLocalOwnershipStore(epochOf: (address: string) => Promise<
         },
         renew: async (node, leases, leaseMs) => leases.flatMap(({ address, epoch }) => {
             const current = records.get(address);
+            // after a restart a holder's renewal is how its lease is known again; of two, the higher epoch holds it
+            if (adopting() && (current === undefined || (adopted.has(address) && epoch > current.epoch))) {
+                records.set(address, { address, node, epoch, leaseUntil: now() + leaseMs });
+                adopted.add(address);
+                return [address];
+            }
             if (current === undefined || current.node !== node || current.epoch !== epoch) return [];
             records.set(address, { ...current, leaseUntil: now() + leaseMs });
             return [address];

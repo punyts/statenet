@@ -1,5 +1,5 @@
 import type { S3Client } from '@aws-sdk/client-s3';
-import { createS3ByteObjects } from './S3ByteObjects.js';
+import { createS3ObjectStore } from './S3ObjectStore.js';
 
 /** A client that answers each command by its name and records what it was asked */
 const fakeClient = (answer: (name: string, input: Record<string, unknown>) => unknown) => {
@@ -20,7 +20,7 @@ describe('S3 byte objects', () => {
             if (input['Key'] === 'm/gone') throw Object.assign(new Error('missing'), { name: 'NoSuchKey' });
             return { Body: (async function* () { yield new Uint8Array([1, 2, 3]); })() };
         });
-        const objects = createS3ByteObjects({ bucket: 'b', prefix: 'm/', client });
+        const objects = createS3ObjectStore({ bucket: 'b', prefix: 'm/', client });
 
         // Act
         const read = await objects.read('w/o/h', { start: 5, end: 7 });
@@ -43,7 +43,7 @@ describe('S3 byte objects', () => {
                   ? { Contents: [{ Key: 'm/w/o/a', LastModified: new Date(5) }], IsTruncated: true, NextContinuationToken: 't' }
                   : { Contents: [{ Key: 'm/w/o/b', LastModified: new Date(6) }], IsTruncated: false }
         );
-        const objects = createS3ByteObjects({ bucket: 'b', prefix: 'm/', client });
+        const objects = createS3ObjectStore({ bucket: 'b', prefix: 'm/', client });
 
         // Act
         const listed = await objects.list('w/o/');

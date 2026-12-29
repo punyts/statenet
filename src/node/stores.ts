@@ -70,8 +70,6 @@ export interface NamespaceWorkspaces {
     place(address: string, workspaceId: string): Promise<void>;
     /** The workspace of an address, if one is recorded */
     of(address: string): Promise<string | undefined>;
-    /** The epoch an address's head holds now, read in its workspace; 0 for none */
-    epochOf(address: string, workspaceId: string): Promise<number>;
 }
 
 /** A part another server changed, as it announced it */

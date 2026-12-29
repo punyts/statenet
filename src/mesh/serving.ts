@@ -1,4 +1,5 @@
 import { isReported, report } from '@punyts/core';
+import type { CoordinationAsk, CoordinationOutcome } from './Coordinator.js';
 import type { Change, RevisedChange } from '@punyts/state-sync';
 import type { Access, Authority, AuthorityConnection, AuthoritySession, BatchSave, Handoff, RelayBatch, RelaySubscription, StoredNamespace, Upstream, WriteOutcome } from '@punyts/state-sync/authority';
 import { verifyNodeCertificate } from './certificates.js';
@@ -56,7 +57,9 @@ export interface ServingOptions {
     readonly persist?: (address: string, stored: StoredNamespace, epoch: number, node: string) => Promise<PersistOutcome>;
     readonly persistBatch?: (saves: readonly BatchSave[], node: string) => Promise<BatchOutcome>;
     readonly load?: (address: string, node: string) => Promise<LoadOutcome>;
-    readonly remove?: (address: string, epoch: number, node: string) => Promise<RemoveOutcome>;
+    readonly remove?: (address: string, epoch: number | undefined, node: string) => Promise<RemoveOutcome>;
+    /** Answers a node's coordination ask (an aggregate's coordinator, or a relay's link up to one); `node` is the node that asked */
+    readonly coordinate?: (ask: CoordinationAsk, node: string) => Promise<CoordinationOutcome>;
     /**
      * Answers a node's ask for a certificate's next one: `certificate` is one the authority signed and has not ended,
      * `claims` what it says, `via` the node on the link (the node itself, or a relay that passes the ask up).
@@ -311,6 +314,15 @@ export function createServing(options: ServingOptions, peer: NodeCertificateClai
                 const failed = (reason: string): RemoveOutcome => ({ result: 'failed', reason });
                 const outcome = options.remove === undefined ? failed(`${options.nodeId} keeps nothing for other nodes`) : await options.remove(message.address, message.epoch, node).catch((error: unknown) => failed(error instanceof Error ? error.message : String(error)));
                 push({ type: 'removed', lid: message.lid, outcome });
+                return;
+            }
+            case 'coordinate': {
+                const node = peer.role === 'relay' && typeof message.node === 'string' ? message.node : peer.nodeId;
+                const outcome: CoordinationOutcome =
+                    options.coordinate === undefined
+                        ? { ok: false, reason: `${options.nodeId} coordinates nothing` }
+                        : await options.coordinate(message.ask, node).catch((error: unknown): CoordinationOutcome => ({ ok: false, reason: error instanceof Error ? error.message : String(error) }));
+                push({ type: 'coordinated', kid: message.kid, outcome });
                 return;
             }
             case 'certify': {

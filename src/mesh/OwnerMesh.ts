@@ -227,6 +227,11 @@ export function createPlacedUpstream(options: PlacedUpstreamOptions): Upstream {
 
 export interface OwnerMeshOptions {
     readonly nodeId: string;
+    /**
+     * Run on close once the node has saved what it owned, while its link up is still open: a server ends its leases
+     * and leaves the directory here, since the coordinator is reached over that link
+     */
+    readonly leaving?: () => Promise<void>;
     readonly region?: string;
     readonly keys: KeyPair;
     /** This node's certificate, or what gives its newest one */
@@ -396,6 +401,7 @@ export async function startOwnerMesh(options: OwnerMeshOptions): Promise<OwnerMe
             report(CATEGORY, 'Owner node %s stops, owning %s namespaces', [options.nodeId, node.owned().length]);
             relay.close();
             await node.stop();
+            await options.leaving?.().catch(() => undefined);
             peers.close();
             uplink?.close();
             await mesh.close();

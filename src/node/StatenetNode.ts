@@ -2,6 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { hostname } from 'node:os';
 import { ClaimPolicy, generateGrantKey } from '@punyts/state-sync/authority';
 import type { Authority, NamespaceHost, OwnershipStore } from '@punyts/state-sync/authority';
+import { meshDirectory, meshOwnership } from '../mesh/Coordinator.js';
+import type { Coordinate, Coordinator } from '../mesh/Coordinator.js';
 import { MESH_PROTOCOL } from '../mesh/protocol.js';
 import type { DirectoryView } from '../mesh/protocol.js';
 import type { KeyPair } from '../mesh/certificates.js';
@@ -10,7 +12,7 @@ import type { OwnerMesh } from '../mesh/OwnerMesh.js';
 import { CERTIFICATE_MS } from './StatenetAuthority.js';
 import type { StatenetAuthority } from './StatenetAuthority.js';
 import type { InstancePlacement } from '../stateui/application/ports/InstancePlacement.js';
-import type { NamespaceWorkspaces, NodeDirectory, PartChangeFeed } from './stores.js';
+import type { NamespaceWorkspaces, PartChangeFeed } from './stores.js';
 
 /** How a server takes part in the statenet with the others on its storage */
 export interface StatenetOptions {
@@ -98,9 +100,11 @@ export function namespaceHost(workspaces: StatenetWorkspaces, namespaces: Pick<N
 /** What a server's statenet node is made of: its storage and its workspaces */
 export interface StatenetNodeOptions {
     readonly authority: StatenetAuthority;
-    readonly directory: NodeDirectory;
-    /** Who orders each namespace, under which epoch, until when */
-    readonly ownership: OwnershipStore;
+    /**
+     * The coordinator of a server with no relays, which runs its aggregate in its process. A server with relays reaches
+     * the directory and ownership over its link up, at the aggregate (docs/design/statenet-persistence.md)
+     */
+    readonly coordinator?: Coordinator;
     readonly workspaces: StatenetWorkspaces;
     readonly namespaces: NamespaceWorkspaces;
     /** The part changes the other servers announce; absent, none are heard */
@@ -121,6 +125,8 @@ export interface StatenetNode {
     readonly placement: InstancePlacement;
     /** The name the server's part changes are announced under (`announceAs`) */
     readonly announceAs: string;
+    /** Who orders each namespace, as the coordinator keeps it */
+    readonly ownership: OwnershipStore;
     /** Reads the directory again now */
     refresh(): Promise<void>;
     stop(): Promise<void>;
@@ -133,7 +139,7 @@ export interface StatenetNode {
  * this server takes over is started in the workspace `namespaces` names
  */
 export async function startStatenetNode(made: StatenetNodeOptions): Promise<StatenetNode> {
-    const { authority, directory, workspaces, namespaces, options, report, owners, own } = made;
+    const { authority, workspaces, namespaces, options, report, owners, own } = made;
     const nodeId = options.nodeId ?? `${hostname().toLowerCase().replace(/[^a-z0-9-]+/g, '-')}-${randomUUID().slice(0, 8)}`;
     const region = options.region ?? '';
     const group = options.group ?? hostname().toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
@@ -156,6 +162,15 @@ export async function startStatenetNode(made: StatenetNodeOptions): Promise<Stat
     };
 
     let mesh: OwnerMesh | undefined;
+    /** Who orders each namespace, and the directory: the aggregate's, over the link up, or the server's own */
+    const coordinate: Coordinate = async (ask) => {
+        const uplink = mesh?.uplink;
+        if (uplink !== undefined) return uplink.coordinate(ask);
+        if (made.coordinator !== undefined) return made.coordinator.answer(ask, nodeId);
+        return { ok: false, reason: `${nodeId} has no link up to the aggregate` };
+    };
+    const directory = meshDirectory(coordinate);
+    const ownership = meshOwnership(coordinate);
     /** The relay this server's uplink is linked to, once it has linked */
     let parent: string | undefined;
     const register = (): Promise<void> =>
@@ -176,9 +191,12 @@ export async function startStatenetNode(made: StatenetNodeOptions): Promise<Stat
             if (claims.role === 'owner' && !view.nodes.some((node) => node.id === claims.nodeId && node.publicKey === claims.publicKey)) return undefined;
             return authority.renew(presented);
         },
-        ownership: made.ownership,
+        ownership,
         host,
         directory: () => view,
+        // what it owned is saved first (ending its leases before would fence its last saves), then it leaves while its
+        // link up, the way to the coordinator, is still open
+        leaving: () => directory.release(nodeId),
         policy: new ClaimPolicy(),
         ...(options.leaseMs === undefined ? {} : { leaseMs: options.leaseMs }),
         ...(options.meshHost === undefined ? {} : { listenHost: options.meshHost }),
@@ -196,7 +214,8 @@ export async function startStatenetNode(made: StatenetNodeOptions): Promise<Stat
     const beat = setInterval(() => {
         void (async () => {
             if (!(await directory.heartbeat(nodeId))) await register();
-            await directory.sweep(heartbeatMs * 5);
+            // a server with no relays coordinates itself, and sweeps its own directory
+            await made.coordinator?.directory.sweep(heartbeatMs * 5);
             await readDirectory();
             // the server's own certificate, signed again well before it ends
             if (Date.now() - certifiedAt > CERTIFICATE_MS / 2) {
@@ -273,15 +292,15 @@ export async function startStatenetNode(made: StatenetNodeOptions): Promise<Stat
         mesh: running,
         placement,
         announceAs: nodeId,
+        ownership,
         refresh: readDirectory,
         stop: async () => {
             if (stopped) return;
             stopped = true;
             clearInterval(beat);
             await changes?.close();
+            // the mesh saves what it owned, then leaves (`leaving`), then closes its links
             await running.close();
-            // what this server owned is free at once for the others, rather than when its leases run out
-            await directory.release(nodeId).catch(() => undefined);
         }
     };
 }

@@ -28,6 +28,8 @@ export type { Aggregate, AggregateLink, AggregateNode, AggregateNodeOptions, Agg
 export { BATCH_FILE, createFileEpochStorage, DataFolderLockedError, EPOCH_FILE, LOCK_FILE } from "./FileEpochStorage.js";
 export type { FileEpochStorage, FileEpochStorageOptions } from "./FileEpochStorage.js";
 export { createLocalNode, createLocalOwnershipStore, inProcessDevices } from "./mesh/LocalNode.js";
+export { createCoordinator, meshDirectory, meshOwnership } from "./mesh/Coordinator.js";
+export type { Coordinate, CoordinationAsk, CoordinationOutcome, Coordinator, CoordinatorOptions } from "./mesh/Coordinator.js";
 export type { InProcessDevices, LocalNode, LocalNodeOptions } from "./mesh/LocalNode.js";
 export type { BatchOutcome, LoadOutcome, PersistOutcome, RemoveOutcome } from "./mesh/protocol.js";
 export { createWriteTokens } from "./mesh/WriteTokens.js";

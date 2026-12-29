@@ -1,6 +1,6 @@
-import type { OwnerNode, OwnershipStore } from '@punyts/state-sync/authority';
+import type { OwnerNode } from '@punyts/state-sync/authority';
 import type { AggregateStorageBackend } from '../../mesh/Aggregate.js';
-import type { AuthorityKeys, NamespaceWorkspaces, NodeDirectory, OwnerStore, PartChangeFeed } from '../../node/stores.js';
+import type { AuthorityKeys, NamespaceWorkspaces, OwnerStore, PartChangeFeed } from '../../node/stores.js';
 import type { OwnerNumbers, WorkspaceNamespaces } from '../../node/index.js';
 import type { CatalogMeanings } from '../../stateui/application/ports/CatalogMeanings.js';
 import type { ServicesStorage } from '../../stateui/config/workspaceServices.js';
@@ -41,18 +41,18 @@ export interface EdgeStoreContext {
     origin(): string;
 }
 
+/**
+ * Where an aggregate saves (docs/design/statenet-persistence.md): the record, with the epoch each namespace was last
+ * saved under (a node takes it above), and `flush`, which writes what it holds in memory (on stop)
+ */
+export type AggregateRecordStorage = AggregateStorageBackend & { epochOf(address: string): Promise<number>; flush(): Promise<void> };
+
 /** The pieces a server's node of the statenet is made of */
 export interface EdgeNodeBackend {
     authorityKeys(box: SecretBox): AuthorityKeys;
-    readonly directory: NodeDirectory;
-    ownership(): OwnershipStore;
     readonly namespaces: NamespaceWorkspaces;
-    /** Where the aggregate saves; part changes are announced under `announceAs` */
-    aggregateStorage(announceAs: string): AggregateStorageBackend;
-    /** The node of a server without a mesh, which asks another server on the same storage to let a namespace go */
-    localClaims(node: OwnerNode): Promise<{ readonly node: Pick<OwnerNode, 'claim' | 'authorityOf' | 'write'>; close(): Promise<void> }>;
-    /** A mesh node that waits for a namespace another server lets go */
-    patientNode(node: Pick<OwnerNode, 'id' | 'claim' | 'authorityOf' | 'write'>): Pick<OwnerNode, 'claim' | 'authorityOf' | 'write'>;
+    /** Where an aggregate in this process saves (a server without relays); part changes are announced under `announceAs` */
+    aggregateStorage(announceAs: string): AggregateRecordStorage;
     readonly partChanges: PartChangeFeed;
 }
 

@@ -3,8 +3,6 @@ export interface StateHead {
     readonly address: string;
     readonly revision: number;
     readonly updatedAt: Date;
-    /** The node that orders it now (its lease not run out) and its epoch, when one does */
-    readonly authority?: { readonly node: string; readonly epoch: number };
 }
 
 /** A pending request on a workspace's dataset, as the index keeps it: no values */
@@ -24,7 +22,7 @@ export interface StateHeadStore {
     addresses(workspaceId: string): Promise<string[]>;
     /** The addresses of people's state of an app (`<owner>/instance/<app>`) in a workspace */
     appAddresses(workspaceId: string, appId: string): Promise<string[]>;
-    /** The heads under each address prefix, without test runs' (`….test`), by address, with their authority */
+    /** The heads under each address prefix, without test runs' (`….test`), by address */
     heads(workspaceId: string, prefixes: readonly string[]): Promise<StateHead[]>;
     /** The heads under an address prefix, without test runs', the latest saved first */
     recent(workspaceId: string, prefix: string): Promise<StateHead[]>;
@@ -32,8 +30,6 @@ export interface StateHeadStore {
     users(workspaceId: string, appId: string): Promise<Array<{ readonly userId: string; readonly updatedAt: Date }>>;
     /** A namespace's value and last save, read together; `undefined` when it has none */
     read(workspaceId: string, address: string): Promise<{ readonly updatedAt: Date; readonly value: Record<string, unknown> } | undefined>;
-    /** Lets go at once of what a node orders, for the next server on the database */
-    releaseLeases(nodeId: string): Promise<void>;
 }
 
 /** The requests waiting on the datasets of workspaces (`pending_request`) */
