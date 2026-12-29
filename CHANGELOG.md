@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **The colours topic says every colour on a node comes from the theme.** A node's `theme` references tokens; a
+  colour the theme lacks, such as a header bar that keeps one colour in every mode, goes into the theme first as a ranked
+  colour set alike in the light and dark overlays, and the bar's node points at it. Only artwork keeps literal colours.
+  The topic's index entry names node colours. Covered by `src/stateui/infrastructure/mcp/kits.test.ts`.
 
 - **The logic guide names where a row's events land.** A node in a row template raises at its row's runtime path, `$.raised.runtime.nodes.<repeating node>.slots.<position>.…`, so a trigger takes `*` for the row; the value is `true`, so a rule reads the row from the selection. Before this, a rule on the template's own path never fired and nothing said why. Text only; covered by the guide tests.
 
