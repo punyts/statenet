@@ -102,7 +102,7 @@ describe('StatenetPartRepository', () => {
         await first.parts.create({ kind: 'models', name: 'product', body: MODEL });
         await first.parts.create({ kind: 'themes', name: 'night', body: { tokens: {} } as never });
         await first.close();
-        const index = (await memory.load('owner/system/parts')) as { state: Record<string, { name: string }>; revision: number; serial: number };
+        const index = (await memory.load('owner/system/parts')) as unknown as { state: Record<string, { name: string }>; revision: number; serial: number };
         const lost = Object.keys(index.state).find((id) => index.state[id]?.name === 'night') as string;
         delete index.state[lost];
         await memory.save('owner/system/parts', { ...index, revision: index.revision + 1, serial: index.serial + 1, log: [], applied: [] } as never, 1);
@@ -110,7 +110,7 @@ describe('StatenetPartRepository', () => {
         const storage = {
             load: (address: string) => (loads.push(address), memory.load(address)),
             save: memory.save.bind(memory),
-            heads: async (prefix: string) => new Map((await memory.addresses(prefix)).map((address) => [address, 0] as const)).set('owner/theme/night', 1).set('owner/model/product', 1)
+            heads: async (prefix: string) => new Map<string, number>((await memory.addresses(prefix)).map((address) => [address, 0])).set('owner/theme/night', 1).set('owner/model/product', 1)
         } as EpochStorage;
 
         // Act
@@ -122,6 +122,28 @@ describe('StatenetPartRepository', () => {
         expect(themes.map((part) => part.name)).toEqual(['night']);
         expect(models.map((part) => part.name)).toEqual(['product']);
         expect(loads.filter((address) => address !== 'owner/system/parts')).toEqual(['owner/theme/night']);
+    });
+
+    it('should read each part of a kind as stored without keeping it open, as the usage index is built', async () => {
+        // Arrange
+        const memory = createMemoryEpochStorage();
+        const first = parts(memory);
+        await first.parts.create({ kind: 'models', name: 'product', body: MODEL });
+        await first.parts.create({ kind: 'models', name: 'order', body: MODEL });
+        await first.close();
+        const loads: string[] = [];
+        const second = parts({ load: (address) => (loads.push(address), memory.load(address)), save: memory.save.bind(memory) });
+        await second.parts.list('models');
+        loads.length = 0;
+
+        // Act
+        const read: string[] = [];
+        await second.parts.readEach('models', (name, body) => read.push(`${name}:${Object.keys(body.fields).join()}`));
+        await second.parts.findByName('models', 'product');
+
+        // Assert: findByName loads the part again, as readEach kept nothing open
+        expect(read.sort()).toEqual(['order:title', 'product:title']);
+        expect(loads.sort()).toEqual(['owner/model/order', 'owner/model/product', 'owner/model/product']);
     });
 
     it('should follow creates, renames and deletes in the part index without reading the whole index again', async () => {

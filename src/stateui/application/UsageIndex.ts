@@ -34,12 +34,7 @@ export class UsageIndex {
     /** The index of every part in `repository` */
     static async build(repository: UiPartRepository): Promise<UsageIndex> {
         const index = new UsageIndex();
-        for (const kind of PART_KINDS) {
-            for (const { name } of await repository.list(kind)) {
-                const part = await repository.findByName(kind, name);
-                if (part !== undefined) index.set(kind, name, part.body);
-            }
-        }
+        for (const kind of PART_KINDS) await repository.readEach(kind, (name, body) => index.set(kind, name, body));
         return index;
     }
 

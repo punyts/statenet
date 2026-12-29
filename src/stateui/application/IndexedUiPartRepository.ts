@@ -144,6 +144,10 @@ export class IndexedUiPartRepository implements UiPartRepository {
         return this.inner.list(kind);
     }
 
+    readEach<K extends PartKind>(kind: K, visit: (name: string, body: UiPartBodies[K]) => void): Promise<void> {
+        return this.inner.readEach(kind, visit);
+    }
+
     released<K extends PartKind>(kind: K, id: string, version: string): Promise<UiPartBodies[K] | undefined> {
         return this.inner.released(kind, id, version);
     }

@@ -135,6 +135,11 @@ export interface UiPartRepository {
     released<K extends PartKind>(kind: K, id: string, version: string): Promise<UiPartBodies[K] | undefined>;
     /** The parts of a kind by name, in name order */
     list(kind: PartKind): Promise<readonly UiPartSummary[]>;
+    /**
+     * Visits the body of every part of a kind as it is stored, without keeping the parts open (the usage index's build,
+     * which reads every part once: an org of ten thousand assets would otherwise keep ten thousand namespaces in memory)
+     */
+    readEach<K extends PartKind>(kind: K, visit: (name: string, body: UiPartBodies[K]) => void): Promise<void>;
     write<K extends PartKind>(kind: K, name: string, body: UiPartBodies[K], expectedRevision: number): Promise<UiPartWriteResult>;
     /**
      * Writes several parts at once, all or none, each made or replaced from the revision read: a part store saves them

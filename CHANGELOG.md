@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **The usage index is built without opening every part.** `UiPartRepository.readEach(kind, visit)` reads each
+  part's body as stored (or as it is open here), sixteen at a time, and `UsageIndex.build` uses it. Fix: the first
+  write in a workspace opened every part of the owner and kept each namespace in memory for the life of the process;
+  an org of ten thousand assets held hundreds of MB, and the host's asset load ran out of heap on a large file.
+  `StatenetPartRepository.test.ts` ("should read each part of a kind as stored without keeping it open …").
 - **The part index rebuild loads only what the index lacks.** A part storage may give `heads(prefix)`, each saved
   address with its revision; the rebuild on a node's first index read then loads only the parts whose saved revision
   the index lacks or has older (an entry lost when a server stopped between a part and its derive), not every part.

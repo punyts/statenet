@@ -73,6 +73,13 @@ export class InMemoryUiPartRepository implements UiPartRepository {
         return part === undefined ? undefined : (structuredClone(part) as UiPart<K>);
     }
 
+    async readEach<K extends PartKind>(kind: K, visit: (name: string, body: UiPartBodies[K]) => void): Promise<void> {
+        for (const { name } of await this.list(kind)) {
+            const part = await this.findByName(kind, name);
+            if (part !== undefined) visit(name, part.body);
+        }
+    }
+
     async released<K extends PartKind>(kind: K, id: string, version: string): Promise<UiPartBodies[K] | undefined> {
         const body = this.releases.get(`${kind}/${id}/${version}`);
         return body === undefined ? undefined : (structuredClone(body) as UiPartBodies[K]);

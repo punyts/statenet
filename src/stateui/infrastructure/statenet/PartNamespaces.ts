@@ -225,6 +225,12 @@ export class PartNamespaces {
         await Promise.all(open.map((authority) => this.closeOne(authority)));
     }
 
+    /** A namespace's state as it is open here, or else as stored, without opening it */
+    async peek(address: string): Promise<unknown> {
+        const open = this.authorities.get(address);
+        return open !== undefined ? (await open).state() : (await this.store.load(address))?.state;
+    }
+
     /** The index entries now, by id; the first read rebuilds the index from the stored parts */
     async index(): Promise<ReadonlyMap<string, PartIndexEntry>> {
         const node = this.node;

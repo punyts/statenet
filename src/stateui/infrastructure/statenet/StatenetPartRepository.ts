@@ -228,6 +228,28 @@ export class StatenetPartRepository implements UiPartRepository {
         return found === undefined ? undefined : (found.body as unknown as UiPartBodies[K]);
     }
 
+    /**
+     * Reads each part of a kind from the state open here, or else as stored, without opening it: a linked part reads as
+     * `findByName` reads it. Sixteen at a time
+     */
+    async readEach<K extends PartKind>(kind: K, visit: (name: string, body: UiPartBodies[K]) => void): Promise<void> {
+        const names = [...(await this.index()).values()].filter((entry) => entry.kind === kind).map((entry) => entry.name);
+        const next = async (): Promise<void> => {
+            for (let name = names.pop(); name !== undefined; name = names.pop()) {
+                const state = await this.namespaces.peek(this.address(kind, name));
+                if (partHeaderOf(state)?.kind !== kind) continue;
+                const body = partBodyOf(kind, state as JsonObject) as unknown as UiPartBodies[K];
+                if (partLinkOf(body) === undefined) {
+                    visit(name, body);
+                    continue;
+                }
+                const linked = await this.findByName(kind, name);
+                if (linked !== undefined) visit(name, linked.body);
+            }
+        };
+        await Promise.all(Array.from({ length: 16 }, next));
+    }
+
     async findById<K extends PartKind>(kind: K, id: string): Promise<UiPart<K> | undefined> {
         const entry = (await this.index()).get(id);
         if (entry === undefined || entry.kind !== kind) return undefined;
