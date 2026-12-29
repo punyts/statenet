@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **The colours topic says every colour on a node comes from the theme.** A node's `theme` references tokens; a
+  colour the theme lacks, such as a header bar that keeps one colour in every mode, goes into the theme first as a ranked
+  colour set alike in the light and dark overlays, and the bar's node points at it. Only artwork keeps literal colours.
+  The topic's index entry names node colours. Covered by `src/stateui/infrastructure/mcp/kits.test.ts`.
 - **`createS3ByteObjects`, byte contents in an S3 bucket.** A `ByteObjects` over `@aws-sdk/client-s3`: multipart
   writes in 8 MiB parts, ranged reads, copy, delete and paged listing, under an optional prefix; exported from
   `./edge`. Test: `src/media/S3ByteObjects.test.ts`.
