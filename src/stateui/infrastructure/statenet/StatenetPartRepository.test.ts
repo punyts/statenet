@@ -95,6 +95,35 @@ describe('StatenetPartRepository', () => {
         expect(themes.map((part) => part.name)).toEqual(['night']);
     });
 
+    it('should rebuild an entry the index lost, loading only the parts whose saved revision the index lacks', async () => {
+        // Arrange: two parts, then the index saved without one of them, as when a derive was lost
+        const memory = createMemoryEpochStorage();
+        const first = parts(memory);
+        await first.parts.create({ kind: 'models', name: 'product', body: MODEL });
+        await first.parts.create({ kind: 'themes', name: 'night', body: { tokens: {} } as never });
+        await first.close();
+        const index = (await memory.load('owner/system/parts')) as { state: Record<string, { name: string }>; revision: number; serial: number };
+        const lost = Object.keys(index.state).find((id) => index.state[id]?.name === 'night') as string;
+        delete index.state[lost];
+        await memory.save('owner/system/parts', { ...index, revision: index.revision + 1, serial: index.serial + 1, log: [], applied: [] } as never, 1);
+        const loads: string[] = [];
+        const storage = {
+            load: (address: string) => (loads.push(address), memory.load(address)),
+            save: memory.save.bind(memory),
+            heads: async (prefix: string) => new Map((await memory.addresses(prefix)).map((address) => [address, 0] as const)).set('owner/theme/night', 1).set('owner/model/product', 1)
+        } as EpochStorage;
+
+        // Act
+        const second = parts(storage);
+        const themes = await second.parts.list('themes');
+        const models = await second.parts.list('models');
+
+        // Assert
+        expect(themes.map((part) => part.name)).toEqual(['night']);
+        expect(models.map((part) => part.name)).toEqual(['product']);
+        expect(loads.filter((address) => address !== 'owner/system/parts')).toEqual(['owner/theme/night']);
+    });
+
     it('should follow creates, renames and deletes in the part index without reading the whole index again', async () => {
         // Arrange
         const made = parts();

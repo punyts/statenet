@@ -135,6 +135,8 @@ export interface ServicesStorage {
         epochOf?(address: string): Promise<number>;
         /** The addresses saved under a prefix: the part index is rebuilt from them */
         addresses?(prefix: string): Promise<readonly string[]>;
+        /** The addresses saved under a prefix, each with its saved revision: the rebuild loads only what the index lacks */
+        heads?(prefix: string): Promise<ReadonlyMap<string, number>>;
         /** Lets the storage go once the services closed, such as the data folder's lock */
         close?(): void;
     };

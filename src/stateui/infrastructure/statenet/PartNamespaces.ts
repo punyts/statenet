@@ -40,8 +40,14 @@ const RELEASE_CATEGORY = 'statenet.releases';
 /** How long a failed derive waits before each next try */
 const RETRY_MS = [50, 250, 1_000, 4_000];
 
-/** Where the namespaces are saved, and the addresses saved under a prefix, when the storage can list them */
-export type PartStorage = EpochStorage & { addresses?(prefix: string): Promise<readonly string[]> };
+/**
+ * Where the namespaces are saved, and, when the storage can list them, the addresses saved under a prefix, or each with
+ * the revision it is saved at (`heads`, so a rebuild loads only the parts the index lacks or has at an older revision)
+ */
+export type PartStorage = EpochStorage & {
+    addresses?(prefix: string): Promise<readonly string[]>;
+    heads?(prefix: string): Promise<ReadonlyMap<string, number>>;
+};
 
 /**
  * The namespaces of an owner's parts on its node (docs/design/statenet-patterns.md, "Where parts are kept"): an authority
@@ -357,10 +363,19 @@ export class PartNamespaces {
      * Rebuilds the index from the stored parts (a node that starts, or an index lost or behind): an entry for each part
      * the storage holds, unless the index has it at that revision or newer, and no entry for a part whose namespace
      * holds no part with its id, written as one replace of the index (one durable write however many parts changed).
-     * A storage that cannot list its addresses keeps the index as it is
+     * A storage that cannot list its addresses keeps the index as it is. With `heads` only the namespaces whose saved
+     * revision the index lacks are loaded (a part made or changed while its derive was lost), not every part
      */
     private async rebuild(node: PartNode): Promise<void> {
-        if (this.store.addresses === undefined) return;
+        if (this.store.addresses === undefined && this.store.heads === undefined) return;
+        const prefix = `${this.owners.of(this.ownerId)}/`;
+        const heads = this.store.heads === undefined ? undefined : await this.store.heads(prefix);
+        const listed = heads !== undefined ? [...heads.keys()] : await (this.store.addresses as (prefix: string) => Promise<readonly string[]>)(prefix);
+        const addressOf = (entry: PartIndexEntry): string => `${prefix}${PART_KEYS[entry.kind]}/${entry.name}`;
+        // the revision the index has each part's address at; a saved revision at or below it needs no load
+        const indexed = new Map<string, number>();
+        for (const entry of partIndexOf((await node.authority(this.indexAddress())).state()).values()) indexed.set(addressOf(entry), Math.max(entry.revision, indexed.get(addressOf(entry)) ?? 0));
+        const current = (address: string): boolean => heads !== undefined && this.authorities.get(address) === undefined && (heads.get(address) ?? Infinity) <= (indexed.get(address) ?? -1);
         const stateAt = async (address: string): Promise<{ state: unknown; revision: number }> => {
             const open = this.authorities.get(address);
             if (open !== undefined) {
@@ -371,9 +386,11 @@ export class PartNamespaces {
             return { state: stored?.state, revision: stored?.revision ?? 0 };
         };
         const found = new Map<string, { header: PartHeader; name: string; revision: number }>();
-        for (const address of await this.store.addresses(`${this.owners.of(this.ownerId)}/`)) {
+        let loaded = 0;
+        for (const address of listed) {
             const parsed = parseAddress(address);
-            if (parsed === undefined || !isPartAddress(address, this.ownerId, this.owners)) continue;
+            if (parsed === undefined || !isPartAddress(address, this.ownerId, this.owners) || current(address)) continue;
+            loaded++;
             const { state, revision } = await stateAt(address);
             const header = partHeaderOf(state);
             if (header !== undefined) found.set(header.id, { header, name: parsed.key, revision });
@@ -393,8 +410,8 @@ export class PartNamespaces {
             }
             for (const [id, entry] of entries) {
                 if (found.has(id)) continue;
-                const address = `${this.owners.of(this.ownerId)}/${PART_KEYS[entry.kind]}/${entry.name}`;
-                if (partHeaderOf((await stateAt(address)).state)?.id === id) continue;
+                const address = addressOf(entry);
+                if (current(address) || partHeaderOf((await stateAt(address)).state)?.id === id) continue;
                 next.delete(id);
                 differs++;
             }
@@ -404,7 +421,7 @@ export class PartNamespaces {
                 break;
             }
         }
-        report(INDEX_CATEGORY, 'Part index rebuilt', { parts: found.size, changed });
+        report(INDEX_CATEGORY, 'Part index rebuilt', { listed: listed.length, loaded, changed });
     }
 }
 

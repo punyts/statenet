@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **The part index rebuild loads only what the index lacks.** A part storage may give `heads(prefix)`, each saved
+  address with its revision; the rebuild on a node's first index read then loads only the parts whose saved revision
+  the index lacks or has older (an entry lost when a server stopped between a part and its derive), not every part.
+  Fix: a storage without `addresses` (the servers' own) never rebuilt the index, so a lost entry stayed lost.
+  `StatenetPartRepository.test.ts` ("should rebuild an entry the index lost …").
 - **Parts are written together.** `UiPartRepository.writeAll` writes several parts, made or replaced from the revision
   read, all or none, under one write token (one save each of their namespaces and of the part index);
   `WritePart.executeAll` checks each part as `execute` does and stores them with it; `ReleasePart.executeAll`
