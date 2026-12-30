@@ -11,12 +11,19 @@ export type ConnectionAuth =
 export const METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] as const;
 export type Method = (typeof METHODS)[number];
 
-/** How an endpoint's body is sent: JSON, form-encoded (the body template is an object of fields) or text (a string template) */
-export const BODY_KINDS = ['json', 'form', 'text'] as const;
+/**
+ * How an endpoint's body is sent: JSON, form-encoded (the body template is an object of fields), text (a string
+ * template), or media: the bytes of a stored file, the body naming where it is (`MediaBody`)
+ */
+export const BODY_KINDS = ['json', 'form', 'text', 'media'] as const;
 export type BodyKind = (typeof BODY_KINDS)[number];
 
-/** How an endpoint's answer is read: JSON (the default; text that is not JSON stays text), text, or CSV (records by its header row) */
-export const ANSWER_KINDS = ['json', 'text', 'csv'] as const;
+/**
+ * How an endpoint's answer is read: JSON (the default; text that is not JSON stays text), text, CSV (records by its
+ * header row), or media: the bytes are stored in the workspace's media store and the value is `{ media }`, a media
+ * record whose `@bytes` hashes name the stored bytes
+ */
+export const ANSWER_KINDS = ['json', 'text', 'csv', 'media'] as const;
 export type AnswerKind = (typeof ANSWER_KINDS)[number];
 
 /** How an endpoint's records come in pages */
@@ -46,6 +53,37 @@ export interface Paging {
 }
 
 /**
+ * Where a media body's file is: the field `field` of the record `key` (filled from the params) of the workspace's
+ * dataset `dataset`, a media record (an upload, a recording, a media answer kept there)
+ */
+export interface MediaBody {
+    readonly dataset: string;
+    readonly key: string;
+    readonly field: string;
+}
+
+/**
+ * An endpoint read as a feed (P4): each run follows the pages from the saved cursor, writes each item into the
+ * dataset `into` keyed by its provider id, and saves the new cursor only after every record landed
+ */
+export interface EndpointSync {
+    /** Where the next cursor is in each answer, as a dotted path; none (or an empty one) ends the run */
+    readonly cursor: string;
+    /** The query param the saved cursor is sent in; default `cursor` */
+    readonly param?: string;
+    /** Where the items are in each answer, as a dotted path */
+    readonly items: string;
+    /** The field of an item holding its provider id, which keys its record */
+    readonly key: string;
+    /** The workspace dataset the records go to */
+    readonly into: string;
+    /** Each item mapped before it is written: field name to an expression over the item */
+    readonly map?: Readonly<Record<string, string>>;
+    /** When it runs: a cron text that runs at most once each 5 minutes; absent, it runs only when nudged (a hook's `sync`, the agent) */
+    readonly every?: string;
+}
+
+/**
  * One call a connection offers apps, by name: `{param}` in the path, query values, header values and body strings is
  * filled from the request's params; `{secret.<name>}` in a header value is a named secret of the connection, which the
  * app never sees
@@ -72,13 +110,55 @@ export interface Endpoint {
      * value gets `leave`, a path of the server that sends the person there, which the app navigates to
      */
     readonly leave?: string;
+    /** Read as a feed into a dataset (P4) */
+    readonly sync?: EndpointSync;
 }
 
-/** How a hook checks a request is from its sender: an HMAC of the body in a header, a shared token in a header, or a named adapter's own scheme */
-export type HookCheck =
-    | { readonly kind: 'hmac'; readonly header: string; readonly algorithm: 'sha1' | 'sha256' | 'sha512'; readonly encoding: 'hex' | 'base64'; readonly prefix?: string }
-    | { readonly kind: 'token'; readonly header: string }
-    | { readonly kind: 'adapter'; readonly adapter: string };
+/** What a signature signs: the raw body; the URL followed by the form's params sorted by name, each name then value; or a timestamp joined to the body */
+export const SIGNED_PARTS = ['body', 'url-form', 'timestamp-body'] as const;
+export type SignedPart = (typeof SIGNED_PARTS)[number];
+
+/**
+ * A provider's signature scheme as data (P1): an HMAC with the hook's secret, of the part `signs` names, in the
+ * header `header`.
+ * - `prefix`: the signature follows it (`sha256=`, `v0=`); a header may hold several, comma-separated (a rotated secret).
+ * - `pairs`: the header is `t=…,v1=…` pairs: the timestamp is the pair `timestamp`, the signatures every pair `signature`.
+ * - `timestampHeader`: the timestamp comes in a header of its own.
+ * - `base`: for `timestamp-body`, the signed text, `{timestamp}` and `{body}` filled; default `{timestamp}.{body}`.
+ * - `window`: seconds a timestamp (Unix seconds) may be from now, either way; default 300 when there is one. A
+ *   request outside it is refused as a replay.
+ */
+export interface SignatureCheck {
+    readonly kind: 'hmac';
+    readonly header: string;
+    readonly algorithm: 'sha1' | 'sha256' | 'sha512';
+    readonly encoding: 'hex' | 'base64';
+    readonly signs?: SignedPart;
+    readonly prefix?: string;
+    readonly pairs?: { readonly timestamp: string; readonly signature: string };
+    readonly timestampHeader?: string;
+    readonly base?: string;
+    readonly window?: number;
+}
+
+/**
+ * How a hook checks a request is from its sender: a signature scheme, or a shared token in a header. `adapter` is
+ * read only by the channels code until it goes: no hook can be set with it, and a request to one never passes
+ */
+export type HookCheck = SignatureCheck | { readonly kind: 'token'; readonly header: string } | { readonly kind: 'adapter'; readonly adapter: string };
+
+/**
+ * What a hook answers its sender at once (P2), such as TwiML: `body` is a text with `{{ }}` expressions over
+ * `$.body` (the request's form or JSON fields), `$.headers` (only the headers `headers` names, lower-cased) and
+ * each record `reads` names (`$.<name>`, the record of `key`, an expression over the same, in `dataset`). Each
+ * value is escaped for the content type (XML, HTML, JSON); it is computed from what is stored, never by logic
+ */
+export interface HookReplyTemplate {
+    readonly contentType: string;
+    readonly body: string;
+    readonly headers?: readonly string[];
+    readonly reads?: Readonly<Record<string, { readonly dataset: string; readonly key: string }>>;
+}
 
 /** A hook's states that only move forward: the field of the record and each state's rank */
 export interface HookForward {
@@ -127,6 +207,9 @@ export interface Hook {
     readonly name: string;
     readonly check: HookCheck;
     readonly deliver: HookDelivery;
+    readonly reply?: HookReplyTemplate;
+    /** Endpoints of the connection to run as feeds (`sync`) after each delivery: the request nudges them */
+    readonly sync?: readonly string[];
     /** Whether its secret (the HMAC key or the token) is set */
     readonly secretSet: boolean;
 }
@@ -201,6 +284,8 @@ export interface HookInput {
     readonly name: string;
     readonly check: HookCheck;
     readonly deliver: HookDelivery;
+    readonly reply?: HookReplyTemplate;
+    readonly sync?: readonly string[];
 }
 
 /** A hook found by its id, with its connection and secret: for the server's hook route only */
@@ -242,6 +327,10 @@ export interface ConnectionStore {
     hookById(hookId: string): Promise<FoundHook | undefined>;
     saveTokens(id: string, tokens: { readonly accessToken: string; readonly refreshToken?: string; readonly expiresAt?: string }): Promise<void>;
     setEndpoint(id: string, endpoint: Endpoint): Promise<void>;
+    /** The saved cursor of a feed endpoint (`sync`); undefined before its first run finished */
+    cursorOf(id: string, endpoint: string): Promise<string | undefined>;
+    /** Saves a feed endpoint's cursor, once every record of its run landed */
+    saveCursor(id: string, endpoint: string, cursor: string): Promise<void>;
     removeEndpoint(id: string, name: string): Promise<void>;
     remove(id: string): Promise<void>;
     /** Keeps a Connect sign-in under its `state` (only the state's hash is kept), dropping the expired ones */

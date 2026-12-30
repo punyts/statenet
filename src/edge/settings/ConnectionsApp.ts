@@ -3,7 +3,7 @@ import type { ConnectionTexts, Said } from '../http/connectionText.js';
 import type { PageLook } from '../http/pages.js';
 import { fill } from '../http/text.js';
 import type { Connection, Endpoint, Hook } from '../stores/connections.js';
-import { CONNECTION_TEMPLATES } from '../connections/templates.js';
+import type { ConnectionTemplate } from '../connections/templates.js';
 import { recordKey, workspaceRecords } from './SettingsPages.js';
 import type { ManagedWorkspace } from './SettingsPages.js';
 
@@ -21,6 +21,8 @@ export interface ConnectionsView {
     readonly workspaces: readonly Place[];
     readonly workspace: Place;
     readonly connections: readonly Connection[];
+    /** The templates offered: the library's */
+    readonly templates: readonly ConnectionTemplate[];
     /** The connection opened: the first when none is asked for */
     readonly opened?: string;
     /** Where an OAuth provider sends the person back, to register with it */
@@ -86,9 +88,7 @@ function hookLine(t: ConnectionTexts, hook: Hook): string {
     const check =
         hook.check.kind === 'hmac'
             ? fill(t['connections.hook.hmac'], { algorithm: hook.check.algorithm.toUpperCase(), header: hook.check.header, state })
-            : hook.check.kind === 'token'
-              ? fill(t['connections.hook.token'], { header: hook.check.header, state })
-              : fill(t['connections.hook.adapter'], { adapter: hook.check.adapter, state });
+            : fill(t['connections.hook.token'], { header: 'header' in hook.check ? hook.check.header : '', state });
     const deliver = hook.deliver.kind === 'dataset' ? fill(t['connections.hook.dataset'], { dataset: hook.deliver.dataset }) : hook.deliver.kind === 'channel' ? fill(t['connections.hook.channel'], { dataset: hook.deliver.messages }) : fill(t['connections.hook.event'], { event: hook.deliver.event, app: hook.deliver.app });
     return `${check} ${deliver}`;
 }
@@ -148,7 +148,7 @@ export function connectionsData(view: ConnectionsView): Record<string, unknown> 
         '$.data.hooks': Object.fromEntries(
             (opened?.hooks ?? []).map((hook, index) => [recordKey(index), { id: hook.id, name: hook.name, url: `${view.origin}/hooks/${hook.id}`, line: hookLine(t, hook) }])
         ),
-        '$.data.templates': Object.fromEntries(CONNECTION_TEMPLATES.map((template) => [template.name, { id: template.name, name: template.title, summary: template.summary }])),
+        '$.data.templates': Object.fromEntries(view.templates.map((template) => [template.name, { id: template.name, name: template.title, summary: template.summary }])),
         '$.data.connectionPage': {
             notice: connectionSaid(view.look, view.notice),
             error: connectionSaid(view.look, view.error),

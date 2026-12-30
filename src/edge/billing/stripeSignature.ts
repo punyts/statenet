@@ -1,5 +1,4 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import type { HookVerifier, InboundRequest } from './hooks.js';
 
 /** Five minutes either way, as Stripe's own libraries allow */
 export const STRIPE_TOLERANCE_SECONDS = 300;
@@ -13,7 +12,7 @@ export function stripeSignatureOf(body: string, secret: string, at: Date = new D
 /**
  * Why a `Stripe-Signature` header does not sign a body with a secret, or undefined when it does: an HMAC-SHA256 of
  * `<t>.<body>` in hex, any of its `v1` signatures (a rotated secret), `t` within `STRIPE_TOLERANCE_SECONDS` of now.
- * Magnetic's own billing (`Stripe`) and the hook verifier `stripe` both check with it
+ * Magnetic's own billing (`Stripe`) checks with it
  */
 export function stripeSignatureProblem(body: string | Buffer, header: string | undefined, secret: string, now: Date = new Date()): 'unsigned' | 'old' | 'mismatch' | undefined {
     if (header === undefined || header === '') return 'unsigned';
@@ -28,16 +27,4 @@ export function stripeSignatureProblem(body: string | Buffer, header: string | u
         return given.length === expected.length && timingSafeEqual(given, expected);
     });
     return matches ? undefined : 'mismatch';
-}
-
-/**
- * The hook verifier `stripe` (a hook's `check: { kind: 'adapter', adapter: 'stripe' }`): the request's
- * `Stripe-Signature` over its raw body with the hook's secret, the endpoint's signing secret (`whsec_…`). Every edge
- * registers it
- */
-export function stripeVerifier(now: () => Date = () => new Date()): HookVerifier {
-    return {
-        name: 'stripe',
-        verify: (request: InboundRequest, secret: string | undefined) => secret !== undefined && stripeSignatureProblem(request.body, request.headers['stripe-signature'], secret, now()) === undefined
-    };
 }

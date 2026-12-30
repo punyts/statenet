@@ -1,7 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Connection } from '../stores/connections.js';
 import { CallRefused } from './guard.js';
-import { CONNECTION_TEMPLATES } from './templates.js';
+import type { TemplateSource } from './templates.js';
 
 /** How long a leave path works after the call that made it */
 export const LEAVE_TTL_MS = 60 * 60_000;
@@ -14,9 +14,12 @@ export interface LeaveSeal {
     open(sealed: string): string;
 }
 
-/** The hosts a connection's `leave` may send a person to: its template's `leaveHosts`, fixed in code; none for any other */
-export function leaveHostsOf(connection: Pick<Connection, 'template'>): readonly string[] {
-    return CONNECTION_TEMPLATES.find((template) => template.name === connection.template)?.leaveHosts ?? [];
+/**
+ * The hosts a connection's `leave` may send a person to: its template's `leaveHosts`, from the library's templates
+ * (the server's seed, which no workspace writes); none for a connection of no template
+ */
+export async function leaveHostsOf(templates: Pick<TemplateSource, 'named'>, connection: Pick<Connection, 'template'>): Promise<readonly string[]> {
+    return connection.template === undefined ? [] : ((await templates.named(connection.template))?.leaveHosts ?? []);
 }
 
 /**
@@ -28,11 +31,12 @@ export function leaveHostsOf(connection: Pick<Connection, 'template'>): readonly
 export class LeavePages {
     constructor(
         private readonly box: LeaveSeal,
+        private readonly templates: Pick<TemplateSource, 'named'>,
         private readonly now: () => number = () => Date.now()
     ) {}
 
     /** The path of the server that sends a person to `target`, a page the connection's provider answered; refused for any other */
-    pathFor(target: unknown, connection: Pick<Connection, 'name' | 'template'>): string {
+    async pathFor(target: unknown, connection: Pick<Connection, 'name' | 'template'>): Promise<string> {
         if (typeof target !== 'string' || target.length > MAX_LEAVE_URL) throw new CallRefused(`The answer of "${connection.name}" has no page to send the person to.`);
         let url: URL;
         try {
@@ -40,7 +44,7 @@ export class LeavePages {
         } catch {
             throw new CallRefused(`The answer of "${connection.name}" has no page to send the person to.`);
         }
-        const hosts = leaveHostsOf(connection);
+        const hosts = await leaveHostsOf(this.templates, connection);
         if (hosts.length === 0) throw new CallRefused(`The connection "${connection.name}" may not send a person to another site: only a template's, such as stripe, may.`);
         if (url.protocol !== 'https:' || url.username !== '' || url.password !== '' || url.port !== '' || !hosts.includes(url.hostname.toLowerCase())) {
             throw new CallRefused(`The page "${connection.name}" answered is not an https page of ${hosts.join(' or ')}.`);

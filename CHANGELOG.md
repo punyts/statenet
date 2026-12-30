@@ -1,6 +1,39 @@
 # Changelog
 
 ## Unreleased
+- **Providers are configuration, never code.** A connection's provider is data (docs/design/stateui-hard-ip-gaps.md,
+  "Providers are templates"). Breaking.
+  - Signature schemes as data: a hook's `check` is `{ kind: token, header }` or `{ kind: hmac, header, algorithm
+    (sha1 | sha256 | sha512), encoding (hex | base64), signs? (body | url-form | timestamp-body), prefix?, pairs?
+    ({ timestamp, signature }), timestampHeader?, base? (default `{timestamp}.{body}`), window? (seconds, default 300) }`
+    (`signature.ts`, `passes`); a signed time outside the window is refused as a replay. `check: { kind: 'adapter' }`
+    can no longer be set and never passes (the type stays only for the channels code), and the `HookVerifier` registry,
+    `EdgeOptions.hookAdapters` and `stripeVerifier` are gone. Magnetic's billing keeps its Stripe check beside it:
+    `src/edge/billing/stripeSignature.ts` (`stripeSignatureOf`, `stripeSignatureProblem`). Tests:
+    `src/edge/connections/signature.test.ts` (Stripe, Twilio, GitHub and Slack schemes, a token, replays),
+    `src/edge/billing/stripeSignature.test.ts`.
+  - Hook replies: a hook's `reply: { contentType, body, headers?, reads? }` answers the sender at once, a text whose
+    `{{ }}` read the request (`$.body`, the headers it names) and records the hook reads by key, escaped for the
+    content type (XML for TwiML); a repeated request gets the same reply (`reply.ts`). Test: `reply.test.ts`.
+  - Binary bodies: `bodyKind: 'media'` sends a stored file (`{ dataset, key, field }`, the key a `{param}` text) and
+    `answer: 'media'` keeps the bytes in the workspace's media store, the value `{ media: record }` (`MediaAccess`).
+    `$.functions.host.mediaLink` answers a public URL of a stored file, `/media/links/<sealed>`, which expires (at
+    most a week) and works on every server of the key, keeping nothing in memory (`mediaLinks.ts`). Test:
+    `mediaLinks.test.ts`.
+  - Cursor sync: an endpoint's `sync: { cursor, param?, items, key, into, map?, every? }` reads it as a feed (`Feeds`,
+    `sync.ts`): it follows the pages from the saved cursor, writes each item into `into` keyed by its provider id, and
+    saves the cursor only after every record landed, under `exclusive('feed:<connection>')`. `every` (at most once each
+    5 minutes) runs it as a job of the job store (system app `~feeds`); a hook's `sync` names the feeds it nudges.
+    Cursors are kept in the connection's record (`ConnectionStore.cursorOf`, `saveCursor`). Test: `sync.test.ts`.
+  - Templates as data: the connection templates are the records of the library dataset
+    `universal.connection.templates` (seed 4, from stateui-mcp's `library:build`): github, openweather,
+    mapbox-geocoding, gmail, google-calendar, slack, postmark and typeform. The edge reads them through `LibraryTemplates`
+    (cached a minute; `RunningEdge.connectionTemplates`); `leaveHosts` comes from them. The channel templates and
+    the Stripe template are gone from code. Test: `templates.test.ts`, `leave.test.ts`.
+  - The agent's tools `connection_endpoint_write`, `connection_hook_write` and `connection_feed_run`, beside
+    `connection_templates` and `connection_take` (`connectionTools(..., { templates, feeds })`; `channel` is gone from
+    `connection_take`), and the guide's topic `connections`. Tests: statenet-server `src/connections/hooks.test.ts`,
+    `payments.test.ts`.
 - **An owner node lets go of a namespace nobody uses.** `createOwnerMesh` gives its `OwnerNode` an `idleMs` of 5
   minutes (`OwnerMeshOptions.idleMs`): a namespace no write, reader or session reached for that long closes once it is
   durable, and the next write takes it again. Fix: a node kept every namespace it took until another claimed it, so a

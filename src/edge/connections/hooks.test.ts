@@ -1,47 +1,9 @@
-import { createHmac } from 'node:crypto';
 import type { Hook } from '../stores/connections.js';
-import { bodyValue, deliveredRecords, deliveryKey, passes } from './hooks.js';
-import type { HookVerifier, InboundRequest } from './hooks.js';
+import { bodyValue, deliveredRecords, deliveryKey } from './hooks.js';
 
 const body = Buffer.from('{"id":"o1","amount":12}');
-const request = (headers: Record<string, string>): InboundRequest => ({ method: 'POST', url: '/hooks/h1', headers, body });
-const none = new Map<string, HookVerifier>();
 
 describe('hooks', () => {
-    it('should pass an HMAC signature over the raw body, with a prefix, and refuse a wrong one', async () => {
-        // Arrange
-        const signature = createHmac('sha256', 'shh').update(body).digest('hex');
-        const check = { kind: 'hmac', header: 'X-Signature', algorithm: 'sha256', encoding: 'hex', prefix: 'sha256=' } as const;
-
-        // Act
-        const good = await passes(check, request({ 'x-signature': `sha256=${signature}` }), 'shh', none);
-        const wrongKey = await passes(check, request({ 'x-signature': `sha256=${createHmac('sha256', 'other').update(body).digest('hex')}` }), 'shh', none);
-        const noSecret = await passes(check, request({ 'x-signature': `sha256=${signature}` }), undefined, none);
-        const missing = await passes(check, request({}), 'shh', none);
-
-        // Assert
-        expect(good).toBe(true);
-        expect(wrongKey).toBe(false);
-        expect(noSecret).toBe(false);
-        expect(missing).toBe(false);
-    });
-
-    it('should pass a base64 HMAC and a token, and ask a named adapter', async () => {
-        // Arrange
-        const base64 = createHmac('sha512', 'k').update(body).digest('base64');
-        const adapter: HookVerifier = { name: 'acme', verify: async (inbound, secret) => inbound.headers['x-acme'] === secret };
-
-        // Act
-        const hmac = await passes({ kind: 'hmac', header: 'Sig', algorithm: 'sha512', encoding: 'base64' }, request({ sig: base64 }), 'k', none);
-        const token = await passes({ kind: 'token', header: 'X-Token' }, request({ 'x-token': 'abc' }), 'abc', none);
-        const badToken = await passes({ kind: 'token', header: 'X-Token' }, request({ 'x-token': 'abd' }), 'abc', none);
-        const adapted = await passes({ kind: 'adapter', adapter: 'acme' }, request({ 'x-acme': 's' }), 's', new Map([['acme', adapter]]));
-        const unknown = await passes({ kind: 'adapter', adapter: 'nope' }, request({ 'x-acme': 's' }), 's', none);
-
-        // Assert
-        expect([hmac, token, badToken, adapted, unknown]).toEqual([true, true, false, true, false]);
-    });
-
     it('should map delivered records with a key expression, and key them by the delivery without one', () => {
         // Arrange
         const hook: Hook = {

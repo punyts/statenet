@@ -8,7 +8,8 @@ import { CallRefused, guardedCall } from '../connections/guard.js';
 import type { GuardOptions } from '../connections/guard.js';
 import { callEndpoint } from '../connections/httpEffect.js';
 import { mapFromLines } from '../connections/mapping.js';
-import { takeTemplate, templateNamed } from '../connections/templates.js';
+import { takeTemplate } from '../connections/templates.js';
+import type { TemplateSource } from '../connections/templates.js';
 import { connectionTextsOf } from '../http/connectionText.js';
 import type { Said } from '../http/connectionText.js';
 import type { PageLook } from '../http/pages.js';
@@ -33,6 +34,10 @@ export interface ConnectionRouteContext {
     readonly redirect: (response: ServerResponse, location: string) => void;
     /** Where the OAuth providers send the person back to: `<origin>/connections/oauth/callback` */
     readonly origin: () => string;
+    /** The connection templates the page offers: the library's */
+    readonly templates: TemplateSource;
+    /** Schedules a connection's feeds after a change (`Feeds.schedule`); the removed connection for one deleted */
+    readonly scheduleFeeds?: (connection: Connection | undefined, removed?: Connection) => Promise<void>;
     readonly report: (message: string, fields?: Record<string, unknown>) => void;
 }
 
@@ -103,7 +108,7 @@ export function connectionRoutes(context: ConnectionRouteContext) {
             look,
             CONNECTIONS_PAGE,
             connectionsTitle(look),
-            connectionsData({ look, workspaces, workspace, connections: visible(workspace, user, await connections.list(workspace.id)), redirectUri: redirectUri(), origin: context.origin(), off, ...extra }),
+            connectionsData({ look, workspaces, workspace, connections: visible(workspace, user, await connections.list(workspace.id)), templates: await context.templates.all(), redirectUri: redirectUri(), origin: context.origin(), off, ...extra }),
             status
         );
     }
@@ -211,16 +216,18 @@ export function connectionRoutes(context: ConnectionRouteContext) {
             case 'token':
                 check = { kind: 'token', header: text('checkHeader') };
                 break;
-            case 'adapter':
-                check = { kind: 'adapter', adapter: text('adapter') };
-                break;
             default:
                 check = {
                     kind: 'hmac',
                     header: text('checkHeader'),
                     algorithm: text('algorithm') === 'sha1' ? 'sha1' : text('algorithm') === 'sha512' ? 'sha512' : 'sha256',
                     encoding: text('encoding') === 'base64' ? 'base64' : 'hex',
-                    ...(text('prefix') !== '' && { prefix: text('prefix') })
+                    ...(text('prefix') !== '' && { prefix: text('prefix') }),
+                    ...((text('signs') === 'url-form' || text('signs') === 'timestamp-body') && { signs: text('signs') as 'url-form' | 'timestamp-body' }),
+                    ...(text('pairTimestamp') !== '' && text('pairSignature') !== '' && { pairs: { timestamp: text('pairTimestamp'), signature: text('pairSignature') } }),
+                    ...(text('timestampHeader') !== '' && { timestampHeader: text('timestampHeader') }),
+                    ...(text('base') !== '' && { base: text('base') }),
+                    ...(text('window') !== '' && { window: Number(text('window')) })
                 };
         }
         const deliver: HookDelivery =
@@ -242,13 +249,14 @@ export function connectionRoutes(context: ConnectionRouteContext) {
         const action = form.get('do') ?? '';
         const forMe = form.get('forMe') === 'true';
         if (action === 'template') {
-            const template = templateNamed(form.get('template') ?? '');
+            const template = await context.templates.named(form.get('template') ?? '');
             if (template === undefined) throw new CallRefused('No such template.');
             const mine = forMe || template.person === true;
             await placeOf(user, workspaceId, !mine);
             const name = (form.get('name') ?? '').trim();
             const clientId = (form.get('clientId') ?? '').trim();
             const made = await takeTemplate(connections, template, workspaceId, user.id, { ...(name !== '' && { name }), ...(mine && { person: user.id }), ...(clientId !== '' && { clientId }) });
+            await context.scheduleFeeds?.(made);
             return { done: 'made', opened: made.id };
         }
         if (action === 'create') {
@@ -274,6 +282,7 @@ export function connectionRoutes(context: ConnectionRouteContext) {
                 return { done: 'saved', opened: connection.id };
             case 'endpoint':
                 await connections.setEndpoint(connection.id, endpointFrom(form));
+                await context.scheduleFeeds?.(await connections.byId(connection.id));
                 return { done: 'endpointAdded', opened: connection.id };
             case 'namedSecret':
                 await connections.setNamedSecret(connection.id, (form.get('name') ?? '').trim(), form.get('value') ?? '');
@@ -289,10 +298,12 @@ export function connectionRoutes(context: ConnectionRouteContext) {
                 return { done: 'kept', opened: connection.id };
             case 'removeEndpoint':
                 await connections.removeEndpoint(connection.id, form.get('endpoint') ?? '');
+                await context.scheduleFeeds?.(await connections.byId(connection.id), connection);
                 return { done: 'endpointRemoved', opened: connection.id };
             case 'remove':
                 if (form.get('confirm') !== 'true') throw new CallRefused('Tick the box to delete it.');
                 await connections.remove(connection.id);
+                await context.scheduleFeeds?.(undefined, connection);
                 return { done: 'deleted', name: connection.name };
             case 'try': {
                 const endpoint = connection.endpoints.find((each) => each.name === form.get('endpoint'));

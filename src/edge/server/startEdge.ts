@@ -47,10 +47,13 @@ import { fill, textsOf } from '../http/text.js';
 import type { Mailer } from '../mail/Mailer.js';
 import { connectionFacts, paramsOf } from '../connections/facts.js';
 import type { GuardOptions } from '../connections/guard.js';
-import { CallLimits, httpCatalog } from '../connections/httpEffect.js';
+import { CallLimits, httpCatalog, type MediaAccess } from '../connections/httpEffect.js';
 import { connectionTools } from '../connections/agentTools.js';
-import { hookRoutes, type HookVerifier } from '../connections/hooks.js';
+import { hookRoutes } from '../connections/hooks.js';
 import { LeavePages } from '../connections/leave.js';
+import { MediaLinks, mediaLinkRoute } from '../connections/mediaLinks.js';
+import { FEEDS_APP, Feeds } from '../connections/sync.js';
+import { LibraryTemplates, TEMPLATES_DATASET, type TemplateSource } from '../connections/templates.js';
 import { AppWake } from '../../stateui/infrastructure/sync/AppWake.js';
 import { JobRunner, MemoryJobStore } from '../../stateui/index.js';
 import { DIGEST_APP, EdgeNotices } from '../notices/EdgeNotices.js';
@@ -62,7 +65,7 @@ import { HISTORY_READS_PER_MINUTE, historyCatalog } from '../history/historyEffe
 import { guardAuditToggle } from '../history/auditToggle.js';
 import { DataChangePurge } from '../../stateui/infrastructure/sync/dataChanges.js';
 import type { EdgeModel } from '../model/EdgeModel.js';
-import { CHANNEL_STEPS_PER_MINUTE, adapterVerifiers, audioRoute, channelHooks, communicationCatalog } from '../channels/communication.js';
+import { CHANNEL_STEPS_PER_MINUTE, audioRoute, channelHooks, communicationCatalog } from '../channels/communication.js';
 import type { CommunicationAdapters, CommunicationContext, DataWriter } from '../channels/communication.js';
 import { MemoryChannelLedger } from '../channels/ledger.js';
 import type { EventRaiser } from '../connections/hooks.js';
@@ -364,8 +367,6 @@ export interface EdgeOptions {
      * addresses. Refused on any other host
      */
     readonly connectionGuard?: GuardOptions;
-    /** The verifiers of providers' own hook schemes, by name, which a hook's check names (`adapter`) */
-    readonly hookAdapters?: readonly HookVerifier[];
     /**
      * The adapters of outside channels, phone lines, transcribers and speakers (docs/design/communication.md, Ports): apps
      * send through them with `$.functions.host.channel` and handle calls with `$.functions.host.call`, and channel hooks
@@ -433,6 +434,8 @@ export interface RunningEdge {
     readonly budgets: BudgetStore;
     /** Each workspace's connections to outside APIs */
     readonly connections: ConnectionStore;
+    /** The connection templates: records of the library's `universal.connection.templates` */
+    readonly connectionTemplates: TemplateSource;
     readonly grants: GrantStore;
     /** The numbers owners go by in addresses, grants and keys */
     readonly owners: OwnerNumbers;
@@ -597,8 +600,80 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const hostScript = loadHostScript();
     await backend.assertReady();
     const box = options.secretKey === undefined ? undefined : new SecretBox(options.secretKey);
+    // The records of a workspace's dataset by key, and records merged into it, through the workspace's tools
+    const readWorkspaceDataset = async (workspaceId: string, dataset: string, keys: readonly string[]): Promise<Record<string, unknown>> => {
+        const release = workspaces.retain(workspaceId);
+        try {
+            const tools = toolsOf(await workspaces.get(workspaceId));
+            const found: Record<string, unknown> = {};
+            const safe = keys.filter((key) => /^[A-Za-z0-9_-]+$/.test(key));
+            for (let at = 0; at < safe.length; at += 50) {
+                const chunk = safe.slice(at, at + 50);
+                const body = (await run(tools, 'ui_data_query', { dataset, filter: `includes([${chunk.map((key) => `'${key}'`).join(', ')}], $key)`, window: { first: 0, count: chunk.length } })) as { records?: { key: string; record: unknown }[] };
+                for (const each of body.records ?? []) found[each.key] = each.record;
+            }
+            return found;
+        } finally {
+            release();
+        }
+    };
+    const writeWorkspaceDataset = async (workspaceId: string, dataset: string, records: Readonly<Record<string, unknown>>): Promise<void> => {
+        const release = workspaces.retain(workspaceId);
+        try {
+            const tools = toolsOf(await workspaces.get(workspaceId));
+            const entries = Object.entries(records);
+            for (let at = 0; at < entries.length; at += 50) await run(tools, 'ui_data_write', { dataset, operations: entries.slice(at, at + 50).map(([key, value]) => ({ op: 'merge', path: key, value })) });
+        } finally {
+            release();
+        }
+    };
+    // The connection templates: records of the library's dataset (statenet's seed, owner 4), read again each minute
+    const connectionTemplates = new LibraryTemplates(
+        async () => {
+            const release = workspaces.retain(LIBRARY_WORKSPACE_ID);
+            try {
+                const body = (await run(toolsOf(await workspaces.get(LIBRARY_WORKSPACE_ID)), 'ui_data_query', { dataset: TEMPLATES_DATASET, window: { first: 0, count: 100 } })) as { records?: { key: string; record: unknown }[] };
+                return (body.records ?? []).map((each) => each.record);
+            } finally {
+                release();
+            }
+        },
+        (message, fields) => options.report.info(message, fields)
+    );
     // A provider's page an app sends a person to (a hosted checkout): `/leave/<sealed>`, sealed with the server's key
-    const leavePages = box === undefined ? undefined : new LeavePages(box);
+    const leavePages = box === undefined ? undefined : new LeavePages(box, connectionTemplates);
+    // A stored file of a workspace's dataset, served at an unguessable path that expires (`/media/links/<sealed>`)
+    const mediaLinks = box === undefined ? undefined : new MediaLinks(box);
+    /** The media store of a workspace as connections reach it: a record's file, and bytes kept */
+    const workspaceMedia = (workspaceId: string): MediaAccess => ({
+        file: async (place) => {
+            const record = (await readWorkspaceDataset(workspaceId, place.dataset, [place.key]))[place.key];
+            const value = record !== null && typeof record === 'object' ? (record as Record<string, unknown>)[place.field] : undefined;
+            const release = workspaces.retain(workspaceId);
+            try {
+                const media = (await workspaces.get(workspaceId)).mediaEdge;
+                const found = media.found(value);
+                const bytes = found === undefined ? undefined : await media.joined(value);
+                return found === undefined || bytes === undefined ? undefined : { bytes, type: found.type };
+            } finally {
+                release();
+            }
+        },
+        keep: async (name, bytes) => {
+            const release = workspaces.retain(workspaceId);
+            try {
+                const kept = await (await workspaces.get(workspaceId)).mediaEdge.keep(name, bytes);
+                return kept.kind === 'kept' ? kept.record : kept.kind;
+            } finally {
+                release();
+            }
+        }
+    });
+    const mediaLinkOf = (workspaceId: string, place: { readonly dataset: string; readonly key: string; readonly field: string }, minutes?: number): string => {
+        if (mediaLinks === undefined) throw new Error('This server has no key to seal a media link with.');
+        return `${publicOrigin ?? origin}${mediaLinks.make(workspaceId, place, minutes)}`;
+    };
+    const handleMediaLinks = mediaLinks === undefined ? undefined : mediaLinkRoute(mediaLinks, (workspaceId, place) => workspaceMedia(workspaceId).file(place));
     // The product's settings: the system seed's until the seed owners are installed below, then the dataset's
     const settings = new Settings(seedSettings(options.systemSeed), Date.now, (error) => options.report.info('Reading the settings failed', { error: error instanceof Error ? error.message : String(error) }));
     const budgetOptions = options.agent?.budgets ?? DEFAULT_BUDGETS;
@@ -941,7 +1016,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     agentAnswers: false,
                     // The host's functions: the http effect, bound to its workspace here and to each running app when it loads
                     functions: [
-                        httpCatalog({ connections, workspaceId, limits: callLimits, report: (message, fields) => options.report.info(message, fields), guard: connectionGuard, allowed: () => connectionsAllowed(workspaceId), pageOf: personUrl, ...(leavePages !== undefined && { leave: leavePages }) }),
+                        httpCatalog({ connections, workspaceId, limits: callLimits, report: (message, fields) => options.report.info(message, fields), guard: connectionGuard, allowed: () => connectionsAllowed(workspaceId), pageOf: personUrl, ...(leavePages !== undefined && { leave: leavePages }), media: workspaceMedia(workspaceId), ...(mediaLinks !== undefined && { link: (place, minutes) => mediaLinkOf(workspaceId, place, minutes) }) }),
                         // A model call, paid from the agent budget of the workspace's owner: a person's own credit, an org's monthly budget
                         ...(options.model === undefined
                             ? []
@@ -1174,7 +1249,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             const release = workspaces.retain(workspaceId);
             try {
                 const services = await workspaces.get(workspaceId);
-                return { services, tools: [...guardAuditToggle(toolsOf(services), () => managesConnections(userId, workspaceId)), ...(search?.tools(userId, workspaceId, services.parts) ?? []), ...connectionTools(connections, workspaceId, userId, () => managesConnections(userId, workspaceId))], kits: agentKits, release };
+                return { services, tools: [...guardAuditToggle(toolsOf(services), () => managesConnections(userId, workspaceId)), ...(search?.tools(userId, workspaceId, services.parts) ?? []), ...connectionTools(connections, workspaceId, userId, () => managesConnections(userId, workspaceId), { templates: connectionTemplates, feeds })], kits: agentKits, release };
             } catch (error) {
                 release();
                 throw error;
@@ -1383,6 +1458,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const handleOrgSettings = orgSettingsRoutes({ ...orgContext, readForm, sendSeedPage, wantsJson, redirect: (response, location) => redirect(response, location), models: () => agentModels });
     // Inbound hooks of connections (`/hooks/<id>`): checked, kept, answered, then delivered into a dataset of the workspace
     const hookWake = new AppWake(workspaces);
+    // Endpoints read as feeds: a run follows the pages and saves the cursor once every record landed, one per connection
+    const feeds = new Feeds({ connections, writeDataset: writeWorkspaceDataset, exclusive, jobs: logicJobs, guard: connectionGuard, media: workspaceMedia, report: (message, fields) => options.report.info(message, fields) });
     const handleHooks = hookRoutes({
         connections,
         inbox: stores.hookInbox ?? {
@@ -1394,35 +1471,14 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             failed: async () => undefined,
             recent: async () => []
         },
-        adapters: new Map([...(options.communication === undefined ? [] : adapterVerifiers(options.communication)), ...(options.hookAdapters ?? [])].map((adapter) => [adapter.name, adapter])),
         ...(communication !== undefined && { channel: channelHooks(communication) }),
         allowed: connectionsAllowed,
-        writeDataset: async (workspaceId, dataset, records) => {
-            const release = workspaces.retain(workspaceId);
-            try {
-                const tools = toolsOf(await workspaces.get(workspaceId));
-                const entries = Object.entries(records);
-                for (let at = 0; at < entries.length; at += 50) await run(tools, 'ui_data_write', { dataset, operations: entries.slice(at, at + 50).map(([key, value]) => ({ op: 'merge', path: key, value })) });
-            } finally {
-                release();
-            }
-        },
-        // The stored records a hook that moves states forward compares with; keys are the hook's (letters, digits, _ and -)
-        readDataset: async (workspaceId, dataset, keys) => {
-            const release = workspaces.retain(workspaceId);
-            try {
-                const tools = toolsOf(await workspaces.get(workspaceId));
-                const found: Record<string, unknown> = {};
-                const safe = keys.filter((key) => /^[A-Za-z0-9_-]+$/.test(key));
-                for (let at = 0; at < safe.length; at += 50) {
-                    const chunk = safe.slice(at, at + 50);
-                    const body = (await run(tools, 'ui_data_query', { dataset, filter: `includes([${chunk.map((key) => `'${key}'`).join(', ')}], $key)`, window: { first: 0, count: chunk.length } })) as { records?: { key: string; record: unknown }[] };
-                    for (const each of body.records ?? []) found[each.key] = each.record;
-                }
-                return found;
-            } finally {
-                release();
-            }
+        writeDataset: writeWorkspaceDataset,
+        // The stored records a hook that moves states forward compares with, and a reply reads; keys are letters, digits, _ and -
+        readDataset: readWorkspaceDataset,
+        ...(mediaLinks !== undefined && { link: mediaLinkOf }),
+        nudge: async (connection, endpoint) => {
+            await feeds.run(connection, endpoint);
         },
         // A hook's event wakes the app's server logic (AppWake); a guard rule's refusal is final, a missing app is retried
         raiseEvent: async (workspaceId, app, event, payload, person) => {
@@ -1450,7 +1506,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     };
     hookSweep.unref();
     // Due jobs of the apps' server logic, claimed by one server each and fired in their instances (AppWake)
-    const jobRunner = new JobRunner({ store: logicJobs, wake: new AppWake(workspaces), report: options.report, system: { [DIGEST_APP]: (job) => notices.digest(job) } });
+    const jobRunner = new JobRunner({ store: logicJobs, wake: new AppWake(workspaces), report: options.report, system: { [DIGEST_APP]: (job) => notices.digest(job), [FEEDS_APP]: (job) => feeds.job(job) } });
     jobRunner.start();
     // Old entries of the datasets' change logs go after each workspace's retention
     const dataChangePurge = dataChanges === undefined ? undefined : new DataChangePurge(dataChanges, (message, fields) => options.report.info(message, fields));
@@ -1476,6 +1532,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         sendJson,
         redirect: (response, location) => redirect(response, location),
         origin: () => publicOrigin ?? origin,
+        templates: connectionTemplates,
+        scheduleFeeds: (connection, removed) => feeds.schedule(connection, removed),
         report: (message, fields) => options.report.info(message, fields)
     });
     // The component library's own texts by language: the Locale view's and the inspector's Translations
@@ -1739,7 +1797,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             try {
                 const services = await workspaces.get(workspaceId);
                 // The agent's tools: the workspace's and the server's search (data_search, data_similar, knowledge_search)
-                const tools = [...guardAuditToggle(toolsOf(services), () => managesConnections(userId, workspaceId)), ...(search?.tools(userId, workspaceId, services.parts) ?? []), ...connectionTools(connections, workspaceId, userId, () => managesConnections(userId, workspaceId))].filter((tool) => !withheldTools(agentBrowser).has(tool.name));
+                const tools = [...guardAuditToggle(toolsOf(services), () => managesConnections(userId, workspaceId)), ...(search?.tools(userId, workspaceId, services.parts) ?? []), ...connectionTools(connections, workspaceId, userId, () => managesConnections(userId, workspaceId), { templates: connectionTemplates, feeds })].filter((tool) => !withheldTools(agentBrowser).has(tool.name));
                 const knowledge = tools.some((tool) => tool.name === 'knowledge_search');
                 return {
                     tools,
@@ -2157,6 +2215,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         if (await handleAssets(request, response, method, path, url.searchParams)) return true;
         if (await handleHooks(request, response, method, path)) return true;
         if (leavePages !== undefined && (await leavePages.route(request, response, method, path))) return true;
+        if (handleMediaLinks !== undefined && (await handleMediaLinks(response, method, path))) return true;
         if ((await handleAudio?.(response, method, path)) === true) return true;
         if (method === 'GET' && path === '/assets/logo.svg') {
             response.writeHead(200, { ...COMMON_HEADERS, 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=86400' });
@@ -3236,6 +3295,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         agent,
         budgets,
         connections,
+        connectionTemplates,
         grants,
         ...(statenet !== undefined && { statenet }),
         writeTokens: { url: `${(publicOrigin ?? origin).replace(/^http/, 'ws')}${TOKEN_PATH}`, tokens: writeTokens.tokens },

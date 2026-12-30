@@ -1,4 +1,4 @@
-import { stripeSignatureProblem } from '../connections/stripeVerifier.js';
+import { stripeSignatureProblem } from './stripeSignature.js';
 
 /** How Magnetic reaches Stripe: the keys come from the environment, never a page or a document */
 export interface StripeOptions {

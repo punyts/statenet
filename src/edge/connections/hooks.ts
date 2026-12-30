@@ -1,9 +1,10 @@
-import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import type { Connection, ConnectionStore, FoundHook, Hook, HookCheck, HookForward } from '../stores/connections.js';
+import type { Connection, ConnectionStore, FoundHook, Hook, HookForward, MediaBody } from '../stores/connections.js';
 import { CallLimits } from './httpEffect.js';
 import { evaluate, mapRecord, valueAt } from './mapping.js';
-import { stripeVerifier } from './stripeVerifier.js';
+import { passes, type InboundRequest } from './signature.js';
+import { renderReply, replyKeys } from './reply.js';
 import type { ChannelHooks } from '../channels/communication.js';
 
 /** The largest body a hook takes */
@@ -15,51 +16,15 @@ export const MAX_HOOK_RECORDS = 500;
 /** How many times a delivery is tried before it is kept as failed */
 export const MAX_DELIVERY_TRIES = 5;
 
-/** An inbound request as a verifier sees it: the raw body, as the sender signed it */
-export interface InboundRequest {
-    readonly method: string;
-    /** The full URL it was posted to, as the sender knows it (the public origin and the hook's path, with its query) */
-    readonly url: string;
-    /** Header names lower-cased */
-    readonly headers: Readonly<Record<string, string>>;
-    readonly body: Buffer;
-}
+export { passes, type InboundRequest } from './signature.js';
 
 /**
- * Checks that an inbound request comes from its sender: a provider's own scheme (Twilio's signature over the URL and
- * form, a mail provider's, Stripe's timestamped signature). Adapters are registered with the edge by name and a hook
- * names one (`check: { kind: 'adapter', adapter }`). `secret` is the hook's secret, opened; the verifier never logs it
- * or the body
+ * A channel or phone adapter's own check of its provider's requests. Only the channels code uses it; a hook checks its
+ * requests by its own scheme (`HookCheck`), as data
  */
 export interface HookVerifier {
     readonly name: string;
     verify(request: InboundRequest, secret: string | undefined): boolean | Promise<boolean>;
-}
-
-/** Two texts compared in constant time */
-function same(a: string, b: string): boolean {
-    const left = Buffer.from(a);
-    const right = Buffer.from(b);
-    return left.length === right.length && timingSafeEqual(left, right);
-}
-
-/** Whether a request passes a hook's own check: an HMAC of the raw body, or a token, in the named header */
-export async function passes(check: HookCheck, request: InboundRequest, secret: string | undefined, adapters: ReadonlyMap<string, HookVerifier>): Promise<boolean> {
-    if (check.kind === 'adapter') {
-        const adapter = adapters.get(check.adapter);
-        return adapter === undefined ? false : await adapter.verify(request, secret);
-    }
-    if (secret === undefined) return false;
-    const given = request.headers[check.header.toLowerCase()];
-    if (given === undefined) return false;
-    if (check.kind === 'token') return same(given.trim(), secret);
-    const digest = createHmac(check.algorithm, secret).update(request.body).digest(check.encoding);
-    // A header may hold several signatures (a rotated secret): any one of them passes
-    return given.split(',').some((part) => {
-        const signature = part.trim();
-        if (check.prefix === undefined) return same(signature, digest);
-        return signature.startsWith(check.prefix) && same(signature.slice(check.prefix.length), digest);
-    });
 }
 
 /** A request a hook took, waiting to be handled */
@@ -190,16 +155,19 @@ export function forwardRecords(forward: HookForward, records: Readonly<Record<st
 export interface HookContext {
     readonly connections: ConnectionStore;
     readonly inbox: HookInboxStore;
-    readonly adapters?: ReadonlyMap<string, HookVerifier>;
     /** Whether a workspace's connections are on (an org's policy) */
     readonly allowed?: (workspaceId: string) => Promise<boolean>;
     readonly writeDataset: DatasetWriter;
     /** Reads records of a workspace dataset by key, for a hook's `forward`; absent, such a hook's deliveries fail */
     readonly readDataset?: DatasetReader;
     readonly raiseEvent?: EventRaiser;
+    /** Makes a public link to a stored file of a workspace, a full URL, for a reply's `mediaLink`; absent, it gives '' */
+    readonly link?: (workspaceId: string, place: MediaBody, minutes?: number) => string;
+    /** Runs a feed endpoint of a connection (P4), for a hook that nudges it; absent, the nudge is skipped */
+    readonly nudge?: (connection: Connection, endpoint: string) => Promise<void>;
     /** The channel and phone adapters' hooks (`channelHooks`); absent, a channel hook's requests fail */
     readonly channel?: Pick<ChannelHooks, 'deliver' | 'reply'>;
-    /** The origin the senders post to, for a verifier that signs the URL */
+    /** The origin the senders post to, for a scheme that signs the URL */
     readonly origin: () => string;
     readonly report: (message: string, fields: Record<string, unknown>) => void;
     readonly limits?: CallLimits;
@@ -223,17 +191,14 @@ function readBody(request: IncomingMessage, max: number): Promise<Buffer | undef
 }
 
 /**
- * The hooks: `POST /hooks/<id>` checks the request (the hook's HMAC or token, or its adapter), keeps it, answers 200
- * and hands it to the worker, which maps it into records of a dataset or raises an event on an app's server logic.
+ * The hooks: `POST /hooks/<id>` checks the request (the hook's signature scheme or token), keeps it, answers 200 (or
+ * the hook's reply, rendered from the request and the records it reads) and hands it to the worker, which maps it into records of a dataset or raises an event on an app's server logic.
  * Refused: an unknown hook (404), a body over `MAX_HOOK_BYTES` (413), a hook over its requests a minute (429), a
  * request that fails its check (401), a workspace whose connections are off (403). Each request is reported with its
  * workspace, connection, hook and outcome, never its body
  */
 export function hookRoutes(context: HookContext) {
     const limits = context.limits ?? new CallLimits(HOOK_EVENTS_PER_MINUTE);
-    // The verifiers every edge has (`stripe`), then the ones the server registers
-    const builtIn = stripeVerifier(context.now);
-    const adapters = new Map<string, HookVerifier>([[builtIn.name, builtIn], ...(context.adapters ?? new Map<string, HookVerifier>())]);
     let running: Promise<void> | undefined;
     let purged: number | undefined;
     let again = false;
@@ -284,6 +249,10 @@ export function hookRoutes(context: HookContext) {
                 try {
                     await handle(entry, found);
                     await context.inbox.done(entry);
+                    for (const endpoint of found.hook.sync ?? []) {
+                        // A nudged feed runs apart: its failure is its own, never the delivery's
+                        void context.nudge?.(found.connection, endpoint).catch((error: unknown) => context.report('Feed nudge failed', { ...fields, endpoint, reason: error instanceof Error ? error.message.slice(0, 200) : 'failed' }));
+                    }
                     context.report('Hook delivered', { ...fields, connection: found.connection.name, to: found.hook.deliver.kind });
                 } catch (error) {
                     const reason = (error instanceof Error ? error.message : 'failed').slice(0, 300);
@@ -311,6 +280,22 @@ export function hookRoutes(context: HookContext) {
             running = undefined;
         });
         return running;
+    }
+
+    /** A hook's reply, from the request and the records it reads; a read that fails leaves its record out */
+    async function hookReply(found: FoundHook, inbound: InboundRequest): Promise<{ readonly contentType: string; readonly body: string }> {
+        const reply = found.hook.reply as NonNullable<Hook['reply']>;
+        const records: Record<string, unknown> = {};
+        for (const [name, read] of Object.entries(replyKeys(reply, inbound))) {
+            if (context.readDataset === undefined) break;
+            try {
+                records[name] = (await context.readDataset(found.connection.workspaceId, read.dataset, [read.key]))[read.key];
+            } catch {
+                // Answered without it: the sender waits for no read
+            }
+        }
+        const link = context.link;
+        return renderReply(reply, inbound, records, link === undefined ? undefined : (place, minutes) => link(found.connection.workspaceId, place, minutes));
     }
 
     const route = async (request: IncomingMessage, response: ServerResponse, method: string, path: string): Promise<boolean> => {
@@ -342,7 +327,7 @@ export function hookRoutes(context: HookContext) {
         }
         const headers = Object.fromEntries(Object.entries(request.headers).map(([name, value]) => [name.toLowerCase(), Array.isArray(value) ? value.join(', ') : String(value ?? '')]));
         const inbound: InboundRequest = { method, url: `${context.origin()}${request.url ?? path}`, headers, body };
-        if (!(await passes(found.hook.check, inbound, found.secret, adapters))) {
+        if (!passes(found.hook.check, inbound, found.secret, context.now?.())) {
             context.report('Hook refused', { ...fields, why: 'check' });
             answer(response, 401, { error: 'The request did not pass the hook\'s check.' });
             return true;
@@ -358,11 +343,14 @@ export function hookRoutes(context: HookContext) {
         if (delivery === undefined) {
             // Sent again: answered as taken, kept and delivered once
             context.report('Hook request again', { ...fields });
-            answer(response, 200, { received: true, again: true });
+            if (found.hook.reply !== undefined) {
+                const again = await hookReply(found, inbound);
+                response.writeHead(200, { 'Content-Type': again.contentType, 'Cache-Control': 'no-store' }).end(again.body);
+            } else answer(response, 200, { received: true, again: true });
             return true;
         }
         context.report('Hook received', { ...fields, delivery, bytes: body.length });
-        const reply = context.channel?.reply(found, inbound);
+        const reply = found.hook.reply !== undefined ? await hookReply(found, inbound) : context.channel?.reply(found, inbound);
         if (reply !== undefined) response.writeHead(200, { 'Content-Type': reply.contentType, 'Cache-Control': 'no-store' }).end(reply.body);
         else answer(response, 200, { received: true });
         void deliver();

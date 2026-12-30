@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "48d9f6ec-2d02-5fca-a8a8-e85790ddf170",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A connection ready to take for an outside API: its address, sign-in, endpoints, hooks and feeds",
+  "purposes": [
+    "connect to an outside API",
+    "templates of common APIs",
+    "webhooks of a provider"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "summary": {
+      "type": "string",
+      "label": "Summary"
+    },
+    "purposes": {
+      "type": "array",
+      "label": "Purposes"
+    },
+    "baseUrl": {
+      "type": "url",
+      "required": true,
+      "label": "Base URL"
+    },
+    "auth": {
+      "type": "object",
+      "label": "Sign-in",
+      "description": "none, key { in, name, prefix }, oauth-client or oauth-code"
+    },
+    "headers": {
+      "type": "object",
+      "label": "Headers"
+    },
+    "endpoints": {
+      "type": "array",
+      "label": "Endpoints"
+    },
+    "hooks": {
+      "type": "array",
+      "label": "Hooks",
+      "description": "Each { name, check, deliver, reply?, sync? }"
+    },
+    "leaveHosts": {
+      "type": "array",
+      "label": "Leave hosts",
+      "description": "The only hosts an endpoint's leave may send a person to"
+    },
+    "person": {
+      "type": "boolean",
+      "label": "A person's own"
+    },
+    "secret": {
+      "type": "string",
+      "label": "What the person enters"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cfd033d4ef1cdd77d2a087327a1eb06de5f68e4e8c7fa771c9804a5ff7f6fef1"
+  }
+}

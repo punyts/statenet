@@ -2,7 +2,7 @@ import type { FunctionCode, LogicEffectAnswer, LogicEffectFunction } from '@puny
 import type { InstanceCatalog, LogicInstance } from '../../stateui/index.js';
 import type { ConnectionStore } from '../stores/connections.js';
 import { CallRefused, guardedCall } from './guard.js';
-import { APP_PAGE, type Connection, type ConnectionSecrets, type Endpoint, MAX_PAGES } from '../stores/connections.js';
+import { APP_PAGE, type Connection, type ConnectionSecrets, type Endpoint, MAX_PAGES, type MediaBody } from '../stores/connections.js';
 import type { LeavePages } from './leave.js';
 import type { GuardedAnswer, GuardOptions } from './guard.js';
 import { parseCsv } from '../../media/textImport.js';
@@ -14,6 +14,9 @@ const HTTP_NAME = 'http';
 export const HTTP_EFFECT = `$.functions.host.${HTTP_NAME}`;
 /** Its GUID, kept for its life */
 const HTTP_EFFECT_ID = '60871aeb-9cfa-4205-beba-9895049d94bb';
+/** The path apps make a public link to a stored file by: `request { dataset, key, field, minutes? }`, its value `{ url }` */
+export const MEDIA_LINK_EFFECT = '$.functions.host.mediaLink';
+const MEDIA_LINK_ID = 'b2d4c7a0-5f0e-4b8e-9a51-3c6f0d2e7a14';
 
 /** How many calls each app may make a minute, through all its connections */
 export const CALLS_PER_MINUTE = 60;
@@ -127,11 +130,22 @@ export function fillHeader(template: string, params: Readonly<Record<string, unk
     return fill(withSecrets, params).replace(/\u0000/g, '{').replace(/\u0001/g, '}');
 }
 
+/**
+ * The workspace's media store as a call sees it (P3): the bytes of a media record a dataset holds, for a media body,
+ * and an answer's bytes kept as a media record, for a media answer
+ */
+export interface MediaAccess {
+    /** The bytes and type of the media record at `field` of the record `key` of `dataset`; undefined when there is none */
+    file(place: MediaBody): Promise<{ readonly bytes: Uint8Array; readonly type: string } | undefined>;
+    /** Keeps bytes in the media store: their media record, or why it was refused (a type it does not take, the quota) */
+    keep(name: string, bytes: Uint8Array): Promise<Record<string, unknown> | string>;
+}
+
 /** The value of one page's answer: JSON, text or CSV records by the endpoint's `answer` */
-function pageValue(endpoint: Endpoint, answer: GuardedAnswer): unknown {
+export function pageValue(endpoint: Endpoint, answer: GuardedAnswer): unknown {
     if (answer.status < 200 || answer.status >= 300) throw new CallRefused(`The API answered ${answer.status}.`);
     const kind = endpoint.answer ?? 'json';
-    if (kind === 'text') return answer.body;
+    if (kind === 'text' || kind === 'media') return answer.body;
     if (kind === 'csv') {
         const rows = parseCsv(answer.body).filter((row) => row.some((cell) => cell !== ''));
         const head = rows[0] ?? [];
@@ -154,8 +168,8 @@ function pageRecords(endpoint: Endpoint, value: unknown): unknown[] {
     return at;
 }
 
-/** Whether an endpoint answers records: it names where they are, reads pages or answers CSV */
-export const answersRecords = (endpoint: Endpoint): boolean => (endpoint.records ?? '') !== '' || endpoint.answer === 'csv' || endpoint.pages !== undefined;
+/** Whether an endpoint answers records: it names where they are, reads pages or answers CSV (never a media answer) */
+export const answersRecords = (endpoint: Endpoint): boolean => endpoint.answer !== 'media' && ((endpoint.records ?? '') !== '' || endpoint.answer === 'csv' || endpoint.pages !== undefined);
 
 /**
  * The answer as the effect gives it, from the pages read: the records of every page (at the endpoint's path, each
@@ -270,12 +284,25 @@ export interface CallOptions {
     readonly guard: GuardOptions;
     readonly signal?: AbortSignal;
     readonly sleep?: Sleep;
+    /** The workspace's media store, for a media body; absent, such an endpoint is refused */
+    readonly media?: MediaAccess;
+}
+
+/** A media body's bytes: the file its place names, the key filled from the params */
+async function mediaBodyOf(body: MediaBody, params: Readonly<Record<string, unknown>>, media: MediaAccess | undefined): Promise<{ readonly body: Buffer; readonly type: string }> {
+    if (media === undefined) throw new CallRefused('This server cannot send a stored file.');
+    const key = fill(body.key, params);
+    if (!/^[A-Za-z0-9_-]{1,200}$/.test(key)) throw new CallRefused('The key of the file to send is not a record key.');
+    const file = await media.file({ dataset: body.dataset, key, field: body.field });
+    if (file === undefined) throw new CallRefused(`There is no file at ${body.dataset}.${key}.${body.field}.`);
+    return { body: Buffer.from(file.bytes), type: file.type };
 }
 
 /** The body of a call, by the endpoint's kind, and the content type it goes with */
-function bodyOf(endpoint: Endpoint, params: Readonly<Record<string, unknown>>): { readonly body: string; readonly type: string } | undefined {
+async function bodyOf(endpoint: Endpoint, params: Readonly<Record<string, unknown>>, media: MediaAccess | undefined): Promise<{ readonly body: string | Buffer; readonly type: string } | undefined> {
     if (endpoint.body === undefined) return undefined;
     const kind = endpoint.bodyKind ?? 'json';
+    if (kind === 'media') return mediaBodyOf(endpoint.body as MediaBody, params, media);
     if (kind === 'text') return { body: fill(typeof endpoint.body === 'string' ? endpoint.body : JSON.stringify(endpoint.body), params), type: 'text/plain; charset=utf-8' };
     const filled = fillBody(endpoint.body, params);
     if (kind === 'form') {
@@ -313,7 +340,7 @@ export async function callEndpoint(
     } else if (auth.kind === 'oauth-client' || auth.kind === 'oauth-code') {
         headers['Authorization'] = `Bearer ${await accessTokenOf(connections, connection, secrets, options.guard, options.signal)}`;
     }
-    const body = bodyOf(endpoint, params);
+    const body = await bodyOf(endpoint, params, options.media);
     if (body !== undefined) headers['Content-Type'] = body.type;
     const signal = options.signal;
     return withRetry(endpoint.method, () => guardedCall(url.toString(), { method: endpoint.method, headers, ...(body !== undefined && { body: body.body }), ...(signal !== undefined && { signal }) }, options.guard), {
@@ -375,6 +402,15 @@ export async function callPages(connections: ConnectionStore, connection: Connec
 const pageValueOf = (endpoint: Endpoint, answer: GuardedAnswer): unknown => pageValue(endpoint, answer);
 const pageRecordsOf = (endpoint: Endpoint, value: unknown): unknown[] => pageRecords(endpoint, value);
 
+/** A media answer's bytes kept in the workspace's media store: their media record, which names them by hash */
+async function keptMedia(endpoint: Endpoint, answer: GuardedAnswer, media: MediaAccess | undefined): Promise<Record<string, unknown>> {
+    if (answer.status < 200 || answer.status >= 300) throw new CallRefused(`The API answered ${answer.status}.`);
+    if (media === undefined) throw new CallRefused('This server cannot keep an answer as a file.');
+    const kept = await media.keep(endpoint.name, answer.bytes ?? Buffer.from(answer.body, 'utf8'));
+    if (typeof kept === 'string') throw new CallRefused(`The answer was not kept: ${kept}.`);
+    return kept;
+}
+
 /** Options of the http effect of one running app */
 export interface HttpEffectOptions {
     readonly connections: ConnectionStore;
@@ -393,6 +429,10 @@ export interface HttpEffectOptions {
     readonly page?: string;
     /** Makes the server's paths to a provider's page, for an endpoint with `leave`; absent, such an endpoint is refused */
     readonly leave?: Pick<LeavePages, 'pathFor'>;
+    /** The workspace's media store, for media bodies and answers; absent, such endpoints are refused */
+    readonly media?: MediaAccess;
+    /** Makes a public link to a stored file of the workspace (`MediaLinks`), a full URL; absent, `mediaLink` is refused */
+    readonly link?: (place: MediaBody, minutes?: number) => string;
 }
 
 /**
@@ -415,13 +455,37 @@ export function httpCatalog(options: Omit<HttpEffectOptions, 'appId' | 'page'> &
                     required: ['connection', 'endpoint']
                 },
                 outputs: {}
+            },
+            {
+                id: MEDIA_LINK_ID,
+                path: MEDIA_LINK_EFFECT,
+                kind: 'effect',
+                runs: ['server'],
+                summary: 'Makes a public link to a stored file of the workspace that expires',
+                inputs: {
+                    type: 'object',
+                    properties: { dataset: { type: 'string' }, key: { type: 'string' }, field: { type: 'string' }, minutes: { type: 'number' } },
+                    required: ['dataset', 'key', 'field']
+                },
+                outputs: {}
             }
         ],
         load: () => {
             throw new Error('The http effect runs only for an app');
         },
-        loadFor: (_id: string, instance: LogicInstance) =>
+        loadFor: (id: string, instance: LogicInstance) =>
+            id === MEDIA_LINK_ID || id === MEDIA_LINK_EFFECT ? (mediaLinkEffect(options.link) as FunctionCode) :
             httpEffect({ ...options, appId: instance.appId, ...(instance.person !== undefined && { person: instance.person }), ...(options.pageOf !== undefined && { page: options.pageOf(instance.appId) }) }) as FunctionCode
+    };
+}
+
+/** The `mediaLink` effect: a public link to a stored file of the workspace, `{ url }`, that works for `minutes` (default 60) */
+export function mediaLinkEffect(link: HttpEffectOptions['link']): LogicEffectFunction {
+    return async (request) => {
+        if (link === undefined) throw new CallRefused('This server makes no links to stored files.');
+        const asked = (request ?? {}) as Partial<MediaBody & { minutes: number }>;
+        if (typeof asked.dataset !== 'string' || typeof asked.key !== 'string' || typeof asked.field !== 'string') throw new CallRefused('A mediaLink request names a file: { dataset, key, field, minutes? }.');
+        return { value: { url: link({ dataset: asked.dataset, key: asked.key, field: asked.field }, asked.minutes) } as never };
     };
 }
 
@@ -449,14 +513,15 @@ export function httpEffect(options: HttpEffectOptions): LogicEffectFunction {
             // The app's own page is the server's to give: a param of that name from the app is dropped
             const params: Record<string, unknown> = Object.fromEntries(Object.entries(asked.params ?? {}).filter(([name]) => name !== APP_PAGE));
             if (options.page !== undefined) params[APP_PAGE] = options.page;
-            const answers = await callPages(options.connections, connection, endpoint, params, { guard: options.guard ?? {}, signal, ...(options.sleep !== undefined && { sleep: options.sleep }) });
+            const answers = await callPages(options.connections, connection, endpoint, params, { guard: options.guard ?? {}, signal, ...(options.sleep !== undefined && { sleep: options.sleep }), ...(options.media !== undefined && { media: options.media }) });
             status = (answers[0] as GuardedAnswer).status;
+            if (endpoint.answer === 'media') return { value: { media: await keptMedia(endpoint, answers[0] as GuardedAnswer, options.media) } as never };
             const answer = answerOf(endpoint, answers);
             if (endpoint.leave === undefined || options.leave === undefined) return answer;
             // A page of the provider (a hosted checkout): the value gets the server's path that sends the person there
             const target = valueAt(pageValue(endpoint, answers[0] as GuardedAnswer), endpoint.leave);
             const value = answer.value !== null && typeof answer.value === 'object' && !Array.isArray(answer.value) ? answer.value : {};
-            return { value: { ...value, leave: options.leave.pathFor(target, connection) } as never };
+            return { value: { ...value, leave: await options.leave.pathFor(target, connection) } as never };
         } finally {
             options.report('Connection call', { workspace: options.workspaceId, app: options.appId, connection: connection.name, endpoint: endpoint.name, status, ms: Date.now() - started });
         }
