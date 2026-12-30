@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **An owner node lets go of a namespace nobody uses.** `createOwnerMesh` gives its `OwnerNode` an `idleMs` of 5
+  minutes (`OwnerMeshOptions.idleMs`): a namespace no write, reader or session reached for that long closes once it is
+  durable, and the next write takes it again. Fix: a node kept every namespace it took until another claimed it, so a
+  host task's asset load kept each part it wrote open and a pack of 10,000 files ran the host out of memory. Covered by
+  state-sync's `Ownership.test.ts`.
 - **Logic units say `runs: "client"`.** `ui_logic_write`, the guide, the edge Logic page's lanes and texts, and the universal scene seed use the client lane (stateui-app). Breaking. Covered by `src/edge/inspector/viewInfo.test.ts`.
 - **The agent's guide names `$.runtime.view`.** The `spacing` topic says that what acts differently by width is browser
   logic reading `$.runtime.view.below.<sm | md | lg | xl>`, beside `hideBelow` and `showBelow`.

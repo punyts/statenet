@@ -12,6 +12,8 @@ import type { RouteTarget } from './serving.js';
 
 /** The category of an owner node's mesh: node ids, addresses and attempts, never values */
 const CATEGORY = 'statenet.owner';
+/** How long an owned namespace nobody uses stays open (`OwnerMeshOptions.idleMs`) */
+const IDLE_MS = 5 * 60_000;
 
 export interface PeerLinksOptions {
     readonly nodeId: string;
@@ -260,6 +262,12 @@ export interface OwnerMeshOptions {
     readonly directory: () => DirectoryView;
     readonly policy?: ClaimPolicy;
     readonly leaseMs?: number;
+    /**
+     * How long a namespace no write, reader or session reached stays open here: 5 minutes by default
+     * (`OwnerNodeOptions.idleMs`), so a node that writes many namespaces once, such as a host task's asset load, does
+     * not keep them all
+     */
+    readonly idleMs?: number;
     readonly onOwner?: (address: string, owning: boolean, epoch: number) => void;
     /** The address the links of peers and relays come in on */
     readonly listenHost?: string;
@@ -317,6 +325,7 @@ export async function startOwnerMesh(options: OwnerMeshOptions): Promise<OwnerMe
         link: (id) => peers.peer(id),
         ...(options.policy === undefined ? {} : { policy: options.policy }),
         ...(options.leaseMs === undefined ? {} : { leaseMs: options.leaseMs }),
+        idleMs: options.idleMs ?? IDLE_MS,
         ...(options.onOwner === undefined ? {} : { onOwner: options.onOwner })
     });
     const local = createAuthorityUpstream(
