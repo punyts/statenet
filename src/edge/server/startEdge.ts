@@ -65,10 +65,6 @@ import { HISTORY_READS_PER_MINUTE, historyCatalog } from '../history/historyEffe
 import { guardAuditToggle } from '../history/auditToggle.js';
 import { DataChangePurge } from '../../stateui/infrastructure/sync/dataChanges.js';
 import type { EdgeModel } from '../model/EdgeModel.js';
-import { CHANNEL_STEPS_PER_MINUTE, audioRoute, channelHooks, communicationCatalog } from '../channels/communication.js';
-import type { CommunicationAdapters, CommunicationContext, DataWriter } from '../channels/communication.js';
-import { MemoryChannelLedger } from '../channels/ledger.js';
-import type { EventRaiser } from '../connections/hooks.js';
 import { PRINTS_PER_MINUTE, pdfCatalog } from '../print/pdfEffect.js';
 import { connectionRoutes } from './connectionRoutes.js';
 import { viewRoutes } from './viewRoutes.js';
@@ -89,7 +85,7 @@ import { bindingsOf, childPlacements, copiedTree, isUnsafeOperation, makeCompone
 import type { ScopeParts } from '@punyts/stateui-app/document';
 import type { Shapes } from '@punyts/stateui-app/document';
 import { COMPONENT_CATEGORIES, DEMO_WORKSPACE_ID, ICONS_WORKSPACE_ID, IMAGES_WORKSPACE_ID, isMadeAppId, LIBRARY_WORKSPACE_ID, UNIVERSAL_WORKSPACE_ID, THEMES_WORKSPACE_ID, MAX_NODE_OPERATIONS, PAGES_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, SYSTEM_USER_ID } from '../inspector/constants.js';
-import { appLanguages, isLanguageCode, LAYOUTS, libraryFromCatalog, matchLanguage } from '@punyts/stateui-app/core';
+import { appLanguages, hostCatalog, isLanguageCode, LAYOUTS, libraryFromCatalog, MAIL_HOST_FUNCTIONS, matchLanguage } from '@punyts/stateui-app/core';
 import { EDITOR, EDITOR_APP, EDITOR_INPUTS, EDITOR_MODELS, EditorApps, ZOOM_KEYS } from '../editor/EditorApp.js';
 import { isBlankApp, STARTER_APP_LAYOUT, starterScreen } from '../editor/StarterScreen.js';
 import { SeedPages } from '../pages/SeedPages.js';
@@ -367,12 +363,6 @@ export interface EdgeOptions {
      * addresses. Refused on any other host
      */
     readonly connectionGuard?: GuardOptions;
-    /**
-     * The adapters of outside channels, phone lines, transcribers and speakers (docs/design/communication.md, Ports): apps
-     * send through them with `$.functions.host.channel` and handle calls with `$.functions.host.call`, and channel hooks
-     * read what the providers post. Absent, apps have neither effect
-     */
-    readonly communication?: CommunicationAdapters;
     /** Replaces the DNS lookup that verifies an org's domain, for tests */
     readonly resolveTxt?: TxtResolver;
     /**
@@ -715,27 +705,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const askLimits = new CallLimits(ASKS_PER_MINUTE);
     // The PDFs each app printed this minute
     const printLimits = new CallLimits(PRINTS_PER_MINUTE);
-    // Outside channels: the sends and call steps each app made this minute, the sounds calls play and the provider ids;
-    // the data writer and the event raiser are set where the hooks are made
-    const channelLimits = new CallLimits(CHANNEL_STEPS_PER_MINUTE);
-    let writeChannelData: DataWriter = async () => {
-        throw new Error('The server is starting.');
-    };
-    let raiseChannelEvent: EventRaiser | undefined;
-    const communication: CommunicationContext | undefined =
-        options.communication === undefined
-            ? undefined
-            : {
-                  adapters: options.communication,
-                  connections,
-                  ledger: stores.channelLedger ?? new MemoryChannelLedger(),
-                  writeData: (workspaceId, dataset, operations) => writeChannelData(workspaceId, dataset, operations),
-                  raiseEvent: async (...args) => raiseChannelEvent?.(...args),
-                  origin: () => publicOrigin ?? origin,
-                  guard: connectionGuard,
-                  report: (message, fields) => options.report.info(message, fields)
-              };
-    const handleAudio = communication === undefined ? undefined : audioRoute(communication.ledger);
     /** Whether a workspace's apps may call out: a person's always, an org's unless its `connections` policy is off */
     async function connectionsAllowed(workspaceId: string): Promise<boolean> {
         const org = await orgs.byWorkspace(workspaceId);
@@ -1016,6 +985,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     agentAnswers: false,
                     // The host's functions: the http effect, bound to its workspace here and to each running app when it loads
                     functions: [
+                        // A mail message built and read (`$.functions.host.mailBuild`, `mailRead`), for the mail templates' send and feeds
+                        hostCatalog(MAIL_HOST_FUNCTIONS),
                         httpCatalog({ connections, workspaceId, limits: callLimits, report: (message, fields) => options.report.info(message, fields), guard: connectionGuard, allowed: () => connectionsAllowed(workspaceId), pageOf: personUrl, ...(leavePages !== undefined && { leave: leavePages }), media: workspaceMedia(workspaceId), ...(mediaLinks !== undefined && { link: (place, minutes) => mediaLinkOf(workspaceId, place, minutes) }) }),
                         // A model call, paid from the agent budget of the workspace's owner: a person's own credit, an org's monthly budget
                         ...(options.model === undefined
@@ -1038,8 +1009,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                         ...(dataChanges === undefined
                             ? []
                             : [historyCatalog({ log: dataChanges, parts: () => (made as StateUiServices).parts, workspaceId, limits: historyLimits, report: (message, fields) => options.report.info(message, fields) })]),
-                        // Outside channels: sends through email and text connections, and steps of phone calls
-                        ...(communication === undefined ? [] : [communicationCatalog(communication, workspaceId, channelLimits)]),
                         // A document or slide deck printed to PDF in the agent's headless browser, kept as the workspace's media
                         ...(agentBrowsers?.printer === undefined
                             ? []
@@ -1471,7 +1440,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             failed: async () => undefined,
             recent: async () => []
         },
-        ...(communication !== undefined && { channel: channelHooks(communication) }),
         allowed: connectionsAllowed,
         writeDataset: writeWorkspaceDataset,
         // The stored records a hook that moves states forward compares with, and a reply reads; keys are letters, digits, _ and -
@@ -1490,20 +1458,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         report: (message, fields) => options.report.info(message, fields)
     });
     const hookSweep = setInterval(() => void handleHooks.deliver(), 60_000);
-    // The channels write their records through the workspace's tools, and raise their events as the hooks do
-    writeChannelData = async (workspaceId, dataset, operations) => {
-        const release = workspaces.retain(workspaceId);
-        try {
-            const tools = toolsOf(await workspaces.get(workspaceId));
-            for (let at = 0; at < operations.length; at += 50) await run(tools, 'ui_data_write', { dataset, operations: operations.slice(at, at + 50) });
-        } finally {
-            release();
-        }
-    };
-    raiseChannelEvent = async (workspaceId, app, event, payload, person) => {
-        const result = await hookWake.raise({ workspaceId, appId: app, ...(person !== undefined && { person }) }, event, payload as never);
-        if (result.status === 'missing') throw new Error('The workspace has no such app.');
-    };
     hookSweep.unref();
     // Due jobs of the apps' server logic, claimed by one server each and fired in their instances (AppWake)
     const jobRunner = new JobRunner({ store: logicJobs, wake: new AppWake(workspaces), report: options.report, system: { [DIGEST_APP]: (job) => notices.digest(job), [FEEDS_APP]: (job) => feeds.job(job) } });
@@ -2216,7 +2170,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         if (await handleHooks(request, response, method, path)) return true;
         if (leavePages !== undefined && (await leavePages.route(request, response, method, path))) return true;
         if (handleMediaLinks !== undefined && (await handleMediaLinks(response, method, path))) return true;
-        if ((await handleAudio?.(response, method, path)) === true) return true;
         if (method === 'GET' && path === '/assets/logo.svg') {
             response.writeHead(200, { ...COMMON_HEADERS, 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=86400' });
             response.end(LOGO_SVG);

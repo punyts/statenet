@@ -55,7 +55,7 @@ function signedOf(check: SignatureCheck, request: InboundRequest, timestamp: str
  * secret nor the body is ever logged
  */
 export function passes(check: HookCheck, request: InboundRequest, secret: string | undefined, now: Date = new Date()): boolean {
-    if (secret === undefined || check.kind === 'adapter') return false;
+    if (secret === undefined) return false;
     const given = request.headers[check.header.toLowerCase()];
     if (given === undefined || given.trim() === '') return false;
     if (check.kind === 'token') return same(given.trim(), secret);

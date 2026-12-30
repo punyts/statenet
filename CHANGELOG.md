@@ -1,13 +1,23 @@
 # Changelog
 
 ## Unreleased
+- **Mail, texts, calls and speech are templates, not adapters.** Breaking. `src/edge/channels/` is gone: the
+  `EdgeChannel`, `EdgeCall`, `EdgeTranscriber` and `EdgeSpeaker` ports and their mocks, `ChannelLedger`
+  (`EdgeStores.channelLedger`), `AudioShelf`, `EdgeOptions.communication`, the `GET /channels/audio/<token>` route,
+  the effects `$.functions.host.channel` and `$.functions.host.call`, a hook's delivery kind `channel`, the hook check
+  kind `adapter` and `HookVerifier`. Providers are records of `universal.connection.templates` (stateui-mcp: gmail
+  with send and its history feed, jmap, twilio-sms, twilio-voice, deepgram, elevenlabs), and the library module
+  `common.communication.logic` turns an outbox message into a send call and feed records into messages. The host
+  installs the mail functions (`hostCatalog(MAIL_HOST_FUNCTIONS)`: `$.functions.host.mailBuild`, `mailRead`). The
+  guide's topic `communication` describes the templates and the module. Tests: `src/edge/connections`,
+  `src/stateui/infrastructure/mcp`.
 - **Providers are configuration, never code.** A connection's provider is data (docs/design/stateui-hard-ip-gaps.md,
   "Providers are templates"). Breaking.
   - Signature schemes as data: a hook's `check` is `{ kind: token, header }` or `{ kind: hmac, header, algorithm
     (sha1 | sha256 | sha512), encoding (hex | base64), signs? (body | url-form | timestamp-body), prefix?, pairs?
     ({ timestamp, signature }), timestampHeader?, base? (default `{timestamp}.{body}`), window? (seconds, default 300) }`
     (`signature.ts`, `passes`); a signed time outside the window is refused as a replay. `check: { kind: 'adapter' }`
-    can no longer be set and never passes (the type stays only for the channels code), and the `HookVerifier` registry,
+    is gone, and the `HookVerifier` registry,
     `EdgeOptions.hookAdapters` and `stripeVerifier` are gone. Magnetic's billing keeps its Stripe check beside it:
     `src/edge/billing/stripeSignature.ts` (`stripeSignatureOf`, `stripeSignatureProblem`). Tests:
     `src/edge/connections/signature.test.ts` (Stripe, Twilio, GitHub and Slack schemes, a token, replays),
@@ -28,8 +38,8 @@
   - Templates as data: the connection templates are the records of the library dataset
     `universal.connection.templates` (seed 4, from stateui-mcp's `library:build`): github, openweather,
     mapbox-geocoding, gmail, google-calendar, slack, postmark and typeform. The edge reads them through `LibraryTemplates`
-    (cached a minute; `RunningEdge.connectionTemplates`); `leaveHosts` comes from them. The channel templates and
-    the Stripe template are gone from code. Test: `templates.test.ts`, `leave.test.ts`.
+    (cached a minute; `RunningEdge.connectionTemplates`); `leaveHosts` comes from them. The communication
+    adapters and the Stripe template are gone from code. Test: `templates.test.ts`, `leave.test.ts`.
   - The agent's tools `connection_endpoint_write`, `connection_hook_write` and `connection_feed_run`, beside
     `connection_templates` and `connection_take` (`connectionTools(..., { templates, feeds })`; `channel` is gone from
     `connection_take`), and the guide's topic `connections`. Tests: statenet-server `src/connections/hooks.test.ts`,
@@ -109,27 +119,6 @@
 - **The library's online payment.** Seed 4 adds `business.payment.onlinePayment` (title, amount, currency, state, for,
   providerId, paidAt), its state set `business.payment.onlinePaymentState` (pending, paid, failed, refunded) and
   sample records. Test: stateui-mcp `npm run library:check`.
-- **Communication: channels, calls, speech.** Four ports in `src/edge/channels/`: `EdgeChannel` (send, receive,
-  report delivery; email, texts), `EdgeCall` (answer, play, listen, hang up), `EdgeTranscriber` and `EdgeSpeaker`,
-  each with a mock (`MockEdgeChannel`, `MockEdgeCall`, `MockEdgeTranscriber`, `MockEdgeSpeaker`). `EdgeOptions.communication`
-  names the adapters; a connection's `template` picks its adapter, and `providerAccess` gives it the connection's
-  secrets, OAuth token, guarded calls on its own host, its channel hook's URL and a cursor. Server-lane effects
-  `$.functions.host.channel` (send, writing a delivery record that moves queued → sent → delivered/read or failed;
-  `op: watch`) and `$.functions.host.call` (answer, play through a speaker, listen through a transcriber, hang up).
-  A hook's new delivery kind `channel` (`messages`, `deliveries`, `threads`, `map`, `app`, `event`) turns what
-  a provider posts into message records, delivery updates (only forward) and call threads whose words become
-  transcript messages, raising `message`, `ringing`, `heard` and `ended` on the app; an adapter may answer the
-  hook synchronously (`reply`, Twilio's TwiML). `ChannelLedger` (`EdgeStores.channelLedger`, a memory one by
-  default) maps provider ids to records and holds each connection's lock and the sounds a call plays, so every server
-  serves `GET /channels/audio/<token>`. `receive` returns a `ChannelBatch` (events and the next cursor); the hook
-  reads it under the connection's lock and keeps the cursor only after every event landed, so a failed write reads
-  the batch again and two servers never read one cursor at once. Events are keyed by the provider's own id (a
-  received email's sender-chosen Message-ID only threads answers), and only a `mail-token` hook's address carries
-  its secret.
-  Templates `gmail` (now with send and an inbound hook), `jmap`, `twilio-sms`, `twilio-voice`, `deepgram`,
-  `elevenlabs`; `connection_take` takes `channel`. Bodies and addresses are never logged. `guardedCall` sends and
-  answers bytes. The guide's topic `communication` holds the channel and call effects. Tests:
-  `src/edge/channels/communication.test.ts`.
 - **A change log per dataset, opt-in.** A dataset whose body holds `audit: true` (ui_data_write's `audit`, or the
   Data page's switch) has its authority record who changed which record and field, and whether it was added, changed or
   deleted: `DataChangeRecorder` over the `DataChangeLog` port (`EdgeStores.dataChanges`), the party through the

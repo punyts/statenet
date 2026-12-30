@@ -141,11 +141,8 @@ export interface SignatureCheck {
     readonly window?: number;
 }
 
-/**
- * How a hook checks a request is from its sender: a signature scheme, or a shared token in a header. `adapter` is
- * read only by the channels code until it goes: no hook can be set with it, and a request to one never passes
- */
-export type HookCheck = SignatureCheck | { readonly kind: 'token'; readonly header: string } | { readonly kind: 'adapter'; readonly adapter: string };
+/** How a hook checks a request is from its sender: a signature scheme, or a shared token in a header */
+export type HookCheck = SignatureCheck | { readonly kind: 'token'; readonly header: string };
 
 /**
  * What a hook answers its sender at once (P2), such as TwiML: `body` is a text with `{{ }}` expressions over
@@ -185,21 +182,7 @@ export type HookDelivery =
            */
           readonly forward?: HookForward;
       }
-    | { readonly kind: 'event'; readonly app: string; readonly event: string }
-    /**
-     * Read by the channel or phone adapter of the connection's template (docs/design/communication.md, Ports): messages
-     * received become records of `messages` (reshaped by `map`), delivery reports move records of `deliveries`, calls
-     * become threads of `threads` with their transcript lines in `messages`; each raises `event` on `app` when named
-     */
-    | {
-          readonly kind: 'channel';
-          readonly messages: string;
-          readonly deliveries?: string;
-          readonly threads?: string;
-          readonly map?: Readonly<Record<string, string>>;
-          readonly app?: string;
-          readonly event?: string;
-      };
+    | { readonly kind: 'event'; readonly app: string; readonly event: string };
 
 /** An inbound hook of a connection: posted to `/hooks/<id>`, the id unguessable */
 export interface Hook {

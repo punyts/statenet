@@ -76,7 +76,7 @@ export function connectionTools(connections: ConnectionStore, workspaceId: strin
                             signIn: template.auth.kind,
                             personal: template.person === true,
                             endpoints: template.endpoints.map((endpoint) => ({ name: endpoint.name, method: endpoint.method, params: paramsOf(endpoint), answers: endpoint.records !== undefined || endpoint.pages !== undefined || endpoint.map !== undefined ? 'records' : 'a value', ...(endpoint.map !== undefined && { fields: Object.keys(endpoint.map) }), ...(endpoint.leave !== undefined && { leave: 'its value has leave, a page path of the provider (a checkout): navigate there' }) })),
-                            hooks: (template.hooks ?? []).map((hook) => ({ name: hook.name, check: hook.check.kind, delivers: hook.deliver.kind === 'dataset' ? `records of the dataset ${hook.deliver.dataset}` : hook.deliver.kind === 'event' ? `the event ${hook.deliver.event}` : hook.deliver.kind, ...(hook.reply !== undefined && { replies: hook.reply.contentType }) })),
+                            hooks: (template.hooks ?? []).map((hook) => ({ name: hook.name, check: hook.check.kind, delivers: hook.deliver.kind === 'dataset' ? `records of the dataset ${hook.deliver.dataset}` : `the event ${hook.deliver.event}`, ...(hook.reply !== undefined && { replies: hook.reply.contentType }) })),
                             thePersonEnters: template.secret
                         }))
                     }

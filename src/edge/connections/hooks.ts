@@ -5,7 +5,6 @@ import { CallLimits } from './httpEffect.js';
 import { evaluate, mapRecord, valueAt } from './mapping.js';
 import { passes, type InboundRequest } from './signature.js';
 import { renderReply, replyKeys } from './reply.js';
-import type { ChannelHooks } from '../channels/communication.js';
 
 /** The largest body a hook takes */
 export const MAX_HOOK_BYTES = 256 * 1024;
@@ -17,15 +16,6 @@ export const MAX_HOOK_RECORDS = 500;
 export const MAX_DELIVERY_TRIES = 5;
 
 export { passes, type InboundRequest } from './signature.js';
-
-/**
- * A channel or phone adapter's own check of its provider's requests. Only the channels code uses it; a hook checks its
- * requests by its own scheme (`HookCheck`), as data
- */
-export interface HookVerifier {
-    readonly name: string;
-    verify(request: InboundRequest, secret: string | undefined): boolean | Promise<boolean>;
-}
 
 /** A request a hook took, waiting to be handled */
 export interface HookDeliveryEntry {
@@ -165,8 +155,6 @@ export interface HookContext {
     readonly link?: (workspaceId: string, place: MediaBody, minutes?: number) => string;
     /** Runs a feed endpoint of a connection (P4), for a hook that nudges it; absent, the nudge is skipped */
     readonly nudge?: (connection: Connection, endpoint: string) => Promise<void>;
-    /** The channel and phone adapters' hooks (`channelHooks`); absent, a channel hook's requests fail */
-    readonly channel?: Pick<ChannelHooks, 'deliver' | 'reply'>;
     /** The origin the senders post to, for a scheme that signs the URL */
     readonly origin: () => string;
     readonly report: (message: string, fields: Record<string, unknown>) => void;
@@ -218,11 +206,6 @@ export function hookRoutes(context: HookContext) {
                 records = forwardRecords(deliver.forward, records, await context.readDataset(entry.workspaceId, deliver.dataset, Object.keys(records)));
             }
             if (Object.keys(records).length > 0) await context.writeDataset(entry.workspaceId, deliver.dataset, records);
-            return;
-        }
-        if (deliver.kind === 'channel') {
-            if (context.channel === undefined) throw new Error('This server has no channel adapters.');
-            await context.channel.deliver(entry, found, value);
             return;
         }
         if (context.raiseEvent === undefined) throw new Error('This server cannot raise events on an app.');
@@ -350,7 +333,7 @@ export function hookRoutes(context: HookContext) {
             return true;
         }
         context.report('Hook received', { ...fields, delivery, bytes: body.length });
-        const reply = found.hook.reply !== undefined ? await hookReply(found, inbound) : context.channel?.reply(found, inbound);
+        const reply = found.hook.reply !== undefined ? await hookReply(found, inbound) : undefined;
         if (reply !== undefined) response.writeHead(200, { 'Content-Type': reply.contentType, 'Cache-Control': 'no-store' }).end(reply.body);
         else answer(response, 200, { received: true });
         void deliver();
