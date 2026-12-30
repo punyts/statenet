@@ -74,6 +74,17 @@ interface CheckedPart {
     readonly errors: readonly UiBuildError[];
 }
 
+/**
+ * Whether a part's body may name the owner's assets its check reads: an app, a component, a pattern, and a shape or a
+ * prop asset. A file asset (a model, a texture, a source) names none, and reading the owner's assets for each one made
+ * a large org's load slow
+ */
+function namesAssets(kind: PartKind, body: unknown): boolean {
+    if (kind === 'apps' || kind === 'components' || kind === 'patterns') return true;
+    const type = kind === 'assets' && typeof body === 'object' && body !== null ? (body as { type?: unknown }).type : undefined;
+    return type === 'shape' || type === 'prop';
+}
+
 /** The app a part is assembled for, as `loadPartSource` scopes components: an app itself, a component's own app (none for an owner's), none for a pattern */
 function scopeOf(kind: PartKind, name: string, body: unknown): string | null | undefined {
     if (kind === 'apps') return name;
@@ -167,7 +178,7 @@ export class WritePart {
         const lenses = kind === 'models' && (body as UiPartBodies['models']).extends !== undefined ? (await this.parts.list('lenses')).map((lens) => ({ kind: 'lenses' as const, name: lens.name })) : [];
         // A component that belongs to an app is checked with that app's bindings and the parts they name, so it may link its data
         const owning = await this.owningApp(kind, body);
-        const own = await loadPartSource(this.parts, [...partReferences(kind, body), ...lenses, ...(owning === undefined ? [] : partReferences('apps', owning))], kind === 'apps' || kind === 'components' || kind === 'patterns' || kind === 'assets' ? body : undefined, scopeOf(kind, name, body));
+        const own = await loadPartSource(this.parts, [...partReferences(kind, body), ...lenses, ...(owning === undefined ? [] : partReferences('apps', owning))], namesAssets(kind, body) ? body : undefined, scopeOf(kind, name, body));
         const errors = [...this.validator.validatePart(kind, name, body, own, owning?.uses), ...(kind === 'bundles' ? await this.bundleErrors(body as UiPartBodies['bundles']) : [])];
         if (!isValid(errors)) {
             this.report.info('Part write', { kind, name, outcome: 'invalid', errorCount: errors.filter(isBlockingError).length });

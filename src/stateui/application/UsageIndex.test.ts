@@ -95,6 +95,25 @@ describe('UsageIndex and deleteRule', () => {
         });
     });
 
+    it('should follow a user that is rewritten, renamed and removed', () => {
+        // Arrange
+        const index = shopIndex();
+
+        // Act
+        const before = index.usedBy('themes', 'store');
+        index.rename('apps', 'shop', 'market');
+        const renamed = index.usedBy('themes', 'store');
+        index.set('apps', 'market', { ...SHOP, uses: { ...SHOP.uses, themes: [] } } as UiPartBodies['apps']);
+        const rewritten = index.usedBy('themes', 'store');
+        index.remove('logic', 'cart');
+
+        // Assert
+        expect(before).toEqual([{ kind: 'apps', name: 'shop' }]);
+        expect(renamed).toEqual([{ kind: 'apps', name: 'market' }]);
+        expect(rewritten).toEqual([]);
+        expect(index.usedBy('models', 'line')).toEqual([{ kind: 'apps', name: 'market' }]);
+    });
+
     it('should allow deleting a part with no users', () => {
         // Arrange
         const index = shopIndex();

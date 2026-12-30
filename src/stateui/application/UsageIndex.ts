@@ -30,6 +30,8 @@ export interface UsageSource {
 export class UsageIndex {
     private readonly references = new Map<string, readonly PartRef[]>();
     private readonly parts = new Map<string, PartRef>();
+    /** The keys of the parts that name each key: `usedBy` reads it, as a scan of every part was slow in a large org */
+    private readonly users = new Map<string, Set<string>>();
 
     /** The index of every part in `repository` */
     static async build(repository: UiPartRepository): Promise<UsageIndex> {
@@ -42,16 +44,34 @@ export class UsageIndex {
     set<K extends PartKind>(kind: K, name: string, body: UiPartBodies[K]): void {
         const key = keyOf(kind, name);
         this.parts.set(key, { kind, name });
-        this.references.set(
-            key,
-            partReferences(kind, body).filter((ref) => ref.kind !== kind || ref.name !== name)
-        );
+        this.setReferences(key, partReferences(kind, body).filter((ref) => ref.kind !== kind || ref.name !== name));
     }
 
     remove(kind: PartKind, name: string): void {
         const key = keyOf(kind, name);
         this.parts.delete(key);
-        this.references.delete(key);
+        this.setReferences(key, undefined);
+    }
+
+    /** A part's references, kept in `users` too; none removes them */
+    private setReferences(key: string, references: readonly PartRef[] | undefined): void {
+        for (const ref of this.references.get(key) ?? []) {
+            const target = keyOf(ref.kind, ref.name);
+            const users = this.users.get(target);
+            users?.delete(key);
+            if (users?.size === 0) this.users.delete(target);
+        }
+        if (references === undefined) {
+            this.references.delete(key);
+            return;
+        }
+        this.references.set(key, references);
+        for (const ref of references) {
+            const target = keyOf(ref.kind, ref.name);
+            const users = this.users.get(target) ?? new Set<string>();
+            users.add(key);
+            this.users.set(target, users);
+        }
     }
 
     /** Moves a part to its new name with its own references; references to it elsewhere are the writes of those parts */
@@ -59,7 +79,7 @@ export class UsageIndex {
         const references = this.references.get(keyOf(kind, from));
         this.remove(kind, from);
         this.parts.set(keyOf(kind, to), { kind, name: to });
-        this.references.set(keyOf(kind, to), references ?? []);
+        this.setReferences(keyOf(kind, to), references ?? []);
     }
 
     has(kind: PartKind, name: string): boolean {
@@ -69,9 +89,7 @@ export class UsageIndex {
     /** The parts that name this part directly, by kind then name */
     usedBy(kind: PartKind, name: string): PartRef[] {
         const users: PartRef[] = [];
-        for (const [key, references] of this.references) {
-            if (references.some((ref) => ref.kind === kind && ref.name === name)) users.push(this.parts.get(key) as PartRef);
-        }
+        for (const key of this.users.get(keyOf(kind, name)) ?? []) users.push(this.parts.get(key) as PartRef);
         return users.sort(byKindThenName);
     }
 
