@@ -36,6 +36,9 @@ export const TOOL_CODE_TOPICS: Readonly<Record<string, string>> = Object.freeze(
 export const VALIDATION_PREFIX_TOPICS: Readonly<Record<string, string>> = Object.freeze({
     'SUI-LOGIC': 'logic',
     'SUI-LOGIC-FUNCTION': 'functions',
+    'SUI-LOGIC-TIME': 'schedules',
+    'SUI-LOGIC-CRON': 'schedules',
+    'SUI-LOGIC-MAIL': 'communication',
     'SUI-MODULE': 'modules',
     'SUI-USES': 'parts',
     'SUI-USES-NEEDS': 'modules',

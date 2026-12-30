@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **The guide splits logic into logic, queries and schedules, and a topic holds up to 8000 characters.** `queries` holds query, group and aggregate; `schedules` holds timers, durable jobs, `at`, `every` and repeating records; the mail functions move to `communication`. `SUI-LOGIC-TIME` and `SUI-LOGIC-CRON` point at `schedules`, `SUI-LOGIC-MAIL` at `communication`. `MAX_TOPIC_CHARS` is 8000, so a topic keeps its examples and reasons. Covered by `src/stateui/infrastructure/mcp/errorGuide.test.ts` and stateui-mcp's guide tests.
 - **Mail, texts, calls and speech are templates, not adapters.** Breaking. `src/edge/channels/` is gone: the
   `EdgeChannel`, `EdgeCall`, `EdgeTranscriber` and `EdgeSpeaker` ports and their mocks, `ChannelLedger`
   (`EdgeStores.channelLedger`), `AudioShelf`, `EdgeOptions.communication`, the `GET /channels/audio/<token>` route,
