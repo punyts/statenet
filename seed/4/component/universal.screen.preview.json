@@ -25,6 +25,18 @@
       "sales": {
         "dataset": "universal.screen.sampleSales"
       },
+      "conversations": {
+        "dataset": "universal.screen.sampleConversations"
+      },
+      "threads": {
+        "dataset": "universal.screen.sampleThreads"
+      },
+      "messages": {
+        "dataset": "universal.screen.sampleMessages"
+      },
+      "inbox": {
+        "dataset": "universal.screen.sampleInbox"
+      },
       "rooms": {
         "dataset": "personal.home.sampleRooms"
       },
@@ -733,6 +745,877 @@
             },
             "suggested": {
               "variant": "outline"
+            }
+          }
+        }
+      }
+    },
+    "chat-inbox": {
+      "title": "A chat inbox: conversations in a rail, the threads of the open room and its mess",
+      "root": {
+        "component": "panel",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "header": {
+            "component": "toolbar",
+            "justify": "between",
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "Chat"
+              },
+              "actions": {
+                "component": "toolbar",
+                "justify": "end",
+                "children": {}
+              }
+            }
+          },
+          "body": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "md",
+              "align": "stretch",
+              "collapseBelow": "md"
+            },
+            "placement": {
+              "grow": 1
+            },
+            "children": {
+              "rail": {
+                "component": "panel",
+                "padding": "none",
+                "overflow": "scroll",
+                "layout": {
+                  "type": "column",
+                  "gap": "md"
+                },
+                "children": {
+                  "rooms": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "column",
+                      "gap": "sm"
+                    },
+                    "children": {
+                      "heading": {
+                        "component": "text",
+                        "textRole": "label",
+                        "muted": true,
+                        "_text": "Rooms"
+                      },
+                      "list": {
+                        "component": "list",
+                        "selectable": "single",
+                        "overflow": "visible",
+                        "where": {
+                          "kind": "room"
+                        },
+                        "_empty": "No rooms",
+                        "row": {
+                          "component": "panel",
+                          "padding": "none",
+                          "layout": {
+                            "type": "row",
+                            "gap": "sm",
+                            "align": "center"
+                          },
+                          "children": {
+                            "mark": {
+                              "component": "icon",
+                              "name": "hash",
+                              "decorative": true
+                            },
+                            "name": {
+                              "component": "text",
+                              "truncate": 1,
+                              "<-_text": "$row.name",
+                              "placement": {
+                                "grow": 1,
+                                "minWidth": "0"
+                              }
+                            },
+                            "mentions": {
+                              "component": "badge",
+                              "tone": "accent",
+                              "icon": "at",
+                              "hideZero": true,
+                              "_text": "Mentions",
+                              "<-count": "$row.mentions",
+                              "suggested": {
+                                "variant": "solid",
+                                "size": "sm"
+                              }
+                            },
+                            "unread": {
+                              "component": "badge",
+                              "tone": "neutral",
+                              "hideZero": true,
+                              "_text": "Unread",
+                              "<-count": "$row.unread",
+                              "suggested": {
+                                "variant": "soft",
+                                "size": "sm"
+                              }
+                            }
+                          }
+                        },
+                        "<-items": "$.data.conversations",
+                        "<-selected": "$.data.inbox.current.conversation",
+                        "suggested": {
+                          "selectedStyle": "soft",
+                          "hover": "row"
+                        }
+                      }
+                    }
+                  },
+                  "groups": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "column",
+                      "gap": "sm"
+                    },
+                    "children": {
+                      "heading": {
+                        "component": "text",
+                        "textRole": "label",
+                        "muted": true,
+                        "_text": "Groups"
+                      },
+                      "list": {
+                        "component": "list",
+                        "selectable": "single",
+                        "overflow": "visible",
+                        "where": {
+                          "kind": "group"
+                        },
+                        "_empty": "No groups",
+                        "row": {
+                          "component": "panel",
+                          "padding": "none",
+                          "layout": {
+                            "type": "row",
+                            "gap": "sm",
+                            "align": "center"
+                          },
+                          "children": {
+                            "mark": {
+                              "component": "avatar",
+                              "<-_name": "$row.name",
+                              "suggested": {
+                                "size": "sm",
+                                "fallback": "silhouette"
+                              }
+                            },
+                            "name": {
+                              "component": "text",
+                              "truncate": 1,
+                              "<-_text": "$row.name",
+                              "placement": {
+                                "grow": 1,
+                                "minWidth": "0"
+                              }
+                            },
+                            "mentions": {
+                              "component": "badge",
+                              "tone": "accent",
+                              "icon": "at",
+                              "hideZero": true,
+                              "_text": "Mentions",
+                              "<-count": "$row.mentions",
+                              "suggested": {
+                                "variant": "solid",
+                                "size": "sm"
+                              }
+                            },
+                            "unread": {
+                              "component": "badge",
+                              "tone": "neutral",
+                              "hideZero": true,
+                              "_text": "Unread",
+                              "<-count": "$row.unread",
+                              "suggested": {
+                                "variant": "soft",
+                                "size": "sm"
+                              }
+                            }
+                          }
+                        },
+                        "<-items": "$.data.conversations",
+                        "<-selected": "$.data.inbox.current.conversation",
+                        "suggested": {
+                          "selectedStyle": "soft",
+                          "hover": "row"
+                        }
+                      }
+                    }
+                  },
+                  "directs": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "column",
+                      "gap": "sm"
+                    },
+                    "children": {
+                      "heading": {
+                        "component": "text",
+                        "textRole": "label",
+                        "muted": true,
+                        "_text": "Directs"
+                      },
+                      "list": {
+                        "component": "list",
+                        "selectable": "single",
+                        "overflow": "visible",
+                        "where": {
+                          "kind": "direct"
+                        },
+                        "_empty": "No direct messages",
+                        "row": {
+                          "component": "panel",
+                          "padding": "none",
+                          "layout": {
+                            "type": "row",
+                            "gap": "sm",
+                            "align": "center"
+                          },
+                          "children": {
+                            "mark": {
+                              "component": "avatar",
+                              "<-_name": "$row.name",
+                              "<-src": "$row.picture",
+                              "<-presence": "$row.presence",
+                              "suggested": {
+                                "size": "sm"
+                              }
+                            },
+                            "name": {
+                              "component": "text",
+                              "truncate": 1,
+                              "<-_text": "$row.name",
+                              "placement": {
+                                "grow": 1,
+                                "minWidth": "0"
+                              }
+                            },
+                            "mentions": {
+                              "component": "badge",
+                              "tone": "accent",
+                              "icon": "at",
+                              "hideZero": true,
+                              "_text": "Mentions",
+                              "<-count": "$row.mentions",
+                              "suggested": {
+                                "variant": "solid",
+                                "size": "sm"
+                              }
+                            },
+                            "unread": {
+                              "component": "badge",
+                              "tone": "neutral",
+                              "hideZero": true,
+                              "_text": "Unread",
+                              "<-count": "$row.unread",
+                              "suggested": {
+                                "variant": "soft",
+                                "size": "sm"
+                              }
+                            }
+                          }
+                        },
+                        "<-items": "$.data.conversations",
+                        "<-selected": "$.data.inbox.current.conversation",
+                        "suggested": {
+                          "selectedStyle": "soft",
+                          "hover": "row"
+                        }
+                      }
+                    }
+                  }
+                },
+                "placement": {
+                  "basis": "16rem",
+                  "shrink": 0,
+                  "hideBelow": "md"
+                }
+              },
+              "threads": {
+                "component": "panel",
+                "padding": "sm",
+                "overflow": "scroll",
+                "placement": {
+                  "basis": "20rem",
+                  "shrink": 0,
+                  "hideBelow": "md"
+                },
+                "children": {
+                  "list": {
+                    "component": "list",
+                    "selectable": "single",
+                    "rowHeight": "xl",
+                    "sortBy": "",
+                    "_empty": "No threads yet",
+                    "row": {
+                      "component": "panel",
+                      "padding": "none",
+                      "layout": {
+                        "type": "column",
+                        "gap": "sm"
+                      },
+                      "children": {
+                        "top": {
+                          "component": "panel",
+                          "padding": "none",
+                          "layout": {
+                            "type": "row",
+                            "gap": "sm",
+                            "align": "center"
+                          },
+                          "children": {
+                            "subject": {
+                              "component": "text",
+                              "textRole": "title",
+                              "truncate": 1,
+                              "<-_text": "$row.subject",
+                              "placement": {
+                                "grow": 1,
+                                "minWidth": "0"
+                              }
+                            },
+                            "time": {
+                              "component": "text",
+                              "textRole": "caption",
+                              "muted": true,
+                              "<-_text": "$row.lastActivity"
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "component": "panel",
+                          "padding": "none",
+                          "layout": {
+                            "type": "row",
+                            "gap": "sm",
+                            "align": "center"
+                          },
+                          "children": {
+                            "preview": {
+                              "component": "text",
+                              "textRole": "caption",
+                              "muted": true,
+                              "truncate": 1,
+                              "<-_text": "$row.preview",
+                              "placement": {
+                                "grow": 1,
+                                "minWidth": "0"
+                              }
+                            },
+                            "replies": {
+                              "component": "badge",
+                              "icon": "messages",
+                              "hideZero": true,
+                              "_text": "Replies",
+                              "<-count": "$row.replies",
+                              "suggested": {
+                                "variant": "ghost",
+                                "size": "sm"
+                              }
+                            },
+                            "unread": {
+                              "component": "badge",
+                              "tone": "neutral",
+                              "hideZero": true,
+                              "_text": "Unread",
+                              "<-count": "$row.unread",
+                              "suggested": {
+                                "variant": "soft",
+                                "size": "sm"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "<-items": "$.data.threads",
+                    "<-selected": "$.data.inbox.current.thread",
+                    "suggested": {
+                      "selectedStyle": "soft",
+                      "hover": "row",
+                      "divided": true
+                    }
+                  }
+                },
+                "suggested": {
+                  "variant": "outline"
+                }
+              },
+              "stream": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "column",
+                  "gap": "sm"
+                },
+                "children": {
+                  "messages": {
+                    "component": "messageList",
+                    "<-records": "$.data.messages",
+                    "<-typing": "$.data.inbox.current.typing",
+                    "placement": {
+                      "grow": 1
+                    }
+                  },
+                  "composer": {
+                    "component": "composer",
+                    "_placeholder": "Write a message",
+                    "attach": true
+                  }
+                },
+                "placement": {
+                  "grow": 1,
+                  "hideBelow": "md"
+                }
+              },
+              "phone": {
+                "component": "tabs",
+                "active": "chats",
+                "justify": "fill",
+                "placement": {
+                  "grow": 1,
+                  "showBelow": "md"
+                },
+                "children": {
+                  "chats": {
+                    "component": "panel",
+                    "padding": "none",
+                    "overflow": "scroll",
+                    "layout": {
+                      "type": "column",
+                      "gap": "md"
+                    },
+                    "children": {
+                      "rooms": {
+                        "component": "panel",
+                        "padding": "none",
+                        "layout": {
+                          "type": "column",
+                          "gap": "sm"
+                        },
+                        "children": {
+                          "heading": {
+                            "component": "text",
+                            "textRole": "label",
+                            "muted": true,
+                            "_text": "Rooms"
+                          },
+                          "list": {
+                            "component": "list",
+                            "selectable": "single",
+                            "overflow": "visible",
+                            "where": {
+                              "kind": "room"
+                            },
+                            "_empty": "No rooms",
+                            "row": {
+                              "component": "panel",
+                              "padding": "none",
+                              "layout": {
+                                "type": "row",
+                                "gap": "sm",
+                                "align": "center"
+                              },
+                              "children": {
+                                "mark": {
+                                  "component": "icon",
+                                  "name": "hash",
+                                  "decorative": true
+                                },
+                                "name": {
+                                  "component": "text",
+                                  "truncate": 1,
+                                  "<-_text": "$row.name",
+                                  "placement": {
+                                    "grow": 1,
+                                    "minWidth": "0"
+                                  }
+                                },
+                                "mentions": {
+                                  "component": "badge",
+                                  "tone": "accent",
+                                  "icon": "at",
+                                  "hideZero": true,
+                                  "_text": "Mentions",
+                                  "<-count": "$row.mentions",
+                                  "suggested": {
+                                    "variant": "solid",
+                                    "size": "sm"
+                                  }
+                                },
+                                "unread": {
+                                  "component": "badge",
+                                  "tone": "neutral",
+                                  "hideZero": true,
+                                  "_text": "Unread",
+                                  "<-count": "$row.unread",
+                                  "suggested": {
+                                    "variant": "soft",
+                                    "size": "sm"
+                                  }
+                                }
+                              }
+                            },
+                            "<-items": "$.data.conversations",
+                            "<-selected": "$.data.inbox.current.conversation",
+                            "on": {
+                              "select": {
+                                "command": "set",
+                                "target": "#phone.active",
+                                "value": "threads"
+                              }
+                            },
+                            "suggested": {
+                              "selectedStyle": "soft",
+                              "hover": "row"
+                            }
+                          }
+                        }
+                      },
+                      "groups": {
+                        "component": "panel",
+                        "padding": "none",
+                        "layout": {
+                          "type": "column",
+                          "gap": "sm"
+                        },
+                        "children": {
+                          "heading": {
+                            "component": "text",
+                            "textRole": "label",
+                            "muted": true,
+                            "_text": "Groups"
+                          },
+                          "list": {
+                            "component": "list",
+                            "selectable": "single",
+                            "overflow": "visible",
+                            "where": {
+                              "kind": "group"
+                            },
+                            "_empty": "No groups",
+                            "row": {
+                              "component": "panel",
+                              "padding": "none",
+                              "layout": {
+                                "type": "row",
+                                "gap": "sm",
+                                "align": "center"
+                              },
+                              "children": {
+                                "mark": {
+                                  "component": "avatar",
+                                  "<-_name": "$row.name",
+                                  "suggested": {
+                                    "size": "sm",
+                                    "fallback": "silhouette"
+                                  }
+                                },
+                                "name": {
+                                  "component": "text",
+                                  "truncate": 1,
+                                  "<-_text": "$row.name",
+                                  "placement": {
+                                    "grow": 1,
+                                    "minWidth": "0"
+                                  }
+                                },
+                                "mentions": {
+                                  "component": "badge",
+                                  "tone": "accent",
+                                  "icon": "at",
+                                  "hideZero": true,
+                                  "_text": "Mentions",
+                                  "<-count": "$row.mentions",
+                                  "suggested": {
+                                    "variant": "solid",
+                                    "size": "sm"
+                                  }
+                                },
+                                "unread": {
+                                  "component": "badge",
+                                  "tone": "neutral",
+                                  "hideZero": true,
+                                  "_text": "Unread",
+                                  "<-count": "$row.unread",
+                                  "suggested": {
+                                    "variant": "soft",
+                                    "size": "sm"
+                                  }
+                                }
+                              }
+                            },
+                            "<-items": "$.data.conversations",
+                            "<-selected": "$.data.inbox.current.conversation",
+                            "on": {
+                              "select": {
+                                "command": "set",
+                                "target": "#phone.active",
+                                "value": "threads"
+                              }
+                            },
+                            "suggested": {
+                              "selectedStyle": "soft",
+                              "hover": "row"
+                            }
+                          }
+                        }
+                      },
+                      "directs": {
+                        "component": "panel",
+                        "padding": "none",
+                        "layout": {
+                          "type": "column",
+                          "gap": "sm"
+                        },
+                        "children": {
+                          "heading": {
+                            "component": "text",
+                            "textRole": "label",
+                            "muted": true,
+                            "_text": "Directs"
+                          },
+                          "list": {
+                            "component": "list",
+                            "selectable": "single",
+                            "overflow": "visible",
+                            "where": {
+                              "kind": "direct"
+                            },
+                            "_empty": "No direct messages",
+                            "row": {
+                              "component": "panel",
+                              "padding": "none",
+                              "layout": {
+                                "type": "row",
+                                "gap": "sm",
+                                "align": "center"
+                              },
+                              "children": {
+                                "mark": {
+                                  "component": "avatar",
+                                  "<-_name": "$row.name",
+                                  "<-src": "$row.picture",
+                                  "<-presence": "$row.presence",
+                                  "suggested": {
+                                    "size": "sm"
+                                  }
+                                },
+                                "name": {
+                                  "component": "text",
+                                  "truncate": 1,
+                                  "<-_text": "$row.name",
+                                  "placement": {
+                                    "grow": 1,
+                                    "minWidth": "0"
+                                  }
+                                },
+                                "mentions": {
+                                  "component": "badge",
+                                  "tone": "accent",
+                                  "icon": "at",
+                                  "hideZero": true,
+                                  "_text": "Mentions",
+                                  "<-count": "$row.mentions",
+                                  "suggested": {
+                                    "variant": "solid",
+                                    "size": "sm"
+                                  }
+                                },
+                                "unread": {
+                                  "component": "badge",
+                                  "tone": "neutral",
+                                  "hideZero": true,
+                                  "_text": "Unread",
+                                  "<-count": "$row.unread",
+                                  "suggested": {
+                                    "variant": "soft",
+                                    "size": "sm"
+                                  }
+                                }
+                              }
+                            },
+                            "<-items": "$.data.conversations",
+                            "<-selected": "$.data.inbox.current.conversation",
+                            "on": {
+                              "select": {
+                                "command": "set",
+                                "target": "#phone.active",
+                                "value": "threads"
+                              }
+                            },
+                            "suggested": {
+                              "selectedStyle": "soft",
+                              "hover": "row"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "placement": {
+                      "_tab": "Chats",
+                      "icon": "messages"
+                    }
+                  },
+                  "threads": {
+                    "component": "panel",
+                    "padding": "none",
+                    "overflow": "scroll",
+                    "placement": {
+                      "_tab": "Threads",
+                      "icon": "list"
+                    },
+                    "children": {
+                      "list": {
+                        "component": "list",
+                        "selectable": "single",
+                        "rowHeight": "xl",
+                        "sortBy": "",
+                        "_empty": "No threads yet",
+                        "row": {
+                          "component": "panel",
+                          "padding": "none",
+                          "layout": {
+                            "type": "column",
+                            "gap": "sm"
+                          },
+                          "children": {
+                            "top": {
+                              "component": "panel",
+                              "padding": "none",
+                              "layout": {
+                                "type": "row",
+                                "gap": "sm",
+                                "align": "center"
+                              },
+                              "children": {
+                                "subject": {
+                                  "component": "text",
+                                  "textRole": "title",
+                                  "truncate": 1,
+                                  "<-_text": "$row.subject",
+                                  "placement": {
+                                    "grow": 1,
+                                    "minWidth": "0"
+                                  }
+                                },
+                                "time": {
+                                  "component": "text",
+                                  "textRole": "caption",
+                                  "muted": true,
+                                  "<-_text": "$row.lastActivity"
+                                }
+                              }
+                            },
+                            "bottom": {
+                              "component": "panel",
+                              "padding": "none",
+                              "layout": {
+                                "type": "row",
+                                "gap": "sm",
+                                "align": "center"
+                              },
+                              "children": {
+                                "preview": {
+                                  "component": "text",
+                                  "textRole": "caption",
+                                  "muted": true,
+                                  "truncate": 1,
+                                  "<-_text": "$row.preview",
+                                  "placement": {
+                                    "grow": 1,
+                                    "minWidth": "0"
+                                  }
+                                },
+                                "replies": {
+                                  "component": "badge",
+                                  "icon": "messages",
+                                  "hideZero": true,
+                                  "_text": "Replies",
+                                  "<-count": "$row.replies",
+                                  "suggested": {
+                                    "variant": "ghost",
+                                    "size": "sm"
+                                  }
+                                },
+                                "unread": {
+                                  "component": "badge",
+                                  "tone": "neutral",
+                                  "hideZero": true,
+                                  "_text": "Unread",
+                                  "<-count": "$row.unread",
+                                  "suggested": {
+                                    "variant": "soft",
+                                    "size": "sm"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "<-items": "$.data.threads",
+                        "<-selected": "$.data.inbox.current.thread",
+                        "on": {
+                          "select": {
+                            "command": "set",
+                            "target": "#phone.active",
+                            "value": "messages"
+                          }
+                        },
+                        "suggested": {
+                          "selectedStyle": "soft",
+                          "hover": "row",
+                          "divided": true
+                        }
+                      }
+                    }
+                  },
+                  "messages": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "column",
+                      "gap": "sm"
+                    },
+                    "children": {
+                      "messages": {
+                        "component": "messageList",
+                        "<-records": "$.data.messages",
+                        "<-typing": "$.data.inbox.current.typing",
+                        "placement": {
+                          "grow": 1
+                        }
+                      },
+                      "composer": {
+                        "component": "composer",
+                        "_placeholder": "Write a message",
+                        "attach": true
+                      }
+                    },
+                    "placement": {
+                      "_tab": "Messages",
+                      "icon": "message"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -2949,7 +3832,7 @@
     }
   },
   "@version": {
-    "version": "8.1.0",
-    "hash": "sha256:d5f87f76caa880151e69c755aefafce632d85b487b943454a307ec6a90173537"
+    "version": "8.2.0",
+    "hash": "sha256:ad52689894e7c7334093a5cd3cdf4d80aade0f8760c7bc8ff5b0863db3d6324a"
   }
 }

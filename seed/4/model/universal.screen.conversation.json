@@ -1,0 +1,49 @@
+{
+  "@part": {
+    "id": "af9bcf9a-3a4c-5f78-ad41-e5d705fefb23",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A conversation as a chat rail lists it: a room, group or direct with its unread and mention counts",
+  "purposes": [
+    "list the conversations of a chat inbox",
+    "sample rooms and directs for a chat screen"
+  ],
+  "fields": {
+    "kind": {
+      "type": "string",
+      "required": true,
+      "label": "Kind",
+      "description": "room, group or direct"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "unread": {
+      "type": "integer",
+      "default": 0,
+      "label": "Unread"
+    },
+    "mentions": {
+      "type": "integer",
+      "default": 0,
+      "label": "Mentions"
+    },
+    "presence": {
+      "type": "string",
+      "label": "Presence",
+      "description": "online, away or offline, for a direct"
+    },
+    "picture": {
+      "type": "url",
+      "label": "Picture",
+      "description": "An https: or data: picture URL of the other person of a direct"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9fffa62efb8b1ae26f1ba9d9343f8157723f9e194b311545b0cbdd6b6228e198"
+  }
+}

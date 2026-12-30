@@ -1,0 +1,406 @@
+{
+  "@part": {
+    "id": "75c1f35b-afad-5eec-93bd-ebc59f92a740",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "padding": "none",
+    "overflow": "scroll",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "rooms": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "label",
+            "muted": true,
+            "_text": "Rooms"
+          },
+          "list": {
+            "component": "list",
+            "selectable": "single",
+            "selectedStyle": "soft",
+            "hover": "row",
+            "overflow": "visible",
+            "where": {
+              "kind": "room"
+            },
+            "_empty": "No rooms",
+            "row": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "mark": {
+                  "component": "icon",
+                  "name": "hash",
+                  "decorative": true
+                },
+                "name": {
+                  "component": "text",
+                  "truncate": 1,
+                  "<-_text": "$row.name",
+                  "placement": {
+                    "grow": 1,
+                    "minWidth": "0"
+                  }
+                },
+                "mentions": {
+                  "component": "badge",
+                  "tone": "accent",
+                  "variant": "solid",
+                  "size": "sm",
+                  "icon": "at",
+                  "hideZero": true,
+                  "_text": "Mentions",
+                  "<-count": "$row.mentions"
+                },
+                "unread": {
+                  "component": "badge",
+                  "tone": "neutral",
+                  "variant": "soft",
+                  "size": "sm",
+                  "hideZero": true,
+                  "_text": "Unread",
+                  "<-count": "$row.unread"
+                }
+              }
+            },
+            "items": {
+              "general": {
+                "kind": "room",
+                "name": "general",
+                "unread": 3,
+                "mentions": 1
+              },
+              "design": {
+                "kind": "room",
+                "name": "design",
+                "unread": 0,
+                "mentions": 0
+              },
+              "launch": {
+                "kind": "group",
+                "name": "Launch crew",
+                "unread": 2,
+                "mentions": 0
+              },
+              "dana": {
+                "kind": "direct",
+                "name": "Dana Reyes",
+                "presence": "online",
+                "unread": 1,
+                "mentions": 0
+              },
+              "lee": {
+                "kind": "direct",
+                "name": "Lee Okafor",
+                "presence": "away",
+                "unread": 0,
+                "mentions": 0
+              },
+              "sam": {
+                "kind": "direct",
+                "name": "Sam Ito",
+                "presence": "offline",
+                "unread": 0,
+                "mentions": 0
+              }
+            },
+            "selected": "general"
+          }
+        }
+      },
+      "groups": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "label",
+            "muted": true,
+            "_text": "Groups"
+          },
+          "list": {
+            "component": "list",
+            "selectable": "single",
+            "selectedStyle": "soft",
+            "hover": "row",
+            "overflow": "visible",
+            "where": {
+              "kind": "group"
+            },
+            "_empty": "No groups",
+            "row": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "mark": {
+                  "component": "avatar",
+                  "size": "sm",
+                  "fallback": "silhouette",
+                  "<-_name": "$row.name"
+                },
+                "name": {
+                  "component": "text",
+                  "truncate": 1,
+                  "<-_text": "$row.name",
+                  "placement": {
+                    "grow": 1,
+                    "minWidth": "0"
+                  }
+                },
+                "mentions": {
+                  "component": "badge",
+                  "tone": "accent",
+                  "variant": "solid",
+                  "size": "sm",
+                  "icon": "at",
+                  "hideZero": true,
+                  "_text": "Mentions",
+                  "<-count": "$row.mentions"
+                },
+                "unread": {
+                  "component": "badge",
+                  "tone": "neutral",
+                  "variant": "soft",
+                  "size": "sm",
+                  "hideZero": true,
+                  "_text": "Unread",
+                  "<-count": "$row.unread"
+                }
+              }
+            },
+            "items": {
+              "general": {
+                "kind": "room",
+                "name": "general",
+                "unread": 3,
+                "mentions": 1
+              },
+              "design": {
+                "kind": "room",
+                "name": "design",
+                "unread": 0,
+                "mentions": 0
+              },
+              "launch": {
+                "kind": "group",
+                "name": "Launch crew",
+                "unread": 2,
+                "mentions": 0
+              },
+              "dana": {
+                "kind": "direct",
+                "name": "Dana Reyes",
+                "presence": "online",
+                "unread": 1,
+                "mentions": 0
+              },
+              "lee": {
+                "kind": "direct",
+                "name": "Lee Okafor",
+                "presence": "away",
+                "unread": 0,
+                "mentions": 0
+              },
+              "sam": {
+                "kind": "direct",
+                "name": "Sam Ito",
+                "presence": "offline",
+                "unread": 0,
+                "mentions": 0
+              }
+            },
+            "selected": "general"
+          }
+        }
+      },
+      "directs": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "heading": {
+            "component": "text",
+            "textRole": "label",
+            "muted": true,
+            "_text": "Directs"
+          },
+          "list": {
+            "component": "list",
+            "selectable": "single",
+            "selectedStyle": "soft",
+            "hover": "row",
+            "overflow": "visible",
+            "where": {
+              "kind": "direct"
+            },
+            "_empty": "No direct messages",
+            "row": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "mark": {
+                  "component": "avatar",
+                  "size": "sm",
+                  "<-_name": "$row.name",
+                  "<-src": "$row.picture",
+                  "<-presence": "$row.presence"
+                },
+                "name": {
+                  "component": "text",
+                  "truncate": 1,
+                  "<-_text": "$row.name",
+                  "placement": {
+                    "grow": 1,
+                    "minWidth": "0"
+                  }
+                },
+                "mentions": {
+                  "component": "badge",
+                  "tone": "accent",
+                  "variant": "solid",
+                  "size": "sm",
+                  "icon": "at",
+                  "hideZero": true,
+                  "_text": "Mentions",
+                  "<-count": "$row.mentions"
+                },
+                "unread": {
+                  "component": "badge",
+                  "tone": "neutral",
+                  "variant": "soft",
+                  "size": "sm",
+                  "hideZero": true,
+                  "_text": "Unread",
+                  "<-count": "$row.unread"
+                }
+              }
+            },
+            "items": {
+              "general": {
+                "kind": "room",
+                "name": "general",
+                "unread": 3,
+                "mentions": 1
+              },
+              "design": {
+                "kind": "room",
+                "name": "design",
+                "unread": 0,
+                "mentions": 0
+              },
+              "launch": {
+                "kind": "group",
+                "name": "Launch crew",
+                "unread": 2,
+                "mentions": 0
+              },
+              "dana": {
+                "kind": "direct",
+                "name": "Dana Reyes",
+                "presence": "online",
+                "unread": 1,
+                "mentions": 0
+              },
+              "lee": {
+                "kind": "direct",
+                "name": "Lee Okafor",
+                "presence": "away",
+                "unread": 0,
+                "mentions": 0
+              },
+              "sam": {
+                "kind": "direct",
+                "name": "Sam Ito",
+                "presence": "offline",
+                "unread": 0,
+                "mentions": 0
+              }
+            },
+            "selected": "general"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.rooms.children.list.items",
+      "description": "The conversations listed under Rooms: link it with <-items to the conversations, a keyed map of { kind, name, unread, mentions, presence, picture }; the section shows those whose kind is room. Link all three sections to the same records"
+    },
+    {
+      "path": "children.rooms.children.list.selected",
+      "description": "Link it with <-selected to where the key of the open conversation is read and written; link all three sections to the same path, so one conversation is marked across them"
+    },
+    {
+      "path": "children.groups.children.list.items",
+      "description": "The conversations listed under Groups: link it with <-items to the conversations, a keyed map of { kind, name, unread, mentions, presence, picture }; the section shows those whose kind is group. Link all three sections to the same records"
+    },
+    {
+      "path": "children.groups.children.list.selected",
+      "description": "Link it with <-selected to where the key of the open conversation is read and written; link all three sections to the same path, so one conversation is marked across them"
+    },
+    {
+      "path": "children.directs.children.list.items",
+      "description": "The conversations listed under Directs: link it with <-items to the conversations, a keyed map of { kind, name, unread, mentions, presence, picture }; the section shows those whose kind is direct. Link all three sections to the same records"
+    },
+    {
+      "path": "children.directs.children.list.selected",
+      "description": "Link it with <-selected to where the key of the open conversation is read and written; link all three sections to the same path, so one conversation is marked across them"
+    },
+    {
+      "path": "children.rooms.children.list.on.select",
+      "description": "What picking a conversation does besides marking it, such as turning a phone layout to its threads; the same for the groups and directs lists"
+    },
+    {
+      "path": "children.directs.children.heading._text",
+      "description": "The heading of the directs section; the rooms and groups headings sit at the same path in their sections"
+    }
+  ],
+  "summary": "A rail of conversations in sections (rooms, groups, directs), each with unread and mention counts and presence",
+  "category": "conversation",
+  "purposes": [
+    "list the rooms and direct messages of a chat",
+    "pick a conversation from a side rail",
+    "show unread counts per conversation",
+    "show who is online among direct messages"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4895cc1567501390bfb951f9e40298d72bd87c4d40673c59d8745cafa4df02c6"
+  }
+}

@@ -32,6 +32,10 @@
       "description": "The messages shown: link it with <-records to an array in $.data of records { id, author, text, time, streaming, own }, own true on the reader's own messages so they sit at the end of the line (as bubbles where the theme draws them); a reply that streams in is one record whose text is rewritten per chunk, with streaming true until it ends (the row shows a typing indicator meanwhile)"
     },
     {
+      "path": "children.messages.typing",
+      "description": "Link it with <-typing to the names of the people typing now (a list, or a keyed map of names), usually a shared value of the open thread: a line under the messages says who is typing, with pulsing dots"
+    },
+    {
       "path": "children.composer.streaming",
       "description": "Link it with <-streaming to a boolean that is true while a reply streams: the send button becomes a stop button that raises stop"
     },
@@ -64,7 +68,7 @@
     "build a support chat screen"
   ],
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:83371466b97a50452a2e524fd46a95be5d170bf36181842af6b5d883624f4feb"
+    "version": "1.3.0",
+    "hash": "sha256:ae4b216f9372dbede1bb96d9575899b906040207f58f15511eb86efd93f0f582"
   }
 }
