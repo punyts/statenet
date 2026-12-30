@@ -275,6 +275,20 @@ hour. Server-lane logic reads the log with `$.functions.host.history` (`historyC
 `{ data, key?, party?, from?, to?, before?, limit? }`, where `data` names a dataset binding of the app, answers
 `{ entries, next }` with entries a `timeline` shows.
 
+### Notices
+Server-lane logic tells members of its workspace with `notice { value: { to, title, body?, screen?, state? } }`
+(`to` a party or a list of parties, never an address) and sets its own count for a person with
+`badge { value: { count, to? } }`. `EdgeNotices` (the `AppNotices` port of `AppLogicOptions.notices`) turns parties
+into current members (`PartyStore.userOf`, then membership), keeps each notice (`EdgeStores.notices`, Postgres's
+`PgNoticeStore`; `MemoryNoticeStore` when absent) and delivers it as the person prefers: by email at once
+(`Mailer.notice`), in a daily digest at 08:00 UTC (a job of the job store under the app id `~notices`, handed to
+`EdgeNotices.digest` by `JobRunner`'s `system` handlers), and by Web Push when `EdgeOptions.vapid` is set: a push
+carries no payload, and the service worker `/notices-worker.js` fetches `/notices/latest` to show it. Your apps lists
+the notices (`GET /notices`); opening one (`/notices/<id>`) marks it read, writes its `state` (paths under `$.app`)
+into the person's instance and goes to its screen. `POST /notices/read`, `/notices/preferences` and
+`/notices/push` mark read, save the preferences and keep a browser's subscription. Titles, bodies and addresses are
+never reported.
+
 ## The node services
 `@punyts/statenet/node` (Node only) is a server's part in the statenet (docs/design/statenet-seed.md, stage 5b):
 

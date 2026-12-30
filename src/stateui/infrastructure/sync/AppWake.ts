@@ -79,6 +79,22 @@ export class AppWake {
         return this.within(target, 'missing', (services, app) => services.instanceStates.fireJob(app, target.person ?? target.workspaceId, id, run));
     }
 
+    /**
+     * Writes values under `$.app` into a person's instance of the app, as a person's writes (opening a notice writes the
+     * state it names, docs/design/stateui-hard-ip-gaps.md, G5); paths outside `$.app` are left out. The reason when a
+     * guard refused one
+     */
+    async open(target: WakeTarget, values: Readonly<Record<string, unknown>>): Promise<WakeResult> {
+        return this.within<WakeResult>(target, { status: 'missing' }, async (services, app) => {
+            for (const [path, value] of Object.entries(values)) {
+                if (!path.startsWith('$.app.')) continue;
+                const refused = await services.instanceStates.raise(app, target.person ?? target.workspaceId, path, value as JsonValue);
+                if (refused !== undefined) return { status: 'refused', reason: refused };
+            }
+            return { status: 'raised' };
+        });
+    }
+
     /** Records an event in the app's event record for the agent (`ui_events_read`): a job that ran out of tries is `job.failed` */
     async record(target: WakeTarget, name: string, payload: JsonValue): Promise<void> {
         const services = await this.workspaces.get(target.workspaceId);

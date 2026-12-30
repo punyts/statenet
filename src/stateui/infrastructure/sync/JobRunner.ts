@@ -23,6 +23,11 @@ export interface JobRunnerOptions {
     /** Default 1 h */
     readonly maxBackoffMs?: number;
     readonly now?: () => number;
+    /**
+     * The host's own jobs by the app id they are kept under, one no app has (the daily notice digest): run by the
+     * handler instead of an app's logic, retried and completed like any job
+     */
+    readonly system?: Readonly<Record<string, (job: ClaimedJob) => Promise<WakeFireResult>>>;
 }
 
 /**
@@ -81,7 +86,8 @@ export class JobRunner {
         const target = { workspaceId: job.instance.workspaceId, appId: job.instance.appId, person: job.instance.person };
         let outcome: WakeFireResult;
         try {
-            outcome = await this.options.wake.fire(target, job.id, job.run);
+            const handler = this.options.system?.[job.instance.appId];
+            outcome = handler === undefined ? await this.options.wake.fire(target, job.id, job.run) : await handler(job);
         } catch (error) {
             await this.failed(job, reasonOf(error));
             return;

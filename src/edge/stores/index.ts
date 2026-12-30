@@ -17,6 +17,7 @@ import type { GrantStore, ShareAnswerStore } from './sharing.js';
 import type { PendingRequestStore, StateHeadStore } from './state.js';
 import type { StampStore } from './storage.js';
 import type { PartyStore } from './parties.js';
+import type { NoticeStore } from '../notices/NoticeStore.js';
 
 export * from './accounts.js';
 export * from './admin.js';
@@ -62,10 +63,12 @@ export interface EdgeStores {
     readonly hookInbox?: HookInboxStore;
     /** The durable jobs of the apps' server logic (`after`, `at`, `every`); without it, they are kept in memory and lost at a restart */
     readonly logicJobs?: JobStore;
-    /** The change logs of the datasets that turn one on (`audit`, G8); without it, no dataset keeps one */
-    readonly dataChanges?: DataChangeLog;
+    /** The notices apps send to members, their badges, delivery preferences and push subscriptions (G5); without it, kept in memory */
+    readonly notices?: NoticeStore;
     /** The provider ids of the channels' deliveries, messages and calls (docs/design/communication.md, Ports); without it, kept in memory */
     readonly channelLedger?: ChannelLedger;
+    /** The change logs of the datasets that turn one on (`audit`, G8); without it, no dataset keeps one */
+    readonly dataChanges?: DataChangeLog;
     readonly orgs: OrgStore;
     readonly domains: OrgDomainStore;
     readonly policies: OrgPolicyStore;

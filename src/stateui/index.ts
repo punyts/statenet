@@ -175,6 +175,7 @@ export * from './infrastructure/sync/AppWake.js';
 export * from './infrastructure/sync/JobRunner.js';
 export * from './infrastructure/sync/MemoryJobStore.js';
 export * from './application/ports/JobStore.js';
+export * from './application/ports/AppNotices.js';
 export * from './application/ports/DataChangeLog.js';
 export * from './infrastructure/sync/dataChanges.js';
 export * from './infrastructure/sync/AuthorityInstanceStates.js';

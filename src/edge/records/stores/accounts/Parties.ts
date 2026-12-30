@@ -31,6 +31,15 @@ export class Parties implements PartyStore {
         return partyIn(await this.records.read(workspaceId), userId);
     }
 
+    async userOf(workspaceId: string, party: string): Promise<string | undefined> {
+        const parties = recordAt(await this.records.read(workspaceId), 'parties');
+        if (typeof parties !== 'object' || parties === null || Array.isArray(parties)) return undefined;
+        for (const [userId, record] of Object.entries(parties)) {
+            if (typeof record === 'object' && record !== null && !Array.isArray(record) && record['party'] === party) return userId;
+        }
+        return undefined;
+    }
+
     async partyOf(workspaceId: string, userId: string): Promise<string> {
         const found = await this.find(workspaceId, userId);
         if (found !== undefined) return found;

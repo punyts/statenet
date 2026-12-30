@@ -17,7 +17,12 @@ const EN = {
     'role.owner': 'an owner',
     'role.admin': 'an admin',
     'role.builder': 'a builder',
-    'role.member': 'a member'
+    'role.member': 'a member',
+    'notice.subject': '{app}: {title}',
+    'notice.open': 'Open it in {service}',
+    'notice.why': 'You get this email because your notices from {service} come by email. You can change that on Your apps, under Notices.',
+    'digest.subject': '{count} unread notices on {service}',
+    'digest.lead': 'Your unread notices on {service}:'
 } as const;
 
 export type MailTextKey = keyof typeof EN;
@@ -35,7 +40,12 @@ const DE: MailTexts = {
     'role.owner': 'Inhaber',
     'role.admin': 'Admin',
     'role.builder': 'Builder',
-    'role.member': 'Mitglied'
+    'role.member': 'Mitglied',
+    'notice.subject': '{app}: {title}',
+    'notice.open': 'In {service} öffnen',
+    'notice.why': 'Du bekommst diese E-Mail, weil deine Mitteilungen von {service} per E-Mail kommen. Das kannst du unter Deine Apps bei Mitteilungen ändern.',
+    'digest.subject': '{count} ungelesene Mitteilungen in {service}',
+    'digest.lead': 'Deine ungelesenen Mitteilungen in {service}:'
 };
 
 const FR: MailTexts = {
@@ -50,7 +60,12 @@ const FR: MailTexts = {
     'role.owner': 'propriétaire',
     'role.admin': 'administrateur',
     'role.builder': 'créateur',
-    'role.member': 'membre'
+    'role.member': 'membre',
+    'notice.subject': '{app} : {title}',
+    'notice.open': 'Ouvrir dans {service}',
+    'notice.why': 'Vous recevez cet e-mail parce que vos notifications de {service} arrivent par e-mail. Vous pouvez changer cela dans Vos applications, sous Notifications.',
+    'digest.subject': '{count} notifications non lues sur {service}',
+    'digest.lead': 'Vos notifications non lues sur {service} :'
 };
 
 const ES: MailTexts = {
@@ -65,7 +80,12 @@ const ES: MailTexts = {
     'role.owner': 'propietario',
     'role.admin': 'administrador',
     'role.builder': 'creador',
-    'role.member': 'miembro'
+    'role.member': 'miembro',
+    'notice.subject': '{app}: {title}',
+    'notice.open': 'Abrir en {service}',
+    'notice.why': 'Recibes este correo porque tus avisos de {service} llegan por correo. Puedes cambiarlo en Tus aplicaciones, en Avisos.',
+    'digest.subject': '{count} avisos sin leer en {service}',
+    'digest.lead': 'Tus avisos sin leer en {service}:'
 };
 
 const ALL: Readonly<Record<Language, MailTexts>> = { en: EN, de: DE, fr: FR, es: ES };

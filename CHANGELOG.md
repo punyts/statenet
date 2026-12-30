@@ -1,6 +1,21 @@
 # Changelog
 
 ## Unreleased
+- **Notices, app badges, mail and Web Push (G5).** The server-lane commands `notice` and `badge` reach the logic host
+  through the `AppNotices` port (`AppLogicOptions.notices`, `workspaceServices` option `notices`); `EdgeNotices`
+  implements it: parties become members through the new `PartyStore.userOf` (a party no current member holds is
+  dropped), an app sends at most 120 a minute, each notice is kept per person (`NoticeStore`, `EdgeStores.notices`,
+  `MemoryNoticeStore`; 500 per person) and delivered by the person's preferences: email per notice through
+  `Mailer.notice` (one template, `noticeMessage`, SES and memory mailers), or a daily digest kept as a job
+  (`DIGEST_APP`, handled by `JobRunner`'s new `system` handlers), and Web Push to each subscribed browser
+  (`webPushSender`: payload-less, VAPID ES256 from `EdgeOptions.vapid`; the service worker at `/notices-worker.js`
+  fetches `/notices/latest`; a subscription the push service drops is removed). Routes (`noticeRoutes`):
+  `GET /notices`, `GET /notices/latest`, `GET|POST /notices/<id>` (marks read, writes the notice's `$.app` state
+  into the person's instance through the new `AppWake.open`, goes to `/apps/<id>/screens/<screen>`),
+  `POST /notices/read`, `POST /notices/preferences`, `POST /notices/push`. Your apps' data gains each card's
+  `badge`, `$.data.notices` and the unread count, preferences and push key under `$.data.home`. Titles, bodies and
+  addresses are never reported. The guide's logic and effects topics and ui_logic_write describe both commands. Tests:
+  `src/edge/notices/EdgeNotices.test.ts`, `src/edge/notices/webPush.test.ts`, `src/edge/mail/noticeMessage.test.ts`.
 - **Payments for apps through Stripe.** The connection template `stripe` holds the endpoints `checkout`, which
   creates a Checkout Session, and `payment`, which reads one. Its hook `payments` merges each paid, failed, expired or
   refunded event into the `payments` record that `metadata.payment` names. The hook verifier `stripe`

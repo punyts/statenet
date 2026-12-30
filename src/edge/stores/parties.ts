@@ -10,4 +10,6 @@ export interface PartyStore {
     partyOf(workspaceId: string, userId: string): Promise<string>;
     /** The person's party in the workspace, if they have one */
     find(workspaceId: string, userId: string): Promise<string | undefined>;
+    /** The person a party of the workspace is, if any: how a notice addressed to a party finds its member */
+    userOf(workspaceId: string, party: string): Promise<string | undefined>;
 }

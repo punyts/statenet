@@ -52,6 +52,29 @@ export interface HomeCard {
     readonly own?: boolean;
     /** An app of theirs, or a share they accepted: it opens on a press. False while a share waits for Accept or Reject */
     readonly answered?: boolean;
+    /** The app's own count for the person, which its logic sets with `badge` (docs/design/stateui-hard-ip-gaps.md, G5); 0 shows none */
+    readonly badge?: number;
+}
+
+/** A notice as Your apps lists it */
+export interface HomeNotice {
+    readonly id: string;
+    readonly app: string;
+    readonly title: string;
+    readonly body: string;
+    /** Opens it: marks it read and goes to its page */
+    readonly href: string;
+    readonly read: boolean;
+    /** When it came, in words */
+    readonly when: string;
+}
+
+/** How notices reach the person, and the key a browser subscribes to push with when the server sends push */
+export interface HomeNoticeSettings {
+    readonly emailNotices: boolean;
+    readonly pushNotices: boolean;
+    readonly dailyDigest: boolean;
+    readonly push?: { readonly key: string; readonly worker: string };
 }
 
 /** The person's agent use, in words and in cents for the ring */
@@ -86,6 +109,10 @@ export interface HomeData {
      */
     readonly personas?: Readonly<Record<string, SettingsSet>>;
     readonly persona?: string;
+    /** The person's newest notices, and how many are unread (G5) */
+    readonly notices?: readonly HomeNotice[];
+    readonly unread?: number;
+    readonly noticeSettings?: HomeNoticeSettings;
 }
 
 /**
@@ -132,6 +159,7 @@ export function homeData(data: HomeData, look: PageLook, tab: string = FIRST_TAB
         '$.data.apps': byId(data.apps),
         '$.data.orgs': byId(data.orgs ?? []),
         '$.data.invites': byId(data.invites ?? []),
+        '$.data.notices': Object.fromEntries((data.notices ?? []).map((notice) => [notice.id, notice])),
         '$.data.home': {
             opensOn: tab,
             requestsLine: requests === 0 ? '' : fill(textsOf(look.language)['home.requestsWaiting'], { count: String(requests) }),
@@ -145,7 +173,13 @@ export function homeData(data: HomeData, look: PageLook, tab: string = FIRST_TAB
             usageToday: usage.today,
             usedCents: usage.usedCents,
             totalCents: Math.max(1, usage.totalCents),
-            usageTone: usage.tone
+            usageTone: usage.tone,
+            unread: data.unread ?? 0,
+            emailNotices: data.noticeSettings?.emailNotices ?? true,
+            pushNotices: data.noticeSettings?.pushNotices ?? false,
+            dailyDigest: data.noticeSettings?.dailyDigest ?? false,
+            pushKey: data.noticeSettings?.push?.key ?? '',
+            pushWorker: data.noticeSettings?.push?.worker ?? ''
         }
     };
 }

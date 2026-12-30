@@ -1,7 +1,7 @@
 import type { Report } from '@punyts/core';
 import { FunctionTable } from '@punyts/stateui-app/core';
 import type { RuntimeMe } from '../../domain/RuntimeMe.js';
-import type { ComponentLibrary, FunctionCatalog, FunctionCode, LogicEffectInfo, LogicFireOutcome, LogicJob, LogicJobs, LogicTraceRun } from '@punyts/stateui-app/core';
+import type { ComponentLibrary, FunctionCatalog, FunctionCode, LogicEffectInfo, LogicFireOutcome, LogicBadge, LogicJob, LogicJobs, LogicNotice, LogicTraceRun } from '@punyts/stateui-app/core';
 import type { JsonValue as SyncValue } from '@punyts/state-sync';
 import { createAuthority } from '@punyts/state-sync/authority';
 import type { Authority, AuthorityOptions, NamespaceStorage, ServerWrite } from '@punyts/state-sync/authority';
@@ -20,6 +20,7 @@ import { PeerShares } from './PeerShares.js';
 import type { PeerMeeting } from './PeerShares.js';
 import type { InstanceWriteValue } from '../../application/ports/InstanceStates.js';
 import type { JobInstance, JobStore } from '../../application/ports/JobStore.js';
+import type { AppNotices, NoticeInstance } from '../../application/ports/AppNotices.js';
 
 /** A client emit, with the app and the id of the view that raised it */
 export type AppEmitHandler = (appId: string, name: string, value: JsonValue | undefined, viewId: string) => void;
@@ -120,6 +121,8 @@ export interface AppLogicOptions {
      * (`JobRunner`); absent: they run in memory while the instance runs, within a day
      */
     jobs?: JobStore;
+    /** Where the logic's `notice` and `badge` commands go (docs/design/stateui-hard-ip-gaps.md, G5); absent: they fail */
+    notices?: AppNotices;
 }
 
 /**
@@ -136,6 +139,11 @@ function instanceJobs(store: JobStore, instance: JobInstance, failed: (reason: s
         set: (job: LogicJob) => after(() => store.set(instance, job)),
         drop: (id: string) => after(() => store.drop(instance, id))
     };
+}
+
+/** The notices of one instance's logic: its commands with the instance they come from */
+function noticesFor(notices: AppNotices, instance: NoticeInstance): { notice(notice: LogicNotice): void; badge(badge: LogicBadge): void } {
+    return { notice: (notice) => notices.notice(instance, notice), badge: (badge) => notices.badge(instance, badge) };
 }
 
 /**
@@ -338,7 +346,8 @@ export class AppAuthorities {
             this.logic.limits,
             this.logic.jobs === undefined || key === undefined
                 ? undefined
-                : instanceJobs(this.logic.jobs, { workspaceId: key.ownerId, appId: key.appId, person: key.person }, (reason) => report.info('App jobs were not stored', { app: appId, reason }))
+                : instanceJobs(this.logic.jobs, { workspaceId: key.ownerId, appId: key.appId, person: key.person }, (reason) => report.info('App jobs were not stored', { app: appId, reason })),
+            this.logic.notices === undefined || key === undefined ? undefined : noticesFor(this.logic.notices, { workspaceId: key.ownerId, appId: key.appId, person: key.person })
         );
         this.logics.set(namespace, logic);
         if (person !== undefined && this.logic.me !== undefined) {

@@ -53,6 +53,10 @@ import { hookRoutes, type HookVerifier } from '../connections/hooks.js';
 import { LeavePages } from '../connections/leave.js';
 import { AppWake } from '../../stateui/infrastructure/sync/AppWake.js';
 import { JobRunner, MemoryJobStore } from '../../stateui/index.js';
+import { DIGEST_APP, EdgeNotices } from '../notices/EdgeNotices.js';
+import { MemoryNoticeStore } from '../notices/MemoryNoticeStore.js';
+import { NOTICE_WORKER_PATH, noticeRoutes } from '../notices/noticeRoutes.js';
+import { type VapidKeys, webPushSender } from '../notices/webPush.js';
 import { ASKS_PER_MINUTE, askCatalog } from '../model/askEffect.js';
 import { HISTORY_READS_PER_MINUTE, historyCatalog } from '../history/historyEffect.js';
 import { DataChangePurge } from '../../stateui/infrastructure/sync/dataChanges.js';
@@ -349,6 +353,11 @@ export interface EdgeOptions {
     readonly secretKey?: string;
     /** Sends invites by email (`sesMailer`); without one, an invite's link is only shown to the person who made it */
     readonly mailer?: Mailer;
+    /**
+     * The VAPID key pair and subject the server signs Web Push with (docs/design/stateui-hard-ip-gaps.md, G5); absent,
+     * notices reach people in Your apps and by email only
+     */
+    readonly vapid?: VapidKeys;
     /**
      * What an app's calls to outside APIs may reach, for tests and a development server on loopback: http, and private
      * addresses. Refused on any other host
@@ -874,6 +883,26 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     };
     // The durable jobs of the apps' server logic, fired by the job runner below (docs/design/stateui-hard-ip-gaps.md, G2)
     const logicJobs = stores.logicJobs ?? new MemoryJobStore();
+    // The notices apps' server logic sends to members, delivered by each person's preference (G5)
+    const notices = new EdgeNotices({
+        store: stores.notices ?? new MemoryNoticeStore(),
+        parties: stores.parties,
+        isMember: async (workspaceId, userId) => userId.toLowerCase() === workspaceId.toLowerCase() || (await stores.directory.orgOfWorkspace(workspaceId, userId)) !== undefined,
+        person: async (userId) => {
+            const user = await accounts.user(userId);
+            if (user === undefined) return undefined;
+            return { ...(user.email !== undefined && { email: user.email }), language: lookOfSettings(settingsInUse(await settingsOf(userId)), undefined).language };
+        },
+        appName: async (workspaceId, appId) => (await (await workspaces.get(workspaceId)).instanceViews.find(appId))?.name,
+        origin: publicOrigin ?? origin,
+        ...(options.mailer !== undefined && { mailer: options.mailer }),
+        ...(options.vapid !== undefined && { push: webPushSender(options.vapid, connectionGuard) }),
+        jobs: logicJobs,
+        open: async (instance, values) => {
+            await new AppWake(workspaces).open({ workspaceId: instance.workspaceId, appId: instance.appId, person: instance.person }, values);
+        },
+        report: options.report
+    });
     // The datasets' change logs (G8), read by apps through the history effect, at most so many reads an app a minute
     const dataChanges = stores.dataChanges;
     const historyLimits = new CallLimits(HISTORY_READS_PER_MINUTE);
@@ -953,6 +982,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     ],
                     logicLimits: options.logicLimits ?? DEFAULT_LOGIC_LIMITS,
                     jobs: logicJobs,
+                    // the notices and badges its server-lane logic sends
+                    notices,
                     ...(dataChanges !== undefined && { dataChanges }),
                     // who each person is here, for their instances' server-lane logic (`$.runtime.me`)
                     me: async (person) => runtimeMe(person, await owners.nameOf(workspaceId)),
@@ -1402,7 +1433,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     };
     hookSweep.unref();
     // Due jobs of the apps' server logic, claimed by one server each and fired in their instances (AppWake)
-    const jobRunner = new JobRunner({ store: logicJobs, wake: new AppWake(workspaces), report: options.report });
+    const jobRunner = new JobRunner({ store: logicJobs, wake: new AppWake(workspaces), report: options.report, system: { [DIGEST_APP]: (job) => notices.digest(job) } });
     jobRunner.start();
     // Old entries of the datasets' change logs go after each workspace's retention
     const dataChangePurge = dataChanges === undefined ? undefined : new DataChangePurge(dataChanges, (message, fields) => options.report.info(message, fields));
@@ -1628,6 +1659,16 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         report: (message, fields) => options.report.info(message, fields)
     });
     const pendingRequests = new PendingRequests(stores.pendingRequests);
+    const handleNotices = noticeRoutes({
+        notices,
+        ...(options.vapid !== undefined && { vapidPublicKey: options.vapid.publicKey }),
+        guard: connectionGuard,
+        signedIn,
+        readJson: (request) => readJsonBody(request, MAX_FORM_BYTES),
+        wantsJson,
+        sendJson,
+        redirect: (response, location) => redirect(response, location)
+    });
     const handleData = dataRoutes({
         stores,
         orgs,
@@ -1943,6 +1984,17 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     }
 
     /** `GET /`: the person's "Your apps", a page of the system seed, with the lists and the person as its data */
+    /** The person's notices as Your apps shows them: the newest, the unread count and how they reach the person (G5) */
+    async function homeNotices(userId: string, look: PageLook): Promise<Pick<HomeData, 'notices' | 'unread' | 'noticeSettings'>> {
+        const [list, unread, preferences] = await Promise.all([notices.list(userId), notices.unread(userId), notices.preferences(userId)]);
+        const when = (at: string): string => new Date(at).toLocaleString(look.language === 'en' ? 'en-GB' : look.language, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+        return {
+            notices: list.map((notice) => ({ id: notice.id, app: notice.app, title: notice.title, body: notice.body, href: notice.href, read: notice.read, when: when(notice.createdAt) })),
+            unread,
+            noticeSettings: { ...preferences, ...(options.vapid !== undefined && { push: { key: options.vapid.publicKey, worker: NOTICE_WORKER_PATH } }) }
+        };
+    }
+
     async function homeRoute(request: IncomingMessage, response: ServerResponse, user: User): Promise<void> {
         const services = await workspaces.get(user.id);
         const look = await lookOf(request, user.id);
@@ -1986,8 +2038,11 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const roleWords = (role: string): string => orgWords[`orgs.role.${role}` as keyof typeof orgWords] ?? role;
         const memberships: HomeCard[] = (await orgs.of(user.id)).map((org) => ({ id: org.id, name: org.name, note: fill(t['home.orgNote'], { role: roleWords(org.role) }) }));
         const invites: HomeCard[] = (await orgs.pendingFor(user.id)).map((invite) => ({ id: invite.id, name: fill(t['home.inviteName'], { org: invite.org.name }), note: fill(t['home.inviteNote'], { role: roleWords(invite.role), name: invite.invitedBy ?? settings.current.name }) }));
+        // Each app's own count for the person, which its logic sets (G5)
+        const badges = new Map((await notices.badges(user.id)).map((badge) => [badge.appId, badge.count]));
+        const badged = (card: HomeCard): HomeCard => (badges.has(card.id) ? { ...card, badge: badges.get(card.id) as number } : card);
         const data: HomeData = {
-            apps: [...shared.filter((app) => app.answered !== true), ...apps, ...shared.filter((app) => app.answered === true), ...showcases.map((app): HomeCard => ({ id: app.id, name: app.name, note: fill(t['home.sharedUse'], { owner: 'Shapes' }), own: false, answered: true }))],
+            apps: [...shared.filter((app) => app.answered !== true), ...apps, ...shared.filter((app) => app.answered === true), ...showcases.map((app): HomeCard => ({ id: app.id, name: app.name, note: fill(t['home.sharedUse'], { owner: 'Shapes' }), own: false, answered: true }))].map(badged),
             orgs: memberships,
             invites,
             admin: await admins.is(user.id),
@@ -1995,7 +2050,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             person: { name: user.name, email: user.email ?? '' },
             requests: await pendingRequests.count((await managedWorkspaces(orgs, user)).map((workspace) => workspace.id)),
             personas: (await settingsOf(user.id)).personas,
-            persona: personaOf(request) ?? ''
+            persona: personaOf(request) ?? '',
+            ...(await homeNotices(user.id, look))
         };
         sendAppPage(
             request,
@@ -2492,6 +2548,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         if (await handleInvite(request, response, method, path)) return true;
         if (await handleConnections(request, response, method, path)) return true;
         if (await handleData(request, response, method, path)) return true;
+        if (await handleNotices(request, response, method, path)) return true;
         if (await handleRequests(request, response, method, path)) return true;
         if (await handleAgent(request, response, method, path)) return true;
         if (await handleAdmin(request, response, method, path, url.searchParams)) return true;

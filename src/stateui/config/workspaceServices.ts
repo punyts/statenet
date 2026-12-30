@@ -10,6 +10,7 @@ import type { LocalNode, Seed, SeedInstall } from '../../index.js';
 import type { ComponentLibrary, OwnerLocale } from '@punyts/stateui-app/core';
 import type { InstancePlacement } from '../application/ports/InstancePlacement.js';
 import type { JobStore } from '../application/ports/JobStore.js';
+import type { AppNotices } from '../application/ports/AppNotices.js';
 import type { ComponentCatalog } from '../application/ports/ComponentCatalog.js';
 import type { InstanceCatalog } from '../infrastructure/sync/AppAuthorities.js';
 import { IndexedUiPartRepository } from '../application/IndexedUiPartRepository.js';
@@ -233,6 +234,8 @@ export interface WorkspaceServicesOptions {
      * (`JobRunner`); absent: they run in memory while an instance runs, within a day
      */
     readonly jobs?: JobStore;
+    /** Where the logic's `notice` and `badge` commands go (docs/design/stateui-hard-ip-gaps.md, G5); absent: they fail */
+    readonly notices?: AppNotices;
     /**
      * Where the datasets that turn their change log on (`audit: true`) log what was added, changed or deleted, by whom
      * (docs/design/stateui-hard-ip-gaps.md, G8); absent, no dataset keeps one
@@ -482,7 +485,8 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
             ...(options.agentAnswers !== undefined && { agentAnswers: options.agentAnswers }),
             ...(options.logicLimits !== undefined && { limits: options.logicLimits }),
             ...(options.me !== undefined && { me: options.me }),
-            ...(options.jobs !== undefined && { jobs: options.jobs })
+            ...(options.jobs !== undefined && { jobs: options.jobs }),
+            ...(options.notices !== undefined && { notices: options.notices })
         },
         datasets,
         bytes,

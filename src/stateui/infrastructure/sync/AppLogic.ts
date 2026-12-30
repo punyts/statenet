@@ -9,6 +9,8 @@ import type {
     LogicEffectInfo,
     LogicFailure,
     LogicFireOutcome,
+    LogicNotice,
+    LogicBadge,
     LogicHost,
     LogicJobs,
     LogicTraceRun,
@@ -111,7 +113,9 @@ export class AppLogic {
         private readonly onEffect?: AppLogicEffect,
         private readonly limits: AppLogicLimits = {},
         /** Where the logic keeps its `after`, `at` and `every` timers as durable jobs; absent: they run in memory, within a day */
-        private readonly jobs?: LogicJobs
+        private readonly jobs?: LogicJobs,
+        /** Where the logic's `notice` and `badge` commands go, bound to this instance; absent: they fail */
+        private readonly notices?: { notice(notice: LogicNotice): void; badge(badge: LogicBadge): void }
     ) {
         this.removers.push(
             authority.onApplied((change) => {
@@ -224,6 +228,7 @@ export class AppLogic {
                 return () => clearTimeout(timer);
             },
             ...(this.jobs === undefined ? {} : { jobs: this.jobs }),
+            ...(this.notices !== undefined && { notice: (notice: LogicNotice) => this.notices?.notice(notice), badge: (badge: LogicBadge) => this.notices?.badge(badge) }),
             ...(this.onEffect === undefined ? {} : { effect: this.onEffect }),
             ...(this.onCall === undefined ? {} : { call: (name: string, payload: AppValue) => (this.onCall as AppLogicCall)(name, payload as JsonValue) }),
             failed: (failure) => {
