@@ -102,8 +102,16 @@ function fillBody(template: unknown, params: Readonly<Record<string, unknown>>):
 /** The URL of an endpoint's call: the base URL, the path with its params, the query with its params */
 export function urlOf(connection: Pick<Connection, 'baseUrl'>, endpoint: Endpoint, params: Readonly<Record<string, unknown>>): URL {
     const base = new URL(connection.baseUrl);
-    const url = new URL(base.toString().replace(/\/+$/, '') + fill(endpoint.path, params, encodeURIComponent));
+    // A param of `.` or `..` would climb out of the endpoint's path (encoding leaves dots as they are): refused
+    const path = fill(endpoint.path, params, (value) => {
+        const encoded = encodeURIComponent(value);
+        if (/^\.{1,2}$/.test(encoded)) throw new CallRefused('A path param may not be . or ..');
+        return encoded;
+    });
+    const basePath = base.pathname.replace(/\/+$/, '');
+    const url = new URL(base.origin + basePath + path + base.search);
     if (url.origin !== base.origin) throw new CallRefused('An endpoint may only call its connection\'s own host.');
+    if (basePath !== '' && url.pathname !== basePath && !url.pathname.startsWith(`${basePath}/`)) throw new CallRefused('An endpoint may only call under its connection\'s base path.');
     for (const [key, value] of Object.entries(endpoint.query ?? {})) url.searchParams.set(key, fill(value, params));
     return url;
 }

@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **Fix: hooks hold a delivery while handling it, keep a request once, and count only checked requests.** The hook worker claims one delivery at a time and marks it done or failed only while its claim holds (`HookInboxStore.done`/`failed` take the entry; `purge` deletes handled requests now and then); a request is kept by a provider's delivery id (`X-GitHub-Delivery`, `webhook-id`, `svix-id` and others) or the hash of its body, so one sent again is answered 200 and delivered once (`deliveryKey`); a hook's requests a minute are counted after its check, so unsigned requests cannot use them up. Breaking: `HookInboxStore.keep` takes `key` and answers undefined for a request kept already. Tests: `src/edge/connections/hooks.test.ts`, statenet-server `src/connections/hooks.test.ts`.
+- **Fix: an endpoint's path params cannot climb out of its path.** A param of `.` or `..` is refused, and a call outside the connection's base path is refused (`urlOf`). Test: `src/edge/connections/mapping.test.ts`.
 - **Notices, app badges, mail and Web Push (G5).** The server-lane commands `notice` and `badge` reach the logic host
   through the `AppNotices` port (`AppLogicOptions.notices`, `workspaceServices` option `notices`); `EdgeNotices`
   implements it: parties become members through the new `PartyStore.userOf` (a party no current member holds is

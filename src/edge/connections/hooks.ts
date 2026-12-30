@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Connection, ConnectionStore, FoundHook, Hook, HookCheck, HookForward } from '../stores/connections.js';
 import { CallLimits } from './httpEffect.js';
@@ -71,6 +71,23 @@ export interface HookDeliveryEntry {
     readonly body: Buffer;
     readonly attempts: number;
     readonly receivedAt: Date;
+    /** The worker's claim on it: `done` and `failed` change it only while the claim holds */
+    readonly claim?: string;
+}
+
+/**
+ * The headers providers name a delivery by, so a request sent again (a provider's retry, or a replay of a captured
+ * one) is kept once; a request without one is named by the hash of its body
+ */
+const DELIVERY_ID_HEADERS = ['x-github-delivery', 'webhook-id', 'svix-id', 'x-shopify-webhook-id', 'x-delivery-id', 'idempotency-key'] as const;
+
+/** The key a request is kept by within its hook: a provider's delivery id, or the hash of its body */
+export function deliveryKey(headers: Readonly<Record<string, string>>, body: Buffer): string {
+    for (const name of DELIVERY_ID_HEADERS) {
+        const value = headers[name]?.trim();
+        if (value !== undefined && value !== '') return `id:${value.slice(0, 200)}`;
+    }
+    return `sha256:${createHash('sha256').update(body).digest('hex')}`;
 }
 
 /**
@@ -78,12 +95,19 @@ export interface HookDeliveryEntry {
  * is kept first, answered, then handled; a failed handling is tried again later, up to `MAX_DELIVERY_TRIES`
  */
 export interface HookInboxStore {
-    keep(entry: { readonly workspaceId: string; readonly hookId: string; readonly contentType: string; readonly body: Buffer }): Promise<string>;
-    /** The deliveries due now, oldest first, of every workspace */
+    /** Keeps a request by its key within the hook; undefined when one of that key is kept already (a request sent again) */
+    keep(entry: { readonly workspaceId: string; readonly hookId: string; readonly key: string; readonly contentType: string; readonly body: Buffer }): Promise<string | undefined>;
+    /**
+     * The deliveries due now, oldest first, of every workspace, each claimed for a while long enough to handle it: the
+     * worker takes one at a time, so a second server never takes one being handled
+     */
     due(limit: number): Promise<HookDeliveryEntry[]>;
-    done(id: string): Promise<void>;
-    /** A failed try: tried again at `retryAt`, or kept as failed without one. The reason names no value */
-    failed(id: string, reason: string, retryAt?: Date): Promise<void>;
+    /** Marks a delivery handled, while it is pending and the claim given holds */
+    done(entry: HookDeliveryEntry): Promise<void>;
+    /** A failed try: tried again at `retryAt`, or kept as failed without one, while the claim holds. The reason names no value */
+    failed(entry: HookDeliveryEntry, reason: string, retryAt?: Date): Promise<void>;
+    /** Deletes handled deliveries kept long enough; run now and then by the worker */
+    purge?(): Promise<void>;
     /** The deliveries of a hook, newest first: their state and reason, never their bodies */
     recent(workspaceId: string, hookId: string, limit: number): Promise<Array<{ readonly id: string; readonly state: string; readonly reason?: string; readonly receivedAt: Date }>>;
 }
@@ -211,6 +235,7 @@ export function hookRoutes(context: HookContext) {
     const builtIn = stripeVerifier(context.now);
     const adapters = new Map<string, HookVerifier>([[builtIn.name, builtIn], ...(context.adapters ?? new Map<string, HookVerifier>())]);
     let running: Promise<void> | undefined;
+    let purged: number | undefined;
     let again = false;
 
     const answer = (response: ServerResponse, status: number, body: Record<string, unknown>): void => {
@@ -242,24 +267,29 @@ export function hookRoutes(context: HookContext) {
     /** Handles every due delivery, one at a time; a call while it runs makes it look again when done */
     async function work(): Promise<void> {
         for (;;) {
-            const due = await context.inbox.due(20);
+            // One at a time: a claim covers the one delivery being handled, however long its provider calls take
+            if (context.inbox.purge !== undefined && (purged === undefined || Date.now() - purged > 3_600_000)) {
+                purged = Date.now();
+                await context.inbox.purge();
+            }
+            const due = await context.inbox.due(1);
             if (due.length === 0) return;
             for (const entry of due) {
                 const found = await context.connections.hookById(entry.hookId);
                 const fields = { workspace: entry.workspaceId, hook: entry.hookId, delivery: entry.id };
                 if (found === undefined) {
-                    await context.inbox.failed(entry.id, 'The hook is gone.');
+                    await context.inbox.failed(entry, 'The hook is gone.');
                     continue;
                 }
                 try {
                     await handle(entry, found);
-                    await context.inbox.done(entry.id);
+                    await context.inbox.done(entry);
                     context.report('Hook delivered', { ...fields, connection: found.connection.name, to: found.hook.deliver.kind });
                 } catch (error) {
                     const reason = (error instanceof Error ? error.message : 'failed').slice(0, 300);
                     const tries = entry.attempts + 1;
                     const retryAt = tries >= MAX_DELIVERY_TRIES ? undefined : new Date((context.now?.() ?? new Date()).getTime() + 30_000 * 2 ** (tries - 1));
-                    await context.inbox.failed(entry.id, reason, retryAt);
+                    await context.inbox.failed(entry, reason, retryAt);
                     context.report('Hook delivery failed', { ...fields, connection: found.connection.name, tries, final: retryAt === undefined });
                 }
             }
@@ -310,12 +340,6 @@ export function hookRoutes(context: HookContext) {
             answer(response, 403, { error: 'Connections are off.' });
             return true;
         }
-        if (!limits.take(id)) {
-            context.report('Hook refused', { ...fields, why: 'rate' });
-            response.setHeader('Retry-After', '60');
-            answer(response, 429, { error: 'Too many requests this minute.' });
-            return true;
-        }
         const headers = Object.fromEntries(Object.entries(request.headers).map(([name, value]) => [name.toLowerCase(), Array.isArray(value) ? value.join(', ') : String(value ?? '')]));
         const inbound: InboundRequest = { method, url: `${context.origin()}${request.url ?? path}`, headers, body };
         if (!(await passes(found.hook.check, inbound, found.secret, adapters))) {
@@ -323,7 +347,20 @@ export function hookRoutes(context: HookContext) {
             answer(response, 401, { error: 'The request did not pass the hook\'s check.' });
             return true;
         }
-        const delivery = await context.inbox.keep({ workspaceId: connection.workspaceId, hookId: id, contentType: headers['content-type'] ?? '', body });
+        // Counted only once checked, so requests that fail the check cannot spend the sender's minute
+        if (!limits.take(id)) {
+            context.report('Hook refused', { ...fields, why: 'rate' });
+            response.setHeader('Retry-After', '60');
+            answer(response, 429, { error: 'Too many requests this minute.' });
+            return true;
+        }
+        const delivery = await context.inbox.keep({ workspaceId: connection.workspaceId, hookId: id, key: deliveryKey(headers, body), contentType: headers['content-type'] ?? '', body });
+        if (delivery === undefined) {
+            // Sent again: answered as taken, kept and delivered once
+            context.report('Hook request again', { ...fields });
+            answer(response, 200, { received: true, again: true });
+            return true;
+        }
         context.report('Hook received', { ...fields, delivery, bytes: body.length });
         const reply = context.channel?.reply(found, inbound);
         if (reply !== undefined) response.writeHead(200, { 'Content-Type': reply.contentType, 'Cache-Control': 'no-store' }).end(reply.body);

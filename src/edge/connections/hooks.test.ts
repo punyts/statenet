@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto';
 import type { Hook } from '../stores/connections.js';
-import { bodyValue, deliveredRecords, passes } from './hooks.js';
+import { bodyValue, deliveredRecords, deliveryKey, passes } from './hooks.js';
 import type { HookVerifier, InboundRequest } from './hooks.js';
 
 const body = Buffer.from('{"id":"o1","amount":12}');
@@ -72,5 +72,24 @@ describe('hooks', () => {
         expect(json).toEqual({ a: 1 });
         expect(form).toEqual({ a: '1', b: 'two' });
         expect(text).toEqual({ text: 'hello' });
+    });
+
+    it('should key a request by a provider delivery id, else by the hash of its body', () => {
+        // Arrange
+        const other = Buffer.from('{"id":"o2"}');
+
+        // Act
+        const github = deliveryKey({ 'x-github-delivery': 'abc-1' }, body);
+        const sameId = deliveryKey({ 'x-github-delivery': 'abc-1' }, other);
+        const hashed = deliveryKey({}, body);
+        const again = deliveryKey({ 'content-type': 'application/json' }, body);
+        const differs = deliveryKey({}, other);
+
+        // Assert
+        expect(github).toBe('id:abc-1');
+        expect(sameId).toBe(github);
+        expect(hashed).toMatch(/^sha256:[0-9a-f]{64}$/);
+        expect(again).toBe(hashed);
+        expect(differs).not.toBe(hashed);
     });
 });

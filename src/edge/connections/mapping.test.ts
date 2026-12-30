@@ -1,5 +1,5 @@
 import type { GuardedAnswer } from './guard.js';
-import { answerOf, nextLink, retryAfterMs, withRetry } from './httpEffect.js';
+import { answerOf, nextLink, retryAfterMs, urlOf, withRetry } from './httpEffect.js';
 import { checkMap, mapFromLines, mapRecord, valueAt } from './mapping.js';
 
 const answer = (status: number, body = '', headers: Record<string, string> = {}): GuardedAnswer => ({ status, body, headers }) as GuardedAnswer;
@@ -50,5 +50,25 @@ describe('mapping and calling', () => {
         expect(next).toBe('https://api.example/items?page=2');
         expect(mapped).toMatchObject({ records: [{ name: 'a' }, { name: 'b' }] });
         expect(csv).toMatchObject({ records: [{ name: 'x' }] });
+    });
+
+    it('should refuse a path param of . or .., and keep a call under the base path', () => {
+        // Arrange
+        const connection = { baseUrl: 'https://api.example/v1/' };
+        const endpoint = { name: 'keys', method: 'GET', path: '/users/{id}/keys' } as const;
+
+        // Act
+        const fine = urlOf(connection, endpoint, { id: 'a.b' }).toString();
+        const up = (): URL => urlOf(connection, endpoint, { id: '..' });
+        const here = (): URL => urlOf(connection, endpoint, { id: '.' });
+        const encoded = urlOf(connection, endpoint, { id: '%2e%2e' }).pathname;
+        const out = (): URL => urlOf(connection, { name: 'out', method: 'GET', path: '/../admin' }, {});
+
+        // Assert
+        expect(fine).toBe('https://api.example/v1/users/a.b/keys');
+        expect(up).toThrow('. or ..');
+        expect(here).toThrow('. or ..');
+        expect(encoded).toBe('/v1/users/%252e%252e/keys');
+        expect(out).toThrow('base path');
     });
 });
