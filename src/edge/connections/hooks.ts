@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import type { Connection, ConnectionStore, FoundHook, Hook, HookForward, MediaBody } from '../stores/connections.js';
+import type { Connection, ConnectionStore, FoundHook, Hook, MediaBody } from '../stores/connections.js';
 import { CallLimits } from './httpEffect.js';
 import { evaluate, mapRecord, valueAt } from './mapping.js';
 import { passes, type InboundRequest } from './signature.js';
@@ -123,24 +123,6 @@ export function deliveredRecords(hook: Hook, deliveryId: string, value: unknown)
     return records;
 }
 
-/**
- * The delivered records that move their state forward (a hook's `forward`): a record whose state is not ranked, or
- * ranks no higher than the stored record's, is dropped, so an event that comes late or again changes nothing
- */
-export function forwardRecords(forward: HookForward, records: Readonly<Record<string, unknown>>, stored: Readonly<Record<string, unknown>>): Record<string, unknown> {
-    const rankOf = (record: unknown): number | undefined => {
-        const state = record !== null && typeof record === 'object' ? (record as Record<string, unknown>)[forward.field] : undefined;
-        return typeof state === 'string' && Object.hasOwn(forward.rank, state) ? forward.rank[state] : undefined;
-    };
-    return Object.fromEntries(
-        Object.entries(records).filter(([key, record]) => {
-            const next = rankOf(record);
-            const now = rankOf(stored[key]);
-            return next !== undefined && (now === undefined || next > now);
-        })
-    );
-}
-
 /** What the hook route and worker need */
 export interface HookContext {
     readonly connections: ConnectionStore;
@@ -200,11 +182,7 @@ export function hookRoutes(context: HookContext) {
         const value = bodyValue(entry.contentType, entry.body);
         const deliver = found.hook.deliver;
         if (deliver.kind === 'dataset') {
-            let records = deliveredRecords(found.hook, entry.id, value);
-            if (deliver.forward !== undefined && Object.keys(records).length > 0) {
-                if (context.readDataset === undefined) throw new Error('This server cannot read a dataset for a hook that moves states forward.');
-                records = forwardRecords(deliver.forward, records, await context.readDataset(entry.workspaceId, deliver.dataset, Object.keys(records)));
-            }
+            const records = deliveredRecords(found.hook, entry.id, value);
             if (Object.keys(records).length > 0) await context.writeDataset(entry.workspaceId, deliver.dataset, records);
             return;
         }

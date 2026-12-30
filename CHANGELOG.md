@@ -100,24 +100,20 @@
   `badge`, `$.data.notices` and the unread count, preferences and push key under `$.data.home`. Titles, bodies and
   addresses are never reported. The guide's logic and effects topics and ui_logic_write describe both commands. Tests:
   `src/edge/notices/EdgeNotices.test.ts`, `src/edge/notices/webPush.test.ts`, `src/edge/mail/noticeMessage.test.ts`.
-- **Payments for apps through Stripe.** The connection template `stripe` holds the endpoints `checkout`, which
-  creates a Checkout Session, and `payment`, which reads one. Its hook `payments` merges each paid, failed, expired or
-  refunded event into the `payments` record that `metadata.payment` names, only forward (pending, then paid or
-  failed, then refunded on a full refund), so a late or repeated event changes nothing. The hook verifier `stripe`
-  (`stripeVerifier`) is registered on every edge. `Stripe-Signature` is checked once, in `stripeSignatureProblem`,
-  which Magnetic's billing (`Stripe`) now uses too; `signatureOf` became `stripeSignatureOf`. An endpoint's `leave`
-  names the provider page in its answer: the http effect adds `leave: /leave/<sealed>`, and `LeavePages` redirects
-  `GET` of it (303) for an hour, only to a host its template names (`leaveHosts`, Stripe's `checkout.stripe.com`); a
-  connection of no template sends no one. `{app.page}` fills an endpoint with the running app's page, for return URLs. A dataset hook delivery
-  takes `when` and `forward` (a state field and each state's rank: a record is merged only when it ranks above the
-  stored one, read through `HookContext.readDataset`), and delivered records are merged, not set: a null field keeps
-  the record's value. The commerce guide
-  topic says how to take a payment. Tests: `src/edge/connections/stripeVerifier.test.ts`,
-  `src/edge/connections/leave.test.ts`; statenet-server `src/connections/payments.test.ts`.
+- **Payments for apps, as data.** Stripe is a record of the library's connection templates (stateui-mcp), and that a
+  payment's state only moves forward is the library's logic module `business.payment.onlinePaymentLogic`, not code.
+  What the edge adds: an endpoint's `leave` names the provider page in its answer: the http effect adds
+  `leave: /leave/<sealed>`, and `LeavePages` redirects `GET` of it (303) for an hour, only to a host its template names
+  (`leaveHosts`); a connection of no template sends no one. `{app.page}` fills an endpoint with the running app's page,
+  for return URLs. A dataset hook delivery takes `when`, and delivered records are merged, not set: a null field keeps
+  the record's value. A hook's `forward` (states ranked in code) is gone. The commerce guide topic says how to take a
+  payment. Tests: `src/edge/connections/leave.test.ts`; statenet-server `src/connections/payments.test.ts`;
+  stateui-mcp `test/onlinePaymentLogic.test.ts`.
 - **The mock procedure `payment.charge` is gone.** Breaking. `DEMO_PROCEDURES` and `demoProcedures.ts` are removed;
   Tide & Timber's checkout places an order paid on delivery (seed 2 rebuilt). Test: stateui-mcp `test/showcase.test.ts`.
-- **The library's online payment.** Seed 4 adds `business.payment.onlinePayment` (title, amount, currency, state, for,
-  providerId, paidAt), its state set `business.payment.onlinePaymentState` (pending, paid, failed, refunded) and
+- **The library's online payment.** Seed 4 adds `business.payment.onlinePayment` (title, amount, currency, state,
+  reported, refunded, for, providerId, paidAt), its logic module `business.payment.onlinePaymentLogic`, the connection
+  template record `stripe`, its state set `business.payment.onlinePaymentState` (pending, paid, failed, refunded) and
   sample records. Test: stateui-mcp `npm run library:check`.
 - **A change log per dataset, opt-in.** A dataset whose body holds `audit: true` (ui_data_write's `audit`, or the
   Data page's switch) has its authority record who changed which record and field, and whether it was added, changed or

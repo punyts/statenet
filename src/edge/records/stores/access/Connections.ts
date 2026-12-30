@@ -469,12 +469,10 @@ export class Connections implements ConnectionStore {
         if (key !== undefined && key !== '') checkExpression(key, 'the key');
         const when = deliver.when?.trim();
         if (when !== undefined && when !== '') checkExpression(when, 'when');
-        const forward = deliver.forward === undefined ? undefined : checkForward(deliver.forward);
         return {
             kind: 'dataset',
             dataset: deliver.dataset,
             ...(when !== undefined && when !== '' && { when }),
-            ...(forward !== undefined && { forward }),
             ...(records !== undefined && records !== '' && { records }),
             ...(map !== undefined && Object.keys(map).length > 0 && { map }),
             ...(key !== undefined && key !== '' && { key })
@@ -530,19 +528,6 @@ export class Connections implements ConnectionStore {
             ...(max !== undefined && { max })
         };
     }
-}
-
-/** A dataset hook's forward states: a field name and up to 20 states, each a name and a finite rank */
-function checkForward(forward: unknown): NonNullable<Extract<HookDelivery, { kind: 'dataset' }>['forward']> {
-    const { field, rank } = (forward ?? {}) as { field?: unknown; rank?: unknown };
-    if (typeof field !== 'string' || !PARAM_NAME.test(field)) throw new CallRefused('forward names the field of the state: { field, rank }.');
-    if (rank === null || typeof rank !== 'object' || Array.isArray(rank)) throw new CallRefused('forward ranks each state: { field, rank: { state: number } }.');
-    const entries = Object.entries(rank as Record<string, unknown>);
-    if (entries.length === 0 || entries.length > 20) throw new CallRefused('forward ranks 1 to 20 states.');
-    for (const [state, value] of entries) {
-        if (!/^[A-Za-z][A-Za-z0-9_-]{0,39}$/.test(state) || typeof value !== 'number' || !Number.isFinite(value)) throw new CallRefused('forward ranks each state, a name, with a number.');
-    }
-    return { field, rank: Object.fromEntries(entries) as Record<string, number> };
 }
 
 /** A signature scheme checked: a header, a hash and encoding, what it signs, how the header is read and the replay window */

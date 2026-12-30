@@ -157,12 +157,6 @@ export interface HookReplyTemplate {
     readonly reads?: Readonly<Record<string, { readonly dataset: string; readonly key: string }>>;
 }
 
-/** A hook's states that only move forward: the field of the record and each state's rank */
-export interface HookForward {
-    readonly field: string;
-    readonly rank: Readonly<Record<string, number>>;
-}
-
 /** What a hook does with a request that passed: maps it into records of a workspace dataset, or raises an event on an app's server logic */
 export type HookDelivery =
     | {
@@ -176,11 +170,6 @@ export type HookDelivery =
           readonly map?: Readonly<Record<string, string>>;
           /** An expression giving each record's key; the delivery's own key without one */
           readonly key?: string;
-          /**
-           * States that only move forward, for events that come late or twice: a record is merged only when its `field`
-           * ranks above the stored record's (`rank`, state to number); a state not in `rank` is not delivered
-           */
-          readonly forward?: HookForward;
       }
     | { readonly kind: 'event'; readonly app: string; readonly event: string };
 
