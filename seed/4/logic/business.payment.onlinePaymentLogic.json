@@ -1,0 +1,91 @@
+{
+  "@part": {
+    "id": "cf4abc5a-f9cc-55f3-9f13-12e1c401cbac",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "onlinePayments": {
+      "model": "business.payment.onlinePayment"
+    }
+  },
+  "params": {},
+  "rules": {
+    "onlinePaymentFlow": {
+      "when": {
+        "path": "$.data.onlinePayments.{id}.state",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['pending>paid', 'paid>refunded', 'pending>failed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "onlinePayments.state: not a transition of its machine"
+        }
+      ]
+    },
+    "onlinePaymentPaid": {
+      "when": {
+        "path": "$.data.onlinePayments.{id}.reported",
+        "is": "paid",
+        "if": "$.data.onlinePayments.{id}.state == 'pending'"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.onlinePayments.{id}.paidAt",
+          "value": "{{ coalesce($.data.onlinePayments.{id}.paidAt, now()) }}"
+        },
+        {
+          "command": "set",
+          "target": "$.data.onlinePayments.{id}.state",
+          "value": "paid"
+        }
+      ]
+    },
+    "onlinePaymentFailed": {
+      "when": {
+        "path": "$.data.onlinePayments.{id}.reported",
+        "is": "failed",
+        "if": "$.data.onlinePayments.{id}.state == 'pending'"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.onlinePayments.{id}.state",
+          "value": "failed"
+        }
+      ]
+    },
+    "onlinePaymentRefunded": {
+      "when": {
+        "path": "$.data.onlinePayments.{id}.refunded",
+        "if": "$.data.onlinePayments.{id}.state == 'paid' && $trigger == $.data.onlinePayments.{id}.amount"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.onlinePayments.{id}.state",
+          "value": "refunded"
+        }
+      ]
+    },
+    "onlinePaymentRefundedOnPaid": {
+      "when": {
+        "path": "$.data.onlinePayments.{id}.state",
+        "is": "paid",
+        "if": "$.data.onlinePayments.{id}.refunded == $.data.onlinePayments.{id}.amount"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.onlinePayments.{id}.state",
+          "value": "refunded"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e42635c345fda5043de0595671e67cd28f0b932547446e2355edad4fbf1ec03a"
+  }
+}

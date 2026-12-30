@@ -4,7 +4,7 @@
     "kind": "models",
     "createdAt": "2026-11-06T00:00:00.000Z"
   },
-  "summary": "A payment taken on the provider 19s own checkout page: amount, what it is for, and its state as the provider tells it",
+  "summary": "A payment taken on the provider’s own checkout page: amount, what it is for, what the provider last said, and its state, which only moves forward",
   "purposes": [
     "take a payment online",
     "checkout with a card",
@@ -15,7 +15,7 @@
     "title": {
       "type": "string",
       "label": "Title",
-      "description": "What the person sees they pay for on the provider 19s page"
+      "description": "What the person sees they pay for on the provider’s page"
     },
     "amount": {
       "type": "number",
@@ -37,7 +37,24 @@
       "type": "code",
       "default": "pending",
       "label": "State",
+      "description": "Kept by the logic: pending, then paid or failed, then refunded; it never moves back",
       "reference": "business.payment.onlinePaymentState"
+    },
+    "reported": {
+      "type": "code",
+      "label": "Reported",
+      "description": "What the provider said last, written by its hook; events come late, twice and in any order",
+      "reference": "business.payment.onlinePaymentState"
+    },
+    "refunded": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Refunded",
+      "description": "The amount the provider has given back, written by its hook"
     },
     "for": {
       "type": "string",
@@ -47,15 +64,16 @@
     "providerId": {
       "type": "string",
       "label": "Provider id",
-      "description": "The provider 19s own id of the payment, such as a checkout session"
+      "description": "The provider’s own id of the payment, such as a checkout session"
     },
     "paidAt": {
       "type": "dateTime",
-      "label": "Paid at"
+      "label": "Paid at",
+      "description": "Kept by the logic: when it was first paid"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:0e9a89e89b055242e57b90e0b8a22257a54e94b750faf6b9f465f8e68b1afcab"
+    "version": "1.1.0",
+    "hash": "sha256:a500e3bceb15bc9fe29470e03921da8ba912e9327748559201ab1e8af74e57f7"
   }
 }
