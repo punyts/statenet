@@ -445,7 +445,24 @@ export class Connections implements ConnectionStore {
             if (!/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(deliver.event ?? '')) throw new CallRefused('Name the event: a letter, then letters, digits, _ and -.');
             return { kind: 'event', app: deliver.app, event: deliver.event };
         }
-        if (deliver?.kind !== 'dataset') throw new CallRefused('A hook delivers into a dataset or as an event.');
+        if (deliver?.kind === 'channel') {
+            for (const [field, value] of [['messages', deliver.messages], ['deliveries', deliver.deliveries], ['threads', deliver.threads]] as const) {
+                if ((field === 'messages' || value !== undefined) && !DATASET_NAME.test(value ?? '')) throw new CallRefused(`Name the dataset of the ${field}.`);
+            }
+            if ((deliver.app === undefined) !== (deliver.event === undefined)) throw new CallRefused('A channel hook names both the app and the event it raises, or neither.');
+            if (deliver.app !== undefined && !/^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$/.test(deliver.app)) throw new CallRefused('Name the app whose logic gets the event.');
+            if (deliver.event !== undefined && !/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(deliver.event)) throw new CallRefused('Name the event: a letter, then letters, digits, _ and -.');
+            const map = deliver.map === undefined ? undefined : checkMap(deliver.map);
+            return {
+                kind: 'channel',
+                messages: deliver.messages,
+                ...(deliver.deliveries !== undefined && { deliveries: deliver.deliveries }),
+                ...(deliver.threads !== undefined && { threads: deliver.threads }),
+                ...(map !== undefined && Object.keys(map).length > 0 && { map }),
+                ...(deliver.app !== undefined && { app: deliver.app, event: deliver.event as string })
+            };
+        }
+        if (deliver?.kind !== 'dataset') throw new CallRefused('A hook delivers into a dataset, as an event or through a channel.');
         if (!DATASET_NAME.test(deliver.dataset ?? '')) throw new CallRefused('Name the dataset the records go into.');
         const map = deliver.map === undefined ? undefined : checkMap(deliver.map);
         const records = deliver.records?.trim();

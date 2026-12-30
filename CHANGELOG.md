@@ -1,6 +1,21 @@
 # Changelog
 
 ## Unreleased
+- **Communication: channels, calls, speech.** Four ports in `src/edge/channels/`: `EdgeChannel` (send, receive,
+  report delivery; email, texts), `EdgeCall` (answer, play, listen, hang up), `EdgeTranscriber` and `EdgeSpeaker`,
+  each with a mock (`MockEdgeChannel`, `MockEdgeCall`, `MockEdgeTranscriber`, `MockEdgeSpeaker`). `EdgeOptions.communication`
+  names the adapters; a connection's `template` picks its adapter, and `providerAccess` gives it the connection's
+  secrets, OAuth token, guarded calls on its own host, its channel hook's URL and a cursor. Server-lane effects
+  `$.functions.host.channel` (send, writing a delivery record that moves queued → sent → delivered/read or failed;
+  `op: watch`) and `$.functions.host.call` (answer, play through a speaker, listen through a transcriber, hang up).
+  A hook's new delivery kind `channel` (`messages`, `deliveries`, `threads`, `map`, `app`, `event`) turns what
+  a provider posts into message records, delivery updates (only forward) and call threads whose words become
+  transcript messages, raising `message`, `ringing`, `heard` and `ended` on the app; an adapter may answer the
+  hook synchronously (`reply`, Twilio's TwiML). `ChannelLedger` (`EdgeStores.channelLedger`, a memory one by
+  default) maps provider ids to records. Played sound is served once at `GET /channels/audio/<token>`, from memory.
+  Templates `gmail` (now with send and an inbound hook), `jmap`, `twilio-sms`, `twilio-voice`, `deepgram`,
+  `elevenlabs`; `connection_take` takes `channel`. Bodies and addresses are never logged. `guardedCall` sends and
+  answers bytes. Tests: `src/edge/channels/communication.test.ts`.
 - **A change log per dataset, opt-in.** A dataset whose body holds `audit: true` (ui_data_write's `audit`, or the
   Data page's switch) has its authority record who changed which record and field, and whether it was added, changed or
   deleted: `DataChangeRecorder` over the `DataChangeLog` port (`EdgeStores.dataChanges`), the party through the

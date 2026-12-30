@@ -236,6 +236,24 @@ A workspace's connections (`src/edge/connections/`) are the outside APIs its app
 
 A hook of a connection takes requests at `POST /hooks/<id>`: each is checked (an HMAC over the raw body, a token, or a `HookVerifier` from `EdgeOptions.hookAdapters`), capped at 256 KB and 120 a minute, kept in `EdgeStores.hookInbox`, answered 200, then delivered into a dataset of the workspace or as an event on an app's server logic (`AppWake`, at `$.raised.app.event.<name>`). Bodies are never logged.
 
+### Communication
+`src/edge/channels/` holds the ports for email, texts and calls: `EdgeChannel` (send, receive, report delivery),
+`EdgeCall` (answer, play, listen, hang up), `EdgeTranscriber` (speech to text) and `EdgeSpeaker` (text to speech),
+each with a mock adapter. The server names its adapters in `EdgeOptions.communication`; a connection's `template` is
+the adapter's name, and the adapter reaches its provider only through `providerAccess` (the connection's secrets,
+OAuth token, guarded calls on its host, its channel hook's URL and a cursor). Provider names and ids stay in the
+adapter, except a delivery's `providerId`.
+
+Apps use them through server-lane effects. `$.functions.host.channel` sends `{ connection, to, address, body,
+subject?, message?, answers?, deliveries }`: it writes a delivery record `{ message, contactMechanism, state,
+providerId }` into `deliveries`, which moves queued → sent → delivered or read, or failed. `$.functions.host.call`
+answers a call, plays text spoken by a speaker connection, listens through a transcriber connection, or hangs up,
+which ends the call's thread. A connection's hook with the delivery kind `channel` takes what the provider posts:
+messages received become records of `messages` (`answers` names the record replied to), delivery reports move the
+delivery records forward, and a call becomes a thread of `threads` whose words are written as its messages; each
+raises an event on the app when `app` and `event` are named. `ChannelLedger` maps provider ids to records. A new
+channel adds an adapter, not a model or a screen. Message bodies and addresses are never logged.
+
 ### Jobs
 An app's server-lane timers (`after`, `at`, `every`) are durable jobs: each instance's logic gives them to the
 `JobStore` (`EdgeStores.logicJobs`, Postgres's `PgJobStore`; `MemoryJobStore` when absent), and the edge's `JobRunner`

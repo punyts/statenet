@@ -3,6 +3,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Connection, ConnectionStore, FoundHook, Hook, HookCheck } from '../stores/connections.js';
 import { CallLimits } from './httpEffect.js';
 import { evaluate, mapRecord, valueAt } from './mapping.js';
+import type { ChannelHooks } from '../channels/communication.js';
 
 /** The largest body a hook takes */
 export const MAX_HOOK_BYTES = 256 * 1024;
@@ -144,6 +145,8 @@ export interface HookContext {
     readonly allowed?: (workspaceId: string) => Promise<boolean>;
     readonly writeDataset: DatasetWriter;
     readonly raiseEvent?: EventRaiser;
+    /** The channel and phone adapters' hooks (`channelHooks`); absent, a channel hook's requests fail */
+    readonly channel?: Pick<ChannelHooks, 'deliver' | 'reply'>;
     /** The origin the senders post to, for a verifier that signs the URL */
     readonly origin: () => string;
     readonly report: (message: string, fields: Record<string, unknown>) => void;
@@ -191,6 +194,11 @@ export function hookRoutes(context: HookContext) {
         if (deliver.kind === 'dataset') {
             const records = deliveredRecords(found.hook, entry.id, value);
             if (Object.keys(records).length > 0) await context.writeDataset(entry.workspaceId, deliver.dataset, records);
+            return;
+        }
+        if (deliver.kind === 'channel') {
+            if (context.channel === undefined) throw new Error('This server has no channel adapters.');
+            await context.channel.deliver(entry, found, value);
             return;
         }
         if (context.raiseEvent === undefined) throw new Error('This server cannot raise events on an app.');
@@ -283,7 +291,9 @@ export function hookRoutes(context: HookContext) {
         }
         const delivery = await context.inbox.keep({ workspaceId: connection.workspaceId, hookId: id, contentType: headers['content-type'] ?? '', body });
         context.report('Hook received', { ...fields, delivery, bytes: body.length });
-        answer(response, 200, { received: true });
+        const reply = context.channel?.reply(found, inbound);
+        if (reply !== undefined) response.writeHead(200, { 'Content-Type': reply.contentType, 'Cache-Control': 'no-store' }).end(reply.body);
+        else answer(response, 200, { received: true });
         void deliver();
         return true;
     };

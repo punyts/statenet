@@ -1,3 +1,4 @@
+import type { ChannelLedger } from '../channels/ledger.js';
 import type { AccountStore, AgentTokenStore, DeviceLinkStore, SessionStore } from './accounts.js';
 import type { AdminListStore, AdminStore } from './admin.js';
 import type { BudgetStore, ChatStore } from './agent.js';
@@ -63,6 +64,8 @@ export interface EdgeStores {
     readonly logicJobs?: JobStore;
     /** The change logs of the datasets that turn one on (`audit`, G8); without it, no dataset keeps one */
     readonly dataChanges?: DataChangeLog;
+    /** The provider ids of the channels' deliveries, messages and calls (docs/design/communication.md, Ports); without it, kept in memory */
+    readonly channelLedger?: ChannelLedger;
     readonly orgs: OrgStore;
     readonly domains: OrgDomainStore;
     readonly policies: OrgPolicyStore;

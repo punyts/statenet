@@ -84,6 +84,8 @@ export interface GuardedAnswer {
     readonly status: number;
     readonly contentType: string;
     readonly body: string;
+    /** The answer as bytes, for audio and other binary answers */
+    readonly bytes?: Buffer;
     /** The answer's headers, lower-cased, each joined with commas */
     readonly headers: Readonly<Record<string, string>>;
 }
@@ -95,7 +97,7 @@ export interface GuardedAnswer {
  */
 export function guardedCall(
     url: string,
-    init: { readonly method: string; readonly headers?: Record<string, string>; readonly body?: string; readonly signal?: AbortSignal },
+    init: { readonly method: string; readonly headers?: Record<string, string>; readonly body?: string | Buffer; readonly signal?: AbortSignal },
     options: GuardOptions = {}
 ): Promise<GuardedAnswer> {
     const target = checkUrl(url, options);
@@ -142,6 +144,7 @@ export function guardedCall(
                         status,
                         contentType: String(incoming.headers['content-type'] ?? ''),
                         body: Buffer.concat(chunks).toString('utf8'),
+                        bytes: Buffer.concat(chunks),
                         headers: Object.fromEntries(Object.entries(incoming.headers).map(([name, value]) => [name, Array.isArray(value) ? value.join(', ') : String(value ?? '')]))
                     })
                 );

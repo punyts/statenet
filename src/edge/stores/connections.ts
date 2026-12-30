@@ -87,7 +87,21 @@ export type HookDelivery =
           /** An expression giving each record's key; the delivery's own key without one */
           readonly key?: string;
       }
-    | { readonly kind: 'event'; readonly app: string; readonly event: string };
+    | { readonly kind: 'event'; readonly app: string; readonly event: string }
+    /**
+     * Read by the channel or phone adapter of the connection's template (docs/design/communication.md, Ports): messages
+     * received become records of `messages` (reshaped by `map`), delivery reports move records of `deliveries`, calls
+     * become threads of `threads` with their transcript lines in `messages`; each raises `event` on `app` when named
+     */
+    | {
+          readonly kind: 'channel';
+          readonly messages: string;
+          readonly deliveries?: string;
+          readonly threads?: string;
+          readonly map?: Readonly<Record<string, string>>;
+          readonly app?: string;
+          readonly event?: string;
+      };
 
 /** An inbound hook of a connection: posted to `/hooks/<id>`, the id unguessable */
 export interface Hook {

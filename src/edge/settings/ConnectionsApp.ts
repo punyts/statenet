@@ -89,7 +89,7 @@ function hookLine(t: ConnectionTexts, hook: Hook): string {
             : hook.check.kind === 'token'
               ? fill(t['connections.hook.token'], { header: hook.check.header, state })
               : fill(t['connections.hook.adapter'], { adapter: hook.check.adapter, state });
-    const deliver = hook.deliver.kind === 'dataset' ? fill(t['connections.hook.dataset'], { dataset: hook.deliver.dataset }) : fill(t['connections.hook.event'], { event: hook.deliver.event, app: hook.deliver.app });
+    const deliver = hook.deliver.kind === 'dataset' ? fill(t['connections.hook.dataset'], { dataset: hook.deliver.dataset }) : hook.deliver.kind === 'channel' ? fill(t['connections.hook.channel'], { dataset: hook.deliver.messages }) : fill(t['connections.hook.event'], { event: hook.deliver.event, app: hook.deliver.app });
     return `${check} ${deliver}`;
 }
 

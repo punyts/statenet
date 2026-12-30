@@ -1,4 +1,4 @@
-import type { Connection, ConnectionAuth, ConnectionStore, Endpoint, HookInput } from '../stores/connections.js';
+import type { Connection, ConnectionAuth, ConnectionStore, Endpoint, HookDelivery, HookInput } from '../stores/connections.js';
 import { CallRefused } from './guard.js';
 
 /**
@@ -23,6 +23,70 @@ export interface ConnectionTemplate {
     /** What the person enters after taking it, and where they get it */
     readonly secret: string;
 }
+
+/** A channel template's hook: checked by its adapter, read by the adapter of its template */
+const channelHook = (check: string, threads = false): HookInput => ({
+    name: 'inbound',
+    check: { kind: 'adapter', adapter: check },
+    deliver: { kind: 'channel', messages: 'messages', ...(threads ? { threads: 'threads' } : { deliveries: 'deliveries' }) }
+});
+
+/** The channel templates: email, texts and calls as channels, and the speech services a call uses (docs/design/communication.md, Ports) */
+const CHANNEL_TEMPLATES: readonly ConnectionTemplate[] = [
+    {
+        name: 'jmap',
+        title: 'JMAP mail',
+        summary: 'A mailbox at a JMAP provider (Fastmail and others) as an email channel, sent and received',
+        purposes: ['send and receive email', 'email channel of a team', 'a shared mailbox'],
+        baseUrl: 'https://api.fastmail.com/jmap/session',
+        auth: { kind: 'key', in: 'header', name: 'Authorization', prefix: 'Bearer ' },
+        endpoints: [],
+        hooks: [channelHook('mail-token')],
+        secret: "An API token of the mailbox (Fastmail: Settings, Privacy and Security, API tokens, with mail and submission); another provider's session URL as the base URL. Give the inbound hook a secret, then the channel effect's watch starts the pushes"
+    },
+    {
+        name: 'twilio-sms',
+        title: 'Twilio texts',
+        summary: 'Text messages sent and received from a phone number, with delivery reports',
+        purposes: ['send a text message', 'receive text messages', 'sms to a customer'],
+        baseUrl: 'https://api.twilio.com/2010-04-01',
+        auth: { kind: 'none' },
+        endpoints: [],
+        hooks: [channelHook('twilio')],
+        secret: "The named secrets accountSid, authToken and from (the number texts come from, +15551234567); the inbound hook's secret is the auth token too, and its address is the number's messaging webhook"
+    },
+    {
+        name: 'twilio-voice',
+        title: 'Twilio calls',
+        summary: 'Phone calls to a number: answer, play speech, listen and hang up',
+        purposes: ['answer phone calls', 'voice calls with a transcript', 'a phone line for the team'],
+        baseUrl: 'https://api.twilio.com/2010-04-01',
+        auth: { kind: 'none' },
+        endpoints: [],
+        hooks: [channelHook('twilio', true)],
+        secret: "The named secrets accountSid and authToken; the inbound hook's secret is the auth token too, and its address is the number's voice webhook and call status callback"
+    },
+    {
+        name: 'deepgram',
+        title: 'Deepgram',
+        summary: "Speech to text: a call's transcript",
+        purposes: ['transcribe a call', 'speech to text', 'transcript of what was said'],
+        baseUrl: 'https://api.deepgram.com',
+        auth: { kind: 'key', in: 'header', name: 'Authorization', prefix: 'Token ' },
+        endpoints: [],
+        secret: 'An API key (console.deepgram.com, API Keys)'
+    },
+    {
+        name: 'elevenlabs',
+        title: 'ElevenLabs',
+        summary: 'Text to speech: what a call says',
+        purposes: ['speak text on a call', 'text to speech', 'a voice for the phone line'],
+        baseUrl: 'https://api.elevenlabs.io',
+        auth: { kind: 'key', in: 'header', name: 'xi-api-key' },
+        endpoints: [],
+        secret: 'An API key (elevenlabs.io, API Keys); optionally the named secret voice, the voice id calls speak with'
+    }
+];
 
 const GOOGLE_AUTHORIZE = 'https://accounts.google.com/o/oauth2/v2/auth';
 const GOOGLE_TOKEN = 'https://oauth2.googleapis.com/token';
@@ -97,10 +161,10 @@ export const CONNECTION_TEMPLATES: readonly ConnectionTemplate[] = [
     {
         name: 'gmail',
         title: 'Gmail',
-        summary: "A person's own mailbox: their messages, found by a search",
-        purposes: ['my email messages', 'read my mailbox', 'messages from a person by email'],
+        summary: "A person's own mailbox: their messages, found by a search; and email as a channel, sent and received",
+        purposes: ['my email messages', 'read my mailbox', 'messages from a person by email', 'send email from my mailbox'],
         baseUrl: 'https://gmail.googleapis.com/gmail/v1',
-        auth: { kind: 'oauth-code', authorizeUrl: GOOGLE_AUTHORIZE, tokenUrl: GOOGLE_TOKEN, clientId: '', scope: 'https://www.googleapis.com/auth/gmail.readonly' },
+        auth: { kind: 'oauth-code', authorizeUrl: GOOGLE_AUTHORIZE, tokenUrl: GOOGLE_TOKEN, clientId: '', scope: 'https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.send' },
         endpoints: [
             {
                 name: 'messages',
@@ -134,8 +198,9 @@ export const CONNECTION_TEMPLATES: readonly ConnectionTemplate[] = [
                 pages: { kind: 'cursor', param: 'pageToken', next: 'nextPageToken', max: 5 }
             }
         ],
+        hooks: [{ name: 'inbound', check: { kind: 'adapter', adapter: 'mail-token' }, deliver: { kind: 'channel', messages: 'messages', deliveries: 'deliveries' } }],
         person: true,
-        secret: "An OAuth client of your Google Cloud project: its client id now, its client secret after, then each person presses Connect"
+        secret: "An OAuth client of your Google Cloud project: its client id now, its client secret after, then each person presses Connect. To receive mail, a Pub/Sub topic Gmail may publish to, pushing to the inbound hook's address with ?token=<the hook's secret>; the channel effect's watch with topic starts it"
     },
     {
         name: 'slack',
@@ -183,7 +248,8 @@ export const CONNECTION_TEMPLATES: readonly ConnectionTemplate[] = [
             }
         ],
         secret: "A personal access token (typeform.com, Account, Personal tokens); the hook's secret is the one you give the webhook"
-    }
+    },
+    ...CHANNEL_TEMPLATES
 ];
 
 /** A template by name */
@@ -195,6 +261,8 @@ export interface TakeOptions {
     /** Made as this person's own: required for a template that is a person's own */
     readonly person?: string;
     readonly clientId?: string;
+    /** Where a channel template's hooks deliver: the app's datasets of messages, deliveries and call threads, its map and event */
+    readonly channel?: Partial<Omit<Extract<HookDelivery, { kind: 'channel' }>, 'kind'>>;
 }
 
 /**
@@ -218,6 +286,6 @@ export async function takeTemplate(connections: ConnectionStore, template: Conne
         template: template.name
     });
     for (const endpoint of template.endpoints) await connections.setEndpoint(made.id, endpoint);
-    for (const hook of template.hooks ?? []) await connections.setHook(made.id, hook);
+    for (const hook of template.hooks ?? []) await connections.setHook(made.id, hook.deliver.kind === 'channel' && options.channel !== undefined ? { ...hook, deliver: { ...hook.deliver, ...options.channel } } : hook);
     return (await connections.byId(made.id)) ?? made;
 }

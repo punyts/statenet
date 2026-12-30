@@ -47,6 +47,7 @@ const EN = {
     'connections.hook.token': 'A token in the {header} header: {state}.',
     'connections.hook.adapter': 'Checked by {adapter}; secret {state}.',
     'connections.hook.dataset': 'Into the dataset {dataset}.',
+    'connections.hook.channel': 'Through its channel adapter, into the dataset {dataset}.',
     'connections.hook.event': 'Raises {event} on the app {app}.',
     'connections.mapped': 'mapped',
     'connections.pages': '{kind} pages'
@@ -97,6 +98,7 @@ const DE: ConnectionTexts = {
     'connections.hook.token': 'Ein Token im Header {header}: {state}.',
     'connections.hook.adapter': 'Geprüft von {adapter}; Secret {state}.',
     'connections.hook.dataset': 'In den Datensatz {dataset}.',
+    'connections.hook.channel': 'Über den Kanal-Adapter in den Datensatz {dataset}.',
     'connections.hook.event': 'Löst {event} in der App {app} aus.',
     'connections.mapped': 'abgebildet',
     'connections.pages': 'Seiten per {kind}'
@@ -144,6 +146,7 @@ const FR: ConnectionTexts = {
     'connections.hook.token': 'Un jeton dans l’en-tête {header} : {state}.',
     'connections.hook.adapter': 'Vérifié par {adapter} ; secret {state}.',
     'connections.hook.dataset': 'Dans le jeu de données {dataset}.',
+    'connections.hook.channel': 'Par son adaptateur de canal, dans le jeu de données {dataset}.',
     'connections.hook.event': 'Déclenche {event} dans l’app {app}.',
     'connections.mapped': 'transformés',
     'connections.pages': 'pages par {kind}'
@@ -191,6 +194,7 @@ const ES: ConnectionTexts = {
     'connections.hook.token': 'Un token en la cabecera {header}: {state}.',
     'connections.hook.adapter': 'Comprobado por {adapter}; secreto {state}.',
     'connections.hook.dataset': 'En el conjunto de datos {dataset}.',
+    'connections.hook.channel': 'Por su adaptador de canal, en el conjunto de datos {dataset}.',
     'connections.hook.event': 'Lanza {event} en la app {app}.',
     'connections.mapped': 'transformados',
     'connections.pages': 'páginas por {kind}'

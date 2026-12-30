@@ -28,7 +28,7 @@ function linesOf(connection: Connection): string {
         const params = paramsOf(endpoint);
         return `  - ${endpoint.name}: ${endpoint.method} ${endpoint.path}${params.length > 0 ? `, params ${params.join(', ')}` : ''}; ${answers(endpoint)}`;
     });
-    const hooks = connection.hooks.map((hook) => `  - hook ${hook.name}: ${hook.deliver.kind === 'dataset' ? `requests become records of the dataset ${hook.deliver.dataset}` : `requests raise ${hook.deliver.event} on the app ${hook.deliver.app}`}`);
+    const hooks = connection.hooks.map((hook) => `  - hook ${hook.name}: ${hook.deliver.kind === 'dataset' ? `requests become records of the dataset ${hook.deliver.dataset}` : hook.deliver.kind === 'channel' ? `a channel hook: messages received go into the dataset ${hook.deliver.messages}${hook.deliver.threads !== undefined ? `, calls into ${hook.deliver.threads}` : ''}${hook.deliver.event !== undefined ? `, each raising ${hook.deliver.event} on the app ${hook.deliver.app}` : ''}` : `requests raise ${hook.deliver.event} on the app ${hook.deliver.app}`}`);
     return [`- ${connection.name} (${host})${connection.person !== undefined ? ", the person's own: each person's logic uses theirs" : ''}${endpoints.length === 0 ? ': no endpoints yet' : ''}`, ...endpoints, ...hooks].join('\n');
 }
 
