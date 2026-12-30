@@ -4,6 +4,7 @@ import type { DataChangeKind, DataChangeLog, DataChangeQuery, LoggedDataChange }
 import type { UiPartRepository } from '../../stateui/application/ports/UiPartRepository.js';
 import type { CallLimits, CallReport } from '../connections/httpEffect.js';
 import { CallRefused } from '../connections/guard.js';
+import { FAMILY_MARK } from '../../stateui/infrastructure/sync/DatasetHub.js';
 
 /** Its name in the host's catalog */
 const HISTORY_NAME = 'history';
@@ -45,12 +46,15 @@ export interface HistoryEffectOptions {
 const LOOK: Record<DataChangeKind, { readonly icon: string; readonly tone: string }> = {
     added: { icon: 'plus', tone: 'success' },
     changed: { icon: '', tone: 'info' },
-    deleted: { icon: 'trash', tone: 'danger' }
+    deleted: { icon: 'trash', tone: 'danger' },
+    started: { icon: '', tone: 'neutral' },
+    stopped: { icon: '', tone: 'warning' }
 };
 
 /** An entry as the effect's value holds it: the log's fields, and the ones a `timeline` shows (title, time, text, icon, tone) */
 function entryOf(change: LoggedDataChange): Record<string, string | number | null> {
-    const path = change.field === undefined ? change.key : `${change.key}.${change.field}`;
+    // the log's own entries (started, stopped) name the dataset
+    const path = change.key === '' ? change.dataset : change.field === undefined ? change.key : `${change.key}.${change.field}`;
     return {
         seq: change.seq,
         key: change.key,
@@ -128,7 +132,7 @@ export function historyCatalog(options: Omit<HistoryEffectOptions, 'instance'>):
 /**
  * The `history` effect of one app (docs/design/stateui-hard-ip-gaps.md, G8): the request names a binding of the app
  * (`uses.data`), never a dataset, so an app reads the log of the datasets it already reads and no other. A family's
- * binding (`each`) is refused, since its members have their own readers. The value is `{ entries, next }`: the entries
+ * binding (`each`) and a binding of one of its members (`<family>--<id>`) are refused, since members have their own readers. The value is `{ entries, next }`: the entries
  * keyed `c<seq>`, newest first, and `next` the `before` of the following page, or null at the end
  */
 export function historyEffect(options: HistoryEffectOptions): LogicEffectFunction {
@@ -141,6 +145,9 @@ export function historyEffect(options: HistoryEffectOptions): LogicEffectFunctio
         if (binding === undefined || !('dataset' in binding)) throw new CallRefused(`The app binds no dataset as "${asked.data}".`);
         if (binding.each !== undefined) throw new CallRefused(`"${asked.data}" binds a dataset family, whose members keep no shared log.`);
         const dataset = binding.dataset;
+        // a member of a family (`<family>--<id>`) is read only by the parties its family's readers name, which a plain
+        // binding never checks: its log is never read here
+        if (dataset.includes(FAMILY_MARK)) throw new CallRefused(`"${asked.data}" binds a member of a dataset family, whose log apps do not read.`);
         const query = queryOf(asked, dataset);
         if (!options.limits.take(`${workspaceId}/${instance.appId}`)) throw new CallRefused(`The app has read ${HISTORY_READS_PER_MINUTE} histories this minute; try again in a moment.`);
         const started = Date.now();

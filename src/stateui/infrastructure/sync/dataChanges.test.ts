@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DataChangeRecorder, MemoryDataChangeLog, RecordChanges } from './dataChanges.js';
+import { DataChangeRecorder, MemoryDataChangeLog, RecordChanges, toggledBy, withSubjects } from './dataChanges.js';
 
 const BASE = '$.data.records';
 const AT = '2026-12-29T10:00:00.000Z';
@@ -8,7 +8,7 @@ describe('RecordChanges', () => {
     it('should tell an added record, each changed field and a deleted record, naming the last writer of each', () => {
         // Arrange
         const records: Record<string, Record<string, unknown>> = { a: { name: 'A', price: 1 }, b: { name: 'B' } };
-        const seen = new RecordChanges(records);
+        const seen = new RecordChanges(records as never);
         records['a'] = { name: 'A', price: 2, note: 'x' };
         delete records['b'];
         records['c'] = { name: 'C' };
@@ -45,7 +45,7 @@ describe('RecordChanges', () => {
 
         // Act
         const whole = seen.changesOf('items', BASE, [{ path: '$', op: 'set', actor: '9' }], () => undefined, () => after as never, AT);
-        const same = seen.changesOf('items', BASE, [{ path: `${BASE}.a`, op: 'set', actor: '9' }], (key) => (after as Record<string, never>)[key], () => after as never, AT);
+        const same = seen.changesOf('items', BASE, [{ path: `${BASE}.a`, op: 'set', actor: '9' }], (key) => (after as unknown as Record<string, never>)[key], () => after as never, AT);
 
         // Assert
         expect(whole.map((change) => [change.key, change.kind, change.actor])).toEqual([
@@ -53,6 +53,44 @@ describe('RecordChanges', () => {
             ['c', 'added', '9']
         ]);
         expect(same).toEqual([]);
+    });
+});
+
+describe('withSubjects', () => {
+    it("should credit an agent's write to the person it acts for, matched in order by path and agent", () => {
+        // Arrange
+        const batch = [
+            { path: `${BASE}.a`, op: 'set', actor: 'agent-1' },
+            { path: `${BASE}.b`, op: 'set', actor: '7' },
+            { path: `${BASE}.a`, op: 'set', actor: 'agent-1' },
+            { path: `${BASE}.c`, op: 'set', actor: 'agent-1' }
+        ];
+        const acting = [
+            { path: `${BASE}.a`, actor: 'agent-1', subject: '41' },
+            { path: `${BASE}.a`, actor: 'agent-1', subject: '42' }
+        ];
+
+        // Act
+        const credited = withSubjects(batch, acting);
+
+        // Assert
+        expect(credited.map((change) => change.actor)).toEqual(['41', '7', '42', 'agent-1']);
+    });
+
+    it('should name who turned the log on or off by the last write of the body or its audit flag', () => {
+        // Arrange
+        const batch = [
+            { path: '$', op: 'set', actor: '7' },
+            { path: `${BASE}.a`, op: 'set', actor: '8' },
+            { path: '$.audit', op: 'delete', actor: '9' }
+        ];
+
+        // Act
+        const by = toggledBy(batch);
+
+        // Assert
+        expect(by).toEqual({ actor: '9' });
+        expect(toggledBy([{ path: '$', op: 'set' }])).toEqual({});
     });
 });
 

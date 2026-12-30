@@ -59,6 +59,7 @@ import { NOTICE_WORKER_PATH, noticeRoutes } from '../notices/noticeRoutes.js';
 import { type VapidKeys, webPushSender } from '../notices/webPush.js';
 import { ASKS_PER_MINUTE, askCatalog } from '../model/askEffect.js';
 import { HISTORY_READS_PER_MINUTE, historyCatalog } from '../history/historyEffect.js';
+import { guardAuditToggle } from '../history/auditToggle.js';
 import { DataChangePurge } from '../../stateui/infrastructure/sync/dataChanges.js';
 import type { EdgeModel } from '../model/EdgeModel.js';
 import { CHANNEL_STEPS_PER_MINUTE, adapterVerifiers, audioRoute, channelHooks, communicationCatalog } from '../channels/communication.js';
@@ -1173,7 +1174,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             const release = workspaces.retain(workspaceId);
             try {
                 const services = await workspaces.get(workspaceId);
-                return { services, tools: [...toolsOf(services), ...(search?.tools(userId, workspaceId, services.parts) ?? []), ...connectionTools(connections, workspaceId, userId, () => managesConnections(userId, workspaceId))], kits: agentKits, release };
+                return { services, tools: [...guardAuditToggle(toolsOf(services), () => managesConnections(userId, workspaceId)), ...(search?.tools(userId, workspaceId, services.parts) ?? []), ...connectionTools(connections, workspaceId, userId, () => managesConnections(userId, workspaceId))], kits: agentKits, release };
             } catch (error) {
                 release();
                 throw error;
@@ -1738,7 +1739,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             try {
                 const services = await workspaces.get(workspaceId);
                 // The agent's tools: the workspace's and the server's search (data_search, data_similar, knowledge_search)
-                const tools = [...toolsOf(services), ...(search?.tools(userId, workspaceId, services.parts) ?? []), ...connectionTools(connections, workspaceId, userId, () => managesConnections(userId, workspaceId))].filter((tool) => !withheldTools(agentBrowser).has(tool.name));
+                const tools = [...guardAuditToggle(toolsOf(services), () => managesConnections(userId, workspaceId)), ...(search?.tools(userId, workspaceId, services.parts) ?? []), ...connectionTools(connections, workspaceId, userId, () => managesConnections(userId, workspaceId))].filter((tool) => !withheldTools(agentBrowser).has(tool.name));
                 const knowledge = tools.some((tool) => tool.name === 'knowledge_search');
                 return {
                     tools,

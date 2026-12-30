@@ -15,6 +15,37 @@ export interface OrderedChange {
 /** A change as the authority saw it, before the writer's party is known */
 export type SeenChange = Omit<DataChange, 'party'>;
 
+/** An agent's write as the change handlers let it through: where, the agent and the person it acts for */
+export interface ActingFor {
+    readonly path: string;
+    readonly actor: string;
+    readonly subject: string;
+}
+
+/**
+ * The batch with each agent's write credited to the person it acts for, as the stamps name them: the writes the
+ * handlers let through, in order, matched by path and agent; a write not matched keeps its actor
+ */
+export function withSubjects<T extends OrderedChange>(batch: readonly T[], acting: readonly ActingFor[]): T[] {
+    let next = 0;
+    return batch.map((change) => {
+        if (change.actor === undefined) return change;
+        for (let at = next; at < acting.length; at++) {
+            const write = acting[at] as ActingFor;
+            if (write.path !== change.path || write.actor !== change.actor) continue;
+            next = at + 1;
+            return { ...change, actor: write.subject };
+        }
+        return change;
+    });
+}
+
+/** Who turned a dataset's change log on or off in a batch: the writer of its last change to the dataset's body or `$.audit` */
+export function toggledBy(batch: readonly OrderedChange[]): { actor?: string } {
+    const toggle = batch.filter((change) => change.path === '$' || change.path === '$.audit').at(-1);
+    return toggle?.actor === undefined ? {} : { actor: toggle.actor };
+}
+
 /** What the diff remembers of one record: each field's value as JSON text, kept in memory only */
 type Fingerprint = Map<string, string>;
 

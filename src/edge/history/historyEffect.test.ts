@@ -11,9 +11,10 @@ async function setup(): Promise<{ run: (request: unknown) => Promise<unknown>; r
         { dataset: 'orders', key: 'o1', kind: 'added', actor: '7', party: 'p-ann', at: AT },
         { dataset: 'orders', key: 'o1', field: 'total', kind: 'changed', actor: '8', party: 'p-bob', at: AT },
         { dataset: 'orders', key: 'o2', kind: 'deleted', party: null, at: AT },
-        { dataset: 'secrets', key: 's1', kind: 'added', party: null, at: AT }
+        { dataset: 'secrets', key: 's1', kind: 'added', party: null, at: AT },
+        { dataset: 'room--r1', key: 'm1', kind: 'added', party: null, at: AT }
     ]);
-    const app = { body: { uses: { data: { sales: { dataset: 'orders' }, rooms: { dataset: 'room', each: '$.data.at' } } } } };
+    const app = { body: { uses: { data: { sales: { dataset: 'orders' }, rooms: { dataset: 'room', each: '$.data.at' }, room1: { dataset: 'room--r1' } } } } };
     const reports: string[] = [];
     const effect = historyEffect({
         log,
@@ -47,13 +48,14 @@ describe('historyEffect', () => {
         expect(reports.join(' ')).not.toContain('p-bob');
     });
 
-    it('should refuse a dataset the app does not bind, a family and a bad filter', async () => {
+    it('should refuse a dataset the app does not bind, a family, a member of one and a bad filter', async () => {
         // Arrange
         const { run } = await setup();
 
         // Act and Assert
         await expect(run({ data: 'secrets' })).rejects.toThrow('binds no dataset as "secrets"');
         await expect(run({ data: 'rooms' })).rejects.toThrow('dataset family');
+        await expect(run({ data: 'room1' })).rejects.toThrow('member of a dataset family');
         await expect(run({ data: 'sales', from: 'yesterday' })).rejects.toThrow('from is a date-time');
         await expect(run({ data: 'sales', limit: 501 })).rejects.toThrow('limit is 1 to 500');
     });

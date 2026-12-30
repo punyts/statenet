@@ -14,7 +14,7 @@ import { PART_LOG_LENGTH } from '../statenet/PartNamespaces.js';
 import type { DatasetModels } from './DatasetModels.js';
 import { stampRecords } from './stamps.js';
 import type { StampParties } from './stamps.js';
-import { RecordChanges } from './dataChanges.js';
+import { RecordChanges, toggledBy, withSubjects } from './dataChanges.js';
 import type { SeenChange } from './dataChanges.js';
 
 /** Where a dataset's namespace holds its records: `$.data.records.<key>` */
@@ -188,6 +188,10 @@ export class DatasetNamespaces {
                     ...(this.options.bytes !== undefined && { bytes: this.options.bytes }),
                     ...(context === undefined ? {} : { access: { address, context, addAt: `${RECORDS_PATH}.*` }, ...(requests === undefined ? {} : { requests }) })
                 });
+                // whether the dataset keeps a change log (`audit: true`), and the agents' writes ordered since the last batch,
+                // each with the person it acts for (a write the change handlers refused is never matched)
+                const auditing = (): boolean => this.options.changes !== undefined && made.get(AUDIT_PATH) === true;
+                let actingFor: { readonly path: string; readonly actor: string; readonly subject: string }[] = [];
                 made.onChange(RECORDS_PATH, ({ change, get, by }) => {
                     // a replace of the whole dataset writes its records too, and may name another model they are checked with
                     const write = change.path === '$' ? { path: RECORDS_PATH, op: 'set', value: recordsOf(change.value) } : change;
@@ -206,7 +210,11 @@ export class DatasetNamespaces {
                         return { result: 'reject', reason: MODEL_NOT_READ };
                     }
                     const reason = recordsReason(model, name, RECORDS_PATH, (path) => get(path) as JsonValue | undefined, [write as ServerWrite]);
-                    if (reason === undefined) return this.stamp(model, change, (path) => get(path) as JsonValue | undefined, by?.subject);
+                    if (reason === undefined) {
+                        // an agent's write is logged as the person's it acts for, as the stamps name it
+                        if (by?.subject !== undefined && by.actor !== undefined && by.actor !== by.subject && auditing()) actingFor.push({ path: change.path, actor: by.actor, subject: by.subject });
+                        return this.stamp(model, change, (path) => get(path) as JsonValue | undefined, by?.subject);
+                    }
                     // the model as read before may be one another server just changed: it is read again, so a write tried
                     // again is checked with the stored one
                     const cached = prepared === 'unread' ? models?.modelOf(name) : undefined;
@@ -229,17 +237,22 @@ export class DatasetNamespaces {
                 const record = this.options.changes;
                 if (record !== undefined) {
                     // the records as last seen, kept only while the dataset's log is on: off, a batch costs one flag read
-                    const auditing = (): boolean => made.get(AUDIT_PATH) === true;
                     let seen = auditing() ? new RecordChanges(made.get(RECORDS_PATH)) : undefined;
                     const now = this.options.now ?? (() => new Date().toISOString());
-                    made.onChanges((changes) => {
+                    made.onChanges((batch) => {
+                        const pending = actingFor;
+                        actingFor = [];
+                        const changes = withSubjects(batch, pending);
                         if (!auditing()) {
+                            // turned off by this batch: the log says so, and by whom
+                            if (seen !== undefined) record([{ dataset: name, key: '', kind: 'stopped', ...toggledBy(changes), at: now() }]);
                             seen = undefined;
                             return;
                         }
-                        // turned on by this batch: the log starts from the records as they are now
+                        // turned on by this batch: the log says so and starts from the records as they are now
                         if (seen === undefined) {
                             seen = new RecordChanges(made.get(RECORDS_PATH));
+                            record([{ dataset: name, key: '', kind: 'started', ...toggledBy(changes), at: now() }]);
                             return;
                         }
                         record(seen.changesOf(name, RECORDS_PATH, changes, (key) => made.get(`${RECORDS_PATH}.${key}`) as JsonValue | undefined, () => made.get(RECORDS_PATH) as JsonValue | undefined, now()));

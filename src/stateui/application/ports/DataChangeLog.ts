@@ -1,8 +1,8 @@
-/** What happened to a record or one of its fields */
-export type DataChangeKind = 'added' | 'changed' | 'deleted';
+/** What happened to a record or one of its fields, or to the log itself: started (turned on) or stopped (turned off) */
+export type DataChangeKind = 'added' | 'changed' | 'deleted' | 'started' | 'stopped';
 
 /** The kinds of a change, in the order the log names them */
-export const DATA_CHANGE_KINDS: readonly DataChangeKind[] = ['added', 'changed', 'deleted'];
+export const DATA_CHANGE_KINDS: readonly DataChangeKind[] = ['added', 'changed', 'deleted', 'started', 'stopped'];
 
 /**
  * One entry of a dataset's change log (docs/design/stateui-hard-ip-gaps.md, G8): who, when, which record and field,
@@ -10,7 +10,7 @@ export const DATA_CHANGE_KINDS: readonly DataChangeKind[] = ['added', 'changed',
  */
 export interface DataChange {
     readonly dataset: string;
-    /** The record's key */
+    /** The record's key; empty for the log's own entries (started, stopped) */
     readonly key: string;
     /** The field that changed; absent when the record was added or deleted */
     readonly field?: string;

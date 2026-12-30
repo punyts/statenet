@@ -50,7 +50,7 @@ const DATA_WRITE = defineInput({
     audit: {
         type: 'boolean',
         description:
-            'true keeps a change log of the dataset from now on: who added, changed or deleted which record and field, and when, never values; apps read it with the history effect (ui_guide history). false stops it; left out, unchanged'
+            'true keeps a change log of the dataset from now on: who added, changed or deleted which record and field, and when, never values; apps read it with the history effect (ui_guide history). false stops it; left out, unchanged. Only an admin or owner of the workspace may give it, and the log records who started or stopped it'
     }
 });
 
