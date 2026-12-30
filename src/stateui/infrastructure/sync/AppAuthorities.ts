@@ -216,6 +216,11 @@ export class AppAuthorities {
         return this.writeTo(appNamespace(start.key), await this.instance(start, storage), path, value, options);
     }
 
+    /** Resolves once the logic of a running instance runs (`AppLogic.ready`); at once when none runs there */
+    logicReady(key: InstanceKey): Promise<void> {
+        return this.logics.get(appNamespace(key))?.ready() ?? Promise.resolve();
+    }
+
     /** A copy of a running instance's state, without `$.server` */
     async instanceState(start: InstanceStart, storage: NamespaceStorage): Promise<JsonObject> {
         const { server: _server, ...state } = (await this.instance(start, storage)).state() as JsonObject;

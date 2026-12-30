@@ -135,6 +135,23 @@ export class AuthorityInstanceStates implements InstanceStates {
         return this.authorities.writeInstance(running.start, running.storage as InstanceNamespaceStorage, path, value, options.logic === false ? { logic: false } : {});
     }
 
+    /**
+     * Raises an app event in a person's instance of the app (`AppWake`): the instance is started here when it is not
+     * running, its logic is awaited, and the value is written at `path` (under `$.raised`) as a person's write, so the
+     * guards ask and the rules on that path run. Resolves once what it wrote is durable; the reason when a guard refused it
+     */
+    async raise(app: UiPart<'apps'>, person: string, path: string, value: JsonValue): Promise<string | undefined> {
+        this.checkPerson(person);
+        await this.claim(this.key(app, person));
+        const running = await this.started(app, person);
+        const authority = await this.open(running);
+        await this.authorities.logicReady(running.key);
+        const refused = await this.authorities.writeInstance(running.start, running.storage as InstanceNamespaceStorage, path, value);
+        if (refused !== undefined) return refused;
+        await authority.whenDurable();
+        return undefined;
+    }
+
     async state(app: UiPart<'apps'>): Promise<JsonObject> {
         await this.claim(this.key(app));
         const running = await this.started(app);

@@ -132,12 +132,27 @@ export class AppLogic {
         if (!isJsonObject(logic)) return;
         const loading = this.functions?.prepare(functionPaths(logic as AppValue));
         if (loading === undefined) {
+            this.readyNow = Promise.resolve();
             this.build(document, logic, options.derive !== false);
             return;
         }
-        void loading.then(() => {
-            if (generation === this.generation) this.build(document, logic, options.derive !== false || this.deriveWaits);
-        });
+        this.readyNow = loading.then(
+            () => {
+                if (generation === this.generation) this.build(document, logic, options.derive !== false || this.deriveWaits);
+            },
+            () => undefined
+        );
+    }
+
+    /** Settles once the engine of the current document is built (its functions loaded), or at once without logic */
+    private readyNow: Promise<void> = Promise.resolve();
+
+    /**
+     * Resolves once the logic of the current document runs, so a change written then is heard (`AppWake` waits for it
+     * before it raises an event)
+     */
+    ready(): Promise<void> {
+        return this.readyNow;
     }
 
     /** Which `setDocument` is current, so a load that settles late builds nothing for a replaced document */

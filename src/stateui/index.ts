@@ -171,6 +171,7 @@ export * from './infrastructure/sync/AppAuthorities.js';
 export * from './infrastructure/sync/AppCalls.js';
 export * from './infrastructure/sync/AppEffects.js';
 export * from './infrastructure/sync/AppLogic.js';
+export * from './infrastructure/sync/AppWake.js';
 export * from './infrastructure/sync/AuthorityInstanceStates.js';
 export * from './infrastructure/sync/DatasetHub.js';
 export * from './infrastructure/sync/DatasetModels.js';
