@@ -1,6 +1,16 @@
 # Changelog
 
 ## Unreleased
+- **A change log per dataset, opt-in.** A dataset whose body holds `audit: true` (ui_data_write's `audit`, or the
+  Data page's switch) has its authority record who changed which record and field, and whether it was added, changed or
+  deleted: `DataChangeRecorder` over the `DataChangeLog` port (`EdgeStores.dataChanges`), the party through the
+  workspace's `StampParties`. No value is stored or reported. `RecordChanges` diffs per-field fingerprints only while
+  the log is on; a dataset without it costs nothing. `DataChangePurge` deletes entries older than the workspace's
+  retention (365 days by default, 1 to 3650, set on the Data page) each hour. Apps read it through the server-lane
+  effect `$.functions.host.history` (`historyCatalog`): a bound dataset by binding name, filtered by record, party
+  and time, paged by `before`, 120 reads a minute, answered as `timeline` entries. The guide's topic `history`
+  describes it. Tests: `src/stateui/infrastructure/sync/dataChanges.test.ts`, `src/edge/history/historyEffect.test.ts`,
+  statenet-server `src/server/dataChanges.test.ts`.
 - **`$.runtime.me`: who uses the app.** The host writes `{ owner, party, workspace, role }` (`RuntimeMe`,
   `readRuntimeMe`) to `$.runtime.me` on load from the page's `data-me` (app pages, live pages and the view relay's
   directory entries); it never syncs. Server-lane logic reads the same value (`AppLogic.setMe`, from the services'

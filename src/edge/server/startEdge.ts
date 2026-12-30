@@ -53,6 +53,8 @@ import { hookRoutes, type HookVerifier } from '../connections/hooks.js';
 import { AppWake } from '../../stateui/infrastructure/sync/AppWake.js';
 import { JobRunner, MemoryJobStore } from '../../stateui/index.js';
 import { ASKS_PER_MINUTE, askCatalog } from '../model/askEffect.js';
+import { HISTORY_READS_PER_MINUTE, historyCatalog } from '../history/historyEffect.js';
+import { DataChangePurge } from '../../stateui/infrastructure/sync/dataChanges.js';
 import type { EdgeModel } from '../model/EdgeModel.js';
 import { PRINTS_PER_MINUTE, pdfCatalog } from '../print/pdfEffect.js';
 import { connectionRoutes } from './connectionRoutes.js';
@@ -837,6 +839,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     };
     // The durable jobs of the apps' server logic, fired by the job runner below (docs/design/stateui-hard-ip-gaps.md, G2)
     const logicJobs = stores.logicJobs ?? new MemoryJobStore();
+    // The datasets' change logs (G8), read by apps through the history effect, at most so many reads an app a minute
+    const dataChanges = stores.dataChanges;
+    const historyLimits = new CallLimits(HISTORY_READS_PER_MINUTE);
     const workspaces = new Workspaces(
         {
             open: async (workspaceId) => {
@@ -890,6 +895,10 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                                       }
                                   })
                               ]),
+                        // A dataset's change log, read by the apps that bind it
+                        ...(dataChanges === undefined
+                            ? []
+                            : [historyCatalog({ log: dataChanges, parts: () => (made as StateUiServices).parts, workspaceId, limits: historyLimits, report: (message, fields) => options.report.info(message, fields) })]),
                         // A document or slide deck printed to PDF in the agent's headless browser, kept as the workspace's media
                         ...(agentBrowsers?.printer === undefined
                             ? []
@@ -907,6 +916,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     ],
                     logicLimits: options.logicLimits ?? DEFAULT_LOGIC_LIMITS,
                     jobs: logicJobs,
+                    ...(dataChanges !== undefined && { dataChanges }),
                     // who each person is here, for their instances' server-lane logic (`$.runtime.me`)
                     me: async (person) => runtimeMe(person, await owners.nameOf(workspaceId)),
                     ...(search !== undefined && { catalogMeanings: search.catalogMeanings, procedures: search.procedures(workspaceId, () => (made as StateUiServices).parts) }),
@@ -1342,6 +1352,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     // Due jobs of the apps' server logic, claimed by one server each and fired in their instances (AppWake)
     const jobRunner = new JobRunner({ store: logicJobs, wake: new AppWake(workspaces), report: options.report });
     jobRunner.start();
+    // Old entries of the datasets' change logs go after each workspace's retention
+    const dataChangePurge = dataChanges === undefined ? undefined : new DataChangePurge(dataChanges, (message, fields) => options.report.info(message, fields));
+    dataChangePurge?.start();
     /** Whether a person may make a workspace's connections: their own, or an org's they are an admin or owner of */
     const managesConnections = async (userId: string, workspaceId: string): Promise<boolean> => {
         if (userId === workspaceId) return true;
@@ -3106,6 +3119,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             clearInterval(sweep);
             clearInterval(hookSweep);
             await jobRunner.stop();
+            await dataChangePurge?.stop();
             clearInterval(revocations);
             clearInterval(retention);
             clearInterval(samlMetadata);

@@ -245,6 +245,16 @@ backoff up to five tries, then recorded as a `job.failed` event of the app. Savi
 instance, so its jobs are stored before anyone opens it. `AppWake.raise` writes `$.raised.app.event.<name>` the same way
 for hooks.
 
+### Change logs
+A dataset whose body holds `audit: true` keeps a change log (`EdgeStores.dataChanges`, the `DataChangeLog` port;
+Postgres's `PgDataChangeLog`). Its authority hands each applied batch to `RecordChanges`, which compares per-field
+fingerprints of the records and names the record, the field path, the kind (added, changed, deleted), the actor and
+the time; `DataChangeRecorder` adds the actor's party and appends. No value is stored or reported. A dataset without
+`audit` gets no listener. `DataChangePurge` drops entries past the workspace's retention (365 days by default) each
+hour. Server-lane logic reads the log with `$.functions.host.history` (`historyCatalog`):
+`{ data, key?, party?, from?, to?, before?, limit? }`, where `data` names a dataset binding of the app, answers
+`{ entries, next }` with entries a `timeline` shows.
+
 ## The node services
 `@punyts/statenet/node` (Node only) is a server's part in the statenet (docs/design/statenet-seed.md, stage 5b):
 

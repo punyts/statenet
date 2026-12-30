@@ -44,6 +44,11 @@ export interface WriteDataInput {
      * that exists it must be the dataset's model, or be left out
      */
     readonly model?: string;
+    /**
+     * Turns the dataset's change log on (true) or off (false) with this write (docs/design/stateui-hard-ip-gaps.md, G8);
+     * absent, it stays as it is
+     */
+    readonly audit?: boolean;
 }
 
 export type WriteDataResult =
@@ -148,7 +153,9 @@ export class WriteData {
         }
 
         const records = isJsonObject(document['records']) ? document['records'] : {};
-        const next = { ...body, records } as unknown as UiPartBodies['data'];
+        const { audit: _audit, ...rest } = body;
+        const audit = input.audit ?? body['audit'] === true;
+        const next = { ...rest, ...(audit && { audit: true }), records } as unknown as UiPartBodies['data'];
         const errors = await this.recordErrors(input.name, next, whole ? undefined : touched);
         if (errors.length > 0) return { kind: 'invalid', errors };
         if (part === undefined) {

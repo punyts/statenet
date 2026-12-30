@@ -42,10 +42,15 @@ const DATA_WRITE = defineInput({
     operations: {
         type: 'list',
         required: true,
-        minItems: 1,
+        minItems: 0,
         maxItems: MAX_OPERATIONS_PER_WRITE,
-        description: `The record changes, applied in order as one checked write (at most ${MAX_OPERATIONS_PER_WRITE}). Every record they touch is checked against the model; nothing is written unless all fit`,
+        description: `The record changes, applied in order as one checked write (at most ${MAX_OPERATIONS_PER_WRITE}). Every record they touch is checked against the model; nothing is written unless all fit. Empty with audit to change only that`,
         items: DATA_ITEMS
+    },
+    audit: {
+        type: 'boolean',
+        description:
+            'true keeps a change log of the dataset from now on: who added, changed or deleted which record and field, and when, never values; apps read it with the history effect (ui_guide history). false stops it; left out, unchanged'
     }
 });
 
@@ -136,13 +141,13 @@ export function createDataTools(useCases: Pick<UiBuilderUseCases, 'writeData' | 
         tools.push({
             name: 'ui_data_write',
             description:
-                'Build and run time: add, set, merge, remove or move records of an owner dataset: seed data at build time, corrections while apps run. A missing dataset is created by its first write, which names its model. Paths are below the records: "p1" is a record, "p1.price" one of its fields. Every record the write touches is checked against the dataset\'s model; a record that does not fit refuses the whole write (invalid-records, each error naming its record and field). Every open app bound to the dataset shows the change at once. Returns { dataset, revision, created, added }.',
+                'Build and run time: add, set, merge, remove or move records of an owner dataset: seed data at build time, corrections while apps run; audit turns its change log on or off. A missing dataset is created by its first write, which names its model. Paths are below the records: "p1" is a record, "p1.price" one of its fields. Every record the write touches is checked against the dataset\'s model; a record that does not fit refuses the whole write (invalid-records, each error naming its record and field). Every open app bound to the dataset shows the change at once. Returns { dataset, revision, created, added }.',
             inputSchema: DATA_WRITE.schema,
             annotations: WRITES,
             run: async (args) => {
                 const parsed = DATA_WRITE.parse(args);
                 if (!parsed.ok) return fail('invalid-argument', parsed.message, { argument: parsed.argument });
-                const { dataset, model, expectedRevision } = parsed.value;
+                const { dataset, model, expectedRevision, audit } = parsed.value;
                 const operations: DataOperation[] = [];
                 for (const [index, item] of parsed.value.operations.entries()) {
                     const converted = toOperation(item, index);
@@ -153,7 +158,8 @@ export function createDataTools(useCases: Pick<UiBuilderUseCases, 'writeData' | 
                     name: dataset,
                     operations,
                     ...(model !== undefined && { model }),
-                    ...(expectedRevision !== undefined && { expectedRevision })
+                    ...(expectedRevision !== undefined && { expectedRevision }),
+                    ...(audit !== undefined && { audit })
                 });
                 switch (result.kind) {
                     case 'written':

@@ -5,7 +5,7 @@ import type { AppMoveStore, DatasetSettingStore, WorkspaceAppStore } from './app
 import type { CreditStore, PackLicenceStore } from './billing.js';
 import type { ConnectionStore } from './connections.js';
 import type { HookInboxStore } from '../connections/hooks.js';
-import type { JobStore } from '../../stateui/index.js';
+import type { DataChangeLog, JobStore } from '../../stateui/index.js';
 import type { EdgeDirectory } from './directory.js';
 import type { FeedbackStore } from './feedback.js';
 import type { OwnerKeyStore } from './keys.js';
@@ -61,6 +61,8 @@ export interface EdgeStores {
     readonly hookInbox?: HookInboxStore;
     /** The durable jobs of the apps' server logic (`after`, `at`, `every`); without it, they are kept in memory and lost at a restart */
     readonly logicJobs?: JobStore;
+    /** The change logs of the datasets that turn one on (`audit`, G8); without it, no dataset keeps one */
+    readonly dataChanges?: DataChangeLog;
     readonly orgs: OrgStore;
     readonly domains: OrgDomainStore;
     readonly policies: OrgPolicyStore;

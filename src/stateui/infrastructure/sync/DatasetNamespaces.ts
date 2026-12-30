@@ -14,6 +14,8 @@ import { PART_LOG_LENGTH } from '../statenet/PartNamespaces.js';
 import type { DatasetModels } from './DatasetModels.js';
 import { stampRecords } from './stamps.js';
 import type { StampParties } from './stamps.js';
+import { RecordChanges } from './dataChanges.js';
+import type { SeenChange } from './dataChanges.js';
 
 /** Where a dataset's namespace holds its records: `$.data.records.<key>` */
 export const RECORDS_PATH = '$.data.records';
@@ -71,7 +73,15 @@ export interface DatasetNamespacesOptions {
     readonly parties?: StampParties;
     /** The time a field stamped `now` takes, an ISO string; the clock by default */
     readonly now?: () => string;
+    /**
+     * What each dataset that turns its change log on (`audit: true`) added, changed or deleted, once ordered
+     * (docs/design/stateui-hard-ip-gaps.md, G8). Never values
+     */
+    readonly changes?: (changes: readonly SeenChange[]) => void;
 }
+
+/** Where a dataset's state says whether it keeps a change log: its body's `audit` */
+export const AUDIT_PATH = '$.audit';
 
 /** The keys of the records a state holds */
 function recordKeys(state: unknown): Set<string> {
@@ -214,6 +224,25 @@ export class DatasetNamespaces {
                             for (const key of keys) if (key !== '' && !known.has(key) && now.has(key)) created(name, key, change.actor);
                         }
                         known = now;
+                    });
+                }
+                const record = this.options.changes;
+                if (record !== undefined) {
+                    // the records as last seen, kept only while the dataset's log is on: off, a batch costs one flag read
+                    const auditing = (): boolean => made.get(AUDIT_PATH) === true;
+                    let seen = auditing() ? new RecordChanges(made.get(RECORDS_PATH)) : undefined;
+                    const now = this.options.now ?? (() => new Date().toISOString());
+                    made.onChanges((changes) => {
+                        if (!auditing()) {
+                            seen = undefined;
+                            return;
+                        }
+                        // turned on by this batch: the log starts from the records as they are now
+                        if (seen === undefined) {
+                            seen = new RecordChanges(made.get(RECORDS_PATH));
+                            return;
+                        }
+                        record(seen.changesOf(name, RECORDS_PATH, changes, (key) => made.get(`${RECORDS_PATH}.${key}`) as JsonValue | undefined, () => made.get(RECORDS_PATH) as JsonValue | undefined, now()));
                     });
                 }
                 this.options.parts?.attach(address, made);

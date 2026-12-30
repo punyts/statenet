@@ -32,6 +32,8 @@ export interface OwnDataset {
     readonly rights: ReadonlyArray<DatasetRight & { readonly named?: Principal }>;
     /** The fields of its model, which a right may name */
     readonly fields: readonly string[];
+    /** Whether it keeps a change log (docs/design/stateui-hard-ip-gaps.md, G8) */
+    readonly audit?: boolean;
 }
 
 /** One dataset another owner shared with the workspace */
@@ -53,6 +55,8 @@ export interface DataView {
     readonly canShare: boolean;
     /** The org's groups when the workspace is an org's: a right may be given to its members, a role or a group */
     readonly groups?: ReadonlyArray<{ readonly id: string; readonly name: string }>;
+    /** The days the workspace keeps its datasets' change logs; absent when the server keeps none */
+    readonly retention?: number;
     readonly notice?: DataSaid;
     readonly error?: DataSaid;
 }
@@ -134,6 +138,9 @@ export function dataData(view: DataView): Record<string, unknown> {
                 summary: summary(opened),
                 rights: opened.setting.rights,
                 days: opened.setting.requestDays,
+                audit: opened.audit === true,
+                canAudit: view.retention !== undefined,
+                retention: view.retention ?? 0,
                 isOrg: view.groups !== undefined,
                 noRightsLine: fill(t['data.noRights'], { dataset: opened.name }),
                 waitingLine: waiting === 0 ? '' : `${fill(t['data.waiting'], { count: String(waiting) })} ${fill(t['data.waitingDrop'], { count: String(waiting) })}`

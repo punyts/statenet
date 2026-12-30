@@ -101,6 +101,7 @@ function datasetErrors(name: string, body: UiPartBodies['data'], parts: PartSour
         if (version.length > 0) return version;
     }
     if (!isJsonObject(body.records)) return [shapeError(kind, name, '$.records', 'must be an object of records by key')];
+    if (kind === 'data' && body.audit !== undefined && typeof body.audit !== 'boolean') return [shapeError(kind, name, '$.audit', 'must be true or false')];
     if (body.model === undefined) {
         const notRecords = Object.keys(body.records).filter((key) => !isJsonObject(body.records[key]));
         return notRecords.map((key) => shapeError(kind, name, `$.records.${key}`, 'a record must be an object'));

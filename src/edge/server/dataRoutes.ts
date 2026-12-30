@@ -14,6 +14,7 @@ import { fill } from '../http/text.js';
 import type { PendingRequests } from '../requests/PendingRequests.js';
 import type { SharedData } from '../sharing/SharedData.js';
 import { DEFAULT_DATASET_SETTING } from '../stores/apps.js';
+import { isRetentionDays } from '../../stateui/application/ports/DataChangeLog.js';
 import { DATA_PAGE, dataData, dataHref, dataTitle, principalName } from '../settings/DataApp.js';
 import type { OwnDataset, Principal, SharedDataset } from '../settings/DataApp.js';
 import { managedWorkspaces } from '../settings/SettingsPages.js';
@@ -95,7 +96,7 @@ export function dataRoutes(context: DataRouteContext) {
         for (const summary of [...summaries].sort((a, b) => a.name.localeCompare(b.name))) {
             const part = await services.parts.findByName('data', summary.name);
             if (part === undefined) continue;
-            const body = part.body as { model?: string; records?: Record<string, unknown> };
+            const body = part.body as { model?: string; audit?: boolean; records?: Record<string, unknown> };
             const model = body.model === undefined || body.model === '' ? undefined : await services.parts.findByName('models', body.model);
             const fields = Object.keys((model?.body as { fields?: Record<string, unknown> } | undefined)?.fields ?? {});
             const rights = grants === undefined ? [] : await grants.datasetRights(workspaceId, summary.name);
@@ -111,7 +112,8 @@ export function dataRoutes(context: DataRouteContext) {
                 setting: settings.get(summary.name) ?? DEFAULT_DATASET_SETTING,
                 waiting: waiting.get(summary.name) ?? 0,
                 rights: rights.map((right) => ('person' in right.holder ? { ...right, named: named.get(right.holder.person) as Principal } : right)),
-                fields
+                fields,
+                audit: body.audit === true
             });
         }
         return datasets;
@@ -153,6 +155,7 @@ export function dataRoutes(context: DataRouteContext) {
                 workspace,
                 datasets,
                 ...(extra.opened !== undefined && { opened: extra.opened }),
+                ...(stores.dataChanges !== undefined && { retention: await stores.dataChanges.retention(workspace.id) }),
                 sharedWithUs: await sharedWith(workspace.id),
                 canShare: grants !== undefined,
                 ...(groups !== undefined && { groups }),
@@ -205,6 +208,20 @@ export function dataRoutes(context: DataRouteContext) {
         return { group: group.id };
     }
 
+    /** Turns a dataset's change log on or off: its body's `audit`, written again when it differs (a write that lost a race is tried again) */
+    async function setAudit(services: StateUiServices, dataset: string, on: boolean): Promise<void> {
+        for (let attempt = 0; attempt < 3; attempt++) {
+            const part = await services.parts.findByName('data', dataset);
+            if (part === undefined) throw refused('data.noDataset', { dataset });
+            const { audit: _audit, ...body } = part.body;
+            if ((part.body.audit === true) === on) return;
+            const written = await services.parts.write('data', dataset, { ...body, ...(on && { audit: true }) }, part.revision);
+            if (written.kind === 'written') return;
+            if (written.kind !== 'conflict') throw new Error(`The change log of a dataset was not ${on ? 'turned on' : 'turned off'}: ${written.kind}`);
+        }
+        throw new Error('The change log of a dataset was not changed: it kept changing');
+    }
+
     async function change(user: User, form: URLSearchParams): Promise<Changed> {
         const workspaceId = form.get('w') ?? user.id;
         if (!(await managed(user)).some((each) => each.id === workspaceId)) throw refused('data.notManaged');
@@ -237,10 +254,17 @@ export function dataRoutes(context: DataRouteContext) {
                 const rights = form.get('rights');
                 const requestDays = Number(form.get('days') ?? '');
                 if ((rights !== 'write' && rights !== 'request' && rights !== 'read' && rights !== 'add') || !Number.isInteger(requestDays) || requestDays < 1 || requestDays > 30) throw refused('data.badSetting');
+                // the change log (G8): whether the dataset keeps one, and how long the workspace keeps its entries
+                const audit = form.get('audit');
+                const retention = form.get('retention');
+                const days = retention === null || retention === '' ? undefined : Number(retention);
+                if ((audit !== null && audit !== 'true' && audit !== 'false') || (days !== undefined && !isRetentionDays(days))) throw refused('data.badSetting');
                 const services = await context.workspace(workspaceId);
                 if ((await services.parts.findByName('data', dataset)) === undefined) throw refused('data.noDataset', { dataset });
                 const revoked = await grants.setDatasetSetting(workspaceId, dataset, { rights, requestDays }, user.id);
-                context.report('Dataset setting saved', { workspace: workspaceId, dataset, rights, requestDays, revoked });
+                if (audit !== null && stores.dataChanges !== undefined) await setAudit(services, dataset, audit === 'true');
+                if (days !== undefined) await stores.dataChanges?.setRetention(workspaceId, days);
+                context.report('Dataset setting saved', { workspace: workspaceId, dataset, rights, requestDays, revoked, ...(audit !== null && { audit }), ...(days !== undefined && { retention: days }) });
                 return { done: 'settingSaved', dataset };
             }
             case 'give': {

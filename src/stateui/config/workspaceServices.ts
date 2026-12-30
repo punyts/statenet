@@ -21,6 +21,9 @@ import { InstanceViews } from '../infrastructure/preview/InstanceViews.js';
 import { PreviewHub } from '../infrastructure/preview/PreviewHub.js';
 import { FileUiInstanceRepository } from '../infrastructure/storage/FileUiInstanceRepository.js';
 import { DatasetNamespaces } from '../infrastructure/sync/DatasetNamespaces.js';
+import { DataChangeRecorder } from '../infrastructure/sync/dataChanges.js';
+import type { SeenChange } from '../infrastructure/sync/dataChanges.js';
+import type { DataChangeLog } from '../application/ports/DataChangeLog.js';
 import type { StampParties } from '../infrastructure/sync/stamps.js';
 import type { RuntimeMe } from '../domain/RuntimeMe.js';
 import { PartNamespaces } from '../infrastructure/statenet/PartNamespaces.js';
@@ -232,6 +235,11 @@ export interface WorkspaceServicesOptions {
      */
     readonly jobs?: JobStore;
     /**
+     * Where the datasets that turn their change log on (`audit: true`) log what was added, changed or deleted, by whom
+     * (docs/design/stateui-hard-ip-gaps.md, G8); absent, no dataset keeps one
+     */
+    readonly dataChanges?: DataChangeLog;
+    /**
      * Where instances are ordered when several servers share the storage (`@punyts/statenet`'s owner mesh): absent, every
      * instance runs in this process
      */
@@ -380,8 +388,11 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
         ...(access !== undefined && { context: () => access.context() }),
         ...(access?.requests !== undefined && { requests: access.requests }),
         ...(access?.created !== undefined && { created: (dataset: string, key: string, actor: string) => access.created?.(actor, dataset, key) }),
-        ...(access?.parties !== undefined && { parties: access.parties })
+        ...(access?.parties !== undefined && { parties: access.parties }),
+        ...(options.dataChanges !== undefined && { changes: (changes: readonly SeenChange[]) => dataChanges?.record(changes) })
     });
+    // the datasets' change logs, each writer's party read as the stamps read it
+    const dataChanges = options.dataChanges === undefined ? undefined : new DataChangeRecorder(options.dataChanges, ownerId, access?.parties, (message, fields) => options.report.info(message, fields));
     let instanceHost: ((address: string) => Promise<Authority | undefined>) | undefined;
     let instanceRelease: ((address: string) => Promise<void>) | undefined;
     // Where the servers of a placement meet to see peers on other servers; one server sees all its peers itself

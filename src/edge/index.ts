@@ -43,6 +43,7 @@ export * from './connections/mapping.js';
 export * from './connections/templates.js';
 export * from './model/EdgeModel.js';
 export * from './model/askEffect.js';
+export * from './history/historyEffect.js';
 export * from './print/EdgePrinter.js';
 export * from './print/pdfEffect.js';
 export * from './editor/EditorApp.js';
