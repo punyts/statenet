@@ -10,9 +10,9 @@ import type { Connection, ConnectionStore, FoundHook } from '../stores/connectio
 import { providerAccess } from './access.js';
 import type { ProviderAccess } from './access.js';
 import type { EdgeCall } from './EdgeCall.js';
-import type { Audio } from './EdgeCall.js';
 import { advances } from './EdgeChannel.js';
 import type { ChannelEvent, EdgeChannel, HookReply } from './EdgeChannel.js';
+import type { ChannelBatch } from './EdgeChannel.js';
 import type { EdgeSpeaker } from './EdgeSpeaker.js';
 import type { EdgeTranscriber } from './EdgeTranscriber.js';
 import type { CallSettings, ChannelLedger, TrackedRecord } from './ledger.js';
@@ -56,9 +56,8 @@ export const MAX_SUBJECT = 300;
 export const MAX_SPOKEN = 2_000;
 /** The longest a call listens in one go, in seconds */
 export const LISTEN_SECONDS = 30;
-/** How long a played sound is served, and how many are kept */
+/** How long a played sound is served */
 export const AUDIO_TTL_MS = 15 * 60_000;
-const MAX_AUDIO = 200;
 
 const KEY = /^[A-Za-z_][A-Za-z0-9_-]{0,119}$/;
 const DATASET = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$/;
@@ -67,27 +66,6 @@ const DATASET = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$/;
 const hashKey = (prefix: string, ...parts: string[]): string => `${prefix}-${createHash('sha256').update(parts.join('\u0000')).digest('hex').slice(0, 24)}`;
 /** A new record key */
 const newKey = (prefix: string): string => `${prefix}-${randomBytes(9).toString('hex')}`;
-
-/** Sounds a call plays, served from `/channels/audio/<token>` for a while: the provider fetches them from there */
-export class AudioShelf {
-    private readonly kept = new Map<string, { readonly audio: Audio; readonly until: number }>();
-
-    constructor(private readonly now: () => number = () => Date.now()) {}
-
-    put(audio: Audio): string {
-        const now = this.now();
-        for (const [token, entry] of this.kept) if (entry.until < now || this.kept.size >= MAX_AUDIO) this.kept.delete(token);
-        const token = randomBytes(18).toString('base64url');
-        this.kept.set(token, { audio, until: now + AUDIO_TTL_MS });
-        return token;
-    }
-
-    get(token: string): Audio | undefined {
-        const entry = this.kept.get(token);
-        if (entry === undefined || entry.until < this.now()) return undefined;
-        return entry.audio;
-    }
-}
 
 /** What the effects and the channel hooks share */
 export interface CommunicationContext {
@@ -99,10 +77,12 @@ export interface CommunicationContext {
     /** The public origin providers post to and fetch played sound from */
     readonly origin: () => string;
     readonly guard?: GuardOptions;
-    readonly shelf: AudioShelf;
     /** One line each: workspace, app, connection, step and outcome; never a body, an address or a provider id */
     readonly report: CallReport;
 }
+
+/** The ledger entry that finds a received message by its Message-ID, apart from its provider id */
+const messageIdEntry = (messageId: string): string => `mid:${messageId}`;
 
 /** The adapter of a connection's template, of one kind */
 function adapterOf<T extends { readonly name: string }>(list: readonly T[] | undefined, connection: Connection, what: string): T {
@@ -182,7 +162,8 @@ function channelEffect(context: CommunicationContext, workspaceId: string, insta
             let replyTo: string | undefined;
             if (asked['answers'] !== undefined) {
                 const answered = await context.ledger.byRecord(workspaceId, keyOf(asked['answers'], 'answers'));
-                if (answered !== undefined && answered.connectionId === connection.id) replyTo = answered.providerId;
+                // A received email is answered by its Message-ID; a delivery's provider id is the Message-ID it was sent with
+                if (answered !== undefined && answered.connectionId === connection.id) replyTo = answered.settings?.messageId ?? answered.providerId;
             }
             const delivery = newKey('dl');
             await context.writeData(workspaceId, deliveries, [{ op: 'set', path: delivery, value: { message, contactMechanism: to, state: 'queued' } }]);
@@ -244,7 +225,9 @@ function callEffect(context: CommunicationContext, workspaceId: string, instance
                     const speaker = adapterOf(context.adapters.speakers, speakerConnection, 'a speaker');
                     const voice = text(asked['voice'], 'voice', 100, false);
                     const audio = await speaker.speak(spoken, voice === undefined ? {} : { voice }, await accessOf(context, speakerConnection, signal), signal);
-                    const token = context.shelf.put(audio);
+                    // Kept in the ledger, so whichever server the provider reaches serves it
+                    const token = randomBytes(18).toString('base64url');
+                    await context.ledger.keepAudio(token, audio, new Date(Date.now() + AUDIO_TTL_MS));
                     await adapter.play(tracked.providerId, new URL(`/channels/audio/${token}`, context.origin()).toString(), access, listening, signal);
                     if (settings.messages !== undefined) {
                         await context.writeData(workspaceId, settings.messages, [
@@ -381,8 +364,12 @@ export function channelHooks(context: CommunicationContext) {
             await context.writeData(tracked.workspaceId, tracked.dataset, [{ op: 'merge', path: tracked.key, value: { state: event.state } }]);
             return;
         }
+        // Keyed by the provider's own id, never the sender-chosen Message-ID, which only links answers
         const key = hashKey('in', connection.id, event.providerId);
-        const answered = event.inReplyTo === undefined ? undefined : ((await context.ledger.byProvider(connection.id, 'delivery', event.inReplyTo)) ?? (await context.ledger.byProvider(connection.id, 'message', event.inReplyTo)));
+        const answered =
+            event.inReplyTo === undefined
+                ? undefined
+                : ((await context.ledger.byProvider(connection.id, 'delivery', event.inReplyTo)) ?? (await context.ledger.byProvider(connection.id, 'message', messageIdEntry(event.inReplyTo))));
         const record = {
             channel,
             direction: 'inbound',
@@ -395,8 +382,13 @@ export function channelHooks(context: CommunicationContext) {
             ...(answered !== undefined && { answers: answered.key })
         };
         await context.writeData(entry.workspaceId, targets.messages, [{ op: 'set', path: key, value: mapRecord(targets.map, record) }]);
-        await context.ledger.track({ workspaceId: entry.workspaceId, connectionId: connection.id, kind: 'message', providerId: event.providerId, dataset: targets.messages, key });
-        await raise(entry.workspaceId, targets, `d${entry.id}-${key}`, { kind: 'message', message: key, ...record }, connection.person);
+        const settings = event.messageId === undefined ? undefined : { messageId: event.messageId };
+        await context.ledger.track({ workspaceId: entry.workspaceId, connectionId: connection.id, kind: 'message', providerId: event.providerId, dataset: targets.messages, key, ...(settings !== undefined && { settings }) });
+        // The Message-ID finds this message for its answers; the first message to claim one keeps it
+        if (settings !== undefined && (await context.ledger.byProvider(connection.id, 'message', messageIdEntry(settings.messageId))) === undefined) {
+            await context.ledger.track({ workspaceId: entry.workspaceId, connectionId: connection.id, kind: 'message', providerId: messageIdEntry(settings.messageId), dataset: targets.messages, key, settings });
+        }
+        await raise(entry.workspaceId, targets, key, { kind: 'message', message: key, ...record }, connection.person);
     }
 
     async function callEvent(entry: HookDeliveryEntry, found: FoundHook, targets: ChannelTargets, adapter: EdgeCall, event: Awaited<ReturnType<EdgeCall['receive']>>[number], access: ProviderAccess): Promise<void> {
@@ -416,13 +408,13 @@ export function channelHooks(context: CommunicationContext) {
                 state: 'live',
                 settings: { messages: targets.messages, from: event.from, ...(targets.app !== undefined && { app: targets.app }), ...(targets.event !== undefined && { event: targets.event }) }
             });
-            await raise(entry.workspaceId, targets, `d${entry.id}-${key}`, { kind: 'ringing', call: key, from: event.from, to: event.to, at: event.at }, connection.person);
+            await raise(entry.workspaceId, targets, key, { kind: 'ringing', call: key, from: event.from, to: event.to, at: event.at }, connection.person);
             return;
         }
         const tracked = await context.ledger.byProvider(connection.id, 'call', event.providerId);
         if (tracked === undefined) return;
         if (event.kind === 'ended') {
-            if (await endCall(context, tracked, event.at)) await raise(entry.workspaceId, targets, `d${entry.id}-${tracked.key}-end`, { kind: 'ended', call: tracked.key, at: event.at }, connection.person);
+            if (await endCall(context, tracked, event.at)) await raise(entry.workspaceId, targets, `${tracked.key}-end`, { kind: 'ended', call: tracked.key, at: event.at }, connection.person);
             return;
         }
         const settings = tracked.settings ?? {};
@@ -441,7 +433,7 @@ export function channelHooks(context: CommunicationContext) {
             }));
         if (operations.length === 0) return;
         await context.writeData(entry.workspaceId, settings.messages, operations);
-        for (const operation of operations) await raise(entry.workspaceId, targets, `d${entry.id}-${operation.path}`, { kind: 'heard', call: tracked.key, message: operation.path, body: operation.value.body }, connection.person);
+        for (const operation of operations) await raise(entry.workspaceId, targets, operation.path, { kind: 'heard', call: tracked.key, message: operation.path, body: operation.value.body }, connection.person);
     }
 
     return {
@@ -453,7 +445,13 @@ export function channelHooks(context: CommunicationContext) {
             const access = await accessOf(context, found.connection);
             const channel = (context.adapters.channels ?? []).find((each) => each.name === found.connection.template);
             if (channel !== undefined) {
-                for (const event of await channel.receive(value, access)) await channelEvent(entry, found, targets, event, channel.channel);
+                // One request of a connection at a time on every server: read from the cursor, land every event, then
+                // keep the new cursor; a failed write leaves the cursor, so the next push reads the same changes again
+                await context.ledger.exclusive(found.connection.id, async () => {
+                    const batch: ChannelBatch = await channel.receive(value, access);
+                    for (const event of batch.events) await channelEvent(entry, found, targets, event, channel.channel);
+                    if (batch.cursor !== undefined) await access.keepCursor(batch.cursor);
+                });
                 return;
             }
             const call = adapterOf(context.adapters.calls, found.connection, 'a channel or a phone line');
@@ -472,11 +470,11 @@ export function channelHooks(context: CommunicationContext) {
 export type ChannelHooks = ReturnType<typeof channelHooks>;
 
 /** `GET /channels/audio/<token>`: a sound a call plays, for the provider to fetch while it is kept */
-export function audioRoute(shelf: AudioShelf) {
-    return (response: import('node:http').ServerResponse, method: string, path: string): boolean => {
+export function audioRoute(ledger: ChannelLedger) {
+    return async (response: import('node:http').ServerResponse, method: string, path: string): Promise<boolean> => {
         const match = /^\/channels\/audio\/([A-Za-z0-9_-]{10,60})$/.exec(path);
         if (match === null) return false;
-        const audio = method === 'GET' || method === 'HEAD' ? shelf.get(match[1] as string) : undefined;
+        const audio = method === 'GET' || method === 'HEAD' ? await ledger.audio(match[1] as string) : undefined;
         if (audio === undefined) {
             response.writeHead(method === 'GET' || method === 'HEAD' ? 404 : 405).end();
             return true;

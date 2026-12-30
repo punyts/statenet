@@ -34,7 +34,7 @@ export interface ProviderAccess {
     /** A current OAuth access token of an OAuth connection */
     bearer(): Promise<string>;
     call(request: ProviderRequest): Promise<ProviderAnswer>;
-    /** The connection's channel hook, with its token as `token` in the query when it has a secret */
+    /** The connection's channel hook; a mailbox's (checked by `mail-token`) carries its secret as `token` in the query */
     hookUrl(): string | undefined;
     cursor(): Promise<string | undefined>;
     keepCursor(value: string): Promise<void>;
@@ -51,12 +51,18 @@ export interface AccessOptions {
     readonly signal?: AbortSignal;
 }
 
-/** The URL of a connection's channel hook (its first), with its secret as `token` when it has one */
+/** The verifier whose senders prove themselves by the hook's secret in its address: a mailbox's pushes */
+export const MAIL_TOKEN = 'mail-token';
+
+/**
+ * The URL of a connection's channel hook (its first). Only a hook checked by `mail-token` carries its secret, as
+ * `token`: any other hook's secret (a Twilio auth token) never goes into an address a provider is given or logs
+ */
 export async function channelHookUrl(connections: ConnectionStore, connection: Connection, origin: string): Promise<string | undefined> {
     const hook = connection.hooks.find((each) => each.deliver.kind === 'channel');
     if (hook === undefined) return undefined;
     const url = new URL(`/hooks/${hook.id}`, origin);
-    if (hook.secretSet) {
+    if (hook.secretSet && hook.check.kind === 'adapter' && hook.check.adapter === MAIL_TOKEN) {
         const found = await connections.hookById(hook.id);
         if (found?.secret !== undefined) url.searchParams.set('token', found.secret);
     }

@@ -48,10 +48,16 @@
   a provider posts into message records, delivery updates (only forward) and call threads whose words become
   transcript messages, raising `message`, `ringing`, `heard` and `ended` on the app; an adapter may answer the
   hook synchronously (`reply`, Twilio's TwiML). `ChannelLedger` (`EdgeStores.channelLedger`, a memory one by
-  default) maps provider ids to records. Played sound is served once at `GET /channels/audio/<token>`, from memory.
+  default) maps provider ids to records and holds each connection's lock and the sounds a call plays, so every server
+  serves `GET /channels/audio/<token>`. `receive` returns a `ChannelBatch` (events and the next cursor); the hook
+  reads it under the connection's lock and keeps the cursor only after every event landed, so a failed write reads
+  the batch again and two servers never read one cursor at once. Events are keyed by the provider's own id (a
+  received email's sender-chosen Message-ID only threads answers), and only a `mail-token` hook's address carries
+  its secret.
   Templates `gmail` (now with send and an inbound hook), `jmap`, `twilio-sms`, `twilio-voice`, `deepgram`,
   `elevenlabs`; `connection_take` takes `channel`. Bodies and addresses are never logged. `guardedCall` sends and
-  answers bytes. Tests: `src/edge/channels/communication.test.ts`.
+  answers bytes. The guide's topic `communication` holds the channel and call effects. Tests:
+  `src/edge/channels/communication.test.ts`.
 - **A change log per dataset, opt-in.** A dataset whose body holds `audit: true` (ui_data_write's `audit`, or the
   Data page's switch) has its authority record who changed which record and field, and whether it was added, changed or
   deleted: `DataChangeRecorder` over the `DataChangeLog` port (`EdgeStores.dataChanges`), the party through the

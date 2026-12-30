@@ -61,7 +61,7 @@ import { ASKS_PER_MINUTE, askCatalog } from '../model/askEffect.js';
 import { HISTORY_READS_PER_MINUTE, historyCatalog } from '../history/historyEffect.js';
 import { DataChangePurge } from '../../stateui/infrastructure/sync/dataChanges.js';
 import type { EdgeModel } from '../model/EdgeModel.js';
-import { AudioShelf, CHANNEL_STEPS_PER_MINUTE, adapterVerifiers, audioRoute, channelHooks, communicationCatalog } from '../channels/communication.js';
+import { CHANNEL_STEPS_PER_MINUTE, adapterVerifiers, audioRoute, channelHooks, communicationCatalog } from '../channels/communication.js';
 import type { CommunicationAdapters, CommunicationContext, DataWriter } from '../channels/communication.js';
 import { MemoryChannelLedger } from '../channels/ledger.js';
 import type { EventRaiser } from '../connections/hooks.js';
@@ -657,10 +657,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                   raiseEvent: async (...args) => raiseChannelEvent?.(...args),
                   origin: () => publicOrigin ?? origin,
                   guard: connectionGuard,
-                  shelf: new AudioShelf(),
                   report: (message, fields) => options.report.info(message, fields)
               };
-    const handleAudio = communication === undefined ? undefined : audioRoute(communication.shelf);
+    const handleAudio = communication === undefined ? undefined : audioRoute(communication.ledger);
     /** Whether a workspace's apps may call out: a person's always, an org's unless its `connections` policy is off */
     async function connectionsAllowed(workspaceId: string): Promise<boolean> {
         const org = await orgs.byWorkspace(workspaceId);
@@ -2157,7 +2156,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         if (await handleAssets(request, response, method, path, url.searchParams)) return true;
         if (await handleHooks(request, response, method, path)) return true;
         if (leavePages !== undefined && (await leavePages.route(request, response, method, path))) return true;
-        if (handleAudio?.(response, method, path) === true) return true;
+        if ((await handleAudio?.(response, method, path)) === true) return true;
         if (method === 'GET' && path === '/assets/logo.svg') {
             response.writeHead(200, { ...COMMON_HEADERS, 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=86400' });
             response.end(LOGO_SVG);

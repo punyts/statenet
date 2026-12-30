@@ -1,11 +1,14 @@
+import type { Audio } from './EdgeCall.js';
 import type { DeliveryState } from './EdgeChannel.js';
 
 /** What a ledger entry tracks: a delivery sent, a message received or a call */
 export const TRACKED_KINDS = ['delivery', 'message', 'call'] as const;
 export type TrackedKind = (typeof TRACKED_KINDS)[number];
 
-/** Where a call's lines go and how it listens: kept with the call */
+/** Kept with an entry: a received message's Message-ID; where a call's lines go and how it listens */
 export interface CallSettings {
+    /** A received message's Message-ID, which an answer to it names in In-Reply-To */
+    readonly messageId?: string;
     /** The dataset of the call's messages (its transcript lines and what it played) */
     readonly messages?: string;
     /** The connection that transcribes what it hears */
@@ -47,12 +50,20 @@ export interface ChannelLedger {
     byRecord(workspaceId: string, key: string): Promise<TrackedRecord | undefined>;
     cursor(connectionId: string): Promise<string | undefined>;
     keepCursor(connectionId: string, value: string): Promise<void>;
+    /** Runs `work` holding the connection's lock, on every server: a mailbox's pushes are read one at a time */
+    exclusive<T>(connectionId: string, work: () => Promise<T>): Promise<T>;
+    /** Keeps a sound a call plays until `until`, for any server to serve at its token */
+    keepAudio(token: string, audio: Audio, until: Date): Promise<void>;
+    /** A kept sound, while it is kept */
+    audio(token: string): Promise<Audio | undefined>;
 }
 
 /** A ledger in memory, for tests and a server with no database */
 export class MemoryChannelLedger implements ChannelLedger {
     private readonly entries = new Map<string, TrackedRecord>();
     private readonly cursors = new Map<string, string>();
+    private readonly locks = new Map<string, Promise<unknown>>();
+    private readonly sounds = new Map<string, { readonly audio: Audio; readonly until: number }>();
 
     async track(entry: TrackedRecord): Promise<void> {
         this.entries.set(`${entry.connectionId}\u0000${entry.kind}\u0000${entry.providerId}`, entry);
@@ -72,5 +83,26 @@ export class MemoryChannelLedger implements ChannelLedger {
 
     async keepCursor(connectionId: string, value: string): Promise<void> {
         this.cursors.set(connectionId, value);
+    }
+
+    exclusive<T>(connectionId: string, work: () => Promise<T>): Promise<T> {
+        const run = (this.locks.get(connectionId) ?? Promise.resolve()).then(work);
+        const tail = run.catch(() => undefined);
+        this.locks.set(connectionId, tail);
+        void tail.then(() => {
+            if (this.locks.get(connectionId) === tail) this.locks.delete(connectionId);
+        });
+        return run;
+    }
+
+    async keepAudio(token: string, audio: Audio, until: Date): Promise<void> {
+        const now = Date.now();
+        for (const [kept, entry] of this.sounds) if (entry.until < now) this.sounds.delete(kept);
+        this.sounds.set(token, { audio, until: until.getTime() });
+    }
+
+    async audio(token: string): Promise<Audio | undefined> {
+        const entry = this.sounds.get(token);
+        return entry === undefined || entry.until < Date.now() ? undefined : entry.audio;
     }
 }

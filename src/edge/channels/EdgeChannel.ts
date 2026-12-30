@@ -39,17 +39,30 @@ export interface SentMessage {
 export type ChannelEvent =
     | {
           readonly kind: 'message';
+          /** The provider's own id of the message (Gmail's message id, JMAP's email id, a text's sid), never sender-chosen */
           readonly providerId: string;
+          /** The message's Message-ID, which its answers name in In-Reply-To: for threading only, never as a key */
+          readonly messageId?: string;
           readonly from: string;
           readonly to: string;
           readonly subject?: string;
           readonly body: string;
           /** ISO time it was sent */
           readonly sentAt: string;
-          /** The provider id of the message it answers, when the provider says */
+          /** The Message-ID (or the provider id) of the message it answers, when the provider says */
           readonly inReplyTo?: string;
       }
     | { readonly kind: 'report'; readonly providerId: string; readonly state: DeliveryState };
+
+/**
+ * What one request read: its events, and the cursor to keep once every event has landed (a mailbox's next history or
+ * state). The channel hook saves the cursor only after the events are written, under the connection's lock, so a
+ * failed write reads the same changes again and two servers never read one cursor at once
+ */
+export interface ChannelBatch {
+    readonly events: readonly ChannelEvent[];
+    readonly cursor?: string;
+}
 
 /** What a hook answers a provider that waits for instructions in the answer (TwiML) */
 export interface HookReply {
@@ -69,8 +82,11 @@ export interface EdgeChannel {
     readonly name: string;
     readonly channel: ChannelKind;
     send(message: OutboundMessage, access: ProviderAccess, signal?: AbortSignal): Promise<SentMessage>;
-    /** The events of a request the hook took (its body read as JSON, a form's fields or `{ text }`) */
-    receive(body: unknown, access: ProviderAccess, signal?: AbortSignal): Promise<ChannelEvent[]>;
+    /**
+     * The events of a request the hook took (its body read as JSON, a form's fields or `{ text }`), and the cursor to keep
+     * after them; it reads `access.cursor()` but never keeps one itself
+     */
+    receive(body: unknown, access: ProviderAccess, signal?: AbortSignal): Promise<ChannelBatch>;
     /** Starts the provider's pushes to the channel hook (a mailbox watch), with the request's params */
     watch?(access: ProviderAccess, params: Readonly<Record<string, string>>, signal?: AbortSignal): Promise<void>;
     /** The answer a request gets at once, when the provider reads it */
@@ -98,9 +114,10 @@ export class MockEdgeChannel implements EdgeChannel {
         return { providerId: `mock-${this.count}`, state: 'sent' };
     }
 
-    async receive(body: unknown): Promise<ChannelEvent[]> {
-        const events = (body as { events?: unknown } | null)?.events;
-        return Array.isArray(events) ? (events as ChannelEvent[]) : [];
+    async receive(body: unknown): Promise<ChannelBatch> {
+        const read = body as { events?: unknown; cursor?: unknown } | null;
+        const events = Array.isArray(read?.events) ? (read.events as ChannelEvent[]) : [];
+        return { events, ...(typeof read?.cursor === 'string' && { cursor: read.cursor }) };
     }
 
     async watch(_access: ProviderAccess, params: Readonly<Record<string, string>>): Promise<void> {

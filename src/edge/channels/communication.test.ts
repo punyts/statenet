@@ -3,7 +3,7 @@ import type { LogicEffectFunction } from '@punyts/stateui-app/core';
 import { CallLimits } from '../connections/httpEffect.js';
 import type { HookDeliveryEntry } from '../connections/hooks.js';
 import type { Connection, ConnectionStore, FoundHook, Hook, HookDelivery } from '../stores/connections.js';
-import { AudioShelf, audioRoute, CALL_EFFECT, CHANNEL_EFFECT, channelHooks, communicationCatalog } from './communication.js';
+import { audioRoute, CALL_EFFECT, CHANNEL_EFFECT, channelHooks, communicationCatalog } from './communication.js';
 import type { CommunicationContext, DataOperation } from './communication.js';
 import { MockEdgeCall } from './EdgeCall.js';
 import { advances, MockEdgeChannel } from './EdgeChannel.js';
@@ -47,7 +47,7 @@ interface Harness {
     effect(path: string): LogicEffectFunction;
 }
 
-function harness(fail?: boolean): Harness {
+function harness(fail?: boolean, writeFails?: (operations: readonly DataOperation[]) => boolean): Harness {
     const channel = new MockEdgeChannel('mock-channel', 'sms', fail === true ? () => true : undefined);
     const call = new MockEdgeCall();
     const speaker = new MockEdgeSpeaker();
@@ -69,6 +69,7 @@ function harness(fail?: boolean): Harness {
         connections,
         ledger: new MemoryChannelLedger(),
         writeData: async (_workspace, dataset, operations: readonly DataOperation[]) => {
+            if (writeFails?.(operations) === true) throw new Error('The write failed.');
             const records = data.get(dataset) ?? {};
             for (const operation of operations) {
                 records[operation.path] = operation.op === 'merge' ? { ...records[operation.path], ...(operation.value as object) } : (operation.value as Record<string, unknown>);
@@ -77,7 +78,6 @@ function harness(fail?: boolean): Harness {
         },
         raiseEvent: async (_workspace, _app, event, payload) => void raised.push({ event, body: payload.body as Record<string, unknown> }),
         origin: () => 'https://edge.example',
-        shelf: new AudioShelf(),
         report: (_message, fields) => void reports.push(fields)
     };
     const catalog = communicationCatalog(context, 'w1', new CallLimits(60));
@@ -109,7 +109,7 @@ describe('channel and call effects, and channel hooks', () => {
         // Assert
         const delivery = (answer as { value: { delivery: string } }).value.delivery;
         expect(h.data.get('deliveries')?.[delivery]).toEqual({ message: 'm1', contactMechanism: 'cm1', state: 'sent', providerId: 'mock-1' });
-        expect(h.channel.sent[0]).toMatchObject({ to: '+15550001', body: 'Your table is ready', reportUrl: 'https://edge.example/hooks/h-texts?token=hook-secret' });
+        expect(h.channel.sent[0]).toMatchObject({ to: '+15550001', body: 'Your table is ready', reportUrl: 'https://edge.example/hooks/h-texts' });
         expect(JSON.stringify(h.reports)).not.toContain('+15550001');
         expect(JSON.stringify(h.reports)).not.toContain('table is ready');
     });
@@ -182,7 +182,7 @@ describe('channel and call effects, and channel hooks', () => {
         expect(h.call.steps.map((step) => step.step)).toEqual(['answer', 'listen', 'play', 'hangUp']);
         const played = h.call.steps[2]?.url as string;
         const token = played.split('/').pop() as string;
-        expect(h.context.shelf.get(token)?.bytes.toString()).toBe('Welcome');
+        expect((await h.context.ledger.audio(token))?.bytes.toString()).toBe('Welcome');
         const lines = Object.values(h.data.get('messages') ?? {});
         expect(lines).toContainEqual(expect.objectContaining({ thread: call, contentKind: 'speech', direction: 'outbound', body: 'Welcome' }));
         expect(lines).toContainEqual(expect.objectContaining({ thread: call, contentKind: 'transcript', direction: 'inbound', body: 'I would like a table', from: '+15550001' }));
@@ -190,20 +190,66 @@ describe('channel and call effects, and channel hooks', () => {
         await expect(run({ op: 'play', call, text: 'Again', speaker: 'voice' }, { signal } as never)).rejects.toThrow('The call has ended.');
     });
 
+    it('should keep the cursor only after every event landed, so a failed write reads the batch again', async () => {
+        // Arrange
+        let failing = true;
+        const h = harness(false, (operations) => failing && operations.some((operation) => (operation.value as { body?: string }).body === 'second'));
+        const hooks = channelHooks(h.context);
+        const message = (id: string, body: string) => ({ kind: 'message', providerId: id, from: 'a@example.com', to: 'b@example.com', body, sentAt: '2026-12-29T10:00:00Z' });
+        const batch = { events: [message('g1', 'first'), message('g2', 'second')], cursor: 'history-2' };
+
+        // Act
+        const failed = await hooks.deliver(entry('1', 'h-texts'), await found(h, 'h-texts'), batch).then(() => 'landed', () => 'failed');
+        const cursorAfterFailure = await h.context.ledger.cursor('c-texts');
+        failing = false;
+        await hooks.deliver(entry('2', 'h-texts'), await found(h, 'h-texts'), batch);
+
+        // Assert
+        expect(failed).toBe('failed');
+        expect(cursorAfterFailure).toBeUndefined();
+        expect(await h.context.ledger.cursor('c-texts')).toBe('history-2');
+        expect(Object.values(h.data.get('messages') ?? {}).map((record) => record['body'])).toEqual(['first', 'second']);
+        expect(new Set(h.raised.map((each) => JSON.stringify(each.body['message']))).size).toBe(2);
+    });
+
+    it('should key a received email on its provider id and thread its answer by Message-ID, which a forger cannot take over', async () => {
+        // Arrange
+        const h = harness();
+        const hooks = channelHooks(h.context);
+        const email = (id: string, body: string, extra: Record<string, string> = {}) => ({ kind: 'message', providerId: id, from: 'bo@example.com', to: 'ana@example.com', body, sentAt: '2026-12-29T10:00:00Z', ...extra });
+        await hooks.deliver(entry('1', 'h-texts'), await found(h, 'h-texts'), { events: [email('g1', 'Original', { messageId: '<m1@mail.example>' })] });
+        const original = Object.keys(h.data.get('messages') ?? {})[0] as string;
+
+        // Act
+        await hooks.deliver(entry('2', 'h-texts'), await found(h, 'h-texts'), { events: [email('g2', 'Forged', { messageId: '<m1@mail.example>' })] });
+        await hooks.deliver(entry('3', 'h-texts'), await found(h, 'h-texts'), { events: [email('g3', 'Answer', { inReplyTo: '<m1@mail.example>' })] });
+        await h.effect(CHANNEL_EFFECT)({ connection: 'texts', to: 'cm1', address: 'bo@example.com', body: 'Reply', message: 'm9', deliveries: 'deliveries', answers: original }, { signal } as never);
+
+        // Assert
+        const records = h.data.get('messages') ?? {};
+        expect(records[original]?.['body']).toBe('Original');
+        expect(Object.keys(records)).toHaveLength(3);
+        expect(Object.values(records).find((record) => record['body'] === 'Answer')?.['answers']).toBe(original);
+        expect(h.channel.sent[0]?.replyTo).toBe('<m1@mail.example>');
+    });
+
     it('should serve a played sound by its token and nothing else', async () => {
         // Arrange
-        const shelf = new AudioShelf();
-        const token = shelf.put({ bytes: Buffer.from('sound'), contentType: 'audio/mpeg' });
-        const route = audioRoute(shelf);
+        const ledger = new MemoryChannelLedger();
+        const token = 'kept-sound-token-1';
+        await ledger.keepAudio(token, { bytes: Buffer.from('sound'), contentType: 'audio/mpeg' }, new Date(Date.now() + 60_000));
+        await ledger.keepAudio('gone-sound-token-1', { bytes: Buffer.from('old'), contentType: 'audio/mpeg' }, new Date(Date.now() - 1));
+        const route = audioRoute(ledger);
         const written: Array<{ status: number; body?: unknown }> = [];
         const response = { writeHead: (status: number) => ({ end: (body?: unknown) => void written.push({ status, body }) }) } as never;
 
         // Act
-        route(response, 'GET', `/channels/audio/${token}`);
-        route(response, 'GET', '/channels/audio/not-a-kept-token');
+        await route(response, 'GET', `/channels/audio/${token}`);
+        await route(response, 'GET', '/channels/audio/not-a-kept-token');
+        await route(response, 'GET', '/channels/audio/gone-sound-token-1');
 
         // Assert
-        expect(written.map((each) => each.status)).toEqual([200, 404]);
+        expect(written.map((each) => each.status)).toEqual([200, 404, 404]);
         expect(String(written[0]?.body)).toBe('sound');
     });
 });
