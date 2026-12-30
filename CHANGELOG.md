@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **Logic units say `runs: "client"`.** `ui_logic_write`, the guide, the edge Logic page's lanes and texts, and the universal scene seed use the client lane (stateui-app). Breaking. Covered by `src/edge/inspector/viewInfo.test.ts`.
 - **The agent's guide names `$.runtime.view`.** The `spacing` topic says that what acts differently by width is browser
   logic reading `$.runtime.view.below.<sm | md | lg | xl>`, beside `hideBelow` and `showBelow`.
 - **Stamps hold for every write of a dataset.** Fix: the authority stamps a write of the whole namespace (`$`, the part

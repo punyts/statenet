@@ -32,7 +32,7 @@ const DOCUMENT = {
     },
     logic: {
         rules: {
-            pick: { when: { path: '$.data.selected' }, do: [{ command: 'navigate', target: 'details' }], runs: 'browser' },
+            pick: { when: { path: '$.data.selected' }, do: [{ command: 'navigate', target: 'details' }], runs: 'client' },
             audit: { when: { path: '$.data.tasks.{id}' }, do: [{ command: 'set', target: '$.server.log.{id}', value: true }] },
             // What the forecast effect calls is the request this rule writes
             ask: { when: { path: '$.data.filter.text' }, do: [{ command: 'set', target: '$.data.forecast.request', value: { connection: 'weather', endpoint: 'today' } }] }
@@ -115,7 +115,7 @@ describe("The editor's views of an app", () => {
         const units = unitsOf(DOCUMENT);
 
         // Assert
-        expect(units.find((unit) => unit.name === 'pick')).toMatchObject({ group: 'rules', runs: 'browser' });
+        expect(units.find((unit) => unit.name === 'pick')).toMatchObject({ group: 'rules', runs: 'client' });
         expect(units.find((unit) => unit.name === 'audit')).toMatchObject({ group: 'rules', runs: 'server' });
         expect(unitsOf({ screens: {} })).toEqual([]);
     });
@@ -408,7 +408,7 @@ describe("The editor's views of an app", () => {
     });
     it('should show the functions as hard IP: the host\'s and others\' under $.functions, a component\'s under it, each linked from the units that run it', () => {
         // Arrange: a module's compute runs the tree layout, the app's own effect runs the host's http, and a splitPane slot places the diagram
-        const entry = (path: string, kind: 'compute' | 'effect', runs: ('server' | 'browser')[]) => ({ id: `id-${path}`, path, kind, runs, summary: `Does ${path}`, inputs: { type: 'object' as const }, outputs: { type: 'object' as const } });
+        const entry = (path: string, kind: 'compute' | 'effect', runs: ('server' | 'client')[]) => ({ id: `id-${path}`, path, kind, runs, summary: `Does ${path}`, inputs: { type: 'object' as const }, outputs: { type: 'object' as const } });
         const document = {
             screens: { home: { root: { component: 'splitPane', start: { component: 'treeDiagram' } } } },
             logic: { computes: { layout: { run: '$.components.treeDiagram.functions.layoutTree', inputs: {}, output: '$.data.layout' } }, effects: { fetch: { run: '$.functions.host.http', request: '$.data.request' } } }
@@ -431,7 +431,7 @@ describe("The editor's views of an app", () => {
             appNames: {},
             manages: false,
             person: { id: 'w1', name: 'Ana', apps: [] },
-            functions: [entry('$.functions.host.http', 'effect', ['server']), entry('$.functions.layout.grid', 'compute', ['server', 'browser']), entry('$.components.treeDiagram.functions.layoutTree', 'compute', ['server', 'browser'])]
+            functions: [entry('$.functions.host.http', 'effect', ['server']), entry('$.functions.layout.grid', 'compute', ['server', 'client']), entry('$.components.treeDiagram.functions.layoutTree', 'compute', ['server', 'client'])]
         });
 
         // Assert
