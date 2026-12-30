@@ -2,8 +2,10 @@ import type { FunctionCode, LogicEffectAnswer, LogicEffectFunction } from '@puny
 import type { InstanceCatalog, LogicInstance } from '../../stateui/index.js';
 import type { ConnectionStore } from '../stores/connections.js';
 import { CallRefused, guardedCall } from './guard.js';
-import { type Connection, type ConnectionSecrets, type Endpoint } from '../stores/connections.js';
+import { type Connection, type ConnectionSecrets, type Endpoint, MAX_PAGES } from '../stores/connections.js';
 import type { GuardedAnswer, GuardOptions } from './guard.js';
+import { parseCsv } from '../../media/textImport.js';
+import { mapRecord, valueAt } from './mapping.js';
 
 /** Its name in the host's catalog */
 const HTTP_NAME = 'http';
@@ -81,22 +83,64 @@ export function urlOf(connection: Pick<Connection, 'baseUrl'>, endpoint: Endpoin
     return url;
 }
 
-/** The answer as the effect gives it: the records at the endpoint's path (with their total), or the whole value */
-export function answerOf(endpoint: Endpoint, answer: GuardedAnswer): LogicEffectAnswer {
+/** A header value filled: `{param}` from the params, `{secret.<name>}` from the connection's named secrets */
+export function fillHeader(template: string, params: Readonly<Record<string, unknown>>, secrets: ConnectionSecrets, connection: Pick<Connection, 'name'>): string {
+    const withSecrets = template.replace(/\{secret\.([A-Za-z0-9_-]+)\}/g, (_mark, name: string) => {
+        const value = name === 'key' ? secrets.key : secrets.named?.[name];
+        if (value === undefined) throw new CallRefused(`The connection "${connection.name}" has no secret "${name}" yet.`);
+        // A secret's braces must not be read as a param
+        return value.replace(/[{}]/g, (brace) => (brace === '{' ? '\u0000' : '\u0001'));
+    });
+    return fill(withSecrets, params).replace(/\u0000/g, '{').replace(/\u0001/g, '}');
+}
+
+/** The value of one page's answer: JSON, text or CSV records by the endpoint's `answer` */
+function pageValue(endpoint: Endpoint, answer: GuardedAnswer): unknown {
     if (answer.status < 200 || answer.status >= 300) throw new CallRefused(`The API answered ${answer.status}.`);
-    let value: unknown = answer.body;
+    const kind = endpoint.answer ?? 'json';
+    if (kind === 'text') return answer.body;
+    if (kind === 'csv') {
+        const rows = parseCsv(answer.body).filter((row) => row.some((cell) => cell !== ''));
+        const head = rows[0] ?? [];
+        return rows.slice(1).map((row) => Object.fromEntries(head.map((name, index) => [name, row[index] ?? ''])));
+    }
     if (/json/i.test(answer.contentType) || /^\s*[[{]/.test(answer.body)) {
         try {
-            value = answer.body.trim() === '' ? null : JSON.parse(answer.body);
+            return answer.body.trim() === '' ? null : JSON.parse(answer.body);
         } catch {
             throw new CallRefused('The API answered JSON that does not parse.');
         }
     }
-    if (endpoint.records === undefined) return { value: value as never };
-    let at: unknown = value;
-    for (const step of endpoint.records.split('.')) at = at !== null && typeof at === 'object' ? (at as Record<string, unknown>)[step] : undefined;
-    if (!Array.isArray(at)) throw new CallRefused(`The answer has no list at "${endpoint.records}".`);
-    return { first: 0, records: at as never, total: at.length };
+    return answer.body;
+}
+
+/** The records of one page's value: at the endpoint's `records` path (a CSV answer is its records) */
+function pageRecords(endpoint: Endpoint, value: unknown): unknown[] {
+    const at = endpoint.answer === 'csv' && (endpoint.records ?? '') === '' ? value : valueAt(value, endpoint.records);
+    if (!Array.isArray(at)) throw new CallRefused(`The answer has no list at "${endpoint.records ?? ''}".`);
+    return at;
+}
+
+/** Whether an endpoint answers records: it names where they are, reads pages or answers CSV */
+export const answersRecords = (endpoint: Endpoint): boolean => (endpoint.records ?? '') !== '' || endpoint.answer === 'csv' || endpoint.pages !== undefined;
+
+/**
+ * The answer as the effect gives it, from the pages read: the records of every page (at the endpoint's path, each
+ * mapped by its `map`) with their total, or the first page's whole value
+ */
+export function answerOf(endpoint: Endpoint, answers: GuardedAnswer | readonly GuardedAnswer[]): LogicEffectAnswer {
+    const pages = Array.isArray(answers) ? (answers as readonly GuardedAnswer[]) : [answers as GuardedAnswer];
+    if (!answersRecords(endpoint)) {
+        // A value: mapped as one record, or as records when it is a list and the endpoint maps them
+        const value = pageValue(endpoint, pages[0] as GuardedAnswer);
+        if (endpoint.map !== undefined && Array.isArray(value)) {
+            const records = value.map((item) => mapRecord(endpoint.map, item));
+            return { first: 0, records: records as never, total: records.length };
+        }
+        return { value: mapRecord(endpoint.map, value) as never };
+    }
+    const records = pages.flatMap((answer) => pageRecords(endpoint, pageValue(endpoint, answer))).map((item) => mapRecord(endpoint.map, item));
+    return { first: 0, records: records as never, total: records.length };
 }
 
 /** The OAuth token endpoint's answer, kept as the connection's tokens */
@@ -145,26 +189,158 @@ export async function accessTokenOf(connections: ConnectionStore, connection: Co
     throw new CallRefused('This connection does not sign in with OAuth.');
 }
 
-/** Calls one endpoint of a connection with its sign-in: what the effect and the page's Try both do */
-export async function callEndpoint(connections: ConnectionStore, connection: Connection, endpoint: Endpoint, params: Readonly<Record<string, unknown>>, guard: GuardOptions, signal?: AbortSignal): Promise<GuardedAnswer> {
-    const url = urlOf(connection, endpoint, params);
-    const headers: Record<string, string> = {};
+/** Methods a retry may send again: they change nothing more the second time */
+const IDEMPOTENT = new Set(['GET', 'PUT', 'DELETE']);
+/** How many times an idempotent call is tried at most, and the longest wait between tries */
+export const MAX_TRIES = 3;
+export const MAX_RETRY_WAIT_MS = 10_000;
+/** The wait before the first retry, doubled for each after it */
+const BACKOFF_MS = 500;
+
+/** How a call waits between tries: a timer, or a test's own clock */
+export type Sleep = (ms: number, signal?: AbortSignal) => Promise<void>;
+const sleep: Sleep = (ms, signal) =>
+    new Promise((resolve, reject) => {
+        const timer = setTimeout(resolve, ms);
+        signal?.addEventListener('abort', () => {
+            clearTimeout(timer);
+            reject(new CallRefused('The call was replaced by a newer one.'));
+        }, { once: true });
+    });
+
+/** The wait a `Retry-After` header asks for, in ms: seconds or an HTTP date; undefined without one */
+export function retryAfterMs(value: string | undefined, now = Date.now()): number | undefined {
+    if (value === undefined || value.trim() === '') return undefined;
+    if (/^\d+$/.test(value.trim())) return Number(value.trim()) * 1000;
+    const at = Date.parse(value);
+    return Number.isNaN(at) ? undefined : Math.max(0, at - now);
+}
+
+/**
+ * Sends a call, and sends an idempotent one (GET, PUT, DELETE) again on 429 or a 5xx: after 0.5 s, then 1 s, or after
+ * what `Retry-After` asks; at most `MAX_TRIES` tries. An answer that asks for a longer wait than `MAX_RETRY_WAIT_MS`
+ * is given back as it is
+ */
+export async function withRetry(method: string, send: () => Promise<GuardedAnswer>, options: { readonly sleep?: Sleep; readonly signal?: AbortSignal } = {}): Promise<GuardedAnswer> {
+    let answer = await send();
+    for (let tried = 1; tried < MAX_TRIES && IDEMPOTENT.has(method) && (answer.status === 429 || answer.status >= 500); tried++) {
+        const wait = retryAfterMs(answer.headers['retry-after']) ?? BACKOFF_MS * 2 ** (tried - 1);
+        if (wait > MAX_RETRY_WAIT_MS) return answer;
+        await (options.sleep ?? sleep)(wait, options.signal);
+        answer = await send();
+    }
+    return answer;
+}
+
+/** How one call is made: the guards, and for tests the clock retries wait on */
+export interface CallOptions {
+    readonly guard: GuardOptions;
+    readonly signal?: AbortSignal;
+    readonly sleep?: Sleep;
+}
+
+/** The body of a call, by the endpoint's kind, and the content type it goes with */
+function bodyOf(endpoint: Endpoint, params: Readonly<Record<string, unknown>>): { readonly body: string; readonly type: string } | undefined {
+    if (endpoint.body === undefined) return undefined;
+    const kind = endpoint.bodyKind ?? 'json';
+    if (kind === 'text') return { body: fill(typeof endpoint.body === 'string' ? endpoint.body : JSON.stringify(endpoint.body), params), type: 'text/plain; charset=utf-8' };
+    const filled = fillBody(endpoint.body, params);
+    if (kind === 'form') {
+        if (filled === null || typeof filled !== 'object' || Array.isArray(filled)) throw new CallRefused('A form body is an object of fields.');
+        const form = new URLSearchParams();
+        for (const [key, value] of Object.entries(filled as Record<string, unknown>)) if (value !== undefined && value !== null) form.set(key, typeof value === 'object' ? JSON.stringify(value) : String(value));
+        return { body: form.toString(), type: 'application/x-www-form-urlencoded' };
+    }
+    return { body: JSON.stringify(filled), type: 'application/json' };
+}
+
+/**
+ * Calls one endpoint of a connection with its sign-in and headers, once (with its retries): what the page's Try does,
+ * and each page of the effect's call. `at` replaces the URL (a `Link` header's next page, on the connection's host);
+ * `query` adds the page's params
+ */
+export async function callEndpoint(
+    connections: ConnectionStore,
+    connection: Connection,
+    endpoint: Endpoint,
+    params: Readonly<Record<string, unknown>>,
+    options: CallOptions,
+    page: { readonly at?: URL; readonly query?: Readonly<Record<string, string>> } = {}
+): Promise<GuardedAnswer> {
+    const url = page.at ?? urlOf(connection, endpoint, params);
+    for (const [key, value] of Object.entries(page.query ?? {})) url.searchParams.set(key, value);
     const secrets = await connections.secretsOf(connection.id);
+    const headers: Record<string, string> = {};
+    for (const [name, template] of Object.entries({ ...connection.headers, ...endpoint.headers })) headers[name] = fillHeader(template, params, secrets, connection);
     const auth = connection.auth;
     if (auth.kind === 'key') {
         if (secrets.key === undefined) throw new CallRefused(`The connection "${connection.name}" has no key yet.`);
         if (auth.in === 'header') headers[auth.name] = (auth.prefix ?? '') + secrets.key;
         else url.searchParams.set(auth.name, secrets.key);
     } else if (auth.kind === 'oauth-client' || auth.kind === 'oauth-code') {
-        headers['Authorization'] = `Bearer ${await accessTokenOf(connections, connection, secrets, guard, signal)}`;
+        headers['Authorization'] = `Bearer ${await accessTokenOf(connections, connection, secrets, options.guard, options.signal)}`;
     }
-    let body: string | undefined;
-    if (endpoint.body !== undefined) {
-        body = JSON.stringify(fillBody(endpoint.body, params));
-        headers['Content-Type'] = 'application/json';
-    }
-    return guardedCall(url.toString(), { method: endpoint.method, headers, ...(body !== undefined && { body }), ...(signal !== undefined && { signal }) }, guard);
+    const body = bodyOf(endpoint, params);
+    if (body !== undefined) headers['Content-Type'] = body.type;
+    const signal = options.signal;
+    return withRetry(endpoint.method, () => guardedCall(url.toString(), { method: endpoint.method, headers, ...(body !== undefined && { body: body.body }), ...(signal !== undefined && { signal }) }, options.guard), {
+        ...(options.sleep !== undefined && { sleep: options.sleep }),
+        ...(signal !== undefined && { signal })
+    });
 }
+
+/** The next page of a `Link` header (`<url>; rel="next"`), when there is one */
+export function nextLink(header: string | undefined): string | undefined {
+    for (const part of (header ?? '').split(/,(?=\s*<)/)) {
+        const match = /<([^>]*)>\s*;(.*)$/.exec(part.trim());
+        if (match !== null && /rel="?([^";]*\s)?next(\s[^";]*)?"?/i.test(match[2] as string)) return match[1];
+    }
+    return undefined;
+}
+
+/**
+ * Calls an endpoint and reads its pages: one call without `pages`, else page after page until the last or the
+ * endpoint's `max` (at most `MAX_PAGES`). A next page on another host than the connection's is refused
+ */
+export async function callPages(connections: ConnectionStore, connection: Connection, endpoint: Endpoint, params: Readonly<Record<string, unknown>>, options: CallOptions): Promise<GuardedAnswer[]> {
+    const first = await callEndpoint(connections, connection, endpoint, params, options);
+    const paging = endpoint.pages;
+    if (paging === undefined) return [first];
+    const max = Math.min(Math.max(1, paging.max ?? 5), MAX_PAGES);
+    const answers = [first];
+    let read = 0;
+    let pageNumber = paging.start ?? 1;
+    let last = first;
+    while (answers.length < max) {
+        const value = pageValueOf(endpoint, last);
+        const records = answersRecords(endpoint) ? pageRecordsOf(endpoint, value) : [];
+        read += records.length;
+        let next: { readonly at?: URL; readonly query?: Readonly<Record<string, string>> } | undefined;
+        if (paging.kind === 'link') {
+            const link = nextLink(last.headers['link']);
+            if (link === undefined) break;
+            const at = new URL(link, connection.baseUrl);
+            if (at.origin !== new URL(connection.baseUrl).origin) throw new CallRefused('A next page on another host is not read.');
+            next = { at };
+        } else if (paging.kind === 'cursor') {
+            const cursor = valueAt(value, paging.next);
+            if (cursor === undefined || cursor === null || cursor === '' || cursor === false) break;
+            next = { query: { [paging.param ?? 'cursor']: String(cursor) } };
+        } else {
+            if (records.length === 0) break;
+            pageNumber += 1;
+            next = { query: { [paging.param ?? (paging.kind === 'page' ? 'page' : 'offset')]: String(paging.kind === 'page' ? pageNumber : read) } };
+        }
+        last = await callEndpoint(connections, connection, endpoint, params, options, next);
+        if (last.status < 200 || last.status >= 300) throw new CallRefused(`The API answered ${last.status}.`);
+        answers.push(last);
+    }
+    // A page or offset that came back empty is the end: it adds no records
+    return answers;
+}
+
+const pageValueOf = (endpoint: Endpoint, answer: GuardedAnswer): unknown => pageValue(endpoint, answer);
+const pageRecordsOf = (endpoint: Endpoint, value: unknown): unknown[] => pageRecords(endpoint, value);
 
 /** Options of the http effect of one running app */
 export interface HttpEffectOptions {
@@ -176,6 +352,10 @@ export interface HttpEffectOptions {
     readonly guard?: GuardOptions;
     /** Whether the workspace may call out at all (an org's policy); default yes */
     readonly allowed?: () => Promise<boolean>;
+    /** The person the logic runs for: their own connection of a name is used before the workspace's */
+    readonly person?: string;
+    /** How retries wait: a test's clock */
+    readonly sleep?: Sleep;
 }
 
 /**
@@ -203,14 +383,15 @@ export function httpCatalog(options: Omit<HttpEffectOptions, 'appId'>): Instance
         load: () => {
             throw new Error('The http effect runs only for an app');
         },
-        loadFor: (_id: string, instance: LogicInstance) => httpEffect({ ...options, appId: instance.appId }) as FunctionCode
+        loadFor: (_id: string, instance: LogicInstance) => httpEffect({ ...options, appId: instance.appId, ...(instance.person !== undefined && { person: instance.person }) }) as FunctionCode
     };
 }
 
 /**
  * The `http` effect of one app of a workspace: the request names a connection of the workspace and one of its
  * endpoints, and gives the params. Refused before any call: an unknown connection or endpoint, a missing param, an app
- * over its calls for the minute, or a connection the workspace's policy turned off. Each call is reported with its
+ * over its calls for the minute, or a connection the workspace's policy turned off. A person's own connection of the
+ * name is used when the logic runs for that person; another person's never is. Each call is reported with its
  * workspace, app, connection, endpoint, status and time, never a secret or a body
  */
 export function httpEffect(options: HttpEffectOptions): LogicEffectFunction {
@@ -218,7 +399,7 @@ export function httpEffect(options: HttpEffectOptions): LogicEffectFunction {
         const asked = (request ?? {}) as Partial<HttpRequest>;
         if (typeof asked.connection !== 'string' || typeof asked.endpoint !== 'string') throw new CallRefused('An http request names a connection and an endpoint: { connection, endpoint, params }.');
         if (options.allowed !== undefined && !(await options.allowed())) throw new CallRefused('This organisation has turned connections off.');
-        const connection = await options.connections.get(options.workspaceId, asked.connection);
+        const connection = await options.connections.get(options.workspaceId, asked.connection, options.person);
         if (connection === undefined) throw new CallRefused(`There is no connection "${asked.connection}".`);
         const endpoint = connection.endpoints.find((each) => each.name === asked.endpoint);
         if (endpoint === undefined) throw new CallRefused(`The connection "${connection.name}" has no endpoint "${asked.endpoint}".`);
@@ -226,9 +407,9 @@ export function httpEffect(options: HttpEffectOptions): LogicEffectFunction {
         const started = Date.now();
         let status: number | string = 'failed';
         try {
-            const answer = await callEndpoint(options.connections, connection, endpoint, asked.params ?? {}, options.guard ?? {}, signal);
-            status = answer.status;
-            return answerOf(endpoint, answer);
+            const answers = await callPages(options.connections, connection, endpoint, asked.params ?? {}, { guard: options.guard ?? {}, signal, ...(options.sleep !== undefined && { sleep: options.sleep }) });
+            status = (answers[0] as GuardedAnswer).status;
+            return answerOf(endpoint, answers);
         } finally {
             options.report('Connection call', { workspace: options.workspaceId, app: options.appId, connection: connection.name, endpoint: endpoint.name, status, ms: Date.now() - started });
         }

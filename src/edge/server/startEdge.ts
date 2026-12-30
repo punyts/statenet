@@ -48,6 +48,9 @@ import type { Mailer } from '../mail/Mailer.js';
 import { connectionFacts, paramsOf } from '../connections/facts.js';
 import type { GuardOptions } from '../connections/guard.js';
 import { CallLimits, httpCatalog } from '../connections/httpEffect.js';
+import { connectionTools } from '../connections/agentTools.js';
+import { hookRoutes, type HookVerifier } from '../connections/hooks.js';
+import { AppWake } from '../../stateui/infrastructure/sync/AppWake.js';
 import { ASKS_PER_MINUTE, askCatalog } from '../model/askEffect.js';
 import type { EdgeModel } from '../model/EdgeModel.js';
 import { PRINTS_PER_MINUTE, pdfCatalog } from '../print/pdfEffect.js';
@@ -342,6 +345,8 @@ export interface EdgeOptions {
      * addresses. Refused on any other host
      */
     readonly connectionGuard?: GuardOptions;
+    /** The verifiers of providers' own hook schemes, by name, which a hook's check names (`adapter`) */
+    readonly hookAdapters?: readonly HookVerifier[];
     /** Replaces the DNS lookup that verifies an org's domain, for tests */
     readonly resolveTxt?: TxtResolver;
     /**
@@ -1084,7 +1089,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             const release = workspaces.retain(workspaceId);
             try {
                 const services = await workspaces.get(workspaceId);
-                return { services, tools: [...toolsOf(services), ...(search?.tools(userId, workspaceId, services.parts) ?? [])], kits: agentKits, release };
+                return { services, tools: [...toolsOf(services), ...(search?.tools(userId, workspaceId, services.parts) ?? []), ...connectionTools(connections, workspaceId, userId, () => managesConnections(userId, workspaceId))], kits: agentKits, release };
             } catch (error) {
                 release();
                 throw error;
@@ -1291,6 +1296,50 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const handleGrants = grantRoutes({ stores, grants: stateGrants, keys, owners, revoked: (revoked) => sharedData?.revoked(revoked), orgs, signedIn, readJson: (request) => readJsonBody(request, MAX_FORM_BYTES), readForm, sendJson, sendSeedPage, wantsJson, redirect: (response, location) => redirect(response, location), lookOf });
     const handleMounts = mountRoutes({ grants: stateGrants, directory: stores.directory, owners, members: (userId, orgId) => orgs.members(userId, orgId), revoked: (revoked) => sharedData?.revoked(revoked), readJson: (request) => readJsonBody(request, MAX_FORM_BYTES), sendJson });
     const handleOrgSettings = orgSettingsRoutes({ ...orgContext, readForm, sendSeedPage, wantsJson, redirect: (response, location) => redirect(response, location), models: () => agentModels });
+    // Inbound hooks of connections (`/hooks/<id>`): checked, kept, answered, then delivered into a dataset of the workspace
+    const hookWake = new AppWake(workspaces);
+    const handleHooks = hookRoutes({
+        connections,
+        inbox: stores.hookInbox ?? {
+            keep: async () => {
+                throw new HttpError(503, 'This server keeps no hook requests', 'unavailable');
+            },
+            due: async () => [],
+            done: async () => undefined,
+            failed: async () => undefined,
+            recent: async () => []
+        },
+        adapters: new Map((options.hookAdapters ?? []).map((adapter) => [adapter.name, adapter])),
+        allowed: connectionsAllowed,
+        writeDataset: async (workspaceId, dataset, records) => {
+            const release = workspaces.retain(workspaceId);
+            try {
+                const tools = toolsOf(await workspaces.get(workspaceId));
+                const entries = Object.entries(records);
+                for (let at = 0; at < entries.length; at += 50) await run(tools, 'ui_data_write', { dataset, operations: entries.slice(at, at + 50).map(([key, value]) => ({ op: 'set', path: key, value })) });
+            } finally {
+                release();
+            }
+        },
+        // A hook's event wakes the app's server logic (AppWake); a guard rule's refusal is final, a missing app is retried
+        raiseEvent: async (workspaceId, app, event, payload, person) => {
+            const result = await hookWake.raise({ workspaceId, appId: app, ...(person !== undefined && { person }) }, event, payload as never);
+            if (result.status === 'missing') throw new Error('The workspace has no such app.');
+            if (result.status === 'refused') options.report.info('A hook event was refused by the app', { workspace: workspaceId, app, event });
+        },
+        origin: () => publicOrigin ?? origin,
+        report: (message, fields) => options.report.info(message, fields)
+    });
+    const hookSweep = setInterval(() => void handleHooks.deliver(), 60_000);
+    hookSweep.unref();
+    /** Whether a person may make a workspace's connections: their own, or an org's they are an admin or owner of */
+    const managesConnections = async (userId: string, workspaceId: string): Promise<boolean> => {
+        if (userId === workspaceId) return true;
+        const org = await orgs.byWorkspace(workspaceId);
+        if (org === undefined) return false;
+        const role = await orgs.role(org.id, userId);
+        return role === 'owner' || role === 'admin';
+    };
     const handleConnections = connectionRoutes({
         connections,
         orgs,
@@ -1557,7 +1606,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             try {
                 const services = await workspaces.get(workspaceId);
                 // The agent's tools: the workspace's and the server's search (data_search, data_similar, knowledge_search)
-                const tools = [...toolsOf(services), ...(search?.tools(userId, workspaceId, services.parts) ?? [])].filter((tool) => !withheldTools(agentBrowser).has(tool.name));
+                const tools = [...toolsOf(services), ...(search?.tools(userId, workspaceId, services.parts) ?? []), ...connectionTools(connections, workspaceId, userId, () => managesConnections(userId, workspaceId))].filter((tool) => !withheldTools(agentBrowser).has(tool.name));
                 const knowledge = tools.some((tool) => tool.name === 'knowledge_search');
                 return {
                     tools,
@@ -1948,6 +1997,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const cookie = (token: string, maxAge: number): string => sessionCookie(token, { maxAge, secure: secureHere });
 
         if (await handleAssets(request, response, method, path, url.searchParams)) return true;
+        if (await handleHooks(request, response, method, path)) return true;
         if (method === 'GET' && path === '/assets/logo.svg') {
             response.writeHead(200, { ...COMMON_HEADERS, 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=86400' });
             response.end(LOGO_SVG);
@@ -3033,6 +3083,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             if (stopped) return;
             stopped = true;
             clearInterval(sweep);
+            clearInterval(hookSweep);
             clearInterval(revocations);
             clearInterval(retention);
             clearInterval(samlMetadata);

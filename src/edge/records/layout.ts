@@ -35,7 +35,8 @@ import { SYSTEM_USER_ID } from '../inspector/constants.js';
  *
  * A workspace's records live in its owner's namespace (a person's own, or its org's):
  * - `stamps.<textKey(name)>`: `{ name, value }`
- * - `connections.<uuid>`: `ConnectionRecord`; `oauthStates.<hashKey>`: `{ connectionId, userId, verifier, expiresAt }`
+ * - `connections.<uuid>`: `ConnectionRecord`; `oauthStates.<hashKey>`: `{ connectionId, userId, verifier, expiresAt }`;
+ *   `hooks.<hookId>`: `{ connectionId, name, check, deliver, secret? }`, a connection's inbound hook (its id is in its URL)
  * - `packs.<textKey(providerRef)>`: `PackRecord`
  * - `usage.<dayKey>.<textKey(userId\nappId)>`: `UsageRecord`, the agent's spend summed by day, person and app
  * - `chats` stay in the `chat_entry` table, which the agent's recall embeds
@@ -183,6 +184,10 @@ export interface ConnectionRecord {
     /** Sealed with the server's key */
     readonly secrets?: string;
     readonly endpoints: readonly unknown[];
+    readonly headers?: unknown;
+    /** A person's own connection: their user id */
+    readonly person?: string;
+    readonly template?: string;
     readonly createdBy: string;
     readonly createdAt: string;
     readonly updatedAt: string;

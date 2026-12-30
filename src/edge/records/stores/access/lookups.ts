@@ -3,7 +3,7 @@ import type { LookupDeclaration } from '../../lookups.js';
 /**
  * The lookups of permissions, billing and connections: a permission by id, subject, maker, link token or the day it was
  * revoked; a payment by its provider's reference or payment intent; a pack licence by its reference, subscription or
- * payment intent; a connection and an OAuth round trip
+ * payment intent; a connection, an OAuth round trip and a connection's hook by its id
  */
 export const ACCESS_LOOKUPS: readonly LookupDeclaration[] = [
     { name: 'permission', at: ['permissions', '*'], key: '@', carry: ['revokedAt'], unique: true },
@@ -17,5 +17,6 @@ export const ACCESS_LOOKUPS: readonly LookupDeclaration[] = [
     { name: 'pack-subscription', at: ['packs', '*'], key: 'subscription' },
     { name: 'pack-intent', at: ['packs', '*'], key: 'paymentIntent' },
     { name: 'connection', at: ['connections', '*'], key: '@', unique: true },
-    { name: 'connection-oauth', at: ['oauthStates', '*'], key: '@', expires: 'expiresAt', unique: true }
+    { name: 'connection-oauth', at: ['oauthStates', '*'], key: '@', expires: 'expiresAt', unique: true },
+    { name: 'connection-hook', at: ['hooks', '*'], key: '@', unique: true }
 ];

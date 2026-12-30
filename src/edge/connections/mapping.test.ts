@@ -1,0 +1,54 @@
+import type { GuardedAnswer } from './guard.js';
+import { answerOf, nextLink, retryAfterMs, withRetry } from './httpEffect.js';
+import { checkMap, mapFromLines, mapRecord, valueAt } from './mapping.js';
+
+const answer = (status: number, body = '', headers: Record<string, string> = {}): GuardedAnswer => ({ status, body, headers }) as GuardedAnswer;
+
+describe('mapping and calling', () => {
+    it('should map an item by expressions, and refuse a map that does not parse', () => {
+        // Arrange
+        const map = mapFromLines('title = $.name\nlate = $.days > 3\n');
+
+        // Act
+        const mapped = mapRecord(map, { name: 'Ship it', days: 5 });
+
+        // Assert
+        expect(mapped).toEqual({ title: 'Ship it', late: true });
+        expect(valueAt({ data: { items: [1] } }, 'data.items')).toEqual([1]);
+        expect(() => checkMap({ title: '$.name +' })).toThrow();
+        expect(() => mapFromLines('no equals here')).toThrow('is not field = expression');
+    });
+
+    it('should retry an idempotent call on 429 and 5xx, honouring Retry-After, and never a POST', async () => {
+        // Arrange
+        const waits: number[] = [];
+        const sleep = async (ms: number): Promise<void> => {
+            waits.push(ms);
+        };
+        const answers = [answer(429, '', { 'retry-after': '2' }), answer(503), answer(200, '{}')];
+        let posts = 0;
+
+        // Act
+        const got = await withRetry('GET', async () => answers.shift() as GuardedAnswer, { sleep });
+        const posted = await withRetry('POST', async () => (posts++, answer(503)), { sleep });
+
+        // Assert
+        expect(got.status).toBe(200);
+        expect(waits).toEqual([2000, 1000]);
+        expect(posted.status).toBe(503);
+        expect(posts).toBe(1);
+        expect(retryAfterMs('soon')).toBeUndefined();
+    });
+
+    it('should read the next link of a Link header, and map a list answer into records', () => {
+        // Act
+        const next = nextLink('<https://api.example/items?page=2>; rel="next", <https://api.example/items?page=9>; rel="last"');
+        const mapped = answerOf({ name: 'list', method: 'GET', path: '/', records: 'items', map: { name: '$.title' } }, [answer(200, '{"items":[{"title":"a"}]}'), answer(200, '{"items":[{"title":"b"}]}')]);
+        const csv = answerOf({ name: 'csv', method: 'GET', path: '/', answer: 'csv' }, answer(200, 'name,n\nx,1\n'));
+
+        // Assert
+        expect(next).toBe('https://api.example/items?page=2');
+        expect(mapped).toMatchObject({ records: [{ name: 'a' }, { name: 'b' }] });
+        expect(csv).toMatchObject({ records: [{ name: 'x' }] });
+    });
+});

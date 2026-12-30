@@ -4,6 +4,7 @@ import type { BudgetStore, ChatStore } from './agent.js';
 import type { AppMoveStore, DatasetSettingStore, WorkspaceAppStore } from './apps.js';
 import type { CreditStore, PackLicenceStore } from './billing.js';
 import type { ConnectionStore } from './connections.js';
+import type { HookInboxStore } from '../connections/hooks.js';
 import type { EdgeDirectory } from './directory.js';
 import type { FeedbackStore } from './feedback.js';
 import type { OwnerKeyStore } from './keys.js';
@@ -51,6 +52,8 @@ export interface EdgeStores {
     readonly grants: GrantStore;
     readonly shareAnswers: ShareAnswerStore;
     readonly connections: ConnectionStore;
+    /** The requests connections' hooks took; without it, hooks answer 503 */
+    readonly hookInbox?: HookInboxStore;
     readonly orgs: OrgStore;
     readonly domains: OrgDomainStore;
     readonly policies: OrgPolicyStore;

@@ -215,6 +215,11 @@ Postgres code.
 The brand texts (`src/edge/http/text.ts`), the inviter's name in org mail and the logo are still Magnetic's; they
 become the system owner's settings later (docs/design/statenet-seed.md, "Proposed, not yet decided").
 
+### Connections and hooks
+A workspace's connections (`src/edge/connections/`) are the outside APIs its apps call with `$.functions.host.http`. A connection has a base URL, a sign-in (a key, OAuth 2 client credentials or a Connect sign-in) and headers; each endpoint has a method, a path, query, headers and a body (JSON, form or text) whose `{param}`s are filled from the request, and `{secret.<name>}` in a header names a sealed secret of the connection. An endpoint answers a value, or records at a path, mapped by `@punyts/expression` expressions (`title = $.name`) and read over cursor, page, offset or Link pages. Idempotent calls are retried on 429 and 5xx. A connection made for a person is used only by logic running for that person. `CONNECTION_TEMPLATES` are ready connections the agent lists and takes (`connection_templates`, `connection_take`).
+
+A hook of a connection takes requests at `POST /hooks/<id>`: each is checked (an HMAC over the raw body, a token, or a `HookVerifier` from `EdgeOptions.hookAdapters`), capped at 256 KB and 120 a minute, kept in `EdgeStores.hookInbox`, answered 200, then delivered into a dataset of the workspace or as an event on an app's server logic (`AppWake`, at `$.raised.app.event.<name>`). Bodies are never logged.
+
 ## The node services
 `@punyts/statenet/node` (Node only) is a server's part in the statenet (docs/design/statenet-seed.md, stage 5b):
 

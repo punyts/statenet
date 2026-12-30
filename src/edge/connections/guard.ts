@@ -84,6 +84,8 @@ export interface GuardedAnswer {
     readonly status: number;
     readonly contentType: string;
     readonly body: string;
+    /** The answer's headers, lower-cased, each joined with commas */
+    readonly headers: Readonly<Record<string, string>>;
 }
 
 /**
@@ -135,7 +137,14 @@ export function guardedCall(
                     }
                     chunks.push(chunk);
                 });
-                incoming.on('end', () => resolve({ status, contentType: String(incoming.headers['content-type'] ?? ''), body: Buffer.concat(chunks).toString('utf8') }));
+                incoming.on('end', () =>
+                    resolve({
+                        status,
+                        contentType: String(incoming.headers['content-type'] ?? ''),
+                        body: Buffer.concat(chunks).toString('utf8'),
+                        headers: Object.fromEntries(Object.entries(incoming.headers).map(([name, value]) => [name, Array.isArray(value) ? value.join(', ') : String(value ?? '')]))
+                    })
+                );
                 incoming.on('error', reject);
             }
         );

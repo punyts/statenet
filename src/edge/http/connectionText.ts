@@ -38,7 +38,18 @@ const EN = {
     'connections.connected': '{name} is connected.',
     'connections.stale': 'That sign-in is not one this page started, or it took too long. Press Connect again.',
     'connections.providerRefused': 'The provider did not connect it ({reason}).',
-    'connections.notFinished': 'The sign-in could not be finished.'
+    'connections.notFinished': 'The sign-in could not be finished.',
+    'connections.hookAdded': 'The hook is added. Give its sender the address and set its secret.',
+    'connections.hookRemoved': 'The hook is removed.',
+    'connections.yoursOnly': 'Just yours: only logic running for you uses it.',
+    'connections.namedSecrets': 'Named secrets: {names}.',
+    'connections.hook.hmac': 'Signed with HMAC-{algorithm} in the {header} header; secret {state}.',
+    'connections.hook.token': 'A token in the {header} header: {state}.',
+    'connections.hook.adapter': 'Checked by {adapter}; secret {state}.',
+    'connections.hook.dataset': 'Into the dataset {dataset}.',
+    'connections.hook.event': 'Raises {event} on the app {app}.',
+    'connections.mapped': 'mapped',
+    'connections.pages': '{kind} pages'
 };
 
 export type ConnectionTextKey = keyof typeof EN;
@@ -77,7 +88,18 @@ const DE: ConnectionTexts = {
     'connections.connected': '{name} ist verbunden.',
     'connections.stale': 'Diese Anmeldung hat nicht diese Seite begonnen, oder sie hat zu lange gedauert. Drücke erneut Verbinden.',
     'connections.providerRefused': 'Der Anbieter hat sie nicht verbunden ({reason}).',
-    'connections.notFinished': 'Die Anmeldung konnte nicht abgeschlossen werden.'
+    'connections.notFinished': 'Die Anmeldung konnte nicht abgeschlossen werden.',
+    'connections.hookAdded': 'Der Hook ist hinzugefügt. Gib dem Absender die Adresse und setze sein Secret.',
+    'connections.hookRemoved': 'Der Hook ist entfernt.',
+    'connections.yoursOnly': 'Nur deine: nur Logik, die für dich läuft, nutzt sie.',
+    'connections.namedSecrets': 'Benannte Secrets: {names}.',
+    'connections.hook.hmac': 'Signiert mit HMAC-{algorithm} im Header {header}; Secret {state}.',
+    'connections.hook.token': 'Ein Token im Header {header}: {state}.',
+    'connections.hook.adapter': 'Geprüft von {adapter}; Secret {state}.',
+    'connections.hook.dataset': 'In den Datensatz {dataset}.',
+    'connections.hook.event': 'Löst {event} in der App {app} aus.',
+    'connections.mapped': 'abgebildet',
+    'connections.pages': 'Seiten per {kind}'
 };
 
 const FR: ConnectionTexts = {
@@ -113,7 +135,18 @@ const FR: ConnectionTexts = {
     'connections.connected': '{name} est connectée.',
     'connections.stale': 'Cette connexion n’a pas été lancée par cette page, ou elle a pris trop de temps. Appuyez à nouveau sur Connecter.',
     'connections.providerRefused': 'Le fournisseur ne l’a pas connectée ({reason}).',
-    'connections.notFinished': 'La connexion n’a pas pu être terminée.'
+    'connections.notFinished': 'La connexion n’a pas pu être terminée.',
+    'connections.hookAdded': 'Le hook est ajouté. Donnez l’adresse à l’expéditeur et définissez son secret.',
+    'connections.hookRemoved': 'Le hook est supprimé.',
+    'connections.yoursOnly': 'Seulement la vôtre : seule la logique qui s’exécute pour vous l’utilise.',
+    'connections.namedSecrets': 'Secrets nommés : {names}.',
+    'connections.hook.hmac': 'Signé en HMAC-{algorithm} dans l’en-tête {header} ; secret {state}.',
+    'connections.hook.token': 'Un jeton dans l’en-tête {header} : {state}.',
+    'connections.hook.adapter': 'Vérifié par {adapter} ; secret {state}.',
+    'connections.hook.dataset': 'Dans le jeu de données {dataset}.',
+    'connections.hook.event': 'Déclenche {event} dans l’app {app}.',
+    'connections.mapped': 'transformés',
+    'connections.pages': 'pages par {kind}'
 };
 
 const ES: ConnectionTexts = {
@@ -149,7 +182,18 @@ const ES: ConnectionTexts = {
     'connections.connected': '{name} está conectada.',
     'connections.stale': 'Este inicio de sesión no lo empezó esta página, o tardó demasiado. Pulsa Conectar de nuevo.',
     'connections.providerRefused': 'El proveedor no la conectó ({reason}).',
-    'connections.notFinished': 'No se pudo terminar el inicio de sesión.'
+    'connections.notFinished': 'No se pudo terminar el inicio de sesión.',
+    'connections.hookAdded': 'El hook está añadido. Da la dirección al remitente y define su secreto.',
+    'connections.hookRemoved': 'El hook está eliminado.',
+    'connections.yoursOnly': 'Solo tuya: solo la lógica que se ejecuta para ti la usa.',
+    'connections.namedSecrets': 'Secretos con nombre: {names}.',
+    'connections.hook.hmac': 'Firmado con HMAC-{algorithm} en la cabecera {header}; secreto {state}.',
+    'connections.hook.token': 'Un token en la cabecera {header}: {state}.',
+    'connections.hook.adapter': 'Comprobado por {adapter}; secreto {state}.',
+    'connections.hook.dataset': 'En el conjunto de datos {dataset}.',
+    'connections.hook.event': 'Lanza {event} en la app {app}.',
+    'connections.mapped': 'transformados',
+    'connections.pages': 'páginas por {kind}'
 };
 
 const ALL: Record<Language, ConnectionTexts> = { en: EN, de: DE, fr: FR, es: ES };

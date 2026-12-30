@@ -1,0 +1,223 @@
+import type { Connection, ConnectionAuth, ConnectionStore, Endpoint, HookInput } from '../stores/connections.js';
+import { CallRefused } from './guard.js';
+
+/**
+ * A connection ready to take for a common API: its base URL, how it signs in, its headers, endpoints with their maps
+ * and pages, and its hooks. Taking one makes the connection; the person then enters its key or client secret, or
+ * presses Connect. Provider names live here and in adapters, never in an app's logic
+ */
+export interface ConnectionTemplate {
+    readonly name: string;
+    readonly title: string;
+    readonly summary: string;
+    /** What it is used for, for search */
+    readonly purposes: readonly string[];
+    readonly baseUrl: string;
+    /** An OAuth template's client id is empty: whoever takes it gives their app's */
+    readonly auth: ConnectionAuth;
+    readonly headers?: Readonly<Record<string, string>>;
+    readonly endpoints: readonly Endpoint[];
+    readonly hooks?: readonly HookInput[];
+    /** Made as each person's own (their mailbox, their calendar) */
+    readonly person?: boolean;
+    /** What the person enters after taking it, and where they get it */
+    readonly secret: string;
+}
+
+const GOOGLE_AUTHORIZE = 'https://accounts.google.com/o/oauth2/v2/auth';
+const GOOGLE_TOKEN = 'https://oauth2.googleapis.com/token';
+
+/** The templates the server offers, by name */
+export const CONNECTION_TEMPLATES: readonly ConnectionTemplate[] = [
+    {
+        name: 'github',
+        title: 'GitHub',
+        summary: "A repository's issues, and its events as they happen",
+        purposes: ['issues of a repository', 'code changes as they happen', 'developer activity'],
+        baseUrl: 'https://api.github.com',
+        auth: { kind: 'key', in: 'header', name: 'Authorization', prefix: 'Bearer ' },
+        headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+        endpoints: [
+            {
+                name: 'issues',
+                method: 'GET',
+                path: '/repos/{owner}/{repo}/issues',
+                query: { state: 'open', per_page: '100' },
+                map: { number: '$.number', title: '$.title', state: '$.state', author: '$.user.login', url: '$.html_url', updated: '$.updated_at' },
+                pages: { kind: 'link', max: 5 }
+            },
+            { name: 'create-issue', method: 'POST', path: '/repos/{owner}/{repo}/issues', body: { title: '{title}', body: '{body}' } }
+        ],
+        hooks: [
+            {
+                name: 'events',
+                check: { kind: 'hmac', header: 'X-Hub-Signature-256', algorithm: 'sha256', encoding: 'hex', prefix: 'sha256=' },
+                deliver: { kind: 'dataset', dataset: 'github-events', map: { action: "coalesce($.action, '')", repository: '$.repository.full_name', sender: '$.sender.login' } }
+            }
+        ],
+        secret: 'A fine-grained personal access token (GitHub, Settings, Developer settings); the hook\'s secret is the one you give the webhook'
+    },
+    {
+        name: 'openweather',
+        title: 'OpenWeather',
+        summary: 'The weather now in a city',
+        purposes: ['weather of a city', 'temperature now', 'forecast for a place'],
+        baseUrl: 'https://api.openweathermap.org/data/2.5',
+        auth: { kind: 'key', in: 'query', name: 'appid' },
+        endpoints: [
+            {
+                name: 'current',
+                method: 'GET',
+                path: '/weather',
+                query: { q: '{city}', units: 'metric' },
+                map: { city: '$.name', temperature: '$.main.temp', feelsLike: '$.main.feels_like', humidity: '$.main.humidity', wind: '$.wind.speed' }
+            }
+        ],
+        secret: 'An API key (openweathermap.org, API keys)'
+    },
+    {
+        name: 'mapbox-geocoding',
+        title: 'Mapbox geocoding',
+        summary: 'Places and their coordinates from an address',
+        purposes: ['coordinates of an address', 'find a place on a map', 'geocode addresses'],
+        baseUrl: 'https://api.mapbox.com',
+        auth: { kind: 'key', in: 'query', name: 'access_token' },
+        endpoints: [
+            {
+                name: 'forward',
+                method: 'GET',
+                path: '/search/geocode/v6/forward',
+                query: { q: '{place}', limit: '5' },
+                records: 'features',
+                map: { name: '$.properties.full_address', longitude: '$.properties.coordinates.longitude', latitude: '$.properties.coordinates.latitude', kind: '$.properties.feature_type' }
+            }
+        ],
+        secret: 'An access token (mapbox.com, Tokens)'
+    },
+    {
+        name: 'gmail',
+        title: 'Gmail',
+        summary: "A person's own mailbox: their messages, found by a search",
+        purposes: ['my email messages', 'read my mailbox', 'messages from a person by email'],
+        baseUrl: 'https://gmail.googleapis.com/gmail/v1',
+        auth: { kind: 'oauth-code', authorizeUrl: GOOGLE_AUTHORIZE, tokenUrl: GOOGLE_TOKEN, clientId: '', scope: 'https://www.googleapis.com/auth/gmail.readonly' },
+        endpoints: [
+            {
+                name: 'messages',
+                method: 'GET',
+                path: '/users/me/messages',
+                query: { q: '{query}', maxResults: '50' },
+                records: 'messages',
+                map: { id: '$.id', thread: '$.threadId' },
+                pages: { kind: 'cursor', param: 'pageToken', next: 'nextPageToken', max: 4 }
+            },
+            { name: 'message', method: 'GET', path: '/users/me/messages/{id}', query: { format: 'metadata' } }
+        ],
+        person: true,
+        secret: "An OAuth client of your Google Cloud project: its client id now, its client secret after, then each person presses Connect"
+    },
+    {
+        name: 'google-calendar',
+        title: 'Google Calendar',
+        summary: "A person's own calendar: their events from a time on",
+        purposes: ['my calendar events', 'meetings this week', 'what is on my schedule'],
+        baseUrl: 'https://www.googleapis.com/calendar/v3',
+        auth: { kind: 'oauth-code', authorizeUrl: GOOGLE_AUTHORIZE, tokenUrl: GOOGLE_TOKEN, clientId: '', scope: 'https://www.googleapis.com/auth/calendar.readonly' },
+        endpoints: [
+            {
+                name: 'events',
+                method: 'GET',
+                path: '/calendars/primary/events',
+                query: { timeMin: '{from}', singleEvents: 'true', orderBy: 'startTime', maxResults: '100' },
+                records: 'items',
+                map: { title: "coalesce($.summary, '')", start: 'coalesce($.start.dateTime, $.start.date)', end: 'coalesce($.end.dateTime, $.end.date)', where: "coalesce($.location, '')", link: '$.htmlLink' },
+                pages: { kind: 'cursor', param: 'pageToken', next: 'nextPageToken', max: 5 }
+            }
+        ],
+        person: true,
+        secret: "An OAuth client of your Google Cloud project: its client id now, its client secret after, then each person presses Connect"
+    },
+    {
+        name: 'slack',
+        title: 'Slack',
+        summary: 'Post a message to a Slack channel as a bot',
+        purposes: ['post to a slack channel', 'tell a team in slack', 'send a chat message'],
+        baseUrl: 'https://slack.com/api',
+        auth: { kind: 'key', in: 'header', name: 'Authorization', prefix: 'Bearer ' },
+        endpoints: [{ name: 'post-message', method: 'POST', path: '/chat.postMessage', body: { channel: '{channel}', text: '{text}' } }],
+        secret: "A bot token (api.slack.com, your app, OAuth and Permissions), with the chat:write scope"
+    },
+    {
+        name: 'postmark',
+        title: 'Postmark',
+        summary: 'Send an email from a verified sender',
+        purposes: ['send an email', 'mail a receipt', 'email a customer'],
+        baseUrl: 'https://api.postmarkapp.com',
+        auth: { kind: 'key', in: 'header', name: 'X-Postmark-Server-Token' },
+        headers: { Accept: 'application/json' },
+        endpoints: [{ name: 'send', method: 'POST', path: '/email', body: { From: '{from}', To: '{to}', Subject: '{subject}', TextBody: '{text}' } }],
+        secret: 'A server API token (postmarkapp.com, your server, API Tokens)'
+    },
+    {
+        name: 'typeform',
+        title: 'Typeform',
+        summary: "A form's responses, and each new response as it is submitted",
+        purposes: ['form responses', 'survey answers', 'new sign-ups from a form'],
+        baseUrl: 'https://api.typeform.com',
+        auth: { kind: 'key', in: 'header', name: 'Authorization', prefix: 'Bearer ' },
+        endpoints: [
+            {
+                name: 'responses',
+                method: 'GET',
+                path: '/forms/{form}/responses',
+                query: { page_size: '100' },
+                records: 'items',
+                map: { token: '$.token', submitted: '$.submitted_at' }
+            }
+        ],
+        hooks: [
+            {
+                name: 'responses',
+                check: { kind: 'hmac', header: 'Typeform-Signature', algorithm: 'sha256', encoding: 'base64', prefix: 'sha256=' },
+                deliver: { kind: 'dataset', dataset: 'form-responses', key: '$.form_response.token', map: { form: '$.form_response.form_id', submitted: '$.form_response.submitted_at', answers: '$.form_response.answers' } }
+            }
+        ],
+        secret: "A personal access token (typeform.com, Account, Personal tokens); the hook's secret is the one you give the webhook"
+    }
+];
+
+/** A template by name */
+export const templateNamed = (name: string): ConnectionTemplate | undefined => CONNECTION_TEMPLATES.find((template) => template.name === name);
+
+/** What taking a template may set: the connection's name (the template's by default), a person's own, an OAuth client id */
+export interface TakeOptions {
+    readonly name?: string;
+    /** Made as this person's own: required for a template that is a person's own */
+    readonly person?: string;
+    readonly clientId?: string;
+}
+
+/**
+ * Makes a connection of a workspace from a template: its sign-in, headers, endpoints and hooks. No secret is set: the
+ * person enters it on the Connections page. A template of a person's own is made as theirs
+ */
+export async function takeTemplate(connections: ConnectionStore, template: ConnectionTemplate, workspaceId: string, userId: string, options: TakeOptions = {}): Promise<Connection> {
+    let auth = template.auth;
+    if (auth.kind === 'oauth-client' || auth.kind === 'oauth-code') {
+        const clientId = (options.clientId ?? '').trim();
+        if (clientId === '') throw new CallRefused(`${template.title} signs in with OAuth: give your app's client id.`);
+        auth = { ...auth, clientId };
+    }
+    const person = template.person === true ? (options.person ?? userId) : options.person;
+    const made = await connections.create(workspaceId, userId, {
+        name: (options.name ?? '').trim() || template.name,
+        baseUrl: template.baseUrl,
+        auth,
+        ...(template.headers !== undefined && { headers: template.headers }),
+        ...(person !== undefined && { person }),
+        template: template.name
+    });
+    for (const endpoint of template.endpoints) await connections.setEndpoint(made.id, endpoint);
+    for (const hook of template.hooks ?? []) await connections.setHook(made.id, hook);
+    return (await connections.byId(made.id)) ?? made;
+}

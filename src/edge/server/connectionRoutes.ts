@@ -1,19 +1,22 @@
 import { createHash, randomBytes } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { type Connection, type ConnectionAuth, type Endpoint, type Method, METHODS } from '../stores/connections.js';
+import { ANSWER_KINDS, BODY_KINDS, type Connection, type ConnectionAuth, type Endpoint, type HookCheck, type HookDelivery, type HookInput, type Method, METHODS, PAGE_KINDS, type Paging } from '../stores/connections.js';
 import { type User } from '../accounts/identity.js';
 import type { ConnectionStore } from '../stores/connections.js';
 import type { OrgStore } from '../stores/orgs.js';
 import { CallRefused, guardedCall } from '../connections/guard.js';
 import type { GuardOptions } from '../connections/guard.js';
 import { callEndpoint } from '../connections/httpEffect.js';
+import { mapFromLines } from '../connections/mapping.js';
+import { takeTemplate, templateNamed } from '../connections/templates.js';
 import { connectionTextsOf } from '../http/connectionText.js';
 import type { Said } from '../http/connectionText.js';
 import type { PageLook } from '../http/pages.js';
 import { fill } from '../http/text.js';
 import { CONNECTIONS_PAGE, connectionsData, connectionsHref, connectionsTitle } from '../settings/ConnectionsApp.js';
 import { managedWorkspaces } from '../settings/SettingsPages.js';
-import type { ManagedWorkspace, SendSeedPage } from '../settings/SettingsPages.js';
+import type { SendSeedPage } from '../settings/SettingsPages.js';
+import type { Place } from '../settings/ConnectionsApp.js';
 
 export interface ConnectionRouteContext {
     readonly connections: ConnectionStore;
@@ -33,6 +36,9 @@ export interface ConnectionRouteContext {
     readonly report: (message: string, fields?: Record<string, unknown>) => void;
 }
 
+/** One of a closed list, or undefined */
+const choice = <T extends string>(list: readonly T[], value: string | null): T | undefined => ((list as readonly string[]).includes(value ?? '') ? (value as T) : undefined);
+
 /** How long an OAuth sign-in started with Connect may take */
 const OAUTH_MINUTES = 10;
 /** How much of a Try's answer the page shows */
@@ -40,7 +46,7 @@ const TRY_SHOWN = 4000;
 /** The page that starts an OAuth sign-in and sends the person on to the provider: a page may only leave for its own origin */
 const CONNECT_PATH = '/settings/connections/connect';
 /** What a change did, named in the next page's `done`, which says it in the person's language */
-const DONE = ['made', 'kept', 'saved', 'endpointAdded', 'endpointRemoved', 'deleted'] as const;
+const DONE = ['made', 'kept', 'saved', 'endpointAdded', 'endpointRemoved', 'deleted', 'hookAdded', 'hookRemoved'] as const;
 type Done = (typeof DONE)[number];
 /** A connection's name, as one is made: a `deleted` notice names the connection, which is gone */
 const NAME = /^[a-z][a-z0-9-]{0,39}$/;
@@ -65,11 +71,30 @@ export function connectionRoutes(context: ConnectionRouteContext) {
     const { connections, orgs } = context;
     const redirectUri = (): string => `${context.origin()}/connections/oauth/callback`;
 
-    const managed = (user: User): Promise<ManagedWorkspace[]> => managedWorkspaces(orgs, user);
+    /**
+     * The workspaces whose connections the person sees: those they manage (all of the workspace's connections), then
+     * the other orgs they belong to, where they make and see only their own (`manages` false)
+     */
+    async function places(user: User): Promise<Place[]> {
+        const managed = await managedWorkspaces(orgs, user);
+        const member = (await orgs.of(user.id)).filter((org) => !managed.some((each) => each.id === org.workspaceId)).map((org) => ({ id: org.workspaceId, name: org.name, manages: false }));
+        return [...managed.map((each) => ({ ...each, manages: true })), ...member];
+    }
+
+    /** A workspace the person sees connections of, or a refusal; with `manage`, only one they manage */
+    async function placeOf(user: User, workspaceId: string, manage: boolean): Promise<Place> {
+        const place = (await places(user)).find((each) => each.id === workspaceId);
+        if (place === undefined || (manage && !place.manages)) throw new CallRefused('You do not manage the connections of that workspace.');
+        return place;
+    }
+
+    /** What the person sees of a workspace's connections: their own, and the workspace's when they manage it */
+    const visible = (place: Place, user: User, all: readonly Connection[]): Connection[] =>
+        all.filter((each) => (each.person === undefined ? place.manages : each.person === user.id));
 
     async function show(response: ServerResponse, request: IncomingMessage, user: User, workspaceId: string, extra: { opened?: string; notice?: Said; error?: Said } = {}, status = 200): Promise<void> {
-        const workspaces = await managed(user);
-        const workspace = workspaces.find((each) => each.id === workspaceId) ?? (workspaces[0] as ManagedWorkspace);
+        const workspaces = await places(user);
+        const workspace = workspaces.find((each) => each.id === workspaceId) ?? (workspaces[0] as Place);
         const off = context.allowed !== undefined && !(await context.allowed(workspace.id));
         const look = await context.lookOf(request, user.id);
         await context.sendSeedPage(
@@ -78,16 +103,17 @@ export function connectionRoutes(context: ConnectionRouteContext) {
             look,
             CONNECTIONS_PAGE,
             connectionsTitle(look),
-            connectionsData({ look, workspaces, workspace, connections: await connections.list(workspace.id), redirectUri: redirectUri(), off, ...extra }),
+            connectionsData({ look, workspaces, workspace, connections: visible(workspace, user, await connections.list(workspace.id)), redirectUri: redirectUri(), origin: context.origin(), off, ...extra }),
             status
         );
     }
 
-    /** A connection of a workspace the person manages, or a refusal */
+    /** A connection the person may change: one of a workspace they manage, or their own; or a refusal */
     async function connectionFor(user: User, workspaceId: string, id: string): Promise<Connection> {
-        if (!(await managed(user)).some((each) => each.id === workspaceId)) throw new CallRefused('You do not manage the connections of that workspace.');
+        const place = await placeOf(user, workspaceId, false);
         const connection = await connections.byId(id);
-        if (connection === undefined || connection.workspaceId !== workspaceId) throw new CallRefused('No such connection.');
+        if (connection === undefined || connection.workspaceId !== workspaceId || (connection.person !== undefined && connection.person !== user.id)) throw new CallRefused('No such connection.');
+        if (connection.person === undefined && !place.manages) throw new CallRefused('You do not manage the connections of that workspace.');
         return connection;
     }
 
@@ -118,8 +144,11 @@ export function connectionRoutes(context: ConnectionRouteContext) {
                 })
         );
         const bodyText = (form.get('body') ?? '').trim();
+        const bodyKind = choice(BODY_KINDS, form.get('bodyKind'));
+        const answer = choice(ANSWER_KINDS, form.get('answer'));
         let body: unknown;
-        if (bodyText !== '') {
+        if (bodyText !== '' && bodyKind !== undefined && bodyKind !== 'json') body = bodyText;
+        else if (bodyText !== '') {
             try {
                 body = JSON.parse(bodyText);
             } catch {
@@ -132,17 +161,105 @@ export function connectionRoutes(context: ConnectionRouteContext) {
             path: (form.get('path') ?? '').trim(),
             query,
             ...(body !== undefined && { body }),
-            records: (form.get('records') ?? '').trim()
+            ...(bodyKind !== undefined && { bodyKind }),
+            ...(answer !== undefined && { answer }),
+            ...(headersFrom(form.get('headers')) ?? {}),
+            ...((form.get('records') ?? '').trim() !== '' && { records: (form.get('records') ?? '').trim() }),
+            ...(mapOf(form.get('map')) ?? {}),
+            ...(pagingFrom(form) ?? {})
         };
+    }
+
+    /** `Name: value` lines as headers: undefined when the field was not sent */
+    function headersFrom(text: string | null): { headers: Record<string, string> } | undefined {
+        if (text === null) return undefined;
+        const headers: Record<string, string> = {};
+        for (const line of text.split(/\r?\n/)) {
+            const trimmed = line.trim();
+            if (trimmed === '') continue;
+            const at = trimmed.indexOf(':');
+            if (at <= 0) throw new CallRefused(`"${trimmed.slice(0, 40)}" is not Name: value.`);
+            headers[trimmed.slice(0, at).trim()] = trimmed.slice(at + 1).trim();
+        }
+        return Object.keys(headers).length === 0 ? undefined : { headers };
+    }
+
+    function mapOf(text: string | null): { map: Record<string, string> } | undefined {
+        if (text === null || text.trim() === '') return undefined;
+        return { map: mapFromLines(text) };
+    }
+
+    function pagingFrom(form: URLSearchParams): { pages: Paging } | undefined {
+        const kind = choice(PAGE_KINDS, form.get('pageKind'));
+        if (kind === undefined) return undefined;
+        const text = (name: string): string => (form.get(name) ?? '').trim();
+        const max = Number(text('pageMax'));
+        return {
+            pages: {
+                kind,
+                ...(text('pageParam') !== '' && { param: text('pageParam') }),
+                ...(text('pageNext') !== '' && { next: text('pageNext') }),
+                ...(Number.isInteger(max) && max > 0 && { max })
+            }
+        };
+    }
+
+    function hookFrom(form: URLSearchParams): HookInput {
+        const text = (name: string): string => (form.get(name) ?? '').trim();
+        let check: HookCheck;
+        switch (text('checkKind')) {
+            case 'token':
+                check = { kind: 'token', header: text('checkHeader') };
+                break;
+            case 'adapter':
+                check = { kind: 'adapter', adapter: text('adapter') };
+                break;
+            default:
+                check = {
+                    kind: 'hmac',
+                    header: text('checkHeader'),
+                    algorithm: text('algorithm') === 'sha1' ? 'sha1' : text('algorithm') === 'sha512' ? 'sha512' : 'sha256',
+                    encoding: text('encoding') === 'base64' ? 'base64' : 'hex',
+                    ...(text('prefix') !== '' && { prefix: text('prefix') })
+                };
+        }
+        const deliver: HookDelivery =
+            text('deliverKind') === 'event'
+                ? { kind: 'event', app: text('app'), event: text('event') }
+                : {
+                      kind: 'dataset',
+                      dataset: text('dataset'),
+                      ...(text('hookRecords') !== '' && { records: text('hookRecords') }),
+                      ...(text('hookMap') !== '' && { map: mapFromLines(form.get('hookMap') ?? '') }),
+                      ...(text('hookKey') !== '' && { key: text('hookKey') })
+                  };
+        return { name: text('hookName'), check, deliver };
     }
 
     /** Makes the change a form asks for; what it did */
     async function change(user: User, form: URLSearchParams): Promise<Changed> {
         const workspaceId = form.get('w') ?? user.id;
         const action = form.get('do') ?? '';
+        const forMe = form.get('forMe') === 'true';
+        if (action === 'template') {
+            const template = templateNamed(form.get('template') ?? '');
+            if (template === undefined) throw new CallRefused('No such template.');
+            const mine = forMe || template.person === true;
+            await placeOf(user, workspaceId, !mine);
+            const name = (form.get('name') ?? '').trim();
+            const clientId = (form.get('clientId') ?? '').trim();
+            const made = await takeTemplate(connections, template, workspaceId, user.id, { ...(name !== '' && { name }), ...(mine && { person: user.id }), ...(clientId !== '' && { clientId }) });
+            return { done: 'made', opened: made.id };
+        }
         if (action === 'create') {
-            if (!(await managed(user)).some((each) => each.id === workspaceId)) throw new CallRefused('You do not manage the connections of that workspace.');
-            const made = await connections.create(workspaceId, user.id, { name: (form.get('name') ?? '').trim(), baseUrl: form.get('baseUrl') ?? '', auth: authFrom(form) });
+            await placeOf(user, workspaceId, !forMe);
+            const made = await connections.create(workspaceId, user.id, {
+                name: (form.get('name') ?? '').trim(),
+                baseUrl: form.get('baseUrl') ?? '',
+                auth: authFrom(form),
+                ...(headersFrom(form.get('headers')) ?? {}),
+                ...(forMe && { person: user.id })
+            });
             const secret = (form.get('secret') ?? '').trim();
             if (secret !== '' && made.auth.kind !== 'none') await connections.setSecret(made.id, made.auth.kind === 'key' ? 'key' : 'clientSecret', secret);
             return { done: 'made', opened: made.id };
@@ -153,11 +270,23 @@ export function connectionRoutes(context: ConnectionRouteContext) {
                 await connections.setSecret(connection.id, form.get('field') === 'clientSecret' ? 'clientSecret' : 'key', form.get('value') ?? '');
                 return { done: 'kept', opened: connection.id };
             case 'update':
-                await connections.update(connection.id, { baseUrl: form.get('baseUrl') ?? '', auth: authFrom(form) });
+                await connections.update(connection.id, { baseUrl: form.get('baseUrl') ?? '', auth: authFrom(form), ...(form.has('headers') && { headers: headersFrom(form.get('headers'))?.headers ?? {} }) });
                 return { done: 'saved', opened: connection.id };
             case 'endpoint':
                 await connections.setEndpoint(connection.id, endpointFrom(form));
                 return { done: 'endpointAdded', opened: connection.id };
+            case 'namedSecret':
+                await connections.setNamedSecret(connection.id, (form.get('name') ?? '').trim(), form.get('value') ?? '');
+                return { done: 'kept', opened: connection.id };
+            case 'hook':
+                await connections.setHook(connection.id, hookFrom(form));
+                return { done: 'hookAdded', opened: connection.id };
+            case 'removeHook':
+                await connections.removeHook(connection.id, form.get('hook') ?? '');
+                return { done: 'hookRemoved', opened: connection.id };
+            case 'hookSecret':
+                await connections.setHookSecret(connection.id, form.get('hook') ?? '', form.get('value') ?? '');
+                return { done: 'kept', opened: connection.id };
             case 'removeEndpoint':
                 await connections.removeEndpoint(connection.id, form.get('endpoint') ?? '');
                 return { done: 'endpointRemoved', opened: connection.id };
@@ -173,7 +302,7 @@ export function connectionRoutes(context: ConnectionRouteContext) {
                 const started = Date.now();
                 let status = 'failed';
                 try {
-                    const answer = await callEndpoint(connections, connection, endpoint, params, context.guard);
+                    const answer = await callEndpoint(connections, connection, endpoint, params, { guard: context.guard });
                     status = String(answer.status);
                     const body = answer.body.length > TRY_SHOWN ? `${answer.body.slice(0, TRY_SHOWN)}…` : answer.body;
                     return { opened: connection.id, tried: { connection: connection.name, endpoint: endpoint.name, status, body } };
