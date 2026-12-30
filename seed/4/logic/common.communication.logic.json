@@ -1,0 +1,292 @@
+{
+  "@part": {
+    "id": "b89aa38c-1423-521b-a131-4f43e23bd8c8",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "messages": {
+      "model": "common.communication.message"
+    },
+    "mailChanges": {
+      "model": "common.communication.mailChange"
+    },
+    "textsIn": {
+      "model": "common.communication.textIn"
+    }
+  },
+  "params": {
+    "mailConnection": {
+      "type": "string",
+      "default": "gmail"
+    },
+    "textConnection": {
+      "type": "string",
+      "default": "twilio-sms"
+    },
+    "textAccount": {
+      "type": "string",
+      "default": ""
+    },
+    "textService": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "effects": {
+    "send": {
+      "request": "$.server.communication.send",
+      "run": "$.functions.host.http",
+      "status": "$.server.communication.sendStatus",
+      "error": "$.server.communication.sendError",
+      "value": "$.server.communication.sent"
+    },
+    "fetch": {
+      "request": "$.server.communication.fetch",
+      "run": "$.functions.host.http",
+      "status": "$.server.communication.fetchStatus",
+      "error": "$.server.communication.fetchError",
+      "value": "$.server.communication.fetched"
+    }
+  },
+  "rules": {
+    "sendQueued": {
+      "when": {
+        "path": "$.data.messages.{id}.state",
+        "is": "outbox",
+        "if": "coalesce($.server.communication.sendStatus.state, 'idle') != 'loading'"
+      },
+      "do": [
+        {
+          "command": "merge",
+          "target": "$.data.messages.{{ id }}",
+          "value": {
+            "state": "sending"
+          }
+        },
+        {
+          "command": "set",
+          "target": "$.server.communication.sending",
+          "value": "{{ id }}"
+        },
+        {
+          "command": "set",
+          "target": "$.server.communication.send",
+          "value": "{{ at($.data.messages, id).channel == 'sms' ? { connection: $params.textConnection, endpoint: 'send', params: { account: $params.textAccount, service: $params.textService, to: at($.data.messages, id).to, body: coalesce(at($.data.messages, id).body, '') } } : { connection: $params.mailConnection, endpoint: 'send', params: { raw: mailBuild({ from: at($.data.messages, id).from, to: at($.data.messages, id).to, subject: coalesce(at($.data.messages, id).subject, ''), text: coalesce(at($.data.messages, id).body, '') }).base64url } } }}"
+        }
+      ]
+    },
+    "sendNext": {
+      "when": {
+        "path": "$.server.communication.nextSend.records.0.id",
+        "if": "$trigger != null"
+      },
+      "do": [
+        {
+          "command": "merge",
+          "target": "$.data.messages.{{ $trigger }}",
+          "value": {
+            "state": "sending"
+          }
+        },
+        {
+          "command": "set",
+          "target": "$.server.communication.sending",
+          "value": "{{ $trigger }}"
+        },
+        {
+          "command": "set",
+          "target": "$.server.communication.send",
+          "value": "{{ at($.data.messages, $trigger).channel == 'sms' ? { connection: $params.textConnection, endpoint: 'send', params: { account: $params.textAccount, service: $params.textService, to: at($.data.messages, $trigger).to, body: coalesce(at($.data.messages, $trigger).body, '') } } : { connection: $params.mailConnection, endpoint: 'send', params: { raw: mailBuild({ from: at($.data.messages, $trigger).from, to: at($.data.messages, $trigger).to, subject: coalesce(at($.data.messages, $trigger).subject, ''), text: coalesce(at($.data.messages, $trigger).body, '') }).base64url } } }}"
+        }
+      ]
+    },
+    "sendDone": {
+      "when": {
+        "path": "$.server.communication.sendStatus.state",
+        "is": "ready"
+      },
+      "do": [
+        {
+          "command": "merge",
+          "target": "$.data.messages.{{ $.server.communication.sending }}",
+          "value": {
+            "state": "sent",
+            "sentAt": "{{ now() }}",
+            "providerId": "{{ string(coalesce($.server.communication.sent.id, $.server.communication.sent.sid, $.server.communication.sent.submitted, '')) }}"
+          }
+        },
+        {
+          "command": "query",
+          "from": "$.data.messages",
+          "into": "$.server.communication.nextSend",
+          "filter": "$record.state == 'outbox'",
+          "window": {
+            "first": 0,
+            "count": 1
+          }
+        }
+      ]
+    },
+    "sendFailed": {
+      "when": {
+        "path": "$.server.communication.sendStatus.state",
+        "is": "error"
+      },
+      "do": [
+        {
+          "command": "merge",
+          "target": "$.data.messages.{{ $.server.communication.sending }}",
+          "value": {
+            "state": "failed"
+          }
+        },
+        {
+          "command": "query",
+          "from": "$.data.messages",
+          "into": "$.server.communication.nextSend",
+          "filter": "$record.state == 'outbox'",
+          "window": {
+            "first": 0,
+            "count": 1
+          }
+        }
+      ]
+    },
+    "fetchQueued": {
+      "when": {
+        "path": "$.data.mailChanges.{id}.state",
+        "is": "new",
+        "if": "coalesce($.server.communication.fetchStatus.state, 'idle') != 'loading'"
+      },
+      "do": [
+        {
+          "command": "merge",
+          "target": "$.data.mailChanges.{{ id }}",
+          "value": {
+            "state": "fetching"
+          }
+        },
+        {
+          "command": "set",
+          "target": "$.server.communication.fetching",
+          "value": "{{ id }}"
+        },
+        {
+          "command": "set",
+          "target": "$.server.communication.fetch",
+          "value": "{{ { connection: $params.mailConnection, endpoint: 'message', params: { id: at($.data.mailChanges, id).messages[0].message.id } } }}"
+        }
+      ]
+    },
+    "fetchNext": {
+      "when": {
+        "path": "$.server.communication.nextFetch.records.0.id",
+        "if": "$trigger != null"
+      },
+      "do": [
+        {
+          "command": "merge",
+          "target": "$.data.mailChanges.{{ $trigger }}",
+          "value": {
+            "state": "fetching"
+          }
+        },
+        {
+          "command": "set",
+          "target": "$.server.communication.fetching",
+          "value": "{{ $trigger }}"
+        },
+        {
+          "command": "set",
+          "target": "$.server.communication.fetch",
+          "value": "{{ { connection: $params.mailConnection, endpoint: 'message', params: { id: at($.data.mailChanges, $trigger).messages[0].message.id } } }}"
+        }
+      ]
+    },
+    "fetchDone": {
+      "when": {
+        "path": "$.server.communication.fetchStatus.state",
+        "is": "ready"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.server.communication.read",
+          "value": "{{ mailRead($.server.communication.fetched.raw) }}"
+        },
+        {
+          "command": "merge",
+          "target": "$.data.mailChanges.{{ $.server.communication.fetching }}",
+          "value": {
+            "state": "read"
+          }
+        },
+        {
+          "command": "query",
+          "from": "$.data.mailChanges",
+          "into": "$.server.communication.nextFetch",
+          "filter": "$record.state == 'new'",
+          "window": {
+            "first": 0,
+            "count": 1
+          }
+        }
+      ]
+    },
+    "fetchFailed": {
+      "when": {
+        "path": "$.server.communication.fetchStatus.state",
+        "is": "error"
+      },
+      "do": [
+        {
+          "command": "merge",
+          "target": "$.data.mailChanges.{{ $.server.communication.fetching }}",
+          "value": {
+            "state": "failed"
+          }
+        },
+        {
+          "command": "query",
+          "from": "$.data.mailChanges",
+          "into": "$.server.communication.nextFetch",
+          "filter": "$record.state == 'new'",
+          "window": {
+            "first": 0,
+            "count": 1
+          }
+        }
+      ]
+    },
+    "mailIn": {
+      "when": {
+        "path": "$.server.communication.read",
+        "if": "$trigger != null && $trigger.code == null"
+      },
+      "do": [
+        {
+          "command": "merge",
+          "target": "$.data.messages.g{{ $.server.communication.fetched.id }}",
+          "value": "{{ { channel: 'email', direction: 'inbound', state: 'received', read: false, providerId: $.server.communication.fetched.id, from: coalesce($trigger.from.address, ''), to: coalesce($trigger.to[0].address, ''), subject: coalesce($trigger.subject, ''), body: coalesce($trigger.text, ''), sentAt: coalesce($trigger.date, now()) } }}"
+        }
+      ]
+    },
+    "textIn": {
+      "when": {
+        "path": "$.data.textsIn.{id}.from"
+      },
+      "do": [
+        {
+          "command": "merge",
+          "target": "$.data.messages.{id}",
+          "value": "{{ { channel: 'sms', direction: 'inbound', state: 'received', read: false, providerId: id, from: $.data.textsIn.{id}.from, to: coalesce($.data.textsIn.{id}.to, ''), body: coalesce($.data.textsIn.{id}.body, ''), sentAt: now() } }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:59cee096d52cafcbd17ad6bb3284b57574a91dc23125755a22f99f05022fc812"
+  }
+}

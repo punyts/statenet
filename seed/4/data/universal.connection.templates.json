@@ -6,8 +6,8 @@
   },
   "model": "universal.connection.template",
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:2453f7e7b1fde00e54c458b99806c18a914c27060f3666adfda027e12debbbb2"
+    "version": "1.2.0",
+    "hash": "sha256:e755e0b5b768b3e4badba78b9e0bab03611ef4b8d8173bf2fdae2342944c9157"
   },
   "data": {
     "records": {
@@ -159,11 +159,11 @@
       "gmail": {
         "name": "gmail",
         "title": "Gmail",
-        "summary": "A person's own mailbox: their messages, found by a search",
+        "summary": "A person's own mailbox: send mail, and take in new Inbox mail as it arrives",
         "purposes": [
           "my email messages",
-          "read my mailbox",
-          "messages from a person by email"
+          "send email from my mailbox",
+          "receive email in an app"
         ],
         "baseUrl": "https://gmail.googleapis.com/gmail/v1",
         "auth": {
@@ -171,27 +171,39 @@
           "authorizeUrl": "https://accounts.google.com/o/oauth2/v2/auth",
           "tokenUrl": "https://oauth2.googleapis.com/token",
           "clientId": "",
-          "scope": "https://www.googleapis.com/auth/gmail.readonly"
+          "scope": "https://www.googleapis.com/auth/gmail.modify"
         },
         "endpoints": [
           {
-            "name": "messages",
-            "method": "GET",
-            "path": "/users/me/messages",
-            "query": {
-              "q": "{query}",
-              "maxResults": "50"
+            "name": "send",
+            "method": "POST",
+            "path": "/users/me/messages/send",
+            "body": {
+              "raw": "{raw}"
             },
-            "records": "messages",
             "map": {
               "id": "$.id",
               "thread": "$.threadId"
+            }
+          },
+          {
+            "name": "changes",
+            "method": "GET",
+            "path": "/users/me/history",
+            "query": {
+              "historyTypes": "messageAdded",
+              "labelId": "INBOX"
             },
-            "pages": {
-              "kind": "cursor",
-              "param": "pageToken",
-              "next": "nextPageToken",
-              "max": 4
+            "sync": {
+              "cursor": "historyId",
+              "param": "startHistoryId",
+              "items": "history",
+              "key": "id",
+              "into": "mail-changes",
+              "map": {
+                "messages": "$.messagesAdded",
+                "state": "'new'"
+              }
             }
           },
           {
@@ -199,12 +211,62 @@
             "method": "GET",
             "path": "/users/me/messages/{id}",
             "query": {
-              "format": "metadata"
+              "format": "raw"
+            },
+            "map": {
+              "id": "$.id",
+              "thread": "$.threadId",
+              "labels": "$.labelIds",
+              "raw": "$.raw"
+            }
+          },
+          {
+            "name": "profile",
+            "method": "GET",
+            "path": "/users/me/profile",
+            "map": {
+              "address": "$.emailAddress",
+              "history": "$.historyId"
+            }
+          },
+          {
+            "name": "watch",
+            "method": "POST",
+            "path": "/users/me/watch",
+            "body": {
+              "topicName": "{topic}",
+              "labelIds": [
+                "INBOX"
+              ]
+            },
+            "map": {
+              "history": "$.historyId",
+              "expires": "$.expiration"
             }
           }
         ],
+        "hooks": [
+          {
+            "name": "pushes",
+            "check": {
+              "kind": "token",
+              "header": "Authorization"
+            },
+            "deliver": {
+              "kind": "dataset",
+              "dataset": "mail-pushes",
+              "map": {
+                "at": "$.message.publishTime"
+              },
+              "key": "$.message.messageId"
+            },
+            "sync": [
+              "changes"
+            ]
+          }
+        ],
         "person": true,
-        "secret": "An OAuth client of your Google Cloud project: its client id now, its client secret after, then each person presses Connect"
+        "secret": "An OAuth client of your Google Cloud project: its client id now, its client secret after, then each person presses Connect. For pushes, a Pub/Sub topic Gmail may publish to (watch with its name) and a push subscription to the pushes hook"
       },
       "google-calendar": {
         "name": "google-calendar",
@@ -459,6 +521,416 @@
           }
         ],
         "secret": "A restricted key of your Stripe account (dashboard.stripe.com, Developers, API keys) that may write Checkout Sessions; a test key (rk_test_ or sk_test_) until you go live. Then add a webhook endpoint at the payments hook's address, with the events checkout.session.completed, checkout.session.async_payment_succeeded, checkout.session.async_payment_failed, checkout.session.expired and charge.refunded, and give the hook its signing secret (whsec_)"
+      },
+      "jmap": {
+        "name": "jmap",
+        "title": "JMAP mail",
+        "summary": "A mailbox at a JMAP provider (Fastmail): send mail, and read new Inbox mail",
+        "purposes": [
+          "jmap mailbox",
+          "fastmail email",
+          "send and receive email over jmap"
+        ],
+        "baseUrl": "https://api.fastmail.com/jmap",
+        "auth": {
+          "kind": "key",
+          "in": "header",
+          "name": "Authorization",
+          "prefix": "Bearer "
+        },
+        "endpoints": [
+          {
+            "name": "session",
+            "method": "GET",
+            "path": "/session",
+            "map": {
+              "account": "$.primaryAccounts['urn:ietf:params:jmap:mail']",
+              "api": "$.apiUrl"
+            }
+          },
+          {
+            "name": "inbox",
+            "method": "POST",
+            "path": "/api/",
+            "body": {
+              "using": [
+                "urn:ietf:params:jmap:core",
+                "urn:ietf:params:jmap:mail"
+              ],
+              "methodCalls": [
+                [
+                  "Mailbox/query",
+                  {
+                    "accountId": "{account}",
+                    "filter": {
+                      "role": "inbox"
+                    }
+                  },
+                  "m"
+                ],
+                [
+                  "Email/query",
+                  {
+                    "accountId": "{account}",
+                    "#filter": {
+                      "resultOf": "m",
+                      "name": "Mailbox/query",
+                      "path": "/ids"
+                    },
+                    "sort": [
+                      {
+                        "property": "receivedAt",
+                        "isAscending": false
+                      }
+                    ],
+                    "limit": 50
+                  },
+                  "q"
+                ],
+                [
+                  "Email/get",
+                  {
+                    "accountId": "{account}",
+                    "#ids": {
+                      "resultOf": "q",
+                      "name": "Email/query",
+                      "path": "/ids"
+                    },
+                    "properties": [
+                      "id",
+                      "threadId",
+                      "messageId",
+                      "inReplyTo",
+                      "from",
+                      "to",
+                      "subject",
+                      "receivedAt",
+                      "textBody",
+                      "bodyValues"
+                    ],
+                    "fetchTextBodyValues": true
+                  },
+                  "g"
+                ]
+              ]
+            },
+            "records": "methodResponses.2.1.list",
+            "map": {
+              "id": "$.id",
+              "thread": "$.threadId",
+              "messageId": "$.messageId[0]",
+              "inReplyTo": "$.inReplyTo[0]",
+              "from": "$.from[0].email",
+              "to": "$.to[0].email",
+              "subject": "coalesce($.subject, '')",
+              "sentAt": "$.receivedAt",
+              "body": "coalesce(at($.bodyValues, $.textBody[0].partId).value, '')"
+            }
+          },
+          {
+            "name": "send",
+            "method": "POST",
+            "path": "/api/",
+            "body": {
+              "using": [
+                "urn:ietf:params:jmap:core",
+                "urn:ietf:params:jmap:mail",
+                "urn:ietf:params:jmap:submission"
+              ],
+              "methodCalls": [
+                [
+                  "Email/set",
+                  {
+                    "accountId": "{account}",
+                    "create": {
+                      "draft": "{email}"
+                    }
+                  },
+                  "e"
+                ],
+                [
+                  "EmailSubmission/set",
+                  {
+                    "accountId": "{account}",
+                    "create": {
+                      "send": {
+                        "identityId": "{identity}",
+                        "emailId": "#draft"
+                      }
+                    }
+                  },
+                  "s"
+                ]
+              ]
+            },
+            "map": {
+              "email": "$.methodResponses[0][1].created.draft.id",
+              "submitted": "$.methodResponses[1][1].created.send.id"
+            }
+          },
+          {
+            "name": "verify-push",
+            "method": "POST",
+            "path": "/api/",
+            "body": {
+              "using": [
+                "urn:ietf:params:jmap:core"
+              ],
+              "methodCalls": [
+                [
+                  "PushSubscription/set",
+                  {
+                    "update": "{update}"
+                  },
+                  "v"
+                ]
+              ]
+            }
+          }
+        ],
+        "hooks": [
+          {
+            "name": "pushes",
+            "check": {
+              "kind": "token",
+              "header": "Authorization"
+            },
+            "deliver": {
+              "kind": "dataset",
+              "dataset": "mail-pushes",
+              "map": {
+                "type": "$['@type']",
+                "subscription": "coalesce($.pushSubscriptionId, '')",
+                "code": "coalesce($.verificationCode, '')",
+                "changed": "$.changed"
+              }
+            }
+          }
+        ],
+        "person": true,
+        "secret": "An API token of the mailbox (Fastmail, Settings, Privacy and security, API tokens) with mail and submission; the pushes hook's secret is the Authorization value the push sends"
+      },
+      "twilio-sms": {
+        "name": "twilio-sms",
+        "title": "Twilio texts",
+        "summary": "Send and receive text messages on a Twilio number, with delivery reports",
+        "purposes": [
+          "send a text message",
+          "receive sms in an app",
+          "text a customer"
+        ],
+        "baseUrl": "https://api.twilio.com/2010-04-01",
+        "auth": {
+          "kind": "key",
+          "in": "header",
+          "name": "Authorization",
+          "prefix": "Basic "
+        },
+        "endpoints": [
+          {
+            "name": "send",
+            "method": "POST",
+            "path": "/Accounts/{account}/Messages.json",
+            "bodyKind": "form",
+            "body": {
+              "To": "{to}",
+              "MessagingServiceSid": "{service}",
+              "Body": "{body}"
+            },
+            "map": {
+              "sid": "$.sid",
+              "status": "$.status"
+            }
+          }
+        ],
+        "hooks": [
+          {
+            "name": "inbound",
+            "check": {
+              "kind": "hmac",
+              "header": "X-Twilio-Signature",
+              "algorithm": "sha1",
+              "encoding": "base64",
+              "signs": "url-form"
+            },
+            "deliver": {
+              "kind": "dataset",
+              "dataset": "texts-in",
+              "key": "$.MessageSid",
+              "map": {
+                "from": "$.From",
+                "to": "$.To",
+                "body": "coalesce($.Body, '')"
+              }
+            },
+            "reply": {
+              "contentType": "text/xml",
+              "body": "<Response/>"
+            }
+          },
+          {
+            "name": "status",
+            "check": {
+              "kind": "hmac",
+              "header": "X-Twilio-Signature",
+              "algorithm": "sha1",
+              "encoding": "base64",
+              "signs": "url-form"
+            },
+            "deliver": {
+              "kind": "dataset",
+              "dataset": "text-deliveries",
+              "key": "$.MessageSid",
+              "map": {
+                "state": "$.MessageStatus",
+                "error": "coalesce($.ErrorCode, '')"
+              }
+            }
+          }
+        ],
+        "secret": "The base64 of AccountSid:AuthToken (Twilio console, Account info) as the key; each hook's secret is the Auth Token. Point the Messaging Service's inbound and status callbacks at the inbound and status hooks"
+      },
+      "twilio-voice": {
+        "name": "twilio-voice",
+        "title": "Twilio calls",
+        "summary": "Answer calls to a Twilio number with what the app prepared, and record what callers say",
+        "purposes": [
+          "answer phone calls",
+          "voice line for an app",
+          "record what a caller says"
+        ],
+        "baseUrl": "https://api.twilio.com/2010-04-01",
+        "auth": {
+          "kind": "key",
+          "in": "header",
+          "name": "Authorization",
+          "prefix": "Basic "
+        },
+        "endpoints": [
+          {
+            "name": "recording",
+            "method": "GET",
+            "path": "/Accounts/{account}/Recordings/{recording}.mp3",
+            "answer": "media"
+          },
+          {
+            "name": "hangup",
+            "method": "POST",
+            "path": "/Accounts/{account}/Calls/{call}.json",
+            "bodyKind": "form",
+            "body": {
+              "Status": "completed"
+            }
+          }
+        ],
+        "hooks": [
+          {
+            "name": "calls",
+            "check": {
+              "kind": "hmac",
+              "header": "X-Twilio-Signature",
+              "algorithm": "sha1",
+              "encoding": "base64",
+              "signs": "url-form"
+            },
+            "deliver": {
+              "kind": "dataset",
+              "dataset": "call-events",
+              "key": "coalesce($.RecordingSid, $.CallSid)",
+              "map": {
+                "call": "$.CallSid",
+                "from": "$.From",
+                "to": "$.To",
+                "status": "coalesce($.CallStatus, '')",
+                "recording": "coalesce($.RecordingSid, '')",
+                "seconds": "coalesce($.RecordingDuration, '')"
+              }
+            },
+            "reply": {
+              "contentType": "text/xml",
+              "body": "<Response><Play>{{ mediaLink('call-replies', coalesce($.call.sound, 'greeting'), 'audio', 15) }}</Play><Record maxLength=\"30\" timeout=\"3\" playBeep=\"false\"/></Response>",
+              "reads": {
+                "call": {
+                  "dataset": "call-replies",
+                  "key": "$.body.CallSid"
+                }
+              }
+            }
+          }
+        ],
+        "secret": "The base64 of AccountSid:AuthToken (Twilio console, Account info) as the key; the calls hook's secret is the Auth Token. Point the number's voice webhook at the calls hook, and keep a call-replies record greeting with the audio every call starts with"
+      },
+      "deepgram": {
+        "name": "deepgram",
+        "title": "Deepgram",
+        "summary": "Speech to text: the words of a recording",
+        "purposes": [
+          "transcribe a recording",
+          "speech to text",
+          "words of a phone call"
+        ],
+        "baseUrl": "https://api.deepgram.com/v1",
+        "auth": {
+          "kind": "key",
+          "in": "header",
+          "name": "Authorization",
+          "prefix": "Token "
+        },
+        "endpoints": [
+          {
+            "name": "listen",
+            "method": "POST",
+            "path": "/listen",
+            "query": {
+              "model": "nova-3",
+              "smart_format": "true",
+              "language": "{language}"
+            },
+            "bodyKind": "media",
+            "body": {
+              "dataset": "call-recordings",
+              "key": "{recording}",
+              "field": "audio"
+            },
+            "map": {
+              "transcript": "$.results.channels[0].alternatives[0].transcript",
+              "confidence": "$.results.channels[0].alternatives[0].confidence"
+            }
+          }
+        ],
+        "secret": "An API key (console.deepgram.com, API keys)"
+      },
+      "elevenlabs": {
+        "name": "elevenlabs",
+        "title": "ElevenLabs",
+        "summary": "Text to speech: a voice saying a text, kept as a sound to play",
+        "purposes": [
+          "text to speech",
+          "speak a text aloud",
+          "voice for a phone call"
+        ],
+        "baseUrl": "https://api.elevenlabs.io/v1",
+        "auth": {
+          "kind": "key",
+          "in": "header",
+          "name": "xi-api-key"
+        },
+        "headers": {
+          "Accept": "audio/mpeg"
+        },
+        "endpoints": [
+          {
+            "name": "speak",
+            "method": "POST",
+            "path": "/text-to-speech/{voice}",
+            "body": {
+              "text": "{text}",
+              "model_id": "eleven_multilingual_v2"
+            },
+            "answer": "media"
+          }
+        ],
+        "secret": "An API key (elevenlabs.io, Profile, API keys); a voice id from the voice library"
       }
     }
   }
