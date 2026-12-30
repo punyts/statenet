@@ -53,6 +53,14 @@ const DATA_QUERY = defineInput({
     dataset: DATASET,
     filter: { type: 'string', description: 'An expression over $record and $key, as in the logic query command, such as "$record.price > 10"' },
     sort: { type: 'json', description: 'A field name ("price", or "-price" for descending) or { by, direction: "asc" | "desc" }' },
+    group: {
+        type: 'json',
+        description: 'Summarize by: a field name, a list of them, or a map of names to fields or expressions in {{ }} over $record ("month": "{{ slice($record.date, 0, 7) }}"); one row per group, keyed by its values'
+    },
+    aggregate: {
+        type: 'json',
+        description: 'Per group (or over all records without group): a map of names to { sum | count | min | max | average: field or expression }; count: true counts records'
+    },
     window: {
         type: 'object',
         description: `{ first, count }: the offset of the first record to return and how many (default first 0, count ${DEFAULT_QUERY_COUNT}, at most ${MAX_QUERY_COUNT})`
@@ -180,19 +188,21 @@ export function createDataTools(useCases: Pick<UiBuilderUseCases, 'writeData' | 
     if (queryData !== undefined) {
         tools.push({
             name: 'ui_data_query',
-            description: `Build and run time: read records of an owner dataset, filtered, sorted and windowed. filter is an expression over $record and $key ("$record.price > 10"); sort a field name ("-price" for descending) or { by, direction }; window { first, count } (count ${DEFAULT_QUERY_COUNT} by default, at most ${MAX_QUERY_COUNT}). Returns { dataset, revision, records: [{ key, record }], first, total }, where total counts every matching record before the window. What the preview and ui_interact write to a dataset stays in the test run's copy, read with ui_state_get and dropped by ui_state_reset; the dataset read here keeps its records.`,
+            description: `Build and run time: read records of an owner dataset, filtered, grouped, sorted and windowed. filter is an expression over $record and $key ("$record.price > 10"); group and aggregate summarize, as the logic query command does (group "customer", aggregate { total: { sum: "amount" } } gives one { customer, total } per customer, which sort and window then take); sort a field name ("-price" for descending) or { by, direction }; window { first, count } (count ${DEFAULT_QUERY_COUNT} by default, at most ${MAX_QUERY_COUNT}). Returns { dataset, revision, records: [{ key, record }], first, total }, where total counts every matching record before the window. What the preview and ui_interact write to a dataset stays in the test run's copy, read with ui_state_get and dropped by ui_state_reset; the dataset read here keeps its records.`,
             inputSchema: DATA_QUERY.schema,
             annotations: READ_ONLY,
             run: async (args) => {
                 const parsed = DATA_QUERY.parse(args);
                 if (!parsed.ok) return fail('invalid-argument', parsed.message, { argument: parsed.argument });
-                const { dataset, filter, sort, window } = parsed.value;
+                const { dataset, filter, group, aggregate, sort, window } = parsed.value;
                 const range = readWindow(window as Record<string, unknown> | undefined);
                 if (!('first' in range)) return range;
                 const result = await queryData.execute({
                     name: dataset,
                     window: range,
                     ...(filter !== undefined && { filter }),
+                    ...(group !== undefined && { group }),
+                    ...(aggregate !== undefined && { aggregate }),
                     ...(sort !== undefined && { sort })
                 });
                 switch (result.kind) {

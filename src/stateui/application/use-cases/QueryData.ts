@@ -9,6 +9,10 @@ export interface QueryDataInput {
     readonly name: string;
     /** An expression over `$record` and `$key`, as in the logic `query` command */
     readonly filter?: string;
+    /** A field name, a list of them, or a map of names to fields or expressions: one row per group */
+    readonly group?: JsonValue;
+    /** A map of names to `{ sum | count | min | max | average: field or expression }`, per group */
+    readonly aggregate?: JsonValue;
     /** A field name (`-price` for descending) or `{ by, direction }` */
     readonly sort?: JsonValue;
     /** `{ first, count }`; without it, every record */
@@ -24,11 +28,11 @@ export interface QueriedRecord {
 export type QueryDataResult =
     /** `first`: the offset of the window; `total`: how many records matched before windowing */
     | { readonly kind: 'found'; readonly revision: number; readonly records: readonly QueriedRecord[]; readonly first: number; readonly total: number }
-    /** A filter that does not evaluate */
+    /** A filter, group or aggregate that does not evaluate */
     | { readonly kind: 'invalid'; readonly reason: string }
     | { readonly kind: 'not-found' };
 
-/** Filters, sorts and windows the records of a dataset part with the evaluator of the logic `query` command */
+/** Filters, groups, sorts and windows the records of a dataset part with the evaluator of the logic `query` command */
 export class QueryData {
     constructor(
         private readonly parts: UiPartRepository,
@@ -53,6 +57,8 @@ export class QueryData {
             const map = (isJsonObject(records) ? records : {}) as unknown as Parameters<typeof queryRecords>[0];
             const found = queryRecords(map, {
                 ...(input.filter !== undefined && { filter: input.filter }),
+                ...(input.group !== undefined && { group: input.group }),
+                ...(input.aggregate !== undefined && { aggregate: input.aggregate }),
                 ...(input.sort !== undefined && { sort: input.sort }),
                 ...(input.window !== undefined && { window: input.window })
             } as Parameters<typeof queryRecords>[1]);
