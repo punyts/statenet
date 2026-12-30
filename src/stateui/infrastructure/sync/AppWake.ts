@@ -73,10 +73,10 @@ export class AppWake {
     /**
      * Fires a durable job of the instance's logic (`JobRunner`): the instance started and its logic awaited as for
      * `raise`, then the job's transition run with the run's idempotency key (`$trigger.run`). Resolves once what the
-     * logic wrote is durable
+     * logic wrote is durable. `due` is when the run was due (`$trigger.due`)
      */
-    async fire(target: WakeTarget, id: string, run: string): Promise<WakeFireResult> {
-        return this.within(target, 'missing', (services, app) => services.instanceStates.fireJob(app, target.person ?? target.workspaceId, id, run));
+    async fire(target: WakeTarget, id: string, run: string, due?: number): Promise<WakeFireResult> {
+        return this.within(target, 'missing', (services, app) => services.instanceStates.fireJob(app, target.person ?? target.workspaceId, id, run, due));
     }
 
     /**

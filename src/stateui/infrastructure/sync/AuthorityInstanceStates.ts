@@ -153,9 +153,9 @@ export class AuthorityInstanceStates implements InstanceStates {
      * is not running, its logic awaited, and the job's transition run (`LogicEngine.fire`). Resolves once what it wrote
      * is durable
      */
-    async fireJob(app: UiPart<'apps'>, person: string, id: string, run: string): Promise<LogicFireOutcome> {
+    async fireJob(app: UiPart<'apps'>, person: string, id: string, run: string, due?: number): Promise<LogicFireOutcome> {
         const { running, authority } = await this.awake(app, person);
-        const outcome = this.authorities.fireJob(running.key, id, run);
+        const outcome = this.authorities.fireJob(running.key, id, run, due);
         await authority.whenDurable();
         return outcome;
     }

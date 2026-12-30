@@ -10,7 +10,7 @@ export interface JobInstance {
 /** A job as the store keeps it */
 export interface StoredJob extends LogicJob {
     readonly instance: JobInstance;
-    /** `pending` until it ran (`done`) or ran out of retries (`failed`); an `every` job stays pending */
+    /** `pending` until it ran out of retries (`failed`; a run that completes is removed, an `every` stays pending) */
     readonly status: 'pending' | 'done' | 'failed';
     /** Failed tries of the current run */
     readonly attempts: number;
@@ -50,7 +50,7 @@ export interface JobStore {
      * it, so a server that stops mid-run leaves them to be claimed again). Safe across servers: one claim per job
      */
     claim(limit: number, leaseMs: number): Promise<ClaimedJob[]>;
-    /** The run is complete: `done`, or with `next` (an `every`) pending again at that time as a new run */
+    /** The run is complete: removed, or with `next` (an `every`) pending again at that time as a new run */
     complete(job: ClaimedJob, next?: number): Promise<void>;
     /** The run failed and is tried again at `at`, with the same run key */
     retry(job: ClaimedJob, at: number, reason: string): Promise<void>;

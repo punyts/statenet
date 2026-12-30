@@ -262,8 +262,8 @@ export class AppLogic {
     }
 
     /** Fires a durable job of this logic that is due (`LogicEngine.fire`); `unknown` when no logic runs */
-    fire(id: string, run: string): LogicFireOutcome {
-        return this.engine?.fire(id, run) ?? 'unknown';
+    fire(id: string, run: string, due?: number): LogicFireOutcome {
+        return this.engine?.fire(id, run, due) ?? 'unknown';
     }
 
     /**

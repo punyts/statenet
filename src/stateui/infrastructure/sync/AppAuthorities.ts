@@ -255,8 +255,8 @@ export class AppAuthorities {
     }
 
     /** Fires a due job in a running instance's logic (`AppLogic.fire`); `unknown` when no logic runs there */
-    fireJob(key: InstanceKey, id: string, run: string): LogicFireOutcome {
-        return this.logics.get(appNamespace(key))?.fire(id, run) ?? 'unknown';
+    fireJob(key: InstanceKey, id: string, run: string, due?: number): LogicFireOutcome {
+        return this.logics.get(appNamespace(key))?.fire(id, run, due) ?? 'unknown';
     }
 
     /** Records an event of an app's logic for the agent (`ui_events_read`), as the logic's own events are: a job that failed */

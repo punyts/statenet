@@ -62,10 +62,14 @@ export class MemoryJobStore implements JobStore {
     async complete(job: ClaimedJob, next?: number): Promise<void> {
         const stored = this.current(job);
         if (stored === undefined) return;
+        // a finished one-off run is removed: nothing reads it again, and its id may hold record keys
+        if (next === undefined) {
+            this.jobs.delete(this.key(job.instance, job.id));
+            return;
+        }
         stored.attempts = 0;
         delete stored.reason;
-        if (next === undefined) stored.status = 'done';
-        else {
+        {
             stored.due = next;
             stored.runDue = next;
         }

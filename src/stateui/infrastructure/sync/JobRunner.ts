@@ -87,7 +87,7 @@ export class JobRunner {
         let outcome: WakeFireResult;
         try {
             const handler = this.options.system?.[job.instance.appId];
-            outcome = handler === undefined ? await this.options.wake.fire(target, job.id, job.run) : await handler(job);
+            outcome = handler === undefined ? await this.options.wake.fire(target, job.id, job.run, job.runDue) : await handler(job);
         } catch (error) {
             await this.failed(job, reasonOf(error));
             return;
