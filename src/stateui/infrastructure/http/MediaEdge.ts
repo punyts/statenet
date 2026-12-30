@@ -5,7 +5,7 @@ import { readAll } from '@punyts/state-sync/authority';
 import type { ByteRange, ByteTier } from '@punyts/state-sync/authority';
 import { detectMedia, isMediaRecord, isRasterImage, isRecordValue, MAX_MEDIA_BYTES, MediaError, mediaPartsOf, segmentKey } from '@punyts/stateui-app/core';
 import type { MediaParts, MediaRecord, RasterImage } from '@punyts/stateui-app/core';
-import { detectBodyType, importedJsonProblem, importText, isImportedTextType, MAX_IMPORTED_TEXT_BYTES, normaliseStreamName } from '../../../index.js';
+import { detectBodyType, importedJsonProblem, importOffice, importText, isImportedOfficeType, isImportedTextType, MAX_IMPORTED_TEXT_BYTES, normaliseStreamName } from '../../../index.js';
 import type { UseCaseReport } from '../../application/ports/UseCaseReport.js';
 import { testPersonOf } from '../../domain/InstanceKey.js';
 import type { JsonValue } from '../../domain/JsonValue.js';
@@ -183,7 +183,7 @@ export class MediaEdge {
      * Uploads to a place: the bytes are read whole (at most 100 MiB), checked by magic number, remuxed or split into
      * pieces of at most 2 MiB, each held in the owner's byte tier, and the record of their references is written at
      * the path through the instance's authority; a list there gets it appended, and the answer names the item's path.
-     * Text is imported as state
+     * Text is imported as state, and a Word or workbook file is held and imported as state too
      */
     async upload(place: MediaPlace, name: string, content: Readable): Promise<MediaUploadAnswer> {
         const owner = this.storeOwner;
@@ -225,6 +225,16 @@ export class MediaEdge {
             // what was held before the quota ran out leaves memory now, stored for the collection to remove
             if (held === undefined) return (await this.release(owner), refuse('quota', size));
             record = held;
+            // a Word or workbook file keeps its bytes and also comes in as the document's or sheet's state
+            const type = record['type'];
+            if (typeof type === 'string' && isImportedOfficeType(type)) {
+                try {
+                    const imported = importOffice(type, view);
+                    if (importedJsonProblem(imported) === undefined) record = { ...record, content: imported };
+                } catch {
+                    this.report.info('Upload not imported', { app: place.app.name, type });
+                }
+            }
         }
         const written = await this.write(place, record);
         if (written === undefined) return (await this.release(owner), refuse('refused', size));

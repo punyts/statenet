@@ -1681,6 +1681,8 @@
 - **Leaving.** When a client of a namespace disconnects, the others get the emit `statenet.left` with its `{ clientId }`
   (`LEFT_EMIT`).
 - README: how stateui-mcp uses the statenet; the stale `$.sealed` relay description is gone.
+- **Dataset queries group and aggregate.** `QueryData` and `ui_data_query` take `group` and `aggregate` as the logic `query` command does; the logic guide and `ui_logic_write` describe grouping and the recurrence functions (`recurrences` on a calendar's `range` event). Test: `src/stateui/application/use-cases/QueryData.test.ts`.
+- **Word and workbook uploads come in as state.** An uploaded `.docx` or `.xlsx` keeps its bytes as a stream record and also gets `content` (`importOffice`, `src/media/officeImport.ts`, through stateui-folio's readers): a Word file as the `document` component's `{ _title, paper, orientation, margins, children }`, a workbook as the `sheet`'s `{ sheets, activeSheet }`, formulas as their saved values. A package that cannot be read is held without content. Test: `src/media/officeImport.test.ts`.
 
 ## 0.1.0
 
