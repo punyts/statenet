@@ -11,7 +11,7 @@ export const UNIT_GROUPS = { machines: 'machine', rules: 'rule', tables: 'table'
 export const LOGIC_GROUPS: readonly string[] = Object.keys(UNIT_GROUPS);
 
 /** Where a unit runs: the lanes, in the order they show */
-export const LANES = ['server', 'browser'] as const;
+export const LANES = ['server', 'client'] as const;
 
 /** The Logic view's contract: what a published copy keeps */
 export const LOGIC: PageContract = contractOf(LOGIC_APP, 'Logic', []);

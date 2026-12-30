@@ -191,7 +191,7 @@ export class AppLogic {
                 return typeof screen === 'string' ? screen : undefined;
             }
         });
-        // the units with `runs: "browser"` run in the person's page (mountApp), not here
+        // the units with `runs: "client"` run in the person's page (mountApp), not here
         const valid = logicFor(readLogic(logic, { resolve: index.resolve, ...(this.functions === undefined ? {} : { functions: this.functions }) }).logic, 'server');
         const read = (path: string): AppValue | undefined => {
             if (covers(ME_PATH, path)) return path === ME_PATH ? this.me : (this.me as Record<string, AppValue> | undefined)?.[path.slice(ME_PATH.length + 1)];

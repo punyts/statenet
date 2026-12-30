@@ -107,7 +107,7 @@ function writtenUnits(order: readonly LogicUnitPlace[], operations: readonly Log
         const { group, name } = operation;
         // A rule whose only command is reject is a guard
         const place = order.find((unit) => unit.name === name && (unit.kind === kinds[group] || (group === 'rules' && unit.kind === 'guard')));
-        const runs: LogicSide = isJsonObject(operation.value) && operation.value['runs'] === 'browser' ? 'browser' : 'server';
+        const runs: LogicSide = isJsonObject(operation.value) && operation.value['runs'] === 'client' ? 'client' : 'server';
         if (place !== undefined) units.push({ ...place, group, runs });
     }
     return units;
