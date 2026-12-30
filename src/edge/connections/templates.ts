@@ -140,6 +140,74 @@ export const CONNECTION_TEMPLATES: readonly ConnectionTemplate[] = [
         secret: 'An API key (openweathermap.org, API keys)'
     },
     {
+        name: 'stripe',
+        title: 'Stripe',
+        summary: "Take a payment on Stripe's own checkout page, and hear when it is paid, failed or refunded",
+        purposes: ['take a card payment', 'checkout for an order', 'payments and refunds', 'sell tickets or bookings online'],
+        baseUrl: 'https://api.stripe.com',
+        auth: { kind: 'key', in: 'header', name: 'Authorization', prefix: 'Bearer ' },
+        endpoints: [
+            {
+                // A Checkout Session for one payment record: amount in the currency's minor unit (cents), payment the
+                // record's key, of the record it is for; the person comes back to a screen of the app either way
+                name: 'checkout',
+                method: 'POST',
+                path: '/v1/checkout/sessions',
+                bodyKind: 'form',
+                body: {
+                    mode: 'payment',
+                    'line_items[0][quantity]': '1',
+                    'line_items[0][price_data][currency]': '{currency}',
+                    'line_items[0][price_data][unit_amount]': '{amount}',
+                    'line_items[0][price_data][product_data][name]': '{title}',
+                    client_reference_id: '{payment}',
+                    'metadata[payment]': '{payment}',
+                    'metadata[for]': '{for}',
+                    'payment_intent_data[metadata][payment]': '{payment}',
+                    'payment_intent_data[metadata][for]': '{for}',
+                    success_url: '{app.page}/screens/{back}',
+                    cancel_url: '{app.page}/screens/{cancel}'
+                },
+                map: { providerId: '$.id' },
+                leave: 'url'
+            },
+            {
+                name: 'payment',
+                method: 'GET',
+                path: '/v1/checkout/sessions/{providerId}',
+                map: {
+                    providerId: '$.id',
+                    amount: '$.amount_total / 100',
+                    currency: '$.currency',
+                    state: "$.payment_status == 'paid' || $.payment_status == 'no_payment_required' ? 'paid' : ($.status == 'expired' ? 'failed' : 'pending')",
+                    for: '$.metadata.for'
+                }
+            }
+        ],
+        hooks: [
+            {
+                // Each event of a payment the app started merges into its payment record, by the record's key
+                name: 'payments',
+                check: { kind: 'adapter', adapter: 'stripe' },
+                deliver: {
+                    kind: 'dataset',
+                    dataset: 'payments',
+                    when: "$.data.object.metadata.payment != null && includes(['checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.async_payment_failed', 'checkout.session.expired', 'charge.refunded'], $.type)",
+                    key: '$.data.object.metadata.payment',
+                    map: {
+                        state: "$.type == 'charge.refunded' ? 'refunded' : ($.type == 'checkout.session.async_payment_failed' || $.type == 'checkout.session.expired' ? 'failed' : ($.data.object.payment_status == 'paid' ? 'paid' : 'pending'))",
+                        providerId: "$.type == 'charge.refunded' ? null : $.data.object.id",
+                        amount: "$.type == 'charge.refunded' ? null : $.data.object.amount_total / 100",
+                        currency: '$.data.object.currency',
+                        for: '$.data.object.metadata.for',
+                        paidAt: "$.type != 'charge.refunded' && $.data.object.payment_status == 'paid' ? now() : null"
+                    }
+                }
+            }
+        ],
+        secret: "A restricted key of your Stripe account (dashboard.stripe.com, Developers, API keys) that may write Checkout Sessions; a test key (rk_test_ or sk_test_) until you go live. Then add a webhook endpoint at the payments hook's address, with the events checkout.session.completed, checkout.session.async_payment_succeeded, checkout.session.async_payment_failed, checkout.session.expired and charge.refunded, and give the hook its signing secret (whsec_)"
+    },
+    {
         name: 'mapbox-geocoding',
         title: 'Mapbox geocoding',
         summary: 'Places and their coordinates from an address',

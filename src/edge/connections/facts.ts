@@ -18,7 +18,8 @@ export function paramsOf(endpoint: Endpoint): string[] {
 function answers(endpoint: Endpoint): string {
     const fields = endpoint.map === undefined ? '' : `, fields ${Object.keys(endpoint.map).join(', ')}`;
     if (endpoint.records !== undefined || endpoint.pages !== undefined || endpoint.answer === 'csv') return `answers records${endpoint.records === undefined ? '' : ` (at ${endpoint.records})`}${endpoint.pages === undefined ? '' : `, ${endpoint.pages.kind} pages read in one call`}${fields}`;
-    return `answers ${endpoint.answer === 'text' ? 'text' : endpoint.map === undefined ? 'a value' : 'a mapped value'}${fields}`;
+    const leave = endpoint.leave === undefined ? '' : ', and leave: a page of the provider to navigate the person to';
+    return `answers ${endpoint.answer === 'text' ? 'text' : endpoint.map === undefined ? 'a value' : 'a mapped value'}${fields}${leave}`;
 }
 
 /** One connection's lines: its name, host and scope, endpoints and hooks */

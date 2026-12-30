@@ -468,9 +468,12 @@ export class Connections implements ConnectionStore {
         const records = deliver.records?.trim();
         const key = deliver.key?.trim();
         if (key !== undefined && key !== '') checkExpression(key, 'the key');
+        const when = deliver.when?.trim();
+        if (when !== undefined && when !== '') checkExpression(when, 'when');
         return {
             kind: 'dataset',
             dataset: deliver.dataset,
+            ...(when !== undefined && when !== '' && { when }),
             ...(records !== undefined && records !== '' && { records }),
             ...(map !== undefined && Object.keys(map).length > 0 && { map }),
             ...(key !== undefined && key !== '' && { key })
@@ -501,7 +504,8 @@ export class Connections implements ConnectionStore {
             ...(endpoint.answer !== undefined && endpoint.answer !== 'json' && { answer: endpoint.answer }),
             ...(endpoint.records !== undefined && endpoint.records.trim() !== '' && { records: endpoint.records.trim() }),
             ...(map !== undefined && Object.keys(map).length > 0 && { map }),
-            ...(pages !== undefined && { pages })
+            ...(pages !== undefined && { pages }),
+            ...(endpoint.leave !== undefined && endpoint.leave.trim() !== '' && { leave: endpoint.leave.trim() })
         };
     }
 

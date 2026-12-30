@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { stripeSignatureProblem } from '../connections/stripeVerifier.js';
 
 /** How Magnetic reaches Stripe: the keys come from the environment, never a page or a document */
 export interface StripeOptions {
@@ -36,9 +36,6 @@ export class PaymentError extends Error {
         super(message);
     }
 }
-
-/** Five minutes either way, as Stripe's own libraries allow */
-const TOLERANCE_SECONDS = 300;
 
 /**
  * Stripe Checkout in payment mode (docs/design/magnetic-payments.md): a hosted page per purchase, and a signed webhook
@@ -179,23 +176,10 @@ function packPaid(type: string, object: Record<string, unknown>, metadata: Recor
     return { kind: 'ignored', type };
 }
 
-/** The `Stripe-Signature` header a body gets with a secret at a time: what Stripe sends, and what tests send */
-export function signatureOf(body: string, secret: string, at: Date = new Date()): string {
-    const t = Math.floor(at.getTime() / 1000);
-    return `t=${t},v1=${createHmac('sha256', secret).update(`${t}.${body}`).digest('hex')}`;
-}
+const SIGNATURE_PROBLEMS = { unsigned: 'The event is not signed.', old: 'The event is too old.', mismatch: 'The event signature does not match.' } as const;
 
+/** Throws PaymentError 400 when the header does not sign the body with the secret (`stripeSignatureProblem`) */
 function verifySignature(body: string, header: string | undefined, secret: string, now: Date): void {
-    if (header === undefined || header === '') throw new PaymentError(400, 'The event is not signed.');
-    const parts = header.split(',').map((part) => part.trim().split('='));
-    const t = Number(parts.find(([key]) => key === 't')?.[1]);
-    const signatures = parts.filter(([key]) => key === 'v1').map(([, value]) => value ?? '');
-    if (!Number.isFinite(t) || signatures.length === 0) throw new PaymentError(400, 'The event is not signed.');
-    if (Math.abs(now.getTime() / 1000 - t) > TOLERANCE_SECONDS) throw new PaymentError(400, 'The event is too old.');
-    const expected = Buffer.from(createHmac('sha256', secret).update(`${t}.${body}`).digest('hex'));
-    const matches = signatures.some((signature) => {
-        const given = Buffer.from(signature);
-        return given.length === expected.length && timingSafeEqual(given, expected);
-    });
-    if (!matches) throw new PaymentError(400, 'The event signature does not match.');
+    const problem = stripeSignatureProblem(body, header, secret, now);
+    if (problem !== undefined) throw new PaymentError(400, SIGNATURE_PROBLEMS[problem]);
 }

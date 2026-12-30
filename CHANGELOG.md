@@ -1,6 +1,22 @@
 # Changelog
 
 ## Unreleased
+- **Payments for apps through Stripe.** The connection template `stripe` holds the endpoints `checkout`, which
+  creates a Checkout Session, and `payment`, which reads one. Its hook `payments` merges each paid, failed, expired or
+  refunded event into the `payments` record that `metadata.payment` names. The hook verifier `stripe`
+  (`stripeVerifier`) is registered on every edge. `Stripe-Signature` is checked once, in `stripeSignatureProblem`,
+  which Magnetic's billing (`Stripe`) now uses too; `signatureOf` became `stripeSignatureOf`. An endpoint's `leave`
+  names the provider page in its answer: the http effect adds `leave: /leave/<sealed>`, and `LeavePages` redirects
+  `GET` of it (303) to an https page on the connection's site, for an hour, so a person leaves the app's origin only to
+  its provider. `{app.page}` fills an endpoint with the running app's page, for return URLs. A dataset hook delivery
+  takes `when`, and delivered records are merged, not set: a null field keeps the record's value. The commerce guide
+  topic says how to take a payment. Tests: `src/edge/connections/stripeVerifier.test.ts`,
+  `src/edge/connections/leave.test.ts`; statenet-server `src/connections/payments.test.ts`.
+- **The mock procedure `payment.charge` is gone.** Breaking. `DEMO_PROCEDURES` and `demoProcedures.ts` are removed;
+  Tide & Timber's checkout places an order paid on delivery (seed 2 rebuilt). Test: stateui-mcp `test/showcase.test.ts`.
+- **The library's online payment.** Seed 4 adds `business.payment.onlinePayment` (title, amount, currency, state, for,
+  providerId, paidAt), its state set `business.payment.onlinePaymentState` (pending, paid, failed, refunded) and
+  sample records. Test: stateui-mcp `npm run library:check`.
 - **Communication: channels, calls, speech.** Four ports in `src/edge/channels/`: `EdgeChannel` (send, receive,
   report delivery; email, texts), `EdgeCall` (answer, play, listen, hang up), `EdgeTranscriber` and `EdgeSpeaker`,
   each with a mock (`MockEdgeChannel`, `MockEdgeCall`, `MockEdgeTranscriber`, `MockEdgeSpeaker`). `EdgeOptions.communication`

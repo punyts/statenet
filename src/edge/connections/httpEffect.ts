@@ -2,7 +2,8 @@ import type { FunctionCode, LogicEffectAnswer, LogicEffectFunction } from '@puny
 import type { InstanceCatalog, LogicInstance } from '../../stateui/index.js';
 import type { ConnectionStore } from '../stores/connections.js';
 import { CallRefused, guardedCall } from './guard.js';
-import { type Connection, type ConnectionSecrets, type Endpoint, MAX_PAGES } from '../stores/connections.js';
+import { APP_PAGE, type Connection, type ConnectionSecrets, type Endpoint, MAX_PAGES } from '../stores/connections.js';
+import type { LeavePages } from './leave.js';
 import type { GuardedAnswer, GuardOptions } from './guard.js';
 import { parseCsv } from '../../media/textImport.js';
 import { mapRecord, valueAt } from './mapping.js';
@@ -51,11 +52,35 @@ export class CallLimits {
 
 /** A `{param}` template filled from the params; a missing one is an error the app's owner can read */
 export function fill(template: string, params: Readonly<Record<string, unknown>>, encode: (value: string) => string = (value) => value): string {
+    if (template.includes(`{${APP_PAGE}}`)) return fillPage(template, params, encode);
     return template.replace(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g, (_mark, name: string) => {
         const value = params[name];
         if (value === undefined || value === null || typeof value === 'object') throw new CallRefused(`The request has no param "${name}".`);
         return encode(String(value));
     });
+}
+
+/**
+ * A value that starts with `{app.page}`: the running app's page (the request's `APP_PAGE` param, which only the effect
+ * sets), then the rest filled, which must stay on that page: `/screens/<name>`, a query or nothing
+ */
+function fillPage(template: string, params: Readonly<Record<string, unknown>>, encode: (value: string) => string): string {
+    const mark = `{${APP_PAGE}}`;
+    const page = params[APP_PAGE];
+    if (typeof page !== 'string') throw new CallRefused(`Only an app that runs has a page to come back to: ${mark} is filled when an app calls.`);
+    if (!template.startsWith(mark) || template.indexOf(mark, 1) >= 0) throw new CallRefused(`${mark} starts a value, once.`);
+    const rest = fill(template.slice(mark.length), params, encode);
+    const base = new URL(page);
+    let url: URL | undefined;
+    try {
+        url = new URL(page + rest);
+    } catch {
+        url = undefined;
+    }
+    if (url === undefined || !/^([/?#]|$)/.test(rest) || url.origin !== base.origin || !(url.pathname === base.pathname || url.pathname.startsWith(`${base.pathname}/`))) {
+        throw new CallRefused(`What follows ${mark} stays on the app's page: /screens/<name>, a query or nothing.`);
+    }
+    return url.href;
 }
 
 /** A body template filled: a string that is one `{param}` becomes the param's own value, other strings are filled */
@@ -356,13 +381,17 @@ export interface HttpEffectOptions {
     readonly person?: string;
     /** How retries wait: a test's clock */
     readonly sleep?: Sleep;
+    /** The running app's page as a person opens it, which `{app.page}` fills */
+    readonly page?: string;
+    /** Makes the server's paths to a provider's page, for an endpoint with `leave`; absent, such an endpoint is refused */
+    readonly leave?: Pick<LeavePages, 'pathFor'>;
 }
 
 /**
  * The host's catalog: the http effect, the same entry for every app, so the validator and the guide list it. Its code is
  * made for each running instance, bound to that app (`loadFor`); `load` without an instance refuses
  */
-export function httpCatalog(options: Omit<HttpEffectOptions, 'appId'>): InstanceCatalog {
+export function httpCatalog(options: Omit<HttpEffectOptions, 'appId' | 'page'> & { readonly pageOf?: (appId: string) => string }): InstanceCatalog {
     return {
         name: 'host',
         entries: [
@@ -383,7 +412,8 @@ export function httpCatalog(options: Omit<HttpEffectOptions, 'appId'>): Instance
         load: () => {
             throw new Error('The http effect runs only for an app');
         },
-        loadFor: (_id: string, instance: LogicInstance) => httpEffect({ ...options, appId: instance.appId, ...(instance.person !== undefined && { person: instance.person }) }) as FunctionCode
+        loadFor: (_id: string, instance: LogicInstance) =>
+            httpEffect({ ...options, appId: instance.appId, ...(instance.person !== undefined && { person: instance.person }), ...(options.pageOf !== undefined && { page: options.pageOf(instance.appId) }) }) as FunctionCode
     };
 }
 
@@ -407,9 +437,18 @@ export function httpEffect(options: HttpEffectOptions): LogicEffectFunction {
         const started = Date.now();
         let status: number | string = 'failed';
         try {
-            const answers = await callPages(options.connections, connection, endpoint, asked.params ?? {}, { guard: options.guard ?? {}, signal, ...(options.sleep !== undefined && { sleep: options.sleep }) });
+            if (endpoint.leave !== undefined && options.leave === undefined) throw new CallRefused(`This server cannot send a person to the page "${connection.name}" answers.`);
+            // The app's own page is the server's to give: a param of that name from the app is dropped
+            const params: Record<string, unknown> = Object.fromEntries(Object.entries(asked.params ?? {}).filter(([name]) => name !== APP_PAGE));
+            if (options.page !== undefined) params[APP_PAGE] = options.page;
+            const answers = await callPages(options.connections, connection, endpoint, params, { guard: options.guard ?? {}, signal, ...(options.sleep !== undefined && { sleep: options.sleep }) });
             status = (answers[0] as GuardedAnswer).status;
-            return answerOf(endpoint, answers);
+            const answer = answerOf(endpoint, answers);
+            if (endpoint.leave === undefined || options.leave === undefined) return answer;
+            // A page of the provider (a hosted checkout): the value gets the server's path that sends the person there
+            const target = valueAt(pageValue(endpoint, answers[0] as GuardedAnswer), endpoint.leave);
+            const value = answer.value !== null && typeof answer.value === 'object' && !Array.isArray(answer.value) ? answer.value : {};
+            return { value: { ...value, leave: options.leave.pathFor(target, connection) } as never };
         } finally {
             options.report('Connection call', { workspace: options.workspaceId, app: options.appId, connection: connection.name, endpoint: endpoint.name, status, ms: Date.now() - started });
         }

@@ -3,6 +3,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Connection, ConnectionStore, FoundHook, Hook, HookCheck } from '../stores/connections.js';
 import { CallLimits } from './httpEffect.js';
 import { evaluate, mapRecord, valueAt } from './mapping.js';
+import { stripeVerifier } from './stripeVerifier.js';
 import type { ChannelHooks } from '../channels/communication.js';
 
 /** The largest body a hook takes */
@@ -87,7 +88,7 @@ export interface HookInboxStore {
     recent(workspaceId: string, hookId: string, limit: number): Promise<Array<{ readonly id: string; readonly state: string; readonly reason?: string; readonly receivedAt: Date }>>;
 }
 
-/** Where a hook's records go: the records of a dataset of the workspace, written by key, through the workspace's tools */
+/** Where a hook's records go: the records of a dataset of the workspace, each merged into the record of its key, through the workspace's tools */
 export type DatasetWriter = (workspaceId: string, dataset: string, records: Readonly<Record<string, unknown>>) => Promise<void>;
 
 /** Raises an event on an app's server logic, loading it when it is not running (`AppWake`); absent until the server has one */
@@ -120,18 +121,22 @@ function keyOf(value: unknown, fallback: string): string {
 
 /**
  * The records a hook's request delivers into its dataset: the items at the hook's `records` path (or the body as one
- * item), each mapped by its `map`, keyed by its `key` expression or by the delivery
+ * item) that its `when` is true for, each mapped by its `map`, keyed by its `key` expression or by the delivery. A
+ * record is merged into the one of its key: a field mapped to null is left out, so it keeps what it was
  */
 export function deliveredRecords(hook: Hook, deliveryId: string, value: unknown): Record<string, unknown> {
     if (hook.deliver.kind !== 'dataset') return {};
     const deliver = hook.deliver;
     const at = valueAt(value, deliver.records);
-    const items = deliver.records === undefined ? [value] : Array.isArray(at) ? at : [];
+    const all = deliver.records === undefined ? [value] : Array.isArray(at) ? at : [];
+    const items = deliver.when === undefined ? all : all.filter((item) => evaluate(deliver.when as string, item) === true);
     if (items.length > MAX_HOOK_RECORDS) throw new Error(`A request delivers at most ${MAX_HOOK_RECORDS} records.`);
     const records: Record<string, unknown> = {};
     items.forEach((item, index) => {
         const fallback = items.length === 1 ? `d${deliveryId}` : `d${deliveryId}-${index}`;
-        records[keyOf(deliver.key === undefined ? undefined : evaluate(deliver.key, item), fallback)] = mapRecord(deliver.map, item);
+        const record = mapRecord(deliver.map, item);
+        records[keyOf(deliver.key === undefined ? undefined : evaluate(deliver.key, item), fallback)] =
+            record !== null && typeof record === 'object' && !Array.isArray(record) ? Object.fromEntries(Object.entries(record).filter(([, field]) => field !== null)) : record;
     });
     return records;
 }
@@ -179,7 +184,9 @@ function readBody(request: IncomingMessage, max: number): Promise<Buffer | undef
  */
 export function hookRoutes(context: HookContext) {
     const limits = context.limits ?? new CallLimits(HOOK_EVENTS_PER_MINUTE);
-    const adapters = context.adapters ?? new Map<string, HookVerifier>();
+    // The verifiers every edge has (`stripe`), then the ones the server registers
+    const builtIn = stripeVerifier(context.now);
+    const adapters = new Map<string, HookVerifier>([[builtIn.name, builtIn], ...(context.adapters ?? new Map<string, HookVerifier>())]);
     let running: Promise<void> | undefined;
     let again = false;
 

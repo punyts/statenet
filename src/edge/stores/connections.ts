@@ -67,6 +67,11 @@ export interface Endpoint {
     /** Each record of the answer mapped: field name to an expression over the item (`$.name`) */
     readonly map?: Readonly<Record<string, string>>;
     readonly pages?: Paging;
+    /**
+     * Where a page of the provider is in the answer (a dotted path, such as `url` of a hosted checkout): the effect's
+     * value gets `leave`, a path of the server that sends the person there, which the app navigates to
+     */
+    readonly leave?: string;
 }
 
 /** How a hook checks a request is from its sender: an HMAC of the body in a header, a shared token in a header, or a named adapter's own scheme */
@@ -80,6 +85,8 @@ export type HookDelivery =
     | {
           readonly kind: 'dataset';
           readonly dataset: string;
+          /** An expression over each item: only items it is true for are delivered (an event of the types the app keeps) */
+          readonly when?: string;
           /** Where the records are in the body, as a dotted path; the body is one record without one */
           readonly records?: string;
           /** Each record mapped: field name to an expression over the item (`$.name`); the item as it is without one */
@@ -156,9 +163,15 @@ export function isConnectionName(name: string): boolean {
     return NAME.test(name);
 }
 
+/**
+ * The page of the running app, `https://<host>/apps/<id>`, which a body or query value may start with
+ * (`{app.page}/screens/{screen}`): where a provider sends the person back. What follows it stays on that page
+ */
+export const APP_PAGE = 'app.page';
+
 /** The `{param}` names in a template; `{secret.<name>}` is not a param */
 export function templateNames(template: string): string[] {
-    return [...template.matchAll(/\{([^{}]*)\}/g)].map((match) => match[1] as string).filter((name) => !name.startsWith('secret.'));
+    return [...template.matchAll(/\{([^{}]*)\}/g)].map((match) => match[1] as string).filter((name) => !name.startsWith('secret.') && name !== APP_PAGE);
 }
 
 /** What making a connection takes */

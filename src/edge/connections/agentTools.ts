@@ -19,7 +19,7 @@ export function connectionTools(connections: ConnectionStore, workspaceId: strin
         {
             name: 'connection_templates',
             description:
-                "The connection templates of common APIs (GitHub, weather, geocoding, a person's own Gmail or calendar, Slack, mail sending, forms; email, texts and phone calls as channels, speech to text and text to speech), best match first: each one's endpoints with their params and whether they answer records, its hooks, and what the person enters after it is taken. Take one with connection_take, then call its endpoints with the http effect.",
+                "The connection templates of common APIs (GitHub, weather, geocoding, payments on the provider's own checkout page, a person's own Gmail or calendar, Slack, mail sending, forms; email, texts and phone calls as channels, speech to text and text to speech), best match first: each one's endpoints with their params and whether they answer records, its hooks, and what the person enters after it is taken. Take one with connection_take, then call its endpoints with the http effect.",
             inputSchema: {
                 type: 'object',
                 properties: { need: { type: 'string', description: 'What the app needs from an outside service, in plain words; leave it out for every template' } }
@@ -41,7 +41,7 @@ export function connectionTools(connections: ConnectionStore, workspaceId: strin
                             summary: template.summary,
                             signIn: template.auth.kind,
                             personal: template.person === true,
-                            endpoints: template.endpoints.map((endpoint) => ({ name: endpoint.name, method: endpoint.method, params: paramsOf(endpoint), answers: endpoint.records !== undefined || endpoint.pages !== undefined || endpoint.map !== undefined ? 'records' : 'a value', ...(endpoint.map !== undefined && { fields: Object.keys(endpoint.map) }) })),
+                            endpoints: template.endpoints.map((endpoint) => ({ name: endpoint.name, method: endpoint.method, params: paramsOf(endpoint), answers: endpoint.records !== undefined || endpoint.pages !== undefined || endpoint.map !== undefined ? 'records' : 'a value', ...(endpoint.map !== undefined && { fields: Object.keys(endpoint.map) }), ...(endpoint.leave !== undefined && { leave: 'its value has leave, a page path of the provider (a checkout): navigate there' }) })),
                             hooks: (template.hooks ?? []).map((hook) => ({ name: hook.name, delivers: hook.deliver.kind === 'dataset' ? `records of the dataset ${hook.deliver.dataset}` : hook.deliver.kind === 'channel' ? `messages into ${hook.deliver.messages}${hook.deliver.deliveries !== undefined ? `, delivery reports into ${hook.deliver.deliveries}` : ''}${hook.deliver.threads !== undefined ? `, calls into ${hook.deliver.threads}` : ''}` : `the event ${hook.deliver.event}` })),
                             thePersonEnters: template.secret
                         }))

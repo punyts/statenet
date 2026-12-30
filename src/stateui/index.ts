@@ -71,7 +71,6 @@ export * from './application/use-cases/WritePersonData.js';
 export * from './application/use-cases/WriteTheme.js';
 export * from './config/createStateUiAdapters.js';
 export * from './config/createUiBuilder.js';
-export * from './config/demoProcedures.js';
 export * from './config/partsSeed.js';
 export * from './config/seeds.js';
 export * from './config/stateUiServices.js';

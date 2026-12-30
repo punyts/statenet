@@ -50,6 +50,7 @@ import type { GuardOptions } from '../connections/guard.js';
 import { CallLimits, httpCatalog } from '../connections/httpEffect.js';
 import { connectionTools } from '../connections/agentTools.js';
 import { hookRoutes, type HookVerifier } from '../connections/hooks.js';
+import { LeavePages } from '../connections/leave.js';
 import { AppWake } from '../../stateui/infrastructure/sync/AppWake.js';
 import { JobRunner, MemoryJobStore } from '../../stateui/index.js';
 import { ASKS_PER_MINUTE, askCatalog } from '../model/askEffect.js';
@@ -586,6 +587,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const hostScript = loadHostScript();
     await backend.assertReady();
     const box = options.secretKey === undefined ? undefined : new SecretBox(options.secretKey);
+    // A provider's page an app sends a person to (a hosted checkout): `/leave/<sealed>`, sealed with the server's key
+    const leavePages = box === undefined ? undefined : new LeavePages(box);
     // The product's settings: the system seed's until the seed owners are installed below, then the dataset's
     const settings = new Settings(seedSettings(options.systemSeed), Date.now, (error) => options.report.info('Reading the settings failed', { error: error instanceof Error ? error.message : String(error) }));
     const budgetOptions = options.agent?.budgets ?? DEFAULT_BUDGETS;
@@ -909,7 +912,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     agentAnswers: false,
                     // The host's functions: the http effect, bound to its workspace here and to each running app when it loads
                     functions: [
-                        httpCatalog({ connections, workspaceId, limits: callLimits, report: (message, fields) => options.report.info(message, fields), guard: connectionGuard, allowed: () => connectionsAllowed(workspaceId) }),
+                        httpCatalog({ connections, workspaceId, limits: callLimits, report: (message, fields) => options.report.info(message, fields), guard: connectionGuard, allowed: () => connectionsAllowed(workspaceId), pageOf: personUrl, ...(leavePages !== undefined && { leave: leavePages }) }),
                         // A model call, paid from the agent budget of the workspace's owner: a person's own credit, an org's monthly budget
                         ...(options.model === undefined
                             ? []
@@ -1368,7 +1371,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             try {
                 const tools = toolsOf(await workspaces.get(workspaceId));
                 const entries = Object.entries(records);
-                for (let at = 0; at < entries.length; at += 50) await run(tools, 'ui_data_write', { dataset, operations: entries.slice(at, at + 50).map(([key, value]) => ({ op: 'set', path: key, value })) });
+                for (let at = 0; at < entries.length; at += 50) await run(tools, 'ui_data_write', { dataset, operations: entries.slice(at, at + 50).map(([key, value]) => ({ op: 'merge', path: key, value })) });
             } finally {
                 release();
             }
@@ -2080,6 +2083,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
 
         if (await handleAssets(request, response, method, path, url.searchParams)) return true;
         if (await handleHooks(request, response, method, path)) return true;
+        if (leavePages !== undefined && (await leavePages.route(request, response, method, path))) return true;
         if (handleAudio?.(response, method, path) === true) return true;
         if (method === 'GET' && path === '/assets/logo.svg') {
             response.writeHead(200, { ...COMMON_HEADERS, 'Content-Type': 'image/svg+xml', 'Cache-Control': 'public, max-age=86400' });

@@ -5,7 +5,7 @@
     "createdAt": "2026-11-06T00:00:00.000Z"
   },
   "title": "Payments",
-  "summary": "Payments: payment, paymentApplication, paymentMethod, payout, paymentSummary",
+  "summary": "Payments: payment, onlinePayment, paymentApplication, paymentMethod, payout, paymentSummary",
   "sources": [
     "Silverston payment (ideas)"
   ],
@@ -29,10 +29,12 @@
   "parts": {
     "references": [
       "business.payment.paymentMethodType",
-      "business.payment.paymentStatus"
+      "business.payment.paymentStatus",
+      "business.payment.onlinePaymentState"
     ],
     "models": [
       "business.payment.payment",
+      "business.payment.onlinePayment",
       "business.payment.paymentApplication",
       "business.payment.paymentMethod",
       "business.payment.payout",
@@ -40,6 +42,7 @@
     ],
     "data": [
       "business.payment.samplePayments",
+      "business.payment.sampleOnlinePayments",
       "business.payment.samplePayouts"
     ],
     "logic": [
@@ -59,7 +62,7 @@
     "licence": "free"
   },
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:d925ca9e9bc833096e18dbc4c2e08570d7edacd12fc52728bab0fc49e7cabb65"
+    "version": "2.1.0",
+    "hash": "sha256:3fc07a1306281c9772b09e97c9137554782d602c02c61364097ec121b85d7ca4"
   }
 }

@@ -814,7 +814,7 @@
                 "component": "alert",
                 "tone": "danger",
                 "variant": "soft",
-                "_title": "The payment did not go through",
+                "_title": "The order was not placed",
                 "<-_text": "$.data.checkout.error",
                 "<-open": "$.data.checkout.failed"
               },
@@ -901,15 +901,10 @@
                         }
                       },
                       "payment": {
-                        "component": "divider",
-                        "_label": "Payment"
-                      },
-                      "cardName": {
-                        "component": "textField",
-                        "_label": "Name on card",
-                        "required": true,
-                        "<-value": "$.data.checkout.cardName",
-                        "_help": "This demo checkout asks for no card number: the payment goes to a mock that charges nothing."
+                        "component": "text",
+                        "element": "p",
+                        "textRole": "caption",
+                        "_text": "You pay when it arrives: this demo store takes no payment online."
                       }
                     }
                   },
@@ -1040,18 +1035,10 @@
                         "field": "orderNumber"
                       },
                       "orderTotal": {
-                        "_term": "Paid",
+                        "_term": "To pay on delivery",
                         "field": "orderTotal",
                         "format": "currency",
                         "currency": "USD"
-                      },
-                      "paymentRef": {
-                        "_term": "Payment reference",
-                        "field": "paymentRef"
-                      },
-                      "paymentMode": {
-                        "_term": "Paid through",
-                        "field": "paymentMode"
                       }
                     }
                   },
@@ -1619,7 +1606,7 @@
               "path": "$.raised.screens.checkout.children.content.children.form.submitted",
               "if": "$.data.totals.items > 0"
             },
-            "to": "paying",
+            "to": "saving",
             "do": [
               {
                 "command": "set",
@@ -1637,36 +1624,6 @@
                 "value": "{{ join(['TT', join([slice(now(), 2, 4), slice(now(), 5, 7), slice(now(), 8, 10)], ''), join([slice(now(), 11, 13), slice(now(), 14, 16), slice(now(), 17, 19)], '')], '-') }}"
               },
               {
-                "command": "call",
-                "target": "payment.charge",
-                "as": "pay",
-                "value": {
-                  "amount": "{{ $.data.totals.total }}",
-                  "currency": "USD",
-                  "orderNumber": "{{ join(['TT', join([slice(now(), 2, 4), slice(now(), 5, 7), slice(now(), 8, 10)], ''), join([slice(now(), 11, 13), slice(now(), 14, 16), slice(now(), 17, 19)], '')], '-') }}"
-                }
-              }
-            ]
-          },
-          {
-            "from": "paying",
-            "when": {
-              "result": "pay",
-              "is": "accepted"
-            },
-            "to": "saving",
-            "do": [
-              {
-                "command": "set",
-                "target": "$.data.checkout.paymentRef",
-                "value": "{{ $result.value.ref }}"
-              },
-              {
-                "command": "set",
-                "target": "$.data.checkout.paymentMode",
-                "value": "{{ $result.value.mode }}"
-              },
-              {
                 "command": "set",
                 "target": "$.data.checkout.orderTotal",
                 "value": "{{ $.data.totals.total }}"
@@ -1680,7 +1637,7 @@
                   "number": "{{ $.data.checkout.orderNumber }}",
                   "placedAt": "{{ now() }}",
                   "placedOn": "{{ today() }}",
-                  "status": "paid",
+                  "status": "placed",
                   "name": "{{ $.data.checkout.name }}",
                   "email": "{{ $.data.checkout.email }}",
                   "address": "{{ $.data.checkout.address }}",
@@ -1693,59 +1650,8 @@
                   "subtotal": "{{ $.data.totals.subtotal }}",
                   "shipping": "{{ $.data.totals.shipping }}",
                   "tax": "{{ $.data.totals.tax }}",
-                  "total": "{{ $.data.totals.total }}",
-                  "paymentRef": "{{ $result.value.ref }}",
-                  "paymentMode": "{{ $result.value.mode }}"
+                  "total": "{{ $.data.totals.total }}"
                 }
-              }
-            ]
-          },
-          {
-            "from": "paying",
-            "when": {
-              "result": "pay",
-              "is": "rejected"
-            },
-            "to": "idle",
-            "do": [
-              {
-                "command": "set",
-                "target": "$.data.checkout.error",
-                "value": "{{ $result.reason }}"
-              },
-              {
-                "command": "set",
-                "target": "$.data.checkout.failed",
-                "value": true
-              },
-              {
-                "command": "set",
-                "target": "$.data.checkout.busy",
-                "value": false
-              }
-            ]
-          },
-          {
-            "from": "paying",
-            "when": {
-              "after": 20000
-            },
-            "to": "idle",
-            "do": [
-              {
-                "command": "set",
-                "target": "$.data.checkout.error",
-                "value": "The payment did not answer in time. Nothing was charged; please try again."
-              },
-              {
-                "command": "set",
-                "target": "$.data.checkout.failed",
-                "value": true
-              },
-              {
-                "command": "set",
-                "target": "$.data.checkout.busy",
-                "value": false
               }
             ]
           },
@@ -1766,11 +1672,6 @@
                 "command": "set",
                 "target": "$.data.checkout.busy",
                 "value": false
-              },
-              {
-                "command": "set",
-                "target": "$.data.checkout.cardName",
-                "value": ""
               },
               {
                 "command": "copy",
@@ -1829,7 +1730,7 @@
               {
                 "command": "set",
                 "target": "$.data.checkout.error",
-                "value": "Your payment went through but the order could not be saved. Write to us and we will put it right."
+                "value": "The order could not be saved. Nothing was taken; please try again."
               },
               {
                 "command": "set",

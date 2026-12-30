@@ -1,0 +1,61 @@
+{
+  "@part": {
+    "id": "a07453e3-9a2f-5a65-be41-619735048120",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A payment taken on the provider 19s own checkout page: amount, what it is for, and its state as the provider tells it",
+  "purposes": [
+    "take a payment online",
+    "checkout with a card",
+    "was it paid",
+    "pay for a booking or an order"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "label": "Title",
+      "description": "What the person sees they pay for on the provider 19s page"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Amount"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "state": {
+      "type": "code",
+      "default": "pending",
+      "label": "State",
+      "reference": "business.payment.onlinePaymentState"
+    },
+    "for": {
+      "type": "string",
+      "label": "For",
+      "description": "The record it pays for, as <dataset>.<key>"
+    },
+    "providerId": {
+      "type": "string",
+      "label": "Provider id",
+      "description": "The provider 19s own id of the payment, such as a checkout session"
+    },
+    "paidAt": {
+      "type": "dateTime",
+      "label": "Paid at"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0e9a89e89b055242e57b90e0b8a22257a54e94b750faf6b9f465f8e68b1afcab"
+  }
+}

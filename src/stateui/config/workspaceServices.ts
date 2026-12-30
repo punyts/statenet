@@ -42,7 +42,6 @@ import { ByteCollection } from '../infrastructure/statenet/ByteCollection.js';
 import type { ByteStates } from '../infrastructure/statenet/ByteCollection.js';
 import { jsonStatesUnder } from '../infrastructure/storage/jsonStatesUnder.js';
 import { KeyedLock } from '../infrastructure/storage/KeyedLock.js';
-import { DEMO_PROCEDURES } from './demoProcedures.js';
 import { instanceOfAddress, isPeersAddress, OWNER_IDS, peersStateAddress } from '../domain/StateAddress.js';
 import { PeerMeetings, SyncPeerMeeting } from '../infrastructure/sync/PeerMeeting.js';
 import type { OwnerNames } from '../domain/StateAddress.js';
@@ -219,7 +218,7 @@ export interface WorkspaceServicesOptions {
     readonly libraryGrants?: () => Promise<readonly PublicOwner[]>;
     /** The packs the owner bought or leases (docs/design/packs.md); without it only free packs are taken */
     readonly packLicences?: PackLicences;
-    /** The server procedures Full-mode logic `call`s by name, beside the demo seed's (`DEMO_PROCEDURES`); other names wait for the agent */
+    /** The server procedures Full-mode logic `call`s by name, other names wait for the agent */
     readonly procedures?: Readonly<Record<string, AppProcedure>>;
     /** The id of the local owner, whose own instances are stored under it; default `LOCAL_OWNER_ID` */
     readonly ownerId?: string;
@@ -478,8 +477,7 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
         {
             library: options.library,
             report: options.report,
-            // the demo seed's procedures under the host's own, which win on a name both have
-            procedures: { ...DEMO_PROCEDURES, ...options.procedures },
+            procedures: { ...options.procedures },
             functions: options.functions,
             ...(options.agentAnswers !== undefined && { agentAnswers: options.agentAnswers }),
             ...(options.logicLimits !== undefined && { limits: options.logicLimits }),

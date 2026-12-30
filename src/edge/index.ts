@@ -41,6 +41,8 @@ export * from './connections/agentTools.js';
 export * from './connections/hooks.js';
 export * from './connections/mapping.js';
 export * from './connections/templates.js';
+export * from './connections/stripeVerifier.js';
+export * from './connections/leave.js';
 export * from './model/EdgeModel.js';
 export * from './model/askEffect.js';
 export * from './channels/EdgeChannel.js';

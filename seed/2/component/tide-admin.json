@@ -400,8 +400,8 @@
                         "component": "selectField",
                         "_label": "Status",
                         "options": {
-                          "paid": {
-                            "_label": "Paid, to ship"
+                          "placed": {
+                            "_label": "Placed, to ship"
                           },
                           "packed": {
                             "_label": "Packed"
@@ -469,10 +469,6 @@
                             "field": "total",
                             "format": "currency",
                             "currency": "USD"
-                          },
-                          "paymentRef": {
-                            "_term": "Payment",
-                            "field": "paymentRef"
                           }
                         }
                       },
@@ -741,7 +737,7 @@
           {
             "command": "set",
             "target": "$.data.desk.open",
-            "value": "{{ count($.data.orders, 'status', 'paid') }}"
+            "value": "{{ count($.data.orders, 'status', 'placed') }}"
           },
           {
             "command": "query",
