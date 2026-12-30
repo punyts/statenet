@@ -1,5 +1,5 @@
 import { createPublicKey, verify } from 'node:crypto';
-import { generateVapidKeys, pushEndpointProblem, vapidAuthorization, vapidSigningKey } from './webPush.js';
+import { generateVapidKeys, isPushService, pushEndpointProblem, vapidAuthorization, vapidSigningKey } from './webPush.js';
 
 describe('VAPID', () => {
     it('should sign a JWT for the endpoint\'s origin that the public key verifies', () => {
@@ -45,5 +45,20 @@ describe('pushEndpointProblem', () => {
         // Assert
         expect(problems[0]).toBeUndefined();
         expect(problems.slice(1).every((problem) => typeof problem === 'string')).toBe(true);
+    });
+});
+
+describe('isPushService', () => {
+    it('should take only the browsers\' push services, and refuse other hosts, look-alikes, ports and http', () => {
+        // Arrange
+        const taken = ['https://fcm.googleapis.com/fcm/send/abc', 'https://updates.push.services.mozilla.com/wpush/v2/abc', 'https://wns2-par02p.notify.windows.com/w/?token=abc', 'https://web.push.apple.com/abc'];
+        const refused = ['https://victim.example.com/hook', 'https://fcm.googleapis.com.evil.test/x', 'https://evilpush.services.mozilla.com/x', 'https://fcm.googleapis.com:8443/x', 'http://fcm.googleapis.com/x', 'https://user@fcm.googleapis.com/x', 'not a url'];
+
+        // Act
+        const answers = [...taken, ...refused].map((endpoint) => isPushService(endpoint));
+
+        // Assert
+        expect(answers).toEqual([...taken.map(() => true), ...refused.map(() => false)]);
+        expect(pushEndpointProblem('https://victim.example.com/hook')).toBe('The endpoint is not a known push service.');
     });
 });

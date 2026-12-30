@@ -135,6 +135,33 @@ describe('EdgeNotices', () => {
         expect(await notices.unread('bob')).toBe(0);
     });
 
+    it('should hide notices and badges of a workspace the person left, refuse to open them and never mail them', async () => {
+        // Arrange
+        const left = new Set<string>();
+        const { notices, mailer, store } = setUp({ isMember: async (workspaceId, userId) => userId !== 'gone' && !left.has(`${workspaceId}/${userId}`) });
+        await notices.setPreferences('bob', { emailNotices: true, pushNotices: false, dailyDigest: true });
+        await notices.send(instance, { to: ['pBob'], title: 'Old org' });
+        await notices.send({ ...instance, workspaceId: 'org-2' }, { to: ['pBob'], title: 'Still here' });
+        notices.badge({ ...instance, person: 'bob' }, { count: 4 });
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        const oldNotice = (await store.list('bob', 10)).find((notice) => notice.title === 'Old org');
+
+        // Act
+        left.add('org-1/bob');
+        const listed = await notices.list('bob');
+        const unread = await notices.unread('bob');
+        const badges = await notices.badges('bob');
+        const opened = await notices.open('bob', oldNotice?.id ?? '');
+        await notices.digest({ instance: digestInstance('bob') });
+
+        // Assert
+        expect(listed.map((notice) => notice.title)).toEqual(['Still here']);
+        expect(unread).toBe(1);
+        expect(badges).toEqual([]);
+        expect(opened).toBeUndefined();
+        expect(mailer.noticeSent.flatMap((mail) => mail.notices.map((item) => item.title))).toEqual(['Still here']);
+    });
+
     it('should drop notices over the per-minute limit of an app', async () => {
         // Arrange
         const { notices } = setUp({ now: () => 1_000_000 });

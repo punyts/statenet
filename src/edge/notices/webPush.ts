@@ -57,6 +57,7 @@ export type PushSender = (subscription: PushSubscriptionRecord) => Promise<PushO
 /** Whether an endpoint is one a push may go to: https on the public internet */
 export function pushEndpointProblem(endpoint: string, options: GuardOptions = {}): string | undefined {
     if (endpoint.length > 1000) return 'The endpoint is too long.';
+    if (!isPushService(endpoint)) return 'The endpoint is not a known push service.';
     try {
         checkUrl(endpoint, options);
         return undefined;
@@ -65,10 +66,32 @@ export function pushEndpointProblem(endpoint: string, options: GuardOptions = {}
     }
 }
 
+/**
+ * The browsers' push services: exact hosts, and the domains whose subdomains are theirs. Only these take pushes, so a
+ * subscription cannot turn the server's pushes on another address
+ */
+export const PUSH_SERVICE_HOSTS: readonly string[] = ['fcm.googleapis.com', 'web.push.apple.com'];
+export const PUSH_SERVICE_DOMAINS: readonly string[] = ['push.services.mozilla.com', 'notify.windows.com'];
+
+/** Whether an endpoint is https on a known push service, without a port or credentials */
+export function isPushService(endpoint: string): boolean {
+    let url: URL;
+    try {
+        url = new URL(endpoint);
+    } catch {
+        return false;
+    }
+    if (url.protocol !== 'https:' || url.port !== '' || url.username !== '' || url.password !== '') return false;
+    const host = url.hostname.toLowerCase();
+    return PUSH_SERVICE_HOSTS.includes(host) || PUSH_SERVICE_DOMAINS.some((domain) => host.endsWith(`.${domain}`));
+}
+
 /** Sends pushes with the server's VAPID keys through the guarded call (no private addresses, a timeout) */
 export function webPushSender(keys: VapidKeys, options: GuardOptions = {}): PushSender {
     const key = vapidSigningKey(keys);
     return async (subscription) => {
+        // a subscription kept before the list of push services changed is dropped rather than called
+        if (!isPushService(subscription.endpoint)) return 'gone';
         try {
             const answer = await guardedCall(
                 subscription.endpoint,

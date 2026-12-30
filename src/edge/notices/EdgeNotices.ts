@@ -6,7 +6,7 @@ import type { ClaimedJob, JobInstance, JobStore } from '../../stateui/applicatio
 import type { Mailer, NoticeMailItem } from '../mail/Mailer.js';
 import type { Language } from '../person/settings.js';
 import type { PartyStore } from '../stores/parties.js';
-import type { NoticePreferences, NoticeStore, PushSubscriptionRecord, StoredNotice } from './NoticeStore.js';
+import { type AppBadge, MAX_NOTICES_PER_PERSON, type NoticePreferences, type NoticeStore, type PushSubscriptionRecord, type StoredNotice } from './NoticeStore.js';
 import type { PushSender } from './webPush.js';
 
 /** The app id of the digest jobs in the job store: no app has it, so the job runner hands them to `EdgeNotices.digest` */
@@ -165,9 +165,30 @@ export class EdgeNotices implements AppNotices {
         await this.options.store.setBadge(userId.toLowerCase(), instance.workspaceId, instance.appId, badge.count);
     }
 
+    /** Whether the person is still a member of a workspace, asked once per workspace */
+    private memberOf(userId: string): (workspaceId: string) => Promise<boolean> {
+        const known = new Map<string, Promise<boolean>>();
+        return (workspaceId) => {
+            let answer = known.get(workspaceId);
+            if (answer === undefined) {
+                answer = this.options.isMember(workspaceId, userId);
+                known.set(workspaceId, answer);
+            }
+            return answer;
+        };
+    }
+
+    /** The person's notices from workspaces they are still a member of, newest first: a notice of an org they left is not theirs to see */
+    private async kept(userId: string): Promise<StoredNotice[]> {
+        const member = this.memberOf(userId);
+        const kept: StoredNotice[] = [];
+        for (const notice of await this.options.store.list(userId, MAX_NOTICES_PER_PERSON)) if (await member(notice.workspaceId)) kept.push(notice);
+        return kept;
+    }
+
     /** A person's newest notices, as Your apps shows them */
     async list(userId: string, limit = 50): Promise<NoticeView[]> {
-        const notices = await this.options.store.list(userId, limit);
+        const notices = (await this.kept(userId)).slice(0, limit);
         const names = new Map<string, string>();
         const views: NoticeView[] = [];
         for (const notice of notices) {
@@ -183,12 +204,16 @@ export class EdgeNotices implements AppNotices {
         return (await this.list(userId, 20)).find((notice) => !notice.read);
     }
 
-    unread(userId: string): Promise<number> {
-        return this.options.store.unread(userId);
+    async unread(userId: string): Promise<number> {
+        return (await this.kept(userId)).filter((notice) => !notice.read).length;
     }
 
-    badges(userId: string): ReturnType<NoticeStore['badges']> {
-        return this.options.store.badges(userId);
+    /** The person's badges from apps of workspaces they are still a member of */
+    async badges(userId: string): ReturnType<NoticeStore['badges']> {
+        const member = this.memberOf(userId);
+        const badges: AppBadge[] = [];
+        for (const badge of await this.options.store.badges(userId)) if (await member(badge.workspaceId)) badges.push(badge);
+        return badges;
     }
 
     markRead(userId: string, ids?: readonly string[]): Promise<number> {
@@ -201,9 +226,9 @@ export class EdgeNotices implements AppNotices {
      */
     async open(userId: string, id: string): Promise<string | undefined> {
         const notice = await this.options.store.get(userId, id);
-        if (notice === undefined) return undefined;
+        if (notice === undefined || !(await this.options.isMember(notice.workspaceId, userId))) return undefined;
         await this.options.store.markRead(userId, [id]);
-        if (notice.state !== undefined && this.options.open !== undefined && (await this.options.isMember(notice.workspaceId, userId))) {
+        if (notice.state !== undefined && this.options.open !== undefined) {
             await this.options.open({ workspaceId: notice.workspaceId, appId: notice.appId, person: userId.toLowerCase() }, notice.state).catch((error: unknown) =>
                 this.options.report.info('A notice\'s state was not written', { app: notice.appId, reason: reasonOf(error) })
             );
@@ -243,7 +268,16 @@ export class EdgeNotices implements AppNotices {
         const userId = job.instance.person;
         const preferences = await this.options.store.preferences(userId);
         if (!preferences.emailNotices || !preferences.dailyDigest || this.options.mailer?.notice === undefined) return 'skipped';
-        const notices = await this.options.store.unmailed(userId);
+        const member = this.memberOf(userId);
+        const unmailed = await this.options.store.unmailed(userId);
+        const notices: StoredNotice[] = [];
+        const gone: string[] = [];
+        for (const notice of unmailed) {
+            if (await member(notice.workspaceId)) notices.push(notice);
+            else gone.push(notice.id);
+        }
+        // notices of a workspace the person left are never mailed
+        if (gone.length > 0) await this.options.store.markMailed(userId, gone);
         if (notices.length === 0) return 'skipped';
         const person = await this.options.person(userId);
         if (person?.email === undefined || person.email === '') return 'skipped';

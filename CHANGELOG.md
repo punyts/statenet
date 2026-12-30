@@ -9,7 +9,9 @@
   `Mailer.notice` (one template, `noticeMessage`, SES and memory mailers), or a daily digest kept as a job
   (`DIGEST_APP`, handled by `JobRunner`'s new `system` handlers), and Web Push to each subscribed browser
   (`webPushSender`: payload-less, VAPID ES256 from `EdgeOptions.vapid`; the service worker at `/notices-worker.js`
-  fetches `/notices/latest`; a subscription the push service drops is removed). Routes (`noticeRoutes`):
+  fetches `/notices/latest`; a subscription the push service drops is removed; only endpoints of the browsers' push
+  services are taken, `isPushService`). A person lists, counts, opens and is mailed only notices and badges of
+  workspaces they are still a member of. Routes (`noticeRoutes`):
   `GET /notices`, `GET /notices/latest`, `GET|POST /notices/<id>` (marks read, writes the notice's `$.app` state
   into the person's instance through the new `AppWake.open`, goes to `/apps/<id>/screens/<screen>`),
   `POST /notices/read`, `POST /notices/preferences`, `POST /notices/push`. Your apps' data gains each card's
