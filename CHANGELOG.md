@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **The agent's guide names `$.runtime.view`.** The `spacing` topic says that what acts differently by width is browser
+  logic reading `$.runtime.view.below.<sm | md | lg | xl>`, beside `hideBelow` and `showBelow`.
 - **Stamps hold for every write of a dataset.** Fix: the authority stamps a write of the whole namespace (`$`, the part
   store's), of `$.data` and of the records map, and a merge as the map it leaves, adjusting it to that whole value, so a
   merge from a session no longer deletes the other records. The part store gives the records it adds their time
