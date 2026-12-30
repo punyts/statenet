@@ -255,7 +255,9 @@ export function dataRoutes(context: DataRouteContext) {
                 const requestDays = Number(form.get('days') ?? '');
                 if ((rights !== 'write' && rights !== 'request' && rights !== 'read' && rights !== 'add') || !Number.isInteger(requestDays) || requestDays < 1 || requestDays > 30) throw refused('data.badSetting');
                 // the change log (G8): whether the dataset keeps one, and how long the workspace keeps its entries
-                const audit = form.get('audit');
+                // an empty audit or retention is one the page does not offer: it is left as it is
+                const sentAudit = form.get('audit');
+                const audit = sentAudit === '' ? null : sentAudit;
                 const retention = form.get('retention');
                 const days = retention === null || retention === '' ? undefined : Number(retention);
                 if ((audit !== null && audit !== 'true' && audit !== 'false') || (days !== undefined && !isRetentionDays(days))) throw refused('data.badSetting');
