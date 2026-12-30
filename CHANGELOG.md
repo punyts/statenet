@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **The agent's guide describes tables built up front.** The `tables` topic, `ui_logic_write` and `ui_logic_trace`
+  describe cells worked out when a table is built, `generate`, `match`, `examples`, lookup inputs, `at`,
+  `interpolate`, date and time breaks, `lookup('name', { input: value })` and the trace's `cell` and winning row; the
+  logic outline shows a lookup input's table, a generated table and its match. Test:
+  `src/stateui/application/outline/formatLogic.test.ts`.
 - **Fix: a dataset's change log names the person, records its own start and stop, and only managers turn it.** An
   agent's write is logged as the person's it acts for (`withSubjects`), as the stamps name it; turning the log on or
   off is an entry (`started`, `stopped`, empty key, `toggledBy`); the agent's `ui_data_write` `audit` is refused unless

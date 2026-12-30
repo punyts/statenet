@@ -74,6 +74,12 @@ describe('formatLogic', () => {
                     inputs: { country: { path: '$.data.order.country', values: { keys: '$.data.countries' } } },
                     outputs: { fee: '$.data.order.fee' },
                     rows: { from: '$.data.rates' }
+                },
+                price: {
+                    inputs: { zone: { lookup: { table: 'zones', output: 'zone' }, values: ['near', 'far'] }, weight: { path: '$.data.order.weight', breaks: [10] } },
+                    outputs: { price: '$.data.order.price' },
+                    generate: { price: '{{ $weight * 2 }}' },
+                    match: 'unique'
                 }
             }
         } as unknown as JsonValue;
@@ -90,7 +96,8 @@ describe('formatLogic', () => {
             '  table shipping inputs country (NL, *), total (breaks 50), note → fee $.data.order.shipping',
             '    country NL, total >=50 → fee 0',
             '    otherwise → fee {{ $total / 10 }}',
-            '  table rate inputs country (keys of $.data.countries) rows from $.data.rates → fee $.data.order.fee'
+            '  table rate inputs country (keys of $.data.countries) rows from $.data.rates → fee $.data.order.fee',
+            '  table price inputs zone from zones.zone (near, far), weight (breaks 10) generated match unique → price $.data.order.price'
         ]);
     });
 

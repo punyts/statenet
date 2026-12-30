@@ -41,9 +41,11 @@ function commands(list: JsonValue | undefined): string {
     return `: ${names.join(', ')}`;
 }
 
-/** How an input's values show: ` (NL, BE, *)`, ` (breaks 50, 100)`, ` (keys of $.data.countries)`, or nothing for a plain input */
+/** How an input's values show: ` (NL, BE, *)`, ` (breaks 50, 100)`, ` (keys of $.data.countries)`, or nothing for a plain input; a lookup input first names the table output it reads: ` from zones.zone (near, far)` */
 function inputValues(raw: JsonValue | undefined): string {
     if (!isJsonObject(raw)) return '';
+    const lookup = raw['lookup'];
+    if (isJsonObject(lookup) && typeof lookup['table'] === 'string' && typeof lookup['output'] === 'string') return ` from ${lookup['table']}.${lookup['output']}${inputValues({ ...raw, lookup: null })}`;
     const values = raw['values'];
     if (Array.isArray(values)) return ` (${shorten(values.map((value) => (typeof value === 'string' ? value : JSON.stringify(value))).join(', '))})`;
     if (isJsonObject(values) && typeof values['keys'] === 'string') return ` (keys of ${values['keys']})`;
@@ -94,7 +96,9 @@ export function formatLogic(logic: JsonValue | undefined, stateAt: (path: string
         const outputs = isJsonObject(table['outputs']) ? Object.entries(table['outputs']) : [];
         const shownInputs = Object.entries(inputs).map(([input, raw]) => `${input}${inputValues(raw)}`);
         const rows = table['rows'];
-        const source = isJsonObject(rows) && typeof rows['from'] === 'string' ? ` rows from ${rows['from']}` : '';
+        const match = table['match'];
+        const policy = typeof match === 'string' && match !== 'first' ? ` match ${match}` : isJsonObject(match) && typeof match['collect'] === 'string' ? ` collect ${match['collect']}` : '';
+        const source = (isJsonObject(rows) && typeof rows['from'] === 'string' ? ` rows from ${rows['from']}` : table['generate'] !== undefined ? ' generated' : '') + policy;
         lines.push(`  table ${name} inputs ${shownInputs.join(', ')}${source} → ${outputs.map(([output, path]) => `${output} ${show(path)}`).join(', ')}`);
         for (const row of Array.isArray(rows) ? (rows as readonly JsonValue[]) : []) {
             if (!isJsonObject(row)) continue;
