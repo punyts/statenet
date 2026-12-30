@@ -5,7 +5,7 @@ import { readAll } from '@punyts/state-sync/authority';
 import type { ByteRange, ByteTier } from '@punyts/state-sync/authority';
 import { detectMedia, isMediaRecord, isRasterImage, isRecordValue, MAX_MEDIA_BYTES, MediaError, mediaPartsOf, segmentKey } from '@punyts/stateui-app/core';
 import type { MediaParts, MediaRecord, RasterImage } from '@punyts/stateui-app/core';
-import { detectBodyType, importedJsonProblem, importOffice, importText, isImportedOfficeType, isImportedTextType, MAX_IMPORTED_TEXT_BYTES, normaliseStreamName } from '../../../index.js';
+import { detectBodyType, importedJsonProblem, importOfficeApart, importText, isImportedOfficeType, isImportedTextType, MAX_IMPORTED_TEXT_BYTES, normaliseStreamName } from '../../../index.js';
 import type { UseCaseReport } from '../../application/ports/UseCaseReport.js';
 import { testPersonOf } from '../../domain/InstanceKey.js';
 import type { JsonValue } from '../../domain/JsonValue.js';
@@ -228,12 +228,10 @@ export class MediaEdge {
             // a Word or workbook file keeps its bytes and also comes in as the document's or sheet's state
             const type = record['type'];
             if (typeof type === 'string' && isImportedOfficeType(type)) {
-                try {
-                    const imported = importOffice(type, view);
-                    if (importedJsonProblem(imported) === undefined) record = { ...record, content: imported };
-                } catch {
-                    this.report.info('Upload not imported', { app: place.app.name, type });
-                }
+                // read in a worker with its own heap and a timeout: a package can be made to unpack huge
+                const imported = await importOfficeApart(type, view);
+                if (imported !== undefined && importedJsonProblem(imported) === undefined) record = { ...record, content: imported };
+                else this.report.info('Upload not imported', { app: place.app.name, type });
             }
         }
         const written = await this.write(place, record);

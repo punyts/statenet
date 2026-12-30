@@ -1,6 +1,34 @@
 import { writeSpreadsheet, writeWordprocessing } from '@punyts/stateui-folio';
 import { importedJsonProblem } from './textImport.js';
-import { importOffice, isImportedOfficeType, SPREADSHEET_TYPE, WORDPROCESSING_TYPE } from './officeImport.js';
+import { deflateRawSync } from 'node:zlib';
+import { importOffice, importOfficeApart, isImportedOfficeType, SPREADSHEET_TYPE, WORDPROCESSING_TYPE } from './officeImport.js';
+
+/** A ZIP archive of one deflated entry */
+function oneEntryZip(path: string, data: Buffer): Uint8Array {
+    const name = Buffer.from(path, 'utf8');
+    const packed = deflateRawSync(data, { level: 9 });
+    const local = Buffer.alloc(30 + name.length);
+    local.writeUInt32LE(0x04034b50, 0);
+    local.writeUInt16LE(8, 8);
+    local.writeUInt32LE(packed.length, 18);
+    local.writeUInt32LE(data.length, 22);
+    local.writeUInt16LE(name.length, 26);
+    name.copy(local, 30);
+    const central = Buffer.alloc(46 + name.length);
+    central.writeUInt32LE(0x02014b50, 0);
+    central.writeUInt16LE(8, 10);
+    central.writeUInt32LE(packed.length, 20);
+    central.writeUInt32LE(data.length, 24);
+    central.writeUInt16LE(name.length, 28);
+    name.copy(central, 46);
+    const end = Buffer.alloc(22);
+    end.writeUInt32LE(0x06054b50, 0);
+    end.writeUInt16LE(1, 8);
+    end.writeUInt16LE(1, 10);
+    end.writeUInt32LE(central.length, 12);
+    end.writeUInt32LE(local.length + packed.length, 16);
+    return new Uint8Array(Buffer.concat([local, packed, central, end]));
+}
 
 describe('importOffice', () => {
     it('should import a Word file as the document component\'s content', () => {
@@ -56,4 +84,29 @@ describe('importOffice', () => {
         // Assert
         expect(read).toThrow();
     });
+});
+
+describe('importOfficeApart', () => {
+    it('should read a workbook in a worker', async () => {
+        // Arrange
+        const bytes = writeSpreadsheet({ sheets: [{ name: 'Costs', cells: [{ column: 0, row: 0, value: 'Item' }] }] });
+
+        // Act
+        const content = (await importOfficeApart(SPREADSHEET_TYPE, bytes)) as Record<string, any>;
+
+        // Assert
+        expect(content['sheets']['s1']['cells']['A1']).toEqual({ input: 'Item' });
+    }, 30_000);
+
+    it('should answer nothing for a package made to unpack huge', async () => {
+        // Arrange
+        const bytes = oneEntryZip('xl/workbook.xml', Buffer.alloc(200 * 1024 * 1024, 0x20));
+
+        // Act
+        const content = await importOfficeApart(SPREADSHEET_TYPE, bytes);
+
+        // Assert
+        expect(content).toBeUndefined();
+        expect(bytes.byteLength).toBeLessThan(1024 * 1024);
+    }, 30_000);
 });

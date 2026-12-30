@@ -110,7 +110,7 @@ log, history and sync, and the owner's byte tier (state-sync's `ByteTier`) keeps
   `.csv`, `.json`, at most 1 MiB) is imported as state by `importText` (CSV as `{ columns, records: { r1… } }`,
   Markdown and text as `{ paragraphs }`, JSON as it is); imported JSON may not hold an `@bytes` key
   (`importedJsonProblem`). A Word file or workbook (`.docx`, `.xlsx`) is held as a stream record and also gets
-  `content` from `importOffice` (`src/media/officeImport.ts`, stateui-folio's readers): the `document` component's
+  `content` from `importOffice`, read in a worker thread with its own heap limit and a timeout (`importOfficeApart`) (`src/media/officeImport.ts`, stateui-folio's readers): the `document` component's
   `{ _title, paper, orientation, margins, children }` or the `sheet`'s `{ sheets, activeSheet }`.
 - `collectBytes` names the stored bytes no reference in the owner's state, history, logged changes or pending requests
   has held for the grace (state-sync's `BYTES_GRACE_MS`, 24 hours). `ByteCollection` (`@punyts/statenet/stateui`)

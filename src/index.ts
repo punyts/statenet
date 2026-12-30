@@ -47,4 +47,4 @@ export { createFileByteStore } from "./media/FileByteStore.js";
 export { collectBytes } from "./media/collection.js";
 export type { CollectBytesInput, CollectedBytes } from "./media/collection.js";
 export { importCsv, importedJsonProblem, importParagraphs, importText, MAX_IMPORTED_DEPTH, MAX_IMPORTED_ROWS, parseCsv } from "./media/textImport.js";
-export { importOffice, isImportedOfficeType, SPREADSHEET_TYPE, WORDPROCESSING_TYPE } from "./media/officeImport.js";
+export { importOffice, importOfficeApart, isImportedOfficeType, MAX_OFFICE_IMPORTS, OFFICE_IMPORT_HEAP_MB, OFFICE_IMPORT_TIMEOUT_MS, SPREADSHEET_TYPE, WORDPROCESSING_TYPE } from "./media/officeImport.js";
