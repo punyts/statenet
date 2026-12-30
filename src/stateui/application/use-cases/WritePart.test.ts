@@ -80,6 +80,18 @@ describe('WritePart', () => {
         expect((await parts.findByName('themes', 'store'))?.body).toEqual(STORE);
     });
 
+    it('should refuse a dataset named as a member of a dataset family and write nothing', async () => {
+        // Arrange
+        const { parts, writePart } = await setUp(0);
+
+        // Act
+        const result = await writePart.execute({ kind: 'data', name: 'hr--salaries', body: { model: 'pay', records: {} } } as never);
+
+        // Assert
+        expect(result.kind).toBe('invalid');
+        expect(await parts.findByName('data', 'hr--salaries')).toBeUndefined();
+    });
+
     it('should return a conflict with the current revision for a stale write and write nothing', async () => {
         // Arrange
         const { parts, writePart } = await setUp(0);

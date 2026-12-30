@@ -1,6 +1,23 @@
 # Changelog
 
 ## Unreleased
+- **Stamps hold for every write of a dataset.** Fix: the authority stamps a write of the whole namespace (`$`, the part
+  store's), of `$.data` and of the records map, and a merge as the map it leaves, adjusting it to that whole value, so a
+  merge from a session no longer deletes the other records. The part store gives the records it adds their time
+  stamps, an owner's write keeps any actor it names, and no write changes a stamp once set; a record of a stamped
+  dataset must be an object. Covered by `stamps.test.ts` and statenet-server's `recordRights.test.ts`.
+- **A writer's party is read before their session opens.** Fix: `StateGrants.boundAccess` reads the person's party (the
+  owner's too), so the first record they add is stamped instead of refused while it is read. A party is made only for
+  an id with an account: `Parties.partyOf` gives undefined for an agent, a test run or an org, and `$.runtime.me.party`
+  is null for them. Covered by `recordRights.test.ts`.
+- **Dataset families fail closed.** Fix: a family whose `readers` names no shared dataset binding opens no member; one
+  without readers opens only members that exist and makes none; a family holds at most 1,000 members; a readers dataset
+  people may write (setting `write`) admits nobody but the owner (`WorkspaceDatasetAccess.familyReader` replaces
+  `partyOf`). A plain binding of a member name (`<family>--<id>`) opens nothing, and writers (`WritePart`, `WriteData`,
+  `RenamePart`) may not name a dataset with a double dash. Covered by `WritePart.test.ts`, stateui-mcp's
+  `datasetHub.test.ts` and `recordRights.test.ts`.
+- **`$.runtime.me` is there for the first derive.** Fix: `AppAuthorities` reads who an instance acts for before its logic
+  starts, so rules that derive at start see it. Covered by `AppAuthorities.test.ts`.
 - **The agent's guide describes tables built up front.** The `tables` topic, `ui_logic_write` and `ui_logic_trace`
   describe cells worked out when a table is built, `generate`, `match`, `examples`, lookup inputs, `at`,
   `interpolate`, date and time breaks, `lookup('name', { input: value })` and the trace's `cell` and winning row; the

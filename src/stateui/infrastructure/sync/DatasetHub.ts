@@ -53,7 +53,8 @@ export const FAMILY_MARK = '--';
 interface Family {
     readonly name: string;
     readonly each: string;
-    readonly readers: { readonly dataset: string; readonly binding: string; readonly field: string } | undefined;
+    /** Where its readers are listed; `missing` when the app names readers no shared binding of it holds, which admits nobody */
+    readonly readers: { readonly dataset: string; readonly binding: string; readonly field: string } | 'missing' | undefined;
     /** Counts the openings, so an older one that finishes late changes nothing */
     turn: number;
 }
@@ -145,13 +146,15 @@ export class DatasetHub implements InstanceDataGate {
         const attached: Attached = { members, removers, closed: false };
         for (const [binding, declared] of Object.entries(bindings)) {
             if (declared.dataset === undefined) continue;
+            // a family's member opens only through its family binding, which checks its readers
+            if (declared.each === undefined && declared.dataset.includes(FAMILY_MARK)) continue;
             if (!(await this.exists(declared.dataset))) continue;
             await this.models.load(declared.dataset);
             const readersDataset = declared.readers === undefined ? undefined : bindings[declared.readers.binding]?.dataset;
             const family: Family | undefined =
                 declared.each === undefined
                     ? undefined
-                    : { name: declared.dataset, each: declared.each, readers: declared.readers === undefined || readersDataset === undefined ? undefined : { ...declared.readers, dataset: readersDataset }, turn: 0 };
+                    : { name: declared.dataset, each: declared.each, readers: declared.readers === undefined ? undefined : readersDataset === undefined || bindings[declared.readers.binding]?.scope !== 'shared' || bindings[declared.readers.binding]?.each !== undefined ? 'missing' : { ...declared.readers, dataset: readersDataset }, turn: 0 };
             const member: Member = {
                 namespace,
                 dataset: declared.dataset,
@@ -239,10 +242,13 @@ export class DatasetHub implements InstanceDataGate {
         const id = member.authority.get(family.each);
         const name = typeof id === 'string' && MEMBER_ID.test(id) ? `${family.name}${FAMILY_MARK}${id}` : undefined;
         if (!check && name !== undefined && name === member.open) return;
+        // without readers a member is opened only when it exists: the person's own state names it, and makes none
+        const readers = family.readers;
         const admitted =
             name !== undefined &&
-            (family.readers === undefined || this.families === undefined || (await this.families.admits(member.person, { dataset: family.readers.dataset, key: id as string, field: family.readers.field }))) &&
-            (await (this.families?.ensure(name, family.name) ?? this.exists(name)));
+            readers !== 'missing' &&
+            (readers === undefined || this.families === undefined || (await this.families.admits(member.person, { dataset: readers.dataset, key: id as string, field: readers.field }))) &&
+            (readers === undefined ? await this.exists(name) : await (this.families?.ensure(name, family.name) ?? this.exists(name)));
         if (turn !== family.turn || attached.closed) return;
         if (admitted && name === member.open && member.session !== undefined) return;
         member.session?.close();
@@ -266,7 +272,8 @@ export class DatasetHub implements InstanceDataGate {
     /** A binding's records arrived: the family members whose readers it lists are checked again */
     private readersChanged(attached: Attached, readers: Member): void {
         for (const member of attached.members) {
-            if (member.family?.readers !== undefined && `$.data.${member.family.readers.binding}` === readers.base && member.open !== undefined) void this.openFamily(attached, member, true);
+            const listed = member.family?.readers;
+            if (typeof listed === 'object' && `$.data.${listed.binding}` === readers.base && member.open !== undefined) void this.openFamily(attached, member, true);
         }
     }
 

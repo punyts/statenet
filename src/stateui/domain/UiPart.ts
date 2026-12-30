@@ -60,6 +60,15 @@ export function partNameProblem(name: unknown): string | undefined {
     return `"${String(name)}" is not a part name: one to four segments joined by dots, each a lower-case letter followed by letters, digits and dashes, at most 127 characters`;
 }
 
+/**
+ * Why a writer may not give a dataset `name`: a double dash joins a dataset family's name and a member's id
+ * (`<family>--<id>`, docs/design/stateui-hard-ip-gaps.md, G1), and only the dataset hub makes members, for the
+ * parties their family's readers list
+ */
+export function memberNameProblem(kind: string, name: string): string | undefined {
+    return kind === 'data' && name.includes('--') ? `"${name}" is not a dataset name a writer may give: a double dash names a member of a dataset family` : undefined;
+}
+
 /** Why `name` cannot name a screen, or undefined when it can */
 export function screenNameProblem(name: unknown): string | undefined {
     if (isScreenName(name)) return undefined;

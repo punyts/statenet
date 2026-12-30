@@ -7,6 +7,7 @@ import { partReferences } from '../../domain/partReferences.js';
 import type { PartKind } from '../../domain/partName.js';
 import type { UiBuildError } from '../../domain/UiBuildError.js';
 import type { UiPartBodies } from '../../domain/UiPart.js';
+import { memberNameProblem } from '../../domain/UiPart.js';
 import type { UiPartRepository } from '../ports/UiPartRepository.js';
 import type { UsageSource } from '../UsageIndex.js';
 import type { UseCaseReport } from '../ports/UseCaseReport.js';
@@ -151,6 +152,12 @@ export class WritePart {
         }
         const input = versioned as WritePartInput<K>;
         const { kind, name, body } = input;
+        // a writer never makes or replaces a member of a dataset family: the hub makes it, and the authority keeps its records
+        const member = memberNameProblem(kind, name);
+        if (member !== undefined) {
+            this.report.info('Part write', { kind, name, outcome: 'invalid', errorCount: 1 });
+            return { kind: 'invalid', errors: [partWriteError(member)] };
+        }
         const scoped = await this.scopeProblem(kind, name, body);
         if (scoped !== undefined) {
             this.report.info('Part write', { kind, name, outcome: 'invalid', errorCount: 1 });

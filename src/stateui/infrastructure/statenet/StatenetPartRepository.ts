@@ -95,6 +95,11 @@ export interface ModelReads {
     refresh(model: string): Promise<void>;
     /** Why a dataset's body leaves its records invalid against its model, read by `prepare` */
     recordsProblem(dataset: string, body: unknown): string | undefined;
+    /**
+     * A dataset's body with the time stamps its new records lack (those not in `before`), by the model `prepare` read:
+     * the dataset's authority never adjusts the part store's write, so it stamps what it adds
+     */
+    stampAdded?(body: unknown, before: unknown): unknown;
 }
 
 /** A part a step writes, for the models its datasets name */
@@ -536,7 +541,17 @@ export class StatenetPartRepository implements UiPartRepository {
         return this.namespaces.index();
     }
 
-    private async replace(address: string, state: JsonObject, base: number): Promise<WriteOutcome> {
+    /** A part's state with the stamps a dataset's new records lack (docs/design/stateui-hard-ip-gaps.md, G1) */
+    private stamped(state: JsonObject, before: unknown): JsonObject {
+        const header = partHeaderOf(state);
+        const stamp = this.options.models?.stampAdded;
+        if (header?.kind !== 'data' || stamp === undefined) return state;
+        const previous = partHeaderOf(before)?.kind === 'data' ? partBodyOf('data', before as JsonObject) : undefined;
+        return partState(header, stamp.call(this.options.models, partBodyOf('data', state), previous) as UiPartBodies['data']);
+    }
+
+    private async replace(address: string, written: JsonObject, base: number): Promise<WriteOutcome> {
+        const state = this.stamped(written, (await this.node.authority(address)).state());
         const change: Change = { id: randomUUID(), path: '$', op: 'replace', value: state as SyncValue, base };
         const outcome = await this.node.write(address, change);
         if (outcome.result === 'rejected' && outcome.code === 'unavailable') {
@@ -574,7 +589,7 @@ export class StatenetPartRepository implements UiPartRepository {
         try {
             for (const step of steps) {
                 const before = (held.state(step.address) ?? {}) as JsonObject;
-                held.order(step.address, { id: randomUUID(), path: '$', op: 'replace', value: step.state as SyncValue });
+                held.order(step.address, { id: randomUUID(), path: '$', op: 'replace', value: this.stamped(step.state, before) as SyncValue });
                 undo.unshift({ address: step.address, before });
             }
         } catch (error) {

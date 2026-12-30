@@ -6,6 +6,7 @@ import type { UiPartRepository } from '../../application/ports/UiPartRepository.
 import { isJsonObject } from '../../domain/JsonValue.js';
 import type { JsonObject, JsonValue } from '../../domain/JsonValue.js';
 import { isAtOrBelow } from './dataWrites.js';
+import { stampAdded } from './stamps.js';
 
 /** The value at `segments` below `target` after `op` writes `value` there; objects on the way are copied */
 export function applyAt(target: JsonValue | undefined, segments: readonly string[], op: ServerWrite['op'], value: JsonValue | undefined): JsonValue | undefined {
@@ -249,6 +250,15 @@ export class DatasetModels {
         if (typeof model !== 'string' || records === undefined) return undefined;
         const fields = this.models.get(model);
         return recordsReason(fields, dataset, '$', () => records as JsonValue, [{ path: '$', op: 'set', value: records as ServerWrite['value'] }]);
+    }
+
+    /** A dataset's body with the time stamps its new records lack, by the model `prepare` read (`stampAdded`) */
+    stampAdded(body: unknown, before: unknown): unknown {
+        const { model, records } = (isJsonObject(body as JsonValue) ? body : {}) as { model?: unknown; records?: unknown };
+        if (typeof model !== 'string' || !isJsonObject(records as JsonValue)) return body;
+        const old = isJsonObject(before as JsonValue) ? (before as { records?: unknown }).records : undefined;
+        const stamped = stampAdded(this.models.get(model), isJsonObject((old ?? null) as JsonValue) ? (old as JsonObject) : {}, records as JsonObject, new Date().toISOString());
+        return stamped === records ? body : { ...(body as JsonObject), records: stamped };
     }
 
     /**

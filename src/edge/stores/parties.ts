@@ -6,8 +6,8 @@
  * still names them
  */
 export interface PartyStore {
-    /** The person's party in the workspace, made the first time it is asked for */
-    partyOf(workspaceId: string, userId: string): Promise<string>;
+    /** The person's party in the workspace, made the first time it is asked for; undefined for an id that is no person (an agent, a test run) */
+    partyOf(workspaceId: string, userId: string): Promise<string | undefined>;
     /** The person's party in the workspace, if they have one */
     find(workspaceId: string, userId: string): Promise<string | undefined>;
     /** The person a party of the workspace is, if any: how a notice addressed to a party finds its member */

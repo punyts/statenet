@@ -289,6 +289,9 @@ export class AppAuthorities {
     private open(namespace: string, appId: string, document: UiDocument, storage: NamespaceStorage, initial: Record<string, SyncValue>, derive = true, person?: string, group?: string, key?: InstanceKey): Promise<Authority> {
         let authority = this.authorities.get(namespace);
         if (authority === undefined) {
+            // who the instance acts for is read with its state, so the logic's first derives see $.runtime.me
+            const meOf = this.logic?.me;
+            const me = person === undefined || meOf === undefined ? Promise.resolve(undefined) : meOf(person).catch(() => undefined);
             authority = createAuthority({
                 namespace,
                 storage,
@@ -305,9 +308,10 @@ export class AppAuthorities {
                 // so are the org's defaults layer and the mounts' branches, which are given again when the instance starts
                 ephemeral: [...ephemeralOf(document), DEFAULTS_PATH, MOUNTED_PATH],
                 ...(secretOf(document).length > 0 && { secret: secretOf(document) })
-            }).then((created) => {
+            }).then(async (created) => {
+                const runtimeMe = await me;
                 created.onEmit((name, value, clientId) => this.onEmit(appId, name, value as JsonValue | undefined, clientId));
-                this.startLogic(namespace, appId, created, document, derive, person, key);
+                this.startLogic(namespace, appId, created, document, derive, person, key, runtimeMe);
                 if (person !== undefined && group !== undefined) this.leaving.set(namespace, this.peers.join(group, namespace, person, created, document));
                 return created;
             }, (error: unknown) => {
@@ -320,7 +324,7 @@ export class AppAuthorities {
         return authority;
     }
 
-    private startLogic(namespace: string, appId: string, authority: Authority, document: UiDocument, derive = true, person?: string, key?: InstanceKey): void {
+    private startLogic(namespace: string, appId: string, authority: Authority, document: UiDocument, derive = true, person?: string, key?: InstanceKey, me?: RuntimeMe): void {
         if (this.logic === undefined) return;
         const { library, report, procedures, agentAnswers = true } = this.logic;
         const instance: LogicInstance = { appId, namespace, ...(person !== undefined && { person }) };
@@ -350,9 +354,7 @@ export class AppAuthorities {
             this.logic.notices === undefined || key === undefined ? undefined : noticesFor(this.logic.notices, { workspaceId: key.ownerId, appId: key.appId, person: key.person })
         );
         this.logics.set(namespace, logic);
-        if (person !== undefined && this.logic.me !== undefined) {
-            void this.logic.me(person).then((me) => logic.setMe(me), () => undefined);
-        }
+        logic.setMe(me);
         try {
             logic.setDocument(document, { derive });
         } catch (error) {

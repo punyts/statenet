@@ -6,7 +6,7 @@ import { isJsonObject } from '../../domain/JsonValue.js';
 import { loadPartSource } from '../partSource.js';
 import { nearestNames } from '../../domain/nearestNames.js';
 import { parseDocumentPath } from '../../domain/DocumentPath.js';
-import { partNameProblem } from '../../domain/UiPart.js';
+import { memberNameProblem, partNameProblem } from '../../domain/UiPart.js';
 import type { JsonObject, JsonValue } from '../../domain/JsonValue.js';
 import type { UiBuildError } from '../../domain/UiBuildError.js';
 import type { UiPartBodies } from '../../domain/UiPart.js';
@@ -118,7 +118,7 @@ export class WriteData {
         let revision = 0;
         if (part === undefined) {
             if (input.model === undefined || input.expectedRevision !== undefined) return { kind: 'not-found', nearest: await this.nearest('data', input.name) };
-            const problem = partNameProblem(input.name);
+            const problem = partNameProblem(input.name) ?? memberNameProblem('data', input.name);
             if (problem !== undefined) return { kind: 'invalid-name', reason: problem };
             if ((await this.parts.findByName('models', input.model)) === undefined) return { kind: 'model-not-found', nearest: await this.nearest('models', input.model) };
             body = { model: input.model, records: {} };

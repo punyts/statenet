@@ -164,8 +164,11 @@ export interface WorkspaceDatasetAccess {
         party(person: string): string | null | undefined;
         load(person: string): Promise<void>;
     };
-    /** The party of a person (a user id) that a dataset family's readers list; undefined for the workspace's owner */
-    partyOf(person: string): Promise<string | undefined>;
+    /**
+     * The party a dataset family's readers list for a person (a user id): undefined for the workspace's owner, null for
+     * an id that is no person; the answer is undefined when people may write the readers dataset, which then admits nobody
+     */
+    familyReader(person: string, readers: string): Promise<{ readonly party: string | null | undefined } | undefined>;
 }
 
 /** Turns the table's refusal into the org error the routes answer */
@@ -193,6 +196,8 @@ async function refusing<T>(work: () => Promise<T>): Promise<T> {
 export class StateGrants {
     /** Entries revoked within a token's life, as `refreshRevoked` last read them and `revoke` added since */
     private revokedIds = new Set<string>();
+    /** The parties of the people who opened a workspace's datasets, keyed workspace and owner name: parties never change once made */
+    private readonly parties = new Map<string, string | null>();
     private readonly datasetWatchers = new Set<(owner: string, dataset: string) => void>();
 
     constructor(
@@ -442,7 +447,10 @@ export class StateGrants {
      */
     async boundAccess(personId: string, workspaceId: string, dataset: string, now: Date = new Date()): Promise<Access> {
         const owner = await this.owners.nameOf(workspaceId);
-        if (personId.toLowerCase() === workspaceId.toLowerCase()) return { subject: owner };
+        if (personId.toLowerCase() === workspaceId.toLowerCase()) {
+            await this.readParty(workspaceId, owner, personId);
+            return { subject: owner };
+        }
         const person = await this.owners.nameOf(personId);
         const table = this.table(now);
         const subject = ownerSubject(person);
@@ -458,6 +466,8 @@ export class StateGrants {
         const grants = [await this.tokenFor(id, now)];
         for (const right of (await this.rightsHeld(personId, owner, dataset, now)).slice(0, MAX_DATASET_RIGHTS)) grants.push(await this.tokenFor(right.id, now, 0, person));
         for (const grant of grants) await this.keys.load(grant);
+        // the writer's party is read before their session opens, so the first record they add is stamped, not refused
+        await this.readParty(workspaceId, person, personId);
         return { subject: person, grants };
     }
 
@@ -590,8 +600,6 @@ export class StateGrants {
 
     /** What the sessions of a workspace's datasets are checked with, renewed with and told of new records by */
     datasetAccessFor(workspaceId: string, report: (message: string, fields?: Record<string, unknown>) => void = () => undefined): WorkspaceDatasetAccess {
-        // parties never change once made, so what was read is kept
-        const parties = new Map<string, string>();
         return {
             context: () => this.accessContext(),
             accessFor: (person, dataset) => this.boundAccess(person, workspaceId, dataset),
@@ -602,15 +610,25 @@ export class StateGrants {
             created: (actor, dataset, key) => {
                 this.recordCreated(workspaceId, dataset, key, actor).catch((error: unknown) => report('A right to an added record was not made', { dataset, error: error instanceof Error ? error.message : 'unknown' }));
             },
-            partyOf: async (person) => (person.toLowerCase() === workspaceId.toLowerCase() ? undefined : this.memberParty(workspaceId, person)),
+            familyReader: async (person, readers) => {
+                // a readers list people may write would let anyone list themselves
+                if ((await this.datasetSetting(workspaceId, readers)).rights === 'write') return undefined;
+                return { party: person.toLowerCase() === workspaceId.toLowerCase() ? undefined : ((await this.memberParty(workspaceId, person)) ?? null) };
+            },
             parties: {
-                party: (person) => parties.get(person),
+                party: (person) => this.parties.get(`${workspaceId}/${person}`),
                 load: async (person) => {
                     const userId = await this.owners.idOfName(person);
-                    parties.set(person, await this.memberParty(workspaceId, userId));
+                    this.parties.set(`${workspaceId}/${person}`, (await this.memberParty(workspaceId, userId)) ?? null);
                 }
             }
         };
+    }
+
+    /** Reads the party of a person (owner name `person`, user id `personId`) into what stamps read, once */
+    private async readParty(workspaceId: string, person: string, personId: string): Promise<void> {
+        const known = `${workspaceId}/${person}`;
+        if (!this.parties.has(known)) this.parties.set(known, (await this.memberParty(workspaceId, personId)) ?? null);
     }
 
     /**
@@ -618,7 +636,7 @@ export class StateGrants {
      * members get one when they join, and a guest of a shared app when they first write or open one, so what anyone
      * adds names them honestly
      */
-    memberParty(workspaceId: string, userId: string): Promise<string> {
+    memberParty(workspaceId: string, userId: string): Promise<string | undefined> {
         return this.stores.parties.partyOf(workspaceId, userId);
     }
 

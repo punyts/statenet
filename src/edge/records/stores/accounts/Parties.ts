@@ -3,6 +3,7 @@ import type { PartyStore } from '../../../stores/parties.js';
 import { recordAt, set } from '../../records.js';
 import type { EdgeRecords } from '../../records.js';
 import type { JsonObject } from '../../lookups.js';
+import { accountOf } from './Accounts.js';
 
 /** A member's account in a workspace's owner's records, `parties.<userId>` */
 export interface PartyRecord {
@@ -40,9 +41,11 @@ export class Parties implements PartyStore {
         return undefined;
     }
 
-    async partyOf(workspaceId: string, userId: string): Promise<string> {
+    async partyOf(workspaceId: string, userId: string): Promise<string | undefined> {
         const found = await this.find(workspaceId, userId);
         if (found !== undefined) return found;
+        // a party is a person's: an agent, a test run or an org gets none
+        if (accountOf(await this.records.read(userId)) === undefined) return undefined;
         return this.records.change(workspaceId, (records) => {
             const write = partyWrite(records, userId, new Date());
             if (write === undefined) return { writes: [], result: partyIn(records, userId) as string };

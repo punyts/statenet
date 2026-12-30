@@ -54,7 +54,10 @@ import type { SharedData } from '../infrastructure/sync/ExternalReads.js';
 import { AppAuthorities } from '../infrastructure/sync/AppAuthorities.js';
 import { AuthorityInstanceStates } from '../infrastructure/sync/AuthorityInstanceStates.js';
 import { ownerOfTestPerson } from '../domain/InstanceKey.js';
-import { DatasetHub } from '../infrastructure/sync/DatasetHub.js';
+import { DatasetHub, FAMILY_MARK } from '../infrastructure/sync/DatasetHub.js';
+
+/** The most members a dataset family holds (docs/design/stateui-hard-ip-gaps.md, G1) */
+const MAX_FAMILY_MEMBERS = 1000;
 import { DatasetModels } from '../infrastructure/sync/DatasetModels.js';
 import { DatasetSessions } from '../infrastructure/sync/DatasetSessions.js';
 import { DatasetSession, sessionTransport } from '../infrastructure/sync/DatasetSession.js';
@@ -129,10 +132,11 @@ export interface DatasetAccess {
     /** The members' parties by owner number, for fields stamped `actor`; without it a writer's party is their number */
     readonly parties?: StampParties;
     /**
-     * The party of the person an instance acts for (as `accessFor` names them), which a dataset family's readers list;
-     * undefined for the owner, who reads every member. Without it every person reads every member
+     * The party a dataset family's readers list for the person an instance acts for (as `accessFor` names them):
+     * undefined for the owner, who reads every member, null for an id that is no person. The answer is undefined when
+     * people may write the readers dataset (its setting is write), which then admits nobody but the owner
      */
-    partyOf?(person: string): Promise<string | undefined>;
+    familyReader?(person: string, readers: string): Promise<{ readonly party: string | null | undefined } | undefined>;
 }
 
 /**
@@ -454,8 +458,10 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
         options.report,
         {
             admits: async (person, readers) => {
-                if (access?.partyOf === undefined || person === ownerId || ownerOfTestPerson(person) !== undefined) return true;
-                const party = await access.partyOf(person);
+                if (access === undefined || person === ownerId || ownerOfTestPerson(person) !== undefined) return true;
+                const reader = await access.familyReader?.(person, readers.dataset);
+                if (reader === undefined || reader.party === null) return false;
+                const party = reader.party;
                 if (party === undefined) return true;
                 const record = (await parts.findByName('data', readers.dataset))?.body.records[readers.key];
                 const listed = record?.[readers.field];
@@ -465,6 +471,9 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
                 if ((await parts.findByName('data', member)) !== undefined) return true;
                 const model = (await parts.findByName('data', family))?.body.model;
                 if (typeof model !== 'string') return false;
+                // a person's own state names the member, so a family holds at most so many
+                const members = (await parts.list('data')).filter((part) => part.name.startsWith(`${family}${FAMILY_MARK}`)).length;
+                if (members >= MAX_FAMILY_MEMBERS) return false;
                 const created = await parts.create({ kind: 'data', name: member, body: { model, records: {} } });
                 return created.kind === 'created' || (await parts.findByName('data', member)) !== undefined;
             }

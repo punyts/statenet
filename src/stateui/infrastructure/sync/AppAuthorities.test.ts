@@ -1,8 +1,13 @@
 import { createMemoryNamespaceStorage } from '@punyts/state-sync/authority';
+import { libraryFromCatalog } from '@punyts/stateui-app/core';
+import type { CatalogSource } from '@punyts/stateui-app/core';
 import { describe, expect, it } from 'vitest';
 import { defaultsPersonOf } from '../../domain/InstanceKey.js';
 import type { UiDocument } from '../../domain/UiApp.js';
+import { testCatalog } from '../../testing/library.js';
 import { AppAuthorities } from './AppAuthorities.js';
+
+const library = libraryFromCatalog((await testCatalog()) as unknown as CatalogSource);
 
 const DOCUMENT = {
     app: { component: 'panel', title: { label: 'Orders' }, cursor: { at: 0 } },
@@ -65,6 +70,39 @@ describe('AppAuthorities', () => {
         // Assert
         expect(seen).toEqual({ ana: true });
         expect(apart).toEqual({});
+        await authorities.close();
+    });
+
+    it('should give the logic $.runtime.me before the rules derive at start', async () => {
+        // Arrange
+        const notes = {
+            app: { component: 'page' },
+            data: { notes: {} },
+            logic: { rules: { lastBy: { when: { path: '$.data.notes.{id}' }, onLoad: true, do: [{ command: 'set', target: '$.data.lastBy', value: '{{ $.runtime.me.party }}' }] } } },
+            local: [],
+            secret: []
+        } as unknown as UiDocument;
+        const authorities = new AppAuthorities(() => undefined, undefined, {
+            library,
+            report: { info: () => undefined },
+            me: async () => ({ owner: '7', party: 'p-ana', workspace: '7', role: 'member' })
+        });
+
+        const storage = createMemoryNamespaceStorage();
+        const key = { person: 'ana', ownerId: 'org-1', appId: 'notes' };
+        // the note is there before the logic starts: written by an instance of the app without its rules
+        const plain = new AppAuthorities(() => undefined);
+        const before = await plain.instance({ key, document: { ...notes, logic: undefined } as unknown as UiDocument, bindings: {} }, storage);
+        submit(before, 'c1', '$.data.notes.n1', { text: 'Hi' });
+        await before.flush();
+        await plain.close();
+
+        // Act
+        const authority = await authorities.instance({ key, document: notes, bindings: {} }, storage);
+        await new Promise((resolve) => setTimeout(resolve, 20));
+
+        // Assert
+        expect(authority.get('$.data.lastBy')).toBe('p-ana');
         await authorities.close();
     });
 });
