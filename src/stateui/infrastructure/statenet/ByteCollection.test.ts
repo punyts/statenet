@@ -59,4 +59,19 @@ describe('ByteCollection', () => {
         // Assert
         expect(await store.list(OWNER)).toHaveLength(1);
     });
+
+    it('should not schedule a sweep where the storage says another process sweeps', async () => {
+        // Arrange
+        vi.useFakeTimers();
+        let read = 0;
+        const collection = new ByteCollection(store, new ByteTier(store), OWNER, { sweeps: false, states: async () => (read++, []) }, silent);
+
+        // Act
+        collection.schedule();
+        await vi.advanceTimersByTimeAsync(10_000);
+        vi.useRealTimers();
+
+        // Assert
+        expect(read).toBe(0);
+    });
 });

@@ -12,6 +12,8 @@ export interface ByteStates {
      * list them all: then nothing is removed
      */
     states(): Promise<readonly unknown[] | undefined>;
+    /** False where another process sweeps this storage (a host task beside the servers): `schedule` then does nothing */
+    readonly sweeps?: false;
 }
 
 /** How long after an upload the collection sweeps, so a burst of uploads makes one sweep */
@@ -42,7 +44,7 @@ export class ByteCollection {
 
     /** Sweeps soon: after an upload, or at start */
     schedule(): void {
-        if (this.closed || this.timer !== undefined) return;
+        if (this.closed || this.timer !== undefined || this.sources.sweeps === false) return;
         this.timer = setTimeout(() => {
             this.timer = undefined;
             void this.sweep().catch((error: unknown) => this.report.info('Byte collection failed', { reason: error instanceof Error ? error.name : 'unknown' }));
