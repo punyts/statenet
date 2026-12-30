@@ -1,5 +1,8 @@
 import type { JsonValue } from '../../domain/JsonValue.js';
 import type { UiPartRepository } from '../../application/ports/UiPartRepository.js';
+import type { UiPart } from '../../domain/UiPart.js';
+import type { LogicFireOutcome } from '@punyts/stateui-app/core';
+import type { AppAuthorities } from './AppAuthorities.js';
 import type { AuthorityInstanceStates } from './AuthorityInstanceStates.js';
 
 /** Where an event raised from outside the app is written: `$.raised.app.event.<name>`, which a rule triggers on */
@@ -13,10 +16,11 @@ export function wakeEventPath(name: string): string {
     return `${WAKE_EVENT_ROOT}.${name}`;
 }
 
-/** What AppWake needs of a workspace: the app parts and the running instances */
+/** What AppWake needs of a workspace: the app parts, the running instances and the logic's event record */
 export interface WakeServices {
     readonly parts: Pick<UiPartRepository, 'findById'>;
-    readonly instanceStates: Pick<AuthorityInstanceStates, 'raise'>;
+    readonly instanceStates: Pick<AuthorityInstanceStates, 'raise' | 'fireJob'>;
+    readonly authorities: Pick<AppAuthorities, 'record'>;
 }
 
 /**
@@ -39,6 +43,9 @@ export interface WakeTarget {
  * What a raise did: `raised` once the event and what the logic wrote at once are durable; `refused` when a guard rule
  * refused the write; `missing` when the workspace has no such app
  */
+/** What firing a job did: the logic's outcome (`LogicFireOutcome`), or `missing` when the workspace has no such app */
+export type WakeFireResult = LogicFireOutcome | 'missing';
+
 export type WakeResult = { readonly status: 'raised' } | { readonly status: 'refused'; readonly reason: string } | { readonly status: 'missing' };
 
 /**
@@ -56,14 +63,35 @@ export class AppWake {
 
     async raise(target: WakeTarget, name: string, payload?: JsonValue): Promise<WakeResult> {
         if (!EVENT_NAME.test(name)) throw new Error(`"${name}" is not an event name: a letter, then letters, digits, _ and -`);
+        return this.within<WakeResult>(target, { status: 'missing' }, async (services, app) => {
+            const value = payload === undefined || payload === null ? true : payload;
+            const refused = await services.instanceStates.raise(app, target.person ?? target.workspaceId, wakeEventPath(name), value);
+            return refused === undefined ? { status: 'raised' } : { status: 'refused', reason: refused };
+        });
+    }
+
+    /**
+     * Fires a durable job of the instance's logic (`JobRunner`): the instance started and its logic awaited as for
+     * `raise`, then the job's transition run with the run's idempotency key (`$trigger.run`). Resolves once what the
+     * logic wrote is durable
+     */
+    async fire(target: WakeTarget, id: string, run: string): Promise<WakeFireResult> {
+        return this.within(target, 'missing', (services, app) => services.instanceStates.fireJob(app, target.person ?? target.workspaceId, id, run));
+    }
+
+    /** Records an event in the app's event record for the agent (`ui_events_read`): a job that ran out of tries is `job.failed` */
+    async record(target: WakeTarget, name: string, payload: JsonValue): Promise<void> {
+        const services = await this.workspaces.get(target.workspaceId);
+        services.authorities.record(target.appId, name, payload);
+    }
+
+    /** Runs with the workspace held open and the app found; `missing` when the workspace has no such app */
+    private async within<T>(target: WakeTarget, missing: T, work: (services: WakeServices, app: UiPart<'apps'>) => Promise<T>): Promise<T> {
         const services = await this.workspaces.get(target.workspaceId);
         const release = this.workspaces.retain?.(target.workspaceId);
         try {
             const app = await services.parts.findById('apps', target.appId);
-            if (app === undefined) return { status: 'missing' };
-            const value = payload === undefined || payload === null ? true : payload;
-            const refused = await services.instanceStates.raise(app, target.person ?? target.workspaceId, wakeEventPath(name), value);
-            return refused === undefined ? { status: 'raised' } : { status: 'refused', reason: refused };
+            return app === undefined ? missing : await work(services, app);
         } finally {
             release?.();
         }

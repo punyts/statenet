@@ -8,7 +8,9 @@ import type {
     LogicEngine,
     LogicEffectInfo,
     LogicFailure,
+    LogicFireOutcome,
     LogicHost,
+    LogicJobs,
     LogicTraceRun,
     LogicWrite,
     Node,
@@ -101,7 +103,9 @@ export class AppLogic {
         private readonly gate?: DataGate,
         private readonly functions?: FunctionTable,
         private readonly onEffect?: AppLogicEffect,
-        private readonly limits: AppLogicLimits = {}
+        private readonly limits: AppLogicLimits = {},
+        /** Where the logic keeps its `after`, `at` and `every` timers as durable jobs; absent: they run in memory, within a day */
+        private readonly jobs?: LogicJobs
     ) {
         this.removers.push(
             authority.onApplied((change) => {
@@ -212,6 +216,7 @@ export class AppLogic {
                 timer.unref?.();
                 return () => clearTimeout(timer);
             },
+            ...(this.jobs === undefined ? {} : { jobs: this.jobs }),
             ...(this.onEffect === undefined ? {} : { effect: this.onEffect }),
             ...(this.onCall === undefined ? {} : { call: (name: string, payload: AppValue) => (this.onCall as AppLogicCall)(name, payload as JsonValue) }),
             failed: (failure) => {
@@ -242,6 +247,11 @@ export class AppLogic {
         this.engine = undefined;
         host.failed?.({ kind: 'chain', name: 'timers', reason: `more than ${limit} timers fired in one second, so the logic stopped until the app changes` });
         return false;
+    }
+
+    /** Fires a durable job of this logic that is due (`LogicEngine.fire`); `unknown` when no logic runs */
+    fire(id: string, run: string): LogicFireOutcome {
+        return this.engine?.fire(id, run) ?? 'unknown';
     }
 
     /** Runs the rules that only derive values, once, as at start (`LogicEngine.derive`) */

@@ -220,6 +220,15 @@ A workspace's connections (`src/edge/connections/`) are the outside APIs its app
 
 A hook of a connection takes requests at `POST /hooks/<id>`: each is checked (an HMAC over the raw body, a token, or a `HookVerifier` from `EdgeOptions.hookAdapters`), capped at 256 KB and 120 a minute, kept in `EdgeStores.hookInbox`, answered 200, then delivered into a dataset of the workspace or as an event on an app's server logic (`AppWake`, at `$.raised.app.event.<name>`). Bodies are never logged.
 
+### Jobs
+An app's server-lane timers (`after`, `at`, `every`) are durable jobs: each instance's logic gives them to the
+`JobStore` (`EdgeStores.logicJobs`, Postgres's `PgJobStore`; `MemoryJobStore` when absent), and the edge's `JobRunner`
+claims due jobs each second, one server per job, and fires each through `AppWake`, which starts the instance when it is
+not running. A run is at least once, with one key per run (`$trigger.run`); a failed run is retried with a doubling
+backoff up to five tries, then recorded as a `job.failed` event of the app. Saving an app with timers starts its owner's
+instance, so its jobs are stored before anyone opens it. `AppWake.raise` writes `$.raised.app.event.<name>` the same way
+for hooks.
+
 ## The node services
 `@punyts/statenet/node` (Node only) is a server's part in the statenet (docs/design/statenet-seed.md, stage 5b):
 

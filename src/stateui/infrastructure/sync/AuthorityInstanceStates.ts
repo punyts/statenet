@@ -20,7 +20,7 @@ import { appNamespace, InstanceNamespaceStorage } from './FileNamespaceStorage.j
 import type { InstanceProblemReport } from './FileNamespaceStorage.js';
 import { assembleInstance, bindingScopes, definitionText } from './InstanceStart.js';
 import type { InstanceStart } from './InstanceStart.js';
-import type { OwnerLocale } from '@punyts/stateui-app/core';
+import type { LogicFireOutcome, OwnerLocale } from '@punyts/stateui-app/core';
 
 interface Running {
     /** The newest start: the document the views are sent, with the shared records of the last assembly */
@@ -141,15 +141,46 @@ export class AuthorityInstanceStates implements InstanceStates {
      * guards ask and the rules on that path run. Resolves once what it wrote is durable; the reason when a guard refused it
      */
     async raise(app: UiPart<'apps'>, person: string, path: string, value: JsonValue): Promise<string | undefined> {
+        const { running, authority } = await this.awake(app, person);
+        const refused = await this.authorities.writeInstance(running.start, running.storage as InstanceNamespaceStorage, path, value);
+        if (refused !== undefined) return refused;
+        await authority.whenDurable();
+        return undefined;
+    }
+
+    /**
+     * Fires a due durable job in a person's instance of the app (`JobRunner` through `AppWake`): started here when it
+     * is not running, its logic awaited, and the job's transition run (`LogicEngine.fire`). Resolves once what it wrote
+     * is durable
+     */
+    async fireJob(app: UiPart<'apps'>, person: string, id: string, run: string): Promise<LogicFireOutcome> {
+        const { running, authority } = await this.awake(app, person);
+        const outcome = this.authorities.fireJob(running.key, id, run);
+        await authority.whenDurable();
+        return outcome;
+    }
+
+    /**
+     * Starts the owner's own instance of the app when its logic has timers that run as durable jobs (`after`, `at`,
+     * `every`), so they reach the job store as soon as the app is saved, without waiting for someone to open it. An
+     * app without them is left as it is. True when it started (or was running)
+     */
+    async scheduleJobs(app: UiPart<'apps'>): Promise<boolean> {
+        const running = await this.started(app, this.ownerId);
+        if (!hasTimers(running.start.document['logic'])) return false;
+        await this.open(running);
+        await this.authorities.logicReady(running.key);
+        return true;
+    }
+
+    /** A person's instance started here, with its logic running */
+    private async awake(app: UiPart<'apps'>, person: string): Promise<{ running: Running; authority: Authority }> {
         this.checkPerson(person);
         await this.claim(this.key(app, person));
         const running = await this.started(app, person);
         const authority = await this.open(running);
         await this.authorities.logicReady(running.key);
-        const refused = await this.authorities.writeInstance(running.start, running.storage as InstanceNamespaceStorage, path, value);
-        if (refused !== undefined) return refused;
-        await authority.whenDurable();
-        return undefined;
+        return { running, authority };
     }
 
     async state(app: UiPart<'apps'>): Promise<JsonObject> {
@@ -368,4 +399,11 @@ export class AuthorityInstanceStates implements InstanceStates {
         if (person === this.tester) await this.stopOthers(app.id, (other) => other.document !== running.document);
         return running;
     }
+}
+
+/** Whether a document's logic has a timer trigger (`after`, `at`, `every`) anywhere in its units */
+function hasTimers(logic: unknown): boolean {
+    if (Array.isArray(logic)) return logic.some(hasTimers);
+    if (logic === null || typeof logic !== 'object') return false;
+    return Object.entries(logic).some(([key, value]) => key === 'after' || key === 'at' || key === 'every' || hasTimers(value));
 }

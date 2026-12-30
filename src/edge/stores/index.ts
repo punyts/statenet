@@ -5,6 +5,7 @@ import type { AppMoveStore, DatasetSettingStore, WorkspaceAppStore } from './app
 import type { CreditStore, PackLicenceStore } from './billing.js';
 import type { ConnectionStore } from './connections.js';
 import type { HookInboxStore } from '../connections/hooks.js';
+import type { JobStore } from '../../stateui/index.js';
 import type { EdgeDirectory } from './directory.js';
 import type { FeedbackStore } from './feedback.js';
 import type { OwnerKeyStore } from './keys.js';
@@ -54,6 +55,8 @@ export interface EdgeStores {
     readonly connections: ConnectionStore;
     /** The requests connections' hooks took; without it, hooks answer 503 */
     readonly hookInbox?: HookInboxStore;
+    /** The durable jobs of the apps' server logic (`after`, `at`, `every`); without it, they are kept in memory and lost at a restart */
+    readonly logicJobs?: JobStore;
     readonly orgs: OrgStore;
     readonly domains: OrgDomainStore;
     readonly policies: OrgPolicyStore;

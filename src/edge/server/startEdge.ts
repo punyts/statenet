@@ -51,6 +51,7 @@ import { CallLimits, httpCatalog } from '../connections/httpEffect.js';
 import { connectionTools } from '../connections/agentTools.js';
 import { hookRoutes, type HookVerifier } from '../connections/hooks.js';
 import { AppWake } from '../../stateui/infrastructure/sync/AppWake.js';
+import { JobRunner, MemoryJobStore } from '../../stateui/index.js';
 import { ASKS_PER_MINUTE, askCatalog } from '../model/askEffect.js';
 import type { EdgeModel } from '../model/EdgeModel.js';
 import { PRINTS_PER_MINUTE, pdfCatalog } from '../print/pdfEffect.js';
@@ -833,6 +834,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         }
         return found;
     };
+    // The durable jobs of the apps' server logic, fired by the job runner below (docs/design/stateui-hard-ip-gaps.md, G2)
+    const logicJobs = stores.logicJobs ?? new MemoryJobStore();
     const workspaces = new Workspaces(
         {
             open: async (workspaceId) => {
@@ -902,6 +905,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                               ])
                     ],
                     logicLimits: options.logicLimits ?? DEFAULT_LOGIC_LIMITS,
+                    jobs: logicJobs,
                     ...(search !== undefined && { catalogMeanings: search.catalogMeanings, procedures: search.procedures(workspaceId, () => (made as StateUiServices).parts) }),
                     ...(options.browser !== undefined && { browser: () => options.browser as PreviewBrowser }),
                     // The agent's pages load this server over loopback (`origin`), signed in with the workspace's agent session
@@ -1332,6 +1336,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     });
     const hookSweep = setInterval(() => void handleHooks.deliver(), 60_000);
     hookSweep.unref();
+    // Due jobs of the apps' server logic, claimed by one server each and fired in their instances (AppWake)
+    const jobRunner = new JobRunner({ store: logicJobs, wake: new AppWake(workspaces), report: options.report });
+    jobRunner.start();
     /** Whether a person may make a workspace's connections: their own, or an org's they are an admin or owner of */
     const managesConnections = async (userId: string, workspaceId: string): Promise<boolean> => {
         if (userId === workspaceId) return true;
@@ -3084,6 +3091,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             stopped = true;
             clearInterval(sweep);
             clearInterval(hookSweep);
+            await jobRunner.stop();
             clearInterval(revocations);
             clearInterval(retention);
             clearInterval(samlMetadata);

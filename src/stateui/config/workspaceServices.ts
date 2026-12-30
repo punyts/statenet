@@ -9,6 +9,7 @@ import { createFileByteStore, createFileEpochStorage, createLocalNode, createLoc
 import type { LocalNode, Seed, SeedInstall } from '../../index.js';
 import type { ComponentLibrary, OwnerLocale } from '@punyts/stateui-app/core';
 import type { InstancePlacement } from '../application/ports/InstancePlacement.js';
+import type { JobStore } from '../application/ports/JobStore.js';
 import type { ComponentCatalog } from '../application/ports/ComponentCatalog.js';
 import type { InstanceCatalog } from '../infrastructure/sync/AppAuthorities.js';
 import { IndexedUiPartRepository } from '../application/IndexedUiPartRepository.js';
@@ -213,6 +214,11 @@ export interface WorkspaceServicesOptions {
     readonly agentAnswers?: boolean;
     /** Bounds on each instance's logic, for a server that runs logic other people wrote */
     readonly logicLimits?: AppLogicLimits;
+    /**
+     * Where the logic keeps its `after`, `at` and `every` timers as durable jobs, fired by the host's job runner
+     * (`JobRunner`); absent: they run in memory while an instance runs, within a day
+     */
+    readonly jobs?: JobStore;
     /**
      * Where instances are ordered when several servers share the storage (`@punyts/statenet`'s owner mesh): absent, every
      * instance runs in this process
@@ -435,7 +441,8 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
             procedures: { ...DEMO_PROCEDURES, ...options.procedures },
             functions: options.functions,
             ...(options.agentAnswers !== undefined && { agentAnswers: options.agentAnswers }),
-            ...(options.logicLimits !== undefined && { limits: options.logicLimits })
+            ...(options.logicLimits !== undefined && { limits: options.logicLimits }),
+            ...(options.jobs !== undefined && { jobs: options.jobs })
         },
         datasets,
         bytes,
@@ -514,6 +521,18 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
     const byteCollection = new ByteCollection(storage.bytes.store, bytes.tier, bytes.owner, storage.bytes, options.report);
     const mediaEdge = new MediaEdge(instanceViews, bytes.tier, ownerId, owners, options.report, () => byteCollection.schedule());
     byteCollection.schedule();
+    // With durable jobs an app saved with timers starts its owner's instance, so its jobs reach the store before anyone opens it
+    if (options.jobs !== undefined) {
+        parts.onChange((kind, name) => {
+            if (kind !== 'apps' && kind !== 'logic') return;
+            void instanceViews
+                .appsShowing(kind, name)
+                .then(async (apps) => {
+                    for (const app of apps) await instanceStates.scheduleJobs(app);
+                })
+                .catch((error: unknown) => options.report.info('App jobs not registered after a part change', { kind, name, reason: error instanceof Error ? error.message : String(error) }));
+        });
+    }
     // With a placement the views of an instance may all be at other servers, so its own server restarts it at a part change
     if (options.placement !== undefined) {
         parts.onChange((kind, name) => {

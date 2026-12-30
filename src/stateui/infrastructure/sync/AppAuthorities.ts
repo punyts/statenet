@@ -1,6 +1,6 @@
 import type { Report } from '@punyts/core';
 import { FunctionTable } from '@punyts/stateui-app/core';
-import type { ComponentLibrary, FunctionCatalog, FunctionCode, LogicEffectInfo, LogicTraceRun } from '@punyts/stateui-app/core';
+import type { ComponentLibrary, FunctionCatalog, FunctionCode, LogicEffectInfo, LogicFireOutcome, LogicJob, LogicJobs, LogicTraceRun } from '@punyts/stateui-app/core';
 import type { JsonValue as SyncValue } from '@punyts/state-sync';
 import { createAuthority } from '@punyts/state-sync/authority';
 import type { Authority, AuthorityOptions, NamespaceStorage, ServerWrite } from '@punyts/state-sync/authority';
@@ -18,6 +18,7 @@ import type { InstanceStart } from './InstanceStart.js';
 import { PeerShares } from './PeerShares.js';
 import type { PeerMeeting } from './PeerShares.js';
 import type { InstanceWriteValue } from '../../application/ports/InstanceStates.js';
+import type { JobInstance, JobStore } from '../../application/ports/JobStore.js';
 
 /** A client emit, with the app and the id of the view that raised it */
 export type AppEmitHandler = (appId: string, name: string, value: JsonValue | undefined, viewId: string) => void;
@@ -111,6 +112,27 @@ export interface AppLogicOptions {
     agentAnswers?: boolean;
     /** Bounds on each instance's logic */
     limits?: AppLogicLimits;
+    /**
+     * Where each instance's logic keeps its `after`, `at` and `every` timers as durable jobs, which the job runner fires
+     * (`JobRunner`); absent: they run in memory while the instance runs, within a day
+     */
+    jobs?: JobStore;
+}
+
+/**
+ * The logic's jobs of one instance over the store: each call queued after the last, so a sync, a set and a drop land in
+ * the order the logic made them. A store failure is reported, never thrown into the logic
+ */
+function instanceJobs(store: JobStore, instance: JobInstance, failed: (reason: string) => void): LogicJobs {
+    let queue: Promise<void> = Promise.resolve();
+    const after = (work: () => Promise<void>): void => {
+        queue = queue.then(work).catch((error: unknown) => failed(error instanceof Error ? error.message : String(error)));
+    };
+    return {
+        sync: (jobs: readonly LogicJob[]) => after(() => store.sync(instance, jobs)),
+        set: (job: LogicJob) => after(() => store.set(instance, job)),
+        drop: (id: string) => after(() => store.drop(instance, id))
+    };
 }
 
 /**
@@ -164,7 +186,7 @@ export class AppAuthorities {
         const namespace = appNamespace(start.key);
         if (ownerOfDefaultsPerson(start.key.person) !== undefined) return this.openDefaults(namespace, start.key.appId.toLowerCase(), start.document, storage);
         const group = `${start.key.ownerId}/${start.key.appId}`.toLowerCase();
-        return this.open(namespace, start.key.appId.toLowerCase(), start.document, storage, {}, this.dataGate === undefined, start.key.person, group);
+        return this.open(namespace, start.key.appId.toLowerCase(), start.document, storage, {}, this.dataGate === undefined, start.key.person, group, start.key);
     }
 
     /**
@@ -221,6 +243,16 @@ export class AppAuthorities {
         return this.logics.get(appNamespace(key))?.ready() ?? Promise.resolve();
     }
 
+    /** Fires a due job in a running instance's logic (`AppLogic.fire`); `unknown` when no logic runs there */
+    fireJob(key: InstanceKey, id: string, run: string): LogicFireOutcome {
+        return this.logics.get(appNamespace(key))?.fire(id, run) ?? 'unknown';
+    }
+
+    /** Records an event of an app's logic for the agent (`ui_events_read`), as the logic's own events are: a job that failed */
+    record(appId: string, name: string, payload: JsonValue | undefined): void {
+        this.onEmit(appId.toLowerCase(), name, payload, LOGIC_VIEW_ID);
+    }
+
     /** A copy of a running instance's state, without `$.server` */
     async instanceState(start: InstanceStart, storage: NamespaceStorage): Promise<JsonObject> {
         const { server: _server, ...state } = (await this.instance(start, storage)).state() as JsonObject;
@@ -243,7 +275,7 @@ export class AppAuthorities {
     }
 
     /** The authority of a namespace, made on first use; its emits and its logic's events are recorded under `appId` */
-    private open(namespace: string, appId: string, document: UiDocument, storage: NamespaceStorage, initial: Record<string, SyncValue>, derive = true, person?: string, group?: string): Promise<Authority> {
+    private open(namespace: string, appId: string, document: UiDocument, storage: NamespaceStorage, initial: Record<string, SyncValue>, derive = true, person?: string, group?: string, key?: InstanceKey): Promise<Authority> {
         let authority = this.authorities.get(namespace);
         if (authority === undefined) {
             authority = createAuthority({
@@ -264,7 +296,7 @@ export class AppAuthorities {
                 ...(secretOf(document).length > 0 && { secret: secretOf(document) })
             }).then((created) => {
                 created.onEmit((name, value, clientId) => this.onEmit(appId, name, value as JsonValue | undefined, clientId));
-                this.startLogic(namespace, appId, created, document, derive, person);
+                this.startLogic(namespace, appId, created, document, derive, person, key);
                 if (person !== undefined && group !== undefined) this.leaving.set(namespace, this.peers.join(group, namespace, person, created, document));
                 return created;
             }, (error: unknown) => {
@@ -277,7 +309,7 @@ export class AppAuthorities {
         return authority;
     }
 
-    private startLogic(namespace: string, appId: string, authority: Authority, document: UiDocument, derive = true, person?: string): void {
+    private startLogic(namespace: string, appId: string, authority: Authority, document: UiDocument, derive = true, person?: string, key?: InstanceKey): void {
         if (this.logic === undefined) return;
         const { library, report, procedures, agentAnswers = true } = this.logic;
         const instance: LogicInstance = { appId, namespace, ...(person !== undefined && { person }) };
@@ -300,7 +332,10 @@ export class AppAuthorities {
             this.gateOf(namespace),
             functions,
             agentAnswers ? (request, signal) => this.effects.ask(appId, request, signal) : undefined,
-            this.logic.limits
+            this.logic.limits,
+            this.logic.jobs === undefined || key === undefined
+                ? undefined
+                : instanceJobs(this.logic.jobs, { workspaceId: key.ownerId, appId: key.appId, person: key.person }, (reason) => report.info('App jobs were not stored', { app: appId, reason }))
         );
         this.logics.set(namespace, logic);
         try {
