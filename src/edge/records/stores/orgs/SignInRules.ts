@@ -2,7 +2,7 @@ import { audit } from '../../audit.js';
 import type { EdgeRecords } from '../../records.js';
 import { domainOf, SSO_REQUIRED } from '../../../stores/orgs.js';
 import type { OrgDomainStore, OrgPolicyStore, ScimDirectoryStore, SignInRuleStore } from '../../../stores/orgs.js';
-import { Draft, membersIn, orgIn, scimIn } from './orgRecords.js';
+import { Draft, joinParty, membersIn, orgIn, scimIn } from './orgRecords.js';
 
 /**
  * What an org's policies say about signing in: `requireSso` lets people at the org's verified domains in only through
@@ -51,6 +51,7 @@ export class SignInRules implements SignInRuleStore {
                 // An org that takes its people by SCIM joins only those it pushed
                 if (orgIn(records, orgId) === undefined || scimIn(records) !== undefined || membersIn(records)[user.id] !== undefined) return draft.done(undefined);
                 draft.set({ role: 'member', joinedAt: draft.now.toISOString() }, 'members', user.id);
+                joinParty(draft, user.id);
                 draft.audit({ orgId, actorId: user.id, action: 'member.auto_joined', targetKind: 'user', targetId: user.id, detail: { domain: domainOf(user.email) ?? null, provider: via.provider } });
                 return draft.done(undefined);
             });

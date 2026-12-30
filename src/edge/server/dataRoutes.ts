@@ -236,7 +236,7 @@ export function dataRoutes(context: DataRouteContext) {
                 const dataset = (form.get('dataset') ?? '').trim();
                 const rights = form.get('rights');
                 const requestDays = Number(form.get('days') ?? '');
-                if ((rights !== 'write' && rights !== 'request' && rights !== 'read') || !Number.isInteger(requestDays) || requestDays < 1 || requestDays > 30) throw refused('data.badSetting');
+                if ((rights !== 'write' && rights !== 'request' && rights !== 'read' && rights !== 'add') || !Number.isInteger(requestDays) || requestDays < 1 || requestDays > 30) throw refused('data.badSetting');
                 const services = await context.workspace(workspaceId);
                 if ((await services.parts.findByName('data', dataset)) === undefined) throw refused('data.noDataset', { dataset });
                 const revoked = await grants.setDatasetSetting(workspaceId, dataset, { rights, requestDays }, user.id);

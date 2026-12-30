@@ -15,6 +15,7 @@ import type { PermissionStore } from './permissions.js';
 import type { GrantStore, ShareAnswerStore } from './sharing.js';
 import type { PendingRequestStore, StateHeadStore } from './state.js';
 import type { StampStore } from './storage.js';
+import type { PartyStore } from './parties.js';
 
 export * from './accounts.js';
 export * from './admin.js';
@@ -31,6 +32,7 @@ export * from './permissions.js';
 export * from './sharing.js';
 export * from './state.js';
 export * from './storage.js';
+export * from './parties.js';
 
 /**
  * Every store the browser edge keeps, by what it holds. statenet-pg (and stateui-pg, for the stores over StateUI's
@@ -50,6 +52,8 @@ export interface EdgeStores {
     readonly chats: ChatStore;
     readonly keys: OwnerKeyStore;
     readonly stamps: StampStore;
+    /** Each workspace member's party (docs/design/stateui-hard-ip-gaps.md, G1) */
+    readonly parties: PartyStore;
     readonly grants: GrantStore;
     readonly shareAnswers: ShareAnswerStore;
     readonly connections: ConnectionStore;

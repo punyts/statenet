@@ -1,6 +1,6 @@
 import type { AuditEntry, OrgRole } from './orgs.js';
 
-export const RIGHTS = ['read', 'request', 'write', 'share'] as const;
+export const RIGHTS = ['read', 'request', 'write', 'share', 'add'] as const;
 export type Right = (typeof RIGHTS)[number];
 
 /** What an entry stands for in Magnetic's pages; the check never reads it */

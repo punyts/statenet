@@ -7,7 +7,7 @@
  * only read it and change what record and field rights give them (`read`, docs/design/statenet-record-field-rights.md)
  */
 export interface DatasetSetting {
-    readonly rights: 'write' | 'request' | 'read';
+    readonly rights: 'write' | 'request' | 'read' | 'add';
     readonly requestDays: number;
 }
 

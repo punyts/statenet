@@ -20,7 +20,7 @@ export function compiled(pattern: string): PathPattern {
 /** Checks what an entry is made of, before any records are read */
 export function checkMake(input: MakeInput): void {
     compiled(input.pattern);
-    if (input.rights.length === 0 || !input.rights.every((right) => (RIGHTS as readonly string[]).includes(right))) throw new PermissionError(400, 'Rights are read, request, write and share.');
+    if (input.rights.length === 0 || !input.rights.every((right) => (RIGHTS as readonly string[]).includes(right))) throw new PermissionError(400, 'Rights are read, request, write, share and add.');
     if (!/^[0-9]+$/.test(input.owner)) throw new PermissionError(400, 'An entry is under an owner number.');
 }
 

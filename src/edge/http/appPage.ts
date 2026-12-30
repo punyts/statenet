@@ -1,4 +1,5 @@
 import { escapeHtml } from '../../stateui/index.js';
+import type { RuntimeMe } from '../../stateui/index.js';
 import type { PageAppDocument } from '../pages/SeedPages.js';
 import { FAVICON_LINK } from './logo.js';
 import { htmlOpen, schemeCss } from './pages.js';
@@ -62,6 +63,8 @@ export interface AppPageLive {
     readonly locale?: string;
     /** The key chords the page takes from it (`data-host-keys`), heard by the page's app as `message.hostKey` */
     readonly hostKeys?: readonly string[];
+    /** Who is using the app (`data-me`), which the host writes to `$.runtime.me` (docs/design/stateui-hard-ip-gaps.md, G1) */
+    readonly me?: RuntimeMe;
 }
 
 /** JSON in a page, never run: `<` is escaped so nothing in it can close the block */
@@ -83,7 +86,8 @@ export function appPage(options: AppPageOptions): string {
         live.paths === undefined ? '' : ` data-paths="${escapeHtml(live.paths)}"`,
         live.grant === undefined ? '' : ` data-grant="${escapeHtml(live.grant)}"`,
         live.chunk3d === undefined ? '' : ` data-chunk-3d="${escapeHtml(live.chunk3d)}"`,
-        (live.hostKeys ?? []).length === 0 ? '' : ` data-host-keys="${escapeHtml((live.hostKeys ?? []).join(' '))}"`
+        (live.hostKeys ?? []).length === 0 ? '' : ` data-host-keys="${escapeHtml((live.hostKeys ?? []).join(' '))}"`,
+        live.me === undefined ? '' : ` data-me="${escapeHtml(JSON.stringify(live.me))}"`
     ].join('');
     return [
         '<!doctype html>',

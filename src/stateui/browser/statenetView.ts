@@ -199,6 +199,7 @@ function appPage(url: string, appId: string): void {
             body.dataset['namespace'] = entry.namespace;
             body.dataset['viewKind'] = headless ? 'headless' : 'browser';
             body.dataset['runtimeUrl'] = runtimeUrl();
+            if (entry.me !== undefined) body.dataset['me'] = JSON.stringify(entry.me);
             const streams = body.dataset['streams'];
             if (streams !== undefined && streams !== '') body.dataset['paths'] = streams.replace('{app}', encodeURIComponent(appId.toLowerCase()));
             const live = new LiveView(body);

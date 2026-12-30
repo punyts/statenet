@@ -8,7 +8,7 @@ import type { FilterTerm } from '../../../scim/filter.js';
 import { ScimError } from '../../../scim/schemas.js';
 import type { ScimGroupInput, ScimGroupRow, ScimUserInput, ScimUserRow } from '../../../scim/schemas.js';
 import type { OrgDomainStore, ScimDirectoryStore, ScimOutcome } from '../../../stores/orgs.js';
-import { anotherOwner, Draft, dropMember, groupsIn, keyOfPath, membersIn, orgIn, revokeMember, roleIn, scimIn, scimUsersIn, UUID } from './orgRecords.js';
+import { anotherOwner, Draft, dropMember, joinParty, groupsIn, keyOfPath, membersIn, orgIn, revokeMember, roleIn, scimIn, scimUsersIn, UUID } from './orgRecords.js';
 
 /*
  * SCIM provisioning per org (docs/design/magnetic-scim.md): the org's identity provider pushes people and groups.
@@ -334,6 +334,7 @@ function settle(draft: Draft, orgId: string, id: string, linkable: readonly stri
     if (!user.active) return member === undefined ? NOTHING : { removed: removeMember(draft, orgId, userId), regrouped: [] };
     if (member === undefined) {
         draft.set({ role: 'member', joinedAt: draft.now.toISOString() }, 'members', userId);
+        joinParty(draft, userId);
         draft.audit({ orgId, actorId: userId, action: 'member.provisioned', targetKind: 'user', targetId: userId, detail: { via: 'scim' } });
     }
     for (const [groupId, group] of Object.entries(groupsIn(draft.records))) {

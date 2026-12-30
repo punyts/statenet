@@ -1,6 +1,30 @@
 # Changelog
 
 ## Unreleased
+- **`$.runtime.me`: who uses the app.** The host writes `{ owner, party, workspace, role }` (`RuntimeMe`,
+  `readRuntimeMe`) to `$.runtime.me` on load from the page's `data-me` (app pages, live pages and the view relay's
+  directory entries); it never syncs. Server-lane logic reads the same value (`AppLogic.setMe`, from the services'
+  `me` option, set as each instance starts). The edge gives role `owner`, the org role, or `guest` for a shared app.
+  Test: statenet-server `sharing.test.ts` ("should tell the app who uses it"), stateui-mcp `AppLogic.test.ts`.
+- **Parties: one account per person in a workspace.** `PartyStore` (`EdgeStores.parties`, edge records `Parties`
+  at `parties.<userId>` of the workspace) links a person to a party id, made when they join (own workspace, org
+  creation, invite, SCIM, sign-in rules) or first asked for (a guest of a shared app); kept when they leave.
+- **Stamped fields are set by the dataset's authority.** `stampRecords` (`DatasetNamespaces`, with `parties`): a new
+  record gets `now` and the writer's party; another value, a later change of a stamp or a field write into an absent
+  stamped record is refused. Test: statenet-server `recordRights.test.ts` ("should let Bob add notes stamped").
+- **The `add` dataset setting.** People may add records and change only their own: bound rights `read` and `add`, and
+  each added record gives its writer a `created` right. Accepted by the Data page route, `StateGrants` and permissions
+  (`shared.add` texts). Test: statenet-server `recordRights.test.ts`.
+- **Dataset families.** `DatasetHub` opens a family binding's member `<family>--<id>` from its `each` path, again
+  when the path changes, when `DatasetFamilies.admits` finds the person's party in the readers record (the owner reads
+  all), making it with the family's model (`ensure`); the readers are checked again as their records change, and a
+  write to a binding with no member open is refused. A member has its family's setting unless given its own
+  (`StateGrants.datasetSetting`); `DatasetAccess.partyOf` gives the party. Test: stateui-mcp `datasetHub.test.ts`
+  ("should open the member of a dataset family").
+- **The agent guide** describes stamps, the add setting, `$.runtime.me` and families. Fix: it said plain ephemeral
+  paths reach everyone in the app; they reach the person's own views, and `@share` shows a value to the others.
+  Test: `AppAuthorities.test.ts` ("should show two people in one shared-dataset app what the other shares").
+- **`ui_model_write` takes `stamp`** in a field declaration.
 - **AppWake: raise an event in an app's server logic from outside.** `AppWake.raise(target, name, payload)` starts the person's instance (the workspace's own by default) when it is not running, awaits its logic and writes `$.raised.app.event.<name>` as a person's write, holding the workspace open meanwhile; `fire` runs a due job, `record` adds an event for the agent. Test: stateui-mcp `src/config/appWake.test.ts`.
 - **Durable jobs and the job runner.** The port `JobStore` (`sync`, `set`, `drop` for the logic; `claim`, `complete`, `retry`, `fail`, `remove` for the runner, each at the claimed version), `MemoryJobStore`, and `JobRunner`, which claims due jobs each second and fires them through AppWake: at least once with a run key per run, failed runs retried with a doubling backoff (30 s to 1 h) up to five tries, then failed and recorded as a `job.failed` event; an `every` moves on to its next time. `AppLogicOptions.jobs` and `WorkspaceServicesOptions.jobs` make each instance's server-lane timers jobs; saving an app or logic part with timers starts the owner's instance so its jobs are stored (`AuthorityInstanceStates.scheduleJobs`). The edge runs one runner over `EdgeStores.logicJobs` (memory when absent). The guide's logic topic and `ui_logic_write` describe the triggers. Test: stateui-mcp `src/config/jobRunner.test.ts` (a pending job fired by a server started after the one that stored it).
 - **The library has a chat inbox.** The composed parts `conversationRail` and `threadList`, the screen pattern `chatInbox` (a rail, the threads of the open room and its messages; tabs on a phone), its sample models and datasets, and `chatView`'s `children.messages.typing` (stateui-mcp `library:build`). Covered by the library seed check.

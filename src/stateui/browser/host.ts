@@ -104,6 +104,8 @@ import { createMemoryLocalStore, createSyncClient, forgetNamespace, openIndexedD
 import { isLanguageCode, isMountPath, mountOf, OWN_MOUNT } from '@punyts/stateui-app/protocol';
 import type { InspectedNode, MountLayer } from '@punyts/stateui-app/protocol';
 import { forgetListed } from './forgetListed.js';
+import { readRuntimeMe } from '../domain/RuntimeMe.js';
+import type { RuntimeMe } from '../domain/RuntimeMe.js';
 import { MAX_WRITES, SEGMENT, copy, deepEqual, diffComplete, expandComposed, isJson, isRecord, planDocumentUpdate } from './documentUpdate.js';
 import type { Json, JsonRecord, PathWrite } from './documentUpdate.js';
 import { createSettleGate } from './settleGate.js';
@@ -594,6 +596,8 @@ export class LiveView {
      * `$.runtime.access` `{ write, bound }`; undefined until the server tells it (docs/design/statenet-record-field-rights.md)
      */
     private access: JsonRecord | undefined;
+    /** Who is using the app (`data-me`), written to `$.runtime.me` when it loads (docs/design/stateui-hard-ip-gaps.md, G1) */
+    private readonly me: RuntimeMe | undefined;
     /** The next list of the bindings' requests answers the call made on going online: it announces nothing */
     private boundWelcome = true;
     /** The ids of this view's own requests it has told the app of with `sync.requested`, or found in a welcome */
@@ -664,6 +668,7 @@ export class LiveView {
         this.modeAsked = query.get('mode') !== null;
         this.mode = query.get('mode') ?? body.dataset['mode'] ?? undefined;
         this.motion = body.dataset['motion'] || undefined;
+        this.me = readRuntimeMe(body.dataset['me']);
         const locale = query.get('locale') ?? body.dataset['locale'];
         this.locale = isLanguageCode(locale) ? locale : undefined;
         const screen = query.get('screen');
@@ -1079,7 +1084,7 @@ export class LiveView {
         });
         this.post({
             type: 'write',
-            writes: [{ path: '$.runtime.sync', value: this.syncStatus }, { path: '$.runtime.requests', value: this.requests }, ...(this.access === undefined ? [] : [{ path: '$.runtime.access', value: this.access }])]
+            writes: [{ path: '$.runtime.sync', value: this.syncStatus }, { path: '$.runtime.requests', value: this.requests }, ...(this.access === undefined ? [] : [{ path: '$.runtime.access', value: this.access }]), ...(this.me === undefined ? [] : [{ path: '$.runtime.me', value: { ...this.me } }])]
         });
         this.loaded = true;
         this.sentDocument = app.document;

@@ -32,10 +32,41 @@ export const REQUESTS_EMIT = 'sync.requests';
  */
 export const ACCESS_EMIT = 'sync.access';
 
+/**
+ * Opens the members of dataset families (`uses.data.{binding} = { dataset, each, readers }`): whether a person reads
+ * one, by the readers field of a record, and makes a member the first time one is opened
+ */
+export interface DatasetFamilies {
+    /** Whether the person's party is in the field of the record of the readers dataset; the owner reads every member */
+    admits(person: string, readers: { readonly dataset: string; readonly key: string; readonly field: string }): Promise<boolean>;
+    /** Makes the member with the family's model when it does not exist; false when it cannot be made */
+    ensure(member: string, family: string): Promise<boolean>;
+}
+
+/** The id of a family's member: lower-case letters and digits in words joined by single dashes */
+const MEMBER_ID = /^(?=.{1,63}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** What joins a family's name and a member's id, `<family>--<id>`: part names never nest, and an id holds no double dash */
+export const FAMILY_MARK = '--';
+
+/** A family binding of a member: its family, the path that holds the member's id and where its readers are listed */
+interface Family {
+    readonly name: string;
+    readonly each: string;
+    readonly readers: { readonly dataset: string; readonly binding: string; readonly field: string } | undefined;
+    /** Counts the openings, so an older one that finishes late changes nothing */
+    turn: number;
+}
+
 /** One binding of a running instance to a shared dataset */
 interface Member {
     readonly namespace: string;
+    /** The dataset whose model the binding's records are checked against: a family's own for a family binding */
     readonly dataset: string;
+    /** The dataset the session is open with: the dataset, a family's member, or undefined while none is open */
+    open: string | undefined;
+    readonly person: string;
+    readonly family: Family | undefined;
     /** `$.data.{binding}` */
     readonly base: string;
     readonly authority: Authority;
@@ -98,7 +129,9 @@ export class DatasetHub implements InstanceDataGate {
         /** Whether a dataset exists: a binding to one that does not is left alone */
         private readonly exists: (dataset: string) => Promise<boolean>,
         private readonly open: DatasetSessionOpener,
-        private readonly report: Pick<Report, 'info'>
+        private readonly report: Pick<Report, 'info'>,
+        /** Opens dataset families' members; without it every member is read by whoever binds it, and made when it does not exist */
+        private readonly families?: DatasetFamilies
     ) {}
 
     /**
@@ -114,7 +147,26 @@ export class DatasetHub implements InstanceDataGate {
             if (declared.dataset === undefined) continue;
             if (!(await this.exists(declared.dataset))) continue;
             await this.models.load(declared.dataset);
-            const member: Member = { namespace, dataset: declared.dataset, base: `$.data.${binding}`, authority, deliver, copy: declared.scope === 'person', seen: undefined, session: undefined, requests: [], write: undefined };
+            const readersDataset = declared.readers === undefined ? undefined : bindings[declared.readers.binding]?.dataset;
+            const family: Family | undefined =
+                declared.each === undefined
+                    ? undefined
+                    : { name: declared.dataset, each: declared.each, readers: declared.readers === undefined || readersDataset === undefined ? undefined : { ...declared.readers, dataset: readersDataset }, turn: 0 };
+            const member: Member = {
+                namespace,
+                dataset: declared.dataset,
+                open: family === undefined ? declared.dataset : undefined,
+                person,
+                family,
+                base: `$.data.${binding}`,
+                authority,
+                deliver,
+                copy: declared.scope === 'person',
+                seen: undefined,
+                session: undefined,
+                requests: [],
+                write: undefined
+            };
             members.push(member);
             removers.push(authority.onChange(member.base, (context) => this.guardClient(member, context)));
         }
@@ -122,7 +174,20 @@ export class DatasetHub implements InstanceDataGate {
         this.attached.set(namespace, attached);
         removers.push(authority.onApplied((change) => this.applied(namespace, [change])));
         removers.push(authority.onEmit((name, value) => this.emitted(attached, name, value)));
+        // a family binding opens the member its each path names, again whenever the path changes
+        removers.push(
+            authority.onChanges((changes) => {
+                for (const member of members) {
+                    const each = member.family?.each;
+                    if (each !== undefined && changes.some((change) => isAtOrBelow(change.path, each) || isAtOrBelow(each, change.path))) void this.openFamily(attached, member, false);
+                }
+            })
+        );
         for (const member of members) {
+            if (member.family !== undefined) {
+                await this.openFamily(attached, member, false);
+                continue;
+            }
             if (member.copy) {
                 member.session = await this.open(ownerOfTestPerson(person) ?? person, member.dataset, {
                     onRecords: (records) => this.follow(member, records),
@@ -132,22 +197,77 @@ export class DatasetHub implements InstanceDataGate {
                 if (attached.closed) member.session.close();
                 continue;
             }
-            member.session = await this.open(person, member.dataset, {
-                onRecords: (records) => this.reconcile(member, records),
-                onRequests: (requests) => {
-                    member.requests = requests.map((request) => asBinding(request, member.base));
-                    this.sendRequests(attached);
-                },
-                onRejected: (reason) => this.report.info('Shared data refused', { dataset: member.dataset, instance: namespace, reason }),
-                onAccess: (write) => {
-                    member.write = write;
-                    this.sendAccess(attached);
-                }
-            });
-            if (attached.closed) member.session.close();
+            await this.connect(attached, member, member.dataset);
         }
         // The instance's logic starts on the dataset's records, so what it derives is checked against them
         await Promise.all(members.map((member) => member.session?.ready(FIRST_RECORDS_MS)));
+    }
+
+    /** Opens a binding's session with a dataset as the instance's person */
+    private async connect(attached: Attached, member: Member, dataset: string): Promise<void> {
+        // a session of a member closed since says nothing more
+        const current = (): boolean => member.open === dataset;
+        member.session = await this.open(member.person, dataset, {
+            onRecords: (records) => {
+                if (!current()) return;
+                this.reconcile(member, records);
+                this.readersChanged(attached, member);
+            },
+            onRequests: (requests) => {
+                if (!current()) return;
+                member.requests = requests.map((request) => asBinding(request, member.base));
+                this.sendRequests(attached);
+            },
+            onRejected: (reason) => this.report.info('Shared data refused', { dataset, instance: member.namespace, reason }),
+            onAccess: (write) => {
+                if (!current()) return;
+                member.write = write;
+                this.sendAccess(attached);
+            }
+        });
+        if (attached.closed || !current()) member.session.close();
+    }
+
+    /**
+     * Opens the member of a family binding that its each path names, `<family>--<id>`, when the person reads it (their
+     * party is in the readers field of record `<id>`), making it the first time; closes the one open before. With
+     * `check`, a member already open is checked again: its readers changed
+     */
+    private async openFamily(attached: Attached, member: Member, check: boolean): Promise<void> {
+        const family = member.family as Family;
+        const turn = ++family.turn;
+        const id = member.authority.get(family.each);
+        const name = typeof id === 'string' && MEMBER_ID.test(id) ? `${family.name}${FAMILY_MARK}${id}` : undefined;
+        if (!check && name !== undefined && name === member.open) return;
+        const admitted =
+            name !== undefined &&
+            (family.readers === undefined || this.families === undefined || (await this.families.admits(member.person, { dataset: family.readers.dataset, key: id as string, field: family.readers.field }))) &&
+            (await (this.families?.ensure(name, family.name) ?? this.exists(name)));
+        if (turn !== family.turn || attached.closed) return;
+        if (admitted && name === member.open && member.session !== undefined) return;
+        member.session?.close();
+        member.session = undefined;
+        member.open = undefined;
+        member.write = undefined;
+        member.requests = [];
+        if (admitted) {
+            await this.models.load(name);
+            if (turn !== family.turn || attached.closed) return;
+            member.open = name;
+            await this.connect(attached, member, name);
+            return;
+        }
+        // nothing open: the binding shows no records
+        const shown = member.authority.get(member.base);
+        if (isJsonObject(shown as JsonValue) && Object.keys(shown as JsonObject).length > 0) member.deliver([{ path: member.base, op: 'set', value: {} }]);
+        this.sendAccess(attached);
+    }
+
+    /** A binding's records arrived: the family members whose readers it lists are checked again */
+    private readersChanged(attached: Attached, readers: Member): void {
+        for (const member of attached.members) {
+            if (member.family?.readers !== undefined && `$.data.${member.family.readers.binding}` === readers.base && member.open !== undefined) void this.openFamily(attached, member, true);
+        }
     }
 
     /** Stops keeping the namespace's instance in step: its sessions close */
@@ -208,6 +328,9 @@ export class DatasetHub implements InstanceDataGate {
     }
 
     private reasonFor(member: Member, writes: readonly ServerWrite[]): string | undefined {
+        if (member.family !== undefined && member.open === undefined && writes.some((write) => isAtOrBelow(write.path, member.base) || isAtOrBelow(member.base, write.path))) {
+            return `No dataset of the family ${member.family.name} is open at ${member.base}`;
+        }
         return recordsReason(this.models.fields(member.dataset), member.dataset, member.base, (path) => member.authority.get(path) as JsonValue | undefined, writes);
     }
 
@@ -245,7 +368,7 @@ export class DatasetHub implements InstanceDataGate {
 
     /** The rights on a dataset changed: every binding of it connects again with what its person holds now */
     renew(dataset: string): void {
-        for (const attached of this.attached.values()) for (const member of attached.members) if (member.dataset === dataset && !member.copy) member.session?.renew();
+        for (const attached of this.attached.values()) for (const member of attached.members) if (member.open === dataset && !member.copy) member.session?.renew();
     }
 
     /** What the person may change of the instance's shared bindings, emitted to its clients in the bindings' paths */

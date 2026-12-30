@@ -94,6 +94,7 @@ import type { PageAppDocument } from '../pages/SeedPages.js';
 import type { PageContract } from '../pages/contracts.js';
 import { APP_PAGE_CSS, APP_PAGE_JS, appPage } from '../http/appPage.js';
 import type { AppPageLive } from '../http/appPage.js';
+import type { RuntimeMe } from '../../stateui/index.js';
 import { run } from '../stateui/run.js';
 import type { HomeCard, HomeData } from '../home/HomeApp.js';
 import type { Identity, Profile, User } from '../accounts/identity.js';
@@ -906,6 +907,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     ],
                     logicLimits: options.logicLimits ?? DEFAULT_LOGIC_LIMITS,
                     jobs: logicJobs,
+                    // who each person is here, for their instances' server-lane logic (`$.runtime.me`)
+                    me: async (person) => runtimeMe(person, await owners.nameOf(workspaceId)),
                     ...(search !== undefined && { catalogMeanings: search.catalogMeanings, procedures: search.procedures(workspaceId, () => (made as StateUiServices).parts) }),
                     ...(options.browser !== undefined && { browser: () => options.browser as PreviewBrowser }),
                     // The agent's pages load this server over loopback (`origin`), signed in with the workspace's agent session
@@ -1655,6 +1658,13 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         return query.get('defaults') === '1' || query.get('run') === 'defaults';
     }
 
+    /** Who is using an app of a workspace (its owner number), for the app's `$.runtime.me` (docs/design/stateui-hard-ip-gaps.md, G1) */
+    async function runtimeMe(userId: string, workspaceOwner: string): Promise<RuntimeMe> {
+        const workspaceId = await owners.idOfName(workspaceOwner);
+        const role = userId.toLowerCase() === workspaceId.toLowerCase() ? 'owner' : ((await stores.directory.orgOfWorkspace(workspaceId, userId))?.role ?? 'guest');
+        return { owner: await owners.nameOf(userId), party: await stores.parties.partyOf(workspaceId, userId), workspace: workspaceOwner, role };
+    }
+
     async function tenant(request: IncomingMessage): Promise<TenantAnswer> {
         const who = await signedIn(request);
         if (who === undefined) {
@@ -1681,6 +1691,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     ...(allows(place.permission, 'edit') && defaultsRun(request) ? { person: defaultsPersonOf(place.workspaceId) } : !(allows(place.permission, 'edit') && testRun(request)) && { person: who.user.id }),
                     access: allows(place.permission, 'edit') ? 'owner' : place.permission === 'use' ? 'use' : 'view',
                     reader: { subject: await owners.nameOf(who.user.id) },
+                    me: await runtimeMe(who.user.id, place.services.instanceViews.owner),
                     retain: (close) => {
                         const release = workspaces.retain(place.workspaceId);
                         const untrackSession = track(sessionSockets, key, close);
@@ -1704,7 +1715,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             if (shared !== undefined) {
                 // An org that keeps its links to members: someone who left it, or never joined, no longer reaches its apps
                 if (!(await linkAllowed(shared.live.ownerId, who.user.id))) return { refuse: 404 };
-                return { tenant: { ...(await sharedTenant(shared.live, who.user.id, key, shared.usedBefore === true)), reader: { subject: await owners.nameOf(who.user.id), entry: shared.live.entry } } };
+                const sharedAnswer = await sharedTenant(shared.live, who.user.id, key, shared.usedBefore === true);
+                return { tenant: { ...sharedAnswer, reader: { subject: await owners.nameOf(who.user.id), entry: shared.live.entry }, me: await runtimeMe(who.user.id, sharedAnswer.instances.owner) } };
             }
         }
         // Their own workspace: the app at its address is real use, their own instance; the editor is the test run
@@ -1715,6 +1727,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             instances: services.instanceViews,
             streams: services.mediaEdge,
             ...(!testRun(request) && { person: who.user.id }),
+            me: await runtimeMe(who.user.id, services.instanceViews.owner),
             retain: (close) => {
                 const release = workspaces.retain(who.user.id);
                 const open = sessionSockets.get(key) ?? new Set();
@@ -2473,7 +2486,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             grant,
             ...(chunk3d !== undefined && { chunk3d: chunk3d.hash }),
             ...(locale !== undefined && { locale }),
-            hostKeys: [ZOOM_KEYS.in, ZOOM_KEYS.out]
+            hostKeys: [ZOOM_KEYS.in, ZOOM_KEYS.out],
+            ...(!defaults && { me: await runtimeMe(person, services.instanceViews.owner) })
         };
         const brand = settings.current.name;
         const address = new URL(request.url ?? '/', 'http://localhost');

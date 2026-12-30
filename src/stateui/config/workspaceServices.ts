@@ -21,6 +21,8 @@ import { InstanceViews } from '../infrastructure/preview/InstanceViews.js';
 import { PreviewHub } from '../infrastructure/preview/PreviewHub.js';
 import { FileUiInstanceRepository } from '../infrastructure/storage/FileUiInstanceRepository.js';
 import { DatasetNamespaces } from '../infrastructure/sync/DatasetNamespaces.js';
+import type { StampParties } from '../infrastructure/sync/stamps.js';
+import type { RuntimeMe } from '../domain/RuntimeMe.js';
 import { PartNamespaces } from '../infrastructure/statenet/PartNamespaces.js';
 import { FileReleasedBodies } from '../infrastructure/storage/releasedBodyStores.js';
 import { ICONS_ADDRESS_OWNER, IMAGES_ADDRESS_OWNER, LIBRARY_ADDRESS_OWNER, LibraryReleases, THEMES_ADDRESS_OWNER, UNIVERSAL_ADDRESS_OWNER } from '../application/LibraryReleases.js';
@@ -48,6 +50,7 @@ import { ExternalReads } from '../infrastructure/sync/ExternalReads.js';
 import type { SharedData } from '../infrastructure/sync/ExternalReads.js';
 import { AppAuthorities } from '../infrastructure/sync/AppAuthorities.js';
 import { AuthorityInstanceStates } from '../infrastructure/sync/AuthorityInstanceStates.js';
+import { ownerOfTestPerson } from '../domain/InstanceKey.js';
 import { DatasetHub } from '../infrastructure/sync/DatasetHub.js';
 import { DatasetModels } from '../infrastructure/sync/DatasetModels.js';
 import { DatasetSessions } from '../infrastructure/sync/DatasetSessions.js';
@@ -120,6 +123,13 @@ export interface DatasetAccess {
     watch?(listener: (dataset: string) => void): () => void;
     /** A person (an owner number) added a record to a dataset */
     created?(actor: string, dataset: string, key: string): void;
+    /** The members' parties by owner number, for fields stamped `actor`; without it a writer's party is their number */
+    readonly parties?: StampParties;
+    /**
+     * The party of the person an instance acts for (as `accessFor` names them), which a dataset family's readers list;
+     * undefined for the owner, who reads every member. Without it every person reads every member
+     */
+    partyOf?(person: string): Promise<string | undefined>;
 }
 
 /**
@@ -214,6 +224,8 @@ export interface WorkspaceServicesOptions {
     readonly agentAnswers?: boolean;
     /** Bounds on each instance's logic, for a server that runs logic other people wrote */
     readonly logicLimits?: AppLogicLimits;
+    /** Who a person is in the workspace, read as `$.runtime.me` by their instance's logic (docs/design/stateui-hard-ip-gaps.md, G1) */
+    readonly me?: (person: string) => Promise<RuntimeMe | undefined>;
     /**
      * Where the logic keeps its `after`, `at` and `every` timers as durable jobs, fired by the host's job runner
      * (`JobRunner`); absent: they run in memory while an instance runs, within a day
@@ -367,7 +379,8 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
         parts: partNamespaces,
         ...(access !== undefined && { context: () => access.context() }),
         ...(access?.requests !== undefined && { requests: access.requests }),
-        ...(access?.created !== undefined && { created: (dataset: string, key: string, actor: string) => access.created?.(actor, dataset, key) })
+        ...(access?.created !== undefined && { created: (dataset: string, key: string, actor: string) => access.created?.(actor, dataset, key) }),
+        ...(access?.parties !== undefined && { parties: access.parties })
     });
     let instanceHost: ((address: string) => Promise<Authority | undefined>) | undefined;
     let instanceRelease: ((address: string) => Promise<void>) | undefined;
@@ -425,7 +438,24 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
                 connect: connectDataset,
                 ...handlers
             }),
-        options.report
+        options.report,
+        {
+            admits: async (person, readers) => {
+                if (access?.partyOf === undefined || person === ownerId || ownerOfTestPerson(person) !== undefined) return true;
+                const party = await access.partyOf(person);
+                if (party === undefined) return true;
+                const record = (await parts.findByName('data', readers.dataset))?.body.records[readers.key];
+                const listed = record?.[readers.field];
+                return Array.isArray(listed) ? listed.includes(party) : listed === party;
+            },
+            ensure: async (member, family) => {
+                if ((await parts.findByName('data', member)) !== undefined) return true;
+                const model = (await parts.findByName('data', family))?.body.model;
+                if (typeof model !== 'string') return false;
+                const created = await parts.create({ kind: 'data', name: member, body: { model, records: {} } });
+                return created.kind === 'created' || (await parts.findByName('data', member)) !== undefined;
+            }
+        }
     );
     const unwatchRights = access?.watch?.((dataset) => datasets.renew(dataset));
     const authorities = new AppAuthorities(
@@ -442,6 +472,7 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
             functions: options.functions,
             ...(options.agentAnswers !== undefined && { agentAnswers: options.agentAnswers }),
             ...(options.logicLimits !== undefined && { limits: options.logicLimits }),
+            ...(options.me !== undefined && { me: options.me }),
             ...(options.jobs !== undefined && { jobs: options.jobs })
         },
         datasets,

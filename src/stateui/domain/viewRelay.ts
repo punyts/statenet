@@ -1,3 +1,4 @@
+import type { RuntimeMe } from './RuntimeMe.js';
 /**
  * The messages between the live views and the server when both talk through a statenet (`@punyts/statenet`): they ride
  * the state-sync protocol's `emit`, which the statenet relays between the clients of an app's namespace (from an app
@@ -39,6 +40,8 @@ export interface DirectoryEntry {
     readonly namespace: string;
     readonly revision: number;
     readonly updatedAt: string;
+    /** Who uses the app here, which the view writes to `$.runtime.me` (docs/design/stateui-hard-ip-gaps.md, G1) */
+    readonly me?: RuntimeMe;
 }
 
 /** Splits a message into envelopes */

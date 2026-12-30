@@ -215,6 +215,22 @@ Postgres code.
 The brand texts (`src/edge/http/text.ts`), the inviter's name in org mail and the logo are still Magnetic's; they
 become the system owner's settings later (docs/design/statenet-seed.md, "Proposed, not yet decided").
 
+### People, stamps and private datasets
+An app knows who uses it: the edge writes `{ owner, party, workspace, role }` to `$.runtime.me` on each app page
+(`data-me`; role `owner`, the org role, or `guest` of a shared app), and server-lane logic reads the same value. The
+party is the person's account in the workspace (`PartyStore`, edge records `parties.<userId>`), made when they join it
+or first open a shared app, so records name a party, never a user id or an email.
+
+A model field with `stamp: 'actor'` or `stamp: 'now'` is set by the dataset's authority when a record is added
+(`stampRecords`): the writer's party or the time, refusing any other value and any later change. The dataset setting
+`add` lets people add records and change only their own (bound rights `read` and `add`, and a `created` right on each
+record they add).
+
+A dataset family (`uses.data.messages: { dataset: 'chat', each: '$.app.room', readers: 'rooms.members' }`) is opened
+at run time: `DatasetHub` opens the member `chat--<id>` named by the `each` path for a person whose party the readers
+field of record `<id>` lists (the owner reads all), making it with the family's model the first time, and checks the
+readers again when they change. A member has its family's setting unless it is given its own.
+
 ### Connections and hooks
 A workspace's connections (`src/edge/connections/`) are the outside APIs its apps call with `$.functions.host.http`. A connection has a base URL, a sign-in (a key, OAuth 2 client credentials or a Connect sign-in) and headers; each endpoint has a method, a path, query, headers and a body (JSON, form or text) whose `{param}`s are filled from the request, and `{secret.<name>}` in a header names a sealed secret of the connection. An endpoint answers a value, or records at a path, mapped by `@punyts/expression` expressions (`title = $.name`) and read over cursor, page, offset or Link pages. Idempotent calls are retried on 429 and 5xx. A connection made for a person is used only by logic running for that person. `CONNECTION_TEMPLATES` are ready connections the agent lists and takes (`connection_templates`, `connection_take`).
 

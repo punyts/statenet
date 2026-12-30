@@ -1,3 +1,4 @@
+import type { RuntimeMe } from '../../domain/RuntimeMe.js';
 import busboy from 'busboy';
 import { createServer } from 'node:http';
 import { createServer as createSecureServer } from 'node:https';
@@ -68,6 +69,8 @@ export interface HttpTenant {
      * person no longer has, such as their own after a move from `use` to `view`
      */
     readonly forget?: readonly string[];
+    /** Who is using the app, written to its `$.runtime.me` (docs/design/stateui-hard-ip-gaps.md, G1) */
+    readonly me?: RuntimeMe;
 }
 
 /**
@@ -430,7 +433,7 @@ export async function startHttpServer(options: HttpServerOptions): Promise<Runni
         );
     }
 
-    async function appRoute({ instances, person, forget, reader, streams }: HttpTenant, request: IncomingMessage, response: ServerResponse, appId: string): Promise<void> {
+    async function appRoute({ instances, person, forget, reader, streams, me }: HttpTenant, request: IncomingMessage, response: ServerResponse, appId: string): Promise<void> {
         const part = await instances.find(appId);
         if (part === undefined) throw new HttpError(404, 'No app with this id', 'not_found');
         const headless = /HeadlessChrome/.test(request.headers['user-agent'] ?? '');
@@ -453,6 +456,7 @@ export async function startHttpServer(options: HttpServerOptions): Promise<Runni
                 viewKind: headless ? 'headless' : 'browser',
                 namespace: instances.namespace(part, person),
                 ...(forget !== undefined && forget.length > 0 && { forget }),
+                ...(me !== undefined && { me }),
                 ...(streams !== undefined && { paths: streams.pathsOf(part.id, person), grant: await grants.issue(instances.owner, streams.addressOf(part.id, person), reader) })
             }),
             { 'Content-Security-Policy': inPage === undefined ? hostPageCsp(runtimeOrigin) : APP_PAGE_CSP, 'Cache-Control': 'no-store' }

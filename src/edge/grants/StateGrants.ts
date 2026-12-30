@@ -18,10 +18,10 @@ export type GrantKind = 'share' | 'passed' | 'org-read' | 'bound';
 const DAY_MS = 86_400_000;
 
 /** The stores grants are read from and written to */
-export type GrantStores = Pick<EdgeStores, 'permissions' | 'directory' | 'apps' | 'datasetSettings'>;
+export type GrantStores = Pick<EdgeStores, 'permissions' | 'directory' | 'apps' | 'datasetSettings' | 'parties'>;
 
 /** The rights of a `bound` entry under a setting */
-const boundRights = (setting: DatasetSetting): GrantRight[] => (setting.rights === 'request' ? ['read', 'request'] : setting.rights === 'read' ? ['read'] : ['read', 'write']);
+const boundRights = (setting: DatasetSetting): GrantRight[] => (setting.rights === 'request' ? ['read', 'request'] : setting.rights === 'read' ? ['read'] : setting.rights === 'add' ? ['read', 'add'] : ['read', 'write']);
 
 /** A state grant or dataset share, with people, workspaces and orgs by their ids */
 export interface GrantRecord {
@@ -159,6 +159,13 @@ export interface WorkspaceDatasetAccess {
     watch(listener: (dataset: string) => void): () => void;
     /** A person (by owner number) added a record: under a setting lower than write, they get a right to change it */
     created(actor: string, dataset: string, key: string): void;
+    /** The members' parties by owner number, for fields stamped `actor` (docs/design/stateui-hard-ip-gaps.md, G1) */
+    readonly parties: {
+        party(person: string): string | null | undefined;
+        load(person: string): Promise<void>;
+    };
+    /** The party of a person (a user id) that a dataset family's readers list; undefined for the workspace's owner */
+    partyOf(person: string): Promise<string | undefined>;
 }
 
 /** Turns the table's refusal into the org error the routes answer */
@@ -299,7 +306,7 @@ export class StateGrants {
                 subject: depth === 0 && holder !== undefined ? holder : subjectName(entry.subject),
                 owner: entry.owner,
                 pattern: entry.pattern,
-                rights: entry.rights.filter((right): right is GrantRight => right === 'read' || right === 'write' || right === 'request'),
+                rights: entry.rights.filter((right): right is GrantRight => right === 'read' || right === 'write' || right === 'request' || right === 'add'),
                 issued: now.getTime(),
                 expires: ends,
                 ...(requesting && { lasts: entry.until === undefined ? now.getTime() + MAX_REQUEST_MS : Date.parse(entry.until) }),
@@ -583,6 +590,8 @@ export class StateGrants {
 
     /** What the sessions of a workspace's datasets are checked with, renewed with and told of new records by */
     datasetAccessFor(workspaceId: string, report: (message: string, fields?: Record<string, unknown>) => void = () => undefined): WorkspaceDatasetAccess {
+        // parties never change once made, so what was read is kept
+        const parties = new Map<string, string>();
         return {
             context: () => this.accessContext(),
             accessFor: (person, dataset) => this.boundAccess(person, workspaceId, dataset),
@@ -592,13 +601,33 @@ export class StateGrants {
                 }),
             created: (actor, dataset, key) => {
                 this.recordCreated(workspaceId, dataset, key, actor).catch((error: unknown) => report('A right to an added record was not made', { dataset, error: error instanceof Error ? error.message : 'unknown' }));
+            },
+            partyOf: async (person) => (person.toLowerCase() === workspaceId.toLowerCase() ? undefined : this.memberParty(workspaceId, person)),
+            parties: {
+                party: (person) => parties.get(person),
+                load: async (person) => {
+                    const userId = await this.owners.idOfName(person);
+                    parties.set(person, await this.memberParty(workspaceId, userId));
+                }
             }
         };
     }
 
+    /**
+     * A person's party in a workspace (docs/design/stateui-hard-ip-gaps.md, G1), made the first time it is asked for: its
+     * members get one when they join, and a guest of a shared app when they first write or open one, so what anyone
+     * adds names them honestly
+     */
+    memberParty(workspaceId: string, userId: string): Promise<string> {
+        return this.stores.parties.partyOf(workspaceId, userId);
+    }
+
     /** What people using a workspace's apps may do to one of its datasets; the default when nobody set it */
     async datasetSetting(workspaceId: string, dataset: string): Promise<DatasetSetting> {
-        return (await this.datasetSettings(workspaceId)).get(dataset) ?? DEFAULT_DATASET_SETTING;
+        const settings = await this.datasetSettings(workspaceId);
+        // a member of a dataset family, <family>--<id>, has its family's setting unless it was given its own
+        const family = dataset.includes('--') ? dataset.slice(0, dataset.lastIndexOf('--')) : undefined;
+        return settings.get(dataset) ?? (family === undefined ? undefined : settings.get(family)) ?? DEFAULT_DATASET_SETTING;
     }
 
     /** The settings of a workspace's datasets that were set, by dataset name */
@@ -612,7 +641,7 @@ export class StateGrants {
      * days alone is written to them. Answers how many entries were revoked
      */
     async setDatasetSetting(workspaceId: string, dataset: string, setting: DatasetSetting, by: string, now: Date = new Date()): Promise<number> {
-        if (setting.rights !== 'write' && setting.rights !== 'request' && setting.rights !== 'read') throw new OrgError(400, 'People using the apps write a dataset, request changes or only read it.');
+        if (setting.rights !== 'write' && setting.rights !== 'request' && setting.rights !== 'read' && setting.rights !== 'add') throw new OrgError(400, 'People using the apps write a dataset, request changes, add records or only read it.');
         if (!Number.isInteger(setting.requestDays) || setting.requestDays < 1 || setting.requestDays > 30) throw new OrgError(400, 'Requests wait 1 to 30 days.');
         const partId = await this.stores.datasetSettings.partId(workspaceId, dataset);
         if (partId === undefined) throw new OrgError(404, 'No such dataset.');

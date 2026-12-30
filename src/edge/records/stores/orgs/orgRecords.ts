@@ -5,6 +5,7 @@ import type { AccountRecord, GroupRecord, InviteRecord, OrgRecord, ScimUserRecor
 import { collection, pathOf, recordAt } from '../../records.js';
 import type { EdgeChange, EdgeRecords, EdgeWrite } from '../../records.js';
 import { auditWrite } from '../../audit.js';
+import { partyWrite } from '../accounts/Parties.js';
 import { ACCESS_KINDS, membersSubject, ownerSubject } from '../../../stores/permissions.js';
 import type { PermissionStore } from '../../../stores/permissions.js';
 import { atLeast, ORG_ROLE_RANK, OrgError } from '../../../stores/orgs.js';
@@ -165,6 +166,12 @@ export const anotherOwner = (records: JsonObject, leaving: string): boolean => O
 /** Whether the org's SCIM provisioning holds a member (SCIM is on, and their pushed user is active) */
 export function scimHolds(records: JsonObject, userId: string): boolean {
     return scimIn(records) !== undefined && Object.values(scimUsersIn(records)).some((user) => user.userId === userId && user.active);
+}
+
+/** Gives a person who joins the org a party in its workspace, kept after they leave (docs/design/stateui-hard-ip-gaps.md, G1) */
+export function joinParty(draft: Draft, userId: string): void {
+    const write = partyWrite(draft.records, userId, draft.now);
+    if (write !== undefined) draft.set(write.value, ...write.keys);
 }
 
 /** Takes a member out of the org in a draft: their groups' membership and the membership; their permissions go after */

@@ -17,6 +17,10 @@ export interface InstanceBinding {
     readonly scope: BindingScope;
     readonly model?: string;
     readonly dataset?: string;
+    /** A family binding: the path whose value is the id of the member dataset shown, `<dataset>--<id>` */
+    readonly each?: string;
+    /** A family binding's readers: the binding and field whose record `<id>` lists the parties that read the member */
+    readonly readers?: { readonly binding: string; readonly field: string };
 }
 
 /** What a running instance starts from: its key, the assembled document and the app's data bindings */
@@ -38,7 +42,7 @@ export function definitionText(start: InstanceStart): string {
     const data = start.document['data'];
     const shared = Object.keys(start.bindings).filter((name) => start.bindings[name]?.dataset !== undefined);
     const kept = data !== null && typeof data === 'object' && !Array.isArray(data) ? Object.fromEntries(Object.entries(data).filter(([name]) => !shared.includes(name))) : data;
-    const declared = Object.fromEntries(Object.entries(start.bindings).map(([name, binding]) => [name, binding.dataset !== undefined ? { dataset: binding.dataset } : { model: binding.model }]));
+    const declared = Object.fromEntries(Object.entries(start.bindings).map(([name, binding]) => [name, binding.dataset !== undefined ? { dataset: binding.dataset, ...(binding.each !== undefined && { each: binding.each }) } : { model: binding.model }]));
     return JSON.stringify([{ ...start.document, data: kept }, declared]);
 }
 
@@ -67,11 +71,25 @@ export async function assembleInstance(parts: UiPartRepository, app: UiPart<'app
         // a composed binding is computed when the app is assembled, and never stored
         if (!('dataset' in binding) && binding.scope === 'composed') continue;
         if (!('dataset' in binding)) bindings[name] = { scope: 'person', model: binding.model };
-        else if (!test) bindings[name] = { scope: 'shared', dataset: binding.dataset };
+        else if (!test) bindings[name] = familyBinding(binding);
         else {
             const model = (await parts.findByName('data', binding.dataset))?.body.model;
-            bindings[name] = typeof model === 'string' ? { scope: 'person', model, dataset: binding.dataset } : { scope: 'shared', dataset: binding.dataset };
+            // a test run's family binding is the test person's own records of the family's model
+            if (binding.each !== undefined) bindings[name] = { scope: 'person', model: typeof model === 'string' ? model : binding.dataset };
+            else bindings[name] = typeof model === 'string' ? { scope: 'person', model, dataset: binding.dataset } : { scope: 'shared', dataset: binding.dataset };
         }
     }
     return { key, document: JSON.parse(JSON.stringify(document as unknown as LibraryJsonValue)) as UiDocument, bindings };
+}
+
+/** A shared binding as the instance keeps it: a dataset, or a family of datasets with its each path and readers */
+function familyBinding(binding: { readonly dataset: string; readonly each?: string; readonly readers?: string }): InstanceBinding {
+    if (binding.each === undefined) return { scope: 'shared', dataset: binding.dataset };
+    const [readersBinding, field] = binding.readers?.split('.') ?? [];
+    return {
+        scope: 'shared',
+        dataset: binding.dataset,
+        each: binding.each,
+        ...(readersBinding !== undefined && field !== undefined && { readers: { binding: readersBinding, field } })
+    };
 }

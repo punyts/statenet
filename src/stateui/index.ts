@@ -83,6 +83,7 @@ export * from './domain/InstanceKey.js';
 export * from './domain/JsonValue.js';
 export * from './domain/PartNamespace.js';
 export * from './domain/StateAddress.js';
+export * from './domain/RuntimeMe.js';
 export * from './domain/UiApp.js';
 export * from './domain/UiBuildError.js';
 export * from './domain/UiPart.js';

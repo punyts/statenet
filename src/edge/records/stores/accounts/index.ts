@@ -13,3 +13,5 @@ export { Sessions } from './Sessions.js';
 export { ShareAnswers } from './ShareAnswers.js';
 export type { ShareAnswerRecord } from './ShareAnswers.js';
 export { Stamps } from './Stamps.js';
+export { Parties, partyIn } from './Parties.js';
+export type { PartyRecord } from './Parties.js';

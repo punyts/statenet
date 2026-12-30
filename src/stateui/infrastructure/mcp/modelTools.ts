@@ -10,7 +10,7 @@ import type { ParsedArguments, ToolOutcome, UiToolDefinition } from './toolKit.j
 const VALIDATOR_NAMES = Object.keys(VALIDATORS).sort();
 
 /** The keys of a field declaration an operation item carries, beyond `type` */
-const DECLARATION_KEYS = ['default', 'required', 'validators', 'embed', 'label', 'description', 'model', 'reference', 'units', 'sensitive', 'from', 'expression'] as const;
+const DECLARATION_KEYS = ['default', 'required', 'validators', 'embed', 'label', 'description', 'model', 'reference', 'units', 'sensitive', 'stamp', 'from', 'expression'] as const;
 
 const MODEL_ITEMS = {
     op: {
@@ -29,6 +29,7 @@ const MODEL_ITEMS = {
     reference: { type: 'string', description: 'set, a code field only (required): the reference set its codes come from' },
     units: { type: 'string', description: 'set, a quantity field only (required): the unit set (a reference set with a dimension) of its { value, unit, uncertainty? }' },
     sensitive: { type: 'boolean', description: 'set only: true keeps the value on the server, never synced, logged or embedded' },
+    stamp: { type: 'string', enum: ['actor', 'now'], description: 'set only: the server sets the value when a record is added and refuses any other; actor is the party of the person who adds it (reference or string), now the time (dateTime); a change never alters it' },
     from: { type: 'string', description: 'set, a composed model\'s field only: <source>.<field> it is picked from' },
     expression: { type: 'string', description: 'set, a composed model\'s field only: an expression over the sources ($.order.price * $.order.quantity)' },
     default: { type: 'json', description: 'set only: the value a record without one takes; it must fit the type and the validators' },

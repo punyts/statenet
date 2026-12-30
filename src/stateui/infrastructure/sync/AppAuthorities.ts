@@ -1,5 +1,6 @@
 import type { Report } from '@punyts/core';
 import { FunctionTable } from '@punyts/stateui-app/core';
+import type { RuntimeMe } from '../../domain/RuntimeMe.js';
 import type { ComponentLibrary, FunctionCatalog, FunctionCode, LogicEffectInfo, LogicFireOutcome, LogicJob, LogicJobs, LogicTraceRun } from '@punyts/stateui-app/core';
 import type { JsonValue as SyncValue } from '@punyts/state-sync';
 import { createAuthority } from '@punyts/state-sync/authority';
@@ -112,6 +113,8 @@ export interface AppLogicOptions {
     agentAnswers?: boolean;
     /** Bounds on each instance's logic */
     limits?: AppLogicLimits;
+    /** Who a person is in the workspace, which their instance's logic reads as `$.runtime.me` (docs/design/stateui-hard-ip-gaps.md, G1) */
+    me?: (person: string) => Promise<RuntimeMe | undefined>;
     /**
      * Where each instance's logic keeps its `after`, `at` and `every` timers as durable jobs, which the job runner fires
      * (`JobRunner`); absent: they run in memory while the instance runs, within a day
@@ -338,6 +341,9 @@ export class AppAuthorities {
                 : instanceJobs(this.logic.jobs, { workspaceId: key.ownerId, appId: key.appId, person: key.person }, (reason) => report.info('App jobs were not stored', { app: appId, reason }))
         );
         this.logics.set(namespace, logic);
+        if (person !== undefined && this.logic.me !== undefined) {
+            void this.logic.me(person).then((me) => logic.setMe(me), () => undefined);
+        }
         try {
             logic.setDocument(document, { derive });
         } catch (error) {

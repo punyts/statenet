@@ -34,4 +34,37 @@ describe('AppAuthorities', () => {
         expect(authority.get('$.app.title.label')).toBe('Open orders');
         await authorities.close();
     });
+    it('should show two people in one shared-dataset app what the other shares on the same thread: who is typing', async () => {
+        // Arrange
+        const chat = {
+            app: { component: 'panel' },
+            data: { messages: {} },
+            share: [{ path: '$.screens.chat.typing', by: '$.screens.chat.thread' }],
+            ephemeral: ['$.screens.chat.typing', '$.peers'],
+            local: [],
+            secret: []
+        } as unknown as UiDocument;
+        const authorities = new AppAuthorities(() => undefined);
+        const bindings = { messages: { scope: 'shared' as const, dataset: 'messages' } };
+        const ana = await authorities.instance({ key: { person: 'ana', ownerId: 'org-1', appId: 'chat' }, document: chat, bindings }, createMemoryNamespaceStorage());
+        const ben = await authorities.instance({ key: { person: 'ben', ownerId: 'org-1', appId: 'chat' }, document: chat, bindings }, createMemoryNamespaceStorage());
+        const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
+        // each opens thread t1
+        submit(ana, 'c0', '$.screens.chat.thread', 't1');
+        submit(ben, 'c00', '$.screens.chat.thread', 't1');
+        await settle();
+
+        // Act
+        submit(ana, 'c1', '$.screens.chat.typing', true);
+        await settle();
+        const seen = ben.get('$.peers.screens__chat__typing');
+        submit(ben, 'c2', '$.screens.chat.thread', 't2');
+        await settle();
+        const apart = ana.get('$.peers.screens__chat__typing');
+
+        // Assert
+        expect(seen).toEqual({ ana: true });
+        expect(apart).toEqual({});
+        await authorities.close();
+    });
 });

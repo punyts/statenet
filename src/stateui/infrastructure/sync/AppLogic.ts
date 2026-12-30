@@ -18,6 +18,7 @@ import type {
     RouteScreens
 } from '@punyts/stateui-app/core';
 import type { JsonValue as SyncValue } from '@punyts/state-sync';
+import type { RuntimeMe } from '../../domain/RuntimeMe.js';
 import type { Authority, ChangeContext, ChangeVerdict, ServerWrite } from '@punyts/state-sync/authority';
 import { isJsonObject } from '../../domain/JsonValue.js';
 import type { JsonObject, JsonValue } from '../../domain/JsonValue.js';
@@ -49,6 +50,9 @@ export interface AppLogicLimits {
 function covers(outer: string, inner: string): boolean {
     return outer === inner || inner.startsWith(`${outer}.`);
 }
+
+/** Where the logic reads who the instance acts for (docs/design/stateui-hard-ip-gaps.md, G1) */
+const ME_PATH = '$.runtime.me';
 
 /** The authority's sparse value laid over the document's value: objects merge key by key, anything else replaces */
 function overlay(base: AppValue | undefined, top: AppValue | undefined): AppValue | undefined {
@@ -91,6 +95,8 @@ export class AppLogic {
     private engine: LogicEngine | undefined;
     private read: (path: string) => AppValue | undefined = (path) => this.authority.get(path) as AppValue | undefined;
     private readonly removers: (() => void)[] = [];
+    /** `$.runtime.me` as the logic reads it (`setMe`) */
+    private me: AppValue | undefined;
     /** The value each client change replaced, by path, from `onChange` until `onApplied` */
     private readonly previous = new Map<string, AppValue | undefined>();
 
@@ -184,6 +190,7 @@ export class AppLogic {
         // the units with `runs: "browser"` run in the person's page (mountApp), not here
         const valid = logicFor(readLogic(logic, { resolve: index.resolve, ...(this.functions === undefined ? {} : { functions: this.functions }) }).logic, 'server');
         const read = (path: string): AppValue | undefined => {
+            if (covers(ME_PATH, path)) return path === ME_PATH ? this.me : (this.me as Record<string, AppValue> | undefined)?.[path.slice(ME_PATH.length + 1)];
             const stored = this.authority.get(path) as AppValue | undefined;
             return covers(APP_ROOT, path) || covers(SCREENS_ROOT, path) ? overlay(index.initial(path), stored) : stored;
         };
@@ -252,6 +259,14 @@ export class AppLogic {
     /** Fires a durable job of this logic that is due (`LogicEngine.fire`); `unknown` when no logic runs */
     fire(id: string, run: string): LogicFireOutcome {
         return this.engine?.fire(id, run) ?? 'unknown';
+    }
+
+    /**
+     * Who the instance acts for, as its server-lane logic reads `$.runtime.me` (docs/design/stateui-hard-ip-gaps.md, G1):
+     * the instance's person, never synced. Absent until the host sets it
+     */
+    setMe(me: RuntimeMe | undefined): void {
+        this.me = me === undefined ? undefined : { ...me };
     }
 
     /** Runs the rules that only derive values, once, as at start (`LogicEngine.derive`) */

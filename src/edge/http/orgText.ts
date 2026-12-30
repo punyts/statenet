@@ -80,6 +80,7 @@ const EN = {
     'shared.everyone': "Everyone",
     'shared.request': "request",
     'shared.share': "share",
+    'shared.add': "add",
     'shared.never': "never",
     'shared.done': "Revoked, with everything passed on from it."
 } as const;
@@ -162,6 +163,7 @@ const DE: OrgTexts = {
     'shared.everyone': "Alle",
     'shared.request': "anfragen",
     'shared.share': "teilen",
+    'shared.add': "hinzufügen",
     'shared.never': "nie",
     'shared.done': "Widerrufen, mit allem, was daraus weitergegeben wurde."
 };
@@ -241,6 +243,7 @@ const FR: OrgTexts = {
     'shared.everyone': "Tout le monde",
     'shared.request': "demander",
     'shared.share': "partager",
+    'shared.add': "ajouter",
     'shared.never': "jamais",
     'shared.done': "Révoquée, avec tout ce qui en a été transmis."
 };
@@ -320,6 +323,7 @@ const ES: OrgTexts = {
     'shared.everyone': "Todos",
     'shared.request': "solicitar",
     'shared.share': "compartir",
+    'shared.add': "añadir",
     'shared.never': "nunca",
     'shared.done': "Revocado, con todo lo que se pasó a partir de él."
 };

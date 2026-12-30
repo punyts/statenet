@@ -14,6 +14,7 @@ import {
     anotherOwner,
     Draft,
     dropMember,
+    joinParty,
     groupsIn,
     hashOf,
     invitesIn,
@@ -67,6 +68,7 @@ export class Orgs implements OrgStore {
                 const draft = new Draft(records, now);
                 draft.set(org, 'org');
                 if (userId !== undefined) draft.set({ role: 'owner', joinedAt: now.toISOString() }, 'members', userId);
+                if (userId !== undefined) joinParty(draft, userId);
                 draft.audit({ orgId: id, workspaceId, ...(userId !== undefined && { actorId: userId }), action: 'org.created', targetKind: 'org', targetId: id, detail: { name, slug } });
                 return draft.done(undefined);
             });
@@ -346,6 +348,7 @@ export class Orgs implements OrgStore {
             const invited = invite.role as OrgRole;
             const role = current !== undefined && ORG_ROLE_RANK[current.role] >= ORG_ROLE_RANK[invited] ? current.role : invited;
             draft.set({ role, joinedAt: current?.joinedAt ?? draft.now.toISOString() }, 'members', userId);
+            joinParty(draft, userId);
             const groups = groupsIn(draft.records);
             for (const groupId of invite.groups) if (groups[groupId] !== undefined) draft.set(true, 'groups', groupId, 'members', userId);
             draft.set({ ...invite, open: false, acceptedAt: draft.now.toISOString(), acceptedBy: userId }, 'invites', inviteId);

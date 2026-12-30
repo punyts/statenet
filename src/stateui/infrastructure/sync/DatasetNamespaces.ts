@@ -1,5 +1,7 @@
 import { createAuthority } from '@punyts/state-sync/authority';
-import type { Authority, AuthorityOptions, EpochStorage, GrantContext, RequestOptions, ServerWrite } from '@punyts/state-sync/authority';
+import type { Authority, AuthorityOptions, ChangeVerdict, EpochStorage, GrantContext, RequestOptions, ServerWrite } from '@punyts/state-sync/authority';
+import type { ModelPart } from '@punyts/stateui-app/core';
+import type { JsonValue as SyncJson } from '@punyts/state-sync';
 import type { PartNode } from '../../application/ports/PartNode.js';
 import { datasetOfAddress, datasetStateAddress, OWNER_IDS } from '../../domain/StateAddress.js';
 import type { OwnerNames } from '../../domain/StateAddress.js';
@@ -10,6 +12,8 @@ import type { PartNamespaces } from '../statenet/PartNamespaces.js';
 import { recordsReason } from './DatasetModels.js';
 import { PART_LOG_LENGTH } from '../statenet/PartNamespaces.js';
 import type { DatasetModels } from './DatasetModels.js';
+import { stampRecords } from './stamps.js';
+import type { StampParties } from './stamps.js';
 
 /** Where a dataset's namespace holds its records: `$.data.records.<key>` */
 export const RECORDS_PATH = '$.data.records';
@@ -60,6 +64,13 @@ export interface DatasetNamespacesOptions {
      * right to change it (docs/design/statenet-record-field-rights.md)
      */
     readonly created?: (dataset: string, key: string, actor: string) => void;
+    /**
+     * The parties of the workspace's members, for fields stamped `actor` (docs/design/stateui-hard-ip-gaps.md, G1).
+     * Without it a writer's party is their owner number
+     */
+    readonly parties?: StampParties;
+    /** The time a field stamped `now` takes, an ISO string; the clock by default */
+    readonly now?: () => string;
 }
 
 /** The keys of the records a state holds */
@@ -141,6 +152,17 @@ export class DatasetNamespaces {
         authority.close();
     }
 
+    /** The stamps of the records a change adds, as the handler's verdict (docs/design/stateui-hard-ip-gaps.md, G1) */
+    private stamp(model: ModelPart | undefined, change: { path: string; op: string; value?: unknown }, get: (path: string) => JsonValue | undefined, subject: string | undefined): ChangeVerdict {
+        const parties = this.options.parties;
+        const party = subject === undefined ? undefined : parties === undefined ? subject : parties.party(subject);
+        if (subject !== undefined && party === undefined) void parties?.load(subject).catch(() => undefined);
+        const writer = subject === undefined ? undefined : { party, owner: subject === this.owners.of(this.ownerId) };
+        const verdict = stampRecords(model, RECORDS_PATH, change, get, writer, (this.options.now ?? (() => new Date().toISOString()))());
+        if (verdict === undefined) return undefined;
+        return 'reason' in verdict ? { result: 'reject', reason: verdict.reason } : { result: 'adjust', value: verdict.value as SyncJson };
+    }
+
     private opened(address: string, epoch: number): Promise<Authority> {
         let authority = this.authorities.get(address);
         if (authority === undefined) {
@@ -154,9 +176,9 @@ export class DatasetNamespaces {
                     logLength: PART_LOG_LENGTH,
                     storage: { load: () => this.store.load(address), save: (_namespace, stored) => this.store.save(address, stored, epoch) },
                     ...(this.options.bytes !== undefined && { bytes: this.options.bytes }),
-                    ...(context === undefined ? {} : { access: { address, context }, ...(requests === undefined ? {} : { requests }) })
+                    ...(context === undefined ? {} : { access: { address, context, addAt: `${RECORDS_PATH}.*` }, ...(requests === undefined ? {} : { requests }) })
                 });
-                made.onChange(RECORDS_PATH, ({ change, get }) => {
+                made.onChange(RECORDS_PATH, ({ change, get, by }) => {
                     // a replace of the whole dataset writes its records too, and may name another model they are checked with
                     const write = change.path === '$' ? { path: RECORDS_PATH, op: 'set', value: recordsOf(change.value) } : change;
                     const named = change.path === '$' ? modelNamed(change.value) : undefined;
@@ -174,7 +196,7 @@ export class DatasetNamespaces {
                         return { result: 'reject', reason: MODEL_NOT_READ };
                     }
                     const reason = recordsReason(model, name, RECORDS_PATH, (path) => get(path) as JsonValue | undefined, [write as ServerWrite]);
-                    if (reason === undefined) return undefined;
+                    if (reason === undefined) return this.stamp(model, change, (path) => get(path) as JsonValue | undefined, by?.subject);
                     // the model as read before may be one another server just changed: it is read again, so a write tried
                     // again is checked with the stored one
                     const cached = prepared === 'unread' ? models?.modelOf(name) : undefined;
