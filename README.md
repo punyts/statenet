@@ -184,6 +184,14 @@ Postgres code.
   storage, directory), the node's storage pieces, the component library, search with its tools and procedures, and
   the agent's browsers (`AgentBrowsers`). `@punyts/statenet-pg/edge` implements the stores; `@punyts/magnetic`
   composes the whole over Postgres and runs it (`magnetic serve`).
+- the host's effects for app logic, each a server-lane `$.functions.host.*` catalog bound to the running app:
+  `http` (a connection's call), `ask` (`askCatalog`, `src/edge/model/`: a prompt part and an input sent to the
+  model behind the port `EdgeModel`, `EdgeOptions.model`, the answer checked against the prompt's answer model and
+  charged to the agent budget; prompts and answers are never logged; `MockEdgeModel` for tests) and `pdf`
+  (`pdfCatalog`, `src/edge/print/`: a `document` or `slideDeck` node printed through the port `EdgePrinter`,
+  `AgentBrowsers.printer`, and kept as a media record with `MediaEdge.keep`; `MockEdgePrinter` for tests). An app
+  runs one as an effect: `logic.effects.summary: { request: "$.data.ask", run: "$.functions.host.ask", status:
+  "$.data.askStatus", value: "$.data.summary" }` with `{ prompt: "summarize", input }` at the request path;
 - a person's settings (`src/edge/person/`, docs/design/person-settings.md): `mode`, `motion` and `language` at
   `<person>/settings`, checked against the system seed's `personSettings` model, with personas as sparse named sets
   laid over the base. The edge's node hosts them (`PersonSettingsNamespaces`) and saves them in the person's

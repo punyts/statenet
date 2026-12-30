@@ -45,7 +45,7 @@ async function allReferences(parts: UiPartRepository): Promise<Record<string, Re
 }
 
 export interface WriteLibraryPartInput {
-    readonly kind: 'references' | 'lenses' | 'bundles';
+    readonly kind: 'references' | 'lenses' | 'bundles' | 'prompts';
     readonly name: string;
     readonly body: JsonObject;
     /** Absent: the first write, which creates the part */

@@ -43,6 +43,17 @@ const BUNDLE_WRITE = defineInput({
     }
 });
 
+const PROMPT_WRITE = defineInput({
+    name: { type: 'string', required: true, description: 'The prompt name (ui_list kind "prompts"); a new name creates it' },
+    expectedRevision: { type: 'integer', minimum: 1, description: 'The revision you last read. Leave it out to create the prompt' },
+    prompt: {
+        type: 'object',
+        required: true,
+        description:
+            'The whole prompt: { summary?, purposes?, instructions, answer?, model? }. instructions says in plain words what to do with the input (classify, extract, summarize, draft). answer names the model whose record the answer is: its fields may be string, number, integer, boolean, date, dateTime, url, array (a list of strings), code or quantity, none sensitive. model is fast (default), balanced or strong'
+    }
+});
+
 const LENS_APPLY = defineInput({
     lens: { type: 'string', required: true, description: 'The lens name' },
     dataset: { type: 'string', description: 'The dataset whose records to map; or records' },
@@ -89,7 +100,7 @@ function writeOutcome(result: WriteLibraryPartResult, name: string, created: boo
         case 'conflict':
             return fail('conflict', `The ${what} is at revision ${result.currentRevision}, not the revision expected. Read it again with ui_get; nothing was written`, { currentRevision: result.currentRevision });
         case 'invalid':
-            return fail(`invalid-${what === 'lens' || what === 'bundle' ? what : 'reference'}`, `The ${what} has blocking errors; nothing was written. Each error names its path`, { errors: result.errors });
+            return fail(`invalid-${what === 'lens' || what === 'bundle' || what === 'prompt' ? what : 'reference'}`, `The ${what} has blocking errors; nothing was written. Each error names its path`, { errors: result.errors });
     }
 }
 
@@ -113,7 +124,7 @@ function takeOutcome(result: TakeLibraryPartResult, from: string | undefined): T
     }
 }
 
-/** `ui_reference_write`, `ui_lens_write`, `ui_bundle_write`, `ui_lens_apply`, `ui_version`, `ui_parts_search` and `ui_model_records`, when the server has parts */
+/** `ui_reference_write`, `ui_lens_write`, `ui_bundle_write`, `ui_prompt_write`, `ui_lens_apply`, `ui_version`, `ui_parts_search` and `ui_model_records`, when the server has parts */
 export function createLibraryTools(useCases: Pick<UiBuilderUseCases, 'writeLibraryPart' | 'applyLens' | 'releasePart' | 'searchParts' | 'readComposed' | 'takeLibraryPart'>): readonly UiToolDefinition[] {
     const { writeLibraryPart, applyLens, releasePart, searchParts, readComposed, takeLibraryPart } = useCases;
     if (writeLibraryPart === undefined) return [];
@@ -158,6 +169,20 @@ export function createLibraryTools(useCases: Pick<UiBuilderUseCases, 'writeLibra
                 const { name, expectedRevision, bundle } = parsed.value;
                 const result = await writeLibraryPart.execute({ kind: 'bundles', name, body: bundle, ...(expectedRevision !== undefined && { expectedRevision }) });
                 return writeOutcome(result, name, expectedRevision === undefined, 'bundle');
+            }
+        },
+        {
+            name: 'ui_prompt_write',
+            description:
+                'Build time: write a prompt whole: the instructions a model follows and the model of its answer, for the server-lane effect $.functions.host.ask, which sends a prompt with an input and writes the answer, a record checked against that model (ui_guide logic). Prompts and answers are never logged. Returns { name, revision, created, warnings, partWarnings? }.',
+            inputSchema: PROMPT_WRITE.schema,
+            annotations: WRITES,
+            run: async (args) => {
+                const parsed = PROMPT_WRITE.parse(args);
+                if (!parsed.ok) return fail('invalid-argument', parsed.message, { argument: parsed.argument });
+                const { name, expectedRevision, prompt } = parsed.value;
+                const result = await writeLibraryPart.execute({ kind: 'prompts', name, body: prompt, ...(expectedRevision !== undefined && { expectedRevision }) });
+                return writeOutcome(result, name, expectedRevision === undefined, 'prompt');
             }
         },
         {

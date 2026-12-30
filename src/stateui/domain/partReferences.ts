@@ -16,7 +16,8 @@ export const PART_KIND_WORDS: Readonly<Record<PartKind, string>> = {
     components: 'component',
     patterns: 'pattern',
     assets: 'asset',
-    bundles: 'bundle'
+    bundles: 'bundle',
+    prompts: 'prompt'
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -91,7 +92,7 @@ function readLoosely(kind: 'models' | 'lenses', body: unknown): { models: string
  * The parts a part names directly, once each, in the order found. A theme: the facets it names; an app: its themes, its datasets (a person
  * binding names a model), its logic modules and the components and assets in its app node and screens; a logic module: the models of
  * its `needs`; a dataset: its model; a model: the models and reference sets its form, base and fields name, and the datasets it composes; a lens: its two
- * models and the unit sets it converts with; a component or a pattern: the components and assets in its tree; an asset: the components and assets of a shape's or a prop's tree, or an image's or a clip's model; a bundle: every part it
+ * models and the unit sets it converts with; a prompt: the model of its answer; a component or a pattern: the components and assets in its tree; an asset: the components and assets of a shape's or a prop's tree, or an image's or a clip's model; a bundle: every part it
  * names (never a bundle). Component names include
  * library components, which are no parts: the caller keeps only the names the owner has. Bodies are read loosely, so a
  * part that does not read as its kind gives what can be found
@@ -134,7 +135,8 @@ export function partReferences<K extends PartKind>(kind: K, body: UiPartBodies[K
         // a model asset names the texture assets its GLB's images read (docs/design/magnetic-market.md)
         const textures = body['textures'];
         if (body['type'] === 'model' && isRecord(textures)) for (const name of Object.values(textures)) refs.add('assets', name);
-    } else if (kind === 'bundles') {
+    } else if (kind === 'prompts' && isRecord(body)) refs.add('models', body['answer']);
+    else if (kind === 'bundles') {
         const parts = isRecord(body) ? body['parts'] : undefined;
         for (const [named, names] of Object.entries(isRecord(parts) ? parts : {})) {
             if (!isPartKind(named) || named === 'bundles' || !Array.isArray(names)) continue;

@@ -10,7 +10,7 @@ const TEST_SUFFIX = '.test';
  * under `<owner>/<key>/` holds. `component` holds apps, screens, composed components and patterns; `instance` what a
  * person did in an app; `system` what the owner's node derives, such as the part index
  */
-export const STATE_KEYS = ['component', 'model', 'logic', 'reference', 'lens', 'theme', 'locale', 'asset', 'bundle', 'data', 'instance', 'defaults', 'peers', 'system'] as const;
+export const STATE_KEYS = ['component', 'model', 'logic', 'reference', 'lens', 'theme', 'locale', 'asset', 'bundle', 'data', 'instance', 'defaults', 'peers', 'system', 'prompt'] as const;
 export type StateBranch = (typeof STATE_KEYS)[number];
 
 /** The key each kind of part is kept under: apps, composed components and patterns share `component`, so their names are unique across the three */
@@ -25,7 +25,8 @@ export const PART_KEYS: { readonly [K in PartKind]: StateBranch } = {
     lenses: 'lens',
     data: 'data',
     assets: 'asset',
-    bundles: 'bundle'
+    bundles: 'bundle',
+    prompts: 'prompt'
 };
 
 /**

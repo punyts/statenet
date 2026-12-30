@@ -48,6 +48,9 @@ import type { Mailer } from '../mail/Mailer.js';
 import { connectionFacts, paramsOf } from '../connections/facts.js';
 import type { GuardOptions } from '../connections/guard.js';
 import { CallLimits, httpCatalog } from '../connections/httpEffect.js';
+import { ASKS_PER_MINUTE, askCatalog } from '../model/askEffect.js';
+import type { EdgeModel } from '../model/EdgeModel.js';
+import { PRINTS_PER_MINUTE, pdfCatalog } from '../print/pdfEffect.js';
 import { connectionRoutes } from './connectionRoutes.js';
 import { viewRoutes } from './viewRoutes.js';
 import { showcaseExamples } from './componentPreviews.js';
@@ -320,6 +323,11 @@ export interface EdgeOptions {
     /** Allows providers over plain HTTP, for a mock provider in tests. Loopback hosts only */
     readonly allowHttpProviders?: boolean;
     readonly agent?: EdgeAgentOptions;
+    /**
+     * The model app logic asks through the server-lane effect `$.functions.host.ask` (docs/design/stateui-hard-ip-gaps.md,
+     * G6), charged to the owner's agent budget; absent, apps have no ask
+     */
+    readonly model?: EdgeModel;
     /** The market (docs/design/magnetic-market.md) */
     readonly market?: EdgeMarketOptions;
     /**
@@ -596,6 +604,10 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const access = new AppAccess(stores);
     // Outside APIs: each workspace's connections, the calls each app made this minute, and the facts the agent is told
     const callLimits = new CallLimits();
+    // The questions each app asked a model this minute
+    const askLimits = new CallLimits(ASKS_PER_MINUTE);
+    // The PDFs each app printed this minute
+    const printLimits = new CallLimits(PRINTS_PER_MINUTE);
     /** Whether a workspace's apps may call out: a person's always, an org's unless its `connections` policy is off */
     async function connectionsAllowed(workspaceId: string): Promise<boolean> {
         const org = await orgs.byWorkspace(workspaceId);
@@ -850,7 +862,40 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     report: options.report,
                     agentAnswers: false,
                     // The host's functions: the http effect, bound to its workspace here and to each running app when it loads
-                    functions: [httpCatalog({ connections, workspaceId, limits: callLimits, report: (message, fields) => options.report.info(message, fields), guard: connectionGuard, allowed: () => connectionsAllowed(workspaceId) })],
+                    functions: [
+                        httpCatalog({ connections, workspaceId, limits: callLimits, report: (message, fields) => options.report.info(message, fields), guard: connectionGuard, allowed: () => connectionsAllowed(workspaceId) }),
+                        // A model call, paid from the agent budget of the workspace's owner: a person's own credit, an org's monthly budget
+                        ...(options.model === undefined
+                            ? []
+                            : [
+                                  askCatalog({
+                                      model: options.model,
+                                      parts: () => (made as StateUiServices).parts,
+                                      workspaceId,
+                                      limits: askLimits,
+                                      report: (message, fields) => options.report.info(message, fields),
+                                      budget: {
+                                          payer: (instance) => (isOrg ? (instance.person ?? workspaceId) : workspaceId),
+                                          refusal: async (payer) => (await budgets.check(payer, workspaceId)) ?? (isOrg ? await agentHost.workspaceRefusal(workspaceId) : undefined),
+                                          charge: (payer, dollars, detail) => budgets.charge(payer, dollars, detail)
+                                      }
+                                  })
+                              ]),
+                        // A document or slide deck printed to PDF in the agent's headless browser, kept as the workspace's media
+                        ...(agentBrowsers?.printer === undefined
+                            ? []
+                            : [
+                                  pdfCatalog({
+                                      printer: agentBrowsers.printer,
+                                      pageUrl: (appId, screen) => `${viewUrl(appId)}?screen=${encodeURIComponent(screen)}`,
+                                      signIn: () => ({ name: AGENT_COOKIE, value: agentSessions.mint(workspaceId), url: origin }),
+                                      media: () => (made as StateUiServices).mediaEdge,
+                                      workspaceId,
+                                      limits: printLimits,
+                                      report: (message, fields) => options.report.info(message, fields)
+                                  })
+                              ])
+                    ],
                     logicLimits: options.logicLimits ?? DEFAULT_LOGIC_LIMITS,
                     ...(search !== undefined && { catalogMeanings: search.catalogMeanings, procedures: search.procedures(workspaceId, () => (made as StateUiServices).parts) }),
                     ...(options.browser !== undefined && { browser: () => options.browser as PreviewBrowser }),

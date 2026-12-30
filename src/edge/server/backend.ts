@@ -12,6 +12,7 @@ import type { UiToolDefinition } from '../../stateui/infrastructure/mcp/toolKit.
 import type { UiPartRepository } from '../../stateui/index.js';
 import type { SecretBox } from '../auth/secrets.js';
 import type { GuardOptions } from '../connections/guard.js';
+import type { EdgePrinter } from '../print/EdgePrinter.js';
 import type { BudgetLimits } from '../stores/agent.js';
 import type { EdgeStores } from '../stores/index.js';
 import type { TxtResolver } from '../stores/orgs.js';
@@ -91,6 +92,8 @@ export interface AgentBrowsers {
      * cookie `signIn` gives, which signs it in as the workspace's agent
      */
     browser(workspaceId: string, hub: PreviewHub, pageUrl: (appId: string) => string, signIn: () => { readonly name: string; readonly value: string; readonly url: string }): PreviewBrowser;
+    /** Prints app pages to PDF in the same engine, a workspace's pages in its signed-in context; absent, apps have no `pdf` effect */
+    readonly printer?: EdgePrinter;
     close(): Promise<void>;
 }
 

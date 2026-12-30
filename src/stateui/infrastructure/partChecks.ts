@@ -1,4 +1,4 @@
-import { APP_COMPONENT, buildError, clipRigErrors, facetProblems, assetPartProblems, checkPattern, checkRecord, composedSourceProblems, lensTargets, sensitiveFields, localPartName, modelTargets, nearestNames, readBlueprint, readLens, readModel, readModule, readBundle, readPattern, readReference, isSubstitute, resolveModel, validateApp, versionProblems } from '@punyts/stateui-app/core';
+import { APP_COMPONENT, buildError, clipRigErrors, facetProblems, assetPartProblems, checkPattern, checkRecord, composedSourceProblems, lensTargets, sensitiveFields, localPartName, modelTargets, nearestNames, readBlueprint, readLens, readModel, readModule, readBundle, readPattern, readPrompt, answerSchema, readReference, isSubstitute, resolveModel, validateApp, versionProblems } from '@punyts/stateui-app/core';
 import type { AppBlueprint, ComponentLibrary, JsonObject as LibraryJsonObject, FunctionLookup, JsonValue as LibraryJsonValue, LibraryEntry, Node, PartSource, PatternKind } from '@punyts/stateui-app/core';
 import type { UiPartError } from '../application/ports/UiAppValidator.js';
 import { PART_KIND_WORDS } from '../domain/partReferences.js';
@@ -206,6 +206,25 @@ function lensErrors(body: UiPartBodies['lenses'], parts: PartSource): UiBuildErr
     return [...targetWarnings('lenses', targets, parts), ...unitSetWarnings(targets.references, parts, 'lenses')];
 }
 
+/**
+ * A prompt by its reader; the model of its answer, when the owner has it, must be answerable (`answerSchema`), and one the
+ * owner lacks is a warning, as a model's missing targets are
+ */
+function promptErrors(body: UiPartBodies['prompts'], parts: PartSource): UiBuildError[] {
+    const read = readPrompt(body as unknown as LibraryJsonValue);
+    if (read.prompt?.answer === undefined) return read.errors;
+    const name = read.prompt.answer;
+    const models = parts.models ?? {};
+    const model = Object.hasOwn(models, name) ? models[name] : undefined;
+    if (model === undefined) {
+        const near = nearestNames(name, Object.keys(models));
+        return [buildError('SUI-PROMPT-REFERENCE', { path: '$.answer', target: `"${name}"${near.length > 0 ? ` (nearest: ${near.join(', ')})` : ''}` })];
+    }
+    const resolved = resolveModel(model, (target) => (localPartName(target) === undefined ? undefined : models[localPartName(target) as string]));
+    if (resolved.model === undefined) return [];
+    return answerSchema(resolved.model, parts.references ?? {}).errors;
+}
+
 /** The file-like path a pattern part's errors name, as a library pattern's name its file */
 export function patternFile(name: string): string {
     return `patterns/${name}.pattern.json`;
@@ -261,6 +280,8 @@ export function partErrors<K extends PartKind>(kind: K, name: string, body: UiPa
             return patternErrors(name, body as UiPartBodies['patterns'], parts, context);
         case 'assets':
             return assetErrors(name, body as UiPartBodies['assets'], parts, context);
+        case 'prompts':
+            return promptErrors(body as UiPartBodies['prompts'], parts);
         default:
             return [shapeError(kind, name, '$', 'its kind has no check')];
     }

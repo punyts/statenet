@@ -243,6 +243,29 @@ export class MediaEdge {
         return { kind: 'uploaded', path: written, record };
     }
 
+    /**
+     * Keeps bytes the server made, such as a printed PDF, as a media record named `name`: checked by magic number,
+     * split into pieces held in the owner's byte tier and stored at once. The caller writes the record into state (an
+     * effect's answer); until something refers to it the collection removes it after its grace
+     */
+    async keep(name: string, bytes: Uint8Array): Promise<{ readonly kind: 'kept'; readonly record: Record<string, unknown> } | { readonly kind: 'too-large' | 'quota' | 'unsupported-type' }> {
+        if (bytes.byteLength > MAX_MEDIA_BYTES) return { kind: 'too-large' };
+        let parts: MediaParts;
+        try {
+            parts = mediaPartsOf(bytes);
+        } catch (error) {
+            if (error instanceof MediaError) return { kind: 'unsupported-type' };
+            throw error;
+        }
+        const owner = this.storeOwner;
+        await this.tier.load(owner);
+        const held = this.hold(owner, parts, bytes.byteLength);
+        if (held === undefined) return (await this.release(owner), { kind: 'quota' });
+        await this.tier.flush(owner);
+        this.uploaded();
+        return { kind: 'kept', record: { ...held, name: normaliseStreamName(name) } };
+    }
+
     /** Stores the pieces a refused upload held, so they leave memory; the collection removes them after its grace */
     private async release(owner: string): Promise<void> {
         await this.tier.flush(owner).catch(() => undefined);
