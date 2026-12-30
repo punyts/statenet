@@ -1407,6 +1407,23 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                 release();
             }
         },
+        // The stored records a hook that moves states forward compares with; keys are the hook's (letters, digits, _ and -)
+        readDataset: async (workspaceId, dataset, keys) => {
+            const release = workspaces.retain(workspaceId);
+            try {
+                const tools = toolsOf(await workspaces.get(workspaceId));
+                const found: Record<string, unknown> = {};
+                const safe = keys.filter((key) => /^[A-Za-z0-9_-]+$/.test(key));
+                for (let at = 0; at < safe.length; at += 50) {
+                    const chunk = safe.slice(at, at + 50);
+                    const body = (await run(tools, 'ui_data_query', { dataset, filter: `includes([${chunk.map((key) => `'${key}'`).join(', ')}], $key)`, window: { first: 0, count: chunk.length } })) as { records?: { key: string; record: unknown }[] };
+                    for (const each of body.records ?? []) found[each.key] = each.record;
+                }
+                return found;
+            } finally {
+                release();
+            }
+        },
         // A hook's event wakes the app's server logic (AppWake); a guard rule's refusal is final, a missing app is retried
         raiseEvent: async (workspaceId, app, event, payload, person) => {
             const result = await hookWake.raise({ workspaceId, appId: app, ...(person !== undefined && { person }) }, event, payload as never);

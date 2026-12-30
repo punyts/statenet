@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Connection } from '../stores/connections.js';
 import { CallRefused } from './guard.js';
+import { CONNECTION_TEMPLATES } from './templates.js';
 
 /** How long a leave path works after the call that made it */
 export const LEAVE_TTL_MS = 60 * 60_000;
@@ -13,16 +14,16 @@ export interface LeaveSeal {
     open(sealed: string): string;
 }
 
-/** The site of a host: its last two labels (`checkout.stripe.com` is `stripe.com`) */
-export function siteOf(host: string): string {
-    return host.toLowerCase().split('.').slice(-2).join('.');
+/** The hosts a connection's `leave` may send a person to: its template's `leaveHosts`, fixed in code; none for any other */
+export function leaveHostsOf(connection: Pick<Connection, 'template'>): readonly string[] {
+    return CONNECTION_TEMPLATES.find((template) => template.name === connection.template)?.leaveHosts ?? [];
 }
 
 /**
  * The pages of a provider a person is sent to (a hosted checkout), by an endpoint's `leave`: an app's page never leaves
  * its origin, so the http effect answers a path of the server, `/leave/<sealed>`, and `GET` of it redirects to the
- * provider's page. The sealed target is an https URL on the site of the connection's own host, sealed with the server's
- * key and good for `LEAVE_TTL_MS`: an app cannot send a person anywhere else
+ * provider's page. The sealed target is an https URL on a host its template names (`leaveHosts`: Stripe's checkout), sealed
+ * with the server's key and good for `LEAVE_TTL_MS`: an app, or a connection someone made, cannot send a person anywhere else
  */
 export class LeavePages {
     constructor(
@@ -31,7 +32,7 @@ export class LeavePages {
     ) {}
 
     /** The path of the server that sends a person to `target`, a page the connection's provider answered; refused for any other */
-    pathFor(target: unknown, connection: Pick<Connection, 'baseUrl' | 'name'>): string {
+    pathFor(target: unknown, connection: Pick<Connection, 'name' | 'template'>): string {
         if (typeof target !== 'string' || target.length > MAX_LEAVE_URL) throw new CallRefused(`The answer of "${connection.name}" has no page to send the person to.`);
         let url: URL;
         try {
@@ -39,10 +40,10 @@ export class LeavePages {
         } catch {
             throw new CallRefused(`The answer of "${connection.name}" has no page to send the person to.`);
         }
-        const site = siteOf(new URL(connection.baseUrl).hostname);
-        const host = url.hostname.toLowerCase();
-        if (url.protocol !== 'https:' || url.username !== '' || url.password !== '' || (host !== site && !host.endsWith(`.${site}`))) {
-            throw new CallRefused(`The page "${connection.name}" answered is not an https page of ${site}.`);
+        const hosts = leaveHostsOf(connection);
+        if (hosts.length === 0) throw new CallRefused(`The connection "${connection.name}" may not send a person to another site: only a template's, such as stripe, may.`);
+        if (url.protocol !== 'https:' || url.username !== '' || url.password !== '' || url.port !== '' || !hosts.includes(url.hostname.toLowerCase())) {
+            throw new CallRefused(`The page "${connection.name}" answered is not an https page of ${hosts.join(' or ')}.`);
         }
         return `/leave/${this.box.seal(JSON.stringify({ u: url.href, e: this.now() + LEAVE_TTL_MS }))}`;
     }

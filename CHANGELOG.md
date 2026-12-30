@@ -20,13 +20,16 @@
   `src/edge/notices/EdgeNotices.test.ts`, `src/edge/notices/webPush.test.ts`, `src/edge/mail/noticeMessage.test.ts`.
 - **Payments for apps through Stripe.** The connection template `stripe` holds the endpoints `checkout`, which
   creates a Checkout Session, and `payment`, which reads one. Its hook `payments` merges each paid, failed, expired or
-  refunded event into the `payments` record that `metadata.payment` names. The hook verifier `stripe`
+  refunded event into the `payments` record that `metadata.payment` names, only forward (pending, then paid or
+  failed, then refunded on a full refund), so a late or repeated event changes nothing. The hook verifier `stripe`
   (`stripeVerifier`) is registered on every edge. `Stripe-Signature` is checked once, in `stripeSignatureProblem`,
   which Magnetic's billing (`Stripe`) now uses too; `signatureOf` became `stripeSignatureOf`. An endpoint's `leave`
   names the provider page in its answer: the http effect adds `leave: /leave/<sealed>`, and `LeavePages` redirects
-  `GET` of it (303) to an https page on the connection's site, for an hour, so a person leaves the app's origin only to
-  its provider. `{app.page}` fills an endpoint with the running app's page, for return URLs. A dataset hook delivery
-  takes `when`, and delivered records are merged, not set: a null field keeps the record's value. The commerce guide
+  `GET` of it (303) for an hour, only to a host its template names (`leaveHosts`, Stripe's `checkout.stripe.com`); a
+  connection of no template sends no one. `{app.page}` fills an endpoint with the running app's page, for return URLs. A dataset hook delivery
+  takes `when` and `forward` (a state field and each state's rank: a record is merged only when it ranks above the
+  stored one, read through `HookContext.readDataset`), and delivered records are merged, not set: a null field keeps
+  the record's value. The commerce guide
   topic says how to take a payment. Tests: `src/edge/connections/stripeVerifier.test.ts`,
   `src/edge/connections/leave.test.ts`; statenet-server `src/connections/payments.test.ts`.
 - **The mock procedure `payment.charge` is gone.** Breaking. `DEMO_PROCEDURES` and `demoProcedures.ts` are removed;

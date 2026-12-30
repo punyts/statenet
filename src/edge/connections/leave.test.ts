@@ -1,9 +1,9 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { SecretBox } from '../auth/secrets.js';
 import { CallRefused } from './guard.js';
-import { LEAVE_TTL_MS, LeavePages, siteOf } from './leave.js';
+import { LEAVE_TTL_MS, LeavePages, leaveHostsOf } from './leave.js';
 
-const stripe = { name: 'stripe', baseUrl: 'https://api.stripe.com' };
+const stripe = { name: 'stripe', template: 'stripe' };
 
 function answer(): { response: ServerResponse; status: () => number; headers: () => Record<string, unknown> } {
     let status = 0;
@@ -22,7 +22,7 @@ function answer(): { response: ServerResponse; status: () => number; headers: ()
 }
 
 describe('LeavePages', () => {
-    it('should seal a page on the connection site into a path that redirects to it', async () => {
+    it("should seal a page on its template's host into a path that redirects to it", async () => {
         // Arrange
         const pages = new LeavePages(new SecretBox('a-test-secret-key-of-length'));
         const path = pages.pathFor('https://checkout.stripe.com/c/pay/cs_1#frag', stripe);
@@ -32,7 +32,7 @@ describe('LeavePages', () => {
         const handled = await pages.route({} as IncomingMessage, sent.response, 'GET', path);
 
         // Assert
-        expect(siteOf('Checkout.Stripe.com')).toBe('stripe.com');
+        expect(leaveHostsOf(stripe)).toEqual(['checkout.stripe.com']);
         expect(path).toMatch(/^\/leave\/[A-Za-z0-9._-]+$/);
         expect(path).not.toContain('cs_1');
         expect(handled).toBe(true);
@@ -40,12 +40,12 @@ describe('LeavePages', () => {
         expect(sent.headers()).toMatchObject({ Location: 'https://checkout.stripe.com/c/pay/cs_1#frag', 'Referrer-Policy': 'no-referrer' });
     });
 
-    it('should refuse a page off the site, over http, with a user, or not a URL', () => {
+    it("should refuse a page off the template's hosts, over http, with a user or a port, not a URL, or of a connection with no template", () => {
         // Arrange
         const pages = new LeavePages(new SecretBox('a-test-secret-key-of-length'));
 
         // Act
-        const refused = ['https://stripe.com.evil.example/pay', 'http://checkout.stripe.com/pay', 'https://me:pw@checkout.stripe.com/', 'not a url', 42].map((target) => {
+        const refused = ['https://stripe.com.evil.example/pay', 'https://dashboard.stripe.com/', 'https://evil.stripe.com/', 'http://checkout.stripe.com/pay', 'https://me:pw@checkout.stripe.com/', 'https://checkout.stripe.com:8443/', 'not a url', 42].map((target) => {
             try {
                 pages.pathFor(target, stripe);
                 return false;
@@ -54,8 +54,18 @@ describe('LeavePages', () => {
             }
         });
 
+        const custom = (() => {
+            try {
+                pages.pathFor('https://evil.example/', { name: 'mine' });
+                return false;
+            } catch (error) {
+                return error instanceof CallRefused;
+            }
+        })();
+
         // Assert
-        expect(refused).toEqual([true, true, true, true, true]);
+        expect(refused).toEqual([true, true, true, true, true, true, true, true]);
+        expect(custom).toBe(true);
     });
 
     it('should answer 410 to a tampered or expired path, 405 to a POST, and leave other paths alone', async () => {

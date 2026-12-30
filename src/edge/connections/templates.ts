@@ -18,6 +18,8 @@ export interface ConnectionTemplate {
     readonly headers?: Readonly<Record<string, string>>;
     readonly endpoints: readonly Endpoint[];
     readonly hooks?: readonly HookInput[];
+    /** The only hosts an endpoint's `leave` may send a person to (a hosted checkout); a connection of no template sends no one */
+    readonly leaveHosts?: readonly string[];
     /** Made as each person's own (their mailbox, their calendar) */
     readonly person?: boolean;
     /** What the person enters after taking it, and where they get it */
@@ -146,6 +148,7 @@ export const CONNECTION_TEMPLATES: readonly ConnectionTemplate[] = [
         purposes: ['take a card payment', 'checkout for an order', 'payments and refunds', 'sell tickets or bookings online'],
         baseUrl: 'https://api.stripe.com',
         auth: { kind: 'key', in: 'header', name: 'Authorization', prefix: 'Bearer ' },
+        leaveHosts: ['checkout.stripe.com'],
         endpoints: [
             {
                 // A Checkout Session for one payment record: amount in the currency's minor unit (cents), payment the
@@ -186,14 +189,17 @@ export const CONNECTION_TEMPLATES: readonly ConnectionTemplate[] = [
         ],
         hooks: [
             {
-                // Each event of a payment the app started merges into its payment record, by the record's key
+                // Each event of a payment the app started merges into its payment record, by the record's key, only
+                // when it moves the state forward (pending, then paid or failed, then refunded): Stripe sends events in
+                // any order and again, so a late or repeated one changes nothing, and paidAt stays the first
                 name: 'payments',
                 check: { kind: 'adapter', adapter: 'stripe' },
                 deliver: {
                     kind: 'dataset',
                     dataset: 'payments',
-                    when: "$.data.object.metadata.payment != null && includes(['checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.async_payment_failed', 'checkout.session.expired', 'charge.refunded'], $.type)",
+                    when: "$.data.object.metadata.payment != null && includes(['checkout.session.completed', 'checkout.session.async_payment_succeeded', 'checkout.session.async_payment_failed', 'checkout.session.expired', 'charge.refunded'], $.type) && ($.type != 'charge.refunded' || $.data.object.amount_refunded == $.data.object.amount)",
                     key: '$.data.object.metadata.payment',
+                    forward: { field: 'state', rank: { pending: 0, paid: 1, failed: 1, refunded: 2 } },
                     map: {
                         state: "$.type == 'charge.refunded' ? 'refunded' : ($.type == 'checkout.session.async_payment_failed' || $.type == 'checkout.session.expired' ? 'failed' : ($.data.object.payment_status == 'paid' ? 'paid' : 'pending'))",
                         providerId: "$.type == 'charge.refunded' ? null : $.data.object.id",

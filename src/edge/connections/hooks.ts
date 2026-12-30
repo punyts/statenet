@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import type { Connection, ConnectionStore, FoundHook, Hook, HookCheck } from '../stores/connections.js';
+import type { Connection, ConnectionStore, FoundHook, Hook, HookCheck, HookForward } from '../stores/connections.js';
 import { CallLimits } from './httpEffect.js';
 import { evaluate, mapRecord, valueAt } from './mapping.js';
 import { stripeVerifier } from './stripeVerifier.js';
@@ -91,6 +91,9 @@ export interface HookInboxStore {
 /** Where a hook's records go: the records of a dataset of the workspace, each merged into the record of its key, through the workspace's tools */
 export type DatasetWriter = (workspaceId: string, dataset: string, records: Readonly<Record<string, unknown>>) => Promise<void>;
 
+/** Reads the records of keys of a dataset of the workspace: those that exist, by key */
+export type DatasetReader = (workspaceId: string, dataset: string, keys: readonly string[]) => Promise<Record<string, unknown>>;
+
 /** Raises an event on an app's server logic, loading it when it is not running (`AppWake`); absent until the server has one */
 /**
  * Raises an event on an app's server logic, in the instance of `person` (the workspace's own when absent); the payload
@@ -141,6 +144,24 @@ export function deliveredRecords(hook: Hook, deliveryId: string, value: unknown)
     return records;
 }
 
+/**
+ * The delivered records that move their state forward (a hook's `forward`): a record whose state is not ranked, or
+ * ranks no higher than the stored record's, is dropped, so an event that comes late or again changes nothing
+ */
+export function forwardRecords(forward: HookForward, records: Readonly<Record<string, unknown>>, stored: Readonly<Record<string, unknown>>): Record<string, unknown> {
+    const rankOf = (record: unknown): number | undefined => {
+        const state = record !== null && typeof record === 'object' ? (record as Record<string, unknown>)[forward.field] : undefined;
+        return typeof state === 'string' && Object.hasOwn(forward.rank, state) ? forward.rank[state] : undefined;
+    };
+    return Object.fromEntries(
+        Object.entries(records).filter(([key, record]) => {
+            const next = rankOf(record);
+            const now = rankOf(stored[key]);
+            return next !== undefined && (now === undefined || next > now);
+        })
+    );
+}
+
 /** What the hook route and worker need */
 export interface HookContext {
     readonly connections: ConnectionStore;
@@ -149,6 +170,8 @@ export interface HookContext {
     /** Whether a workspace's connections are on (an org's policy) */
     readonly allowed?: (workspaceId: string) => Promise<boolean>;
     readonly writeDataset: DatasetWriter;
+    /** Reads records of a workspace dataset by key, for a hook's `forward`; absent, such a hook's deliveries fail */
+    readonly readDataset?: DatasetReader;
     readonly raiseEvent?: EventRaiser;
     /** The channel and phone adapters' hooks (`channelHooks`); absent, a channel hook's requests fail */
     readonly channel?: Pick<ChannelHooks, 'deliver' | 'reply'>;
@@ -199,7 +222,11 @@ export function hookRoutes(context: HookContext) {
         const value = bodyValue(entry.contentType, entry.body);
         const deliver = found.hook.deliver;
         if (deliver.kind === 'dataset') {
-            const records = deliveredRecords(found.hook, entry.id, value);
+            let records = deliveredRecords(found.hook, entry.id, value);
+            if (deliver.forward !== undefined && Object.keys(records).length > 0) {
+                if (context.readDataset === undefined) throw new Error('This server cannot read a dataset for a hook that moves states forward.');
+                records = forwardRecords(deliver.forward, records, await context.readDataset(entry.workspaceId, deliver.dataset, Object.keys(records)));
+            }
             if (Object.keys(records).length > 0) await context.writeDataset(entry.workspaceId, deliver.dataset, records);
             return;
         }

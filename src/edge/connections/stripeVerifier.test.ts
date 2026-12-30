@@ -1,5 +1,5 @@
 import type { Hook } from '../stores/connections.js';
-import { deliveredRecords, passes } from './hooks.js';
+import { deliveredRecords, forwardRecords, passes } from './hooks.js';
 import type { HookVerifier, InboundRequest } from './hooks.js';
 import { stripeSignatureOf, stripeSignatureProblem, stripeVerifier } from './stripeVerifier.js';
 import { CONNECTION_TEMPLATES } from './templates.js';
@@ -71,7 +71,8 @@ describe('stripeVerifier', () => {
         const paid = deliveredRecords(hook, '1', event('checkout.session.completed', session));
         const waiting = deliveredRecords(hook, '2', event('checkout.session.completed', { ...session, payment_status: 'unpaid' }));
         const expired = deliveredRecords(hook, '3', event('checkout.session.expired', { ...session, payment_status: 'unpaid' }));
-        const refunded = deliveredRecords(hook, '4', event('charge.refunded', { id: 'ch_1', amount: 1250, currency: 'eur', metadata: { payment: 'p1', for: 'orders.o7' } }));
+        const refunded = deliveredRecords(hook, '4', event('charge.refunded', { id: 'ch_1', amount: 1250, amount_refunded: 1250, currency: 'eur', metadata: { payment: 'p1', for: 'orders.o7' } }));
+        const partial = deliveredRecords(hook, '7', event('charge.refunded', { id: 'ch_1', amount: 1250, amount_refunded: 500, currency: 'eur', metadata: { payment: 'p1', for: 'orders.o7' } }));
         const other = deliveredRecords(hook, '5', event('customer.created', { id: 'cus_1', metadata: { payment: 'p1' } }));
         const notOurs = deliveredRecords(hook, '6', event('checkout.session.completed', { ...session, metadata: {} }));
 
@@ -80,7 +81,36 @@ describe('stripeVerifier', () => {
         expect(waiting).toEqual({ p1: { state: 'pending', providerId: 'cs_1', amount: 12.5, currency: 'eur', for: 'orders.o7' } });
         expect(expired['p1']).toMatchObject({ state: 'failed' });
         expect(refunded).toEqual({ p1: { state: 'refunded', currency: 'eur', for: 'orders.o7' } });
+        expect(partial).toEqual({});
         expect(other).toEqual({});
         expect(notOurs).toEqual({});
+    });
+
+    it('should let a payment state only move forward, whatever order the events come in', () => {
+        // Arrange
+        const deliver = paymentsHook().deliver;
+        if (deliver.kind !== 'dataset' || deliver.forward === undefined) throw new Error('no forward');
+        const forward = deliver.forward;
+        const at = (state: string) => ({ p1: { state, paidAt: 'then' } });
+
+        // Act
+        const pendingToPaid = forwardRecords(forward, { p1: { state: 'paid' } }, at('pending'));
+        const lateCompleted = forwardRecords(forward, { p1: { state: 'pending' } }, at('paid'));
+        const repeatedPaid = forwardRecords(forward, { p1: { state: 'paid', paidAt: 'now' } }, at('paid'));
+        const paidAfterRefund = forwardRecords(forward, { p1: { state: 'paid' } }, at('refunded'));
+        const failedAfterPaid = forwardRecords(forward, { p1: { state: 'failed' } }, at('paid'));
+        const refund = forwardRecords(forward, { p1: { state: 'refunded' } }, at('paid'));
+        const first = forwardRecords(forward, { p2: { state: 'paid' } }, {});
+        const unranked = forwardRecords(forward, { p1: { state: 'odd' } }, {});
+
+        // Assert
+        expect(pendingToPaid).toEqual({ p1: { state: 'paid' } });
+        expect(lateCompleted).toEqual({});
+        expect(repeatedPaid).toEqual({});
+        expect(paidAfterRefund).toEqual({});
+        expect(failedAfterPaid).toEqual({});
+        expect(refund).toEqual({ p1: { state: 'refunded' } });
+        expect(first).toEqual({ p2: { state: 'paid' } });
+        expect(unranked).toEqual({});
     });
 });
