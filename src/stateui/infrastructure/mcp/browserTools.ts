@@ -110,7 +110,7 @@ export function createBrowserTools(dependencies: BrowserToolDependencies): reado
         {
             name: 'ui_preview',
             description:
-                'Run time: open the headless browser page of the app, or reload it when it is already open, and wait until it has rendered the current definition. It shows the instance of the app part (screen and params open a screen first, and the instance stays there). Nothing of the definition changes. Returns { app, revision, url, rendered, errors }: url is the address a person opens in a browser to watch the same live app (it follows every later write), rendered says whether the headless page showed it within 10 seconds, and errors are the runtime errors the views reported. Validate first. If Chromium is not installed the url still works for a person and rendered is false with a note.',
+                'Run time: open the headless browser page of the app, or reload it when it is already open, and wait until it has rendered the current definition. It shows the instance of the app part (screen and params open a screen first, and the instance stays there). Nothing of the definition changes. Returns { app, revision, url, rendered, errors }: url is the address a person opens in a browser, once, to watch the same live app: an open page follows every later write and state change by itself and is never reloaded, rendered says whether the headless page showed it within 10 seconds, and errors are the runtime errors the views reported. Validate first. If Chromium is not installed the url still works for a person and rendered is false with a note.',
             inputSchema: PREVIEW.schema,
             annotations: SHOWS,
             run: async (args) => {
