@@ -2,7 +2,7 @@ import type { BundleTerms, VapidKeys } from '@punyts/stateui-app/core';
 import { createHash, randomUUID } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { APP_PAGE_CSP, COMMON_HEADERS, copyAppParts, HttpError, installStarters, isNetworkRequest, loadChunk3d, loadHostScript, loadRuntimeBundle, MemoryGrantKeys, PathTokens, requestHostName, startHttpServer } from '../../stateui/index.js';
+import { appPageCsp, COMMON_HEADERS, copyAppParts, HttpError, installStarters, isNetworkRequest, loadChunk3d, loadHostScript, loadRuntimeBundle, MemoryGrantKeys, PathTokens, requestHostName, startHttpServer } from '../../stateui/index.js';
 import { buildServerInstructions, createAgentTools, createKits, createStateUiServices, StateUiComponentCatalog, toComponentView } from '../../stateui/index.js';
 import { codeModelsOf, editorCodeFor, editorLibrary, editorSourceParts } from '@punyts/stateui-app/document';
 import { appNamespace, defaultsPersonOf, starterId } from '../../stateui/index.js';
@@ -51,6 +51,7 @@ import type { AddressRules, MediaStore } from '@punyts/stateui-app/core';
 import { httpCatalog, httpEffect, mediaLinkEffect } from '../connections/httpEffect.js';
 import { HardIpRelay, relayRoute } from '../hardip/relay.js';
 import { connectionTools } from '../connections/agentTools.js';
+import { directConnections, directOrigins } from '../connections/direct.js';
 import { hookRoutes } from '../connections/hooks.js';
 import { LeavePages } from '../connections/leave.js';
 import { MediaLinks, mediaLinkRoute } from '../hardip/media/mediaLinks.js';
@@ -2029,14 +2030,17 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         return `${fromNetwork(request) ? 'https' : 'http'}://${requestHostName(request.headers.host) ?? '127.0.0.1'}:${runtimePort}`;
     }
 
-    /** Sends one of Magnetic's own pages made as a StateUI app: the app runs in the page, on the page bundle */
-    function sendAppPage(request: IncomingMessage, response: ServerResponse, html: string, status = 200, cookie?: string): void {
+    /**
+     * Sends one of Magnetic's own pages made as a StateUI app: the app runs in the page, on the page bundle. `connect`
+     * names the origins the live app's direct connections call (`directOrigins`), which its policy lets it reach
+     */
+    function sendAppPage(request: IncomingMessage, response: ServerResponse, html: string, status = 200, cookie?: string, connect: readonly string[] = []): void {
         response.writeHead(status, {
             ...(cookie !== undefined && { 'Set-Cookie': cookie }),
             ...COMMON_HEADERS,
             'Referrer-Policy': 'same-origin',
             'Content-Type': 'text/html; charset=utf-8',
-            'Content-Security-Policy': APP_PAGE_CSP,
+            'Content-Security-Policy': appPageCsp(connect),
             'Cache-Control': 'no-store'
         });
         response.end(html);
@@ -2714,12 +2718,14 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
          * workspace. The editor syncs with the test run's (docs/design/stateui-test-runs.md)
          */
         person: string,
+        /** The app's workspace, whose connections' direct endpoints the page gets */
+        workspaceId: string,
         models: readonly string[] = agentModels,
         workspace?: string,
         org?: string,
         /** The editor's "Team defaults" mode of an org's app: the page runs the org's defaults (docs/design/instance-layers-and-history.md) */
         defaults = false
-    ): Promise<string> {
+    ): Promise<{ readonly html: string; readonly connect: string[] }> {
         // The running app speaks the person's language when the app holds it, else the one their browser asks for of
         // those the app holds; the editor keeps the person's language
         const languages = appLanguages(app.body);
@@ -2729,6 +2735,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const streams = services.mediaEdge;
         const reader = org === undefined ? undefined : { subject: await owners.nameOf(person) };
         const grant = await pathTokens.issue(services.instanceViews.owner, streams.addressOf(app.id, instancePerson), reader);
+        // The direct endpoints of the workspace's connections, which the browser calls itself; none where the org turned connections off
+        const direct = (await connectionsAllowed(workspaceId)) ? directConnections(await connections.list(workspaceId), person) : [];
         const live: AppPageLive = {
             appId: app.id,
             namespace: defaults ? services.instanceViews.defaultsNamespace(app) : editing ? services.instanceViews.namespace(app) : services.instanceViews.namespace(app, person),
@@ -2738,15 +2746,17 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             ...(chunk3d !== undefined && { chunk3d: chunk3d.hash }),
             ...(locale !== undefined && { locale }),
             hostKeys: [ZOOM_KEYS.in, ZOOM_KEYS.out],
-            ...(!defaults && { me: await runtimeMe(person, services.instanceViews.owner) })
+            ...(!defaults && { me: await runtimeMe(person, services.instanceViews.owner) }),
+            ...(direct.length > 0 && { connections: direct })
         };
+        const connect = directOrigins(direct);
         const brand = settings.current.name;
         const address = new URL(request.url ?? '/', 'http://localhost');
         const page = { look, title: `${app.name} · ${brand}`, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, live, zoom: true, whole: true };
         if (!editing) {
             const screen = /\/screens\/([a-z][a-z0-9-]*)$/.exec(address.pathname)?.[1] ?? '';
             const data = { '$.data.run.appName': app.name, '$.data.run.screen': screen, '$.data.run.query': address.search, '$.data.run.appId': app.id };
-            return appPage({ ...page, page: RUN_PAGE, app: await seedPages.document(RUN_PAGE, { blueprint: wantsDefault(request) }), data });
+            return { html: appPage({ ...page, page: RUN_PAGE, app: await seedPages.document(RUN_PAGE, { blueprint: wantsDefault(request) }), data }), connect };
         }
         // The person's own editor, else Magnetic's, with a notice; `?editor=default` asks for what an admin published,
         // `?editor=code` for the seed's
@@ -2781,7 +2791,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             [EDITOR_INPUTS.personas]: Object.fromEntries([['-', { _label: t['prefs.basePersona'] }], ...personas.map((name) => [name, { _label: name }])])
         };
         const pages = Object.fromEntries([...EDITOR_PAGES].map(([url, contract]) => [contract.name, { url, title: t[PAGE_TITLES[contract.name] ?? 'editor.title'] }]));
-        return appPage({ ...page, page: EDITOR_APP, app: { document: editor.document, icons: editor.icons }, data, pages });
+        return { html: appPage({ ...page, page: EDITOR_APP, app: { document: editor.document, icons: editor.icons }, data, pages }), connect };
     }
 
     /** `GET /apps/<appId>` of an app the person owns: the app, with the editor a key chord away. False for any other */
@@ -2792,7 +2802,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         // An org app the person may only use or view is served as any shared app is, by the tenant
         if (place === undefined || !allows(place.permission, 'edit')) return false;
         const { services, app } = place;
-        sendAppPage(request, response, await livePage(request, services, app, false, await lookOf(request, who.user.id), who.user.id, await modelsFor(place.orgId), await workspaceNameOf(place), place.orgId));
+        const live = await livePage(request, services, app, false, await lookOf(request, who.user.id), who.user.id, place.workspaceId, await modelsFor(place.orgId), await workspaceNameOf(place), place.orgId);
+        sendAppPage(request, response, live.html, 200, undefined, live.connect);
         return true;
     }
 
@@ -2819,7 +2830,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         if (what === undefined && method === 'GET') {
             // An org's app opens over the org's team defaults when asked (`?defaults=1`)
             const defaults = place.orgId !== undefined && defaultsRun(request);
-            sendAppPage(request, response, await livePage(request, services, app, true, await lookOf(request, who.user.id), who.user.id, await modelsFor(place.orgId), await workspaceNameOf(place), place.orgId, defaults));
+            const live = await livePage(request, services, app, true, await lookOf(request, who.user.id), who.user.id, workspaceId, await modelsFor(place.orgId), await workspaceNameOf(place), place.orgId, defaults);
+            sendAppPage(request, response, live.html, 200, undefined, live.connect);
             return;
         }
         if (what === '/events' && method === 'GET') {

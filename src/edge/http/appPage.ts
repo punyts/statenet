@@ -1,5 +1,6 @@
 import { escapeHtml } from '../../stateui/index.js';
 import type { RuntimeMe } from '../../stateui/index.js';
+import type { HttpConnection } from '@punyts/stateui-app/core';
 import type { PageAppDocument } from '../pages/SeedPages.js';
 import { FAVICON_LINK } from './logo.js';
 import { htmlOpen, schemeCss } from './pages.js';
@@ -65,7 +66,15 @@ export interface AppPageLive {
     readonly hostKeys?: readonly string[];
     /** Who is using the app (`data-me`), which the host writes to `$.runtime.me` (docs/design/stateui-hard-ip-gaps.md, G1) */
     readonly me?: RuntimeMe;
+    /**
+     * The connections of the app's workspace with the endpoints the browser calls itself (`directConnections`: `direct`,
+     * no secret, no header, no sign-in), in the `live-app-connections` block, which the host gives the runtime
+     */
+    readonly connections?: readonly HttpConnection[];
 }
+
+/** The id of the block that holds the live app's direct connections (`AppPageLive.connections`) */
+export const LIVE_CONNECTIONS = 'live-app-connections';
 
 /** JSON in a page, never run: `<` is escaped so nothing in it can close the block */
 function block(id: string, value: unknown): string {
@@ -106,6 +115,7 @@ export function appPage(options: AppPageOptions): string {
         block('page-app-document', options.app),
         block('page-app-data', options.data),
         block('page-app-pages', options.pages ?? {}),
+        ...((live?.connections ?? []).length === 0 ? [] : [block(LIVE_CONNECTIONS, live?.connections)]),
         `<script src="/assets/page/${escapeHtml(options.pageBundle)}.js"></script>`,
         '<script type="module" src="/assets/host.js"></script>',
         '<script type="module" src="/assets/app-page.js"></script>',
@@ -172,8 +182,8 @@ window.addEventListener('keydown', (event) => {
 }, true);
 `;
 
-/** What a page made by `appPage` carries, read back from its HTML: its app, the data it writes and the pages it places (tests) */
-export function appPageOf(html: string): { readonly app: PageAppDocument; readonly data: Record<string, unknown>; readonly pages: Record<string, { readonly url: string; readonly title: string }> } {
+/** What a page made by `appPage` carries, read back from its HTML: its app, the data it writes, the pages it places and the live app's direct connections (tests) */
+export function appPageOf(html: string): { readonly app: PageAppDocument; readonly data: Record<string, unknown>; readonly pages: Record<string, { readonly url: string; readonly title: string }>; readonly connections: HttpConnection[] } {
     const read = <T>(id: string): T => JSON.parse(new RegExp(`<script type="application/json" id="${id}">(.*?)</script>`, 's').exec(html)?.[1] ?? 'null') as T;
-    return { app: read('page-app-document'), data: read('page-app-data') ?? {}, pages: read('page-app-pages') ?? {} };
+    return { app: read('page-app-document'), data: read('page-app-data') ?? {}, pages: read('page-app-pages') ?? {}, connections: read<HttpConnection[] | null>(LIVE_CONNECTIONS) ?? [] };
 }

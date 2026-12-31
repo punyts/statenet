@@ -293,6 +293,18 @@ type AttachRequest = Pick<AppOpenRequest, 'screen' | 'onRaised' | 'onNavigate'>;
 /** A navigation replaces `$.route` or writes below it */
 const ROUTE_PATHS = ['$.route', '$.route.$all'];
 
+/** The live app's direct connections in the page (`live-app-connections`, the edge's `AppPageLive.connections`); none when it has no such block */
+function readConnections(page: Document): Json[] {
+    const text = page.getElementById('live-app-connections')?.textContent;
+    if (text === undefined || text === null || text === '') return [];
+    try {
+        const value = JSON.parse(text) as unknown;
+        return Array.isArray(value) ? (value as Json[]) : [];
+    } catch {
+        return [];
+    }
+}
+
 /** The page bundle's global (`window.stateuiPage`), when the page loaded it */
 function stateuiPage(): StateuiPage | undefined {
     const page = (window as unknown as { stateuiPage?: StateuiPage }).stateuiPage;
@@ -598,6 +610,11 @@ export class LiveView {
     private access: JsonRecord | undefined;
     /** Who is using the app (`data-me`), written to `$.runtime.me` when it loads (docs/design/stateui-hard-ip-gaps.md, G1) */
     private readonly me: RuntimeMe | undefined;
+    /**
+     * The app's direct connections the edge put in the page (`live-app-connections`): the runtime in the page calls
+     * their endpoints with `fetch` and relays every other call of its primitives to the edge (`LoadMessage.hardIp`)
+     */
+    private readonly connections: Json[];
     /** The next list of the bindings' requests answers the call made on going online: it announces nothing */
     private boundWelcome = true;
     /** The ids of this view's own requests it has told the app of with `sync.requested`, or found in a welcome */
@@ -669,6 +686,7 @@ export class LiveView {
         this.mode = query.get('mode') ?? body.dataset['mode'] ?? undefined;
         this.motion = body.dataset['motion'] || undefined;
         this.me = readRuntimeMe(body.dataset['me']);
+        this.connections = readConnections(body.ownerDocument);
         const locale = query.get('locale') ?? body.dataset['locale'];
         this.locale = isLanguageCode(locale) ? locale : undefined;
         const screen = query.get('screen');
@@ -1080,7 +1098,9 @@ export class LiveView {
             ...(Object.keys(active).length > 0 && { active }),
             ...(this.locale !== undefined && { locale: this.locale }),
             ...(at !== undefined && { open: at }),
-            ...(paths !== undefined && { paths })
+            ...(paths !== undefined && { paths }),
+            // The app in the page relays its primitives to the edge under its id; a frame calls no route
+            ...(this.surface === 'page' && this.appId !== '' && { hardIp: { appId: this.appId, ...(this.connections.length > 0 && { connections: this.connections }) } })
         });
         this.post({
             type: 'write',

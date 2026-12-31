@@ -49,20 +49,27 @@ export function hostPageCsp(runtimeOrigin: string): string {
  * The policy of an app page whose app runs in the page itself (`?surface=page`): its own scripts, the page bundle among
  * them, its own event stream and reports, and no frames. The app shares the page's origin, so the page allows what the
  * runtime frame allows: `'unsafe-eval'` (`@punyts/expression` evaluates literals with `Function`), images from `data:` and
- * `https:`, `blob:` and `https:` media, `data:` fonts, and images, media and fonts of its own origin (`/paths`), such as a host's own typefaces. No inline script and no inline style. No other page may frame it
+ * `https:`, `blob:` and `https:` media, `data:` fonts, and images, media and fonts of its own origin (`/paths`), such as a host's own typefaces. No inline script and no inline style. No other page may frame it. `connect` adds the
+ * origins the app's direct connections call with `fetch` (`directOrigins`), each an `https:` origin
  */
-export const APP_PAGE_CSP = [
-    "default-src 'none'",
-    "script-src 'self' 'unsafe-eval'",
-    "style-src 'self'",
-    "connect-src 'self'",
-    "img-src data: https: 'self'",
-    "media-src blob: https: 'self'",
-    "font-src data: 'self'",
-    "form-action 'none'",
-    "base-uri 'none'",
-    "frame-ancestors 'none'"
-].join('; ');
+export function appPageCsp(connect: readonly string[] = []): string {
+    const origins = connect.filter((origin) => /^https:\/\/[a-z0-9.-]+(?::\d+)?$/.test(origin));
+    return [
+        "default-src 'none'",
+        "script-src 'self' 'unsafe-eval'",
+        "style-src 'self'",
+        ['connect-src', "'self'", ...origins].join(' '),
+        "img-src data: https: 'self'",
+        "media-src blob: https: 'self'",
+        "font-src data: 'self'",
+        "form-action 'none'",
+        "base-uri 'none'",
+        "frame-ancestors 'none'"
+    ].join('; ');
+}
+
+/** The policy of an app page with no direct connections (`appPageCsp`) */
+export const APP_PAGE_CSP = appPageCsp();
 
 /** The policy of a page that only lists links: a stylesheet from its own origin and nothing else */
 export const LIST_PAGE_CSP = ["default-src 'none'", "style-src 'self'", "form-action 'none'", "base-uri 'none'", "frame-ancestors 'none'"].join('; ');

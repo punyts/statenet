@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { APP_PAGE_CSP, hostPageCsp, isPublicHost, runtimeCsp } from './security.js';
+import { APP_PAGE_CSP, appPageCsp, hostPageCsp, isPublicHost, runtimeCsp } from './security.js';
 
 /** The sources of one directive of a policy */
 function sources(policy: string, directive: string): string[] {
@@ -27,6 +27,17 @@ describe('APP_PAGE_CSP', () => {
         expect(sources(APP_PAGE_CSP, 'img-src')).toEqual(['data:', 'https:', "'self'"]);
         expect(sources(APP_PAGE_CSP, 'media-src')).toEqual(['blob:', 'https:', "'self'"]);
         expect(sources(APP_PAGE_CSP, 'font-src')).toEqual(['data:', "'self'"]);
+    });
+});
+
+describe('appPageCsp', () => {
+    it('should let the page reach the https origins of its direct connections and nothing that is not one', () => {
+        // Act
+        const policy = appPageCsp(['https://api.weather.example', 'http://plain.example', "https://x.example 'unsafe-inline'", 'https://api.maps.example:8443']);
+
+        // Assert
+        expect(sources(policy, 'connect-src')).toEqual(["'self'", 'https://api.weather.example', 'https://api.maps.example:8443']);
+        expect(sources(APP_PAGE_CSP, 'connect-src')).toEqual(["'self'"]);
     });
 });
 
