@@ -1,5 +1,5 @@
 import { CallRefused, nextCronText, readFeed } from '@punyts/stateui-app/core';
-import type { AddressRules, HttpTransport, JobInstance, JobStore, MediaAccess } from '@punyts/stateui-app/core';
+import type { AddressRules, HttpTransport, JobInstance, JobStore, MediaStore } from '@punyts/stateui-app/core';
 import type { Exclusive } from '../stores/storage.js';
 import type { Connection, ConnectionStore, Endpoint } from '../stores/connections.js';
 import type { DatasetWriter } from './hooks.js';
@@ -25,7 +25,7 @@ export interface FeedsOptions {
     readonly guard?: AddressRules;
     /** How calls go out; default the pinned transport */
     readonly transport?: HttpTransport;
-    readonly media?: (workspaceId: string) => MediaAccess | undefined;
+    readonly media?: (workspaceId: string) => MediaStore | undefined;
     readonly report: (message: string, fields: Record<string, unknown>) => void;
     readonly now?: () => number;
 }

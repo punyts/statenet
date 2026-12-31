@@ -1,13 +1,13 @@
 import type { ServerResponse } from 'node:http';
 import { DEFAULT_LINK_MINUTES, linkClaims, readLinkClaims, servedMediaType } from '@punyts/stateui-app/core';
-import type { MediaFileRef, MediaLinkTarget, ObjectStore } from '@punyts/stateui-app/core';
+import type { MediaFileRef, MediaLinkTarget, MediaStore } from '@punyts/stateui-app/core';
 import type { SecretBox } from '../../auth/secrets.js';
 import { CallRefused } from '@punyts/stateui-app/core';
 
 /**
  * Public links to a workspace's stored files (P3): `/media/links/<token>`, the media core's link claims sealed with the
  * server's key, so a token cannot be guessed or changed, works on every server of the key and keeps nothing in memory.
- * The file is read from its record when the link is opened, through the media store (`ObjectStore`)
+ * The file is read from its record when the link is opened, through the media store (`MediaStore`)
  */
 export class MediaLinks {
     constructor(
@@ -42,7 +42,7 @@ export class MediaLinks {
  * `GET /media/links/<token>`: the file a link names while it works, for a provider (a phone line playing a sound) or a
  * person, with the type the media core serves it as (`servedMediaType`)
  */
-export function mediaLinkRoute(links: MediaLinks, media: (workspaceId: string) => Pick<ObjectStore, 'file'>) {
+export function mediaLinkRoute(links: MediaLinks, media: (workspaceId: string) => Pick<MediaStore, 'file'>) {
     return async (response: ServerResponse, method: string, path: string): Promise<boolean> => {
         const match = /^\/media\/links\/([A-Za-z0-9_.-]{20,1200})$/.exec(path);
         if (match === null) return false;

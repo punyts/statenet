@@ -1,4 +1,4 @@
-import type { BundleTerms } from '@punyts/stateui-app/core';
+import type { BundleTerms, VapidKeys } from '@punyts/stateui-app/core';
 import { createHash, randomUUID } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import type { IncomingMessage, ServerResponse } from 'node:http';
@@ -47,8 +47,8 @@ import { fill, textsOf } from '../http/text.js';
 import type { ServerMail } from '../hardip/mail/serverMail.js';
 import { connectionFacts, paramsOf } from '../connections/facts.js';
 import { CallLimits } from '@punyts/stateui-app/core';
-import type { AddressRules, MediaAccess } from '@punyts/stateui-app/core';
-import { httpCatalog, httpEffect } from '../connections/httpEffect.js';
+import type { AddressRules, MediaStore } from '@punyts/stateui-app/core';
+import { httpCatalog, httpEffect, mediaLinkEffect } from '../connections/httpEffect.js';
 import { HardIpRelay, relayRoute } from '../hardip/relay.js';
 import { connectionTools } from '../connections/agentTools.js';
 import { hookRoutes } from '../connections/hooks.js';
@@ -61,13 +61,14 @@ import { edgeJobRunner, edgeJobStore } from '../hardip/timer/index.js';
 import { DIGEST_APP, EdgeNotices } from '../notices/EdgeNotices.js';
 import { MemoryNoticeStore } from '../notices/MemoryNoticeStore.js';
 import { NOTICE_WORKER_PATH, noticeRoutes } from '../notices/noticeRoutes.js';
-import { type VapidKeys, webPushSender } from '../notices/webPush.js';
-import { ASKS_PER_MINUTE, askCatalog } from '../hardip/model/askEffect.js';
+import { webPushSender } from '../notices/webPush.js';
+import { ASKS_PER_MINUTE, askCatalog, askEffect } from '../hardip/model/askEffect.js';
 import { HISTORY_READS_PER_MINUTE, historyCatalog } from '../history/historyEffect.js';
 import { guardAuditToggle } from '../history/auditToggle.js';
 import { DataChangePurge } from '../../stateui/infrastructure/sync/dataChanges.js';
-import type { EdgeModelProvider } from '../hardip/model/askEffect.js';
-import { PRINTS_PER_MINUTE, pdfCatalog } from '../hardip/render/pdfEffect.js';
+import type { AskBudget, EdgeModelProvider } from '../hardip/model/askEffect.js';
+import { PRINTS_PER_MINUTE, pdfCatalog, pdfEffect } from '../hardip/render/pdfEffect.js';
+import { MAILS_PER_MINUTE, mailEffect } from '../hardip/mail/mailEffect.js';
 import { connectionRoutes } from './connectionRoutes.js';
 import { viewRoutes } from './viewRoutes.js';
 import { showcaseExamples } from './componentPreviews.js';
@@ -637,8 +638,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const leavePages = box === undefined ? undefined : new LeavePages(box, connectionTemplates);
     // A stored file of a workspace's dataset, served at an unguessable path that expires (`/media/links/<sealed>`)
     const mediaLinks = box === undefined ? undefined : new MediaLinks(box);
-    /** The media store of a workspace as connections reach it: a record's file, and bytes kept */
-    const workspaceMedia = (workspaceId: string): MediaAccess => ({
+    /** The media store of a workspace, as connections, links, prints and the relay reach it: a record's file, and bytes kept */
+    const workspaceMedia = (workspaceId: string): MediaStore => ({
         file: async (place) => {
             const record = (await readWorkspaceDataset(workspaceId, place.dataset, [place.key]))[place.key];
             const value = record !== null && typeof record === 'object' ? (record as Record<string, unknown>)[place.field] : undefined;
@@ -655,8 +656,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         keep: async (name, bytes) => {
             const release = workspaces.retain(workspaceId);
             try {
-                const kept = await (await workspaces.get(workspaceId)).mediaEdge.keep(name, bytes);
-                return kept.kind === 'kept' ? kept.record : kept.kind;
+                return await (await workspaces.get(workspaceId)).mediaEdge.keep(name, bytes);
             } finally {
                 release();
             }
@@ -708,6 +708,20 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const askLimits = new CallLimits(ASKS_PER_MINUTE);
     // The PDFs each app printed this minute
     const printLimits = new CallLimits(PRINTS_PER_MINUTE);
+    // The messages each app sent through the mail relay this minute
+    const mailLimits = new CallLimits(MAILS_PER_MINUTE);
+    /** Who pays for an app's model call: the owner's credit in a person's own workspace, the asking person's within the org's budget in an org's */
+    function askBudget(workspaceId: string, isOrg: boolean): AskBudget {
+        return {
+            payer: (instance) => (isOrg ? (instance.person ?? workspaceId) : workspaceId),
+            refusal: async (payer) => (await budgets.check(payer, workspaceId)) ?? (isOrg ? await agentHost.workspaceRefusal(workspaceId) : undefined),
+            charge: (payer, dollars, detail) => budgets.charge(payer, dollars, detail)
+        };
+    }
+    /** Whether a person is a member of a workspace now: its owner, or a member of its org */
+    async function workspaceMember(workspaceId: string, userId: string): Promise<boolean> {
+        return userId.toLowerCase() === workspaceId.toLowerCase() || (await stores.directory.orgOfWorkspace(workspaceId, userId)) !== undefined;
+    }
     /** Whether a workspace's apps may call out: a person's always, an org's unless its `connections` policy is off */
     async function connectionsAllowed(workspaceId: string): Promise<boolean> {
         const org = await orgs.byWorkspace(workspaceId);
@@ -934,7 +948,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const notices = new EdgeNotices({
         store: stores.notices ?? new MemoryNoticeStore(),
         parties: stores.parties,
-        isMember: async (workspaceId, userId) => userId.toLowerCase() === workspaceId.toLowerCase() || (await stores.directory.orgOfWorkspace(workspaceId, userId)) !== undefined,
+        isMember: workspaceMember,
         person: async (userId) => {
             const user = await accounts.user(userId);
             if (user === undefined) return undefined;
@@ -1003,11 +1017,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                                       workspaceId,
                                       limits: askLimits,
                                       report: (message, fields) => options.report.info(message, fields),
-                                      budget: {
-                                          payer: (instance) => (isOrg ? (instance.person ?? workspaceId) : workspaceId),
-                                          refusal: async (payer) => (await budgets.check(payer, workspaceId)) ?? (isOrg ? await agentHost.workspaceRefusal(workspaceId) : undefined),
-                                          charge: (payer, dollars, detail) => budgets.charge(payer, dollars, detail)
-                                      }
+                                      budget: askBudget(workspaceId, isOrg)
                                   })
                               ]),
                         // A dataset's change log, read by the apps that bind it
@@ -1452,6 +1462,60 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             ...(mediaLinks !== undefined && { link: (place, minutes) => mediaLinkOf(call.workspaceId, place, minutes) })
         })(request, { signal: call.signal })
     );
+    // The other primitives a page relays, each under the same rights (the relay route), limits and one-line reports as on the edge
+    const relayReport = (message: string, fields: Record<string, unknown>): void => options.report.info(message, fields);
+    /** Runs with a workspace's services open */
+    const withServices = async <T>(workspaceId: string, run: (services: StateUiServices) => Promise<T>): Promise<T> => {
+        const release = workspaces.retain(workspaceId);
+        try {
+            return await run(await workspaces.get(workspaceId));
+        } finally {
+            release();
+        }
+    };
+    if (options.mailer !== undefined) {
+        const mailer = options.mailer;
+        hardIpRelay.register('mail', (request, call) =>
+            mailEffect({
+                mailer,
+                // the edge mails only the verified email of an account that is a member of the workspace, as notices reach them
+                reaches: async (workspaceId, address) => {
+                    const user = await accounts.byVerifiedEmail(address);
+                    return user !== undefined && (await workspaceMember(workspaceId, user.id));
+                },
+                workspaceId: call.workspaceId,
+                appId: call.appId,
+                limits: mailLimits,
+                report: relayReport
+            })(request, { signal: call.signal })
+        );
+    }
+    if (options.model !== undefined) {
+        const model = options.model;
+        hardIpRelay.register('model', async (request, call) => {
+            const isOrg = (await orgs.byWorkspace(call.workspaceId)) !== undefined;
+            return withServices(call.workspaceId, (services) =>
+                askEffect({ model, parts: () => services.parts, workspaceId: call.workspaceId, instance: { appId: call.appId, person: call.person }, limits: askLimits, budget: askBudget(call.workspaceId, isOrg), report: relayReport })(request, { signal: call.signal })
+            );
+        });
+    }
+    if (agentBrowsers?.printer !== undefined) {
+        const printer = agentBrowsers.printer;
+        hardIpRelay.register('render', (request, call) =>
+            pdfEffect({
+                printer,
+                pageUrl: (appId, screen) => `${viewUrl(appId)}?screen=${encodeURIComponent(screen)}`,
+                signIn: () => ({ name: AGENT_COOKIE, value: agentSessions.mint(call.workspaceId), url: origin }),
+                media: () => workspaceMedia(call.workspaceId),
+                workspaceId: call.workspaceId,
+                instance: { appId: call.appId },
+                limits: printLimits,
+                report: relayReport
+            })(request, { signal: call.signal })
+        );
+    }
+    // A page's link to a stored file of the workspace, as `$.functions.host.mediaLink` makes one on the edge
+    hardIpRelay.register('media', (request, call) => mediaLinkEffect(mediaLinks === undefined ? undefined : (place, minutes) => mediaLinkOf(call.workspaceId, place, minutes))(request, { signal: call.signal }));
     const handleRelay = relayRoute({
         relay: hardIpRelay,
         signedIn: (request) => signedIn(request).catch(() => undefined),

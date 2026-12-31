@@ -19,7 +19,7 @@ function harness(printer = new MockPrinter<EdgePage>(), overrides: Partial<PdfEf
         signIn: () => SIGN_IN,
         media: () => media,
         workspaceId: 'w1',
-        instance: { appId: 'app1', person: 'p1', namespace: 'p1/instance/app1' },
+        instance: { appId: 'app1' },
         limits: new CallLimits(6),
         report: (_message, fields) => void reports.push(fields),
         ...overrides

@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { ANSWER_KINDS, BODY_KINDS, type Connection, type ConnectionAuth, type Endpoint, type HookCheck, type HookDelivery, type HookInput, type Method, METHODS, PAGE_KINDS, type Paging } from '../stores/connections.js';
+import { ANSWER_KINDS, BODY_KINDS, type Connection, type ConnectionAuth, type Endpoint, type RequestCheck, type HookDelivery, type HookInput, type Method, METHODS, PAGE_KINDS, type Paging } from '../stores/connections.js';
 import { type User } from '../accounts/identity.js';
 import type { ConnectionStore } from '../stores/connections.js';
 import type { OrgStore } from '../stores/orgs.js';
@@ -211,7 +211,7 @@ export function connectionRoutes(context: ConnectionRouteContext) {
 
     function hookFrom(form: URLSearchParams): HookInput {
         const text = (name: string): string => (form.get(name) ?? '').trim();
-        let check: HookCheck;
+        let check: RequestCheck;
         switch (text('checkKind')) {
             case 'token':
                 check = { kind: 'token', header: text('checkHeader') };

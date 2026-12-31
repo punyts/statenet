@@ -42,7 +42,7 @@ function harness(answer: (question: ModelPrompt) => unknown, overrides: Partial<
         model,
         parts: () => parts as never,
         workspaceId: 'w1',
-        instance: { appId: 'app1', person: overrides.person ?? 'p1', namespace: 'p1/instance/app1' },
+        instance: { appId: 'app1', person: overrides.person ?? 'p1' },
         limits: new CallLimits(20),
         budget,
         report: (_message, fields) => void reports.push(fields),

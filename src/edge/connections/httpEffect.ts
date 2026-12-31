@@ -1,5 +1,5 @@
 import { answerOf, CallRefused, CALLS_PER_MINUTE, keptMedia, pageValue, prepareCall, readPages, refuseRedirect, valueAt, withRetry } from '@punyts/stateui-app/core';
-import type { AddressRules, CallLimits, CallSecrets, FunctionCode, HttpAnswer, HttpTransport, LogicEffectFunction, MediaAccess, PageAt, Sleep } from '@punyts/stateui-app/core';
+import type { AddressRules, CallLimits, CallSecrets, FunctionCode, HttpAnswer, HttpTransport, LogicEffectFunction, MediaStore, PageAt, Sleep } from '@punyts/stateui-app/core';
 import type { InstanceCatalog, LogicInstance } from '../../stateui/index.js';
 import type { ConnectionStore } from '../stores/connections.js';
 import { APP_PAGE, type Connection, type ConnectionSecrets, type Endpoint, type MediaBody } from '../stores/connections.js';
@@ -74,7 +74,7 @@ export interface CallOptions {
     readonly signal?: AbortSignal;
     readonly sleep?: Sleep;
     /** The workspace's media store, for a media body; absent, such an endpoint is refused */
-    readonly media?: MediaAccess;
+    readonly media?: MediaStore;
     /** How the call goes out; default `pinnedTransport(guard)` */
     readonly transport?: HttpTransport;
 }
@@ -133,7 +133,7 @@ export interface HttpEffectOptions {
     /** Makes the server's paths to a provider's page, for an endpoint with `leave`; absent, such an endpoint is refused */
     readonly leave?: Pick<LeavePages, 'pathFor'>;
     /** The workspace's media store, for media bodies and answers; absent, such endpoints are refused */
-    readonly media?: MediaAccess;
+    readonly media?: MediaStore;
     /** Makes a public link to a stored file of the workspace (`MediaLinks`), a full URL; absent, `mediaLink` is refused */
     readonly link?: (place: MediaBody, minutes?: number) => string;
 }

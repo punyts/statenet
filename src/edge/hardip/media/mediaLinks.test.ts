@@ -5,7 +5,7 @@ import { SecretBox } from '../../auth/secrets.js';
 import { Connections } from '../../records/stores/access/Connections.js';
 import { accessFixture } from '../../records/stores/access/testing.js';
 import type { Connection } from '../../stores/connections.js';
-import type { MediaAccess } from '@punyts/stateui-app/core';
+import type { MediaStore } from '@punyts/stateui-app/core';
 import { callEndpoint } from '../../connections/httpEffect.js';
 import { MediaLinks, mediaLinkRoute } from './mediaLinks.js';
 
@@ -121,7 +121,7 @@ describe('media bodies and answers', () => {
 
     it('should send the bytes of the stored file a media body names, with its type', async () => {
         // Arrange
-        const media: MediaAccess = { file: async (at) => (at.key === 'r1' ? { bytes: new Uint8Array([1, 2, 3]), type: 'audio/wav' } : undefined), keep: async () => 'unsupported-type' };
+        const media: MediaStore = { file: async (at) => (at.key === 'r1' ? { bytes: new Uint8Array([1, 2, 3]), type: 'audio/wav' } : undefined), keep: async () => ({ kind: 'unsupported-type' }) };
         const endpoint = connection.endpoints.find((each) => each.name === 'upload')!;
 
         // Act

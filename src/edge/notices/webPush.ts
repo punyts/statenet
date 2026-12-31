@@ -1,50 +1,8 @@
-import { createPrivateKey, generateKeyPairSync, sign } from 'node:crypto';
-import type { KeyObject } from 'node:crypto';
-import { checkUrl } from '@punyts/stateui-app/core';
+import { checkUrl, vapidAuthorization, vapidPrivateJwk } from '@punyts/stateui-app/core';
+import type { AddressRules, VapidKeys } from '@punyts/stateui-app/core';
+import { edgeCrypto } from '../hardip/crypto/index.js';
 import { pinnedTransport } from '../hardip/http/transport.js';
-import type { AddressRules } from '@punyts/stateui-app/core';
 import type { PushSubscriptionRecord } from './NoticeStore.js';
-
-/**
- * The server's VAPID keys (RFC 8292): the public key as browsers take it (the uncompressed P-256 point, base64url) and
- * the private scalar (base64url), with the contact the push services may reach (`mailto:` or `https:`)
- */
-export interface VapidKeys {
-    readonly publicKey: string;
-    readonly privateKey: string;
-    readonly subject: string;
-}
-
-const B64URL = /^[A-Za-z0-9_-]+$/;
-
-/** A new VAPID key pair, as `statenet-server vapid-keys` prints it */
-export function generateVapidKeys(): { readonly publicKey: string; readonly privateKey: string } {
-    const { privateKey } = generateKeyPairSync('ec', { namedCurve: 'P-256' });
-    const jwk = privateKey.export({ format: 'jwk' });
-    const point = Buffer.concat([Buffer.from([4]), Buffer.from(jwk.x as string, 'base64url'), Buffer.from(jwk.y as string, 'base64url')]);
-    return { publicKey: point.toString('base64url'), privateKey: jwk.d as string };
-}
-
-/** The private key of VAPID keys; throws when they are not a P-256 key pair */
-export function vapidSigningKey(keys: VapidKeys): KeyObject {
-    if (!B64URL.test(keys.publicKey) || !B64URL.test(keys.privateKey)) throw new Error('The VAPID keys are not base64url');
-    const point = Buffer.from(keys.publicKey, 'base64url');
-    const scalar = Buffer.from(keys.privateKey, 'base64url');
-    if (point.length !== 65 || point[0] !== 4 || scalar.length !== 32) throw new Error('The VAPID keys are not a P-256 key pair');
-    if (!/^(mailto:|https:)/.test(keys.subject)) throw new Error('The VAPID subject is a mailto: or https: address');
-    return createPrivateKey({
-        format: 'jwk',
-        key: { kty: 'EC', crv: 'P-256', x: point.subarray(1, 33).toString('base64url'), y: point.subarray(33).toString('base64url'), d: keys.privateKey }
-    });
-}
-
-/** The `Authorization` header of a push to `endpoint`: a VAPID JWT for its origin, valid for 12 hours */
-export function vapidAuthorization(endpoint: string, keys: VapidKeys, key: KeyObject, now = Date.now()): string {
-    const part = (value: object): string => Buffer.from(JSON.stringify(value)).toString('base64url');
-    const unsigned = `${part({ typ: 'JWT', alg: 'ES256' })}.${part({ aud: new URL(endpoint).origin, exp: Math.floor(now / 1000) + 12 * 3600, sub: keys.subject })}`;
-    const signature = sign('sha256', Buffer.from(unsigned), { key, dsaEncoding: 'ieee-p1363' }).toString('base64url');
-    return `vapid t=${unsigned}.${signature}, k=${keys.publicKey}`;
-}
 
 /** What a push did: `gone` when the push service no longer knows the subscription (drop it) */
 export type PushOutcome = 'sent' | 'gone' | 'failed';
@@ -87,15 +45,19 @@ export function isPushService(endpoint: string): boolean {
     return PUSH_SERVICE_HOSTS.includes(host) || PUSH_SERVICE_DOMAINS.some((domain) => host.endsWith(`.${domain}`));
 }
 
-/** Sends pushes with the server's VAPID keys through the http primitive's pinned transport (no private addresses, a timeout) */
+/**
+ * Sends pushes with the server's VAPID keys, each signed by the crypto primitive, through the http primitive's pinned
+ * transport (no private addresses, a timeout). Throws when the keys are not a P-256 pair with a contact
+ */
 export function webPushSender(keys: VapidKeys, options: AddressRules = {}): PushSender {
-    const key = vapidSigningKey(keys);
+    vapidPrivateJwk(keys);
+    const crypto = edgeCrypto();
     const transport = pinnedTransport(options);
     return async (subscription) => {
         // a subscription kept before the list of push services changed is dropped rather than called
         if (!isPushService(subscription.endpoint)) return 'gone';
         try {
-            const answer = await transport.send({ method: 'POST', url: subscription.endpoint, headers: { Authorization: vapidAuthorization(subscription.endpoint, keys, key), TTL: '86400', Urgency: 'normal', 'Content-Length': '0' } });
+            const answer = await transport.send({ method: 'POST', url: subscription.endpoint, headers: { Authorization: await vapidAuthorization(crypto, subscription.endpoint, keys), TTL: '86400', Urgency: 'normal', 'Content-Length': '0' } });
             if (answer.status === 404 || answer.status === 410) return 'gone';
             return answer.status >= 200 && answer.status < 300 ? 'sent' : 'failed';
         } catch {

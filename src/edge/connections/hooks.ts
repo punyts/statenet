@@ -1,7 +1,8 @@
-import { bodyValue, CallLimits, deliveredRecords, deliveryKey, HOOK_EVENTS_PER_MINUTE, MAX_DELIVERY_TRIES, MAX_HOOK_BYTES, passes, renderReply, replyKeys } from '@punyts/stateui-app/core';
-import type { HookAnswer, InboundRequest } from '@punyts/stateui-app/core';
+import { bodyValue, CallLimits, deliveredRecords, deliveryKey, HOOK_EVENTS_PER_MINUTE, MAX_DELIVERY_TRIES, MAX_HOOK_BYTES, renderReply, replyKeys, requestPasses } from '@punyts/stateui-app/core';
+import type { HookAnswer, SignedRequest } from '@punyts/stateui-app/core';
 import type { Connection, ConnectionStore, FoundHook, Hook, MediaBody } from '../stores/connections.js';
-import { NodeHookListener, nodeHmac, nodeSha256 } from '../hardip/http/listener.js';
+import { edgeCrypto } from '../hardip/crypto/index.js';
+import { NodeHookListener } from '../hardip/http/listener.js';
 
 /** A request a hook took, waiting to be handled */
 export interface HookDeliveryEntry {
@@ -154,7 +155,7 @@ export function hookRoutes(context: HookContext) {
     }
 
     /** A hook's reply, from the request and the records it reads; a read that fails leaves its record out */
-    async function hookReply(found: FoundHook, inbound: InboundRequest): Promise<{ readonly contentType: string; readonly body: string }> {
+    async function hookReply(found: FoundHook, inbound: SignedRequest): Promise<{ readonly contentType: string; readonly body: string }> {
         const reply = found.hook.reply as NonNullable<Hook['reply']>;
         const records: Record<string, unknown> = {};
         for (const [name, read] of Object.entries(replyKeys(reply, inbound))) {
@@ -169,8 +170,9 @@ export function hookRoutes(context: HookContext) {
         return renderReply(reply, inbound, records, link === undefined ? undefined : (place, minutes) => link(found.connection.workspaceId, place, minutes));
     }
 
+    const crypto = edgeCrypto();
     /** Takes one request the listener read: checked, counted, kept once, answered, then handed to the worker */
-    const take = async (id: string, inbound: InboundRequest | 'too-large'): Promise<HookAnswer> => {
+    const take = async (id: string, inbound: SignedRequest | 'too-large'): Promise<HookAnswer> => {
         const found = await context.connections.hookById(id);
         if (found === undefined) return answer(404, { error: 'No such hook.' });
         const connection: Connection = found.connection;
@@ -183,7 +185,7 @@ export function hookRoutes(context: HookContext) {
             context.report('Hook refused', { ...fields, why: 'connections off' });
             return answer(403, { error: 'Connections are off.' });
         }
-        if (!passes(found.hook.check, inbound, found.secret, nodeHmac, context.now?.())) {
+        if (!(await requestPasses(crypto, found.hook.check, inbound, found.secret, context.now?.()))) {
             context.report('Hook refused', { ...fields, why: 'check' });
             return answer(401, { error: 'The request did not pass the hook\'s check.' });
         }
@@ -193,7 +195,7 @@ export function hookRoutes(context: HookContext) {
             return answer(429, { error: 'Too many requests this minute.' }, { 'Retry-After': '60' });
         }
         const body = Buffer.from(inbound.body.buffer, inbound.body.byteOffset, inbound.body.byteLength);
-        const delivery = await context.inbox.keep({ workspaceId: connection.workspaceId, hookId: id, key: deliveryKey(inbound.headers, body, nodeSha256), contentType: inbound.headers['content-type'] ?? '', body });
+        const delivery = await context.inbox.keep({ workspaceId: connection.workspaceId, hookId: id, key: await deliveryKey(inbound.headers, body, crypto), contentType: inbound.headers['content-type'] ?? '', body });
         if (delivery === undefined) {
             // Sent again: answered as taken, kept and delivered once
             context.report('Hook request again', { ...fields });

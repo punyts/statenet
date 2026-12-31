@@ -1,34 +1,19 @@
-import { createPublicKey, verify } from 'node:crypto';
-import { generateVapidKeys, isPushService, pushEndpointProblem, vapidAuthorization, vapidSigningKey } from './webPush.js';
+import { generateVapidKeys } from '@punyts/stateui-app/core';
+import { edgeCrypto } from '../hardip/crypto/index.js';
+import { isPushService, pushEndpointProblem, webPushSender } from './webPush.js';
 
-describe('VAPID', () => {
-    it('should sign a JWT for the endpoint\'s origin that the public key verifies', () => {
+describe('webPushSender', () => {
+    it('should refuse VAPID keys that are not a P-256 pair or a subject that is not mailto: or https:', async () => {
         // Arrange
-        const keys = { ...generateVapidKeys(), subject: 'mailto:ops@example.test' };
-        const key = vapidSigningKey(keys);
+        const keys = await generateVapidKeys(edgeCrypto());
 
         // Act
-        const header = vapidAuthorization('https://push.example.test/send/abc', keys, key, 1_000_000_000);
+        const good = () => webPushSender({ ...keys, subject: 'mailto:ops@example.test' });
+        const short = () => webPushSender({ ...keys, privateKey: 'abc', subject: 'mailto:ops@example.test' });
+        const subject = () => webPushSender({ ...keys, subject: 'ops@example.test' });
 
         // Assert
-        const [, token, k] = /^vapid t=([^,]+), k=(.+)$/.exec(header) ?? [];
-        expect(k).toBe(keys.publicKey);
-        const [head, claims, signature] = (token as string).split('.');
-        expect(JSON.parse(Buffer.from(claims as string, 'base64url').toString())).toEqual({ aud: 'https://push.example.test', exp: 1_000_000 + 12 * 3600, sub: 'mailto:ops@example.test' });
-        const point = Buffer.from(keys.publicKey, 'base64url');
-        const publicKey = createPublicKey({ format: 'jwk', key: { kty: 'EC', crv: 'P-256', x: point.subarray(1, 33).toString('base64url'), y: point.subarray(33).toString('base64url') } });
-        expect(verify('sha256', Buffer.from(`${head}.${claims}`), { key: publicKey, dsaEncoding: 'ieee-p1363' }, Buffer.from(signature as string, 'base64url'))).toBe(true);
-    });
-
-    it('should refuse keys that are not a P-256 pair and a subject that is not mailto: or https:', () => {
-        // Arrange
-        const keys = generateVapidKeys();
-
-        // Act
-        const short = () => vapidSigningKey({ ...keys, privateKey: 'abc', subject: 'mailto:ops@example.test' });
-        const subject = () => vapidSigningKey({ ...keys, subject: 'ops@example.test' });
-
-        // Assert
+        expect(good).not.toThrow();
         expect(short).toThrow('P-256');
         expect(subject).toThrow('subject');
     });

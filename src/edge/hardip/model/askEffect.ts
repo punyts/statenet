@@ -36,7 +36,7 @@ export interface AskRequest {
 /** Who pays for a question and whether they may ask now: the owner's agent budget */
 export interface AskBudget {
     /** The person whose agent use pays: the workspace's owner in a person's own workspace, the person asking in an org's */
-    payer(instance: LogicInstance): string;
+    payer(instance: Pick<LogicInstance, 'person'>): string;
     /** Why the payer may not ask now (their budget, or the org's), or undefined when they may */
     refusal(payer: string): Promise<string | undefined>;
     charge(payer: string, dollars: number, detail: ChargeDetail): Promise<void>;
@@ -48,7 +48,8 @@ export interface AskEffectOptions {
     /** The workspace's parts, where its prompts, models and reference sets are */
     readonly parts: () => Pick<UiPartRepository, 'findByName' | 'list'>;
     readonly workspaceId: string;
-    readonly instance: LogicInstance;
+    /** The app it runs for, and the person: an instance's, or the one signed in for a relayed call */
+    readonly instance: Pick<LogicInstance, 'appId' | 'person'>;
     readonly limits: CallLimits;
     readonly budget: AskBudget;
     /** One line a question: workspace, app, prompt name, model, outcome, time and dollars; never the prompt, input or answer */

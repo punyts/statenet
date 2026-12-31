@@ -1,13 +1,6 @@
-import { createHash, createHmac } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { MAX_HOOK_BYTES } from '@punyts/stateui-app/core';
-import type { Hmac, HookAnswer, HttpListener, InboundRequest, Sha256 } from '@punyts/stateui-app/core';
-
-/** The edge's HMAC of a hook's signature check (`node:crypto`; the crypto primitive takes it over) */
-export const nodeHmac: Hmac = (algorithm, secret, data, encoding) => createHmac(algorithm, secret).update(data).digest(encoding);
-
-/** The edge's SHA-256 of a hook's body, which keys a request sent again */
-export const nodeSha256: Sha256 = (data) => createHash('sha256').update(data).digest('hex');
+import type { HookAnswer, HttpListener, SignedRequest } from '@punyts/stateui-app/core';
 
 /** Reads a body up to `max` bytes; undefined when it is larger */
 function readBody(request: IncomingMessage, max: number): Promise<Buffer | undefined> {
@@ -49,7 +42,7 @@ export class NodeHookListener implements HttpListener {
         }
         const body = await readBody(request, MAX_HOOK_BYTES);
         const headers = Object.fromEntries(Object.entries(request.headers).map(([name, value]) => [name.toLowerCase(), Array.isArray(value) ? value.join(', ') : String(value ?? '')]));
-        const inbound: InboundRequest | 'too-large' = body === undefined ? 'too-large' : { method, url: `${this.origin()}${request.url ?? path}`, headers, body };
+        const inbound: SignedRequest | 'too-large' = body === undefined ? 'too-large' : { method, url: `${this.origin()}${request.url ?? path}`, headers, body };
         const answer: HookAnswer = await this.take(match[1] as string, inbound);
         response.writeHead(answer.status, { 'Content-Type': answer.contentType, 'Cache-Control': 'no-store', ...answer.headers }).end(answer.body);
         return true;

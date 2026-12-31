@@ -1,7 +1,7 @@
-import type { ConnectionAuth, Endpoint, HookCheck, HookReplyTemplate } from '@punyts/stateui-app/core';
+import type { ConnectionAuth, Endpoint, RequestCheck, HookReplyTemplate } from '@punyts/stateui-app/core';
 
 export { ANSWER_KINDS, APP_PAGE, BODY_KINDS, MAX_PAGES, METHODS, PAGE_KINDS, templateNames } from '@punyts/stateui-app/core';
-export type { AnswerKind, BodyKind, ConnectionAuth, Endpoint, EndpointSync, HookCheck, HookReplyTemplate, MediaBody, Method, PageKind, Paging, SignatureCheck } from '@punyts/stateui-app/core';
+export type { AnswerKind, BodyKind, ConnectionAuth, Endpoint, EndpointSync, RequestCheck, HookReplyTemplate, MediaBody, Method, PageKind, Paging, SignatureScheme } from '@punyts/stateui-app/core';
 
 /** What a hook does with a request that passed: maps it into records of a workspace dataset, or raises an event on an app's server logic */
 export type HookDelivery =
@@ -23,7 +23,7 @@ export type HookDelivery =
 export interface Hook {
     readonly id: string;
     readonly name: string;
-    readonly check: HookCheck;
+    readonly check: RequestCheck;
     readonly deliver: HookDelivery;
     readonly reply?: HookReplyTemplate;
     /** Endpoints of the connection to run as feeds (`sync`) after each delivery: the request nudges them */
@@ -89,7 +89,7 @@ export interface ConnectionInput {
 /** A hook as it is set: an id is made for a new one */
 export interface HookInput {
     readonly name: string;
-    readonly check: HookCheck;
+    readonly check: RequestCheck;
     readonly deliver: HookDelivery;
     readonly reply?: HookReplyTemplate;
     readonly sync?: readonly string[];

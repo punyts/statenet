@@ -1,5 +1,5 @@
 import { ORIENTATIONS, PAPERS, PrintFailed, readRenderRequest } from '@punyts/stateui-app/core';
-import type { FunctionCode, LogicEffectFunction, ObjectStore, Paper, Printer, RenderPage } from '@punyts/stateui-app/core';
+import type { FunctionCode, LogicEffectFunction, MediaStore, Paper, Printer, RenderPage } from '@punyts/stateui-app/core';
 import type { InstanceCatalog, LogicInstance } from '../../../stateui/index.js';
 import type { CallLimits } from '@punyts/stateui-app/core';
 import type { CallReport } from '../../connections/httpEffect.js';
@@ -50,9 +50,10 @@ export interface PdfEffectOptions {
     /** The cookie the printing page signs in with: the workspace's agent */
     readonly signIn: () => PrintSignIn;
     /** The workspace's media, where the PDF is kept as a record */
-    readonly media: () => Pick<ObjectStore, 'keep'>;
+    readonly media: () => Pick<MediaStore, 'keep'>;
     readonly workspaceId: string;
-    readonly instance: LogicInstance;
+    /** The app it runs for: an instance's, or a relayed call's */
+    readonly instance: Pick<LogicInstance, 'appId'>;
     readonly limits: CallLimits;
     /** One line a print: workspace, app, paper, outcome, size and time; never the content */
     readonly report: CallReport;
@@ -95,7 +96,7 @@ export function pdfCatalog(options: Omit<PdfEffectOptions, 'instance'>): Instanc
 /**
  * The `pdf` effect of one app: the request names the state path of a `document` or `slideDeck` node under a screen.
  * The server opens that screen of the app in the agent's headless browser, as the workspace's agent sees it, prints the
- * node one page or slide on each sheet, and keeps the PDF as a media record of the workspace (`ObjectStore.keep`); the
+ * node one page or slide on each sheet, and keeps the PDF as a media record of the workspace (`MediaStore.keep`); the
  * record is the effect's value, which the effect's `value` path writes into state. Refused before printing: a path not
  * under a screen, an unknown paper, a bad name, or an app over its prints for the minute
  */

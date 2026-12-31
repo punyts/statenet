@@ -169,6 +169,11 @@ export class ServerMail {
         return this.send({ to: [mail.to], ...noticeMessage(mail, this.options.service) });
     }
 
+    /** Sends an app's message from the server's address, relayed by the mail primitive (`mailEffect`), which checks its addresses */
+    forApp(message: Omit<MailMessage, 'from'>): Promise<void> {
+        return this.send(message);
+    }
+
     private async send(message: Omit<MailMessage, 'from'>): Promise<void> {
         const whole: MailMessage = { from: this.options.from, ...message };
         const problem = mailMessageProblem(whole);

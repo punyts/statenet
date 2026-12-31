@@ -2,7 +2,7 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import type { SecretBox } from '../../../auth/secrets.js';
 import { CallRefused, checkExpression, checkMap, checkUrl, directProblems, feedEveryProblem, SIGNED_PARTS } from '@punyts/stateui-app/core';
 import type { AddressRules } from '@punyts/stateui-app/core';
-import { ANSWER_KINDS, BODY_KINDS, type Connection, type ConnectionAuth, type ConnectionInput, type ConnectionSecrets, type ConnectionStore, type Endpoint, type FoundHook, type Hook, type HookCheck, type HookDelivery, type HookInput, type HookReplyTemplate, isConnectionName, MAX_PAGES, METHODS, PAGE_KINDS, type PendingOAuth, templateNames } from '../../../stores/connections.js';
+import { ANSWER_KINDS, BODY_KINDS, type Connection, type ConnectionAuth, type ConnectionInput, type ConnectionSecrets, type ConnectionStore, type Endpoint, type FoundHook, type Hook, type RequestCheck, type HookDelivery, type HookInput, type HookReplyTemplate, isConnectionName, MAX_PAGES, METHODS, PAGE_KINDS, type PendingOAuth, templateNames } from '../../../stores/connections.js';
 import { tokenKey, type ConnectionRecord } from '../../layout.js';
 import type { JsonObject } from '../../lookups.js';
 import { collection, expiredIn, remove, set, type EdgeRecords, type EdgeWrite } from '../../records.js';
@@ -23,7 +23,7 @@ const RESERVED_HEADERS = new Set(['host', 'content-length', 'content-type', 'tra
 interface HookRecord {
     readonly connectionId: string;
     readonly name: string;
-    readonly check: HookCheck;
+    readonly check: RequestCheck;
     readonly deliver: HookDelivery;
     readonly reply?: HookReplyTemplate;
     readonly sync?: readonly string[];
@@ -445,7 +445,7 @@ export class Connections implements ConnectionStore {
         return Object.keys(checked).length === 0 ? undefined : checked;
     }
 
-    private checkOf(check: HookCheck): HookCheck {
+    private checkOf(check: RequestCheck): RequestCheck {
         switch (check?.kind) {
             case 'hmac':
                 return signatureOf(check);
@@ -534,7 +534,7 @@ export class Connections implements ConnectionStore {
 }
 
 /** A signature scheme checked: a header, a hash and encoding, what it signs, how the header is read and the replay window */
-function signatureOf(check: Extract<HookCheck, { kind: 'hmac' }>): HookCheck {
+function signatureOf(check: Extract<RequestCheck, { kind: 'hmac' }>): RequestCheck {
     if (!HEADER_NAME.test(check.header ?? '')) throw new CallRefused('Name the header the signature comes in.');
     const signs = check.signs ?? 'body';
     if (!(SIGNED_PARTS as readonly string[]).includes(signs)) throw new CallRefused('A signature signs the body, url-form or timestamp-body.');

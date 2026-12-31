@@ -3,6 +3,11 @@ import { Upload } from '@aws-sdk/lib-storage';
 import { PreconditionFailedError } from '@punyts/state-sync/authority';
 import type { ObjectStore } from '@punyts/state-sync/authority';
 import { Readable } from 'node:stream';
+import { transportHandler } from '../edge/hardip/http/sdkHandler.js';
+import { pinnedTransport } from '../edge/hardip/http/transport.js';
+
+/** How long a request to the bucket may take before its answer starts: an upload's part goes out first */
+const BUCKET_TIMEOUT_MS = 60_000;
 
 /** How big each part of an upload is (8 MiB): a byte value is at most 100 MiB, so at most 13 parts */
 const PART_BYTES = 8 * 1024 * 1024;
@@ -21,10 +26,11 @@ export interface S3ObjectStoreOptions {
  * The statenet's record in an S3 bucket (docs/design/statenet-persistence.md): namespaces are small objects moved with
  * conditional puts (`If-Match`, `If-None-Match`), and byte contents (docs/design/statenet-media.md) stream: the credentials
  * are the machine's (its role), objects are private to the bucket and written in parts as they arrive, so no value is
- * held whole in memory; a read of a range asks the bucket for that range only
+ * held whole in memory; a read of a range asks the bucket for that range only. Its requests go out through the http
+ * primitive's pinned transport (`transportHandler`)
  */
 export const createS3ObjectStore = (options: S3ObjectStoreOptions): ObjectStore => {
-    const client = options.client ?? new S3Client({ ...(options.region !== undefined && { region: options.region }) });
+    const client = options.client ?? new S3Client({ ...(options.region !== undefined && { region: options.region }), requestHandler: transportHandler(pinnedTransport(), { timeoutMs: BUCKET_TIMEOUT_MS }) });
     const Bucket = options.bucket;
     const prefix = options.prefix ?? '';
     const missing = (error: unknown): boolean => error instanceof NoSuchKey || (error as { name?: string }).name === 'NoSuchKey';
