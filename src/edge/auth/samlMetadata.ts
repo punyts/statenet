@@ -108,7 +108,7 @@ export async function fetchIdpMetadata(url: string): Promise<{ readonly xml: str
         })).answer;
     } catch (error) {
         if (error instanceof MetadataError) throw error;
-        if (error instanceof CallRefused && /larger/i.test(error.message)) throw new MetadataError('The metadata is larger than 1 MB.');
+        if (error instanceof CallRefused && error.code === 'SUI-HTTP-SIZE') throw new MetadataError('The metadata is larger than 1 MB.');
         throw new MetadataError('The metadata URL could not be reached.');
     }
     if (answer.status < 200 || answer.status >= 300) throw new MetadataError(`The metadata URL answered ${answer.status}.`);

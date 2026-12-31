@@ -87,7 +87,7 @@ describe('askEffect', () => {
         // Assert
         expect(results.map((result) => (result.status === 'rejected' ? (result.reason as Error).message : 'answered'))).toEqual([
             expect.stringContaining('does not fit the model "parcel"'),
-            'The model\'s answer is not JSON.'
+            "The model's answer does not fit: it is not JSON"
         ]);
         expect([wrong.charges.length, garbled.charges.length]).toEqual([1, 1]);
         expect([wrong.reports[0]?.['outcome'], garbled.reports[0]?.['outcome']]).toEqual(['not-fitting', 'not-json']);
@@ -111,11 +111,11 @@ describe('askEffect', () => {
         // Assert
         expect(results.map((result) => (result.status === 'rejected' ? (result.reason as Error).message : 'answered'))).toEqual([
             expect.stringContaining('names a prompt'),
-            'There is no prompt "missing".',
+            'The prompt "missing" cannot be asked: the owner has no such prompt',
             expect.stringContaining('has errors'),
             expect.stringContaining('names no answer model'),
-            expect.stringContaining('cannot be an answer'),
-            'The budget is spent.'
+            expect.stringContaining('"nested" cannot be the answer'),
+            'The model budget of whoever pays for the app is spent'
         ]);
         expect([model.prompts.length, spent.model.prompts.length]).toEqual([0, 0]);
     });
@@ -129,7 +129,7 @@ describe('askEffect', () => {
         const second = ask(effect, { prompt: 'sort' });
 
         // Assert
-        await expect(second).rejects.toThrow('questions this minute');
+        await expect(second).rejects.toMatchObject({ code: 'SUI-RUN-RATE', message: expect.stringContaining('questions a minute') });
     });
 
     it('should charge a billed failure and refuse it with a plain message', async () => {
@@ -142,7 +142,7 @@ describe('askEffect', () => {
         const result = ask(effect, { prompt: 'sort' });
 
         // Assert
-        await expect(result).rejects.toThrow('The model did not answer.');
+        await expect(result).rejects.toMatchObject({ code: 'SUI-ASK-FAILED', message: 'The model did not answer' });
         expect(charges).toEqual([{ payer: 'p1', dollars: expect.any(Number) }]);
     });
 

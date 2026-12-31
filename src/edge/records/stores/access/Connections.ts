@@ -1,6 +1,6 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import type { SecretBox } from '../../../auth/secrets.js';
-import { CallRefused, checkExpression, checkMap, checkUrl, directProblems, feedEveryProblem, SIGNED_PARTS } from '@punyts/stateui-app/core';
+import { CallRefused, checkExpression, checkMap, checkUrl, directRefusal, feedEveryProblem, SIGNED_PARTS } from '@punyts/stateui-app/core';
 import type { AddressRules } from '@punyts/stateui-app/core';
 import { ANSWER_KINDS, BODY_KINDS, type Connection, type ConnectionAuth, type ConnectionInput, type ConnectionSecrets, type ConnectionStore, type Endpoint, type FoundHook, type Hook, type RequestCheck, type HookDelivery, type HookInput, type HookReplyTemplate, isConnectionName, MAX_PAGES, METHODS, PAGE_KINDS, type PendingOAuth, templateNames } from '../../../stores/connections.js';
 import { tokenKey, type ConnectionRecord } from '../../layout.js';
@@ -117,7 +117,7 @@ export class Connections implements ConnectionStore {
 
     private seal(secrets: ConnectionSecrets): string | undefined {
         if (Object.keys(secrets).length === 0) return undefined;
-        if (this.box === undefined) throw new CallRefused("This server has no secret key (EDGE_SECRET_KEY), so it cannot keep a connection's secrets.");
+        if (this.box === undefined) throw new CallRefused('SUI-HTTP-NODE', { reason: "keep a connection's secrets: it has no secret key (EDGE_SECRET_KEY)" });
         return this.box.seal(JSON.stringify(secrets));
     }
 
@@ -127,23 +127,23 @@ export class Connections implements ConnectionStore {
     }
 
     /** Changes a connection in its owner's records: `work` answers the record to keep; nothing for a connection that is not there */
-    private async changeConnection(id: string, work: (record: StoredConnection) => StoredConnection, missing?: string): Promise<void> {
+    private async changeConnection(id: string, work: (record: StoredConnection) => StoredConnection, refuseMissing = false): Promise<void> {
         const owner = await this.ownerOf(id);
         if (owner === undefined) {
-            if (missing !== undefined) throw new CallRefused(missing);
+            if (refuseMissing) throw new CallRefused('SUI-HTTP-MISSING', { target: 'connection' });
             return;
         }
         const at = this.now().toISOString();
         await this.records.change(owner, (records) => {
             const current = connectionsOf(records)[id];
             if (current === undefined) {
-                if (missing !== undefined) throw new CallRefused(missing);
+                if (refuseMissing) throw new CallRefused('SUI-HTTP-MISSING', { target: 'connection' });
                 return { writes: [], result: undefined };
             }
             const next = { ...work(current), updatedAt: at };
             // A direct endpoint is called by the browser: none may read a secret, whichever change made it so
-            const problem = directProblems(next)[0];
-            if (problem !== undefined) throw new CallRefused(problem.message);
+            const refused = directRefusal(next);
+            if (refused !== undefined) throw refused;
             return { writes: [set(asJson(next), 'connections', id)], result: undefined };
         });
     }
@@ -203,7 +203,7 @@ export class Connections implements ConnectionStore {
      * share its name with the workspace's and with other people's own: each person's logic uses theirs
      */
     async create(workspaceId: string, userId: string, input: ConnectionInput): Promise<Connection> {
-        if (!isConnectionName(input.name)) throw new CallRefused('A connection name is lower-case letters, digits and dashes, starting with a letter.');
+        if (!isConnectionName(input.name)) throw new CallRefused('SUI-HTTP-CONNECTION', { reason: 'a connection name is lower-case letters, digits and dashes, starting with a letter' });
         const baseUrl = this.baseUrlOf(input.baseUrl);
         const auth = this.authOf(input.auth);
         const headers = this.headersOf(input.headers);
@@ -223,7 +223,7 @@ export class Connections implements ConnectionStore {
             updatedAt: at
         };
         await this.records.change(workspaceId, (records) => {
-            if (Object.values(connectionsOf(records)).some((connection) => connection.name === input.name && connection.person === input.person)) throw new CallRefused('There is a connection with that name already.');
+            if (Object.values(connectionsOf(records)).some((connection) => connection.name === input.name && connection.person === input.person)) throw new CallRefused('SUI-HTTP-CONNECTION', { reason: `there is a connection named "${input.name}" already` });
             return { writes: [set(asJson(record), 'connections', id)], result: undefined };
         });
         return this.view(id, record, {});
@@ -241,18 +241,18 @@ export class Connections implements ConnectionStore {
                 const kept = input.headers === undefined ? oldHeaders : headers;
                 return { ...rest, baseUrl, auth, ...(kept !== undefined && { headers: kept }), ...(auth.kind === current.auth.kind && secrets !== undefined && { secrets }) };
             },
-            'No such connection.'
+            true
         );
     }
 
     /** Keeps a named secret, sealed; an empty value takes it out */
     async setNamedSecret(id: string, name: string, value: string): Promise<void> {
-        if (!SECRET_NAME.test(name) || name === 'key') throw new CallRefused('A secret name is letters, digits, dashes and underscores, and not key.');
+        if (!SECRET_NAME.test(name) || name === 'key') throw new CallRefused('SUI-HTTP-CONNECTION', { reason: 'a secret name is letters, digits, dashes and underscores, and not key' });
         await this.withSecrets(id, (secrets) => {
             const named = { ...secrets.named };
             if (value.trim() === '') delete named[name];
             else named[name] = value.trim();
-            if (Object.keys(named).length > MAX_NAMED_SECRETS) throw new CallRefused(`A connection has at most ${MAX_NAMED_SECRETS} named secrets.`);
+            if (Object.keys(named).length > MAX_NAMED_SECRETS) throw new CallRefused('SUI-HTTP-COUNT', { limit: MAX_NAMED_SECRETS, name: 'named secrets' });
             if (Object.keys(named).length === 0) delete secrets.named;
             else secrets.named = named;
         });
@@ -260,18 +260,18 @@ export class Connections implements ConnectionStore {
 
     /** Adds a hook, or replaces the one of the same name (keeping its id and secret) */
     async setHook(id: string, input: HookInput): Promise<Hook> {
-        if (!isConnectionName(input.name)) throw new CallRefused('A hook name is lower-case letters, digits and dashes, starting with a letter.');
+        if (!isConnectionName(input.name)) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'a hook name is lower-case letters, digits and dashes, starting with a letter' });
         const check = this.checkOf(input.check);
         const deliver = this.deliveryOf(input.deliver);
         const reply = input.reply === undefined ? undefined : replyOf(input.reply);
         const sync = input.sync === undefined || input.sync.length === 0 ? undefined : syncNamesOf(input.sync);
         const owner = await this.ownerOf(id);
-        if (owner === undefined) throw new CallRefused('No such connection.');
+        if (owner === undefined) throw new CallRefused('SUI-HTTP-MISSING', { target: 'connection' });
         return this.records.change(owner, (records) => {
-            if (connectionsOf(records)[id] === undefined) throw new CallRefused('No such connection.');
+            if (connectionsOf(records)[id] === undefined) throw new CallRefused('SUI-HTTP-MISSING', { target: 'connection' });
             const hooks = Object.entries(hooksOf(records)).filter(([, hook]) => hook.connectionId === id);
             const same = hooks.find(([, hook]) => hook.name === input.name);
-            if (same === undefined && hooks.length >= MAX_HOOKS) throw new CallRefused(`A connection has at most ${MAX_HOOKS} hooks.`);
+            if (same === undefined && hooks.length >= MAX_HOOKS) throw new CallRefused('SUI-HTTP-COUNT', { limit: MAX_HOOKS, name: 'hooks' });
             const key = same?.[0] ?? hookId();
             const secret = same?.[1].secret;
             const record: HookRecord = { connectionId: id, name: input.name, check, deliver, ...(reply !== undefined && { reply }), ...(sync !== undefined && { sync }), ...(secret !== undefined && { secret }) };
@@ -288,18 +288,18 @@ export class Connections implements ConnectionStore {
     /** Keeps a hook's secret, sealed; an empty value takes it out */
     async setHookSecret(id: string, hook: string, value: string): Promise<void> {
         const owner = await this.ownerOf(id);
-        if (owner === undefined) throw new CallRefused('No such connection.');
+        if (owner === undefined) throw new CallRefused('SUI-HTTP-MISSING', { target: 'connection' });
         const sealed = value.trim() === '' ? undefined : this.sealText(value.trim());
         await this.records.change(owner, (records) => {
             const current = hooksOf(records)[hook];
-            if (current === undefined || current.connectionId !== id) throw new CallRefused('No such hook.');
+            if (current === undefined || current.connectionId !== id) throw new CallRefused('SUI-HTTP-MISSING', { target: 'hook' });
             const { secret: _old, ...rest } = current;
             return { writes: [set(asJson({ ...rest, ...(sealed !== undefined && { secret: sealed }) }), 'hooks', hook)], result: undefined };
         });
     }
 
     private sealText(text: string): string {
-        if (this.box === undefined) throw new CallRefused("This server has no secret key (EDGE_SECRET_KEY), so it cannot keep a hook's secret.");
+        if (this.box === undefined) throw new CallRefused('SUI-HTTP-NODE', { reason: "keep a hook's secret: it has no secret key (EDGE_SECRET_KEY)" });
         return this.box.seal(text);
     }
 
@@ -340,7 +340,7 @@ export class Connections implements ConnectionStore {
     /** Keeps a Connect sign-in in flight by its `state`, which only its hash is kept by, beside its connection; sweeps the expired first */
     async pendOAuth(state: string, pending: PendingOAuth): Promise<void> {
         const owner = await this.ownerOf(pending.connectionId);
-        if (owner === undefined) throw new CallRefused('No such connection.');
+        if (owner === undefined) throw new CallRefused('SUI-HTTP-MISSING', { target: 'connection' });
         const record: OAuthRecord = { connectionId: pending.connectionId, userId: pending.userId, verifier: pending.verifier, expiresAt: pending.expiresAt.toISOString() };
         const now = this.now();
         await this.records.change(owner, (records) => ({ writes: [...expiredIn(records, 'expiresAt', now, 'oauthStates'), set(asJson(record), 'oauthStates', tokenKey(state))], result: undefined }));
@@ -365,10 +365,10 @@ export class Connections implements ConnectionStore {
             id,
             (current) => {
                 const endpoints = [...current.endpoints.filter((each) => each.name !== checked.name), checked].sort((a, b) => a.name.localeCompare(b.name));
-                if (endpoints.length > MAX_ENDPOINTS) throw new CallRefused(`A connection has at most ${MAX_ENDPOINTS} endpoints.`);
+                if (endpoints.length > MAX_ENDPOINTS) throw new CallRefused('SUI-HTTP-COUNT', { limit: MAX_ENDPOINTS, name: 'endpoints' });
                 return { ...current, endpoints };
             },
-            'No such connection.'
+            true
         );
     }
 
@@ -403,7 +403,7 @@ export class Connections implements ConnectionStore {
 
     private baseUrlOf(text: string): string {
         const url = checkUrl(text.trim(), this.guard);
-        if (url.search !== '' || url.hash !== '') throw new CallRefused('A base URL has no query or fragment: put those in an endpoint.');
+        if (url.search !== '' || url.hash !== '') throw new CallRefused('SUI-HTTP-CONNECTION', { reason: 'a base URL has no query or fragment; put those in an endpoint' });
         return url.toString().replace(/\/+$/, '');
     }
 
@@ -412,19 +412,19 @@ export class Connections implements ConnectionStore {
             case 'none':
                 return { kind: 'none' };
             case 'key':
-                if (!HEADER_NAME.test(auth.name)) throw new CallRefused('Name the header or query parameter the key goes in, such as Authorization or api_key.');
+                if (!HEADER_NAME.test(auth.name)) throw new CallRefused('SUI-HTTP-CONNECTION', { reason: 'name the header or query parameter the key goes in, such as Authorization or api_key' });
                 return { kind: 'key', in: auth.in === 'query' ? 'query' : 'header', name: auth.name, ...(auth.prefix !== undefined && auth.prefix !== '' && { prefix: auth.prefix.slice(0, 40) }) };
             case 'oauth-client':
                 checkUrl(auth.tokenUrl, this.guard);
-                if (auth.clientId.trim() === '') throw new CallRefused('Give the client id.');
+                if (auth.clientId.trim() === '') throw new CallRefused('SUI-HTTP-CONNECTION', { reason: 'give the client id' });
                 return { kind: 'oauth-client', tokenUrl: auth.tokenUrl, clientId: auth.clientId.trim(), ...(auth.scope !== undefined && auth.scope.trim() !== '' && { scope: auth.scope.trim() }) };
             case 'oauth-code':
                 checkUrl(auth.authorizeUrl, this.guard);
                 checkUrl(auth.tokenUrl, this.guard);
-                if (auth.clientId.trim() === '') throw new CallRefused('Give the client id.');
+                if (auth.clientId.trim() === '') throw new CallRefused('SUI-HTTP-CONNECTION', { reason: 'give the client id' });
                 return { kind: 'oauth-code', authorizeUrl: auth.authorizeUrl, tokenUrl: auth.tokenUrl, clientId: auth.clientId.trim(), ...(auth.scope !== undefined && auth.scope.trim() !== '' && { scope: auth.scope.trim() }) };
             default:
-                throw new CallRefused('A sign-in is none, key, oauth-client or oauth-code.');
+                throw new CallRefused('SUI-HTTP-CONNECTION', { reason: 'a sign-in is none, key, oauth-client or oauth-code' });
         }
     }
 
@@ -432,14 +432,14 @@ export class Connections implements ConnectionStore {
     private headersOf(headers: Readonly<Record<string, string>> | undefined): Record<string, string> | undefined {
         if (headers === undefined) return undefined;
         const entries = Object.entries(headers).filter(([name]) => name.trim() !== '');
-        if (entries.length > MAX_HEADERS) throw new CallRefused(`At most ${MAX_HEADERS} headers.`);
+        if (entries.length > MAX_HEADERS) throw new CallRefused('SUI-HTTP-COUNT', { limit: MAX_HEADERS, name: 'headers' });
         const checked: Record<string, string> = {};
         for (const [rawName, rawValue] of entries) {
             const name = rawName.trim();
             const value = String(rawValue).trim();
-            if (!HEADER_NAME.test(name) || RESERVED_HEADERS.has(name.toLowerCase())) throw new CallRefused(`${name} is not a header a connection may set.`);
-            if (value.length > 1000 || /[\r\n]/.test(value)) throw new CallRefused(`The header ${name} has a value of one line, at most 1000 characters.`);
-            for (const param of templateNames(value)) if (!PARAM_NAME.test(param)) throw new CallRefused(`{${param}} is not a parameter name.`);
+            if (!HEADER_NAME.test(name) || RESERVED_HEADERS.has(name.toLowerCase())) throw new CallRefused('SUI-HTTP-CONNECTION', { reason: HEADER_NAME.test(name) ? `the server sets the header ${name} itself` : 'a header name is letters, digits and dashes' });
+            if (value.length > 1000 || /[\r\n]/.test(value)) throw new CallRefused('SUI-HTTP-CONNECTION', { reason: `the header ${name} has a value of one line, at most 1000 characters` });
+            for (const param of templateNames(value)) if (!PARAM_NAME.test(param)) throw new CallRefused('SUI-HTTP-CONNECTION', { reason: 'a {param} name is a letter or _, then letters, digits and _' });
             checked[name] = value;
         }
         return Object.keys(checked).length === 0 ? undefined : checked;
@@ -450,21 +450,21 @@ export class Connections implements ConnectionStore {
             case 'hmac':
                 return signatureOf(check);
             case 'token':
-                if (!HEADER_NAME.test(check.header ?? '')) throw new CallRefused('Name the header the token comes in.');
+                if (!HEADER_NAME.test(check.header ?? '')) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'name the header the token comes in' });
                 return { kind: 'token', header: check.header };
             default:
-                throw new CallRefused('A hook checks its requests with a signature (kind hmac) or a token.');
+                throw new CallRefused('SUI-HTTP-HOOK', { reason: 'a hook checks its requests with a signature (kind hmac) or a token' });
         }
     }
 
     private deliveryOf(deliver: HookDelivery): HookDelivery {
         if (deliver?.kind === 'event') {
-            if (!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$/.test(deliver.app ?? '')) throw new CallRefused('Name the app whose logic gets the event.');
-            if (!/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(deliver.event ?? '')) throw new CallRefused('Name the event: a letter, then letters, digits, _ and -.');
+            if (!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,119}$/.test(deliver.app ?? '')) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'name the app whose logic gets the event' });
+            if (!/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(deliver.event ?? '')) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'name the event: a letter, then letters, digits, _ and -' });
             return { kind: 'event', app: deliver.app, event: deliver.event };
         }
-        if (deliver?.kind !== 'dataset') throw new CallRefused('A hook delivers into a dataset or as an event.');
-        if (!DATASET_NAME.test(deliver.dataset ?? '')) throw new CallRefused('Name the dataset the records go into.');
+        if (deliver?.kind !== 'dataset') throw new CallRefused('SUI-HTTP-HOOK', { reason: 'a hook delivers into a dataset or as an event' });
+        if (!DATASET_NAME.test(deliver.dataset ?? '')) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'name the dataset the records go into' });
         const map = deliver.map === undefined ? undefined : checkMap(deliver.map);
         const records = deliver.records?.trim();
         const key = deliver.key?.trim();
@@ -482,19 +482,19 @@ export class Connections implements ConnectionStore {
     }
 
     private endpointOf(endpoint: Endpoint): Endpoint {
-        if (!isConnectionName(endpoint.name)) throw new CallRefused('An endpoint name is lower-case letters, digits and dashes, starting with a letter.');
-        if (!(METHODS as readonly string[]).includes(endpoint.method)) throw new CallRefused('A method is GET, POST, PUT, PATCH or DELETE.');
+        if (!isConnectionName(endpoint.name)) throw new CallRefused('SUI-HTTP-ENDPOINT', { reason: 'an endpoint name is lower-case letters, digits and dashes, starting with a letter' });
+        if (!(METHODS as readonly string[]).includes(endpoint.method)) throw new CallRefused('SUI-HTTP-ENDPOINT', { reason: 'a method is GET, POST, PUT, PATCH or DELETE' });
         const path = endpoint.path.trim() === '' ? '/' : endpoint.path.trim();
-        if (!path.startsWith('/') || path.includes('//') || /(^|\/)\.\.?(\/|$)/.test(path) || /[?#\s]/.test(path)) throw new CallRefused('A path starts with / and has no query, fragment, spaces or dot segments; put the query in its own fields.');
-        for (const name of templateNames(path)) if (!PARAM_NAME.test(name)) throw new CallRefused(`{${name}} is not a parameter name.`);
+        if (!path.startsWith('/') || path.includes('//') || /(^|\/)\.\.?(\/|$)/.test(path) || /[?#\s]/.test(path)) throw new CallRefused('SUI-HTTP-ENDPOINT', { reason: 'a path starts with / and has no query, fragment, spaces or dot segments; put the query in its own fields' });
+        for (const name of templateNames(path)) if (!PARAM_NAME.test(name)) throw new CallRefused('SUI-HTTP-ENDPOINT', { reason: 'a {param} name is a letter or _, then letters, digits and _' });
         const query = Object.fromEntries(Object.entries(endpoint.query ?? {}).filter(([key]) => key.trim() !== '').map(([key, value]) => [key.trim(), String(value)]));
         const headers = this.headersOf(endpoint.headers);
         const hasBody = endpoint.body !== undefined && endpoint.method !== 'GET' && endpoint.method !== 'DELETE';
-        if (endpoint.bodyKind !== undefined && !(BODY_KINDS as readonly string[]).includes(endpoint.bodyKind)) throw new CallRefused('A body is json, form, text or media.');
-        if (endpoint.answer !== undefined && !(ANSWER_KINDS as readonly string[]).includes(endpoint.answer)) throw new CallRefused('An answer is json, text, csv or media.');
+        if (endpoint.bodyKind !== undefined && !(BODY_KINDS as readonly string[]).includes(endpoint.bodyKind)) throw new CallRefused('SUI-HTTP-ENDPOINT', { reason: 'a body is json, form, text or media' });
+        if (endpoint.answer !== undefined && !(ANSWER_KINDS as readonly string[]).includes(endpoint.answer)) throw new CallRefused('SUI-HTTP-ENDPOINT', { reason: 'an answer is json, text, csv or media' });
         if (hasBody && endpoint.bodyKind === 'media') checkMediaBody(endpoint.body);
         const sync = endpoint.sync === undefined ? undefined : syncOf(endpoint.sync);
-        if (sync !== undefined && endpoint.method !== 'GET') throw new CallRefused('A feed endpoint reads with GET.');
+        if (sync !== undefined && endpoint.method !== 'GET') throw new CallRefused('SUI-HTTP-ENDPOINT', { reason: 'a feed endpoint reads with GET' });
         const map = endpoint.map === undefined ? undefined : checkMap(endpoint.map);
         const pages = endpoint.pages === undefined ? undefined : this.pagesOf(endpoint.pages);
         return {
@@ -516,12 +516,12 @@ export class Connections implements ConnectionStore {
     }
 
     private pagesOf(pages: NonNullable<Endpoint['pages']>): NonNullable<Endpoint['pages']> {
-        if (!(PAGE_KINDS as readonly string[]).includes(pages.kind)) throw new CallRefused('Pages come by cursor, page, offset or link.');
+        if (!(PAGE_KINDS as readonly string[]).includes(pages.kind)) throw new CallRefused('SUI-HTTP-ENDPOINT', { reason: 'pages come by cursor, page, offset or link' });
         const param = pages.param?.trim();
-        if (pages.kind !== 'link' && param !== undefined && param !== '' && !HEADER_NAME.test(param)) throw new CallRefused('Name the query parameter that carries the page.');
-        if (pages.kind === 'cursor' && (pages.next ?? '').trim() === '') throw new CallRefused('Say where the next cursor is in the answer, such as meta.next.');
+        if (pages.kind !== 'link' && param !== undefined && param !== '' && !HEADER_NAME.test(param)) throw new CallRefused('SUI-HTTP-ENDPOINT', { reason: 'name the query parameter that carries the page' });
+        if (pages.kind === 'cursor' && (pages.next ?? '').trim() === '') throw new CallRefused('SUI-HTTP-ENDPOINT', { reason: 'say where the next cursor is in the answer, such as meta.next' });
         const max = pages.max === undefined ? undefined : Math.round(Number(pages.max));
-        if (max !== undefined && !(max >= 1 && max <= MAX_PAGES)) throw new CallRefused(`A call reads 1 to ${MAX_PAGES} pages.`);
+        if (max !== undefined && !(max >= 1 && max <= MAX_PAGES)) throw new CallRefused('SUI-HTTP-ENDPOINT', { reason: `a call reads 1 to ${MAX_PAGES} pages` });
         const start = pages.start === undefined ? undefined : Math.round(Number(pages.start));
         return {
             kind: pages.kind,
@@ -535,18 +535,18 @@ export class Connections implements ConnectionStore {
 
 /** A signature scheme checked: a header, a hash and encoding, what it signs, how the header is read and the replay window */
 function signatureOf(check: Extract<RequestCheck, { kind: 'hmac' }>): RequestCheck {
-    if (!HEADER_NAME.test(check.header ?? '')) throw new CallRefused('Name the header the signature comes in.');
+    if (!HEADER_NAME.test(check.header ?? '')) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'name the header the signature comes in' });
     const signs = check.signs ?? 'body';
-    if (!(SIGNED_PARTS as readonly string[]).includes(signs)) throw new CallRefused('A signature signs the body, url-form or timestamp-body.');
+    if (!(SIGNED_PARTS as readonly string[]).includes(signs)) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'a signature signs the body, url-form or timestamp-body' });
     const pairs = check.pairs;
-    if (pairs !== undefined && (!PAIR_NAME.test(pairs.timestamp ?? '') || !PAIR_NAME.test(pairs.signature ?? ''))) throw new CallRefused('pairs names the timestamp and signature pairs of the header: { timestamp: "t", signature: "v1" }.');
-    if (check.timestampHeader !== undefined && !HEADER_NAME.test(check.timestampHeader)) throw new CallRefused('Name the header the timestamp comes in.');
+    if (pairs !== undefined && (!PAIR_NAME.test(pairs.timestamp ?? '') || !PAIR_NAME.test(pairs.signature ?? ''))) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'pairs names the timestamp and signature pairs of the header: { timestamp: "t", signature: "v1" }' });
+    if (check.timestampHeader !== undefined && !HEADER_NAME.test(check.timestampHeader)) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'name the header the timestamp comes in' });
     const timed = pairs !== undefined || check.timestampHeader !== undefined;
-    if (signs === 'timestamp-body' && !timed) throw new CallRefused('A signature of a timestamp and the body says where the timestamp is: pairs or timestampHeader.');
+    if (signs === 'timestamp-body' && !timed) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'a signature of a timestamp and the body says where the timestamp is: pairs or timestampHeader' });
     const base = check.base?.trim();
-    if (base !== undefined && base !== '' && (!base.includes('{body}') || !base.includes('{timestamp}') || base.length > 80)) throw new CallRefused('base is the signed text with {timestamp} and {body}, such as v0:{timestamp}:{body}.');
+    if (base !== undefined && base !== '' && (!base.includes('{body}') || !base.includes('{timestamp}') || base.length > 80)) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'base is the signed text with {timestamp} and {body}, such as v0:{timestamp}:{body}' });
     const window = check.window === undefined ? undefined : Math.round(Number(check.window));
-    if (window !== undefined && !(window >= 10 && window <= 3600)) throw new CallRefused('window is 10 to 3600 seconds.');
+    if (window !== undefined && !(window >= 10 && window <= 3600)) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'window is 10 to 3600 seconds' });
     const prefix = check.prefix?.slice(0, 40);
     return {
         kind: 'hmac',
@@ -568,18 +568,18 @@ const READ_NAME = /^[A-Za-z_][A-Za-z0-9_]{0,39}$/;
 /** A hook's reply checked: a content type, a body whose expressions parse, the headers it may read and its reads */
 function replyOf(reply: HookReplyTemplate): HookReplyTemplate {
     const contentType = String(reply.contentType ?? '').trim();
-    if (!/^[a-z]+\/[a-z0-9.+-]+(;\s*charset=[a-z0-9-]+)?$/i.test(contentType)) throw new CallRefused('A reply has a content type, such as application/xml.');
+    if (!/^[a-z]+\/[a-z0-9.+-]+(;\s*charset=[a-z0-9-]+)?$/i.test(contentType)) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'a reply has a content type, such as application/xml' });
     const body = String(reply.body ?? '');
-    if (body.length > MAX_REPLY) throw new CallRefused(`A reply body has at most ${MAX_REPLY} characters.`);
+    if (body.length > MAX_REPLY) throw new CallRefused('SUI-HTTP-HOOK', { reason: `a reply body has at most ${MAX_REPLY} characters` });
     for (const match of body.matchAll(/\{\{([\s\S]*?)\}\}/g)) checkExpression((match[1] as string).trim(), 'the reply');
     const headers = (reply.headers ?? []).map((name) => String(name).toLowerCase());
-    if (headers.length > 10 || headers.some((name) => !HEADER_NAME.test(name))) throw new CallRefused('A reply reads at most 10 headers, each a header name.');
+    if (headers.length > 10 || headers.some((name) => !HEADER_NAME.test(name))) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'a reply reads at most 10 headers, each a header name' });
     const reads = Object.entries(reply.reads ?? {});
-    if (reads.length > MAX_REPLY_READS) throw new CallRefused(`A reply reads at most ${MAX_REPLY_READS} records.`);
+    if (reads.length > MAX_REPLY_READS) throw new CallRefused('SUI-HTTP-HOOK', { reason: `a reply reads at most ${MAX_REPLY_READS} records` });
     for (const [name, read] of reads) {
-        if (!READ_NAME.test(name) || name === 'body' || name === 'headers') throw new CallRefused(`"${name}" is not a name for a record the reply reads.`);
-        if (!DATASET_NAME.test(read?.dataset ?? '')) throw new CallRefused(`Name the dataset ${name} is read from.`);
-        if (String(read.key ?? '').trim() === '') throw new CallRefused(`Give the key of ${name}: an expression over the request.`);
+        if (!READ_NAME.test(name) || name === 'body' || name === 'headers') throw new CallRefused('SUI-HTTP-HOOK', { reason: 'a record the reply reads is named by a letter or _, then letters, digits and _, and not body or headers' });
+        if (!DATASET_NAME.test(read?.dataset ?? '')) throw new CallRefused('SUI-HTTP-HOOK', { reason: `name the dataset ${name} is read from` });
+        if (String(read.key ?? '').trim() === '') throw new CallRefused('SUI-HTTP-HOOK', { reason: `give the key of ${name}: an expression over the request` });
         checkExpression(read.key, name);
     }
     return {
@@ -592,7 +592,7 @@ function replyOf(reply: HookReplyTemplate): HookReplyTemplate {
 
 /** A hook's feed endpoints: up to 5 endpoint names */
 function syncNamesOf(names: readonly string[]): string[] {
-    if (names.length > 5 || names.some((name) => !isConnectionName(String(name)))) throw new CallRefused('A hook nudges at most 5 feed endpoints, by name.');
+    if (names.length > 5 || names.some((name) => !isConnectionName(String(name)))) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'a hook nudges at most 5 feed endpoints, by name' });
     return [...new Set(names.map(String))];
 }
 
@@ -600,22 +600,22 @@ function syncNamesOf(names: readonly string[]): string[] {
 function checkMediaBody(body: unknown): void {
     const { dataset, key, field } = (body ?? {}) as Partial<Record<string, unknown>>;
     if (typeof dataset !== 'string' || !DATASET_NAME.test(dataset) || typeof key !== 'string' || key.trim() === '' || typeof field !== 'string' || !READ_NAME.test(field)) {
-        throw new CallRefused('A media body names its file: { dataset, key, field }, key filled from the params ({id}).');
+        throw new CallRefused('SUI-HTTP-ENDPOINT', { reason: 'a media body names its file: { dataset, key, field }, key filled from the params ({id})' });
     }
 }
 
 /** A feed checked: where the cursor and items are, the provider id field, the dataset, its map and its minutes */
 function syncOf(sync: NonNullable<Endpoint['sync']>): NonNullable<Endpoint['sync']> {
     const path = (value: unknown): string => (typeof value === 'string' ? value.trim() : '');
-    if (path(sync.cursor) === '' || path(sync.items) === '') throw new CallRefused('A feed says where its cursor and its items are in the answer: { cursor, items, key, into }.');
-    if (!READ_NAME.test(path(sync.key))) throw new CallRefused('A feed names the field of an item holding its provider id (key).');
-    if (!DATASET_NAME.test(path(sync.into))) throw new CallRefused('A feed names the dataset its records go into (into).');
+    if (path(sync.cursor) === '' || path(sync.items) === '') throw new CallRefused('SUI-HTTP-ENDPOINT', { reason: 'a feed says where its cursor and its items are in the answer: { cursor, items, key, into }' });
+    if (!READ_NAME.test(path(sync.key))) throw new CallRefused('SUI-HTTP-ENDPOINT', { reason: 'a feed names the field of an item holding its provider id (key)' });
+    if (!DATASET_NAME.test(path(sync.into))) throw new CallRefused('SUI-HTTP-ENDPOINT', { reason: 'a feed names the dataset its records go into (into)' });
     const param = path(sync.param);
-    if (param !== '' && !HEADER_NAME.test(param)) throw new CallRefused('Name the query parameter the cursor is sent in.');
+    if (param !== '' && !HEADER_NAME.test(param)) throw new CallRefused('SUI-HTTP-ENDPOINT', { reason: 'name the query parameter the cursor is sent in' });
     const map = sync.map === undefined ? undefined : checkMap(sync.map);
     const every = typeof sync.every === 'string' && sync.every.trim() !== '' ? sync.every.trim() : undefined;
     const problem = every === undefined ? undefined : feedEveryProblem(every);
-    if (problem !== undefined) throw new CallRefused(problem);
+    if (problem !== undefined) throw new CallRefused('SUI-HTTP-ENDPOINT', { reason: problem });
     return {
         cursor: path(sync.cursor),
         items: path(sync.items),

@@ -59,7 +59,7 @@ export interface AskEffectOptions {
 /** The owner's model of a name, resolved through its base, and every reference set it may name */
 async function answerModel(parts: Pick<UiPartRepository, 'findByName' | 'list'>, name: string): Promise<{ model: ModelPart; references: Record<string, ReferencePart> }> {
     const found = await parts.findByName('models', name);
-    if (found === undefined) throw new CallRefused(`There is no model "${name}" for the answer.`);
+    if (found === undefined) throw new CallRefused('SUI-ASK-MODEL', { name, reason: 'the owner has no such model' });
     const bases = new Map<string, ModelPart>();
     // a base is read ahead, so the synchronous lookup finds it
     let base = found.body.extends;
@@ -71,7 +71,7 @@ async function answerModel(parts: Pick<UiPartRepository, 'findByName' | 'list'>,
         base = part.body.extends;
     }
     const resolved = resolveModel(found.body, (target) => bases.get(target));
-    if (resolved.model === undefined) throw new CallRefused(`The model "${name}" cannot be resolved.`);
+    if (resolved.model === undefined) throw new CallRefused('SUI-ASK-MODEL', { name, reason: 'it cannot be resolved' });
     const references: Record<string, ReferencePart> = {};
     for (const summary of await parts.list('references')) {
         const part = await parts.findByName('references', summary.name);
@@ -122,23 +122,23 @@ export function askEffect(options: AskEffectOptions): LogicEffectFunction {
     const { workspaceId, instance } = options;
     return async (request, { signal }) => {
         const asked = (request ?? {}) as Partial<AskRequest>;
-        if (typeof asked.prompt !== 'string') throw new CallRefused('An ask request names a prompt: { prompt, input, answer? }.');
+        if (typeof asked.prompt !== 'string') throw new CallRefused('SUI-ASK-REQUEST', { reason: 'an ask request names a prompt: { prompt, input, answer? }' });
         const parts = options.parts();
         const found = await parts.findByName('prompts', asked.prompt);
-        if (found === undefined) throw new CallRefused(`There is no prompt "${asked.prompt}".`);
+        if (found === undefined) throw new CallRefused('SUI-ASK-PROMPT', { name: asked.prompt, reason: 'the owner has no such prompt' });
         const prompt = readPrompt(found.body as unknown as LibraryJsonValue).prompt;
-        if (prompt === undefined) throw new CallRefused(`The prompt "${asked.prompt}" has errors; check it with ui_validate.`);
+        if (prompt === undefined) throw new CallRefused('SUI-ASK-PROMPT', { name: asked.prompt, reason: 'it has errors; check it with ui_validate' });
         const answerName = asked.answer ?? prompt.answer;
-        if (answerName === undefined) throw new CallRefused(`The prompt "${asked.prompt}" names no answer model, and the request gives none.`);
+        if (answerName === undefined) throw new CallRefused('SUI-ASK-PROMPT', { name: asked.prompt, reason: 'it names no answer model, and the request gives none' });
         const { model, references } = await answerModel(parts, answerName);
         const schema = answerSchema(model, references);
-        if (schema.schema === undefined) throw new CallRefused(`The model "${answerName}" cannot be an answer. ${schema.errors.map((error) => error.message).join(' ')}`);
+        if (schema.schema === undefined) throw new CallRefused('SUI-ASK-MODEL', { name: answerName, reason: schema.errors.map((error) => error.code).join(', ') });
         const input = asked.input ?? null;
-        if (JSON.stringify(input).length > MAX_ASK_INPUT) throw new CallRefused(`The input is over ${MAX_ASK_INPUT} characters.`);
-        if (!options.limits.take(`${workspaceId}/${instance.appId}`)) throw new CallRefused(`The app has asked ${ASKS_PER_MINUTE} questions this minute; try again in a moment.`);
+        if (JSON.stringify(input).length > MAX_ASK_INPUT) throw new CallRefused('SUI-ASK-REQUEST', { reason: `the input is over ${MAX_ASK_INPUT} characters` });
+        if (!options.limits.take(`${workspaceId}/${instance.appId}`)) throw new CallRefused('SUI-RUN-RATE', { limit: ASKS_PER_MINUTE, name: 'questions' });
         const payer = options.budget.payer(instance);
         const refusal = await options.budget.refusal(payer);
-        if (refusal !== undefined) throw new CallRefused(refusal);
+        if (refusal !== undefined) throw new CallRefused('SUI-ASK-BUDGET');
         const started = Date.now();
         let outcome = 'failed';
         let served: string | undefined;
@@ -154,13 +154,13 @@ export function askEffect(options: AskEffectOptions): LogicEffectFunction {
                 reply = await options.model.ask({ instructions: prompt.instructions, input: input as never, schema: schema.schema as never, model: prompt.model ?? 'fast' }, signal);
             } catch (error) {
                 if (error instanceof ModelFailed) await charge(error.model, error.usage);
-                throw error instanceof CallRefused ? error : new CallRefused('The model did not answer.');
+                throw error instanceof CallRefused ? error : new CallRefused('SUI-ASK-FAILED');
             }
             await charge(reply.model, reply.usage);
             const read = readAnswer(reply.text, model, references);
             if ('outcome' in read) {
                 outcome = read.outcome;
-                throw new CallRefused(read.outcome === 'not-json' ? 'The model\'s answer is not JSON.' : `The model's answer does not fit the model "${answerName}". ${read.errors.map((error) => error.message).join(' ')}`);
+                throw new CallRefused('SUI-ASK-ANSWER', { reason: read.outcome === 'not-json' ? 'it is not JSON' : `it does not fit the model "${answerName}" (${read.errors.map((error) => error.code).join(', ')})` });
             }
             outcome = 'answered';
             return { value: read.value as never };

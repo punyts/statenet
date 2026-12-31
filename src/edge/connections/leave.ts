@@ -37,17 +37,17 @@ export class LeavePages {
 
     /** The path of the server that sends a person to `target`, a page the connection's provider answered; refused for any other */
     async pathFor(target: unknown, connection: Pick<Connection, 'name' | 'template'>): Promise<string> {
-        if (typeof target !== 'string' || target.length > MAX_LEAVE_URL) throw new CallRefused(`The answer of "${connection.name}" has no page to send the person to.`);
+        if (typeof target !== 'string' || target.length > MAX_LEAVE_URL) throw new CallRefused('SUI-HTTP-LEAVE', { name: connection.name, reason: 'it has no page to send the person to' });
         let url: URL;
         try {
             url = new URL(target);
         } catch {
-            throw new CallRefused(`The answer of "${connection.name}" has no page to send the person to.`);
+            throw new CallRefused('SUI-HTTP-LEAVE', { name: connection.name, reason: 'it has no page to send the person to' });
         }
         const hosts = await leaveHostsOf(this.templates, connection);
-        if (hosts.length === 0) throw new CallRefused(`The connection "${connection.name}" may not send a person to another site: only a template's, such as stripe, may.`);
+        if (hosts.length === 0) throw new CallRefused('SUI-HTTP-LEAVE', { name: connection.name, reason: "only a template's connection, such as stripe, sends a person to another site" });
         if (url.protocol !== 'https:' || url.username !== '' || url.password !== '' || url.port !== '' || !hosts.includes(url.hostname.toLowerCase())) {
-            throw new CallRefused(`The page "${connection.name}" answered is not an https page of ${hosts.join(' or ')}.`);
+            throw new CallRefused('SUI-HTTP-LEAVE', { name: connection.name, reason: `its page is not an https page of ${hosts.join(' or ')}` });
         }
         return `/leave/${this.box.seal(JSON.stringify({ u: url.href, e: this.now() + LEAVE_TTL_MS }))}`;
     }

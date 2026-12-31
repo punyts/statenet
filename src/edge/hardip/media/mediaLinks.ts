@@ -21,7 +21,7 @@ export class MediaLinks {
         try {
             claims = linkClaims(workspaceId, place, minutes, this.now());
         } catch (error) {
-            throw new CallRefused(error instanceof Error ? error.message : 'A link names a file by { dataset, key, field }.');
+            throw new CallRefused('SUI-MEDIA-FILE', { reason: error instanceof Error ? error.message : 'a link names a file by { dataset, key, field }' });
         }
         return `/media/links/${this.box.seal(claims)}`;
     }

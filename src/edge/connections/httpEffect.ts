@@ -1,4 +1,4 @@
-import { answerOf, CallRefused, CALLS_PER_MINUTE, keptMedia, pageValue, prepareCall, readPages, refuseRedirect, valueAt, withRetry } from '@punyts/stateui-app/core';
+import { answerOf, CallRefused, CALLS_PER_MINUTE, signInRefused, keptMedia, pageValue, prepareCall, readPages, refuseRedirect, valueAt, withRetry } from '@punyts/stateui-app/core';
 import type { AddressRules, CallLimits, CallSecrets, FunctionCode, HttpAnswer, HttpTransport, LogicEffectFunction, MediaStore, PageAt, Sleep } from '@punyts/stateui-app/core';
 import type { InstanceCatalog, LogicInstance } from '../../stateui/index.js';
 import type { ConnectionStore } from '../stores/connections.js';
@@ -36,7 +36,7 @@ async function tokenCall(connections: ConnectionStore, connection: Connection, f
     } catch {
         // Not JSON: the status says what went wrong
     }
-    if (answer.status !== 200 || typeof body['access_token'] !== 'string') throw new CallRefused(`The sign-in was refused (${typeof body['error'] === 'string' ? body['error'] : answer.status}).`);
+    if (answer.status !== 200 || typeof body['access_token'] !== 'string') throw signInRefused(answer.status, body['error']);
     const expiresIn = typeof body['expires_in'] === 'number' ? body['expires_in'] : undefined;
     await connections.saveTokens(connection.id, {
         accessToken: body['access_token'],
@@ -52,11 +52,11 @@ export async function accessTokenOf(connections: ConnectionStore, connection: Co
     if (fresh) return secrets.accessToken as string;
     const auth = connection.auth;
     if (auth.kind === 'oauth-client') {
-        if (secrets.clientSecret === undefined) throw new CallRefused(`The connection "${connection.name}" has no client secret yet.`);
+        if (secrets.clientSecret === undefined) throw new CallRefused('SUI-HTTP-SIGN-IN', { name: connection.name, reason: 'it has no client secret yet' });
         return tokenCall(connections, connection, { grant_type: 'client_credentials', client_id: auth.clientId, client_secret: secrets.clientSecret, ...(auth.scope !== undefined && { scope: auth.scope }) }, transport, signal);
     }
     if (auth.kind === 'oauth-code') {
-        if (secrets.refreshToken === undefined) throw new CallRefused(`The connection "${connection.name}" is not signed in: press Connect on its page.`);
+        if (secrets.refreshToken === undefined) throw new CallRefused('SUI-HTTP-SIGN-IN', { name: connection.name, reason: 'it is not signed in; press Connect on its page' });
         return tokenCall(
             connections,
             connection,
@@ -65,7 +65,7 @@ export async function accessTokenOf(connections: ConnectionStore, connection: Co
             signal
         );
     }
-    throw new CallRefused('This connection does not sign in with OAuth.');
+    throw new CallRefused('SUI-HTTP-SIGN-IN', { name: connection.name, reason: 'it does not sign in with OAuth' });
 }
 
 /** How one call is made: the address rules, the transport (default the pinned one) and for tests the clock retries wait on */
@@ -150,8 +150,9 @@ export function httpCatalog(options: Omit<HttpEffectOptions, 'appId' | 'page'> &
                 id: HTTP_EFFECT_ID,
                 path: HTTP_EFFECT,
                 kind: 'effect',
-                runs: ['server'],
-                summary: 'Calls an endpoint of a connection of the workspace',
+                // The browser's $.functions.host.http is this entry on the client side: it relays to the edge, or calls a direct endpoint itself
+                runs: ['server', 'client'],
+                summary: 'Calls an endpoint of a connection of the workspace: on the server, or in the browser through the edge or directly',
                 inputs: {
                     type: 'object',
                     properties: { connection: { type: 'string' }, endpoint: { type: 'string' }, params: { type: 'object' } },
@@ -185,9 +186,9 @@ export function httpCatalog(options: Omit<HttpEffectOptions, 'appId' | 'page'> &
 /** The `mediaLink` effect: a public link to a stored file of the workspace, `{ url }`, that works for `minutes` (default 60) */
 export function mediaLinkEffect(link: HttpEffectOptions['link']): LogicEffectFunction {
     return async (request) => {
-        if (link === undefined) throw new CallRefused('This server makes no links to stored files.');
+        if (link === undefined) throw new CallRefused('SUI-HTTP-NODE', { reason: 'make links to stored files' });
         const asked = (request ?? {}) as Partial<MediaBody & { minutes: number }>;
-        if (typeof asked.dataset !== 'string' || typeof asked.key !== 'string' || typeof asked.field !== 'string') throw new CallRefused('A mediaLink request names a file: { dataset, key, field, minutes? }.');
+        if (typeof asked.dataset !== 'string' || typeof asked.key !== 'string' || typeof asked.field !== 'string') throw new CallRefused('SUI-MEDIA-FILE', { reason: 'a mediaLink request names a file: { dataset, key, field, minutes? }' });
         return { value: { url: link({ dataset: asked.dataset, key: asked.key, field: asked.field }, asked.minutes) } as never };
     };
 }
@@ -202,17 +203,17 @@ export function mediaLinkEffect(link: HttpEffectOptions['link']): LogicEffectFun
 export function httpEffect(options: HttpEffectOptions): LogicEffectFunction {
     return async (request, { signal }) => {
         const asked = (request ?? {}) as Partial<HttpRequest>;
-        if (typeof asked.connection !== 'string' || typeof asked.endpoint !== 'string') throw new CallRefused('An http request names a connection and an endpoint: { connection, endpoint, params }.');
-        if (options.allowed !== undefined && !(await options.allowed())) throw new CallRefused('This organisation has turned connections off.');
+        if (typeof asked.connection !== 'string' || typeof asked.endpoint !== 'string') throw new CallRefused('SUI-HTTP-REQUEST', { reason: 'an http request names a connection and an endpoint: { connection, endpoint, params }' });
+        if (options.allowed !== undefined && !(await options.allowed())) throw new CallRefused('SUI-HTTP-OFF');
         const connection = await options.connections.get(options.workspaceId, asked.connection, options.person);
-        if (connection === undefined) throw new CallRefused(`There is no connection "${asked.connection}".`);
+        if (connection === undefined) throw new CallRefused('SUI-HTTP-UNKNOWN', { target: 'connection', name: asked.connection });
         const endpoint = connection.endpoints.find((each) => each.name === asked.endpoint);
-        if (endpoint === undefined) throw new CallRefused(`The connection "${connection.name}" has no endpoint "${asked.endpoint}".`);
-        if (!options.limits.take(`${options.workspaceId}/${options.appId}`)) throw new CallRefused(`The app has made ${CALLS_PER_MINUTE} calls this minute; try again in a moment.`);
+        if (endpoint === undefined) throw new CallRefused('SUI-HTTP-UNKNOWN', { target: `${connection.name} endpoint`, name: asked.endpoint });
+        if (!options.limits.take(`${options.workspaceId}/${options.appId}`)) throw new CallRefused('SUI-RUN-RATE', { limit: CALLS_PER_MINUTE, name: 'calls' });
         const started = Date.now();
         let status: number | string = 'failed';
         try {
-            if (endpoint.leave !== undefined && options.leave === undefined) throw new CallRefused(`This server cannot send a person to the page "${connection.name}" answers.`);
+            if (endpoint.leave !== undefined && options.leave === undefined) throw new CallRefused('SUI-HTTP-NODE', { reason: `send a person to the page "${connection.name}" answers` });
             // The app's own page is the server's to give: a param of that name from the app is dropped
             const params: Record<string, unknown> = Object.fromEntries(Object.entries(asked.params ?? {}).filter(([name]) => name !== APP_PAGE));
             if (options.page !== undefined) params[APP_PAGE] = options.page;

@@ -33,7 +33,8 @@ export function pinnedTransport(rules: AddressRules = {}): HttpTransport {
                     }
                     const list = addresses as LookupAddress[];
                     if (reach.allowPrivate !== true && (list.length === 0 || list.some((entry) => isBlockedAddress(entry.address)))) {
-                        callback(Object.assign(new CallRefused('That address is not on the public internet.'), { code: 'EBLOCKED' }), '', 0);
+                        // The refusal keeps its catalog code: the request's error handler passes a CallRefused on as it is
+                        callback(new CallRefused('SUI-HTTP-ADDRESS', { reason: 'it is not on the public internet' }), '', 0);
                         return;
                     }
                     if (lookupOptions.all === true) callback(null, list);
@@ -43,7 +44,7 @@ export function pinnedTransport(rules: AddressRules = {}): HttpTransport {
             return new Promise((resolve, reject) => {
                 const send = target.protocol === 'https:' ? httpsRequest : httpRequest;
                 let started = false;
-                const late = (): CallRefused => new CallRefused(`The API did not answer within ${timeoutMs / 1000} seconds.`);
+                const late = (): CallRefused => new CallRefused('SUI-HTTP-TIMEOUT', { limit: timeoutMs / 1000 });
                 const outgoing = send(
                     target,
                     { method: call.method, headers: { 'User-Agent': 'statenet', Accept: 'application/json, text/plain;q=0.8, */*;q=0.5', ...call.headers }, lookup: lookup as never, ...(call.stream !== true && { timeout: timeoutMs }) },
@@ -63,7 +64,7 @@ export function pinnedTransport(rules: AddressRules = {}): HttpTransport {
                             size += chunk.length;
                             if (size > maxBytes) {
                                 incoming.destroy();
-                                reject(new CallRefused(`The answer is larger than ${maxBytes / 1_000_000} MB.`));
+                                reject(new CallRefused('SUI-HTTP-SIZE', { limit: maxBytes / 1_000_000 }));
                                 return;
                             }
                             chunks.push(chunk);
@@ -83,8 +84,8 @@ export function pinnedTransport(rules: AddressRules = {}): HttpTransport {
                     if (call.stream !== true) clearTimeout(timer);
                 });
                 outgoing.on('timeout', () => outgoing.destroy(late()));
-                outgoing.on('error', (error) => reject(error instanceof CallRefused ? error : new CallRefused(`The call failed: ${(error as NodeJS.ErrnoException).code ?? error.message}`)));
-                signal?.addEventListener('abort', () => outgoing.destroy(new CallRefused('The call was replaced by a newer one.')), { once: true });
+                outgoing.on('error', (error) => reject(error instanceof CallRefused ? error : new CallRefused('SUI-HTTP-FAILED', { reason: (error as NodeJS.ErrnoException).code ?? 'the API was not reached' })));
+                signal?.addEventListener('abort', () => outgoing.destroy(new CallRefused('SUI-HTTP-REPLACED')), { once: true });
                 if (call.body !== undefined) outgoing.write(call.body);
                 outgoing.end();
             });

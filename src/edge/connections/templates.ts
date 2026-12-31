@@ -127,7 +127,7 @@ export async function takeTemplate(connections: ConnectionStore, template: Conne
     let auth = template.auth;
     if (auth.kind === 'oauth-client' || auth.kind === 'oauth-code') {
         const clientId = (options.clientId ?? '').trim();
-        if (clientId === '') throw new CallRefused(`${template.title} signs in with OAuth: give your app's client id.`);
+        if (clientId === '') throw new CallRefused('SUI-HTTP-CONNECTION', { reason: `${template.title} signs in with OAuth; give your app's client id` });
         auth = { ...auth, clientId };
     }
     const person = template.person === true ? (options.person ?? userId) : options.person;

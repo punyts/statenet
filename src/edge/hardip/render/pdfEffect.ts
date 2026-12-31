@@ -104,9 +104,9 @@ export function pdfEffect(options: PdfEffectOptions): LogicEffectFunction {
     const { workspaceId, instance } = options;
     return async (request, { signal }) => {
         const read = readRenderRequest(request);
-        if ('reason' in read) throw new CallRefused(read.reason);
+        if ('reason' in read) throw new CallRefused('SUI-RENDER-REQUEST', { reason: read.reason });
         const { node, screen, paper, landscape, name } = read.request;
-        if (!options.limits.take(`${workspaceId}/${instance.appId}`)) throw new CallRefused(`The app has printed ${PRINTS_PER_MINUTE} PDFs this minute; try again in a moment.`);
+        if (!options.limits.take(`${workspaceId}/${instance.appId}`)) throw new CallRefused('SUI-RUN-RATE', { limit: PRINTS_PER_MINUTE, name: 'PDFs' });
         const started = Date.now();
         let outcome = 'failed';
         let size = 0;
@@ -115,13 +115,13 @@ export function pdfEffect(options: PdfEffectOptions): LogicEffectFunction {
             try {
                 bytes = await options.printer.pdf({ url: options.pageUrl(instance.appId, screen), node, paper, landscape, workspaceId, signIn: options.signIn }, signal);
             } catch (error) {
-                throw new CallRefused(error instanceof PrintFailed ? error.message : 'The PDF could not be printed.');
+                throw new CallRefused('SUI-RENDER-FAILED', { reason: error instanceof PrintFailed ? error.message.replace(/\.$/, '') : 'the printer failed' });
             }
             size = bytes.byteLength;
             const kept = await options.media().keep(name, bytes);
             if (kept.kind !== 'kept') {
                 outcome = kept.kind;
-                throw new CallRefused(kept.kind === 'quota' ? 'The workspace has no room for the PDF.' : kept.kind === 'too-large' ? 'The PDF is too large to keep.' : 'The printed file is not a PDF.');
+                throw new CallRefused('SUI-RENDER-KEEP', { reason: kept.kind === 'quota' ? 'the workspace has no room for it' : kept.kind === 'too-large' ? 'it is too large to keep' : 'the printed file is not a PDF' });
             }
             outcome = 'printed';
             return { value: kept.record as never };

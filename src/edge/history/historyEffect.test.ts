@@ -53,7 +53,7 @@ describe('historyEffect', () => {
         const { run } = await setup();
 
         // Act and Assert
-        await expect(run({ data: 'secrets' })).rejects.toThrow('binds no dataset as "secrets"');
+        await expect(run({ data: 'secrets' })).rejects.toMatchObject({ code: 'SUI-HISTORY-DATA', message: 'The binding "secrets" has no history apps read: the app binds no dataset by that name' });
         await expect(run({ data: 'rooms' })).rejects.toThrow('dataset family');
         await expect(run({ data: 'room1' })).rejects.toThrow('member of a dataset family');
         await expect(run({ data: 'sales', from: 'yesterday' })).rejects.toThrow('from is a date-time');

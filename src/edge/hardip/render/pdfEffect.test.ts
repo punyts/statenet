@@ -59,8 +59,8 @@ describe('pdfEffect', () => {
         // Assert
         expect(results.map((result) => (result.status === 'rejected' ? (result.reason as Error).message : 'printed'))).toEqual([
             expect.stringContaining('under a screen'),
-            expect.stringContaining('A paper is one of'),
-            expect.stringContaining('A pdf name')
+            expect.stringContaining('a paper is one of'),
+            expect.stringContaining('a pdf name')
         ]);
         expect(printer.pages).toEqual([]);
     });
@@ -79,8 +79,8 @@ describe('pdfEffect', () => {
 
         // Assert
         expect(results.map((result) => (result.status === 'rejected' ? (result.reason as Error).message : 'printed'))).toEqual([
-            'Nothing drew $.screens.report.root on its screen.',
-            'The printed file is not a PDF.'
+            'The PDF could not be printed: Nothing drew $.screens.report.root on its screen',
+            'The PDF was not kept: the printed file is not a PDF'
         ]);
     });
 
@@ -93,7 +93,7 @@ describe('pdfEffect', () => {
         const second = print(effect, { node: '$.screens.report.root' });
 
         // Assert
-        await expect(second).rejects.toThrow('PDFs this minute');
+        await expect(second).rejects.toMatchObject({ code: 'SUI-RUN-RATE', message: expect.stringContaining('PDFs a minute') });
     });
 
     it('should list the effect in a host catalog that runs on the server lane', () => {

@@ -22,7 +22,7 @@ async function refusedAs(work: () => Promise<{ isError: boolean; body: object }>
     try {
         return await work();
     } catch (error) {
-        if (error instanceof CallRefused) return { isError: true, body: { error: error.message } };
+        if (error instanceof CallRefused) return { isError: true, body: { error: error.message, code: error.code, ...(error.status !== undefined && { status: error.status }) } };
         throw error;
     }
 }
@@ -45,8 +45,8 @@ export function connectionTools(connections: ConnectionStore, workspaceId: strin
     /** A connection of the workspace the person may change, by name */
     const changeable = async (name: unknown): Promise<Connection> => {
         const found = (await connections.list(workspaceId)).find((each) => each.name === name && (each.person === undefined || each.person === userId));
-        if (found === undefined) throw new CallRefused('No such connection: connection_take makes one, or the person makes it on the Connections page.');
-        if (found.person === undefined && !(await canTake())) throw new CallRefused("Only the workspace's admins change its connections: ask one to do it on the Connections page.");
+        if (found === undefined) throw new CallRefused('SUI-HTTP-MISSING', { target: 'connection: connection_take makes one, or the person makes it on the Connections page' });
+        if (found.person === undefined && !(await canTake())) throw new CallRefused('SUI-HTTP-MANAGE', { reason: 'ask one to do it on the Connections page' });
         return found;
     };
     return [
@@ -101,7 +101,7 @@ export function connectionTools(connections: ConnectionStore, workspaceId: strin
                 const template = await templates.named(typeof args['template'] === 'string' ? args['template'] : '');
                 if (template === undefined) return { isError: true, body: { error: 'No such template: connection_templates lists them.' } };
                 try {
-                    if (template.person !== true && !(await canTake())) throw new CallRefused("Only the workspace's admins make its connections: ask one to take it on the Connections page.");
+                    if (template.person !== true && !(await canTake())) throw new CallRefused('SUI-HTTP-MANAGE', { reason: 'ask one to take it on the Connections page' });
                     const made = await takeTemplate(connections, template, workspaceId, userId, {
                         ...(typeof args['name'] === 'string' && { name: args['name'] }),
                         ...(typeof args['clientId'] === 'string' && { clientId: args['clientId'] })
@@ -118,7 +118,7 @@ export function connectionTools(connections: ConnectionStore, workspaceId: strin
                         }
                     };
                 } catch (error) {
-                    if (error instanceof CallRefused) return { isError: true, body: { error: error.message } };
+                    if (error instanceof CallRefused) return { isError: true, body: { error: error.message, code: error.code, ...(error.status !== undefined && { status: error.status }) } };
                     throw error;
                 }
             }
@@ -173,7 +173,7 @@ export function connectionTools(connections: ConnectionStore, workspaceId: strin
             annotations: WRITES,
             run: (args) =>
                 refusedAs(async () => {
-                    if (feeds === undefined) throw new CallRefused('This server reads no feeds.');
+                    if (feeds === undefined) throw new CallRefused('SUI-HTTP-NODE', { reason: 'read feeds' });
                     const connection = await changeable(args['connection']);
                     const run = await feeds.run(connection, typeof args['endpoint'] === 'string' ? args['endpoint'] : '');
                     return { isError: false, body: { connection: connection.name, records: run.records, pages: run.pages } };

@@ -44,14 +44,14 @@ export function mailEffect(options: MailEffectOptions): LogicEffectFunction {
         const to = list(asked.to);
         const replyTo = asked.replyTo === undefined ? [] : list(asked.replyTo);
         if (to === undefined || replyTo === undefined || typeof asked.subject !== 'string' || typeof asked.text !== 'string' || (asked.html !== undefined && typeof asked.html !== 'string'))
-            throw new CallRefused('A mail request is a message: { to, subject, text, html?, replyTo? }.');
+            throw new CallRefused('SUI-MAIL-REQUEST', { reason: 'a mail request is a message: { to, subject, text, html?, replyTo? }' });
         const addresses = [...to, ...replyTo];
-        if (addresses.length > MAX_MAIL_RECIPIENTS) throw new CallRefused(`A message names at most ${MAX_MAIL_RECIPIENTS} addresses.`);
+        if (addresses.length > MAX_MAIL_RECIPIENTS) throw new CallRefused('SUI-MAIL-REQUEST', { reason: `a message names at most ${MAX_MAIL_RECIPIENTS} addresses` });
         for (const address of addresses) {
             const normal = normalMailAddress(address);
-            if (normal === undefined || !(await options.reaches(workspaceId, normal))) throw new CallRefused('The edge mails only the verified addresses of the workspace\'s members.');
+            if (normal === undefined || !(await options.reaches(workspaceId, normal))) throw new CallRefused('SUI-MAIL-RECIPIENT');
         }
-        if (!options.limits.take(`${workspaceId}/${appId}`)) throw new CallRefused(`The app has sent ${MAILS_PER_MINUTE} messages this minute; try again in a moment.`);
+        if (!options.limits.take(`${workspaceId}/${appId}`)) throw new CallRefused('SUI-RUN-RATE', { limit: MAILS_PER_MINUTE, name: 'messages' });
         const started = Date.now();
         let outcome = 'failed';
         try {
@@ -59,7 +59,7 @@ export function mailEffect(options: MailEffectOptions): LogicEffectFunction {
             try {
                 await options.mailer.forApp(message);
             } catch {
-                throw new CallRefused('The message was not sent.');
+                throw new CallRefused('SUI-MAIL-SEND');
             }
             outcome = 'sent';
             return { value: { sent: to.length } };

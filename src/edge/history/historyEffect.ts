@@ -76,11 +76,11 @@ const isTime = (value: unknown): value is string => typeof value === 'string' &&
 
 /** The query a request makes, or why it is refused */
 function queryOf(asked: Partial<HistoryRequest>, dataset: string): DataChangeQuery {
-    for (const name of ['key', 'party'] as const) if (asked[name] !== undefined && typeof asked[name] !== 'string') throw new CallRefused(`A history request's ${name} is a string.`);
-    for (const name of ['from', 'to'] as const) if (asked[name] !== undefined && !isTime(asked[name])) throw new CallRefused(`A history request's ${name} is a date-time.`);
-    if (asked.before !== undefined && !(Number.isInteger(asked.before) && asked.before > 0)) throw new CallRefused("A history request's before is the seq of an entry it read.");
+    for (const name of ['key', 'party'] as const) if (asked[name] !== undefined && typeof asked[name] !== 'string') throw new CallRefused('SUI-HISTORY-REQUEST', { reason: `${name} is a string` });
+    for (const name of ['from', 'to'] as const) if (asked[name] !== undefined && !isTime(asked[name])) throw new CallRefused('SUI-HISTORY-REQUEST', { reason: `${name} is a date-time` });
+    if (asked.before !== undefined && !(Number.isInteger(asked.before) && asked.before > 0)) throw new CallRefused('SUI-HISTORY-REQUEST', { reason: 'before is the seq of an entry it read' });
     const limit = asked.limit ?? DEFAULT_HISTORY_ENTRIES;
-    if (!Number.isInteger(limit) || limit < 1 || limit > MAX_HISTORY_ENTRIES) throw new CallRefused(`A history request's limit is 1 to ${MAX_HISTORY_ENTRIES}.`);
+    if (!Number.isInteger(limit) || limit < 1 || limit > MAX_HISTORY_ENTRIES) throw new CallRefused('SUI-HISTORY-REQUEST', { reason: `limit is 1 to ${MAX_HISTORY_ENTRIES}` });
     return {
         dataset,
         limit,
@@ -140,17 +140,17 @@ export function historyEffect(options: HistoryEffectOptions): LogicEffectFunctio
     const { workspaceId, instance } = options;
     return async (request) => {
         const asked = (request ?? {}) as Partial<HistoryRequest>;
-        if (typeof asked.data !== 'string') throw new CallRefused('A history request names a binding of the app: { data, key?, party?, from?, to?, before?, limit? }.');
+        if (typeof asked.data !== 'string') throw new CallRefused('SUI-HISTORY-REQUEST', { reason: 'it names a binding of the app: { data, key?, party?, from?, to?, before?, limit? }' });
         const app = await options.parts().findById('apps', instance.appId);
         const binding = (app?.body.uses?.data ?? {})[asked.data];
-        if (binding === undefined || !('dataset' in binding)) throw new CallRefused(`The app binds no dataset as "${asked.data}".`);
-        if (binding.each !== undefined) throw new CallRefused(`"${asked.data}" binds a dataset family, whose members keep no shared log.`);
+        if (binding === undefined || !('dataset' in binding)) throw new CallRefused('SUI-HISTORY-DATA', { name: asked.data, reason: 'the app binds no dataset by that name' });
+        if (binding.each !== undefined) throw new CallRefused('SUI-HISTORY-DATA', { name: asked.data, reason: 'it binds a dataset family, whose members keep no shared log' });
         const dataset = binding.dataset;
         // a member of a family (`<family>--<id>`) is read only by the parties its family's readers name, which a plain
         // binding never checks: its log is never read here
-        if (dataset.includes(FAMILY_MARK)) throw new CallRefused(`"${asked.data}" binds a member of a dataset family, whose log apps do not read.`);
+        if (dataset.includes(FAMILY_MARK)) throw new CallRefused('SUI-HISTORY-DATA', { name: asked.data, reason: 'it binds a member of a dataset family, whose log apps do not read' });
         const query = queryOf(asked, dataset);
-        if (!options.limits.take(`${workspaceId}/${instance.appId}`)) throw new CallRefused(`The app has read ${HISTORY_READS_PER_MINUTE} histories this minute; try again in a moment.`);
+        if (!options.limits.take(`${workspaceId}/${instance.appId}`)) throw new CallRefused('SUI-RUN-RATE', { limit: HISTORY_READS_PER_MINUTE, name: 'history reads' });
         const started = Date.now();
         const changes = await options.log.read(workspaceId, query);
         options.report('Dataset history read', { workspace: workspaceId, app: instance.appId, dataset, entries: changes.length, ms: Date.now() - started });

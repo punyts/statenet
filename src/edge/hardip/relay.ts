@@ -89,7 +89,7 @@ export function relayRoute(context: RelayRouteContext) {
             context.sendJson(response, 200, await running);
         } catch (error) {
             status = error instanceof CallRefused ? 400 : 500;
-            context.sendJson(response, status, { message: error instanceof CallRefused ? error.message : 'The call failed.' });
+            context.sendJson(response, status, error instanceof CallRefused ? error.shown() : { message: 'The call failed.' });
         } finally {
             context.report('Relayed call', { primitive: primitive.slice(0, 40), workspace: place.workspaceId, app: appId, status, ms: Date.now() - started });
         }

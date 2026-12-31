@@ -4,7 +4,7 @@ import { ANSWER_KINDS, BODY_KINDS, type Connection, type ConnectionAuth, type En
 import { type User } from '../accounts/identity.js';
 import type { ConnectionStore } from '../stores/connections.js';
 import type { OrgStore } from '../stores/orgs.js';
-import { CallRefused, mapFromLines, refuseRedirect } from '@punyts/stateui-app/core';
+import { CallRefused, mapFromLines, refuseRedirect, signInRefused } from '@punyts/stateui-app/core';
 import { pinnedTransport } from '../hardip/http/transport.js';
 import type { AddressRules } from '@punyts/stateui-app/core';
 import { callEndpoint } from '../connections/httpEffect.js';
@@ -43,6 +43,9 @@ export interface ConnectionRouteContext {
 
 /** One of a closed list, or undefined */
 const choice = <T extends string>(list: readonly T[], value: string | null): T | undefined => ((list as readonly string[]).includes(value ?? '') ? (value as T) : undefined);
+
+/** A refusal as the page shows it: its message, and the status the API answered when there is one */
+const shownText = (error: CallRefused): string => (error.status === undefined ? error.message : `${error.message} (${error.status})`);
 
 /** How long an OAuth sign-in started with Connect may take */
 const OAUTH_MINUTES = 10;
@@ -89,7 +92,7 @@ export function connectionRoutes(context: ConnectionRouteContext) {
     /** A workspace the person sees connections of, or a refusal; with `manage`, only one they manage */
     async function placeOf(user: User, workspaceId: string, manage: boolean): Promise<Place> {
         const place = (await places(user)).find((each) => each.id === workspaceId);
-        if (place === undefined || (manage && !place.manages)) throw new CallRefused('You do not manage the connections of that workspace.');
+        if (place === undefined || (manage && !place.manages)) throw new CallRefused('SUI-HTTP-MANAGE', { reason: 'you are not one of them' });
         return place;
     }
 
@@ -117,8 +120,8 @@ export function connectionRoutes(context: ConnectionRouteContext) {
     async function connectionFor(user: User, workspaceId: string, id: string): Promise<Connection> {
         const place = await placeOf(user, workspaceId, false);
         const connection = await connections.byId(id);
-        if (connection === undefined || connection.workspaceId !== workspaceId || (connection.person !== undefined && connection.person !== user.id)) throw new CallRefused('No such connection.');
-        if (connection.person === undefined && !place.manages) throw new CallRefused('You do not manage the connections of that workspace.');
+        if (connection === undefined || connection.workspaceId !== workspaceId || (connection.person !== undefined && connection.person !== user.id)) throw new CallRefused('SUI-HTTP-MISSING', { target: 'connection' });
+        if (connection.person === undefined && !place.manages) throw new CallRefused('SUI-HTTP-MANAGE', { reason: 'you are not one of them' });
         return connection;
     }
 
@@ -157,7 +160,7 @@ export function connectionRoutes(context: ConnectionRouteContext) {
             try {
                 body = JSON.parse(bodyText);
             } catch {
-                throw new CallRefused('The body is not JSON.');
+                throw new CallRefused('SUI-HTTP-FORM', { reason: 'the body is not JSON' });
             }
         }
         return {
@@ -183,7 +186,7 @@ export function connectionRoutes(context: ConnectionRouteContext) {
             const trimmed = line.trim();
             if (trimmed === '') continue;
             const at = trimmed.indexOf(':');
-            if (at <= 0) throw new CallRefused(`"${trimmed.slice(0, 40)}" is not Name: value.`);
+            if (at <= 0) throw new CallRefused('SUI-HTTP-FORM', { reason: 'each header line is Name: value' });
             headers[trimmed.slice(0, at).trim()] = trimmed.slice(at + 1).trim();
         }
         return Object.keys(headers).length === 0 ? undefined : { headers };
@@ -250,7 +253,7 @@ export function connectionRoutes(context: ConnectionRouteContext) {
         const forMe = form.get('forMe') === 'true';
         if (action === 'template') {
             const template = await context.templates.named(form.get('template') ?? '');
-            if (template === undefined) throw new CallRefused('No such template.');
+            if (template === undefined) throw new CallRefused('SUI-HTTP-MISSING', { target: 'template' });
             const mine = forMe || template.person === true;
             await placeOf(user, workspaceId, !mine);
             const name = (form.get('name') ?? '').trim();
@@ -301,14 +304,14 @@ export function connectionRoutes(context: ConnectionRouteContext) {
                 await context.scheduleFeeds?.(await connections.byId(connection.id), connection);
                 return { done: 'endpointRemoved', opened: connection.id };
             case 'remove':
-                if (form.get('confirm') !== 'true') throw new CallRefused('Tick the box to delete it.');
+                if (form.get('confirm') !== 'true') throw new CallRefused('SUI-HTTP-FORM', { reason: 'tick the box to delete it' });
                 await connections.remove(connection.id);
                 await context.scheduleFeeds?.(undefined, connection);
                 return { done: 'deleted', name: connection.name };
             case 'try': {
                 const endpoint = connection.endpoints.find((each) => each.name === form.get('endpoint'));
-                if (endpoint === undefined) throw new CallRefused('No such endpoint.');
-                if (context.allowed !== undefined && !(await context.allowed(workspaceId))) throw new CallRefused('This organisation has turned connections off.');
+                if (endpoint === undefined) throw new CallRefused('SUI-HTTP-MISSING', { target: 'endpoint' });
+                if (context.allowed !== undefined && !(await context.allowed(workspaceId))) throw new CallRefused('SUI-HTTP-OFF');
                 const params = Object.fromEntries(new URLSearchParams(form.get('params') ?? ''));
                 const started = Date.now();
                 let status = 'failed';
@@ -322,7 +325,7 @@ export function connectionRoutes(context: ConnectionRouteContext) {
                 }
             }
             case 'connect': {
-                if (connection.auth.kind !== 'oauth-code') throw new CallRefused('This connection does not sign in with Connect.');
+                if (connection.auth.kind !== 'oauth-code') throw new CallRefused('SUI-HTTP-SIGN-IN', { name: connection.name, reason: 'it does not sign in with Connect' });
                 const state = randomBytes(32).toString('base64url');
                 const verifier = randomBytes(32).toString('base64url');
                 await connections.pendOAuth(state, { connectionId: connection.id, userId: user.id, verifier, expiresAt: new Date(Date.now() + OAUTH_MINUTES * 60_000) });
@@ -337,7 +340,7 @@ export function connectionRoutes(context: ConnectionRouteContext) {
                 return { continueTo: { url: url.toString(), host: url.host } };
             }
             default:
-                throw new CallRefused('Unknown change.');
+                throw new CallRefused('SUI-HTTP-FORM', { reason: 'the change is not one the page makes' });
         }
     }
 
@@ -373,7 +376,7 @@ export function connectionRoutes(context: ConnectionRouteContext) {
                     }).toString()
                 }));
             const body = JSON.parse(answer.body || '{}') as Record<string, unknown>;
-            if (answer.status !== 200 || typeof body['access_token'] !== 'string') throw new CallRefused(`The provider refused the code (${typeof body['error'] === 'string' ? body['error'] : answer.status}).`);
+            if (answer.status !== 200 || typeof body['access_token'] !== 'string') throw signInRefused(answer.status, body['error']);
             const expiresIn = typeof body['expires_in'] === 'number' ? body['expires_in'] : undefined;
             await connections.saveTokens(connection.id, {
                 accessToken: body['access_token'],
@@ -383,7 +386,7 @@ export function connectionRoutes(context: ConnectionRouteContext) {
             context.report('Connection connected', { workspace: workspaceId, connection: connection.name });
             await show(response, request, user, workspaceId, { opened: connection.id, notice: { key: 'connections.connected', values: { name: connection.name } } });
         } catch (error) {
-            await show(response, request, user, workspaceId, { opened: connection.id, error: error instanceof CallRefused ? error.message : { key: 'connections.notFinished' } }, 400);
+            await show(response, request, user, workspaceId, { opened: connection.id, error: error instanceof CallRefused ? shownText(error) : { key: 'connections.notFinished' } }, 400);
         }
     }
 
@@ -406,12 +409,12 @@ export function connectionRoutes(context: ConnectionRouteContext) {
         const site = request.headers['sec-fetch-site'];
         try {
             // Another site's link must not start a sign-in in the person's name
-            if ((site !== 'same-origin' && site !== 'none')) throw new CallRefused('Press Connect on the Connections page.');
+            if ((site !== 'same-origin' && site !== 'none')) throw new CallRefused('SUI-HTTP-FORM', { reason: 'press Connect on the Connections page' });
             const changed = await change(user, new URLSearchParams({ w: workspaceId, do: 'connect', id }));
             context.redirect(response, changed.continueTo?.url ?? connectionsHref(workspaceId, id));
         } catch (error) {
             if (!(error instanceof CallRefused)) throw error;
-            await show(response, request, user, workspaceId, { opened: id, error: error.message }, 400);
+            await show(response, request, user, workspaceId, { opened: id, error: shownText(error) }, 400);
         }
     }
 
@@ -453,8 +456,8 @@ export function connectionRoutes(context: ConnectionRouteContext) {
                 context.redirect(response, `${connectionsHref(workspaceId, changed.opened)}${said}`);
             } catch (error) {
                 if (!(error instanceof CallRefused)) throw error;
-                if (context.wantsJson(request)) context.sendJson(response, 400, { message: error.message });
-                else await show(response, request, who.user, workspaceId, { ...(form.get('id') !== null && { opened: form.get('id') as string }), error: error.message }, 400);
+                if (context.wantsJson(request)) context.sendJson(response, 400, error.shown());
+                else await show(response, request, who.user, workspaceId, { ...(form.get('id') !== null && { opened: form.get('id') as string }), error: shownText(error) }, 400);
             }
             return true;
         }

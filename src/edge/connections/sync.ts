@@ -46,7 +46,7 @@ export class Feeds {
     /** Runs one feed endpoint of a connection now */
     async run(connection: Connection, name: string): Promise<FeedRun> {
         const endpoint = connection.endpoints.find((each) => each.name === name);
-        if (endpoint?.sync === undefined) throw new CallRefused(`The connection "${connection.name}" has no feed "${name}".`);
+        if (endpoint?.sync === undefined) throw new CallRefused('SUI-HTTP-UNKNOWN', { target: `${connection.name} feed`, name });
         return this.options.exclusive(`feed:${connection.id}`, () => this.read(connection, endpoint));
     }
 
