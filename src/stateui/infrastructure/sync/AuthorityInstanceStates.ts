@@ -308,12 +308,22 @@ export class AuthorityInstanceStates implements InstanceStates {
     private async forget(text: string): Promise<void> {
         const running = this.running.get(text);
         if (running === undefined) return;
+        // A save refused after a lost lease must not keep the closed authority here for later reads to reuse
+        try {
+            await this.close(running);
+        } finally {
+            this.running.delete(text);
+        }
+    }
+
+    /** Detaches the instance's authority and closes it */
+    private async close(running: Running): Promise<void> {
+        delete running.ready;
         this.hub?.detach(appNamespace(running.key));
         this.external?.detach(running.key);
         this.defaults?.detach(running.key);
         this.mounts?.detach(running.key);
         await this.authorities.forgetInstance(running.key);
-        this.running.delete(text);
     }
 
     /**
@@ -331,10 +341,14 @@ export class AuthorityInstanceStates implements InstanceStates {
     }
 
     /** The running instance's authority, attached to the dataset hub once */
-    private open(running: Running): Promise<Authority> {
+    private async open(running: Running): Promise<Authority> {
+        const epoch = this.placement?.epochOf(this.addressOf(running.key));
+        // An authority started under an earlier lease of the namespace holds the state as it was then: start again
+        if (running.ready !== undefined && this.placement !== undefined && running.storage?.epoch !== epoch) {
+            await this.close(running).catch((error: unknown) => this.report('An instance of an earlier lease did not close cleanly', { app: running.key.appId, error: error instanceof Error ? error.message : String(error) }));
+        }
         if (running.ready !== undefined) return running.ready;
         const { start } = running;
-        const epoch = this.placement?.epochOf(this.addressOf(running.key));
         if (this.placement !== undefined && epoch === undefined) return Promise.reject(new Error("The app's instance runs on another server"));
         const storage = new InstanceNamespaceStorage(start, running.instances, this.report, Date.now, epoch);
         running.storage = storage;

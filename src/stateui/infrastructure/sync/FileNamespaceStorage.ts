@@ -113,7 +113,7 @@ export class InstanceNamespaceStorage implements NamespaceStorage {
         private readonly report: InstanceProblemReport,
         private readonly now: () => number = Date.now,
         /** The owner epoch the instance is saved under, when several servers share the storage */
-        private readonly epoch?: number
+        readonly epoch?: number
     ) {
         this.namespace = appNamespace(start.key);
         this.bound = Object.keys(start.bindings);

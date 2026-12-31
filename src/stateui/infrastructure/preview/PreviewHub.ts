@@ -186,6 +186,26 @@ export class PreviewHub {
             view: view?.connection.kind ?? 'browser'
         });
         if (channel.events.length > MAX_QUEUED_EVENTS) channel.events = channel.events.slice(-MAX_QUEUED_EVENTS);
+        this.wake(channel);
+    }
+
+    /** Resolves when the app has an event newer than `since` (any event when absent), or after `timeoutMs` */
+    async waitEvents(appId: string, since: number | undefined, timeoutMs: number): Promise<void> {
+        const channel = this.channel(appId);
+        const hasNew = (): boolean => channel.events.some((event) => since === undefined || event.cursor > since);
+        if (hasNew() || timeoutMs <= 0) return;
+        await new Promise<void>((resolve) => {
+            const check = (): void => {
+                if (hasNew()) done();
+            };
+            const timer = setTimeout(() => done(), timeoutMs);
+            const done = (): void => {
+                clearTimeout(timer);
+                channel.waiters.delete(check);
+                resolve();
+            };
+            channel.waiters.add(check);
+        });
     }
 
     /** Events newer than `since` (all of them when absent), oldest first, and the cursor to pass next time */

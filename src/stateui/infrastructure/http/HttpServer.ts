@@ -188,6 +188,11 @@ const MAX_COPY_BODY_BYTES = 8 * 1024;
 const KEEP_ALIVE_MS = 15_000;
 /** The path a load balancer checks; answered on both origins, whatever the Host */
 export const HEALTH_PATH = '/healthz';
+/**
+ * How long an idle connection stays open. A load balancer in front (an AWS ALB keeps idle connections 300 s) must close
+ * first: a server that closes first races a request the balancer sends on the closing connection, which answers 502
+ */
+export const IDLE_CONNECTION_MS = 310_000;
 /** The largest sync frame: one sync message at its limit (`DEFAULT_SYNC_LIMITS.maxMessageSize`) */
 const MAX_SYNC_FRAME_BYTES = DEFAULT_SYNC_LIMITS.maxMessageSize;
 const SEGMENT = /^[A-Za-z0-9._-]+$/;
@@ -883,6 +888,9 @@ export async function startHttpServer(options: HttpServerOptions): Promise<Runni
 
     const server: Server = createServer(handler(route, true));
     const runtimeServer: Server = createServer(handler(runtimeRoute, false));
+    for (const target of [server, runtimeServer]) {
+        target.keepAliveTimeout = IDLE_CONNECTION_MS;
+    }
     const upgrade = (request: IncomingMessage, socket: Duplex, head: Buffer): void => {
         socket.on('error', () => socket.destroy());
         syncUpgrade(request, socket, head).catch((error: unknown) => {

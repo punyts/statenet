@@ -116,4 +116,21 @@ describe('PreviewHub', () => {
         expect(await hub.waitRendered(APP, 2, 'headless', 10)).toBe(false);
         expect(await hub.waitRendered(APP, 2, 'browser', 10)).toBe(true);
     });
+
+    it('should end a wait for events when the next event arrives, and after the timeout when none does', async () => {
+        // Arrange
+        const hub = new PreviewHub();
+        hub.recordEvent(APP, 'v1', 'save.press', true);
+        const waiting = hub.waitEvents(APP, 1, 5000);
+
+        // Act
+        hub.recordEvent(APP, 'v1', 'idea.change', 'An Ork');
+        await waiting;
+        const started = Date.now();
+        await hub.waitEvents(APP, 2, 20);
+
+        // Assert
+        expect(hub.readEvents(APP, 1).events.map((event) => event.name)).toEqual(['idea.change']);
+        expect(Date.now() - started).toBeGreaterThanOrEqual(15);
+    });
 });

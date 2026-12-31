@@ -26,10 +26,14 @@ const COMMAND = defineInput({
     value: { type: 'json', description: 'The payload, for the commands that take one; for navigate, the params of the screen as an object' }
 });
 
+/** The longest ui_events_read waits for an event */
+export const MAX_EVENTS_WAIT_MS = 120_000;
+
 const EVENTS_READ = defineInput({
     ...RUN_APP_FIELDS,
     since: { type: 'integer', minimum: 0, description: 'The cursor a previous call returned: only newer events come back. Without it every queued event comes back' },
-    cursor: { type: 'integer', minimum: 0, description: 'The same as since' }
+    cursor: { type: 'integer', minimum: 0, description: 'The same as since' },
+    waitMs: { type: 'integer', minimum: 0, maximum: MAX_EVENTS_WAIT_MS, description: `With no newer event queued, wait up to this many milliseconds (at most ${MAX_EVENTS_WAIT_MS}) for the next one, to listen for what a person does in the app` }
 });
 
 const CALL_ANSWER = defineInput({
@@ -90,7 +94,7 @@ export function createRunTools(dependencies: RunToolDependencies): readonly UiTo
         {
             name: 'ui_events_read',
             description:
-                'Run time: read the events the running app raised, oldest first, for the instance of an app part: "<id>.<event>" for each event of a node that carries an @id (payload { id, event, value, row }: value is the data of the event, row the record of a node in a row template), logic.failed, logic.call (payload { id, name, payload }; answer it with ui_call_answer) and logic.effect (payload { id, name, token, request }: an effect whose function the server does not have; answer it with ui_effect_answer). No chat turn carries them: read them after the user may have acted, and pass the returned cursor as since next time. At most 500 are kept per app; a restart empties the queue. Reading changes nothing. Returns { app, events: [{ cursor, name, payload, at, view }], cursor }.',
+                'Run time: read the events the running app raised, oldest first, for the instance of an app part: "<id>.<event>" for each event of a node that carries an @id (payload { id, event, value, row }: value is the data of the event, row the record of a node in a row template), logic.failed, logic.call (payload { id, name, payload }; answer it with ui_call_answer) and logic.effect (payload { id, name, token, request }: an effect whose function the server does not have; answer it with ui_effect_answer). No chat turn carries them: read them after the user may have acted, or pass waitMs to wait for the next one, and pass the returned cursor as since next time. At most 500 are kept per app; a restart empties the queue. Reading changes nothing. Returns { app, events: [{ cursor, name, payload, at, view }], cursor }.',
             inputSchema: EVENTS_READ.schema,
             annotations: READ_ONLY,
             run: async (args) => {
@@ -99,6 +103,7 @@ export function createRunTools(dependencies: RunToolDependencies): readonly UiTo
                 const since = parsed.value.since ?? parsed.value.cursor;
                 const target = await resolve(parsed.value);
                 if (!isRunTarget(target)) return target;
+                if (parsed.value.waitMs !== undefined) await hub.waitEvents(target.appId, since, parsed.value.waitMs);
                 const { events, cursor } = hub.readEvents(target.appId, since);
                 return succeed({ ...runName(target), events, cursor });
             }
