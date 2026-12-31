@@ -15,13 +15,18 @@ const EXPECTED_REVISION = {
     description: 'The revision you last read. When the app has changed since, nothing is written and the result says the current revision'
 } as const;
 
+/** The longest ui_state_get waits for a value */
+export const MAX_STATE_WAIT_MS = 120_000;
+
 const STATE_GET = defineInput({
     ...RUN_APP_FIELDS,
     path: {
         type: 'string',
         description: 'A path to read just that part, such as "$.data.cart" or "$.app.children.main.children.form"; without it the whole state'
     },
-    full: { type: 'boolean', description: 'true: return data: URIs and strings over 300 characters whole. By default they are shortened, so an image does not fill the result' }
+    full: { type: 'boolean', description: 'true: return data: URIs and strings over 300 characters whole. By default they are shortened, so an image does not fill the result' },
+    waitMs: { type: 'integer', minimum: 0, maximum: MAX_STATE_WAIT_MS, description: `With path: wait up to this many milliseconds (at most ${MAX_STATE_WAIT_MS}) for the value at path to change, or to equal is, before answering, to wait for what a person does in the app` },
+    is: { type: 'json', description: 'With waitMs: the value to wait for at path. Without it the wait ends at the first change of that value' }
 });
 
 const STATE_SET = defineInput({
@@ -100,16 +105,20 @@ export function createStateTools(dependencies: StateToolDependencies): readonly 
         {
             name: 'ui_state_get',
             description:
-                'Run time: read the app state as { data, app } (and screens and route for an app with screens): the data, and what users typed, picked or opened. It reads the instance of the app part from the server (source "instance"). path reads one part; a node property the instance has not changed is read from the definition (source "definition"). Long strings are shortened unless full is true. A path holding a stored png, jpeg, gif or webp (a stream record) also returns the picture as an image, so you can see an upload. Reading changes nothing. Returns { app, revision, source, state, preview }, or with path { app, revision, source, path, value, preview }; revision is the definition\'s, preview says whether a view is open and lists its runtime errors.',
+                'Run time: read the app state as { data, app } (and screens and route for an app with screens): the data, and what users typed, picked or opened. It reads the instance of the app part from the server (source "instance"). path reads one part; a node property the instance has not changed is read from the definition (source "definition"). Long strings are shortened unless full is true. A path holding a stored png, jpeg, gif or webp (a stream record) also returns the picture as an image, so you can see an upload. waitMs with path waits for that value to change (or to equal is) before answering, to listen while the user types or picks; waited says whether it did before the time ran out or the instance moved. Reading changes nothing. Returns { app, revision, source, state, preview }, or with path { app, revision, source, path, value, preview, waited? }; revision is the definition\'s, preview says whether a view is open and lists its runtime errors.',
             inputSchema: STATE_GET.schema,
             annotations: READ_ONLY,
             run: async (args) => {
                 const parsed = STATE_GET.parse(args);
                 if (!parsed.ok) return invalidArgument(parsed);
-                const { path, full } = parsed.value;
+                const { path, full, waitMs } = parsed.value;
+                if (waitMs !== undefined && path === undefined) return fail('invalid-argument', 'waitMs waits for the value at a path: pass path too', { argument: 'path' });
+                if (waitMs === undefined && Object.hasOwn(parsed.value, 'is')) return fail('invalid-argument', 'is is the value a wait waits for: pass waitMs too', { argument: 'waitMs' });
                 const target = await resolve(parsed.value);
                 if (!isRunTarget(target)) return target;
-                const read = await useCases.getPartState.execute(target.part, path);
+                const wait = waitMs === undefined ? undefined : { ms: waitMs, ...(Object.hasOwn(parsed.value, 'is') && { is: parsed.value.is }) };
+                const read = await useCases.getPartState.execute(target.part, path, wait);
+                const waited = read.waited === undefined ? {} : { waited: read.waited };
                 const named = runName(target);
                 const shown = (value: unknown): unknown => (full === true ? value : elideLong(value));
                 if (path === undefined) return succeed({ ...named, revision: read.revision, source: read.source, state: shown(read.state), preview: read.preview });
@@ -121,10 +130,10 @@ export function createStateTools(dependencies: StateToolDependencies): readonly 
                     const keys = near !== null && typeof near === 'object' && !Array.isArray(near) ? Object.keys(near) : [];
                     const holds = keys.slice(0, MAX_HELD_KEYS);
                     const listed = holds.length === 0 ? '' : `, which holds ${holds.join(', ')}${keys.length > holds.length ? ` and ${keys.length - holds.length} more` : ''}`;
-                    return fail('unknown-path', `Nothing is at ${path}; the closest part that exists is ${closest}${listed}`, { ...named, path, closest, ...(holds.length > 0 && { holds }) });
+                    return fail('unknown-path', `Nothing is at ${path}; the closest part that exists is ${closest}${listed}`, { ...named, path, closest, ...(holds.length > 0 && { holds }), ...waited });
                 }
                 const picture = await imageOf(at.value, streams);
-                const body = { ...named, revision: read.revision, source: at.source, path, value: shown(at.value), preview: read.preview };
+                const body = { ...named, revision: read.revision, source: at.source, path, value: shown(at.value), preview: read.preview, ...waited };
                 return succeed(picture?.note === undefined ? body : { ...body, image: picture.note }, picture?.image === undefined ? [] : [picture.image]);
             }
         },

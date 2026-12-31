@@ -41,6 +41,23 @@ export interface PartStateResult {
     readonly preview: UiPreviewDto;
     /** What is at the path asked for; absent without a path */
     readonly at?: PartStateAt;
+    /** With a wait: true when the condition held before the time ran out, false when it did not */
+    readonly waited?: boolean;
+}
+
+/** A wait for the value at a path: until it equals `is`, or, without `is`, until it differs from the value it had first */
+export interface PartStateWait {
+    readonly ms: number;
+    readonly is?: unknown;
+}
+
+/** Whether two JSON values are equal, objects compared by their keys whatever their order */
+function sameValue(a: unknown, b: unknown): boolean {
+    if (a === b) return true;
+    if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+    const aKeys = Object.keys(a);
+    const bKeys = Object.keys(b);
+    return aKeys.length === bKeys.length && aKeys.every((key) => Object.hasOwn(b, key) && sameValue((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key]));
 }
 
 /** The steps of a state path such as `$.data.cart`; the leading `$.` is optional */
@@ -85,18 +102,36 @@ const statePathOf = (steps: readonly string[]): string => (steps.length === 0 ? 
  */
 export class GetPartState {
     constructor(
-        private readonly states: Pick<InstanceStates, 'state' | 'shape'>,
+        private readonly states: Pick<InstanceStates, 'state' | 'shape' | 'nextChange'>,
         private readonly previewLog: UiPreviewLog,
         private readonly now: () => Date,
         private readonly report: UseCaseReport
     ) {}
 
-    async execute(part: UiPart<'apps'>, path?: string): Promise<PartStateResult> {
-        const state = await this.states.state(part);
+    /** With `wait` (which needs a path), reads again after each change of the instance until the wait's condition holds or its time runs out */
+    async execute(part: UiPart<'apps'>, path?: string, wait?: PartStateWait): Promise<PartStateResult> {
+        let state = await this.states.state(part);
+        let at = path === undefined ? undefined : await this.valueAt(part, state, path);
+        let waited: boolean | undefined;
+        if (wait !== undefined && path !== undefined) {
+            const first = at?.found === true ? at.value : undefined;
+            const holds = (): boolean => {
+                const value = at?.found === true ? at.value : undefined;
+                return Object.hasOwn(wait, 'is') ? sameValue(value, wait.is) : !sameValue(value, first);
+            };
+            const until = this.now().getTime() + wait.ms;
+            waited = holds();
+            while (!waited) {
+                const left = until - this.now().getTime();
+                if (left <= 0 || !(await this.states.nextChange(part, left))) break;
+                state = await this.states.state(part);
+                at = await this.valueAt(part, state, path);
+                waited = holds();
+            }
+        }
         const preview = toPreviewDto(await this.previewLog.status(part.id, this.now()));
-        const at = path === undefined ? undefined : await this.valueAt(part, state, path);
-        this.report.info('Instance state read', { app: part.name, previewAttached: preview.attached, ...(at !== undefined && { found: at.found, from: at.source }) });
-        return { app: part.name, revision: part.revision, state, source: 'instance', preview, ...(at !== undefined && { at }) };
+        this.report.info('Instance state read', { app: part.name, previewAttached: preview.attached, ...(at !== undefined && { found: at.found, from: at.source }), ...(waited !== undefined && { waited }) });
+        return { app: part.name, revision: part.revision, state, source: 'instance', preview, ...(at !== undefined && { at }), ...(waited !== undefined && { waited }) };
     }
 
     private async valueAt(part: UiPart<'apps'>, state: JsonObject, path: string): Promise<PartStateAt> {

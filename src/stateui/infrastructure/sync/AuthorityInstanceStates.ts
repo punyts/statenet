@@ -190,6 +190,22 @@ export class AuthorityInstanceStates implements InstanceStates {
         return this.authorities.instanceState(running.start, running.storage as InstanceNamespaceStorage);
     }
 
+    async nextChange(app: UiPart<'apps'>, timeoutMs: number): Promise<boolean> {
+        await this.claim(this.key(app));
+        const authority = await this.open(await this.started(app));
+        return new Promise<boolean>((resolve) => {
+            const done = (changed: boolean): void => {
+                clearTimeout(timer);
+                offChanges();
+                offClose();
+                resolve(changed);
+            };
+            const timer = setTimeout(() => done(false), timeoutMs);
+            const offChanges = authority.onChanges(() => done(true));
+            const offClose = authority.onClose(() => done(false));
+        });
+    }
+
     /** Stops the app's instances, real use and other people's too, and runs `whileStopped` before the test run may start again */
     async stop(app: UiPart<'apps'>, whileStopped: () => Promise<void>): Promise<void> {
         const key = this.key(app);

@@ -41,6 +41,12 @@ export interface InstanceStates {
     state(app: UiPart<'apps'>): Promise<JsonObject>;
 
     /**
+     * Resolves true at the instance's next change, false after `timeoutMs` or when the instance closes here (it moved to
+     * another server or stopped)
+     */
+    nextChange(app: UiPart<'apps'>, timeoutMs: number): Promise<boolean>;
+
+    /**
      * Stops the app's running instance, if one runs: its views' sockets close and its state is saved. `whileStopped`
      * runs before anything can start it again (a reset removes the saved instance there), so the next use starts over
      * what is stored then
