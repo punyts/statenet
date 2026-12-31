@@ -186,6 +186,8 @@ const MAX_EXPORT_BODY_BYTES = 64 * 1024;
 /** The most a copy's body (`{ from }`) holds */
 const MAX_COPY_BODY_BYTES = 8 * 1024;
 const KEEP_ALIVE_MS = 15_000;
+/** The path a load balancer checks; answered on both origins, whatever the Host */
+export const HEALTH_PATH = '/healthz';
 /** The largest sync frame: one sync message at its limit (`DEFAULT_SYNC_LIMITS.maxMessageSize`) */
 const MAX_SYNC_FRAME_BYTES = DEFAULT_SYNC_LIMITS.maxMessageSize;
 const SEGMENT = /^[A-Za-z0-9._-]+$/;
@@ -706,6 +708,12 @@ export async function startHttpServer(options: HttpServerOptions): Promise<Runni
     const handler = (handle: (request: IncomingMessage, response: ServerResponse) => Promise<void>, pages: boolean) => (request: IncomingMessage, response: ServerResponse) => {
         void (async () => {
             try {
+                // A load balancer checks a server at its own address, so the health answer takes any Host
+                if (request.method === 'GET' && request.url === HEALTH_PATH) {
+                    response.writeHead(200, { ...COMMON_HEADERS, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+                    response.end('ok');
+                    return;
+                }
                 if (!hostAllowed(request)) throw new HttpError(403, 'The Host header is not one this server answers to', 'forbidden_host');
                 if (request.method !== 'GET' && request.method !== 'HEAD' && !isSameOrigin(request) && !(request.method === 'POST' && options.crossOriginPost?.((request.url ?? '/').split('?')[0] as string) === true)) throw new HttpError(403, 'Cross-origin requests are refused', 'forbidden_origin');
                 await handle(request, response);

@@ -742,7 +742,12 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     if (runtimeOrigin !== undefined && publicOrigin === undefined) throw new Error('A runtime origin needs a public origin beside it');
     if (runtimeOrigin !== undefined && new URL(runtimeOrigin).host === new URL(publicOrigin as string).host) throw new Error('The runtime origin must be another host than the public origin, so an app cannot reach the session cookie');
     const secure = options.secureCookies ?? publicOrigin?.startsWith('https://') ?? false;
-    const signIn = new OidcSignIn(options.providers ?? [], { publicOrigin: () => publicOrigin ?? origin, allowHttp: options.allowHttpProviders === true });
+    const signIn = new OidcSignIn(options.providers ?? [], {
+        publicOrigin: () => publicOrigin ?? origin,
+        allowHttp: options.allowHttpProviders === true,
+        ...(options.secretKey !== undefined && { secretKey: options.secretKey }),
+        custom: (orgId) => sso.provider(orgId)
+    });
     const providerButtons = signIn.providers.map((provider) => ({ name: provider.name, label: provider.label }));
     /**
      * The sign-in page, a StateUI app in the browser's language: a button per provider and per development user. Over

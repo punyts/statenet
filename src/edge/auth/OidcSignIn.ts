@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import * as client from 'openid-client';
 import type { Identity, Profile } from '../accounts/identity.js';
+import { SecretBox } from './secrets.js';
 
 /** One OpenID Connect provider people sign in with */
 export interface OidcProvider {
@@ -45,18 +46,23 @@ export interface OidcSignInOptions {
     readonly allowHttp?: boolean;
     /** How long a sign-in may take at the provider; default 10 minutes */
     readonly pendingMs?: number;
-    /** The most sign-ins in flight at once; the oldest are dropped past it. Default 10,000 */
-    readonly maxPending?: number;
+    /**
+     * The key that seals a sign-in in flight into its cookie: every server behind one name needs the same one
+     * (`EDGE_SECRET_KEY`), so the callback may reach any of them. Default a random key of this process
+     */
+    readonly secretKey?: string;
+    /** The provider of a sign-in started with `startWith`, found again at the callback by its tag, such as an org's own */
+    readonly custom?: (tag: string) => Promise<Omit<OidcProvider, 'name'> | undefined>;
 }
 
-/** A sign-in that went to a provider and has not come back */
+/** A sign-in that went to a provider and has not come back, sealed into the cookie of the browser that started it */
 interface Pending {
     readonly provider: string;
-    /** A provider not configured on the server, such as an org's own, with what the caller tagged the sign-in with */
-    readonly custom?: { readonly provider: OidcProvider; readonly tag: string };
+    /** What the caller tagged a sign-in with a provider of its own with (`startWith`), such as the org's id */
+    readonly tag?: string;
     readonly state: string;
-    readonly nonce: string | undefined;
-    readonly verifier: string | undefined;
+    readonly nonce?: string;
+    readonly verifier?: string;
     readonly next: string;
     readonly expires: number;
 }
@@ -88,15 +94,16 @@ const NAME = /^[a-z][a-z0-9-]{0,31}$/;
 const DEFAULT_SCOPES = ['openid', 'profile', 'email'];
 
 /**
- * Signs people in with OpenID Connect providers by the authorization code flow. Each sign-in in flight has a random
- * key, kept in a cookie of the browser that started it, and its state, nonce and PKCE verifier stay on the server
- * under that key. The callback is accepted only from that browser, once, within the time allowed. The ID token is
+ * Signs people in with OpenID Connect providers by the authorization code flow. A sign-in in flight (its provider,
+ * state, nonce, PKCE verifier and where to go after) is sealed with the server's key into a cookie of the browser that
+ * started it, so any server that holds the key finishes it. The callback is accepted only with that cookie, within
+ * the time allowed; the provider's code is good once, and the cookie is cleared after. The ID token is
  * checked by openid-client: its signature against the provider's published keys (`enableNonRepudiationChecks`,
  * which openid-client leaves off by default for tokens from the token endpoint), issuer, audience, expiry and nonce
  */
 export class OidcSignIn {
     private readonly configurations = new Map<string, Promise<client.Configuration>>();
-    private readonly pending = new Map<string, Pending>();
+    private readonly box: SecretBox;
     private readonly byName: ReadonlyMap<string, OidcProvider>;
 
     constructor(
@@ -110,6 +117,7 @@ export class OidcSignIn {
             byName.set(provider.name, provider);
         }
         this.byName = byName;
+        this.box = new SecretBox(options.secretKey ?? randomBytes(32).toString('base64url'));
     }
 
     has(name: string): boolean {
@@ -139,7 +147,7 @@ export class OidcSignIn {
     }
 
     /**
-     * Starts a sign-in: the provider's authorization URL to send the browser to, and the key for its cookie.
+     * Starts a sign-in: the provider's authorization URL to send the browser to, and the sealed sign-in for its cookie.
      * `next` is where to go afterwards, a path of this server
      */
     async start(name: string, next: string): Promise<{ url: string; key: string }> {
@@ -150,7 +158,7 @@ export class OidcSignIn {
 
     /**
      * Starts a sign-in with a provider of the caller's own, such as an org's: it comes back at
-     * `/auth/sso/callback`, and `finish` answers the tag given here
+     * `/auth/sso/callback`, where `custom` finds the provider again by the tag, and `finish` answers the tag
      */
     startWith(provider: Omit<OidcProvider, 'name'>, next: string, tag: string): Promise<{ url: string; key: string }> {
         return this.begin({ ...provider, name: CUSTOM_PROVIDER }, next, tag);
@@ -159,7 +167,6 @@ export class OidcSignIn {
     private async begin(provider: OidcProvider, next: string, tag?: string): Promise<{ url: string; key: string }> {
         const name = provider.name;
         const configuration = await this.configuration(provider);
-        this.sweep();
         const state = client.randomState();
         const nonce = provider.nonce === false ? undefined : client.randomNonce();
         const verifier = provider.pkce === false ? undefined : client.randomPKCECodeVerifier();
@@ -170,23 +177,28 @@ export class OidcSignIn {
             ...(nonce !== undefined && { nonce }),
             ...(verifier !== undefined && { code_challenge: await client.calculatePKCECodeChallenge(verifier), code_challenge_method: 'S256' })
         };
-        const key = randomBytes(32).toString('base64url');
-        const maxPending = this.options.maxPending ?? 10_000;
-        while (this.pending.size >= maxPending) this.pending.delete(this.pending.keys().next().value as string);
-        this.pending.set(key, { provider: name, ...(tag !== undefined && { custom: { provider, tag } }), state, nonce, verifier, next: safeNext(next), expires: Date.now() + (this.options.pendingMs ?? 10 * 60_000) });
-        return { url: client.buildAuthorizationUrl(configuration, parameters).href, key };
+        const pending: Pending = {
+            provider: name,
+            ...(tag !== undefined && { tag }),
+            state,
+            ...(nonce !== undefined && { nonce }),
+            ...(verifier !== undefined && { verifier }),
+            next: safeNext(next),
+            expires: Date.now() + (this.options.pendingMs ?? 10 * 60_000)
+        };
+        return { url: client.buildAuthorizationUrl(configuration, parameters).href, key: this.box.seal(JSON.stringify(pending)) };
     }
 
     /**
-     * Finishes a sign-in at the callback: `key` from the browser's cookie, `search` the query of the callback. The
+     * Finishes a sign-in at the callback: `key` the sealed sign-in from the browser's cookie, `search` the query of the callback. The
      * code is exchanged for tokens, the ID token checked, and the profile read from its claims and the userinfo
      * endpoint
      */
     async finish(name: string, key: string | undefined, search: string): Promise<SignedIn> {
-        const pending = key === undefined ? undefined : this.pending.get(key);
-        if (key !== undefined) this.pending.delete(key);
+        const pending = this.opened(key);
         if (pending === undefined || pending.provider !== name || pending.expires < Date.now()) throw new SignInError('This sign-in has expired or was started in another browser. Please try again.');
-        const provider = pending.custom?.provider ?? (this.byName.get(name) as OidcProvider);
+        const provider = await this.providerOf(pending);
+        if (provider === undefined) throw new SignInError('This sign-in\'s provider is no longer set up. Please try again.');
         const configuration = await this.configuration(provider);
         const callback = new URL(this.redirectUri(name));
         callback.search = search;
@@ -234,13 +246,27 @@ export class OidcSignIn {
                 // The ID token's claims are enough to sign in
             }
         }
-        return { identity: { provider: name, subject: claims.sub }, profile: profileOf({ ...claims, ...info }), next: pending.next, ...(pending.custom !== undefined && { tag: pending.custom.tag }) };
+        return { identity: { provider: name, subject: claims.sub }, profile: profileOf({ ...claims, ...info }), next: pending.next, ...(pending.tag !== undefined && { tag: pending.tag }) };
     }
 
-    /** Drops the sign-ins that took too long */
-    private sweep(): void {
-        const now = Date.now();
-        for (const [key, pending] of this.pending) if (pending.expires < now) this.pending.delete(key);
+    /** The sign-in sealed in a cookie, or `undefined` for none, one sealed with another key, or one changed */
+    private opened(key: string | undefined): Pending | undefined {
+        if (key === undefined || key === '') return undefined;
+        try {
+            const value = JSON.parse(this.box.open(key)) as Partial<Pending>;
+            if (typeof value.provider !== 'string' || typeof value.state !== 'string' || typeof value.next !== 'string' || typeof value.expires !== 'number') return undefined;
+            return value as Pending;
+        } catch {
+            return undefined;
+        }
+    }
+
+    /** The provider of a sign-in: a configured one by name, or the caller's own found again by its tag */
+    private async providerOf(pending: Pending): Promise<OidcProvider | undefined> {
+        if (pending.provider !== CUSTOM_PROVIDER) return this.byName.get(pending.provider);
+        if (pending.tag === undefined || this.options.custom === undefined) return undefined;
+        const found = await this.options.custom(pending.tag);
+        return found === undefined ? undefined : { ...found, name: CUSTOM_PROVIDER };
     }
 }
 
