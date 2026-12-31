@@ -44,14 +44,14 @@ import { seedSettings, Settings, SETTINGS_DATASET, SETTINGS_MODEL, SETTINGS_RECO
 import type { SendSeedPage } from '../settings/SettingsPages.js';
 import { HOME_MODELS, HOME_PAGE, homeData, isTabKey, keepTab, keptTab } from '../home/HomeApp.js';
 import { fill, textsOf } from '../http/text.js';
-import type { Mailer } from '../mail/Mailer.js';
+import type { ServerMail } from '../hardip/mail/serverMail.js';
 import { connectionFacts, paramsOf } from '../connections/facts.js';
 import type { GuardOptions } from '../connections/guard.js';
 import { CallLimits, httpCatalog, type MediaAccess } from '../connections/httpEffect.js';
 import { connectionTools } from '../connections/agentTools.js';
 import { hookRoutes } from '../connections/hooks.js';
 import { LeavePages } from '../connections/leave.js';
-import { MediaLinks, mediaLinkRoute } from '../connections/mediaLinks.js';
+import { MediaLinks, mediaLinkRoute } from '../hardip/media/mediaLinks.js';
 import { FEEDS_APP, Feeds } from '../connections/sync.js';
 import { LibraryTemplates, TEMPLATES_DATASET, type TemplateSource } from '../connections/templates.js';
 import { AppWake } from '../../stateui/infrastructure/sync/AppWake.js';
@@ -60,12 +60,12 @@ import { DIGEST_APP, EdgeNotices } from '../notices/EdgeNotices.js';
 import { MemoryNoticeStore } from '../notices/MemoryNoticeStore.js';
 import { NOTICE_WORKER_PATH, noticeRoutes } from '../notices/noticeRoutes.js';
 import { type VapidKeys, webPushSender } from '../notices/webPush.js';
-import { ASKS_PER_MINUTE, askCatalog } from '../model/askEffect.js';
+import { ASKS_PER_MINUTE, askCatalog } from '../hardip/model/askEffect.js';
 import { HISTORY_READS_PER_MINUTE, historyCatalog } from '../history/historyEffect.js';
 import { guardAuditToggle } from '../history/auditToggle.js';
 import { DataChangePurge } from '../../stateui/infrastructure/sync/dataChanges.js';
-import type { EdgeModel } from '../model/EdgeModel.js';
-import { PRINTS_PER_MINUTE, pdfCatalog } from '../print/pdfEffect.js';
+import type { EdgeModelProvider } from '../hardip/model/askEffect.js';
+import { PRINTS_PER_MINUTE, pdfCatalog } from '../hardip/render/pdfEffect.js';
 import { connectionRoutes } from './connectionRoutes.js';
 import { viewRoutes } from './viewRoutes.js';
 import { showcaseExamples } from './componentPreviews.js';
@@ -344,7 +344,7 @@ export interface EdgeOptions {
      * The model app logic asks through the server-lane effect `$.functions.host.ask` (docs/design/stateui-hard-ip-gaps.md,
      * G6), charged to the owner's agent budget; absent, apps have no ask
      */
-    readonly model?: EdgeModel;
+    readonly model?: EdgeModelProvider;
     /** The market (docs/design/magnetic-market.md) */
     readonly market?: EdgeMarketOptions;
     /**
@@ -352,8 +352,8 @@ export interface EdgeOptions {
      * 16 characters. Without it, orgs cannot set up their own sign-in
      */
     readonly secretKey?: string;
-    /** Sends invites by email (`sesMailer`); without one, an invite's link is only shown to the person who made it */
-    readonly mailer?: Mailer;
+    /** Sends the server's emails (`ServerMail` over `sesDelivery`); without one, an invite's link is only shown to the person who made it */
+    readonly mailer?: ServerMail;
     /**
      * The VAPID key pair and subject the server signs Web Push with (docs/design/stateui-hard-ip-gaps.md, G5); absent,
      * notices reach people in Your apps and by email only
@@ -664,7 +664,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         if (mediaLinks === undefined) throw new Error('This server has no key to seal a media link with.');
         return `${publicOrigin ?? origin}${mediaLinks.make(workspaceId, place, minutes)}`;
     };
-    const handleMediaLinks = mediaLinks === undefined ? undefined : mediaLinkRoute(mediaLinks, (workspaceId, place) => workspaceMedia(workspaceId).file(place));
+    const handleMediaLinks = mediaLinks === undefined ? undefined : mediaLinkRoute(mediaLinks, workspaceMedia);
     // The product's settings: the system seed's until the seed owners are installed below, then the dataset's
     const settings = new Settings(seedSettings(options.systemSeed), Date.now, (error) => options.report.info('Reading the settings failed', { error: error instanceof Error ? error.message : String(error) }));
     const budgetOptions = options.agent?.budgets ?? DEFAULT_BUDGETS;

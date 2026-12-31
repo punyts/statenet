@@ -185,11 +185,12 @@ Postgres code.
   the agent's browsers (`AgentBrowsers`). `@punyts/statenet-pg/edge` implements the stores; `@punyts/magnetic`
   composes the whole over Postgres and runs it (`magnetic serve`).
 - the host's effects for app logic, each a server-lane `$.functions.host.*` catalog bound to the running app:
-  `http` (a connection's call), `ask` (`askCatalog`, `src/edge/model/`: a prompt part and an input sent to the
-  model behind the port `EdgeModel`, `EdgeOptions.model`, the answer checked against the prompt's answer model and
-  charged to the agent budget; prompts and answers are never logged; `MockEdgeModel` for tests) and `pdf`
-  (`pdfCatalog`, `src/edge/print/`: a `document` or `slideDeck` node printed through the port `EdgePrinter`,
-  `AgentBrowsers.printer`, and kept as a media record with `MediaEdge.keep`; `MockEdgePrinter` for tests). An app
+  `http` (a connection's call), `ask` (`askCatalog`, `src/edge/hardip/model/`: a prompt part and an input sent to the
+  model primitive's provider `EdgeModelProvider`, `EdgeOptions.model`, the answer checked against the prompt's answer
+  model with `readAnswer` and charged to the agent budget; prompts and answers are never logged; stateui-app's
+  `MockModelProvider` for tests) and `pdf` (`pdfCatalog`, `src/edge/hardip/render/`: a `document` or `slideDeck` node
+  printed through the render primitive's `EdgePrinter`, `AgentBrowsers.printer`, and kept as a media record through
+  the media primitive's `ObjectStore.keep`; stateui-app's `MockPrinter` for tests). An app
   runs one as an effect: `logic.effects.summary: { request: "$.data.ask", run: "$.functions.host.ask", status:
   "$.data.askStatus", value: "$.data.summary" }` with `{ prompt: "summarize", input }` at the request path;
 - a person's settings (`src/edge/person/`, docs/design/person-settings.md): `mode`, `motion` and `language` at
@@ -204,8 +205,9 @@ Postgres code.
 - `SecretBox` (AES-256-GCM under the server's key) and the cookies `statenet_session` and `statenet_signin`
   (`readCookie`, `sessionCookie`);
 - the SCIM 2.0 protocol: filters, PATCH operations, and the user and group resources;
-- `Mailer` (SES, or `memoryMailer` in tests; the messages name the service they come from, `sesMailer({ from,
-  region, service })`), `Stripe` (checkout and signed webhooks), and `guardedCall`, which refuses outside calls to
+- `ServerMail` (`src/edge/hardip/mail/`: invites, sign-in links, feedback and notices, named for the service they come
+  from, sent through the mail primitive's `MailDelivery`: `sesDelivery({ region })`, or stateui-app's
+  `memoryDelivery()` in tests), media links (`src/edge/hardip/media/`: `MediaLinks`, `mediaLinkRoute`), `Stripe` (checkout and signed webhooks), and `guardedCall`, which refuses outside calls to
   private addresses (`User-Agent: statenet`);
 - local TLS for development (`localTls`) and the route reports (`routeOf`, the categories `statenet.edge.http`,
   `.signin`, `.agent`, `.pages`, `.statenet`, `.billing`, `.scim`).

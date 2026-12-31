@@ -2,7 +2,7 @@ import { report } from '@punyts/core';
 import type { Profile } from '../accounts/identity.js';
 import type { OidcProvider } from '../auth/OidcSignIn.js';
 import type { IdpMetadata } from '../auth/samlMetadata.js';
-import type { Mailer } from '../mail/Mailer.js';
+import type { ServerMail } from '../hardip/mail/serverMail.js';
 import type { FilterTerm } from '../scim/filter.js';
 import type { ScimGroupInput, ScimGroupRow, ScimUserInput, ScimUserRow } from '../scim/schemas.js';
 
@@ -476,7 +476,7 @@ export async function ensureServerOrgs(context: ServerOrgsContext, wanted: reado
  * servers share the database
  */
 export async function inviteServerAdmins(
-    context: ServerOrgsContext & { readonly mailer?: Mailer; readonly origin: string; /** Who the invites come from: the server's name */ readonly inviterName: string },
+    context: ServerOrgsContext & { readonly mailer?: ServerMail; readonly origin: string; /** Who the invites come from: the server's name */ readonly inviterName: string },
     orgs: readonly Org[],
     admins: readonly string[]
 ): Promise<void> {

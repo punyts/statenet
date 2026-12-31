@@ -12,7 +12,7 @@ import type { UiToolDefinition } from '../../stateui/infrastructure/mcp/toolKit.
 import type { UiPartRepository } from '../../stateui/index.js';
 import type { SecretBox } from '../auth/secrets.js';
 import type { GuardOptions } from '../connections/guard.js';
-import type { EdgePrinter } from '../print/EdgePrinter.js';
+import type { EdgePrinter } from '../hardip/render/pdfEffect.js';
 import type { BudgetLimits } from '../stores/agent.js';
 import type { EdgeStores } from '../stores/index.js';
 import type { TxtResolver } from '../stores/orgs.js';

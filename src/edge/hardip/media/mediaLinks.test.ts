@@ -1,11 +1,12 @@
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import type { ServerResponse } from 'node:http';
-import { SecretBox } from '../auth/secrets.js';
-import { Connections } from '../records/stores/access/Connections.js';
-import { accessFixture } from '../records/stores/access/testing.js';
-import type { Connection } from '../stores/connections.js';
-import { callEndpoint, type MediaAccess } from './httpEffect.js';
+import { SecretBox } from '../../auth/secrets.js';
+import { Connections } from '../../records/stores/access/Connections.js';
+import { accessFixture } from '../../records/stores/access/testing.js';
+import type { Connection } from '../../stores/connections.js';
+import type { MediaAccess } from '@punyts/stateui-app/core';
+import { callEndpoint } from '../../connections/httpEffect.js';
 import { MediaLinks, mediaLinkRoute } from './mediaLinks.js';
 
 const box = new SecretBox('a secret key for the tests');
@@ -34,7 +35,7 @@ describe('MediaLinks', () => {
         // Arrange
         let now = new Date('2026-12-29T10:00:00Z');
         const made = new MediaLinks(box, () => now).make('w1', place, 10);
-        const route = mediaLinkRoute(new MediaLinks(new SecretBox('a secret key for the tests'), () => now), async (workspaceId, at) => (workspaceId === 'w1' && at.key === 'r1' ? { bytes: new Uint8Array([1, 2, 3]), type: 'audio/mpeg' } : undefined));
+        const route = mediaLinkRoute(new MediaLinks(new SecretBox('a secret key for the tests'), () => now), (workspaceId) => ({ file: async (at) => (workspaceId === 'w1' && at.key === 'r1' ? { bytes: new Uint8Array([1, 2, 3]), type: 'audio/mpeg' } : undefined) }));
         const served = answer();
         const forged = answer();
         const expired = answer();

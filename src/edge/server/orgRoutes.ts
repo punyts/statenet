@@ -2,7 +2,7 @@ import type { BudgetStore, OrgDomainStore, OrgPolicyStore, OrgSamlStore, OrgScim
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { isOrgRole, OrgError, type OrgRole, type PolicyChange } from '../stores/orgs.js';
 import type { PageLook } from '../http/pages.js';
-import { type Mailer } from '../mail/Mailer.js';
+import type { ServerMail } from '../hardip/mail/serverMail.js';
 import type { StateUiServices } from '../../stateui/index.js';
 import type { UiToolDefinition } from '../../stateui/index.js';
 import type { EdgeStores } from '../stores/index.js';
@@ -44,7 +44,7 @@ export async function mailInvite(
 
 export interface OrgRouteContext {
     /** Sends invites by email; without one, the invite's link is only shown to the person who made it */
-    readonly mailer?: Mailer;
+    readonly mailer?: ServerMail;
     /** Where a failed email is reported */
     readonly report?: (message: string, fields?: Record<string, unknown>) => void;
     readonly stores: EdgeStores;

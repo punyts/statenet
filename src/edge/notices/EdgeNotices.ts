@@ -3,7 +3,7 @@ import { nextCronText } from '@punyts/stateui-app/core';
 import type { LogicBadge, LogicNotice } from '@punyts/stateui-app/core';
 import type { AppNotices, NoticeInstance } from '../../stateui/application/ports/AppNotices.js';
 import type { ClaimedJob, JobInstance, JobStore } from '@punyts/stateui-app/core';
-import type { Mailer, NoticeMailItem } from '../mail/Mailer.js';
+import type { NoticeMailItem, ServerMail } from '../hardip/mail/serverMail.js';
 import type { Language } from '../person/settings.js';
 import type { PartyStore } from '../stores/parties.js';
 import { type AppBadge, MAX_NOTICES_PER_PERSON, type NoticePreferences, type NoticeStore, type PushSubscriptionRecord, type StoredNotice } from './NoticeStore.js';
@@ -34,7 +34,7 @@ export interface EdgeNoticesOptions {
     readonly appName: (workspaceId: string, appId: string) => Promise<string | undefined>;
     /** The origin links in mail point at */
     readonly origin: string;
-    readonly mailer?: Mailer;
+    readonly mailer?: ServerMail;
     readonly push?: PushSender;
     /** Where daily digests are kept as jobs; without it no digest goes and email comes per notice */
     readonly jobs?: JobStore;
@@ -132,7 +132,7 @@ export class EdgeNotices implements AppNotices {
 
     private async deliver(notice: StoredNotice, app: string): Promise<void> {
         const preferences = await this.options.store.preferences(notice.userId);
-        if (preferences.emailNotices && !(preferences.dailyDigest && this.options.jobs !== undefined) && this.options.mailer?.notice !== undefined) {
+        if (preferences.emailNotices && !(preferences.dailyDigest && this.options.jobs !== undefined) && this.options.mailer !== undefined) {
             const person = await this.options.person(notice.userId);
             if (person?.email !== undefined && person.email !== '') {
                 await this.options.mailer.notice({ to: person.email, digest: false, language: person.language, notices: [this.mailItem(notice, app)] });

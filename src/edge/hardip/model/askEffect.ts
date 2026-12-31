@@ -1,13 +1,18 @@
-import { answerSchema, checkRecord, localPartName, readPrompt, resolveModel } from '@punyts/stateui-app/core';
-import type { FunctionCode, JsonValue as LibraryJsonValue, LogicEffectFunction, ModelPart, ReferencePart } from '@punyts/stateui-app/core';
-import type { InstanceCatalog, LogicInstance } from '../../stateui/index.js';
-import type { UiPartRepository } from '../../stateui/application/ports/UiPartRepository.js';
-import type { CallLimits, CallReport } from '../connections/httpEffect.js';
-import { CallRefused } from '../connections/guard.js';
-import { costOf } from '../stores/agent.js';
-import type { ChargeDetail } from '../stores/agent.js';
-import { ModelFailed } from './EdgeModel.js';
-import type { EdgeModel } from './EdgeModel.js';
+import { ModelFailed, answerSchema, localPartName, readAnswer, readPrompt, resolveModel } from '@punyts/stateui-app/core';
+import type { FunctionCode, JsonValue as LibraryJsonValue, LogicEffectFunction, ModelPart, ModelProvider, ReferencePart } from '@punyts/stateui-app/core';
+import type { InstanceCatalog, LogicInstance } from '../../../stateui/index.js';
+import type { UiPartRepository } from '../../../stateui/application/ports/UiPartRepository.js';
+import type { CallLimits } from '@punyts/stateui-app/core';
+import type { CallReport } from '../../connections/httpEffect.js';
+import { CallRefused } from '@punyts/stateui-app/core';
+import { costOf } from '../../stores/agent.js';
+import type { ChargeDetail, TokenUsage } from '../../stores/agent.js';
+
+/**
+ * The model primitive's provider on the edge: its answers report the Claude API's token usage, for pricing. The
+ * provider's adapter lives with the provider (magnetic-agent's `ClaudeAskModel`), so statenet names no model provider
+ */
+export type EdgeModelProvider = ModelProvider<TokenUsage>;
 
 /** Its name in the host's catalog */
 const ASK_NAME = 'ask';
@@ -39,7 +44,7 @@ export interface AskBudget {
 
 /** Options of the ask effect of one running app */
 export interface AskEffectOptions {
-    readonly model: EdgeModel;
+    readonly model: EdgeModelProvider;
     /** The workspace's parts, where its prompts, models and reference sets are */
     readonly parts: () => Pick<UiPartRepository, 'findByName' | 'list'>;
     readonly workspaceId: string;
@@ -151,20 +156,13 @@ export function askEffect(options: AskEffectOptions): LogicEffectFunction {
                 throw error instanceof CallRefused ? error : new CallRefused('The model did not answer.');
             }
             await charge(reply.model, reply.usage);
-            let value: LibraryJsonValue;
-            try {
-                value = JSON.parse(reply.text) as LibraryJsonValue;
-            } catch {
-                outcome = 'not-json';
-                throw new CallRefused('The model\'s answer is not JSON.');
-            }
-            const errors = checkRecord(model, value, '', { references });
-            if (errors.length > 0) {
-                outcome = 'not-fitting';
-                throw new CallRefused(`The model's answer does not fit the model "${answerName}". ${errors.map((error) => error.message).join(' ')}`);
+            const read = readAnswer(reply.text, model, references);
+            if ('outcome' in read) {
+                outcome = read.outcome;
+                throw new CallRefused(read.outcome === 'not-json' ? 'The model\'s answer is not JSON.' : `The model's answer does not fit the model "${answerName}". ${read.errors.map((error) => error.message).join(' ')}`);
             }
             outcome = 'answered';
-            return { value: value as never };
+            return { value: read.value as never };
         } finally {
             options.report('Model ask', { workspace: workspaceId, app: instance.appId, prompt: found.name, model: served ?? prompt.model ?? 'fast', outcome, ms: Date.now() - started, dollars });
         }

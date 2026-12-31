@@ -1,4 +1,4 @@
-import type { Language } from '../person/settings.js';
+import type { Language } from '../../person/settings.js';
 
 /**
  * The words of the emails people get, in each language Magnetic speaks. English is the source; every other language must

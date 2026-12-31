@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { LogicEffectFunction } from '@punyts/stateui-app/core';
-import { CallLimits } from '../connections/httpEffect.js';
+import { MockModelProvider, ModelFailed } from '@punyts/stateui-app/core';
+import type { LogicEffectFunction, ModelPrompt } from '@punyts/stateui-app/core';
+import { CallLimits } from '@punyts/stateui-app/core';
 import { askCatalog, askEffect, ASK_EFFECT } from './askEffect.js';
 import type { AskBudget, AskEffectOptions } from './askEffect.js';
-import { MockEdgeModel, ModelFailed } from './EdgeModel.js';
-import type { ModelQuestion } from './EdgeModel.js';
 
 const BODIES: Record<string, Record<string, unknown>> = {
     'prompts/sort': { instructions: 'Give the parcel its size.', answer: 'parcel', model: 'balanced' },
@@ -25,13 +24,13 @@ const parts = {
 
 interface Harness {
     readonly effect: LogicEffectFunction;
-    readonly model: MockEdgeModel;
+    readonly model: MockModelProvider;
     readonly charges: { payer: string; dollars: number }[];
     readonly reports: Record<string, unknown>[];
 }
 
-function harness(answer: (question: ModelQuestion) => unknown, overrides: Partial<AskEffectOptions> & { refusal?: string; person?: string } = {}): Harness {
-    const model = new MockEdgeModel(answer as never, 'claude-sonnet-5-5');
+function harness(answer: (question: ModelPrompt) => unknown, overrides: Partial<AskEffectOptions> & { refusal?: string; person?: string } = {}): Harness {
+    const model = new MockModelProvider(answer as never, 'claude-sonnet-5-5');
     const charges: { payer: string; dollars: number }[] = [];
     const reports: Record<string, unknown>[] = [];
     const budget: AskBudget = {
@@ -64,7 +63,7 @@ describe('askEffect', () => {
 
         // Assert
         expect(answer).toEqual({ value: { title: 'Lamp', size: 'small' } });
-        expect(model.questions).toEqual([
+        expect(model.prompts).toEqual([
             {
                 instructions: 'Give the parcel its size.',
                 input: { text: 'a small lamp' },
@@ -118,7 +117,7 @@ describe('askEffect', () => {
             expect.stringContaining('cannot be an answer'),
             'The budget is spent.'
         ]);
-        expect([model.questions.length, spent.model.questions.length]).toEqual([0, 0]);
+        expect([model.prompts.length, spent.model.prompts.length]).toEqual([0, 0]);
     });
 
     it('should refuse an app over its questions for the minute', async () => {

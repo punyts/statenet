@@ -1,5 +1,5 @@
-import { MemoryJobStore } from '@punyts/stateui-app/core';
-import { memoryMailer } from '../mail/Mailer.js';
+import { MemoryJobStore, memoryDelivery } from '@punyts/stateui-app/core';
+import { ServerMail } from '../hardip/mail/serverMail.js';
 import { DIGEST_JOB, EdgeNotices, digestInstance, noticeHref } from './EdgeNotices.js';
 import type { EdgeNoticesOptions } from './EdgeNotices.js';
 import { MemoryNoticeStore } from './MemoryNoticeStore.js';
@@ -11,7 +11,8 @@ const parties: Record<string, string> = { pAnn: 'ann', pBob: 'bob', pGone: 'gone
 
 function setUp(overrides: Partial<EdgeNoticesOptions> = {}) {
     const store = new MemoryNoticeStore();
-    const mailer = memoryMailer();
+    const delivery = memoryDelivery();
+    const mailer = new ServerMail({ delivery, from: 'noreply@magnetic.test', service: 'Magnetic' });
     const jobs = new MemoryJobStore();
     const opened: Array<{ readonly person: string; readonly values: Readonly<Record<string, unknown>> }> = [];
     const notices = new EdgeNotices({
@@ -29,13 +30,13 @@ function setUp(overrides: Partial<EdgeNoticesOptions> = {}) {
         report: { info: () => undefined },
         ...overrides
     });
-    return { store, mailer, jobs, opened, notices };
+    return { store, sent: delivery.sent, jobs, opened, notices };
 }
 
 describe('EdgeNotices', () => {
     it('should keep a notice for each member a party names and mail it, dropping parties that are not members', async () => {
         // Arrange
-        const { notices, mailer } = setUp();
+        const { notices, sent } = setUp();
 
         // Act
         const result = await notices.send(instance, { to: ['pAnn', 'pBob', 'pGone', 'pNobody'], title: 'New message', body: 'From Bob' });
@@ -44,14 +45,14 @@ describe('EdgeNotices', () => {
         expect(result).toEqual({ sent: 2, dropped: 2 });
         expect(await notices.unread('bob')).toBe(1);
         expect(await notices.unread('gone')).toBe(0);
-        expect(mailer.noticeSent.map((mail) => mail.to).sort()).toEqual(['ann@example.test', 'bob@example.test']);
-        expect(mailer.noticeSent[0]?.notices[0]).toMatchObject({ app: 'Chat', title: 'New message', body: 'From Bob' });
-        expect(mailer.noticeSent[0]?.notices[0]?.link).toMatch(/^https:\/\/magnetic\.test\/notices\//);
+        expect(sent.map((mail) => mail.to[0]).sort()).toEqual(['ann@example.test', 'bob@example.test']);
+        expect(sent[0]).toMatchObject({ subject: 'Chat: New message', text: expect.stringContaining('From Bob') });
+        expect(sent[0]?.text).toMatch(/https:\/\/magnetic\.test\/notices\//);
     });
 
     it('should mail nothing per notice to a person who wants a daily digest, then mail the unread ones in one digest', async () => {
         // Arrange
-        const { notices, mailer, jobs } = setUp();
+        const { notices, sent, jobs } = setUp();
         await notices.setPreferences('bob', { emailNotices: true, pushNotices: false, dailyDigest: true });
         await notices.send(instance, { to: ['pBob'], title: 'One' });
         await notices.send(instance, { to: ['pBob'], title: 'Two' });
@@ -64,9 +65,9 @@ describe('EdgeNotices', () => {
         expect((await jobs.list(digestInstance('bob'))).map((job) => job.id)).toEqual([DIGEST_JOB]);
         expect(first).toBe('fired');
         expect(second).toBe('skipped');
-        expect(mailer.noticeSent).toHaveLength(1);
-        expect(mailer.noticeSent[0]).toMatchObject({ to: 'bob@example.test', digest: true });
-        expect(mailer.noticeSent[0]?.notices.map((item) => item.title).sort()).toEqual(['One', 'Two']);
+        expect(sent).toHaveLength(1);
+        expect(sent[0]?.to).toEqual(['bob@example.test']);
+        expect(sent[0]?.text).toMatch(/Chat: One[\s\S]*Chat: Two|Chat: Two[\s\S]*Chat: One/);
     });
 
     it('should drop the digest job when the person turns the digest off', async () => {
@@ -88,7 +89,7 @@ describe('EdgeNotices', () => {
             pushed.push(subscription.endpoint);
             return subscription.endpoint.endsWith('/gone') ? ('gone' as const) : ('sent' as const);
         };
-        const { notices, store, mailer } = setUp({ push });
+        const { notices, store, sent } = setUp({ push });
         await notices.setPreferences('bob', { emailNotices: false, pushNotices: true, dailyDigest: false });
         await notices.subscribe('bob', { endpoint: 'https://push.example.test/live', p256dh: 'key-p256dh', auth: 'key-auth' });
         await notices.subscribe('bob', { endpoint: 'https://push.example.test/gone', p256dh: 'key-p256dh', auth: 'key-auth' });
@@ -99,7 +100,7 @@ describe('EdgeNotices', () => {
         // Assert
         expect(pushed.sort()).toEqual(['https://push.example.test/gone', 'https://push.example.test/live']);
         expect((await store.subscriptions('bob')).map((subscription) => subscription.endpoint)).toEqual(['https://push.example.test/live']);
-        expect(mailer.noticeSent).toEqual([]);
+        expect(sent).toEqual([]);
     });
 
     it('should set an app badge for the person the logic runs for, or the member a party names', async () => {
@@ -138,7 +139,7 @@ describe('EdgeNotices', () => {
     it('should hide notices and badges of a workspace the person left, refuse to open them and never mail them', async () => {
         // Arrange
         const left = new Set<string>();
-        const { notices, mailer, store } = setUp({ isMember: async (workspaceId, userId) => userId !== 'gone' && !left.has(`${workspaceId}/${userId}`) });
+        const { notices, sent, store } = setUp({ isMember: async (workspaceId, userId) => userId !== 'gone' && !left.has(`${workspaceId}/${userId}`) });
         await notices.setPreferences('bob', { emailNotices: true, pushNotices: false, dailyDigest: true });
         await notices.send(instance, { to: ['pBob'], title: 'Old org' });
         await notices.send({ ...instance, workspaceId: 'org-2' }, { to: ['pBob'], title: 'Still here' });
@@ -159,7 +160,9 @@ describe('EdgeNotices', () => {
         expect(unread).toBe(1);
         expect(badges).toEqual([]);
         expect(opened).toBeUndefined();
-        expect(mailer.noticeSent.flatMap((mail) => mail.notices.map((item) => item.title))).toEqual(['Still here']);
+        expect(sent).toHaveLength(1);
+        expect(sent[0]?.text).toContain('Still here');
+        expect(sent[0]?.text).not.toContain('Old org');
     });
 
     it('should drop notices over the per-minute limit of an app', async () => {

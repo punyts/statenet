@@ -1,4 +1,4 @@
-import { noticeMessage } from './Mailer.js';
+import { noticeMessage } from './serverMail.js';
 
 describe('noticeMessage', () => {
     it('should name the app and title of one notice and escape what apps wrote in the HTML', () => {

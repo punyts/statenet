@@ -1,6 +1,7 @@
-import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2';
-import type { Language } from '../person/settings.js';
-import type { OrgRole } from '../stores/orgs.js';
+import { mailMessageProblem } from '@punyts/stateui-app/core';
+import type { MailDelivery, MailMessage } from '@punyts/stateui-app/core';
+import type { Language } from '../../person/settings.js';
+import type { OrgRole } from '../../stores/orgs.js';
 import { mailTextsOf } from './mailTexts.js';
 
 /** An invite to an org, as an email says it */
@@ -58,18 +59,6 @@ export interface NoticeMail {
     readonly digest: boolean;
     /** The language the email is written in: the person's */
     readonly language: Language;
-}
-
-/** Sends the server's emails: invites, sign-in links, feedback to the operator, and notices */
-export interface Mailer {
-    /** Sends an invite; throws when the mail service refused it */
-    invite(mail: InviteMail): Promise<void>;
-    /** Sends a sign-in link; throws when the mail service refused it */
-    signInLink(mail: SignInMail): Promise<void>;
-    /** Sends feedback to the operator; throws when the mail service refused it */
-    feedback?(mail: FeedbackMail): Promise<void>;
-    /** Sends notices to a member; throws when the mail service refused it. Without it, notices are not mailed */
-    notice?(mail: NoticeMail): Promise<void>;
 }
 
 const KIND_WORDS = { bug: 'Bug', comment: 'Comment', feature: 'Feature request' } as const;
@@ -143,95 +132,47 @@ export function noticeMessage(mail: NoticeMail, service: string): { readonly sub
     return { subject, text, html };
 }
 
-/**
- * Sends through Amazon SES (v2), from a verified identity, with the credentials of the machine (the instance role on
- * the host). The account must be out of the SES sandbox to send to anyone; in it, only to verified addresses. `service` is
- * the name the emails give the service, such as "Sign in to <service>"
- */
-export function sesMailer(options: { readonly from: string; readonly region: string; readonly service: string }): Mailer {
-    const client = new SESv2Client({ region: options.region });
-    return {
-        async invite(mail) {
-            const message = inviteMessage(mail, options.service);
-            await client.send(
-                new SendEmailCommand({
-                    FromEmailAddress: options.from,
-                    Destination: { ToAddresses: [mail.to] },
-                    Content: {
-                        Simple: {
-                            Subject: { Data: message.subject, Charset: 'UTF-8' },
-                            Body: { Text: { Data: message.text, Charset: 'UTF-8' }, Html: { Data: message.html, Charset: 'UTF-8' } }
-                        }
-                    }
-                })
-            );
-        },
-        async signInLink(mail) {
-            const message = signInMessage(mail, options.service);
-            await client.send(
-                new SendEmailCommand({
-                    FromEmailAddress: options.from,
-                    Destination: { ToAddresses: [mail.to] },
-                    Content: {
-                        Simple: {
-                            Subject: { Data: message.subject, Charset: 'UTF-8' },
-                            Body: { Text: { Data: message.text, Charset: 'UTF-8' }, Html: { Data: message.html, Charset: 'UTF-8' } }
-                        }
-                    }
-                })
-            );
-        },
-        async notice(mail) {
-            const message = noticeMessage(mail, options.service);
-            await client.send(
-                new SendEmailCommand({
-                    FromEmailAddress: options.from,
-                    Destination: { ToAddresses: [mail.to] },
-                    Content: {
-                        Simple: {
-                            Subject: { Data: message.subject, Charset: 'UTF-8' },
-                            Body: { Text: { Data: message.text, Charset: 'UTF-8' }, Html: { Data: message.html, Charset: 'UTF-8' } }
-                        }
-                    }
-                })
-            );
-        },
-        async feedback(mail) {
-            const message = feedbackMessage(mail, options.service);
-            await client.send(
-                new SendEmailCommand({
-                    FromEmailAddress: options.from,
-                    Destination: { ToAddresses: [mail.to] },
-                    ...(mail.fromEmail !== undefined && { ReplyToAddresses: [mail.fromEmail] }),
-                    Content: { Simple: { Subject: { Data: message.subject, Charset: 'UTF-8' }, Body: { Text: { Data: message.text, Charset: 'UTF-8' } } } }
-                })
-            );
-        }
-    };
+/** How the server's emails are sent: the delivery service, the address they come from, and the name they give the service */
+export interface ServerMailOptions {
+    readonly delivery: MailDelivery;
+    /** A verified sender of the delivery service */
+    readonly from: string;
+    /** The name the emails give the service, such as "Sign in to <service>" */
+    readonly service: string;
 }
 
-/** A mailer that keeps what it was given, for tests */
-export function memoryMailer(): Mailer & { readonly sent: InviteMail[]; readonly signInSent: SignInMail[]; readonly feedbackSent: FeedbackMail[]; readonly noticeSent: NoticeMail[] } {
-    const noticeSent: NoticeMail[] = [];
-    const sent: InviteMail[] = [];
-    const signInSent: SignInMail[] = [];
-    const feedbackSent: FeedbackMail[] = [];
-    return {
-        sent,
-        signInSent,
-        feedbackSent,
-        noticeSent,
-        async notice(mail) {
-            noticeSent.push(mail);
-        },
-        async invite(mail) {
-            sent.push(mail);
-        },
-        async signInLink(mail) {
-            signInSent.push(mail);
-        },
-        async feedback(mail) {
-            feedbackSent.push(mail);
-        }
-    };
+/**
+ * The server's emails (invites, sign-in links, feedback to the operator, notices), each written in its language and
+ * sent through the mail primitive (`MailDelivery`). Each send throws when the message is refused
+ * (`mailMessageProblem`) or the delivery service refused it
+ */
+export class ServerMail {
+    constructor(private readonly options: ServerMailOptions) {}
+
+    /** Sends an invite */
+    invite(mail: InviteMail): Promise<void> {
+        return this.send({ to: [mail.to], ...inviteMessage(mail, this.options.service) });
+    }
+
+    /** Sends a sign-in link */
+    signInLink(mail: SignInMail): Promise<void> {
+        return this.send({ to: [mail.to], ...signInMessage(mail, this.options.service) });
+    }
+
+    /** Sends feedback to the operator, with the sender as the address to reply to when they have one */
+    feedback(mail: FeedbackMail): Promise<void> {
+        return this.send({ to: [mail.to], ...(mail.fromEmail !== undefined && { replyTo: [mail.fromEmail] }), ...feedbackMessage(mail, this.options.service) });
+    }
+
+    /** Sends notices to a member */
+    notice(mail: NoticeMail): Promise<void> {
+        return this.send({ to: [mail.to], ...noticeMessage(mail, this.options.service) });
+    }
+
+    private async send(message: Omit<MailMessage, 'from'>): Promise<void> {
+        const whole: MailMessage = { from: this.options.from, ...message };
+        const problem = mailMessageProblem(whole);
+        if (problem !== undefined) throw new Error(`The mail was not sent: ${problem.reason}.`);
+        await this.options.delivery.send(whole);
+    }
 }
