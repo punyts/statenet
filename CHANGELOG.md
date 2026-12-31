@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **The scene3d-play guide names jump, duck, a floor and the browser lane.** The topic gives `body.jump`, `body.duck`, `bounds.floor`, a solid that passes, the stance clips, and says a rule on a contact that moves bodies or ends the game runs on the client. Test: `src/stateui/infrastructure/mcp` (the guide's tests).
 - **The scene3d-play topic names `body.faces` and a model's `moveAnimation`.** Covered by the guide's existing topic tests in `src/stateui/infrastructure/mcp/`.
 
 - **Stripe reaches a stand-in on a loopback address.** Fix: on the http primitive, Stripe calls refused an `api` of http on 127.0.0.1, so the stand-in Stripe of the e2e suite was never called and no checkout started. An http `api` on a loopback address now gets the transport's http and private reach; any other http address is refused. Covered by `src/edge/billing/Stripe.test.ts`.
