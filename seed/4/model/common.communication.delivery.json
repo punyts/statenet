@@ -1,0 +1,38 @@
+{
+  "@part": {
+    "id": "919321c1-6763-58ce-90ab-a8622129ae8e",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "One send of a message to one address, and where it is",
+  "purposes": [
+    "delivery reports of messages",
+    "was the message delivered"
+  ],
+  "fields": {
+    "message": {
+      "type": "reference",
+      "required": true,
+      "label": "Message",
+      "model": "common.communication.message"
+    },
+    "address": {
+      "type": "string",
+      "label": "Address"
+    },
+    "state": {
+      "type": "code",
+      "default": "queued",
+      "label": "State",
+      "reference": "common.communication.deliveryState"
+    },
+    "providerId": {
+      "type": "string",
+      "label": "Provider id"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dfb41840a33bfdb5507a8c95b726ab4d4f3c41af81e6b3b915bfc8907bb6e46e"
+  }
+}

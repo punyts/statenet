@@ -5,7 +5,7 @@
     "createdAt": "2026-11-06T00:00:00.000Z"
   },
   "title": "Communication",
-  "summary": "Communication: thread, message, mailChange, textIn",
+  "summary": "Communication: conversation, member, thread, message, delivery, readPosition, mailChange, textIn",
   "sources": [
     "Silverston communication event (ideas)",
     "RFC 5322 header names (facts)"
@@ -31,20 +31,31 @@
     "references": [
       "common.communication.channel",
       "common.communication.direction",
-      "common.communication.messageState"
+      "common.communication.messageState",
+      "common.communication.conversationKind",
+      "common.communication.memberRole",
+      "common.communication.threadKind",
+      "common.communication.contentKind",
+      "common.communication.deliveryState"
     ],
     "models": [
+      "common.communication.conversation",
+      "common.communication.member",
       "common.communication.thread",
       "common.communication.message",
+      "common.communication.delivery",
+      "common.communication.readPosition",
       "common.communication.mailChange",
       "common.communication.textIn"
     ],
     "data": [
+      "common.communication.sampleConversations",
       "common.communication.sampleThreads",
       "common.communication.sampleMessages"
     ],
     "logic": [
-      "common.communication.logic"
+      "common.communication.logic",
+      "common.communication.stream"
     ],
     "patterns": [
       "common.communication.threadView",
@@ -58,7 +69,7 @@
     "licence": "free"
   },
   "@version": {
-    "version": "2.1.0",
-    "hash": "sha256:278c43d8559c51c699a5bbddbe871db6188e4a06aeffd5513298884b9ae6c316"
+    "version": "2.2.0",
+    "hash": "sha256:4a729e2c052edefaa2b667d6bc82f57a23fdf7edd1889fc78d8ba53926d34bf9"
   }
 }

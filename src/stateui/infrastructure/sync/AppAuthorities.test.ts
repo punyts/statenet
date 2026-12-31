@@ -85,7 +85,7 @@ describe('AppAuthorities', () => {
         const authorities = new AppAuthorities(() => undefined, undefined, {
             library,
             report: { info: () => undefined },
-            me: async () => ({ owner: '7', party: 'p-ana', workspace: '7', role: 'member' })
+            me: async () => ({ owner: '7', party: 'p-ana', name: 'Ana', workspace: '7', role: 'member' })
         });
 
         const storage = createMemoryNamespaceStorage();

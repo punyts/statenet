@@ -1,0 +1,38 @@
+{
+  "@part": {
+    "id": "5cec07c5-6eac-51e8-8e57-1f254ee95e95",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "How far a person has read a thread, kept in their own scope",
+  "purposes": [
+    "unread messages of a person",
+    "read up to here"
+  ],
+  "fields": {
+    "conversation": {
+      "type": "reference",
+      "label": "Conversation",
+      "model": "common.communication.conversation"
+    },
+    "thread": {
+      "type": "reference",
+      "required": true,
+      "label": "Thread",
+      "model": "common.communication.thread"
+    },
+    "seen": {
+      "type": "integer",
+      "default": 0,
+      "label": "Messages seen"
+    },
+    "lastRead": {
+      "type": "dateTime",
+      "label": "Last read"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4922142ea8e530ea1b69f79efdeea2dbf8430ad8887e0d0a1198add2583ab76d"
+  }
+}

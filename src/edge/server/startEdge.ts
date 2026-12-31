@@ -1847,7 +1847,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     async function runtimeMe(userId: string, workspaceOwner: string): Promise<RuntimeMe> {
         const workspaceId = await owners.idOfName(workspaceOwner);
         const role = userId.toLowerCase() === workspaceId.toLowerCase() ? 'owner' : ((await stores.directory.orgOfWorkspace(workspaceId, userId))?.role ?? 'guest');
-        return { owner: await owners.nameOf(userId), party: (await stores.parties.partyOf(workspaceId, userId)) ?? null, workspace: workspaceOwner, role };
+        const owner = await owners.nameOf(userId);
+        const name = (await stores.directory.peopleByNumber([owner]))[0]?.name ?? null;
+        return { owner, party: (await stores.parties.partyOf(workspaceId, userId)) ?? null, name, workspace: workspaceOwner, role };
     }
 
     async function tenant(request: IncomingMessage): Promise<TenantAnswer> {

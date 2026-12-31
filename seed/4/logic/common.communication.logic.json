@@ -268,7 +268,7 @@
         {
           "command": "merge",
           "target": "$.data.messages.g{{ $.server.communication.fetched.id }}",
-          "value": "{{ { channel: 'email', direction: 'inbound', state: 'received', read: false, providerId: $.server.communication.fetched.id, from: coalesce($trigger.from.address, ''), to: coalesce($trigger.to[0].address, ''), subject: coalesce($trigger.subject, ''), body: coalesce($trigger.text, ''), sentAt: coalesce($trigger.date, now()) } }}"
+          "value": "{{ { channel: 'email', direction: 'inbound', state: 'received', providerId: $.server.communication.fetched.id, from: coalesce($trigger.from.address, ''), to: coalesce($trigger.to[0].address, ''), subject: coalesce($trigger.subject, ''), body: coalesce($trigger.text, ''), sentAt: coalesce($trigger.date, now()) } }}"
         }
       ]
     },
@@ -280,13 +280,13 @@
         {
           "command": "merge",
           "target": "$.data.messages.{id}",
-          "value": "{{ { channel: 'sms', direction: 'inbound', state: 'received', read: false, providerId: id, from: $.data.textsIn.{id}.from, to: coalesce($.data.textsIn.{id}.to, ''), body: coalesce($.data.textsIn.{id}.body, ''), sentAt: now() } }}"
+          "value": "{{ { channel: 'sms', direction: 'inbound', state: 'received', providerId: id, from: $.data.textsIn.{id}.from, to: coalesce($.data.textsIn.{id}.to, ''), body: coalesce($.data.textsIn.{id}.body, ''), sentAt: now() } }}"
         }
       ]
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:59cee096d52cafcbd17ad6bb3284b57574a91dc23125755a22f99f05022fc812"
+    "version": "1.1.0",
+    "hash": "sha256:9474d60227d3aac9f1f9dee4cf6485b86c33f71044970ece0631d6f6ccd65526"
   }
 }

@@ -4,28 +4,52 @@
     "kind": "models",
     "createdAt": "2026-11-06T00:00:00.000Z"
   },
-  "summary": "A conversation: the messages about one subject",
+  "summary": "A thread of a conversation: its main thread, a topic, an email subject or a call",
   "purposes": [
     "group messages by subject",
-    "a conversation with a customer"
+    "threads of a chat room",
+    "calls and email subjects in a conversation"
   ],
   "fields": {
+    "conversation": {
+      "type": "reference",
+      "label": "Conversation",
+      "model": "common.communication.conversation"
+    },
+    "kind": {
+      "type": "code",
+      "default": "topic",
+      "label": "Kind",
+      "reference": "common.communication.threadKind"
+    },
     "subject": {
       "type": "string",
-      "required": true,
       "label": "Subject"
     },
-    "with": {
-      "type": "string",
-      "label": "With"
+    "startedAt": {
+      "type": "dateTime",
+      "label": "Started"
     },
-    "updated": {
-      "type": "date",
-      "label": "Updated"
+    "endedAt": {
+      "type": "dateTime",
+      "label": "Ended"
+    },
+    "lastAt": {
+      "type": "dateTime",
+      "label": "Last message"
+    },
+    "lastText": {
+      "type": "string",
+      "label": "Last message text"
+    },
+    "count": {
+      "type": "integer",
+      "default": 0,
+      "label": "Messages"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:927ca80753a61aa80cf7a0fd897c7123cfb2256cc7eca71bea68018fb633ebd8"
+    "version": "2.0.0",
+    "hash": "sha256:1249d7dba9ce551079d7ce45dc3144da45926573840084da35363523768b78bf"
   }
 }

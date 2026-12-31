@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **`$.runtime.me` carries the person's name.** `RuntimeMe` gains `name`, the name their account shows (null when there is none); the edge reads it from the directory by owner number, and `readRuntimeMe` checks it. Breaking. Covered by statenet-server `src/server/sharing.test.ts` and `AppAuthorities.test.ts`.
 - **The scene3d-play guide names jump, duck, a floor and the browser lane.** The topic gives `body.jump`, `body.duck`, `bounds.floor`, a solid that passes, the stance clips, and says a rule on a contact that moves bodies or ends the game runs on the client. Test: `src/stateui/infrastructure/mcp` (the guide's tests).
 - **The scene3d-play topic names `body.faces` and a model's `moveAnimation`.** Covered by the guide's existing topic tests in `src/stateui/infrastructure/mcp/`.
 

@@ -12,10 +12,27 @@
     "write a message"
   ],
   "fields": {
+    "conversation": {
+      "type": "reference",
+      "label": "Conversation",
+      "model": "common.communication.conversation"
+    },
     "thread": {
       "type": "reference",
       "label": "Thread",
       "model": "common.communication.thread"
+    },
+    "sender": {
+      "type": "reference",
+      "label": "Sender",
+      "model": "common.party.party",
+      "stamp": "actor"
+    },
+    "contentKind": {
+      "type": "code",
+      "default": "text",
+      "label": "Content",
+      "reference": "common.communication.contentKind"
     },
     "channel": {
       "type": "code",
@@ -31,12 +48,11 @@
     },
     "from": {
       "type": "string",
-      "required": true,
-      "label": "From"
+      "label": "From address"
     },
     "to": {
       "type": "string",
-      "label": "To"
+      "label": "To address"
     },
     "subject": {
       "type": "string",
@@ -48,13 +64,16 @@
     },
     "sentAt": {
       "type": "dateTime",
-      "required": true,
       "label": "Sent"
     },
-    "read": {
+    "editedAt": {
+      "type": "dateTime",
+      "label": "Edited"
+    },
+    "deleted": {
       "type": "boolean",
       "default": false,
-      "label": "Read"
+      "label": "Deleted"
     },
     "state": {
       "type": "code",
@@ -67,7 +86,7 @@
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:ce0d744eb15221943ac2eb082db93420a9bb6f5af0386dd3d4092fc2198d9019"
+    "version": "2.0.0",
+    "hash": "sha256:84b3eb3b5c4c617b00b0d84c87205e6a7eb5a4cd04ae8fbf6cc06f72d75a87a2"
   }
 }

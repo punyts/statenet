@@ -1,0 +1,237 @@
+{
+  "@part": {
+    "id": "2b92d424-24c8-5077-b86c-1b9a859f2264",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "conversations": {
+      "model": "common.communication.conversation"
+    },
+    "threads": {
+      "model": "common.communication.thread"
+    },
+    "messages": {
+      "model": "common.communication.message"
+    },
+    "reads": {
+      "model": "common.communication.readPosition"
+    },
+    "members": {
+      "model": "common.communication.member"
+    }
+  },
+  "params": {},
+  "rules": {
+    "mainThread": {
+      "when": {
+        "path": "$.data.conversations.{id}.kind",
+        "if": "$previous == null"
+      },
+      "do": [
+        {
+          "command": "merge",
+          "target": "$.data.threads.{{ id + '-main' }}",
+          "value": "{{ { conversation: id, kind: 'main', subject: coalesce($.data.conversations.{id}.name, ''), startedAt: now(), count: 0 } }}"
+        }
+      ]
+    },
+    "messageAdded": {
+      "when": {
+        "path": "$.data.messages.{id}.thread",
+        "if": "$previous == null && $trigger != null"
+      },
+      "do": [
+        {
+          "command": "merge",
+          "target": "$.data.messages.{id}",
+          "value": "{{ { sentAt: coalesce($.data.messages.{id}.sentAt, now()), conversation: coalesce($.data.messages.{id}.conversation, at($.data.threads, $trigger).conversation) } }}"
+        },
+        {
+          "command": "merge",
+          "target": "$.data.threads.{{ $trigger }}",
+          "value": "{{ { lastAt: coalesce($.data.messages.{id}.sentAt, now()), lastText: slice(coalesce($.data.messages.{id}.body, ''), 0, 140), count: coalesce(at($.data.threads, $trigger).count, 0) + 1 } }}"
+        },
+        {
+          "command": "merge",
+          "target": "$.data.conversations.{{ at($.data.threads, $trigger).conversation }}",
+          "value": "{{ { lastAt: coalesce($.data.messages.{id}.sentAt, now()) } }}"
+        }
+      ]
+    },
+    "edited": {
+      "when": {
+        "path": "$.data.messages.{id}.body",
+        "if": "$previous != null && $previous != $trigger && !coalesce($.data.messages.{id}.deleted, false)"
+      },
+      "do": [
+        {
+          "command": "merge",
+          "target": "$.data.messages.{id}",
+          "value": {
+            "editedAt": "{{ now() }}"
+          }
+        }
+      ]
+    },
+    "deleted": {
+      "when": {
+        "path": "$.data.messages.{id}.deleted",
+        "is": true
+      },
+      "do": [
+        {
+          "command": "merge",
+          "target": "$.data.messages.{id}",
+          "value": {
+            "body": ""
+          }
+        }
+      ]
+    },
+    "join": {
+      "runs": "client",
+      "when": {
+        "path": "$.work.inbox.conversation",
+        "if": "$trigger != null && $.runtime.me.party != null && at($.data.members, $trigger + '-' + $.runtime.me.party) == null"
+      },
+      "do": [
+        {
+          "command": "merge",
+          "target": "$.data.members.{{ $trigger + '-' + $.runtime.me.party }}",
+          "value": "{{ { conversation: $trigger, party: $.runtime.me.party, name: coalesce($.runtime.me.name, ''), role: 'member' } }}"
+        }
+      ]
+    },
+    "openConversation": {
+      "runs": "client",
+      "when": {
+        "path": "$.work.inbox.conversation",
+        "if": "$trigger != null"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.work.inbox.thread",
+          "value": "{{ $trigger + '-main' }}"
+        },
+        {
+          "command": "query",
+          "from": "$.data.threads",
+          "into": "$.work.inbox.threads",
+          "filter": "$record.conversation == $.work.inbox.conversation && $record.kind != 'main'",
+          "sort": "-lastAt"
+        }
+      ]
+    },
+    "threadsChanged": {
+      "runs": "client",
+      "when": {
+        "path": "$.data.threads.{id}.lastAt",
+        "if": "at($.data.threads, id).conversation == $.work.inbox.conversation"
+      },
+      "do": [
+        {
+          "command": "query",
+          "from": "$.data.threads",
+          "into": "$.work.inbox.threads",
+          "filter": "$record.conversation == $.work.inbox.conversation && $record.kind != 'main'",
+          "sort": "-lastAt"
+        }
+      ]
+    },
+    "openThread": {
+      "runs": "client",
+      "when": {
+        "path": "$.work.inbox.thread",
+        "if": "$trigger != null"
+      },
+      "do": [
+        {
+          "command": "query",
+          "from": "$.data.messages",
+          "into": "$.work.inbox.messages",
+          "filter": "$record.thread == $.work.inbox.thread",
+          "sort": "sentAt"
+        },
+        {
+          "command": "merge",
+          "target": "$.data.reads.{{ $trigger }}",
+          "value": "{{ { thread: $trigger, conversation: at($.data.threads, $trigger).conversation, seen: coalesce(at($.data.threads, $trigger).count, 0), lastRead: now() } }}"
+        }
+      ]
+    },
+    "messagesChanged": {
+      "runs": "client",
+      "when": {
+        "path": "$.data.messages.{id}.body",
+        "if": "at($.data.messages, id).thread == $.work.inbox.thread"
+      },
+      "do": [
+        {
+          "command": "query",
+          "from": "$.data.messages",
+          "into": "$.work.inbox.messages",
+          "filter": "$record.thread == $.work.inbox.thread",
+          "sort": "sentAt"
+        }
+      ]
+    },
+    "readOpen": {
+      "runs": "client",
+      "when": {
+        "path": "$.data.threads.{id}.count",
+        "if": "id == $.work.inbox.thread"
+      },
+      "do": [
+        {
+          "command": "merge",
+          "target": "$.data.reads.{id}",
+          "value": "{{ { thread: id, conversation: at($.data.threads, id).conversation, seen: $trigger, lastRead: now() } }}"
+        }
+      ]
+    },
+    "unreadByThread": {
+      "runs": "client",
+      "onLoad": true,
+      "when": {
+        "path": "$.data.threads.{id}.count"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.work.inbox.unread.{{ at($.data.threads, id).conversation }}",
+          "value": "{{ max([0, sumWhere($.data.threads, 'count', { conversation: at($.data.threads, id).conversation }) - sumWhere($.data.reads, 'seen', { conversation: at($.data.threads, id).conversation })]) }}"
+        },
+        {
+          "command": "set",
+          "target": "$.work.inbox.unreadAll",
+          "value": "{{ max([0, sum(values($.data.threads), 'count') - sum(values($.data.reads), 'seen')]) }}"
+        }
+      ]
+    },
+    "unreadByRead": {
+      "runs": "client",
+      "onLoad": true,
+      "when": {
+        "path": "$.data.reads.{id}.seen"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.work.inbox.unread.{{ at($.data.reads, id).conversation }}",
+          "value": "{{ max([0, sumWhere($.data.threads, 'count', { conversation: at($.data.reads, id).conversation }) - sumWhere($.data.reads, 'seen', { conversation: at($.data.reads, id).conversation })]) }}"
+        },
+        {
+          "command": "set",
+          "target": "$.work.inbox.unreadAll",
+          "value": "{{ max([0, sum(values($.data.threads), 'count') - sum(values($.data.reads), 'seen')]) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.2.0",
+    "hash": "sha256:52601cd012710b20d3e6c527868fd7348011afe4fba0d88d3ef819125d149f9c"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "@part": {
+    "id": "163440ec-56dc-5aa3-a833-b8fb858fc16e",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A party in a conversation, in a role",
+  "purposes": [
+    "who is in a chat room",
+    "members of a group chat"
+  ],
+  "fields": {
+    "conversation": {
+      "type": "reference",
+      "required": true,
+      "label": "Conversation",
+      "model": "common.communication.conversation"
+    },
+    "party": {
+      "type": "reference",
+      "required": true,
+      "label": "Party",
+      "model": "common.party.party"
+    },
+    "name": {
+      "type": "string",
+      "label": "Name"
+    },
+    "role": {
+      "type": "code",
+      "default": "member",
+      "label": "Role",
+      "reference": "common.communication.memberRole"
+    },
+    "joinedAt": {
+      "type": "dateTime",
+      "label": "Joined",
+      "stamp": "now"
+    }
+  },
+  "@version": {
+    "version": "1.1.0",
+    "hash": "sha256:7ff8a9fb4466012bcf3046c5422b2c377fd05d60086484ed20efdda34d099d0c"
+  }
+}
