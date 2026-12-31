@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+
+- **Stripe reaches a stand-in on a loopback address.** Fix: on the http primitive, Stripe calls refused an `api` of http on 127.0.0.1, so the stand-in Stripe of the e2e suite was never called and no checkout started. An http `api` on a loopback address now gets the transport's http and private reach; any other http address is refused. Covered by `src/edge/billing/Stripe.test.ts`.
 - **The `http` relay is bound to the app.** Breaking. `POST /apps/<app>/hardip` runs an `http` request only when its
   connection and endpoint are a pair the app's client-lane logic names (`boundHttp`: an `http` effect with
   `runs: "client"` whose request the assembled document writes, `callsOf(document, 'client')`); any other pair is

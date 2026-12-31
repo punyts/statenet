@@ -8,7 +8,7 @@ export interface StripeOptions {
     readonly secretKey: string;
     /** The signing secret of the webhook endpoint (whsec_…) */
     readonly webhookSecret: string;
-    /** Default https://api.stripe.com; a stand-in for tests */
+    /** Default https://api.stripe.com; a stand-in for tests, which may be http on a loopback address */
     readonly api?: string;
     /** How calls go out (the http primitive); default the pinned transport, a stand-in for tests */
     readonly transport?: HttpTransport;
@@ -43,13 +43,19 @@ export class PaymentError extends Error {
  * Stripe Checkout in payment mode (docs/design/magnetic-payments.md): a hosted page per purchase, and a signed webhook
  * that says it was paid or refunded. Called through the http primitive, form-encoded, as Stripe's API takes it
  */
+/** True for an http address on this machine: a stand-in Stripe the operator configured for tests */
+function loopbackStandIn(api: string): boolean {
+    const url = new URL(api);
+    return url.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname);
+}
+
 export class Stripe {
     private readonly api: string;
     private readonly transport: HttpTransport;
 
     constructor(private readonly options: StripeOptions) {
         this.api = (options.api ?? 'https://api.stripe.com').replace(/\/$/, '');
-        this.transport = options.transport ?? pinnedTransport();
+        this.transport = options.transport ?? pinnedTransport(loopbackStandIn(this.api) ? { allowHttp: true, allowPrivate: true } : {});
     }
 
     /** Where the hosted checkout pages are, which the Agent use page's form may go on to */
