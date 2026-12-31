@@ -35,15 +35,15 @@ export function createFileObjectStore(root: string): ObjectStore {
         await write(temporary);
         await rename(temporary, path);
     };
-    const walk = async (folder: string): Promise<string[]> => {
+    /** Every file under the folder, gathered into one list: a spread of a large folder's files would overflow the stack */
+    const walk = async (folder: string, files: string[] = []): Promise<string[]> => {
         const entries = await readdir(folder, { withFileTypes: true }).catch((error: NodeJS.ErrnoException) => {
             if (error.code === 'ENOENT') return [];
             throw error;
         });
-        const files: string[] = [];
         for (const entry of entries) {
             const path = join(folder, entry.name);
-            if (entry.isDirectory()) files.push(...(await walk(path)));
+            if (entry.isDirectory()) await walk(path, files);
             else if (!entry.name.endsWith('.part')) files.push(path);
         }
         return files;
@@ -82,7 +82,9 @@ export function createFileObjectStore(root: string): ObjectStore {
             await rm(pathOf(key), { force: true });
         },
         async list(prefix) {
-            const files = await walk(root);
+            // only the folder the prefix's whole segments name can hold its keys
+            const folders = prefix.split('/').slice(0, -1);
+            const files = await walk(folders.some((part) => part === '..' || part === '') ? root : join(root, ...folders));
             const listed: { key: string; writtenAt: number }[] = [];
             for (const file of files) {
                 const key = relative(root, file).split(sep).join('/');
