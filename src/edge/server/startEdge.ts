@@ -46,8 +46,10 @@ import { HOME_MODELS, HOME_PAGE, homeData, isTabKey, keepTab, keptTab } from '..
 import { fill, textsOf } from '../http/text.js';
 import type { ServerMail } from '../hardip/mail/serverMail.js';
 import { connectionFacts, paramsOf } from '../connections/facts.js';
-import type { GuardOptions } from '../connections/guard.js';
-import { CallLimits, httpCatalog, type MediaAccess } from '../connections/httpEffect.js';
+import { CallLimits } from '@punyts/stateui-app/core';
+import type { AddressRules, MediaAccess } from '@punyts/stateui-app/core';
+import { httpCatalog, httpEffect } from '../connections/httpEffect.js';
+import { HardIpRelay, relayRoute } from '../hardip/relay.js';
 import { connectionTools } from '../connections/agentTools.js';
 import { hookRoutes } from '../connections/hooks.js';
 import { LeavePages } from '../connections/leave.js';
@@ -363,7 +365,7 @@ export interface EdgeOptions {
      * What an app's calls to outside APIs may reach, for tests and a development server on loopback: http, and private
      * addresses. Refused on any other host
      */
-    readonly connectionGuard?: GuardOptions;
+    readonly connectionGuard?: AddressRules;
     /** Replaces the DNS lookup that verifies an org's domain, for tests */
     readonly resolveTxt?: TxtResolver;
     /**
@@ -442,7 +444,7 @@ export interface RunningEdge {
 
 /**
  * True when a request asks for JSON rather than a page: a request effect of a seeded page's logic (stateui-app's
- * `fetchRequests` sends `Accept: application/json` and refuses to follow a redirect)
+ * `relayRequests` sends `Accept: application/json` and refuses to follow a redirect)
  */
 function wantsJson(request: IncomingMessage | undefined): boolean {
     const accept = request?.headers.accept ?? '';
@@ -1432,6 +1434,35 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const hookWake = new AppWake(workspaces);
     // Endpoints read as feeds: a run follows the pages and saves the cursor once every record landed, one per connection
     const feeds = new Feeds({ connections, writeDataset: writeWorkspaceDataset, exclusive, jobs: logicJobs, guard: connectionGuard, media: workspaceMedia, report: (message, fields) => options.report.info(message, fields) });
+    // The hard IP relay (`POST /apps/<app>/hardip`): a page's primitive call run here, under the app's and the person's rights
+    const hardIpRelay = new HardIpRelay();
+    hardIpRelay.register('http', (request, call) =>
+        httpEffect({
+            connections,
+            workspaceId: call.workspaceId,
+            appId: call.appId,
+            person: call.person,
+            limits: callLimits,
+            report: (message, fields) => options.report.info(message, fields),
+            guard: connectionGuard,
+            allowed: () => connectionsAllowed(call.workspaceId),
+            page: personUrl(call.appId),
+            ...(leavePages !== undefined && { leave: leavePages }),
+            media: workspaceMedia(call.workspaceId),
+            ...(mediaLinks !== undefined && { link: (place, minutes) => mediaLinkOf(call.workspaceId, place, minutes) })
+        })(request, { signal: call.signal })
+    );
+    const handleRelay = relayRoute({
+        relay: hardIpRelay,
+        signedIn: (request) => signedIn(request).catch(() => undefined),
+        reach: async (userId, appId) => {
+            const place = await reach(userId, appId);
+            return place === undefined ? undefined : { workspaceId: place.workspaceId, use: allows(place.permission, 'use') };
+        },
+        readJson: (request) => readJsonBody(request, MAX_FORM_BYTES),
+        sendJson,
+        report: (message, fields) => options.report.info(message, fields)
+    });
     const handleHooks = hookRoutes({
         connections,
         inbox: stores.hookInbox ?? {
@@ -2170,6 +2201,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
 
         if (await handleAssets(request, response, method, path, url.searchParams)) return true;
         if (await handleHooks(request, response, method, path)) return true;
+        if (await handleRelay(request, response, method, path)) return true;
         if (leavePages !== undefined && (await leavePages.route(request, response, method, path))) return true;
         if (handleMediaLinks !== undefined && (await handleMediaLinks(response, method, path))) return true;
         if (method === 'GET' && path === '/assets/logo.svg') {

@@ -1,5 +1,5 @@
 import type { Connection, ConnectionAuth, ConnectionStore, Endpoint, HookInput } from '../stores/connections.js';
-import { CallRefused } from './guard.js';
+import { CallRefused } from '@punyts/stateui-app/core';
 
 /** The library dataset the connection templates are records of (statenet's seed, owner 4, from stateui-mcp's `library:build`) */
 export const TEMPLATES_DATASET = 'universal.connection.templates';

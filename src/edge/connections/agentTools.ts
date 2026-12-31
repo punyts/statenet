@@ -2,7 +2,7 @@ import { READ_ONLY, WRITES } from '../../stateui/index.js';
 import type { UiToolDefinition } from '../../stateui/index.js';
 import type { Connection, ConnectionStore, Endpoint, HookInput } from '../stores/connections.js';
 import { paramsOf } from './facts.js';
-import { CallRefused } from './guard.js';
+import { CallRefused } from '@punyts/stateui-app/core';
 import type { FeedRun } from './sync.js';
 import { takeTemplate } from './templates.js';
 import type { TemplateSource } from './templates.js';

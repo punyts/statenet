@@ -2,8 +2,9 @@ import type { FunctionCode, LogicEffectFunction } from '@punyts/stateui-app/core
 import type { InstanceCatalog, LogicInstance } from '../../stateui/index.js';
 import type { DataChangeKind, DataChangeLog, DataChangeQuery, LoggedDataChange } from '../../stateui/application/ports/DataChangeLog.js';
 import type { UiPartRepository } from '../../stateui/application/ports/UiPartRepository.js';
-import type { CallLimits, CallReport } from '../connections/httpEffect.js';
-import { CallRefused } from '../connections/guard.js';
+import type { CallLimits } from '@punyts/stateui-app/core';
+import type { CallReport } from '../connections/httpEffect.js';
+import { CallRefused } from '@punyts/stateui-app/core';
 import { FAMILY_MARK } from '../../stateui/infrastructure/sync/DatasetHub.js';
 
 /** Its name in the host's catalog */

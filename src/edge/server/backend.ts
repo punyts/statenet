@@ -11,7 +11,7 @@ import type { PreviewHub } from '../../stateui/infrastructure/preview/PreviewHub
 import type { UiToolDefinition } from '../../stateui/infrastructure/mcp/toolKit.js';
 import type { UiPartRepository } from '../../stateui/index.js';
 import type { SecretBox } from '../auth/secrets.js';
-import type { GuardOptions } from '../connections/guard.js';
+import type { AddressRules } from '@punyts/stateui-app/core';
 import type { EdgePrinter } from '../hardip/render/pdfEffect.js';
 import type { BudgetLimits } from '../stores/agent.js';
 import type { EdgeStores } from '../stores/index.js';
@@ -29,7 +29,7 @@ export interface EdgeStoreContext {
     readonly numbers: OwnerNumbers;
     /** Seals the secrets the stores keep for others; absent without the server's secret key */
     readonly box?: SecretBox;
-    readonly connectionGuard: GuardOptions;
+    readonly connectionGuard: AddressRules;
     readonly resolveTxt?: TxtResolver;
     readonly budgets: BudgetLimits & { readonly canBuy: boolean };
     /** The verified emails of the server's admins */

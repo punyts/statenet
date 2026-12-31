@@ -4,7 +4,7 @@ import { LIBRARY_ADDRESS_OWNER, PART_KEYS } from '../../stateui/index.js';
 import type { StateUiServices } from '../../stateui/index.js';
 import type { UiToolDefinition } from '../../stateui/index.js';
 import type { User } from '../accounts/identity.js';
-import { CallRefused } from '../connections/guard.js';
+import { CallRefused } from '@punyts/stateui-app/core';
 import { isKeptView, keptPlaceOf } from '../editor/EditorViews.js';
 import type { EditorViews } from '../editor/EditorViews.js';
 import { LOGIC_GROUPS as GROUPS } from '../logic/LogicPage.js';

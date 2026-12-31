@@ -1,34 +1,12 @@
-import { nextCronText } from '@punyts/stateui-app/core';
-import type { JobInstance, JobStore } from '@punyts/stateui-app/core';
+import { CallRefused, nextCronText, readFeed } from '@punyts/stateui-app/core';
+import type { AddressRules, HttpTransport, JobInstance, JobStore, MediaAccess } from '@punyts/stateui-app/core';
 import type { Exclusive } from '../stores/storage.js';
-import { type Connection, type ConnectionStore, type Endpoint, MAX_PAGES } from '../stores/connections.js';
-import { CallRefused, type GuardOptions } from './guard.js';
+import type { Connection, ConnectionStore, Endpoint } from '../stores/connections.js';
 import type { DatasetWriter } from './hooks.js';
-import { callEndpoint, pageValue, type MediaAccess } from './httpEffect.js';
-import { mapRecord, valueAt } from './mapping.js';
+import { callEndpoint } from './httpEffect.js';
 
 /** The app id feed jobs are kept under in the job store: no app has it, so the job runner hands them to `Feeds.run` */
 export const FEEDS_APP = '~feeds';
-/** The most records one run of a feed writes */
-export const MAX_FEED_RECORDS = 5_000;
-/** The fewest minutes between two runs of a feed's `every` */
-export const MIN_FEED_MINUTES = 5;
-
-/** A record key from a provider id: letters, digits, dashes and underscores, never integer-like */
-export function feedKey(value: unknown): string | undefined {
-    const text = typeof value === 'string' || typeof value === 'number' ? String(value).replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 120) : '';
-    if (text === '') return undefined;
-    return /^\d+$/.test(text) ? `k${text}` : text;
-}
-
-/** Whether a cron text runs at most once each `MIN_FEED_MINUTES`: its next two runs are that far apart */
-export function feedEveryProblem(every: string, now = Date.now()): string | undefined {
-    const first = nextCronText(every, now);
-    if (typeof first !== 'number') return 'every is a cron text, such as */15 * * * *.';
-    const second = nextCronText(every, first);
-    if (typeof second === 'number' && second - first < MIN_FEED_MINUTES * 60_000) return `A feed runs at most once each ${MIN_FEED_MINUTES} minutes.`;
-    return undefined;
-}
 
 /** What a run of a feed did */
 export interface FeedRun {
@@ -44,7 +22,9 @@ export interface FeedsOptions {
     /** One run per connection across the servers (statenet-pg's advisory lock) */
     readonly exclusive: Exclusive;
     readonly jobs?: JobStore;
-    readonly guard?: GuardOptions;
+    readonly guard?: AddressRules;
+    /** How calls go out; default the pinned transport */
+    readonly transport?: HttpTransport;
     readonly media?: (workspaceId: string) => MediaAccess | undefined;
     readonly report: (message: string, fields: Record<string, unknown>) => void;
     readonly now?: () => number;
@@ -71,32 +51,21 @@ export class Feeds {
     }
 
     private async read(connection: Connection, endpoint: Endpoint): Promise<FeedRun> {
-        const sync = endpoint.sync as NonNullable<Endpoint['sync']>;
         const started = this.options.now?.() ?? Date.now();
         const saved = await this.options.connections.cursorOf(connection.id, endpoint.name);
-        let cursor = saved;
         let pages = 0;
-        let written = 0;
         const media = this.options.media?.(connection.workspaceId);
+        const options = { guard: this.options.guard ?? {}, ...(media !== undefined && { media }), ...(this.options.transport !== undefined && { transport: this.options.transport }) };
         try {
-            while (pages < MAX_PAGES) {
-                const answer = await callEndpoint(this.options.connections, connection, endpoint, {}, { guard: this.options.guard ?? {}, ...(media !== undefined && { media }) }, cursor === undefined ? {} : { query: { [sync.param ?? 'cursor']: cursor } });
-                pages += 1;
-                const value = pageValue(endpoint, answer);
-                const items = valueAt(value, sync.items);
-                if (!Array.isArray(items)) throw new CallRefused(`The answer has no list at "${sync.items}".`);
-                const records: Record<string, unknown> = {};
-                for (const item of items) {
-                    const key = feedKey(valueAt(item, sync.key));
-                    if (key !== undefined) records[key] = mapRecord(sync.map, item);
-                }
-                written += Object.keys(records).length;
-                if (written > MAX_FEED_RECORDS) throw new CallRefused(`A run of a feed writes at most ${MAX_FEED_RECORDS} records.`);
-                if (Object.keys(records).length > 0) await this.options.writeDataset(connection.workspaceId, sync.into, records);
-                const next = valueAt(value, sync.cursor);
-                if (next === undefined || next === null || next === '' || next === false || String(next) === cursor) break;
-                cursor = String(next);
-            }
+            const read = await readFeed(
+                endpoint,
+                saved,
+                (page) => callEndpoint(this.options.connections, connection, endpoint, {}, options, page),
+                (records) => this.options.writeDataset(connection.workspaceId, (endpoint.sync as NonNullable<Endpoint['sync']>).into, records),
+                (done) => { pages = done; }
+            );
+            const cursor = read.cursor;
+            const written = read.records;
             // Every record landed: only now does the next run start after them
             if (cursor !== undefined && cursor !== saved) await this.options.connections.saveCursor(connection.id, endpoint.name, cursor);
             this.options.report('Feed read', { workspace: connection.workspaceId, connection: connection.name, endpoint: endpoint.name, pages, records: written, ms: (this.options.now?.() ?? Date.now()) - started });

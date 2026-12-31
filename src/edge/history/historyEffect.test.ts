@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MemoryDataChangeLog } from '../../stateui/infrastructure/sync/dataChanges.js';
-import { CallLimits } from '../connections/httpEffect.js';
+import { CallLimits } from '@punyts/stateui-app/core';
 import { historyEffect } from './historyEffect.js';
 
 const AT = '2026-12-29T10:00:00.000Z';

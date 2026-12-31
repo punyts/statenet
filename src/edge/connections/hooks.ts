@@ -1,21 +1,7 @@
-import { createHash } from 'node:crypto';
-import type { IncomingMessage, ServerResponse } from 'node:http';
+import { bodyValue, CallLimits, deliveredRecords, deliveryKey, HOOK_EVENTS_PER_MINUTE, MAX_DELIVERY_TRIES, MAX_HOOK_BYTES, passes, renderReply, replyKeys } from '@punyts/stateui-app/core';
+import type { HookAnswer, InboundRequest } from '@punyts/stateui-app/core';
 import type { Connection, ConnectionStore, FoundHook, Hook, MediaBody } from '../stores/connections.js';
-import { CallLimits } from './httpEffect.js';
-import { evaluate, mapRecord, valueAt } from './mapping.js';
-import { passes, type InboundRequest } from './signature.js';
-import { renderReply, replyKeys } from './reply.js';
-
-/** The largest body a hook takes */
-export const MAX_HOOK_BYTES = 256 * 1024;
-/** How many requests each hook takes a minute */
-export const HOOK_EVENTS_PER_MINUTE = 120;
-/** How many records one request may deliver */
-export const MAX_HOOK_RECORDS = 500;
-/** How many times a delivery is tried before it is kept as failed */
-export const MAX_DELIVERY_TRIES = 5;
-
-export { passes, type InboundRequest } from './signature.js';
+import { NodeHookListener, nodeHmac, nodeSha256 } from '../hardip/http/listener.js';
 
 /** A request a hook took, waiting to be handled */
 export interface HookDeliveryEntry {
@@ -28,21 +14,6 @@ export interface HookDeliveryEntry {
     readonly receivedAt: Date;
     /** The worker's claim on it: `done` and `failed` change it only while the claim holds */
     readonly claim?: string;
-}
-
-/**
- * The headers providers name a delivery by, so a request sent again (a provider's retry, or a replay of a captured
- * one) is kept once; a request without one is named by the hash of its body
- */
-const DELIVERY_ID_HEADERS = ['x-github-delivery', 'webhook-id', 'svix-id', 'x-shopify-webhook-id', 'x-delivery-id', 'idempotency-key'] as const;
-
-/** The key a request is kept by within its hook: a provider's delivery id, or the hash of its body */
-export function deliveryKey(headers: Readonly<Record<string, string>>, body: Buffer): string {
-    for (const name of DELIVERY_ID_HEADERS) {
-        const value = headers[name]?.trim();
-        if (value !== undefined && value !== '') return `id:${value.slice(0, 200)}`;
-    }
-    return `sha256:${createHash('sha256').update(body).digest('hex')}`;
 }
 
 /**
@@ -80,49 +51,6 @@ export type DatasetReader = (workspaceId: string, dataset: string, keys: readonl
  */
 export type EventRaiser = (workspaceId: string, app: string, event: string, payload: { readonly delivery: string; readonly body: unknown }, person?: string) => Promise<void>;
 
-/** A body as a value: JSON, a form as its fields, or any other text as `{ text }` */
-export function bodyValue(contentType: string, body: Buffer): unknown {
-    const text = body.toString('utf8');
-    if (/json/i.test(contentType) || /^\s*[[{]/.test(text)) {
-        try {
-            return JSON.parse(text) as unknown;
-        } catch {
-            return { text };
-        }
-    }
-    if (/x-www-form-urlencoded/i.test(contentType)) return Object.fromEntries(new URLSearchParams(text));
-    return { text };
-}
-
-/** A record key: letters, digits, dashes and underscores, never integer-like */
-function keyOf(value: unknown, fallback: string): string {
-    const text = typeof value === 'string' || typeof value === 'number' ? String(value).replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 120) : '';
-    if (text === '') return fallback;
-    return /^\d+$/.test(text) ? `k${text}` : text;
-}
-
-/**
- * The records a hook's request delivers into its dataset: the items at the hook's `records` path (or the body as one
- * item) that its `when` is true for, each mapped by its `map`, keyed by its `key` expression or by the delivery. A
- * record is merged into the one of its key: a field mapped to null is left out, so it keeps what it was
- */
-export function deliveredRecords(hook: Hook, deliveryId: string, value: unknown): Record<string, unknown> {
-    if (hook.deliver.kind !== 'dataset') return {};
-    const deliver = hook.deliver;
-    const at = valueAt(value, deliver.records);
-    const all = deliver.records === undefined ? [value] : Array.isArray(at) ? at : [];
-    const items = deliver.when === undefined ? all : all.filter((item) => evaluate(deliver.when as string, item) === true);
-    if (items.length > MAX_HOOK_RECORDS) throw new Error(`A request delivers at most ${MAX_HOOK_RECORDS} records.`);
-    const records: Record<string, unknown> = {};
-    items.forEach((item, index) => {
-        const fallback = items.length === 1 ? `d${deliveryId}` : `d${deliveryId}-${index}`;
-        const record = mapRecord(deliver.map, item);
-        records[keyOf(deliver.key === undefined ? undefined : evaluate(deliver.key, item), fallback)] =
-            record !== null && typeof record === 'object' && !Array.isArray(record) ? Object.fromEntries(Object.entries(record).filter(([, field]) => field !== null)) : record;
-    });
-    return records;
-}
-
 /** What the hook route and worker need */
 export interface HookContext {
     readonly connections: ConnectionStore;
@@ -144,22 +72,6 @@ export interface HookContext {
     readonly now?: () => Date;
 }
 
-/** Reads a body up to `max` bytes; undefined when it is larger */
-function readBody(request: IncomingMessage, max: number): Promise<Buffer | undefined> {
-    return new Promise((resolve, reject) => {
-        const chunks: Buffer[] = [];
-        let size = 0;
-        let over = false;
-        request.on('data', (chunk: Buffer) => {
-            size += chunk.length;
-            if (size > max) over = true;
-            else if (!over) chunks.push(chunk);
-        });
-        request.on('end', () => resolve(over ? undefined : Buffer.concat(chunks)));
-        request.on('error', reject);
-    });
-}
-
 /**
  * The hooks: `POST /hooks/<id>` checks the request (the hook's signature scheme or token), keeps it, answers 200 (or
  * the hook's reply, rendered from the request and the records it reads) and hands it to the worker, which maps it into records of a dataset or raises an event on an app's server logic.
@@ -173,16 +85,14 @@ export function hookRoutes(context: HookContext) {
     let purged: number | undefined;
     let again = false;
 
-    const answer = (response: ServerResponse, status: number, body: Record<string, unknown>): void => {
-        response.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }).end(JSON.stringify(body));
-    };
+    const answer = (status: number, body: Record<string, unknown>, headers?: Record<string, string>): HookAnswer => ({ status, contentType: 'application/json', body: JSON.stringify(body), ...(headers !== undefined && { headers }) });
 
     /** Handles one delivery: the hook's dataset records, or its event */
     async function handle(entry: HookDeliveryEntry, found: FoundHook): Promise<void> {
         const value = bodyValue(entry.contentType, entry.body);
         const deliver = found.hook.deliver;
         if (deliver.kind === 'dataset') {
-            const records = deliveredRecords(found.hook, entry.id, value);
+            const records = deliveredRecords(deliver, entry.id, value);
             if (Object.keys(records).length > 0) await context.writeDataset(entry.workspaceId, deliver.dataset, records);
             return;
         }
@@ -259,63 +169,44 @@ export function hookRoutes(context: HookContext) {
         return renderReply(reply, inbound, records, link === undefined ? undefined : (place, minutes) => link(found.connection.workspaceId, place, minutes));
     }
 
-    const route = async (request: IncomingMessage, response: ServerResponse, method: string, path: string): Promise<boolean> => {
-        const match = /^\/hooks\/([A-Za-z0-9_-]{1,80})$/.exec(path);
-        if (match === null) return false;
-        if (method !== 'POST') {
-            response.writeHead(405, { Allow: 'POST' }).end();
-            return true;
-        }
-        const id = match[1] as string;
+    /** Takes one request the listener read: checked, counted, kept once, answered, then handed to the worker */
+    const take = async (id: string, inbound: InboundRequest | 'too-large'): Promise<HookAnswer> => {
         const found = await context.connections.hookById(id);
-        if (found === undefined) {
-            request.resume();
-            answer(response, 404, { error: 'No such hook.' });
-            return true;
-        }
+        if (found === undefined) return answer(404, { error: 'No such hook.' });
         const connection: Connection = found.connection;
         const fields = { workspace: connection.workspaceId, connection: connection.name, hook: found.hook.name };
-        const body = await readBody(request, MAX_HOOK_BYTES);
-        if (body === undefined) {
+        if (inbound === 'too-large') {
             context.report('Hook refused', { ...fields, why: 'too large' });
-            answer(response, 413, { error: `A request has at most ${MAX_HOOK_BYTES / 1024} KB.` });
-            return true;
+            return answer(413, { error: `A request has at most ${MAX_HOOK_BYTES / 1024} KB.` });
         }
         if (context.allowed !== undefined && !(await context.allowed(connection.workspaceId))) {
             context.report('Hook refused', { ...fields, why: 'connections off' });
-            answer(response, 403, { error: 'Connections are off.' });
-            return true;
+            return answer(403, { error: 'Connections are off.' });
         }
-        const headers = Object.fromEntries(Object.entries(request.headers).map(([name, value]) => [name.toLowerCase(), Array.isArray(value) ? value.join(', ') : String(value ?? '')]));
-        const inbound: InboundRequest = { method, url: `${context.origin()}${request.url ?? path}`, headers, body };
-        if (!passes(found.hook.check, inbound, found.secret, context.now?.())) {
+        if (!passes(found.hook.check, inbound, found.secret, nodeHmac, context.now?.())) {
             context.report('Hook refused', { ...fields, why: 'check' });
-            answer(response, 401, { error: 'The request did not pass the hook\'s check.' });
-            return true;
+            return answer(401, { error: 'The request did not pass the hook\'s check.' });
         }
         // Counted only once checked, so requests that fail the check cannot spend the sender's minute
         if (!limits.take(id)) {
             context.report('Hook refused', { ...fields, why: 'rate' });
-            response.setHeader('Retry-After', '60');
-            answer(response, 429, { error: 'Too many requests this minute.' });
-            return true;
+            return answer(429, { error: 'Too many requests this minute.' }, { 'Retry-After': '60' });
         }
-        const delivery = await context.inbox.keep({ workspaceId: connection.workspaceId, hookId: id, key: deliveryKey(headers, body), contentType: headers['content-type'] ?? '', body });
+        const body = Buffer.from(inbound.body.buffer, inbound.body.byteOffset, inbound.body.byteLength);
+        const delivery = await context.inbox.keep({ workspaceId: connection.workspaceId, hookId: id, key: deliveryKey(inbound.headers, body, nodeSha256), contentType: inbound.headers['content-type'] ?? '', body });
         if (delivery === undefined) {
             // Sent again: answered as taken, kept and delivered once
             context.report('Hook request again', { ...fields });
-            if (found.hook.reply !== undefined) {
-                const again = await hookReply(found, inbound);
-                response.writeHead(200, { 'Content-Type': again.contentType, 'Cache-Control': 'no-store' }).end(again.body);
-            } else answer(response, 200, { received: true, again: true });
-            return true;
+            if (found.hook.reply === undefined) return answer(200, { received: true, again: true });
+            const again = await hookReply(found, inbound);
+            return { status: 200, ...again };
         }
         context.report('Hook received', { ...fields, delivery, bytes: body.length });
         const reply = found.hook.reply !== undefined ? await hookReply(found, inbound) : undefined;
-        if (reply !== undefined) response.writeHead(200, { 'Content-Type': reply.contentType, 'Cache-Control': 'no-store' }).end(reply.body);
-        else answer(response, 200, { received: true });
         void deliver();
-        return true;
+        return reply !== undefined ? { status: 200, ...reply } : answer(200, { received: true });
     };
-    return Object.assign(route, { deliver });
+    const listener = new NodeHookListener(context.origin);
+    listener.listen(take);
+    return Object.assign(listener.route.bind(listener), { deliver });
 }

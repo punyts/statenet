@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { Connection } from '../stores/connections.js';
-import { CallRefused } from './guard.js';
+import { CallRefused } from '@punyts/stateui-app/core';
 import type { TemplateSource } from './templates.js';
 
 /** How long a leave path works after the call that made it */

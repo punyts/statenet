@@ -1,9 +1,8 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import type { SecretBox } from '../../../auth/secrets.js';
-import { CallRefused, checkUrl, type GuardOptions } from '../../../connections/guard.js';
-import { ANSWER_KINDS, BODY_KINDS, type Connection, type ConnectionAuth, type ConnectionInput, type ConnectionSecrets, type ConnectionStore, type Endpoint, type FoundHook, type Hook, type HookCheck, type HookDelivery, type HookInput, type HookReplyTemplate, isConnectionName, MAX_PAGES, METHODS, PAGE_KINDS, type PendingOAuth, SIGNED_PARTS, templateNames } from '../../../stores/connections.js';
-import { checkExpression, checkMap } from '../../../connections/mapping.js';
-import { feedEveryProblem } from '../../../connections/sync.js';
+import { CallRefused, checkExpression, checkMap, checkUrl, directProblems, feedEveryProblem, SIGNED_PARTS } from '@punyts/stateui-app/core';
+import type { AddressRules } from '@punyts/stateui-app/core';
+import { ANSWER_KINDS, BODY_KINDS, type Connection, type ConnectionAuth, type ConnectionInput, type ConnectionSecrets, type ConnectionStore, type Endpoint, type FoundHook, type Hook, type HookCheck, type HookDelivery, type HookInput, type HookReplyTemplate, isConnectionName, MAX_PAGES, METHODS, PAGE_KINDS, type PendingOAuth, templateNames } from '../../../stores/connections.js';
 import { tokenKey, type ConnectionRecord } from '../../layout.js';
 import type { JsonObject } from '../../lookups.js';
 import { collection, expiredIn, remove, set, type EdgeRecords, type EdgeWrite } from '../../records.js';
@@ -78,7 +77,7 @@ export class Connections implements ConnectionStore {
     constructor(
         private readonly records: EdgeRecords,
         private readonly box: SecretBox | undefined,
-        private readonly guard: GuardOptions = {},
+        private readonly guard: AddressRules = {},
         private readonly now: () => Date = () => new Date()
     ) {}
 
@@ -142,6 +141,9 @@ export class Connections implements ConnectionStore {
                 return { writes: [], result: undefined };
             }
             const next = { ...work(current), updatedAt: at };
+            // A direct endpoint is called by the browser: none may read a secret, whichever change made it so
+            const problem = directProblems(next)[0];
+            if (problem !== undefined) throw new CallRefused(problem.message);
             return { writes: [set(asJson(next), 'connections', id)], result: undefined };
         });
     }
@@ -508,7 +510,8 @@ export class Connections implements ConnectionStore {
             ...(map !== undefined && Object.keys(map).length > 0 && { map }),
             ...(pages !== undefined && { pages }),
             ...(endpoint.leave !== undefined && endpoint.leave.trim() !== '' && { leave: endpoint.leave.trim() }),
-            ...(sync !== undefined && { sync })
+            ...(sync !== undefined && { sync }),
+            ...(endpoint.direct === true && { direct: true })
         };
     }
 

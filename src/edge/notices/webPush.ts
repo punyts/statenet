@@ -1,7 +1,8 @@
 import { createPrivateKey, generateKeyPairSync, sign } from 'node:crypto';
 import type { KeyObject } from 'node:crypto';
-import { checkUrl, guardedCall } from '../connections/guard.js';
-import type { GuardOptions } from '../connections/guard.js';
+import { checkUrl } from '@punyts/stateui-app/core';
+import { pinnedTransport } from '../hardip/http/transport.js';
+import type { AddressRules } from '@punyts/stateui-app/core';
 import type { PushSubscriptionRecord } from './NoticeStore.js';
 
 /**
@@ -55,7 +56,7 @@ export type PushOutcome = 'sent' | 'gone' | 'failed';
 export type PushSender = (subscription: PushSubscriptionRecord) => Promise<PushOutcome>;
 
 /** Whether an endpoint is one a push may go to: https on the public internet */
-export function pushEndpointProblem(endpoint: string, options: GuardOptions = {}): string | undefined {
+export function pushEndpointProblem(endpoint: string, options: AddressRules = {}): string | undefined {
     if (endpoint.length > 1000) return 'The endpoint is too long.';
     if (!isPushService(endpoint)) return 'The endpoint is not a known push service.';
     try {
@@ -86,18 +87,15 @@ export function isPushService(endpoint: string): boolean {
     return PUSH_SERVICE_HOSTS.includes(host) || PUSH_SERVICE_DOMAINS.some((domain) => host.endsWith(`.${domain}`));
 }
 
-/** Sends pushes with the server's VAPID keys through the guarded call (no private addresses, a timeout) */
-export function webPushSender(keys: VapidKeys, options: GuardOptions = {}): PushSender {
+/** Sends pushes with the server's VAPID keys through the http primitive's pinned transport (no private addresses, a timeout) */
+export function webPushSender(keys: VapidKeys, options: AddressRules = {}): PushSender {
     const key = vapidSigningKey(keys);
+    const transport = pinnedTransport(options);
     return async (subscription) => {
         // a subscription kept before the list of push services changed is dropped rather than called
         if (!isPushService(subscription.endpoint)) return 'gone';
         try {
-            const answer = await guardedCall(
-                subscription.endpoint,
-                { method: 'POST', headers: { Authorization: vapidAuthorization(subscription.endpoint, keys, key), TTL: '86400', Urgency: 'normal', 'Content-Length': '0' } },
-                options
-            );
+            const answer = await transport.send({ method: 'POST', url: subscription.endpoint, headers: { Authorization: vapidAuthorization(subscription.endpoint, keys, key), TTL: '86400', Urgency: 'normal', 'Content-Length': '0' } });
             if (answer.status === 404 || answer.status === 410) return 'gone';
             return answer.status >= 200 && answer.status < 300 ? 'sent' : 'failed';
         } catch {

@@ -1,3 +1,6 @@
+import { CallRefused, followRedirects } from '@punyts/stateui-app/core';
+import type { AddressRules, HttpAnswer } from '@punyts/stateui-app/core';
+import { pinnedTransport } from '../hardip/http/transport.js';
 import { X509Certificate } from 'node:crypto';
 import { DOMParser } from '@xmldom/xmldom';
 
@@ -84,32 +87,31 @@ export function parseIdpMetadata(xml: string): IdpMetadata {
     return { entityId, ssoUrl, certificates };
 }
 
-/** Reads a provider's metadata from its URL: https (http on this machine), within ten seconds and 1 MB */
+/** The address rules of a provider URL: this machine's http is the only private address it reaches */
+function rulesOf(url: string): AddressRules {
+    const local = new URL(url).protocol === 'http:';
+    return local ? { allowHttp: true, allowPrivate: true } : {};
+}
+
+/**
+ * Reads a provider's metadata from its URL through the http primitive: https (http on this machine), within ten
+ * seconds and 1 MB, following at most `MAX_REDIRECTS` redirects, each to a provider URL
+ */
 export async function fetchIdpMetadata(url: string): Promise<{ readonly xml: string; readonly metadata: IdpMetadata }> {
     if (!isProviderUrl(url)) throw new MetadataError('The metadata URL is an https:// address.');
-    let answer: Response;
+    let answer: HttpAnswer;
     try {
-        answer = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(FETCH_MS), headers: { Accept: 'application/samlmetadata+xml, application/xml, text/xml' } });
-    } catch {
+        const send = (at: string): Promise<HttpAnswer> =>
+            pinnedTransport(rulesOf(at)).send({ method: 'GET', url: at, headers: { Accept: 'application/samlmetadata+xml, application/xml, text/xml' }, timeoutMs: FETCH_MS, maxBytes: MAX_METADATA_BYTES });
+        answer = (await followRedirects(url, send, (at) => {
+            if (!isProviderUrl(at)) throw new MetadataError('The metadata URL redirected away from https.');
+        })).answer;
+    } catch (error) {
+        if (error instanceof MetadataError) throw error;
+        if (error instanceof CallRefused && /larger/i.test(error.message)) throw new MetadataError('The metadata is larger than 1 MB.');
         throw new MetadataError('The metadata URL could not be reached.');
     }
-    if (!answer.ok) throw new MetadataError(`The metadata URL answered ${answer.status}.`);
-    if (!isProviderUrl(answer.url)) throw new MetadataError('The metadata URL redirected away from https.');
-    const length = Number(answer.headers.get('content-length') ?? '0');
-    if (length > MAX_METADATA_BYTES) throw new MetadataError('The metadata is larger than 1 MB.');
-    const chunks: Uint8Array[] = [];
-    let size = 0;
-    const reader = answer.body?.getReader();
-    for (;;) {
-        const read = reader === undefined ? { done: true as const, value: undefined } : await reader.read();
-        if (read.done) break;
-        size += read.value.length;
-        if (size > MAX_METADATA_BYTES) {
-            await reader?.cancel();
-            throw new MetadataError('The metadata is larger than 1 MB.');
-        }
-        chunks.push(read.value);
-    }
-    const xml = Buffer.concat(chunks).toString('utf8');
+    if (answer.status < 200 || answer.status >= 300) throw new MetadataError(`The metadata URL answered ${answer.status}.`);
+    const xml = answer.body;
     return { xml, metadata: parseIdpMetadata(xml) };
 }

@@ -1,3 +1,5 @@
+import type { HttpTransport } from '@punyts/stateui-app/core';
+import { pinnedTransport } from '../hardip/http/transport.js';
 import { stripeSignatureProblem } from './stripeSignature.js';
 
 /** How Magnetic reaches Stripe: the keys come from the environment, never a page or a document */
@@ -8,8 +10,8 @@ export interface StripeOptions {
     readonly webhookSecret: string;
     /** Default https://api.stripe.com; a stand-in for tests */
     readonly api?: string;
-    /** Replaces fetch, for tests */
-    readonly fetch?: typeof fetch;
+    /** How calls go out (the http primitive); default the pinned transport, a stand-in for tests */
+    readonly transport?: HttpTransport;
 }
 
 /** A checkout started: where to send the person */
@@ -39,15 +41,15 @@ export class PaymentError extends Error {
 
 /**
  * Stripe Checkout in payment mode (docs/design/magnetic-payments.md): a hosted page per purchase, and a signed webhook
- * that says it was paid or refunded. Called with fetch, form-encoded, as Stripe's API takes it
+ * that says it was paid or refunded. Called through the http primitive, form-encoded, as Stripe's API takes it
  */
 export class Stripe {
     private readonly api: string;
-    private readonly fetch: typeof fetch;
+    private readonly transport: HttpTransport;
 
     constructor(private readonly options: StripeOptions) {
         this.api = (options.api ?? 'https://api.stripe.com').replace(/\/$/, '');
-        this.fetch = options.fetch ?? fetch;
+        this.transport = options.transport ?? pinnedTransport();
     }
 
     /** Where the hosted checkout pages are, which the Agent use page's form may go on to */
@@ -74,13 +76,19 @@ export class Stripe {
     }
 
     private async started(form: URLSearchParams): Promise<Checkout> {
-        const response = await this.fetch(`${this.api}/v1/checkout/sessions`, {
+        const answer = await this.transport.send({
             method: 'POST',
+            url: `${this.api}/v1/checkout/sessions`,
             headers: { Authorization: `Bearer ${this.options.secretKey}`, 'Content-Type': 'application/x-www-form-urlencoded' },
             body: form.toString()
         });
-        const body = (await response.json().catch(() => ({}))) as { id?: unknown; url?: unknown; error?: { message?: unknown } };
-        if (!response.ok || typeof body.id !== 'string' || typeof body.url !== 'string') {
+        let body: { id?: unknown; url?: unknown; error?: { message?: unknown } } = {};
+        try {
+            body = JSON.parse(answer.body) as typeof body;
+        } catch {
+            // Not JSON: refused below
+        }
+        if (answer.status < 200 || answer.status >= 300 || typeof body.id !== 'string' || typeof body.url !== 'string') {
             throw new PaymentError(502, `The payment provider did not start a checkout${typeof body.error?.message === 'string' ? `: ${body.error.message}` : ''}.`);
         }
         return { id: body.id, url: body.url };

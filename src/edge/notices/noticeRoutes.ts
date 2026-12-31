@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { User } from '../accounts/identity.js';
-import type { GuardOptions } from '../connections/guard.js';
+import type { AddressRules } from '@punyts/stateui-app/core';
 import type { EdgeNotices } from './EdgeNotices.js';
 import type { NoticePreferences } from './NoticeStore.js';
 import { NOTICE_WORKER_JS, pushEndpointProblem } from './webPush.js';
@@ -10,7 +10,7 @@ export interface NoticeRouteContext {
     readonly notices?: EdgeNotices;
     /** The VAPID public key the browser subscribes with; absent when the server sends no push */
     readonly vapidPublicKey?: string;
-    readonly guard?: GuardOptions;
+    readonly guard?: AddressRules;
     readonly signedIn: (request: IncomingMessage) => Promise<{ readonly user: User } | undefined>;
     readonly readJson: (request: IncomingMessage) => Promise<unknown>;
     readonly wantsJson: (request: IncomingMessage) => boolean;

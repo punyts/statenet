@@ -4,10 +4,10 @@ import { ANSWER_KINDS, BODY_KINDS, type Connection, type ConnectionAuth, type En
 import { type User } from '../accounts/identity.js';
 import type { ConnectionStore } from '../stores/connections.js';
 import type { OrgStore } from '../stores/orgs.js';
-import { CallRefused, guardedCall } from '../connections/guard.js';
-import type { GuardOptions } from '../connections/guard.js';
+import { CallRefused, mapFromLines, refuseRedirect } from '@punyts/stateui-app/core';
+import { pinnedTransport } from '../hardip/http/transport.js';
+import type { AddressRules } from '@punyts/stateui-app/core';
 import { callEndpoint } from '../connections/httpEffect.js';
-import { mapFromLines } from '../connections/mapping.js';
 import { takeTemplate } from '../connections/templates.js';
 import type { TemplateSource } from '../connections/templates.js';
 import { connectionTextsOf } from '../http/connectionText.js';
@@ -22,7 +22,7 @@ import type { Place } from '../settings/ConnectionsApp.js';
 export interface ConnectionRouteContext {
     readonly connections: ConnectionStore;
     readonly orgs: OrgStore;
-    readonly guard: GuardOptions;
+    readonly guard: AddressRules;
     /** Whether a workspace's apps may call out: an org's `connections` policy may turn it off; default yes */
     readonly allowed?: (workspaceId: string) => Promise<boolean>;
     readonly signedIn: (request: IncomingMessage) => Promise<{ readonly user: User } | undefined>;
@@ -359,9 +359,8 @@ export function connectionRoutes(context: ConnectionRouteContext) {
         }
         try {
             const secrets = await connections.secretsOf(connection.id);
-            const answer = await guardedCall(
-                connection.auth.tokenUrl,
-                {
+            const answer = refuseRedirect(await pinnedTransport(context.guard).send({
+                    url: connection.auth.tokenUrl,
                     method: 'POST',
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                     body: new URLSearchParams({
@@ -372,9 +371,7 @@ export function connectionRoutes(context: ConnectionRouteContext) {
                         code_verifier: pending.verifier,
                         ...(secrets.clientSecret !== undefined && { client_secret: secrets.clientSecret })
                     }).toString()
-                },
-                context.guard
-            );
+                }));
             const body = JSON.parse(answer.body || '{}') as Record<string, unknown>;
             if (answer.status !== 200 || typeof body['access_token'] !== 'string') throw new CallRefused(`The provider refused the code (${typeof body['error'] === 'string' ? body['error'] : answer.status}).`);
             const expiresIn = typeof body['expires_in'] === 'number' ? body['expires_in'] : undefined;

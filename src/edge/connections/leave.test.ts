@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { SecretBox } from '../auth/secrets.js';
-import { CallRefused } from './guard.js';
+import { CallRefused } from '@punyts/stateui-app/core';
 import { LEAVE_TTL_MS, LeavePages, leaveHostsOf } from './leave.js';
 import { fixedTemplates } from './templates.js';
 

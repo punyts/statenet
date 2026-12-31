@@ -1,5 +1,5 @@
 import { SecretBox } from '../../../auth/secrets.js';
-import { CallRefused } from '../../../connections/guard.js';
+import { CallRefused } from '@punyts/stateui-app/core';
 import { collection } from '../../records.js';
 import { Connections } from './Connections.js';
 import { accessFixture, type AccessFixture } from './testing.js';
