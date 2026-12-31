@@ -2,7 +2,7 @@ import type { Report } from '@punyts/core';
 import { nextCronText } from '@punyts/stateui-app/core';
 import type { LogicBadge, LogicNotice } from '@punyts/stateui-app/core';
 import type { AppNotices, NoticeInstance } from '../../stateui/application/ports/AppNotices.js';
-import type { ClaimedJob, JobInstance, JobStore } from '../../stateui/application/ports/JobStore.js';
+import type { ClaimedJob, JobInstance, JobStore } from '@punyts/stateui-app/core';
 import type { Mailer, NoticeMailItem } from '../mail/Mailer.js';
 import type { Language } from '../person/settings.js';
 import type { PartyStore } from '../stores/parties.js';

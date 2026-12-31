@@ -52,6 +52,7 @@ export * from './notices/EdgeNotices.js';
 export * from './notices/noticeRoutes.js';
 export * from './notices/webPush.js';
 export * from './hardip/crypto/index.js';
+export * from './hardip/timer/index.js';
 export * from './print/EdgePrinter.js';
 export * from './print/pdfEffect.js';
 export * from './editor/EditorApp.js';

@@ -55,7 +55,7 @@ import { MediaLinks, mediaLinkRoute } from '../connections/mediaLinks.js';
 import { FEEDS_APP, Feeds } from '../connections/sync.js';
 import { LibraryTemplates, TEMPLATES_DATASET, type TemplateSource } from '../connections/templates.js';
 import { AppWake } from '../../stateui/infrastructure/sync/AppWake.js';
-import { JobRunner, MemoryJobStore } from '../../stateui/index.js';
+import { edgeJobRunner, edgeJobStore } from '../hardip/timer/index.js';
 import { DIGEST_APP, EdgeNotices } from '../notices/EdgeNotices.js';
 import { MemoryNoticeStore } from '../notices/MemoryNoticeStore.js';
 import { NOTICE_WORKER_PATH, noticeRoutes } from '../notices/noticeRoutes.js';
@@ -927,7 +927,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         return found;
     };
     // The durable jobs of the apps' server logic, fired by the job runner below (docs/design/stateui-hard-ip-gaps.md, G2)
-    const logicJobs = stores.logicJobs ?? new MemoryJobStore();
+    const logicJobs = edgeJobStore(stores.logicJobs);
     // The notices apps' server logic sends to members, delivered by each person's preference (G5)
     const notices = new EdgeNotices({
         store: stores.notices ?? new MemoryNoticeStore(),
@@ -1463,8 +1463,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const hookSweep = setInterval(() => void handleHooks.deliver(), 60_000);
     hookSweep.unref();
     // Due jobs of the apps' server logic, claimed by one server each and fired in their instances (AppWake)
-    const jobRunner = new JobRunner({ store: logicJobs, wake: new AppWake(workspaces), report: options.report, system: { [DIGEST_APP]: (job) => notices.digest(job), [FEEDS_APP]: (job) => feeds.job(job) } });
-    jobRunner.start();
+    const jobRunner = edgeJobRunner({ store: logicJobs, firer: new AppWake(workspaces), report: options.report, system: { [DIGEST_APP]: (job) => notices.digest(job), [FEEDS_APP]: (job) => feeds.job(job) } });
     // Old entries of the datasets' change logs go after each workspace's retention
     const dataChangePurge = dataChanges === undefined ? undefined : new DataChangePurge(dataChanges, (message, fields) => options.report.info(message, fields));
     dataChangePurge?.start();

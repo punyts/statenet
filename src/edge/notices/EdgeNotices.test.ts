@@ -1,4 +1,4 @@
-import { MemoryJobStore } from '../../stateui/index.js';
+import { MemoryJobStore } from '@punyts/stateui-app/core';
 import { memoryMailer } from '../mail/Mailer.js';
 import { DIGEST_JOB, EdgeNotices, digestInstance, noticeHref } from './EdgeNotices.js';
 import type { EdgeNoticesOptions } from './EdgeNotices.js';

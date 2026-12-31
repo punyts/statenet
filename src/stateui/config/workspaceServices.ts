@@ -9,7 +9,7 @@ import { createFileByteStore, createFileEpochStorage, createLocalNode, createLoc
 import type { LocalNode, Seed, SeedInstall } from '../../index.js';
 import type { ComponentLibrary, OwnerLocale } from '@punyts/stateui-app/core';
 import type { InstancePlacement } from '../application/ports/InstancePlacement.js';
-import type { JobStore } from '../application/ports/JobStore.js';
+import type { JobStore } from '@punyts/stateui-app/core';
 import type { AppNotices } from '../application/ports/AppNotices.js';
 import type { ComponentCatalog } from '../application/ports/ComponentCatalog.js';
 import type { InstanceCatalog } from '../infrastructure/sync/AppAuthorities.js';

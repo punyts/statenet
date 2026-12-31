@@ -1,7 +1,7 @@
 import type { Report } from '@punyts/core';
 import { FunctionTable } from '@punyts/stateui-app/core';
 import type { RuntimeMe } from '../../domain/RuntimeMe.js';
-import type { ComponentLibrary, FunctionCatalog, FunctionCode, LogicEffectInfo, LogicFireOutcome, LogicBadge, LogicJob, LogicJobs, LogicNotice, LogicTraceRun } from '@punyts/stateui-app/core';
+import type { ComponentLibrary, FunctionCatalog, FunctionCode, LogicEffectInfo, LogicFireOutcome, LogicBadge, LogicJobs, LogicNotice, LogicTraceRun } from '@punyts/stateui-app/core';
 import type { JsonValue as SyncValue } from '@punyts/state-sync';
 import { createAuthority } from '@punyts/state-sync/authority';
 import type { Authority, AuthorityOptions, NamespaceStorage, ServerWrite } from '@punyts/state-sync/authority';
@@ -19,7 +19,7 @@ import type { InstanceStart } from './InstanceStart.js';
 import { PeerShares } from './PeerShares.js';
 import type { PeerMeeting } from './PeerShares.js';
 import type { InstanceWriteValue } from '../../application/ports/InstanceStates.js';
-import type { JobInstance, JobStore } from '../../application/ports/JobStore.js';
+import type { Clock, JobInstance, JobStore, TimerJob } from '@punyts/stateui-app/core';
 import type { AppNotices, NoticeInstance } from '../../application/ports/AppNotices.js';
 
 /** A client emit, with the app and the id of the view that raised it */
@@ -121,6 +121,8 @@ export interface AppLogicOptions {
      * (`JobRunner`); absent: they run in memory while the instance runs, within a day
      */
     jobs?: JobStore;
+    /** The clock of each instance's logic (the timer primitive's adapter); default `edgeClock()` */
+    clock?: Clock;
     /** Where the logic's `notice` and `badge` commands go (docs/design/stateui-hard-ip-gaps.md, G5); absent: they fail */
     notices?: AppNotices;
 }
@@ -135,8 +137,8 @@ function instanceJobs(store: JobStore, instance: JobInstance, failed: (reason: s
         queue = queue.then(work).catch((error: unknown) => failed(error instanceof Error ? error.message : String(error)));
     };
     return {
-        sync: (jobs: readonly LogicJob[]) => after(() => store.sync(instance, jobs)),
-        set: (job: LogicJob) => after(() => store.set(instance, job)),
+        sync: (jobs: readonly TimerJob[]) => after(() => store.sync(instance, jobs)),
+        set: (job: TimerJob) => after(() => store.set(instance, job)),
         drop: (id: string) => after(() => store.drop(instance, id))
     };
 }
@@ -351,7 +353,8 @@ export class AppAuthorities {
             this.logic.jobs === undefined || key === undefined
                 ? undefined
                 : instanceJobs(this.logic.jobs, { workspaceId: key.ownerId, appId: key.appId, person: key.person }, (reason) => report.info('App jobs were not stored', { app: appId, reason })),
-            this.logic.notices === undefined || key === undefined ? undefined : noticesFor(this.logic.notices, { workspaceId: key.ownerId, appId: key.appId, person: key.person })
+            this.logic.notices === undefined || key === undefined ? undefined : noticesFor(this.logic.notices, { workspaceId: key.ownerId, appId: key.appId, person: key.person }),
+            this.logic.clock
         );
         this.logics.set(namespace, logic);
         logic.setMe(me);

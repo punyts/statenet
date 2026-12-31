@@ -20,6 +20,8 @@ import type {
     RouteScreens
 } from '@punyts/stateui-app/core';
 import type { JsonValue as SyncValue } from '@punyts/state-sync';
+import type { Clock } from '@punyts/stateui-app/core';
+import { edgeClock } from '../../../edge/hardip/timer/edgeClock.js';
 import type { RuntimeMe } from '../../domain/RuntimeMe.js';
 import type { Authority, ChangeContext, ChangeVerdict, ServerWrite } from '@punyts/state-sync/authority';
 import { isJsonObject } from '../../domain/JsonValue.js';
@@ -115,7 +117,9 @@ export class AppLogic {
         /** Where the logic keeps its `after`, `at` and `every` timers as durable jobs; absent: they run in memory, within a day */
         private readonly jobs?: LogicJobs,
         /** Where the logic's `notice` and `badge` commands go, bound to this instance; absent: they fail */
-        private readonly notices?: { notice(notice: LogicNotice): void; badge(badge: LogicBadge): void }
+        private readonly notices?: { notice(notice: LogicNotice): void; badge(badge: LogicBadge): void },
+        /** The clock the logic's timers wake on (the timer primitive's adapter) */
+        private readonly clock: Clock = edgeClock()
     ) {
         this.removers.push(
             authority.onApplied((change) => {
@@ -220,12 +224,12 @@ export class AppLogic {
             initial: index.initial,
             records: index.records,
             notify: (name, payload) => this.authority.emit(`${NOTIFY_PREFIX}${name}`, payload as SyncValue),
-            schedule: (ms, run) => {
-                const timer = setTimeout(() => {
-                    if (this.timerAllowed(host)) run();
-                }, ms);
-                timer.unref?.();
-                return () => clearTimeout(timer);
+            clock: {
+                now: () => this.clock.now(),
+                wake: (at, run) =>
+                    this.clock.wake(at, () => {
+                        if (this.timerAllowed(host)) run();
+                    })
             },
             ...(this.jobs === undefined ? {} : { jobs: this.jobs }),
             ...(this.notices !== undefined && { notice: (notice: LogicNotice) => this.notices?.notice(notice), badge: (badge: LogicBadge) => this.notices?.badge(badge) }),
@@ -249,7 +253,7 @@ export class AppLogic {
     private timerAllowed(host: LogicHost): boolean {
         const limit = this.limits.timerRunsPerSecond;
         if (limit === undefined) return true;
-        const now = Date.now();
+        const now = this.clock.now();
         while (this.timerRuns.length > 0 && (this.timerRuns[0] as number) <= now - 1000) this.timerRuns.shift();
         if (this.timerRuns.length < limit) {
             this.timerRuns.push(now);

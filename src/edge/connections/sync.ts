@@ -1,5 +1,5 @@
 import { nextCronText } from '@punyts/stateui-app/core';
-import type { JobInstance, JobStore } from '../../stateui/application/ports/JobStore.js';
+import type { JobInstance, JobStore } from '@punyts/stateui-app/core';
 import type { Exclusive } from '../stores/storage.js';
 import { type Connection, type ConnectionStore, type Endpoint, MAX_PAGES } from '../stores/connections.js';
 import { CallRefused, type GuardOptions } from './guard.js';

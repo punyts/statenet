@@ -258,7 +258,7 @@ channel adds an adapter, not a model or a screen. Message bodies and addresses a
 
 ### Jobs
 An app's server-lane timers (`after`, `at`, `every`) are durable jobs: each instance's logic gives them to the
-`JobStore` (`EdgeStores.logicJobs`, Postgres's `PgJobStore`; `MemoryJobStore` when absent), and the edge's `JobRunner`
+timer primitive's `JobStore` (`EdgeStores.logicJobs`, Postgres's `PgJobStore`; `MemoryJobStore` when absent; `edgeJobStore`), and the edge's `JobRunner` (`edgeJobRunner` on `edgeClock`)
 claims due jobs each second, one server per job, and fires each through `AppWake`, which starts the instance when it is
 not running. A run is at least once, with one key per run (`$trigger.run`); a failed run is retried with a doubling
 backoff up to five tries, then recorded as a `job.failed` event of the app. Saving an app with timers starts its owner's
