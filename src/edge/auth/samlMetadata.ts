@@ -26,15 +26,18 @@ export interface IdpMetadata {
 /** Why metadata was refused; its message can be shown to the org's owner */
 export class MetadataError extends Error {}
 
-/** Whether a URL is one Magnetic sends people or requests to: https, or http on this machine */
-export function isProviderUrl(text: string): boolean {
+/**
+ * Whether a URL is one Magnetic sends people or requests to: https, or http on this machine only when the edge's
+ * connection guard reaches private addresses (`guard.allowPrivate`: a development server)
+ */
+export function isProviderUrl(text: string, guard: AddressRules = {}): boolean {
     let url: URL;
     try {
         url = new URL(text);
     } catch {
         return false;
     }
-    return url.protocol === 'https:' || (url.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname));
+    return url.protocol === 'https:' || (guard.allowPrivate === true && url.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname));
 }
 
 const childrenOf = (parent: Element, namespace: string, name: string): Element[] => Array.from(parent.getElementsByTagNameNS(namespace, name)) as Element[];
@@ -42,9 +45,10 @@ const childrenOf = (parent: Element, namespace: string, name: string): Element[]
 /**
  * Reads an identity provider's metadata (SAML 2.0 metadata, an `EntityDescriptor`, or the first with an
  * `IDPSSODescriptor` of an `EntitiesDescriptor`): its entity id, its single sign-on URL for the HTTP-Redirect binding,
- * and its signing certificates. A document type declaration is refused, so no entity is ever expanded
+ * and its signing certificates. A document type declaration is refused, so no entity is ever expanded. The sign-on URL is
+ * a provider URL under `guard` (`isProviderUrl`)
  */
-export function parseIdpMetadata(xml: string): IdpMetadata {
+export function parseIdpMetadata(xml: string, guard: AddressRules = {}): IdpMetadata {
     if (Buffer.byteLength(xml, 'utf8') > MAX_METADATA_BYTES) throw new MetadataError('The metadata is larger than 1 MB.');
     if (/<!DOCTYPE/i.test(xml)) throw new MetadataError('The metadata has a document type declaration, which is not accepted.');
     let root: Element | null;
@@ -67,7 +71,7 @@ export function parseIdpMetadata(xml: string): IdpMetadata {
     const service = childrenOf(descriptor, MD, 'SingleSignOnService').find((candidate) => candidate.getAttribute('Binding') === REDIRECT_BINDING);
     const ssoUrl = service?.getAttribute('Location')?.trim() ?? '';
     if (ssoUrl === '') throw new MetadataError('The identity provider takes no sign-in by the HTTP-Redirect binding.');
-    if (!isProviderUrl(ssoUrl) || ssoUrl.length > 2048) throw new MetadataError('The identity provider\'s sign-in address is not an https:// address.');
+    if (!isProviderUrl(ssoUrl, guard) || ssoUrl.length > 2048) throw new MetadataError('The identity provider\'s sign-in address is not an https:// address.');
     const certificates: string[] = [];
     for (const key of childrenOf(descriptor, MD, 'KeyDescriptor')) {
         const use = key.getAttribute('use');
@@ -87,24 +91,28 @@ export function parseIdpMetadata(xml: string): IdpMetadata {
     return { entityId, ssoUrl, certificates };
 }
 
-/** The address rules of a provider URL: this machine's http is the only private address it reaches */
-function rulesOf(url: string): AddressRules {
-    const local = new URL(url).protocol === 'http:';
+/**
+ * The address rules of a provider URL: https reaches the public internet only; http on this machine reaches it only
+ * where the guard reaches private addresses
+ */
+function rulesOf(url: string, guard: AddressRules): AddressRules {
+    const local = new URL(url).protocol === 'http:' && guard.allowPrivate === true;
     return local ? { allowHttp: true, allowPrivate: true } : {};
 }
 
 /**
- * Reads a provider's metadata from its URL through the http primitive: https (http on this machine), within ten
- * seconds and 1 MB, following at most `MAX_REDIRECTS` redirects, each to a provider URL
+ * Reads a provider's metadata from its URL through the http primitive: https (http on this machine where the edge's
+ * connection guard reaches private addresses), within ten seconds and 1 MB, following at most `MAX_REDIRECTS`
+ * redirects, each checked as a provider URL under the same guard
  */
-export async function fetchIdpMetadata(url: string): Promise<{ readonly xml: string; readonly metadata: IdpMetadata }> {
-    if (!isProviderUrl(url)) throw new MetadataError('The metadata URL is an https:// address.');
+export async function fetchIdpMetadata(url: string, guard: AddressRules = {}): Promise<{ readonly xml: string; readonly metadata: IdpMetadata }> {
+    if (!isProviderUrl(url, guard)) throw new MetadataError('The metadata URL is an https:// address.');
     let answer: HttpAnswer;
     try {
         const send = (at: string): Promise<HttpAnswer> =>
-            pinnedTransport(rulesOf(at)).send({ method: 'GET', url: at, headers: { Accept: 'application/samlmetadata+xml, application/xml, text/xml' }, timeoutMs: FETCH_MS, maxBytes: MAX_METADATA_BYTES });
+            pinnedTransport(rulesOf(at, guard)).send({ method: 'GET', url: at, headers: { Accept: 'application/samlmetadata+xml, application/xml, text/xml' }, timeoutMs: FETCH_MS, maxBytes: MAX_METADATA_BYTES });
         answer = (await followRedirects(url, send, (at) => {
-            if (!isProviderUrl(at)) throw new MetadataError('The metadata URL redirected away from https.');
+            if (!isProviderUrl(at, guard)) throw new MetadataError('The metadata URL redirected away from https.');
         })).answer;
     } catch (error) {
         if (error instanceof MetadataError) throw error;
@@ -113,5 +121,5 @@ export async function fetchIdpMetadata(url: string): Promise<{ readonly xml: str
     }
     if (answer.status < 200 || answer.status >= 300) throw new MetadataError(`The metadata URL answered ${answer.status}.`);
     const xml = answer.body;
-    return { xml, metadata: parseIdpMetadata(xml) };
+    return { xml, metadata: parseIdpMetadata(xml, guard) };
 }

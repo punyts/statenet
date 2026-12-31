@@ -24,7 +24,7 @@ describe('SamlSignIn', () => {
         const records = new MemoryEdgeRecords();
         const signIn = new SamlSignIn(records, () => 'https://magnetic.test');
         const orgId = randomUUID();
-        const provider: SamlProvider = parseIdpMetadata(idp.metadata());
+        const provider: SamlProvider = parseIdpMetadata(idp.metadata(), { allowHttp: true, allowPrivate: true });
         idp.person = { nameId: 'ana-1', attributes: { email: 'ana@acme.test', displayName: 'Ana' } };
         const started = await signIn.start(orgId, provider, '/apps');
         await fetch(started.url, { redirect: 'manual' });
@@ -51,7 +51,7 @@ describe('SamlSignIn', () => {
         const records = new MemoryEdgeRecords();
         const signIn = new SamlSignIn(records, () => 'https://magnetic.test');
         const orgId = randomUUID();
-        const provider: SamlProvider = parseIdpMetadata(idp.metadata());
+        const provider: SamlProvider = parseIdpMetadata(idp.metadata(), { allowHttp: true, allowPrivate: true });
         const started = await signIn.start(orgId, provider, '/');
         await fetch(started.url, { redirect: 'manual' });
 

@@ -118,6 +118,8 @@ export interface HttpEffectOptions {
     readonly workspaceId: string;
     readonly appId: string;
     readonly limits: CallLimits;
+    /** The bucket of `limits` a call is counted in; default the app's, `<workspace>/<app>` */
+    readonly limitKey?: string;
     readonly report: CallReport;
     readonly guard?: AddressRules;
     /** How calls go out; default the pinned transport */
@@ -142,7 +144,7 @@ export interface HttpEffectOptions {
  * The host's catalog: the http effect, the same entry for every app, so the validator and the guide list it. Its code is
  * made for each running instance, bound to that app (`loadFor`); `load` without an instance refuses
  */
-export function httpCatalog(options: Omit<HttpEffectOptions, 'appId' | 'page'> & { readonly pageOf?: (appId: string) => string }): InstanceCatalog {
+export function httpCatalog(options: Omit<HttpEffectOptions, 'appId' | 'page' | 'limitKey'> & { readonly pageOf?: (appId: string) => string }): InstanceCatalog {
     return {
         name: 'host',
         entries: [
@@ -209,7 +211,7 @@ export function httpEffect(options: HttpEffectOptions): LogicEffectFunction {
         if (connection === undefined) throw new CallRefused('SUI-HTTP-UNKNOWN', { target: 'connection', name: asked.connection });
         const endpoint = connection.endpoints.find((each) => each.name === asked.endpoint);
         if (endpoint === undefined) throw new CallRefused('SUI-HTTP-UNKNOWN', { target: `${connection.name} endpoint`, name: asked.endpoint });
-        if (!options.limits.take(`${options.workspaceId}/${options.appId}`)) throw new CallRefused('SUI-RUN-RATE', { limit: CALLS_PER_MINUTE, name: 'calls' });
+        if (!options.limits.take(options.limitKey ?? `${options.workspaceId}/${options.appId}`)) throw new CallRefused('SUI-RUN-RATE', { limit: CALLS_PER_MINUTE, name: 'calls' });
         const started = Date.now();
         let status: number | string = 'failed';
         try {

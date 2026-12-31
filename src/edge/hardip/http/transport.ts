@@ -5,6 +5,40 @@ import { request as httpsRequest } from 'node:https';
 import { CALL_TIMEOUT_MS, CallRefused, MAX_ANSWER_BYTES, checkUrl, isBlockedAddress } from '@punyts/stateui-app/core';
 import type { AddressRules, HttpAnswer, HttpCall, HttpTransport } from '@punyts/stateui-app/core';
 
+/** The most milliseconds a streamed answer may go without a chunk before the call is given up */
+export const STREAM_IDLE_MS = 60_000;
+
+/**
+ * A streamed answer's chunks, given up when none comes for `idleMs`: the call fails with `SUI-HTTP-TIMEOUT` and the
+ * source is closed, so a provider that stops sending mid-answer never holds the call open
+ */
+export async function* idleChunks<T>(chunks: AsyncIterable<T>, idleMs: number = STREAM_IDLE_MS): AsyncGenerator<T> {
+    const iterator = chunks[Symbol.asyncIterator]();
+    let finished = false;
+    try {
+        for (;;) {
+            let timer: ReturnType<typeof setTimeout> | undefined;
+            const idle = new Promise<never>((_resolve, reject) => {
+                timer = setTimeout(() => reject(new CallRefused('SUI-HTTP-TIMEOUT', { limit: idleMs / 1000 })), idleMs);
+            });
+            let next: IteratorResult<T>;
+            try {
+                next = await Promise.race([iterator.next(), idle]);
+            } finally {
+                clearTimeout(timer);
+            }
+            if (next.done === true) {
+                finished = true;
+                return;
+            }
+            yield next.value;
+        }
+    } finally {
+        // Given up or left early: the source is closed (a socket destroyed), without waiting on a read that hangs
+        if (!finished) void Promise.resolve(iterator.return?.()).catch(() => undefined);
+    }
+}
+
 /** The answer's headers, lower-cased, each joined with commas */
 function headersOf(raw: Record<string, string | string[] | undefined>): Record<string, string> {
     return Object.fromEntries(Object.entries(raw).map(([name, value]) => [name.toLowerCase(), Array.isArray(value) ? value.join(', ') : String(value ?? '')]));

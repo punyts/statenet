@@ -1,5 +1,6 @@
 import { Readable } from 'node:stream';
 import type { HttpTransport } from '@punyts/stateui-app/core';
+import { idleChunks } from './transport.js';
 
 /** A request as the AWS SDK v3 hands it to its handler (Smithy's `HttpRequest`) */
 export interface SdkRequest {
@@ -59,16 +60,17 @@ async function bodyOf(body: unknown): Promise<string | Uint8Array | undefined> {
 /**
  * An AWS SDK v3 request handler made on an `http` transport (the edge's `pinnedTransport`): each request the SDK
  * signed goes out through the transport, streamed, so the SDK reads an object's body as it comes and holds no network
- * of its own. A redirect is answered as it is, never followed. Headers and bodies are never logged
+ * of its own. A redirect is answered as it is, never followed. A streamed body that sends nothing for `idleMs` (default
+ * `STREAM_IDLE_MS`) fails. Headers and bodies are never logged
  */
-export function transportHandler(transport: HttpTransport, options: { readonly timeoutMs?: number } = {}): SdkHandler {
+export function transportHandler(transport: HttpTransport, options: { readonly timeoutMs?: number; readonly idleMs?: number } = {}): SdkHandler {
     return {
         async handle(request, handleOptions) {
             const body = await bodyOf(request.body);
             const signal = handleOptions?.abortSignal instanceof AbortSignal ? handleOptions.abortSignal : undefined;
             const timeoutMs = handleOptions?.requestTimeout !== undefined && handleOptions.requestTimeout > 0 ? handleOptions.requestTimeout : options.timeoutMs;
             const answer = await transport.send({ method: request.method, url: urlOf(request), headers: { ...request.headers }, ...(body !== undefined && { body }), stream: true, ...(timeoutMs !== undefined && { timeoutMs }) }, signal);
-            const stream = answer.chunks !== undefined ? Readable.from(answer.chunks) : Readable.from(answer.bytes !== undefined ? [answer.bytes] : answer.body === '' ? [] : [Buffer.from(answer.body)]);
+            const stream = answer.chunks !== undefined ? Readable.from(idleChunks(answer.chunks, options.idleMs)) : Readable.from(answer.bytes !== undefined ? [answer.bytes] : answer.body === '' ? [] : [Buffer.from(answer.body)]);
             return { response: { statusCode: answer.status, headers: { ...answer.headers }, body: stream } };
         },
         updateHttpClientConfig() {

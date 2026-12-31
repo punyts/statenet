@@ -32,6 +32,7 @@ beforeEach(async () => {
     saml = new OrgSaml(
         records,
         orgs,
+        {},
         async (url) => {
             fetched.push(url);
             if (failing) throw new MetadataError('The metadata URL answered 500.');

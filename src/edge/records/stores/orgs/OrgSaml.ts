@@ -2,6 +2,7 @@ import { recordAt } from '../../records.js';
 import type { EdgeRecords } from '../../records.js';
 import { fetchIdpMetadata, isProviderUrl, MAX_METADATA_BYTES, MetadataError, parseIdpMetadata } from '../../../auth/samlMetadata.js';
 import type { IdpMetadata } from '../../../auth/samlMetadata.js';
+import type { AddressRules } from '@punyts/stateui-app/core';
 import { METADATA_REFRESH_HOURS, OrgError } from '../../../stores/orgs.js';
 import type { OrgSamlInput, OrgSamlSettings, OrgSamlStore, OrgStore, SamlProvider } from '../../../stores/orgs.js';
 import { Draft, orgIn } from './orgRecords.js';
@@ -21,7 +22,9 @@ export class OrgSaml implements OrgSamlStore {
     constructor(
         private readonly records: EdgeRecords,
         private readonly orgs: Pick<OrgStore, 'require'>,
-        private readonly fetchMetadata: (url: string) => Promise<{ readonly xml: string; readonly metadata: IdpMetadata }> = fetchIdpMetadata,
+        /** The edge's connection guard: http on this machine is a provider URL only where it reaches private addresses */
+        private readonly guard: AddressRules = {},
+        private readonly fetchMetadata: (url: string) => Promise<{ readonly xml: string; readonly metadata: IdpMetadata }> = (url) => fetchIdpMetadata(url, guard),
         private readonly now: () => Date = () => new Date()
     ) {}
 
@@ -53,12 +56,12 @@ export class OrgSaml implements OrgSamlStore {
         const emailAttribute = input.emailAttribute.trim();
         if (emailAttribute.length > 500) throw new OrgError(400, 'The email attribute is the name of one attribute.');
         if (url !== '' && given !== '') throw new OrgError(400, 'Give the metadata URL or the metadata XML, not both.');
-        if (url !== '' && (!isProviderUrl(url) || url.length > 2048)) throw new OrgError(400, 'The metadata URL is an https:// address.');
+        if (url !== '' && (!isProviderUrl(url, this.guard) || url.length > 2048)) throw new OrgError(400, 'The metadata URL is an https:// address.');
         if (Buffer.byteLength(given, 'utf8') > MAX_METADATA_BYTES) throw new OrgError(400, 'The metadata is larger than 1 MB.');
         let read: { xml: string; metadata: IdpMetadata } | undefined;
         try {
             if (url !== '') read = await this.fetchMetadata(url);
-            else if (given !== '') read = { xml: given, metadata: parseIdpMetadata(given) };
+            else if (given !== '') read = { xml: given, metadata: parseIdpMetadata(given, this.guard) };
         } catch (error) {
             if (error instanceof MetadataError) throw new OrgError(400, error.message);
             throw error;

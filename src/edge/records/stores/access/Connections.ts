@@ -543,6 +543,8 @@ function signatureOf(check: Extract<RequestCheck, { kind: 'hmac' }>): RequestChe
     if (check.timestampHeader !== undefined && !HEADER_NAME.test(check.timestampHeader)) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'name the header the timestamp comes in' });
     const timed = pairs !== undefined || check.timestampHeader !== undefined;
     if (signs === 'timestamp-body' && !timed) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'a signature of a timestamp and the body says where the timestamp is: pairs or timestampHeader' });
+    // A timed scheme whose signature leaves the timestamp out lets anyone resend a signed body with a fresh timestamp
+    if (timed && signs !== 'timestamp-body') throw new CallRefused('SUI-HTTP-HOOK', { reason: 'a signature with a timestamp (pairs or timestampHeader) signs the timestamp and the body: timestamp-body' });
     const base = check.base?.trim();
     if (base !== undefined && base !== '' && (!base.includes('{body}') || !base.includes('{timestamp}') || base.length > 80)) throw new CallRefused('SUI-HTTP-HOOK', { reason: 'base is the signed text with {timestamp} and {body}, such as v0:{timestamp}:{body}' });
     const window = check.window === undefined ? undefined : Math.round(Number(check.window));

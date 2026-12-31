@@ -48,8 +48,8 @@ import type { ServerMail } from '../hardip/mail/serverMail.js';
 import { connectionFacts, paramsOf } from '../connections/facts.js';
 import { CallLimits } from '@punyts/stateui-app/core';
 import type { AddressRules, MediaStore } from '@punyts/stateui-app/core';
-import { httpCatalog, httpEffect, mediaLinkEffect } from '../connections/httpEffect.js';
-import { HardIpRelay, relayRoute } from '../hardip/relay.js';
+import { httpCatalog, httpEffect } from '../connections/httpEffect.js';
+import { HardIpRelay, boundHttp, relayRoute } from '../hardip/relay.js';
 import { connectionTools } from '../connections/agentTools.js';
 import { directConnections, directOrigins } from '../connections/direct.js';
 import { hookRoutes } from '../connections/hooks.js';
@@ -63,13 +63,12 @@ import { DIGEST_APP, EdgeNotices } from '../notices/EdgeNotices.js';
 import { MemoryNoticeStore } from '../notices/MemoryNoticeStore.js';
 import { NOTICE_WORKER_PATH, noticeRoutes } from '../notices/noticeRoutes.js';
 import { webPushSender } from '../notices/webPush.js';
-import { ASKS_PER_MINUTE, askCatalog, askEffect } from '../hardip/model/askEffect.js';
+import { ASKS_PER_MINUTE, askCatalog } from '../hardip/model/askEffect.js';
 import { HISTORY_READS_PER_MINUTE, historyCatalog } from '../history/historyEffect.js';
 import { guardAuditToggle } from '../history/auditToggle.js';
 import { DataChangePurge } from '../../stateui/infrastructure/sync/dataChanges.js';
 import type { AskBudget, EdgeModelProvider } from '../hardip/model/askEffect.js';
-import { PRINTS_PER_MINUTE, pdfCatalog, pdfEffect } from '../hardip/render/pdfEffect.js';
-import { MAILS_PER_MINUTE, mailEffect } from '../hardip/mail/mailEffect.js';
+import { PRINTS_PER_MINUTE, pdfCatalog } from '../hardip/render/pdfEffect.js';
 import { connectionRoutes } from './connectionRoutes.js';
 import { viewRoutes } from './viewRoutes.js';
 import { showcaseExamples } from './componentPreviews.js';
@@ -709,8 +708,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const askLimits = new CallLimits(ASKS_PER_MINUTE);
     // The PDFs each app printed this minute
     const printLimits = new CallLimits(PRINTS_PER_MINUTE);
-    // The messages each app sent through the mail relay this minute
-    const mailLimits = new CallLimits(MAILS_PER_MINUTE);
+    // The calls each person relayed from an app's page this minute: buckets of their own, apart from the app's server logic's
+    const relayLimits = new CallLimits();
     /** Who pays for an app's model call: the owner's credit in a person's own workspace, the asking person's within the org's budget in an org's */
     function askBudget(workspaceId: string, isOrg: boolean): AskBudget {
         return {
@@ -1450,15 +1449,17 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const hookWake = new AppWake(workspaces);
     // Endpoints read as feeds: a run follows the pages and saves the cursor once every record landed, one per connection
     const feeds = new Feeds({ connections, writeDataset: writeWorkspaceDataset, exclusive, jobs: logicJobs, guard: connectionGuard, media: workspaceMedia, report: (message, fields) => options.report.info(message, fields) });
-    // The hard IP relay (`POST /apps/<app>/hardip`): a page's primitive call run here, under the app's and the person's rights
+    // The hard IP relay (`POST /apps/<app>/hardip`): a page's `http` call run here, under the app's and the person's rights,
+    // only for a connection and endpoint the app's client-lane logic names (`boundHttp`), counted per person in its own buckets
     const hardIpRelay = new HardIpRelay();
-    hardIpRelay.register('http', (request, call) =>
+    hardIpRelay.register('http', boundHttp((request, call) =>
         httpEffect({
             connections,
             workspaceId: call.workspaceId,
             appId: call.appId,
             person: call.person,
-            limits: callLimits,
+            limits: relayLimits,
+            limitKey: `${call.workspaceId}/${call.appId}/${call.person}`,
             report: (message, fields) => options.report.info(message, fields),
             guard: connectionGuard,
             allowed: () => connectionsAllowed(call.workspaceId),
@@ -1467,67 +1468,13 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             media: workspaceMedia(call.workspaceId),
             ...(mediaLinks !== undefined && { link: (place, minutes) => mediaLinkOf(call.workspaceId, place, minutes) })
         })(request, { signal: call.signal })
-    );
-    // The other primitives a page relays, each under the same rights (the relay route), limits and one-line reports as on the edge
-    const relayReport = (message: string, fields: Record<string, unknown>): void => options.report.info(message, fields);
-    /** Runs with a workspace's services open */
-    const withServices = async <T>(workspaceId: string, run: (services: StateUiServices) => Promise<T>): Promise<T> => {
-        const release = workspaces.retain(workspaceId);
-        try {
-            return await run(await workspaces.get(workspaceId));
-        } finally {
-            release();
-        }
-    };
-    if (options.mailer !== undefined) {
-        const mailer = options.mailer;
-        hardIpRelay.register('mail', (request, call) =>
-            mailEffect({
-                mailer,
-                // the edge mails only the verified email of an account that is a member of the workspace, as notices reach them
-                reaches: async (workspaceId, address) => {
-                    const user = await accounts.byVerifiedEmail(address);
-                    return user !== undefined && (await workspaceMember(workspaceId, user.id));
-                },
-                workspaceId: call.workspaceId,
-                appId: call.appId,
-                limits: mailLimits,
-                report: relayReport
-            })(request, { signal: call.signal })
-        );
-    }
-    if (options.model !== undefined) {
-        const model = options.model;
-        hardIpRelay.register('model', async (request, call) => {
-            const isOrg = (await orgs.byWorkspace(call.workspaceId)) !== undefined;
-            return withServices(call.workspaceId, (services) =>
-                askEffect({ model, parts: () => services.parts, workspaceId: call.workspaceId, instance: { appId: call.appId, person: call.person }, limits: askLimits, budget: askBudget(call.workspaceId, isOrg), report: relayReport })(request, { signal: call.signal })
-            );
-        });
-    }
-    if (agentBrowsers?.printer !== undefined) {
-        const printer = agentBrowsers.printer;
-        hardIpRelay.register('render', (request, call) =>
-            pdfEffect({
-                printer,
-                pageUrl: (appId, screen) => `${viewUrl(appId)}?screen=${encodeURIComponent(screen)}`,
-                signIn: () => ({ name: AGENT_COOKIE, value: agentSessions.mint(call.workspaceId), url: origin }),
-                media: () => workspaceMedia(call.workspaceId),
-                workspaceId: call.workspaceId,
-                instance: { appId: call.appId },
-                limits: printLimits,
-                report: relayReport
-            })(request, { signal: call.signal })
-        );
-    }
-    // A page's link to a stored file of the workspace, as `$.functions.host.mediaLink` makes one on the edge
-    hardIpRelay.register('media', (request, call) => mediaLinkEffect(mediaLinks === undefined ? undefined : (place, minutes) => mediaLinkOf(call.workspaceId, place, minutes))(request, { signal: call.signal }));
+    ));
     const handleRelay = relayRoute({
         relay: hardIpRelay,
         signedIn: (request) => signedIn(request).catch(() => undefined),
         reach: async (userId, appId) => {
             const place = await reach(userId, appId);
-            return place === undefined ? undefined : { workspaceId: place.workspaceId, use: allows(place.permission, 'use') };
+            return place === undefined ? undefined : { workspaceId: place.workspaceId, use: allows(place.permission, 'use'), document: () => place.services.instanceViews.document(place.app) };
         },
         readJson: (request) => readJsonBody(request, MAX_FORM_BYTES),
         sendJson,

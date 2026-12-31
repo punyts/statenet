@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { CallRefused } from '@punyts/stateui-app/core';
 import type { JsonValue, LogicEffectAnswer } from '@punyts/stateui-app/core';
+import { callsOf } from '../inspector/viewInfo.js';
 
 /** Who a relayed call runs for: the app's workspace, the app, the person signed in, and a signal that stops it */
 export interface RelayCall {
@@ -8,12 +9,29 @@ export interface RelayCall {
     readonly appId: string;
     readonly person: string;
     readonly signal: AbortSignal;
+    /** The app's assembled document, as the edge holds it: what its logic names */
+    readonly document: () => Promise<Record<string, unknown>>;
 }
 
 /** The edge's primitive as the relay runs it: its own rights, limits, secrets and logging, as for an edge call */
 export type RelayedPrimitive = (request: JsonValue, call: RelayCall) => Promise<LogicEffectAnswer>;
 
-/** The hard IP primitives the relay runs, by name (`http`, and the others as they register) */
+/**
+ * The relay's `http`, bound to the app: a request runs only when its connection and endpoint are a pair the app's
+ * client-lane logic names (an `http` effect with `runs: "client"`, its request written in the document: `callsOf`);
+ * any other is refused with `SUI-HTTP-UNBOUND` before `run` sees it. The params stay the caller's
+ */
+export function boundHttp(run: RelayedPrimitive): RelayedPrimitive {
+    return async (request, call) => {
+        const asked = (request ?? {}) as { connection?: unknown; endpoint?: unknown };
+        if (typeof asked.connection !== 'string' || typeof asked.endpoint !== 'string') throw new CallRefused('SUI-HTTP-REQUEST', { reason: 'an http request names a connection and an endpoint: { connection, endpoint, params }' });
+        const named = callsOf(await call.document(), 'client').some((each) => each.connection === asked.connection && each.endpoint === asked.endpoint);
+        if (!named) throw new CallRefused('SUI-HTTP-UNBOUND', { target: asked.connection.slice(0, 80), name: asked.endpoint.slice(0, 80) });
+        return run(request, call);
+    };
+}
+
+/** The hard IP primitives the relay runs, by name (only `http`, bound to the app: `boundHttp`) */
 export class HardIpRelay {
     private readonly primitives = new Map<string, RelayedPrimitive>();
 
@@ -38,8 +56,8 @@ export class HardIpRelay {
 export interface RelayRouteContext {
     readonly relay: HardIpRelay;
     readonly signedIn: (request: IncomingMessage) => Promise<{ readonly user: { readonly id: string } } | undefined>;
-    /** The app's workspace and whether the person may use it; undefined when they cannot reach it */
-    readonly reach: (userId: string, appId: string) => Promise<{ readonly workspaceId: string; readonly use: boolean } | undefined>;
+    /** The app's workspace, whether the person may use it and its document; undefined when they cannot reach it */
+    readonly reach: (userId: string, appId: string) => Promise<{ readonly workspaceId: string; readonly use: boolean; readonly document: () => Promise<Record<string, unknown>> } | undefined>;
     readonly readJson: (request: IncomingMessage) => Promise<unknown>;
     readonly sendJson: (response: ServerResponse, status: number, body: unknown) => void;
     readonly report: (message: string, fields: Record<string, unknown>) => void;
@@ -80,7 +98,7 @@ export function relayRoute(context: RelayRouteContext) {
         });
         let status = 200;
         try {
-            const running = context.relay.run(primitive, (body?.request ?? null) as JsonValue, { workspaceId: place.workspaceId, appId, person: who.user.id, signal: stop.signal });
+            const running = context.relay.run(primitive, (body?.request ?? null) as JsonValue, { workspaceId: place.workspaceId, appId, person: who.user.id, signal: stop.signal, document: place.document });
             if (running === undefined) {
                 status = 400;
                 context.sendJson(response, 400, { message: 'The edge relays no such primitive.' });

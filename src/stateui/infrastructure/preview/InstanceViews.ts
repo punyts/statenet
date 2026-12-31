@@ -74,6 +74,11 @@ export class InstanceViews {
         return { type: 'app', reason, revision: this.revisionOf(app.id, JSON.stringify(document)), part: app.revision, document, icons: { ...this.catalog.iconPaths(wanted) } };
     }
 
+    /** The assembled app document, as a view is sent it, without counting a revision */
+    async document(app: UiPart<'apps'>): Promise<Record<string, unknown>> {
+        return (await this.states.shape(app)).document;
+    }
+
     /**
      * What a run-time tool waits for and checks: the revision of the view message the app's assembled document
      * makes now (the one the views are sent next, or were sent last), and its screens

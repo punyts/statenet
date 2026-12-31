@@ -249,15 +249,17 @@ function dataAt(document: JsonRecord, path: string): unknown {
 /**
  * The connection and endpoint each `$.functions.host.http` effect of the app's logic calls. An effect's request is a state path; what it
  * calls is in the request written there: by a command of a handler or a unit (`set` with a value naming the connection
- * and endpoint), or in the app's starting data
+ * and endpoint), or in the app's starting data. With `lane: 'client'`, only the effects that run in the browser
+ * (`runs: "client"`)
  */
-export function callsOf(document: JsonRecord): { effect: string; connection: string; endpoint: string }[] {
+export function callsOf(document: JsonRecord, lane?: 'client'): { effect: string; connection: string; endpoint: string }[] {
     const logic = document['logic'];
     const effects = isRecord(logic) && isRecord(logic['effects']) ? logic['effects'] : {};
     const commands = commandsIn([document['screens'], logic]);
     const found: { effect: string; connection: string; endpoint: string }[] = [];
     for (const [name, effect] of Object.entries(effects)) {
         if (!isRecord(effect) || effect['run'] !== '$.functions.host.http' || typeof effect['request'] !== 'string') continue;
+        if (lane === 'client' && effect['runs'] !== 'client') continue;
         const request = effect['request'];
         const values = [dataAt(document, request), ...commands.filter((command) => command['target'] === request).map((command) => command['value'])];
         const seen = new Set<string>();

@@ -97,4 +97,22 @@ describe('Connections', () => {
         expect(taken).toEqual({ connectionId: made.id, userId: ann, verifier: 'v', expiresAt });
         expect(twice).toBeUndefined();
     });
+
+    it('should refuse a timed signature scheme that does not sign its timestamp, and keep one that does', async () => {
+        // Arrange
+        const made = await connections.create(ann, ann, { name: 'shop', baseUrl: 'https://shop.example.com', auth: { kind: 'none' } });
+        const deliver = { kind: 'dataset', dataset: 'orders' } as const;
+        const hmac = { kind: 'hmac', header: 'Shop-Signature', algorithm: 'sha256', encoding: 'hex' } as const;
+
+        // Act
+        const paired = await connections.setHook(made.id, { name: 'paired', check: { ...hmac, signs: 'body', pairs: { timestamp: 't', signature: 'v1' } }, deliver }).catch((error: unknown) => error);
+        const headed = await connections.setHook(made.id, { name: 'headed', check: { ...hmac, timestampHeader: 'Shop-Timestamp' }, deliver }).catch((error: unknown) => error);
+        const signed = await connections.setHook(made.id, { name: 'signed', check: { ...hmac, signs: 'timestamp-body', pairs: { timestamp: 't', signature: 'v1' } }, deliver });
+
+        // Assert
+        expect(paired).toBeInstanceOf(CallRefused);
+        expect((paired as CallRefused).code).toBe('SUI-HTTP-HOOK');
+        expect((headed as CallRefused).code).toBe('SUI-HTTP-HOOK');
+        expect(signed.check).toMatchObject({ signs: 'timestamp-body', pairs: { timestamp: 't', signature: 'v1' } });
+    });
 });

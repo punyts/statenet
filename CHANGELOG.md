@@ -1,6 +1,25 @@
 # Changelog
 
 ## Unreleased
+- **The `http` relay is bound to the app.** Breaking. `POST /apps/<app>/hardip` runs an `http` request only when its
+  connection and endpoint are a pair the app's client-lane logic names (`boundHttp`: an `http` effect with
+  `runs: "client"` whose request the assembled document writes, `callsOf(document, 'client')`); any other pair is
+  `SUI-HTTP-UNBOUND`. `RelayCall` carries the app's `document` (`InstanceViews.document`). Tests:
+  `src/edge/hardip/relay.test.ts`, statenet-server's `src/connections/appCalls.test.ts`.
+- **`mail`, `model`, `render` and `media` are off the relay.** Breaking. They stay server-lane primitives;
+  `mailEffect`, `MAILS_PER_MINUTE` and `ServerMail.forApp` are removed. Test: statenet-server's
+  `src/connections/appCalls.test.ts` (a relayed `mail` is refused).
+- **Relayed calls have rate limits of their own.** They count per app and person in their own `CallLimits`, apart from
+  the app's server logic's; `HttpEffectOptions.limitKey` names the bucket. Test: `src/edge/connections/httpEffect.test.ts`.
+- **Fix: SAML metadata reaches loopback only on a development server.** `isProviderUrl`, `parseIdpMetadata` and
+  `fetchIdpMetadata` take the edge's connection guard: `http://127.0.0.1|localhost|[::1]` is a provider URL, on the
+  first URL and every redirect, only where the guard allows private addresses. `OrgSaml` takes the guard. Test:
+  `src/edge/auth/samlMetadata.test.ts`.
+- **Fix: a timed hook signature signs its timestamp.** A scheme with `pairs` or `timestampHeader` must sign
+  `timestamp-body`, else `SUI-HTTP-HOOK`. Test: `src/edge/records/stores/access/Connections.test.ts`.
+- **Fix: streamed calls give up when idle.** `transportFetch` and `transportHandler` read streamed answers through
+  `idleChunks`: no chunk for `idleMs` (default `STREAM_IDLE_MS`, 60 s) fails with `SUI-HTTP-TIMEOUT` and closes the
+  source. Test: `src/edge/hardip/http/sdkHandler.test.ts`.
 - **The edge's refusals carry catalog codes, and `http` runs on both sides.** Breaking. Every `CallRefused` of the
   connections (`Connections`, `connectionRoutes`, the agent's tools, `leave`, `sync`, templates), the transport, the
   history effect and the mail, model, render and media primitives is built from a catalog code with value-free details:
