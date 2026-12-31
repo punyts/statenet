@@ -85,7 +85,8 @@ import { bindingsOf, childPlacements, copiedTree, isUnsafeOperation, makeCompone
 import type { ScopeParts } from '@punyts/stateui-app/document';
 import type { Shapes } from '@punyts/stateui-app/document';
 import { COMPONENT_CATEGORIES, DEMO_WORKSPACE_ID, ICONS_WORKSPACE_ID, IMAGES_WORKSPACE_ID, isMadeAppId, LIBRARY_WORKSPACE_ID, UNIVERSAL_WORKSPACE_ID, THEMES_WORKSPACE_ID, MAX_NODE_OPERATIONS, PAGES_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, SYSTEM_USER_ID } from '../inspector/constants.js';
-import { appLanguages, hostCatalog, isLanguageCode, LAYOUTS, libraryFromCatalog, MAIL_HOST_FUNCTIONS, matchLanguage } from '@punyts/stateui-app/core';
+import { edgeCrypto } from '../hardip/crypto/index.js';
+import { appLanguages, cryptoHostFunctions, hostCatalog, isLanguageCode, LAYOUTS, libraryFromCatalog, MAIL_HOST_FUNCTIONS, matchLanguage } from '@punyts/stateui-app/core';
 import { EDITOR, EDITOR_APP, EDITOR_INPUTS, EDITOR_MODELS, EditorApps, ZOOM_KEYS } from '../editor/EditorApp.js';
 import { isBlankApp, STARTER_APP_LAYOUT, starterScreen } from '../editor/StarterScreen.js';
 import { SeedPages } from '../pages/SeedPages.js';
@@ -987,6 +988,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     functions: [
                         // A mail message built and read (`$.functions.host.mailBuild`, `mailRead`), for the mail templates' send and feeds
                         hostCatalog(MAIL_HOST_FUNCTIONS),
+                        // Hash, HMAC, signing, verifying and random bytes (`$.functions.host.cryptoHash`, …), on the server side
+                        hostCatalog(cryptoHostFunctions(edgeCrypto())),
                         httpCatalog({ connections, workspaceId, limits: callLimits, report: (message, fields) => options.report.info(message, fields), guard: connectionGuard, allowed: () => connectionsAllowed(workspaceId), pageOf: personUrl, ...(leavePages !== undefined && { leave: leavePages }), media: workspaceMedia(workspaceId), ...(mediaLinks !== undefined && { link: (place, minutes) => mediaLinkOf(workspaceId, place, minutes) }) }),
                         // A model call, paid from the agent budget of the workspace's owner: a person's own credit, an org's monthly budget
                         ...(options.model === undefined
